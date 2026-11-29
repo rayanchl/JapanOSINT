@@ -18,7 +18,15 @@ static const hp_source T[] = {
     .collector = "np_disaster", .category = "disaster",
     .description = "National Seismological Centre earthquake catalogue: description (source), magnitude, GeoJSON epicentre point, address (district), eventOn timestamp and the ward/municipality/district/province codes. Detail endpoint verified with id 698.",
     .record_type = "disaster-record", .tags = "\"np\",\"disaster\",\"batch17\"", .lang = "en",
-    .url = "https://bipadportal.gov.np/api/v1/earthquake/?format=json&limit=50",
+    /* `ordering=id` (2026-11-07): this row CYCLES on the API's own `next` link,
+     * which is an OFFSET link (`…&limit=50&offset=50`) over Django REST
+     * Framework's default order — not an id order here (default page 1 [698,331,332,333], ordering=id [70,71,72,73], -id [1272,…]).
+     * With `ordering=id` the next link carries it (`…&offset=50&ordering=id`),
+     * so every page keeps the order. NB `ordering=frobnicate` is silently
+     * ignored (default order back), so the id-monotonic pages are the
+     * evidence, not acceptance; and `count` reads 9223372036854775807 on
+     * this host, so it is not a total. */
+    .url = "https://bipadportal.gov.np/api/v1/earthquake/?format=json&limit=50&ordering=id",
     .array_path = "results",
     /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
     .id_keys = "id",   /* was the fallback (ID_FALLBACK:id); declared so the uid no longer depends on what a merged detail body offered */

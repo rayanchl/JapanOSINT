@@ -55,7 +55,16 @@ static const hp_source T[] = {
     .collector = "au_ip", .category = "ip",
     .description = "Australian intellectual-property rights: ip_right_type and sub_type (pbr, patent, trade mark), application_number, status, earliest filed date, priority date, date registration and enforceable status were gained, enforceable-from and deemed-retired dates.  The per-record detail endpoint this row shipped with re-read the same record under another query and is retired; see the note at the head of this file.",
     .record_type = "ip-record", .tags = "\"au\",\"ip\",\"batch17\",\"retired-self-hop\"", .lang = "en",
-    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=952d7cf9-8412-4205-80de-405a725a2017&limit=100",
+    /* 2026-11-07: `sort=_id asc` and `id_keys = "_id"`. The walk follows the
+     * datastore's own `_links.next`, which is an OFFSET link with no sort
+     * unless the request carries one — measured: with it, the next link
+     * reads `…&sort=_id+asc&offset=50`, so the order is kept on every page.
+     * On four data.gov.au resources (5515dfcc, 91d80440, 55ad4b1c, 90b13a5b):
+     * sort=frobnicate 409, asc and desc differ, totals unchanged, offset
+     * pages disjoint. No id_keys was declared and `_id` is not in the
+     * engine's fallback list, so records keyed on a title and could
+     * collapse across pages. */
+    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=952d7cf9-8412-4205-80de-405a725a2017&limit=100&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id", .title_keys = "application_number",
     .page_walk = 1,

@@ -28,6 +28,9 @@ int http_last_transport_error(void) { return HTTP_TE_NONE; }
 int http_last_tls_cause(void) { return HTTP_TLS_NONE; }
 const char *http_tls_cause_label(int cause) { (void)cause; return ""; }
 const char *http_tls_cause_remedy(int cause) { (void)cause; return ""; }
+/* hpengine's fetch-failure record names the TLS cause by its short name too
+ * (core/httpclient.h); stubbed like the two above, as tests/rss_atom_test.c does. */
+const char *http_tls_cause_name(int cause) { (void)cause; return ""; }
 int http_request_max(http_client *c, const char *method, const char *url,
                      const char *const *headers, const char *body, size_t body_len,
                      int timeout_ms, int retries, size_t max_body,

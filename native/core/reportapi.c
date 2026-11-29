@@ -17,7 +17,7 @@
  *     exportapi ever exports its ostream, delete this one. The one addition is
  *     a `total` byte counter, which the report's audit payload reports and the
  *     exporter has no use for.
- *  2. ctext()/jo_iso_now() are the house idioms from alertsapi.c/casesapi.c,
+ *  2. ctext()/jo_iso_now_ms() are the house idioms from alertsapi.c/casesapi.c,
  *     static in each of them.
  *
  * Three passes over `case_items` (findings, entities, citations) rather than
@@ -27,6 +27,7 @@
  * the unbounded allocation the streaming contract exists to avoid.
  */
 #include "reportapi.h"
+#include "../lib/jocore.h"
 #include "entityapi.h"
 #include "semsearchapi.h"
 #include "audit.h"
@@ -113,6 +114,7 @@ static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
            ? NULL : (const char *)sqlite3_column_text(s, i);
 }
+/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 static void stamp_now(char *buf, size_t n) {          /* filename-safe */
   time_t t = time(NULL); struct tm g; gmtime_r(&t, &g);
   strftime(buf, n, "%Y%m%dT%H%M%SZ", &g);
@@ -227,7 +229,9 @@ static void tpl_copy(sqlite3_stmt *s, int col, char *dst, size_t n) {
   const char *v = col >= 0 ? ctext(s, col) : NULL;
   if (v) snprintf(dst, n, "%s", v);
 }
-int report_template_load(db_handle *db, const char *tenant_id,
+/* Never fails: on any error (no table, no row, SQL failure) `out` is zeroed
+ * and present=0. Returns 1 if a template row was applied, 0 otherwise. */
+static int report_template_load(db_handle *db, const char *tenant_id,
                          report_template *out) {
   memset(out, 0, sizeof *out);
   if (!db || !db->h || !tenant_id || !*tenant_id) return 0;
@@ -1290,7 +1294,7 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
   demit d = { o, rq.html, &tpl };
 
   char gen[40];
-  jo_iso_now(gen, sizeof gen);
+  jo_iso_now_ms(gen, sizeof gen);
 
   long findings = 0, entities = 0, citations = 0, audits = 0, suggestions = 0;
   int audit_trunc = 0;

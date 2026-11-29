@@ -45,7 +45,7 @@ typedef struct { int fetched, failed; } ss_tally;
 static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
   (void)key;
   ss_tally *tally = (ss_tally *)ud;
-  const char *de = getenv("SHADOWSERVER_DAYS");
+  const char *de = jo_getenv("SHADOWSERVER_DAYS");
   long days = (de && *de) ? strtol(de, NULL, 10) : 14;
   if (days <= 0) days = 14;
 

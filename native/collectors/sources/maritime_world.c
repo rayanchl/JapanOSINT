@@ -37,7 +37,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
-#include "_credential_notice.inc"
+#include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
 /* AISSTREAM — WebSocket-only; gated on AISSTREAM_KEY, always honest-empty here. */
 static int run_aisstream(const source_ctx *ctx, intel_sink *sink) {
@@ -46,9 +46,8 @@ static int run_aisstream(const source_ctx *ctx, intel_sink *sink) {
   if (!q || !*q) return -1;
   const char *key = jo_env("AISSTREAM_KEY");
   if (!key) {
-    return jo_needs_credential(sink, ctx->source_id, "aisstream",
-                                (const char *[]){ "AISSTREAM_KEY", NULL },
-                                NULL, NULL);
+    fprintf(stderr, "[aisstream] gated (no AISSTREAM_KEY)\n");
+    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "aisstream", "aisstream", (const char *const[]){"AISSTREAM_KEY", NULL}, NULL, NULL);
   }
   /* aisstream is wss:// only (subscribe frame with APIKey); our HTTP client
    * cannot open the WebSocket, so we honest-empty rather than fabricate a
@@ -65,9 +64,8 @@ static int run_equasis(const source_ctx *ctx, intel_sink *sink) {
   const char *user = jo_env("EQUASIS_USER");
   const char *pass = jo_env("EQUASIS_PASS");
   if (!user || !pass) {
-    return jo_needs_credential(sink, ctx->source_id, "equasis",
-                                (const char *[]){ "EQUASIS_USER", "EQUASIS_PASS", NULL },
-                                NULL, NULL);
+    fprintf(stderr, "[equasis] gated (no EQUASIS_USER/EQUASIS_PASS)\n");
+    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "equasis", "equasis", (const char *const[]){"EQUASIS_USER", "EQUASIS_PASS", NULL}, NULL, NULL);
   }
   /* Equasis requires an authenticated session (login POST + cookie jar) before
    * its ship search will return data. We do not synthesize ownership records;

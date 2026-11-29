@@ -7,9 +7,47 @@
  * generator refuses to overwrite it without --force. */
 #include "_verified_macros.inc"
 
+/* THE FIFTEEN DATA GO JP ROWS READ data.e-gov.go.jp DIRECTLY (2026-11-07).
+ *
+ * www.data.go.jp now 301s every /data/api/3/action/ request to
+ * https://data.e-gov.go.jp/data/api/3/action/<action> and DROPS THE QUERY
+ * STRING on the way, so each topic row was asking the whole catalogue with
+ * no q=, no rows= and no sort — the default first 10 of 18,828 — and storing
+ * it under "AED", "防災", … : rule 4d (a filter silently ignored) on a
+ * scheduled row, every gate green. Measured the same minute, one request per
+ * row, result.count via www. against the e-gov host:
+ *
+ *     q=           via www.data.go.jp    via data.e-gov.go.jp
+ *     AED                18,828                 1,800
+ *     バス               18,828                 1,438
+ *     防災               18,828                 3,798
+ *     地震               18,828                 2,205
+ *     避難所             18,828                 1,606
+ *     消防               18,828                 1,586
+ *     土砂災害           18,828                   965
+ *     医療               18,828                 6,102
+ *     人口               18,828                 4,895
+ *     公共施設           18,828                 4,775
+ *     河川               18,828                 2,137
+ *     道路               18,828                 3,285
+ *     学校               18,828                 5,770
+ *     観光               18,828                 3,258
+ *
+ * Controls on the e-gov host: q=zzqqxxnotaword answers 0 (the filter is
+ * read), start=2 answers two different ids from start=0 (rows/start page),
+ * and sort=id desc answers a different first id from id asc (the sort is
+ * honoured). The count moving is the proof the query now arrives. The walk
+ * is rows=100 x the 20-page ceiling = 2,000 a run, so AED, バス, 避難所,
+ * 消防, 土砂災害 complete and the rest read their first 2,000 by id and
+ * disclose the remainder (VJSON cannot declare page_resume).
+ *
+ * eas-datagojp-recent (current_package_list_with_resources?limit=100) lost
+ * its limit= the same way: 10 records via www., 100 on the e-gov host. It is
+ * a recency row (that action is newest-modified first), so it keeps its
+ * order and walks limit/offset from the head. */
 VJSON(eas_datagojp_recent, "eas-datagojp-recent", "DATA GO JP — most recently updated datasets with resources", "データカタログサイト DATA GO JP — 最近更新されたデータセット",
   "eastasia_data", "opendata",
-  "https://www.data.go.jp/data/api/3/action/current_package_list_with_resources?limit=100",
+  "https://data.e-gov.go.jp/data/api/3/action/current_package_list_with_resources?limit=100",
   "result",
   "ja", "[\"jpn\",\"opendata\",\"national\",\"catalog\"]", 21600,
   "Newest Japanese national open data records including their file resource URLs and formats.");

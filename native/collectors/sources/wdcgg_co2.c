@@ -49,7 +49,7 @@ static const char *col(char **f, int fn, int i) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *url = getenv("WDCGG_REGISTRY_URL");
+  const char *url = jo_getenv("WDCGG_REGISTRY_URL");
   if (!url || !*url) {
     return jo_needs_credential(sink, ctx->source_id, "wdcgg-co2",
                                 (const char *[]){ "WDCGG_REGISTRY_URL", NULL },

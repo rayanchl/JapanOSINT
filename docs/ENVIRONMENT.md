@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-466 variables. A first-boot subset, with example values, is in `.env.example`.
+450 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -59,6 +59,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `CRIMINALIP_API_KEY` |  | `collectors/sources/attacksurface_world.c` |
 | `CRO_API_KEY` |  | `collectors/sources/reg_ie_cro.c` |
 | `CRTSH_PER_TARGET` |  | `collectors/sources/crtsh_historical.c` |
+| `CVRAPI_TOKEN` |  | `collectors/sources/reg_dk_cvr.c` |
 | `DART_API_KEY` |  | `collectors/sources/reg_kr_dart.c` |
 | `DATALASTIC_KEY` |  | `collectors/sources/maritime_world2.c` |
 | `DEHASHED_API_KEY` |  | `collectors/sources/dehashed_search.c` |
@@ -136,7 +137,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_ALERT_DELIVER_LOOKBACK_SEC` |  | `core/alert_deliver.c` |
 | `JO_ALERT_SWEEP_SEC` |  | `core/alert_eval.c` |
 | `JO_ALOS_MAX_RESULTS` |  | `collectors/sources/alos_palsar.c` |
-| `JO_ATLAS_MAX_PAGES` |  | `collectors/sources/cyi_atlas_anchors.c` |
 | `JO_BIND` |  | `core/httpd.c` |
 | `JO_BREACH_CORPUS` |  | `core/breach_meta.c` |
 | `JO_BREACH_DIR` |  | `core/breach_index.c` |
@@ -151,18 +151,13 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_CCHANGE_MAX_AGE_DAYS` |  | `core/content_change.c` |
 | `JO_CCHANGE_MAX_DOC_BYTES` |  | `core/content_change.c` |
 | `JO_CCHANGE_TEXT_MAX` |  | `core/content_change.c` |
-| `JO_CLIMATETRACE_PAGES` |  | `collectors/sources/eni_climatetrace_assets.c` |
 | `JO_CONTACT_MAILTO` |  | `core/httpclient.c` |
 | `JO_CONTRACT_EXPIRY_DAYS` |  | `collectors/sources/procure_pivot.c` |
 | `JO_COOPS_MAX_STATIONS` |  | `collectors/sources/geoeo_coops_water.c` |
 | `JO_CORS_ORIGINS` |  | `core/cors.c` |
 | `JO_DB` |  | `core/db.c` |
 | `JO_DB_RESEED` |  | `core/db.c` |
-| `JO_DISTRO_PAGE_MAX` |  | `collectors/sources/cert_distro_json.c` |
 | `JO_DOCS_DIR` |  | `core/sourceapi.c` |
-| `JO_EA_STATION_PAGES` |  | `collectors/sources/geoeo_uk_flood_stations.c` |
-| `JO_ECHO_PAGE_MAX` |  | `collectors/sources/eni_epa_echo_facilities.c` |
-| `JO_EEA_IED_PAGES` |  | `collectors/sources/eni_eea_ied_releases.c` |
 | `JO_EMBED_BATCH` | `32` | `core/embed_pod.c` |
 | `JO_EMBED_DOC_PREFIX` |  | `core/service_vec.c` |
 | `JO_EMBED_ELIGIBLE_REFRESH_SEC` | `3600` | `core/embed_pod.c` |
@@ -189,13 +184,9 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_FFMPEG_MAX_BYTES` |  | `core/ffmpeg.c` |
 | `JO_FFMPEG_TIMEOUT_MS` |  | `core/ffmpeg.c` |
 | `JO_FFPROBE` |  | `core/ffmpeg.c` |
-| `JO_FIRST_MAX_PAGES` |  | `collectors/sources/cert_first_teams.c` |
 | `JO_FLEET_CACHE_SEC` |  | `core/httpd.c` |
 | `JO_FTS_REBUILD` |  | `core/fts_schema.c` |
-| `JO_GEOJSON_PAGE_MAX` |  | `lib/geojson.c` |
 | `JO_GIOS_STATIONS` |  | `collectors/sources/eni_gios_poland_air.c` |
-| `JO_GOVINFO_PAGE_MAX` |  | `collectors/sources/sanc_govinfo_uscourts.c` |
-| `JO_HEXPM_PAGE_MAX` |  | `collectors/sources/soc_package_search.c` |
 | `JO_HOST_MAX_CONC` |  | `core/hostgate.c` |
 | `JO_HOST_MIN_GAP_MS` |  | `core/hostgate.c` |
 | `JO_HOST_MIN_GAP_OVERRIDES` |  | `core/hostgate.c` |
@@ -204,17 +195,13 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_HTTP_BLOCK_PRIVATE` |  | `core/hostgate.c` |
 | `JO_HTTP_MAX_BODY` |  | `core/httpclient.c` |
 | `JO_HTTP_MAX_WORKERS` |  | `core/httpd.c` |
-| `JO_HUDOC_PAGE_MAX` |  | `collectors/sources/sanc_echr_hudoc.c` |
 | `JO_IMAGE_EMBED_MAX_WALK` | `512` | `core/image_vec.c` |
-| `JO_ISED_MAX_PAGES` |  | `collectors/sources/tsp_ised_spectrum_sites.c` |
-| `JO_JSONLIST_PAGE_MAX` |  | `collectors/feed/generated/vsrc_economy_1.c`, `collectors/feed/generated/vsrc_government_3.c`, `collectors/feed/generated/vsrc_infrastructure_1.c` |
 | `JO_JSONSTREAM_MAX_RECORDS` |  | `lib/jsonstream.c` |
 | `JO_JWT_ISS` |  | `core/auth.c` |
 | `JO_LLM_CACHE_TTL_SEC` |  | `core/llmcache.c` |
 | `JO_LLM_QUEUE_MAX` | `64` | `core/llm_worker.c` |
 | `JO_LLM_QUEUE_WAIT_FACTOR` | `4` | `core/llm_worker.c` |
 | `JO_LLM_TIMEOUT_MS` |  | `core/pipeline.c` |
-| `JO_LUCHTMEETNET_PAGES` |  | `collectors/sources/eni_luchtmeetnet_nl.c` |
 | `JO_LUCHTMEETNET_STATIONS` |  | `collectors/sources/eni_luchtmeetnet_nl.c` |
 | `JO_LUCHTMEETNET_WINDOW_SEC` |  | `collectors/sources/eni_luchtmeetnet_nl.c` |
 | `JO_MAXAR_MAX_EVENTS` |  | `collectors/sources/geoeo_maxar_opendata.c` |
@@ -228,14 +215,11 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_NO_FFMPEG` |  | `core/ffmpeg.c` |
 | `JO_NO_SCHED` |  | `core/scheduler.c` |
 | `JO_NSIDC_TAIL` |  | `collectors/sources/geoeo_nsidc_seaice.c` |
-| `JO_NVD_CPE_PAGE_MAX` |  | `collectors/sources/cert_nvd_cpe.c` |
 | `JO_OSINT_FANOUT` |  | `core/pipeline.c` |
 | `JO_OVERPASS_ATTEMPT_MS` |  | `lib/overpass.c` |
 | `JO_OVERPASS_TOTAL_MS` |  | `lib/overpass.c` |
-| `JO_PAGE_MAX` |  | `collectors/feed/generated/vsrc16_jp_research_1.c`, `collectors/feed/generated/vsrc2_culture_1.c`, `collectors/sources/_ncbi_esummary.inc`, `lib/pagewalk.c` |
+| `JO_PAGE_MAX` |  | `lib/hpengine.c`, `lib/pagewalk.c` |
 | `JO_PAGE_WALK` |  | `lib/pagewalk.c` |
-| `JO_PDNS_MAX_PAGES` |  | `collectors/sources/cyi_pdns_mnemonic.c` |
-| `JO_PROCURE_PAGE_MAX` |  | `collectors/sources/procure_pivot.c` |
 | `JO_PROMPT_RECORDS_PER_SERVICE` |  | `core/pipeline.c` |
 | `JO_PROMPT_RERANK_MAX` |  | `core/prompt_rank.c` |
 | `JO_PROMPT_SERVICE_CATALOGUE_CHARS` |  | `core/osint_dispatch.c` |
@@ -254,12 +238,12 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_RETAIN_ALERT_EVENT_DAYS` | `365` | `collectors/pod/retention_pod.c` |
 | `JO_RETAIN_ANOMALY_DAYS` | `90` | `collectors/pod/retention_pod.c` |
 | `JO_RETAIN_BATCH` | `5000` | `collectors/pod/retention_pod.c` |
+| `JO_RETAIN_CACHE_GRACE_DAYS` | `7` | `collectors/pod/retention_pod.c` |
 | `JO_RETAIN_FETCH_LOG_DAYS` | `35` | `collectors/pod/retention_pod.c` |
 | `JO_RETAIN_FETCH_LOG_KEEP` | `20` | `collectors/pod/retention_pod.c` |
 | `JO_ROUTE_BUILD_INLINE` |  | `core/service_vec.c` |
 | `JO_ROUTE_SEMANTIC` |  | `core/service_vec.c`, `core/service_vec_pod.c` |
 | `JO_ROUTE_TOPK` |  | `core/service_vec.c` |
-| `JO_RPVS_PAGE_MAX` |  | `collectors/sources/reg2_sk_rpvs.c` |
 | `JO_RSS_MAX_ITEMS` |  | `collectors/feed/generated/vsrc16_jp_research_1.c`, `lib/rss_atom.c` |
 | `JO_SANC_MAX_ITEMS` | `2000` | `collectors/sources/sanc_common.inc` |
 | `JO_SANC_MAX_ROWS` | `5000` | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_hhs_oig_exclusions.c`, `collectors/sources/sanc_ofac_consolidated.c` and 3 more |
@@ -276,7 +260,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHED_QUARANTINE_PROBE_SEC` |  | `core/scheduler.c` |
 | `JO_SCHED_RAMP_SEC` | `900` | `core/scheduler.c` |
 | `JO_SCHED_STAGGER_SEC` | `3` | `core/scheduler.c` |
-| `JO_SCHED_WORKERS` | `24` | `core/scheduler.c` |
+| `JO_SCHED_WORKERS` | `40` | `core/scheduler.c` |
 | `JO_SCHEMA` |  | `core/db.c` |
 | `JO_SENSORCOMMUNITY_MAX` |  | `collectors/sources/eni_sensor_community_air.c` |
 | `JO_SHAPE_NOTICES` |  | `lib/osintemit.h` |
@@ -285,15 +269,16 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SMTP_URL` |  | `core/alert_deliver.c` |
 | `JO_SMTP_USER` |  | `core/alert_deliver.c` |
 | `JO_SOURCEAPI_SNAP_SEC` |  | `core/sourceapi.c` |
+| `JO_STATION_JUDGE_MAX` |  | `core/station_merges.c` |
 | `JO_STORY_BUDGET_MS` |  | `core/story.c` |
 | `JO_STORY_HOOK` |  | `core/story.c` |
 | `JO_STORY_MAX_MEMBERS` |  | `core/story.c` |
 | `JO_SVEC_MAX_PER_RUN` |  | `core/service_vec.c` |
 | `JO_SWEEP_LIMIT` |  | `core/sweepapi.c` |
 | `JO_TOTAL_CAP` | `10000` | `core/intelapi.c` |
-| `JO_TRADINGECON_PAGES` |  | `collectors/sources/finance_markets_crypto.c` |
 | `JO_TRANSLATE_NARROW` |  | `core/translate.c` |
 | `JO_TRANSLATE_VIEW_DAYS` | `7` | `core/translate.c` |
+| `JO_TRUSTED_PROXIES` |  | `core/clientip.c` |
 | `JO_TRUST_CACHE_SEC` |  | `core/source_trust.c` |
 | `JO_UPLOAD_DIR` |  | `core/uploadapi.c` |
 | `JO_UPLOAD_MAX_BYTES` |  | `core/uploadapi.c` |
@@ -303,7 +288,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_VISION_EMBED_TIMEOUT_MS` | `120000` | `core/image_vec.c` |
 | `JO_VISION_EMBED_URL` |  | `core/image_vec.c` |
 | `JO_VISION_QUERY_TIMEOUT_MS` | `15000` | `core/image_vec.c` |
-| `JO_WAYBACK_PAGES` |  | `collectors/sources/wayback_jp.c` |
 | `JO_WS_MAX_MSG_BYTES` |  | `lib/ws.c` |
 | `JO_XLSX_MAX_BYTES` |  | `lib/xlsx.c` |
 | `JO_XLSX_MAX_CELLS` |  | `lib/xlsx.c` |
@@ -312,7 +296,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `KVK_API_KEY` |  | `collectors/sources/reg_eu_more.c` |
 | `LENS_TOKEN` |  | `collectors/sources/patents_world.c` |
 | `LINKEDIN_COOKIE` |  | `collectors/sources/linkedin_jp_search.c` |
-| `LLM_BASE_URL` |  | `core/llm.c` |
+| `LLM_BASE_URL` |  | `core/llm.c`, `core/station_merges.c` |
 | `LLM_ENABLED` |  | `collectors/pod/anomaly_triage.c`, `collectors/pod/collector_repair.c`, `collectors/pod/llm_enricher.c`, `core/translate.c` |
 | `LLM_HEAVY_CONCURRENCY` |  | `core/maintenanceapi.c` |
 | `LLM_MID_CONCURRENCY` |  | `core/maintenanceapi.c` |
@@ -325,7 +309,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `LLM_REPEAT_LAST_N` | `256` | `core/llm.c` |
 | `LLM_REPEAT_PENALTY` | `1.15` | `core/llm.c` |
 | `LLM_SUGGEST_BASE_URL` |  | `core/llm.c` |
-| `LLM_TIMEOUT_MS` | `30000` | `core/entity_enrich.c` |
+| `LLM_TIMEOUT_MS` | `30000` | `core/entity_enrich.c`, `core/station_merges.c` |
 | `LLM_TOP_K` | `40` | `core/llm.c` |
 | `LLM_TOP_P` | `0.95` | `core/llm.c` |
 | `LLM_TRIAGE_MODEL` |  | `collectors/pod/anomaly_triage.c` |

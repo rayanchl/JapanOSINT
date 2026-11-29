@@ -18,23 +18,17 @@ static const hp_source T[] = {
     .collector = "tz_statistics", .category = "statistics",
     .description = "Tanzania DHS estimates by survey and characteristic with Indicator, Value, SurveyId and IndicatorId. Detail by IndicatorId returns indicator metadata.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
     .record_type = "statistics-record", .tags = "\"tz\",\"statistics\",\"batch17\",\"detail-hop\",\"deep-record\"", .lang = "en",
-    .url = "https://api.dhsprogram.com/rest/dhs/data?countryIds=TZ&f=json&perpage=100",
+    /* 2026-11-09: 100 of RecordCount a run (perpage=100, and `page_walk`
+     * found no pager it knows for `perpage`), keyed on the title fallback —
+     * which, after the detail hop, resolved to detail.Label, so two indicators
+     * sharing a label collapsed unguarded. perpage=5000 is honoured and page=2
+     * answers the next 5,000 (Uganda RecordCount 20,391 = 5 pages); DataId is
+     * distinct on every record. Records sharing an indicator now share one
+     * detail hop (lib/hpengine.c's per-run detail cache). */
+    .url = "https://api.dhsprogram.com/rest/dhs/data?countryIds=TZ&f=json&perpage=5000&page=1",
     .array_path = "data",
     .detail_url = "https://api.dhsprogram.com/rest/dhs/indicators/{v}?f=json", .detail_key = "IndicatorId",
-    .page_walk = 1,
-    /* page_max 10 + page_resume, MEASURED 2026-11-14: this row read ONE page
-       of 100 until `perpage` joined lib/jsonlist.c's PAGERS (its RecordCount is
-       in the tens of thousands). The detail budget is a COUNT (1,000) or a
-       CLOCK (120 s), and here the clock bites first: at 10 pages a run made
-       788 hops and stamped 212 records `_detail_pending`, which a cycle never
-       revisits. 7 x 100 fits the clock, so every record a run stores is
-       deepened and the collection is read over a cycle. */
-    .page_max = 7,
-    .page_resume = 1,
-    /* DataId is the API's own observation id (whole-country readings: 4,092,
-       13,057 and 38,088, all distinct). Undeclared, the uid came from whatever
-       the merged detail envelope offered ID_FALLBACK: 205 of 1,000 collapsed. */
-    .id_keys = "DataId",
+    .page_param = "page", .id_keys = "DataId",
     .interval = 86400, .free_tier = 1 },
 
   { .id = "af-ihsn-tz",

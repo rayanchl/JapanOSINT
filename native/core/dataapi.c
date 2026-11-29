@@ -60,6 +60,7 @@
  *    this generic endpoint. The general collector path is ported.
  */
 #include "dataapi.h"
+#include "../lib/jocore.h"
 #include "collcache.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
 #include "../source.h"
@@ -75,6 +76,14 @@
 /* ── collectorCache.js constants (verbatim) ─────────────────────────────── */
 #define DEFAULT_TTL_MS (15LL * 60 * 1000)        /* 15 min */
 
+/* The collector_cache get/set/clampTtl port lives in core/collcache.c
+ * (collcache_get / collcache_set) and is shared with sweepapi.c and
+ * scheduler.c. This file used to carry a byte-identical private copy — same
+ * SQL, same [1min,24h] clamp with the same 15-min default, same
+ * `age <= ttl_ms` freshness test — which has been removed in favour of the
+ * shared one. Behaviour is unchanged. */
+
+/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* getTtlMs(key): collector_ttls row else DEFAULT_TTL_MS. The table is
  * created/seeded by the Node side (collectorCache.js / database.js); we read
@@ -438,7 +447,7 @@ char *dataapi_layer_fc(db_handle *db, const char *layer_id,
     (row && row->modality) ? cJSON_CreateString(row->modality)
                            : cJSON_CreateNull());
   cJSON_AddNumberToObject(m, "member_count", member_count);
-  char ts[40]; jo_iso_now(ts, sizeof ts);
+  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
   cJSON_AddStringToObject(m, "fetchedAt", ts);
   /* Rule 2, in-band: the bound and how much lies beyond it. `truncated` is
    * false only when this page really is the whole predicate. */
@@ -501,7 +510,7 @@ static void add_meta(cJSON *fc, const char *source, int record_count,
   cJSON *m = cJSON_AddObjectToObject(fc, "_meta");
   if (source) cJSON_AddStringToObject(m, "source", source);
   else        cJSON_AddNullToObject(m, "source");
-  char ts[40]; jo_iso_now(ts, sizeof ts);
+  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
   cJSON_AddStringToObject(m, "fetchedAt", ts);
   cJSON_AddNumberToObject(m, "recordCount", record_count);
   cJSON_AddBoolToObject(m, "live", live ? 1 : 0);
@@ -598,7 +607,7 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
     cJSON_AddArrayToObject(o, "features");
     cJSON *m = cJSON_AddObjectToObject(o, "_meta");
     cJSON_AddStringToObject(m, "source", id);
-    char ts[40]; jo_iso_now(ts, sizeof ts);
+    char ts[40]; jo_iso_now_ms(ts, sizeof ts);
     cJSON_AddStringToObject(m, "fetchedAt", ts);
     cJSON_AddNumberToObject(m, "recordCount", 0);
     cJSON_AddBoolToObject(m, "live", 0);
@@ -730,7 +739,7 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
       cJSON_AddItemToObject(fc, "features", feats);   /* empty */
       cJSON *m = cJSON_AddObjectToObject(fc, "_meta");
       cJSON_AddStringToObject(m, "source", id);
-      char ts[40]; jo_iso_now(ts, sizeof ts);
+      char ts[40]; jo_iso_now_ms(ts, sizeof ts);
       cJSON_AddStringToObject(m, "fetchedAt", ts);
       cJSON_AddNumberToObject(m, "recordCount", 0);
       cJSON_AddBoolToObject(m, "live", 0);

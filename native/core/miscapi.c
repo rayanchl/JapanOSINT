@@ -1,4 +1,5 @@
 #include "miscapi.h"
+#include "../lib/jocore.h"
 #include "source_registry.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
 #include "../third_party/cJSON.h"
@@ -72,6 +73,7 @@ char *miscapi_set_schedule(db_handle *db, const char *id, const char *body) {
   return miscapi_source_by_id(db, id);           /* updated row */
 }
 
+/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* GET /api/sources/:id/logs
  *
@@ -154,7 +156,7 @@ char *miscapi_source_logs(db_handle *db, const char *id, int limit, int offset) 
 
   cJSON *filters = cJSON_CreateObject();
   cJSON_AddStringToObject(filters, "source_id", id);
-  char ts[40]; jo_iso_now(ts, sizeof ts);
+  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters);
@@ -337,8 +339,13 @@ char *miscapi_list_layers(db_handle *db) {
       layer = make_layer(lid, name, m->category, NULL, NULL, "declared");
       cJSON_AddItemToArray(layers, layer);
     }
+    /* No membership scan: the registry's ids are unique (`make
+     * registry-floor` fails on a duplicate), so each source reaches this line
+     * once. The old sources_has() walked the layer's whole list for every
+     * source — O(n²) over 61,527 rows, 31 s for one GET /api/layers, with the
+     * event loop (and /api/health) held the whole time (probed 2026-11-07). */
     cJSON *srcs = cJSON_GetObjectItem(layer, "sources");
-    if (!sources_has(srcs, m->id)) add_source_ref(srcs, m);
+    add_source_ref(srcs, m);
   }
 
   /* 3. Measured per-layer record counts + the generated catch-all layers.

@@ -245,7 +245,7 @@ static void url_encode(const char *s, char *out, size_t cap) {
 
 /* query_hunter_io: key-gated on HUNTER_API_KEY → NULL without it. */
 static cJSON *query_hunter_io(http_client *http, const char *email) {
-  const char *api_key = getenv("HUNTER_API_KEY");
+  const char *api_key = jo_getenv("HUNTER_API_KEY");
   if (!api_key || !*api_key) return NULL;
   char url[1024], enc[3 * 256 + 4];
   url_encode(email, enc, sizeof enc);
