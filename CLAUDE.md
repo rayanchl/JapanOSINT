@@ -1606,7 +1606,47 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 108,722** (2026-11-25, `make source-count`, the
+**The registered count is 110,378** (2026-11-29, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 108,722 plus **batch 69's 1,656 rows**, the Japanese
+WordPress collections batch 57 measured and held back, re-beated by what each
+PUBLISHER says it is (`native/collectors/OSINT_SOURCES_BATCH_69_JPWP_BY_PUBLISHER.md`,
+`tools/classify_staged_hosts.py`). Every row engine-measured: 1,656 of 1,656
+OK, 106,732 emitted / 106,948 stored in a three-page pass. Three things from it:
+
+* **The beat batch 57 called "media" was museums and hospitals.** Read from
+  each homepage's own title: 753 rows on museums and halls, 451 on hospitals
+  and clinics, 129 on libraries, and 29 on actual local media. 382 rows whose
+  host no evidence classifies stay staged rather than guessed.
+* **A collection can pass every gate and hold only "Hello world!".** 24 hosts'
+  `posts` collection is WordPress's default post: it answers, parses and stores
+  one record. `tools/wp_title_scan.py` reads the newest titles of every REST
+  root a manifest names; it also found one injected site
+  (`japan-ukiyoe-museum.com`, slot-machine spam). Its vocabulary list has false
+  positives — a band called SEX MACHINEGUNS — so a hit is read, not acted on.
+* **Uncommitted work is not work.** The first pass of this batch (and three
+  code changes with it) lived only in the working tree and was lost when the
+  session's container was replaced. In a cloud session, commit and push each
+  step when it passes its gates.
+
+The same pass closed four older items. `detail-self-hop` now also sees a hop
+that FILTERS its own collection by a query parameter, excluding RPC-style
+operation parameters (`act=`, `mode=`, `action=`); it was widened only once
+every candidate had a reading — four hops that add nothing are removed (two
+OpenAIRE hops asking with an id from the wrong namespace, CPSC by date, one
+d-portal hop that merged sibling transactions) and 32 that add fields carry a
+`detail-self-hop-ok:` marker with the measurement. The scheduler's
+fetch-failure record now reads what `feed_get_text`/`feed_get_json` recorded
+(`last_fetch`, `last_fetch_http_status`) and gives the WAIT remedy when the
+refused body says maintenance, so all ~1,200 bespoke collectors get it without
+being edited (`test_sched_runline` 3i–3k; the status is reset before each run
+so one run's 503 cannot be attributed to the next). `af-pmg-briefings` and
+`af-pmg-hansard` declare the `id` their uid already resolved to. And one test
+was wrong rather than the code: `test_hostgate`'s parked-waiter case timed the
+waiter from its own start, which fails on a loaded runner; it measures from
+when the penalty lands.
+
+**The registered count was 108,722** (2026-11-25, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded from that build): the merge of main's 109,647 (batches 58 to
 68) with this branch, which had retired 924 rows since the base the two share

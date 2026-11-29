@@ -79,10 +79,11 @@ static const hp_source T[] = {
     .name = "OpenAIRE research products BY project id",
     .collector = "eu_research", .category = "research",
     .description = "25 outputs produced under one funded project, full product records with authors and ORCIDs. The grant->deliverables hop, and the reason the project id above matters. Verified with a real project id pulled from the projects search.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "research-record", .tags = "\"eu\",\"research\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .record_type = "research-record", .tags = "\"eu\",\"research\",\"batch16\"", .lang = "en",
     .url = "https://api.openaire.eu/graph/v1/researchProducts?relProjectId=corda__h2020::6c228bea4ee8a4ef22cd1d4fa079b63a&pageSize=100",
     .array_path = "results",
-    .detail_url = "https://api.openaire.eu/graph/v1/researchProducts?relProjectId={v}&pageSize=100", .detail_key = "id",
+    /* DETAIL HOP REMOVED 2026-11-29 (WRONG NAMESPACE, measured 2026-11-16: it asked relProjectId=<a PRODUCT id>, and the detail answered 200 with no record (0 of 54 list fields)). */
+    .id_keys = "id",   /* declared with the removal so the uid is the list record's own id */
     .page_walk = 1,
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
     .page_max = 2,   /* 2 x 100 records a run. This row has a detail hop, and the per-run hop budget is 1,000 OR 120 SECONDS — the CLOCK is what binds on a slow host, measured on api.safecast.org, which reached 116 hops of 1,000 before its 120s ran out (2026-10-20). So a run is sized to what can plausibly be deepened rather than to what the API will serve: records past the budget are stamped _detail_pending and, because the budget is spent in page order, never deepened on a later run either. The per-host hop rate is NOT measured for this row — 200 is the family default and the number to revisit if its detail-truncation notice shows pending records. See docs/probe-sized-pages-2026-10-20.md */
@@ -128,10 +129,11 @@ static const hp_source T[] = {
     .name = "OpenAIRE Graph research products search",
     .collector = "eu_research", .category = "research",
     .description = "1.93M hits; each result is a merged research product with authors and their ORCIDs, type, language, descriptions, subjects with provenance, pids, publication venue, and the OpenAIRE id used for project/organisation joins.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "research-record", .tags = "\"eu\",\"research\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .record_type = "research-record", .tags = "\"eu\",\"research\",\"batch16\"", .lang = "en",
     .url = "https://api.openaire.eu/graph/v1/researchProducts?search=climate&pageSize=10",
     .array_path = "results",
-    .detail_url = "https://api.openaire.eu/graph/v1/researchProducts?pid={v}", .detail_key = "id",
+    /* DETAIL HOP REMOVED 2026-11-29 (measured 2026-11-16: it asked pid=<the OpenAIRE id>, which is not a persistent identifier, and the detail answered 200 with no record (0 of 30 list fields)). */
+    .id_keys = "id",   /* declared with the removal so the uid is the list record's own id */
     .page_walk = 1,
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
     .interval = 86400, .free_tier = 1 },

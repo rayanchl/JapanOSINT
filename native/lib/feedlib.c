@@ -136,7 +136,20 @@ char *feed_get_text(http_client *http, const char *url, int timeout_ms) {
 
 /* See feed_last_json_status() in feedlib.h. */
 long feed_last_json_status(void) { return g_feed_json_status; }
-void feed_last_json_status_reset(void) { g_feed_json_status = FEED_ST_UNKNOWN; }
+void feed_last_json_status_reset(void) {
+  g_feed_json_status = FEED_ST_UNKNOWN;
+  /* The refused body belongs to the status it came with: a reset that kept it
+   * would let the scheduler read LAST run's maintenance page into this run's
+   * disclosure. */
+  free(g_feed_failed_body);
+  g_feed_failed_body = NULL;
+}
+
+void feed_test_set_last(long status, const char *failed_body) {
+  free(g_feed_failed_body);
+  g_feed_failed_body = failed_body ? strdup(failed_body) : NULL;
+  g_feed_json_status = status;
+}
 
 void feed_status_describe(long st, char *out, size_t cap) {
   if (!out || !cap) return;

@@ -1,0 +1,57 @@
+id	stage	reason
+JO69_WP_AIYOUKAIMIKAWAHP_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_CCMANET_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_CHIGASAKIMUSEUM_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_DCSWEB_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_ECOMUSEUMSEKIGAHARA_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_EHONTOKINOMIMUSEUM_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_ENYANAGIDAFLOWER_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_FDAIICHIHOSP_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_HASHIMAREKIMIN_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_ICHIBATA_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_IMINKEN_ASTRAADVANCEDHOOK	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_IMINKEN_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_JAPANUKIYOEMUSEUM_PAGES	takeover	post titles are slot-machine spam (Binding Of Isaac New Slot Machine Australia ...), read 2026-11-29
+JO69_WP_JAPANUKIYOEMUSEUM_POSTS	takeover	post titles are slot-machine spam (Binding Of Isaac New Slot Machine Australia ...), read 2026-11-29
+JO69_WP_JAPANUKIYOEMUSEUM_USERS	takeover	post titles are slot-machine spam (Binding Of Isaac New Slot Machine Australia ...), read 2026-11-29
+JO69_WP_JOHYAMA_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_KAWAGUCHIKO_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 404 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KENYUKAISAKATA_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_KINEN_POSTS	emit	EMITS_NOTHING twice (2026-11-29): no records reached intel_items — it transferred 2 bytes over 1 request(s), so the upstream really did hand ove
+JO69_WP_KMOPA_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 404 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KMOPA_POSTS	emit	FETCH_FAILED twice (2026-11-29): HTTP 404 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KMOPA_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 404 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KOBEEIGA_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_KOMOROMC_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_KOMOROMC_POSTS	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_KOMOROMC_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_KUROKABE_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 406 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KUSHIROLIBRARY_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_MIMOCA_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_MIMT_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_MIMT_POSTS	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_MIZUNOMUSEUM_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 404 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_MOLLUSCOMUGI_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_MUSEUMCHATAN_POSTS	emit	EMITS_NOTHING twice (2026-11-29): no records reached intel_items — it transferred 2 bytes over 1 request(s), so the upstream really did hand ove
+JO69_WP_MUSEUMURAHORO_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_NANTOHELIOS_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_OTARUGENERALHOSPITAL_USERS	emit	COLLISION twice (2026-11-29): 2 of 4 emitted records collapsed onto an already-written uid (rule 4b; 0 engine notice(s) excluded from both s
+JO69_WP_ROKKATEI_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_SHINMINATOMUSEUM_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_SHINONOIGHP_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_SHINONOIGHP_POSTS	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_SHUSUIMUSEUM_IMPORTANT	emit	EMITS_NOTHING twice (2026-11-29): no records reached intel_items — it transferred 2 bytes over 1 request(s), so the upstream really did hand ove
+JO69_WP_SHUSUIMUSEUM_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TAIKANTOKYO_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TAKAYAMAMUSEUM_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TAROMUSEUM_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 404 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_TCSM_ROUTE	emit	EMITS_NOTHING twice (2026-11-29): no records reached intel_items — it transferred 2 bytes over 1 request(s), so the upstream really did hand ove
+JO69_WP_TENICHIMUSEUM_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TIMAIMABARI_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TOHOHP_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TOKYUHOSPITAL_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_TONAMIARTMUSEUM_USERS	emit	FETCH_FAILED twice (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_VILLKOUZUSHIMATOKYO_BLOG	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_VILLKOUZUSHIMATOKYO_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_VILLKOUZUSHIMATOKYO_POSTS	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
+JO69_WP_WATART_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post

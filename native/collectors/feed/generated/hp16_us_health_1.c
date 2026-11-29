@@ -89,11 +89,12 @@ static const hp_source T[] = {
     .name = "CPSC SaferProducts — recalls in a date window",
     .collector = "us_health", .category = "health",
     .description = "902 KB covering H1-2026 recalls with the full nested envelope per recall (Products, Hazards, Injuries, Remedies, Manufacturers, Importers, Retailers, Distributors, ManufacturerCountries, ProductUPCs). The bounded-window form for incremental crawling; RecallDateEnd is the parameter the tree's existing open-ended call omits.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "health-record", .tags = "\"us\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .record_type = "health-record", .tags = "\"us\",\"health\",\"batch16\"", .lang = "en",
     .url = "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart={date-6m}&RecallDateEnd={date}",
     .tz_minutes = -300,
     /* {date…} 2026-10-06: the window was frozen at authoring, so every run re-fetched the same past half-year (Jan-Jun 2026); now the last 6 months */
-    .detail_url = "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallID={v}", .detail_key = "RecallID",
+    /* DETAIL HOP REMOVED 2026-11-29 (SAME, measured 2026-11-27 on one recall of 71: RecallID=<id> on this same endpoint returns the identical 22-key record). */
+    .id_keys = "RecallID",   /* declared with the removal so the uid is the list record's own id */
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 

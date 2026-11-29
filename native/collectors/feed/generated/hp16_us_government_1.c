@@ -141,7 +141,7 @@ static const hp_source T[] = {
     .record_type = "government-record", .tags = "\"us\",\"government\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
     .url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20li_permits%20LIMIT%205",
     .array_path = "rows",
-    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20violations%20WHERE%20opa_account_num=%27{v}%27%20LIMIT%20200", .detail_key = "opa_account_num",
+    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20violations%20WHERE%20opa_account_num=%27{v}%27%20LIMIT%20200", .detail_key = "opa_account_num",   /* detail-self-hop-ok: the hop reads ANOTHER table (violations) by opa_account_num; measured 2026-11-16 it was empty for the sampled parcel, an honest no-violations answer */
     .page_walk = 1,
     .interval = 86400, .free_tier = 1 },
 
@@ -152,7 +152,7 @@ static const hp_source T[] = {
     .record_type = "government-record", .tags = "\"us\",\"government\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
     .url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20opa_properties_public%20LIMIT%205",
     .array_path = "rows",
-    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20assessments%20WHERE%20parcel_number=%27{v}%27", .detail_key = "parcel_number",
+    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20assessments%20WHERE%20parcel_number=%27{v}%27", .detail_key = "parcel_number",   /* detail-self-hop-ok: measured 2026-11-16 on one list record: the hop adds 1 field(s) the list record lacks (docs/detail-hop-measured-2026-11-16.tsv) */
     .page_walk = 1,
     .interval = 86400, .free_tier = 1 },
 

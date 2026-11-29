@@ -38,6 +38,11 @@ void feed_status_describe(long st, char *out, size_t cap);
  * deliberately NOT returned as data: a refused body is never a record. */
 const char *feed_last_failed_body(void);
 
+/* TEST SEAM: record an outcome as if a fetch on this thread had met it, so a
+ * unit test can exercise a reader of the two accessors above without a server.
+ * No collector calls it. */
+void feed_test_set_last(long status, const char *failed_body);
+
 /* GET url, return raw body (malloc'd, caller frees) or NULL.
  *
  * Since 2026-11-16 the text path records its outcome in the SAME per-thread

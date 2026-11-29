@@ -520,7 +520,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -544,7 +544,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -566,7 +566,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -589,7 +589,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -612,7 +612,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -636,7 +636,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -659,7 +659,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -682,7 +682,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -705,7 +705,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 21600,
     .lat_key = "ptfDepl.lat",
@@ -728,7 +728,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -1586,7 +1586,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -1608,7 +1608,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -1630,7 +1630,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -1653,7 +1653,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -1676,7 +1676,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",
@@ -1699,7 +1699,7 @@ static const hp_source HP3B19_SCIENCE[] = {
     .array_path = "data",
     .detail_key = "ref",
     .detail_path = "data.0",
-    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",
+    .detail_url = "https://www.ocean-ops.org/api/1/data/platform?exp=[%22ref='{v}'%22]",   /* detail-self-hop-ok: the list asks include=[5 fields]; measured 2026-11-27 on one GLOSS platform, the hop returns 26 fields (21 new: description, dataUrl, endingDate, id ...) */
     .id_keys = "ref",
     .interval = 86400,
     .lat_key = "ptfDepl.lat",

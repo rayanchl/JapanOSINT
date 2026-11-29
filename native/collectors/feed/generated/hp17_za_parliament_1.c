@@ -21,6 +21,7 @@ static const hp_source T[] = {
     .url = "https://api.pmg.org.za/briefing/",
     .array_path = "results",
     .detail_url = "https://api.pmg.org.za/briefing/{v}/", .detail_key = "id",
+    .id_keys = "id",   /* 2026-11-29: declared so the uid is the list record's own id whatever a merged detail body offers; it is what ID_FALLBACK resolved to, so no uid moves */
     .page_walk = 1,
     .page_max = 22,   /* 1,070 records at 50 a page, measured 2026-10-12; the 20-page default reached 1,000 */
     .interval = 86400, .free_tier = 1 },
@@ -58,6 +59,7 @@ static const hp_source T[] = {
     .url = "https://api.pmg.org.za/hansard/",
     .array_path = "results",
     .detail_url = "https://api.pmg.org.za/hansard/{v}/", .detail_key = "id",
+    .id_keys = "id",   /* 2026-11-29: declared so the uid is the list record's own id whatever a merged detail body offers; it is what ID_FALLBACK resolved to, so no uid moves */
     .page_walk = 1,
     .page_max = 52,   /* 2,558 records at 50 a page, measured 2026-10-12; the 20-page default reached 1,000 */
     .interval = 86400, .free_tier = 1 },

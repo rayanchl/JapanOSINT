@@ -1448,6 +1448,72 @@ def _detail_is_same_endpoint(url, detail):
             and all(c.isalnum() or c in "-_" for c in stem))
 
 
+_OP_PARAMS = {"act", "action", "mode", "method", "op", "cmd", "service",
+              "request", "function", "fn"}
+
+
+def _detail_is_query_filter(url, detail):
+    """The OTHER self-hop shape: same host and path, and the detail selects the
+    record out of that same collection with a query parameter carrying the
+    token (`…/datastore_search?resource_id=R&filters={"_id":{v}}` beside
+    `…/datastore_search?resource_id=R&limit=100`).
+
+    It is a CANDIDATE shape, not a defect: of the rows measured on 2026-11-16
+    (docs/detail-hop-measured-2026-11-16.tsv) 36 returned nothing the list
+    record lacks and 33 DO add fields. So a row in this shape must carry a
+    reading: `detail-self-hop-ok: <what the hop adds, and the date>`. The check
+    was not widened until every candidate had one, because a gate must not put
+    a row whose status is unknown in a defect bucket.
+
+    An RPC-style API puts the OPERATION in the query (`act=webGetLines` beside
+    `act=webGetRoutes`, `mode=search` beside `mode=event`,
+    `action=query_plugins` beside `action=plugin_information`). That is two
+    endpoints behind one path, not a collection filtered by its own id."""
+    u, d = _ETOK.sub("{X}", url), _ETOK.sub("{X}", detail)
+    upath, _, uq = u.partition("?")
+    dpath, _, dq = d.partition("?")
+    if not (upath.rstrip("/") == dpath.rstrip("/") and "{X}" in dq
+            and "{X}" not in upath and "{X}" not in uq):
+        return False
+
+    def ops(q):
+        out = {}
+        for kv in q.split("&"):
+            k, _, v = kv.partition("=")
+            if k.lower() in _OP_PARAMS:
+                out[k.lower()] = v
+        return out
+    uo, do = ops(uq), ops(dq)
+    return not any(k in do and do[k] != v for k, v in uo.items())
+
+
+_QFILTER_FIXTURES = [
+    ("https://data.anfr.fr/d4c/api/records/1.0/search/?dataset=dd11&rows=1000",
+     "https://data.anfr.fr/d4c/api/records/1.0/search/?dataset=dd11&q=sup_id%3A{v}&rows=1000",
+     True),
+    ("https://data.gov.au/data/api/action/datastore_search?resource_id=R&limit=100",
+     "https://data.gov.au/data/api/action/datastore_search?resource_id=R&filters={\"_id\":{v}}",
+     True),
+    # a search beside a show: different path, the ordinary legitimate hop
+    ("https://datos.magyp.gob.ar/api/3/action/package_search?rows=100",
+     "https://datos.magyp.gob.ar/api/3/action/package_show?id={v}", False),
+    # the token in the PATH is the other check's shape, not this one
+    ("https://api.ocpf.us/filer/15021", "https://api.ocpf.us/filer/{v}", False),
+    # the operation is a query parameter: two endpoints behind one path
+    ("https://telematics.oasa.gr/api/?act=webGetLines",
+     "https://telematics.oasa.gr/api/?act=webGetRoutes&p1={v}", False),
+    ("https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[per_page]=100",
+     "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]={v}",
+     False),
+    # same operation, a filter on the record's own id: still this shape
+    ("https://example.test/api.php?mode=search&n=10",
+     "https://example.test/api.php?mode=search&id={v}", True),
+    # an entity pivot whose own url carries a token is not a list beside a hop
+    ("https://example.test/api/search?q={q}",
+     "https://example.test/api/search?id={v}", False),
+]
+
+
 # Every pair that decided the predicate's shape, both directions, checked on
 # each run. The over-broad first version passed the four TRUE cases and also
 # claimed the four FALSE ones -- 110 findings, CKAN `package_search` beside
@@ -1498,6 +1564,12 @@ def _selfhop_fixtures_ok():
         sys.stderr.write("detail-self-hop predicate no longer sees its own "
                          "cases:\n" + "\n".join(bad) + "\n")
         return False
+    bad = ["  %s vs %s" % (u, d) for u, d, want in _QFILTER_FIXTURES
+           if _detail_is_query_filter(u, d) != want]
+    if bad:
+        sys.stderr.write("detail-self-hop query-filter predicate no longer "
+                         "sees its own cases:\n" + "\n".join(bad) + "\n")
+        return False
     return True
 
 
@@ -1544,16 +1616,23 @@ def check_detail_self_hop():
                 detail = _read_string_concat(row, dm.end())
                 if not url or not detail:
                     continue
-                if not _detail_is_same_endpoint(url, detail):
+                same = _detail_is_same_endpoint(url, detail)
+                if not same and not _detail_is_query_filter(url, detail):
                     continue
                 idm = re.search(r"\.id\s*=", row)
                 sid = _read_string_concat(row, idm.end()) if idm else "?"
                 ln = text.count("\n", 0, text.find(row)) + 1
-                out.append("%s:%d: %s declares a detail_url that is its own "
-                           "url (%s vs %s) -- the second hop re-fetches the "
-                           "response already in hand"
+                out.append("%s:%d: %s declares a detail_url that %s "
+                           "(%s vs %s) -- %s"
                            % (os.path.relpath(path, REPO), ln, sid,
-                              url, detail))
+                              "is its own url" if same else
+                              "filters its own collection",
+                              url, detail,
+                              "the second hop re-fetches the response already "
+                              "in hand" if same else
+                              "measure one list record against its hop and "
+                              "either remove the hop or mark the row "
+                              "detail-self-hop-ok: <what it adds>"))
     return out
 
 

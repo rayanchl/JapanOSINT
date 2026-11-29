@@ -54,7 +54,7 @@ static const hp_source T[] = {
     .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
     .url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=GRANT_AGENCY:%22Wellcome%20Trust%22&format=json&pageSize=10",
     .array_path = "resultlist.result",
-    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{v}&resultType=core&format=json", .detail_key = "pmid",
+    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{v}&resultType=core&format=json", .detail_key = "pmid",   /* detail-self-hop-ok: measured 2026-11-16 on one list record: the hop adds 8 field(s) the list record lacks (docs/detail-hop-measured-2026-11-16.tsv) */
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 
