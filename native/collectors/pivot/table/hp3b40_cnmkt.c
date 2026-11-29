@@ -557,6 +557,7 @@ static const hp_source HP3B40_CNMKT[] = {
     .id_keys = "manuscriptId",
     .interval = 86400,
     .page_max = 2414,
+    .page_resume = 1,  /* owner decision 2026-11-29, an exception to "never on a recency row": 43,170 records at a fixed 20 a page cannot fit the 900 s run window, so without it the oldest ~28,000 were never read. Newest-first means a later run re-reads a few shifted records (no skip); a new record can wait up to ~3 runs */
     .page_param = "page",
     .timeout_ms = 60000,
     .title_keys = "title",
