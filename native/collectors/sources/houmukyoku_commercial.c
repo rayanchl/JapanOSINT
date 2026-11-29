@@ -98,8 +98,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     /* Gated, not failed: an unset watchlist is a configuration state, and -1
      * would log fetch_log status='error' plus a collector_anomaly every tick.
      * The genuine failures further down keep returning -1. */
-    fprintf(stderr, "[houmukyoku-commercial] gated (no HOUMUKYOKU_WATCHLIST)\n");
-    return 0;
+    return jo_needs_credential(sink, ctx->source_id, "houmukyoku-commercial",
+                                (const char *[]){ "HOUMUKYOKU_WATCHLIST", NULL },
+                                NULL, NULL);
   }
   char *wlcopy = strdup(wl);
   int n = 0, gotAny = 0;

@@ -125,11 +125,12 @@ static const hp_source T[] = {
   { .id = "us-phl-carto-311",
     .name = "Philadelphia 311 service requests",
     .collector = "us_government", .category = "government",
-    .description = "service_request_id, status, status_notes, service_name, service_code, requested_datetime, updated_datetime, expected_datetime, agency_responsible, address, zipcode, lat/lon, media_url. Verified detail lookup by service_request_id=10007982.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "government-record", .tags = "\"us\",\"government\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .description = "service_request_id, status, status_notes, service_name, service_code, requested_datetime, updated_datetime, expected_datetime, agency_responsible, address, zipcode, lat/lon, media_url. Verified detail lookup by service_request_id=10007982.",
+    .record_type = "government-record", .tags = "\"us\",\"government\",\"batch16\"", .lang = "en",
     .url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20public_cases_fc%20LIMIT%205",
     .array_path = "rows",
-    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20public_cases_fc%20WHERE%20service_request_id={v}", .detail_key = "service_request_id",
+    /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
+    .id_keys = "objectid",   /* was the fallback (FIRST_SCALAR:cartodb_id); declared so the uid no longer depends on what a merged detail body offered */
     .page_walk = 1,
     .interval = 86400, .free_tier = 1 },
 
@@ -140,7 +141,7 @@ static const hp_source T[] = {
     .record_type = "government-record", .tags = "\"us\",\"government\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
     .url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20li_permits%20LIMIT%205",
     .array_path = "rows",
-    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20violations%20WHERE%20opa_account_num=%27{v}%27%20LIMIT%20200", .detail_key = "opa_account_num",
+    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20violations%20WHERE%20opa_account_num=%27{v}%27%20LIMIT%20200", .detail_key = "opa_account_num",   /* detail-self-hop-ok: the hop reads ANOTHER table (violations) by opa_account_num; measured 2026-11-16 it was empty for the sampled parcel, an honest no-violations answer */
     .page_walk = 1,
     .interval = 86400, .free_tier = 1 },
 
@@ -151,7 +152,7 @@ static const hp_source T[] = {
     .record_type = "government-record", .tags = "\"us\",\"government\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
     .url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20opa_properties_public%20LIMIT%205",
     .array_path = "rows",
-    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20assessments%20WHERE%20parcel_number=%27{v}%27", .detail_key = "parcel_number",
+    .detail_url = "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20assessments%20WHERE%20parcel_number=%27{v}%27", .detail_key = "parcel_number",   /* detail-self-hop-ok: measured 2026-11-16 on one list record: the hop adds 1 field(s) the list record lacks (docs/detail-hop-measured-2026-11-16.tsv) */
     .page_walk = 1,
     .interval = 86400, .free_tier = 1 },
 

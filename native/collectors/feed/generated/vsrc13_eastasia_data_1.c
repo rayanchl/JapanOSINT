@@ -52,6 +52,15 @@ VJSON(eas_datagojp_recent, "eas-datagojp-recent", "DATA GO JP — most recently 
   "ja", "[\"jpn\",\"opendata\",\"national\",\"catalog\"]", 21600,
   "Newest Japanese national open data records including their file resource URLs and formats.");
 
+/* THE 14 eas-datagojp-topic-* ROWS BELOW STORED ONE RESULT UNDER 14 NAMES until
+   2026-11-16 (tools/audit_scheduled_filter.py, FILTER_IGNORED): they asked
+   www.data.go.jp, which 301s to data.e-gov.go.jp and DROPS THE QUERY STRING,
+   so `q=AED`, `q=バス` and an impossible word each answered the same first 10
+   of 18,829 datasets (200 / 66,140 bytes / 10 records, three times). Asked of
+   data.e-gov.go.jp directly the search is honoured; measured through the
+   engine the same day: aed 1,800, bus 1,439, evacuation-shelters 1,606,
+   fire-service 1,592, landslide 967, and the other nine reach the 20-page
+   ceiling at 2,000 with a truncation notice. Rule 4d on scheduled rows. */
 VJSON(eas_datagojp_topic_aed, "eas-datagojp-topic-aed", "DATA GO JP — AED defibrillator locations datasets", "データカタログサイト DATA GO JP — 「AED」関連データセット",
   "eastasia_data", "opendata",
   "https://data.e-gov.go.jp/data/api/3/action/package_search?q=AED&rows=100&sort=id%20asc",

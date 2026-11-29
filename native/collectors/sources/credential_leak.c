@@ -60,8 +60,9 @@ static int cred_run(const source_ctx *ctx, intel_sink *sink) {
     /* AUDIT NOTE (slice a3): this returned a silent 0 with no log, so the
      * source was indistinguishable from "ran and found nothing". Say it is
      * gated so it classifies as gated rather than as a mystery empty. */
-    fprintf(stderr, "[CREDENTIAL_LEAK_SEARCH] gated (no GITHUB_TOKEN)\n");
-    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "CREDENTIAL_LEAK_SEARCH", "CREDENTIAL_LEAK_SEARCH", (const char *const[]){"GITHUB_TOKEN", NULL}, NULL, NULL);                                  /* code search needs auth */
+    return jo_needs_credential(sink, ctx->source_id, "CREDENTIAL_LEAK_SEARCH",
+                                (const char *[]){ "GITHUB_TOKEN", "GITHUB_API_TOKEN", NULL },
+                                NULL, NULL);                                  /* code search needs auth */
   }
 
   /* The entity is analyst-supplied and is wrapped in a GitHub code-search

@@ -22,7 +22,6 @@
 #include <string.h>
 #include "_jp_osint.inc"
 
-
 /* Author-list joiner with NO cap (LIB-20). The arXiv, PubMed and OpenLibrary
  * emitters kept the first 20 authors in a 1,024-byte buffer and dropped the
  * rest in silence (rule 2); a consortium paper lists hundreds. The list grows

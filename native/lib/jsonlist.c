@@ -1407,6 +1407,15 @@ static const struct pager PAGERS[] = {
   { "page_size", "page",   NULL,     1 },   /* DRF                             */
   { "pageSize",  "page",   NULL,     1 },   /* ArcGIS Hub, many .NET APIs      */
   { "perPage",   "page",   NULL,     1 },   /* house style                     */
+  /* The DHS Program API's spelling, all lower case. Missing until 2026-11-14:
+   * 19 `api.dhsprogram.com/rest/dhs/data?...&perpage=100` rows (ten VJSON, nine
+   * hp `page_walk`) each read ONE page — 1,900 records of the 333,097 their
+   * own `RecordCount` declares — and every one read OK at a round 100. Found by
+   * tools/audit_distinctness.py refusing to call one page a measurement, not
+   * by any record count. The `count`/`start` lesson below, a second time: a
+   * walk that reads exactly one page of a declared size deserves one look at
+   * this table. */
+  { "perpage",   "page",   NULL,     1 },
   { "rp",        "page",   NULL,     1 },   /* flexigrid — taginfo (OSM)       */
   { "itemsPerPage", "page",NULL,     1 },   /* ERDDAP index.json               */
   { "size",      "page",   NULL,     1 },   /* Spring Data / Apollo (RESF)     */
@@ -1874,6 +1883,18 @@ int jsonlist_emit_paged(intel_sink *sink, const char *source_id,
       : "the last page came back full (or the upstream declared more than was "
         "read) and neither the response nor this URL offers a way to ask for "
         "the next page, so records may remain unread");
+    /* A 4xx THAT IS NOT 429 IS THE ENDPOINT REJECTING THE REQUEST WE BUILT,
+     * and sending that reader to core/hostgate.c is a remedy naming a knob
+     * that cannot move — which this tree already calls worse than none.
+     * Measured 2026-11-07 on NASA's PDS registry search: the walk inferred
+     * `&offset=50`, and `offset`, `start`, `page` and `from` each answer HTTP
+     * 400 "Query parameter not enumerated in Security scheme" — the endpoint
+     * publishes an allow-list of parameters and has no paging one at all.
+     * That is the ENA `limit=0` shape (rule 1: "ENA honours NO offset at all,
+     * and `{"message":"Unsupported param offset"}` is what the 400 says"), and
+     * the remedy is to read the 400's BODY and then either find the
+     * upstream's own cursor or accept one page plus this notice — never a gap.
+     * A 429 or a 5xx is still the pacing/retry case it always was. */
     cJSON_AddStringToObject(p, "remedy", failed
       ? ffix
       : truncated

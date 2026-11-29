@@ -354,24 +354,19 @@ def _has(text, markers):
 
 def wall_kind(text, status=200):
     """'CHALLENGE', 'BOT_WALL', 'RATE_LIMITED' or '' for a body the row could
-    not read, in the engine's order: on a 200 that did not parse, rate-limit
-    words first, then the bot-wall vocabulary (a challenge is reported as
-    CHALLENGE, the narrower claim); on a 401/403, only a CHALLENGE or a
-    rate-limit page is named — the engine does not read a 4xx body for the
-    wider wall words, because "captcha" and "Attention Required" are not a
-    refusal's own wording on every host."""
+    not read, in the engine's own order (lib/hpengine.c, hp_body_refusal_at):
+    rate-limit words first, then a challenge (the narrower claim, and its own
+    marker list), then the wider bot-wall vocabulary. Since the 2026-11-29
+    merge the engine runs the one word test on a refusing status as well as on
+    a 200 that did not parse, so `status` no longer narrows the vocabulary."""
     if not text:
-        return ""
-    if status in (401, 403):
-        if _has(text, CHALLENGE_MARKERS):
-            return "CHALLENGE"
-        if _has(text, RATELIMIT_MARKERS):
-            return "RATE_LIMITED"
         return ""
     if _has(text, RATELIMIT_MARKERS):
         return "RATE_LIMITED"
+    if _has(text, CHALLENGE_MARKERS):
+        return "CHALLENGE"
     if _has(text, BOTWALL_MARKERS):
-        return "CHALLENGE" if _has(text, CHALLENGE_MARKERS) else "BOT_WALL"
+        return "BOT_WALL"
     return ""
 
 
@@ -394,8 +389,8 @@ def self_test():
     check("ordinary CF 403 with challenge-platform is not a wall",
           wall_kind('<html>403 Forbidden<script src="/cdn-cgi/challenge-platform/x.js">', 403), "")
     check("a 403 challenge", wall_kind("var _cf_chl_opt = 1", 403), "CHALLENGE")
-    check("a 403 carrying 'captcha' is not named (engine reads challenge/ratelimit only)",
-          wall_kind("solve the captcha", 403), "")
+    check("a 403 carrying 'captcha' is a bot wall (the engine reads a refusing status too)",
+          wall_kind("solve the captcha", 403), "BOT_WALL")
     check("'limit=' in a body is not a rate limit", wall_kind('{"limit":100}'), "")
     # Accept / Accept-Encoding mirror the engine.
     check("json row Accept", engine_headers("https://x.example/", None, "json")["Accept"],

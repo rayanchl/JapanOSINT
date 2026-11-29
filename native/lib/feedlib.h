@@ -76,9 +76,33 @@ static inline int feed_ci_contains(const char *hay, const char *needle) {
   }
   return 0;
 }
+/* Is this body an HTML DOCUMENT? It must BEGIN with markup (after a BOM and
+ * white space) and name html in its first 2 KB — "contains <html somewhere" read
+ * a CSV cell as a page (hptest 58f). THE one definition: lib/jocore.h's
+ * jo_body_is_html and lib/hpengine.c's hp_body_is_html both delegate here,
+ * because jocore.h includes this header and not the other way round. */
+#define FEED_HTML_SNIFF 2048
+static inline int feed_body_is_html(const char *body) {
+  if (!body) return 0;
+  const unsigned char *p = (const unsigned char *)body;
+  if (p[0] == 0xEF && p[1] == 0xBB && p[2] == 0xBF) p += 3;       /* UTF-8 BOM */
+  while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n' || *p == '\f' || *p == '\v') p++;
+  if (*p != '<') return 0;
+  char head[FEED_HTML_SNIFF + 1];
+  size_t n = 0;
+  while (n < FEED_HTML_SNIFF && p[n]) { head[n] = (char)p[n]; n++; }
+  head[n] = 0;
+  return feed_ci_contains(head, "<!doctype html") || feed_ci_contains(head, "<html");
+}
 static inline int feed_status_body_is_declared_empty(long status, const char *body) {
   if (status == 204) return 1;                  /* no content, by definition */
   if (status != 404 || !body) return 0;
+  /* A PAGE is not a no-data reply (2026-11-05, from main's copy of this rule):
+   * `JO47_IT_AUSL_MO`'s feed answers 404 with 604,031 bytes of a React page
+   * whose bundled block-editor translations contain "No matching blocks", and
+   * the phrase test filed a dead feed as a healthy empty. A service's own
+   * "nothing matched" is a short message, never an HTML document. */
+  if (feed_body_is_html(body)) return 0;
   return feed_ci_contains(body, "no matching") ||
          feed_ci_contains(body, "no data available");
 }
@@ -87,7 +111,26 @@ static inline int feed_status_declared_empty(long st) {
   return st == 204 || st == FEED_ST_DECLARED_EMPTY;
 }
 
-/* GET url, return raw body (malloc'd, caller frees) or NULL. */
+/* The body of this thread's most recent feed_get_text / feed_get_text_max
+ * call WHEN THAT CALL WAS REFUSED (non-2xx), else NULL. Bounded at 64 KB,
+ * owned by the library, valid until this thread's next text fetch. It exists
+ * for one question — did the refusal say the service is in maintenance
+ * (jo_body_says_maintenance, lib/jocore.h), whose remedy is to wait — and is
+ * deliberately NOT returned as data: a refused body is never a record. */
+const char *feed_last_failed_body(void);
+
+/* TEST SEAM: record an outcome as if a fetch on this thread had met it, so a
+ * unit test can exercise a reader of the two accessors above without a server.
+ * No collector calls it. */
+void feed_test_set_last(long status, const char *failed_body);
+
+/* GET url, return raw body (malloc'd, caller frees) or NULL.
+ *
+ * Since 2026-11-16 the text path records its outcome in the SAME per-thread
+ * slot the JSON calls use, so after a NULL a caller can ask
+ * feed_last_json_status() for the HTTP status (or FEED_ST_TRANSPORT) and
+ * feed_last_failed_body() for what a non-2xx answer SAID. FEED_ST_UNPARSED is
+ * never set here: text has no parse. */
 char *feed_get_text(http_client *http, const char *url, int timeout_ms);
 
 /* feed_get_text with a response-body ceiling for this one fetch (0 = the

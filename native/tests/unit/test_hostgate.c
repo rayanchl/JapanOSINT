@@ -181,52 +181,61 @@ static void test_penalize(void) {
 /* 7. A penalty that lands while a thread is ALREADY parked is honoured: the
  * waiter's deadline was computed before the 429 arrived and used to fail open
  * inside the back-off. */
-/* The race this test must not lose to its own runner: the penalty has to land
- * BEFORE the waiter's budget runs out, or the waiter fails open on the budget
- * and the assertion reads a timing accident as a defect. A bare 30 ms nap was
- * the whole margin (100 ms budget), and a macOS runner coalescing timers
- * overslept it (CI run 656, 2026-11-14; the same test passed on main's own
- * run). So the main thread waits until the waiter is PARKED (its `waiters`
- * count, read under the lock), and the budget and penalty are wide enough that
- * only a half-second stall could still lose the race. */
-#define LATE_BUDGET_MS  500
-#define LATE_PENALTY_MS 1500
+static int g_late_started;                 /* __atomic: read by the main thread */
+static long long g_late_done_ms;
 static void *late_waiter(void *arg) {
-  struct timespec a, b;
-  clock_gettime(CLOCK_MONOTONIC, &a);
-  int got = hostgate_acquire((const char *)arg, LATE_BUDGET_MS);
-  clock_gettime(CLOCK_MONOTONIC, &b);
-  long el = (long)((b.tv_sec - a.tv_sec) * 1000 + (b.tv_nsec - a.tv_nsec) / 1000000);
+  __atomic_store_n(&g_late_started, 1, __ATOMIC_SEQ_CST);
+  int got = hostgate_acquire((const char *)arg, 300);
+  __atomic_store_n(&g_late_done_ms, mono_ms(), __ATOMIC_SEQ_CST);
   if (got) hostgate_release((const char *)arg);
-  return (void *)(intptr_t)el;
+  return NULL;
 }
 static void test_penalty_reaches_a_parked_waiter(void) {
-  reset_table();
   const char *u = "https://late.example/api";
-  assert(g_max_conc == 2);
-  assert(hostgate_acquire(u, 1000) == 1);
-  assert(hostgate_acquire(u, 1000) == 1);   /* host now at its concurrency cap */
-  pthread_t th;
-  pthread_create(&th, NULL, late_waiter, (void *)u);
-  /* wait until the waiter is parked on this host (bounded: 5 s) */
-  for (int i = 0; i < 5000; i++) {
-    pthread_mutex_lock(&g_mu);
-    hg_slot *ps = slot_lookup("late.example");   /* lookup() would re-take g_mu */
-    int parked = ps && ps->waiters > 0;
-    pthread_mutex_unlock(&g_mu);
-    if (parked) break;
-    struct timespec nap = { 0, 1000000L };
-    nanosleep(&nap, NULL);
+  /* The scenario needs the penalty to land WHILE the waiter is parked, and
+   * the waiter's budget is a real clock. Twice now a slow runner broke the
+   * setup rather than the gate: macOS started the thread late (2026-11-27),
+   * and under TSan the main thread's own nap outlasted the waiter's 100 ms
+   * budget, so the waiter had failed open before the penalty existed
+   * (2026-11-29). So: a 300 ms budget against a 1,000 ms penalty, and an
+   * attempt in which the waiter was already gone when the penalty landed is
+   * not a reading of the gate at all — it is retried, and only a setup that
+   * cannot be established in five attempts fails. */
+  int established = 0;
+  for (int attempt = 0; attempt < 5 && !established; attempt++) {
+    reset_table();
+    assert(g_max_conc == 2);
+    assert(hostgate_acquire(u, 1000) == 1);
+    assert(hostgate_acquire(u, 1000) == 1);   /* host now at its concurrency cap */
+    pthread_t th;
+    __atomic_store_n(&g_late_started, 0, __ATOMIC_SEQ_CST);
+    __atomic_store_n(&g_late_done_ms, 0, __ATOMIC_SEQ_CST);
+    pthread_create(&th, NULL, late_waiter, (void *)u);
+    struct timespec tick = { 0, 1000000L };
+    for (int i = 0; i < 5000 && !__atomic_load_n(&g_late_started, __ATOMIC_SEQ_CST); i++)
+      nanosleep(&tick, NULL);
+    assert(__atomic_load_n(&g_late_started, __ATOMIC_SEQ_CST));
+    struct timespec nap = { 0, 30 * 1000000L };
+    nanosleep(&nap, NULL);                    /* the waiter is parked, budget 300 ms */
+    int gone = __atomic_load_n(&g_late_done_ms, __ATOMIC_SEQ_CST) != 0;
+    long long penalised_at = mono_ms();
+    hostgate_penalize(u, 1000);
+    pthread_join(th, NULL);
+    long long done = __atomic_load_n(&g_late_done_ms, __ATOMIC_SEQ_CST);
+    if (gone || done - penalised_at < 5) {    /* it left before the penalty landed */
+      hostgate_release(u); hostgate_release(u);
+      continue;
+    }
+    established = 1;
+    /* It waited out the PENALTY (measured from when the penalty landed), not
+     * its own 300 ms budget, which had at most ~270 ms left by then. */
+    assert(done - penalised_at >= 900);
+    /* It failed open at the cap, and that start is stamped. */
+    hg_slot *s = lookup("late.example");
+    assert(s && mono_ms() - s->last_start_ms < 200);
+    hostgate_release(u); hostgate_release(u);
   }
-  hostgate_penalize(u, LATE_PENALTY_MS);
-  void *ret;
-  pthread_join(th, &ret);
-  /* waited the penalty, not the budget */
-  assert((long)(intptr_t)ret >= LATE_PENALTY_MS - 200);
-  /* It failed open at the cap, and that start is stamped. */
-  hg_slot *s = lookup("late.example");
-  assert(s && mono_ms() - s->last_start_ms < 200);
-  hostgate_release(u); hostgate_release(u);
+  assert(established);
 }
 
 /* 8. An override is a gap BETWEEN starts: the first request to a 30 s host

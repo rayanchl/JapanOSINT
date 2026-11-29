@@ -308,26 +308,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
-  { .id = "JO66_CKANDS_48C08A5F50", .name = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos "
-      "MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ec112e5a-e6ed-4630-9de4-1826070675f6&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource ec112e5a-e6ed-4630-9de4-1826070675f6 "
-      "(Por porte de empresa - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
-
   { .id = "JO66_CKANDS_3E600DC1BF", .name = "dadosabertos.go.gov.br - Arrecadação - 2023",
     .name_ja = "dadosabertos.go.gov.br - Arrecadação - 2023",
     .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
@@ -802,7 +782,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=680ce7ee-d711-4b6b-b2c4-462f9196ce0b&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=680ce7ee-d711-4b6b-b2c4-462f9196ce0b&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -925,25 +905,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "Minuten-Werte - August 2026 - Daten der Raddauerzählstellen) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_54152A5E01", .name = "opendata.nhsbsa.net - CONTRACT_ANNUAL_202605",
-    .name_ja = "opendata.nhsbsa.net - CONTRACT_ANNUAL_202605",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=1f4a2b42-2472-4176-8370-43496ff66f3b&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 1f4a2b42-2472-4176-8370-43496ff66f3b "
-      "(CONTRACT_ANNUAL_202605) on opendata.nhsbsa.net. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
 
   { .id = "JO66_CKANDS_59EEBCF9EF", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-grado-nuevo-ingreso-2021-22.csv",
@@ -1391,44 +1352,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 2º TRI 2022) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_19B967E8C0", .name = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - "
-      "Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a5892c1f-d8ac-4b4f-8d09-ed4dc74f4d25&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource a5892c1f-d8ac-4b4f-8d09-ed4dc74f4d25 "
-      "(Por porte de empresa PF e PJ - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_B7022A19BA", .name = "dadosabertos.go.gov.br - Arrecadação - 2022",
-    .name_ja = "dadosabertos.go.gov.br - Arrecadação - 2022",
-    .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.go.gov.br/api/3/action/datastore_search?resource_id=01b46f40-de95-4fec-91ea-575106c8704a&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 01b46f40-de95-4fec-91ea-575106c8704a "
-      "(Arrecadação - 2022) on dadosabertos.go.gov.br. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_AE2C4B26EA", .name = "data.bodik.jp - tochigi_RiverPref",
     .name_ja = "data.bodik.jp - tochigi_RiverPref",
@@ -1942,7 +1865,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=806596d0-11a5-4681-8441-1b9e2c73b103&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=806596d0-11a5-4681-8441-1b9e2c73b103&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -2065,25 +1988,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .description = "CKAN datastore resource fca3b7df-873c-4aa6-85e0-c2491a9a458b "
       "(Tageswerte und Wetter - August 2026 - Daten der "
       "Raddauerzählstellen München) on opendata.muenchen.de. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_85AB7ED33C", .name = "opendata.nhsbsa.net - CONTRACT_ANNUAL_202606",
-    .name_ja = "opendata.nhsbsa.net - CONTRACT_ANNUAL_202606",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=142ec434-fdc0-4168-805e-9728c9c20c6b&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 142ec434-fdc0-4168-805e-9728c9c20c6b "
-      "(CONTRACT_ANNUAL_202606) on opendata.nhsbsa.net. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -2548,43 +2452,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 2º TRI 2022) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_097F390BFF", .name = "dadosabertos.bndes.gov.br - Por UF - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por UF - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8705f6c0-5c33-4fce-99c6-c364991232e0&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 8705f6c0-5c33-4fce-99c6-c364991232e0 "
-      "(Por UF - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_363F574EE1", .name = "dadosabertos.go.gov.br - Arrecadação - 2020",
-    .name_ja = "dadosabertos.go.gov.br - Arrecadação - 2020",
-    .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.go.gov.br/api/3/action/datastore_search?resource_id=8988d022-fb72-43b4-98d7-923776ed9230&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 8988d022-fb72-43b4-98d7-923776ed9230 "
-      "(Arrecadação - 2020) on dadosabertos.go.gov.br. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_15D9CBC130", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2020",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2020",
@@ -3119,7 +2986,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=1cf96b7e-b0fd-486e-9c0d-080e1a3d9bad&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=1cf96b7e-b0fd-486e-9c0d-080e1a3d9bad&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -3242,25 +3109,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "Minuten-Werte - September 2026 - Daten der Raddauerzählstellen) "
       "on opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_830E1A55E3", .name = "opendata.nhsbsa.net - CONTRACT_ANNUAL_202607",
-    .name_ja = "opendata.nhsbsa.net - CONTRACT_ANNUAL_202607",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=5f096cd0-e551-4087-ac72-f12cbe607f37&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 5f096cd0-e551-4087-ac72-f12cbe607f37 "
-      "(CONTRACT_ANNUAL_202607) on opendata.nhsbsa.net. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
 
   { .id = "JO66_CKANDS_6D726816D7", .name = "opendata.ugr.es - estudiantes-matriculados-en-master-2016-17.csv",
     .name_ja = "opendata.ugr.es - estudiantes-matriculados-en-master-2016-17.csv",
@@ -3720,25 +3568,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2022) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_C5E6707C3A", .name = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=1252d785-f4fe-43f7-abb6-2987d1e1db4d&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 1252d785-f4fe-43f7-abb6-2987d1e1db4d "
-      "(Por setor CNAE - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_BE7B95FB80", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2019",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2019",
@@ -4297,7 +4126,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=b0efe01b-56b2-45ff-a086-28cb2aca49bc&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=b0efe01b-56b2-45ff-a086-28cb2aca49bc&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -4440,24 +4269,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "Raddauerzählstellen München) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_A4E063454C", .name = "opendata.nhsbsa.net - UOA_CONTRACTOR_202404",
-    .name_ja = "opendata.nhsbsa.net - UOA_CONTRACTOR_202404",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=213bed05-bebc-415f-8f9a-3ef8a547950c&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 213bed05-bebc-415f-8f9a-3ef8a547950c "
-      "(UOA_CONTRACTOR_202404) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_4FE0C9A68F", .name = "opendata.ugr.es - estudiantes-matriculados-en-master-2017-18.csv",
     .name_ja = "opendata.ugr.es - estudiantes-matriculados-en-master-2017-18.csv",
@@ -4916,26 +4727,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2022) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_26B440EC49", .name = "dadosabertos.bndes.gov.br - Por subsetor CNAE agrupado - "
-      "Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por subsetor CNAE agrupado - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=b3cfc7e7-faa7-4b45-80ef-ccdcb7633225&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource b3cfc7e7-faa7-4b45-80ef-ccdcb7633225 "
-      "(Por subsetor CNAE agrupado - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_CE13B2E4CD", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2018",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2018",
@@ -5492,7 +5283,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=25afc4eb-6116-4426-8420-f94b5b4f471c&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=25afc4eb-6116-4426-8420-f94b5b4f471c&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -5632,24 +5423,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Hallensportprogramm 2026 - 2027) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_495C0F81E6", .name = "opendata.nhsbsa.net - UOA_CONTRACTOR_202604",
-    .name_ja = "opendata.nhsbsa.net - UOA_CONTRACTOR_202604",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=40b505d0-a1b7-49a9-840a-e19fb4004b70&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 40b505d0-a1b7-49a9-840a-e19fb4004b70 "
-      "(UOA_CONTRACTOR_202604) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_492F0CC938", .name = "opendata.ugr.es - estudiantes-matriculados-en-master-2018-19.csv",
     .name_ja = "opendata.ugr.es - estudiantes-matriculados-en-master-2018-19.csv",
@@ -6108,25 +5881,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 4º TRI 2021) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_BE78C719D3", .name = "dadosabertos.bndes.gov.br - Por setor BNDES - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por setor BNDES - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a64e8d8d-b2cb-4d43-8185-be9703314218&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource a64e8d8d-b2cb-4d43-8185-be9703314218 "
-      "(Por setor BNDES - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_CF171C408C", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2017",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2017",
@@ -6677,7 +6431,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=92091235-84bb-4075-b442-e12c2b3b6eef&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=92091235-84bb-4075-b442-e12c2b3b6eef&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -6818,25 +6572,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "wiss-namen,_id",
     .description = "CKAN datastore resource 0adf9f64-a12f-43af-a456-b133a3150ffb "
       "(Veränderungen im Tierbestand 2025) on opendata.muenchen.de. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_0A3555A9B0", .name = "opendata.nhsbsa.net - UOA_CONTRACTOR_202605_FINAL",
-    .name_ja = "opendata.nhsbsa.net - UOA_CONTRACTOR_202605_FINAL",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=53bfc0d1-66b6-42ec-8785-cfb3c95cee15&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 53bfc0d1-66b6-42ec-8785-cfb3c95cee15 "
-      "(UOA_CONTRACTOR_202605_FINAL) on opendata.nhsbsa.net. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -7298,26 +7033,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 4º TRI 2021) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_C17F37F580", .name = "dadosabertos.bndes.gov.br - Por subsetor BNDES - Desembolsos "
-      "MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por subsetor BNDES - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=286f5c31-47e2-4f3d-8100-a577e90e30f8&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 286f5c31-47e2-4f3d-8100-a577e90e30f8 "
-      "(Por subsetor BNDES - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_BF2EA4CC2F", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2016",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2016",
@@ -7835,7 +7550,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=457cb21e-13d2-4020-8205-0aff100baced&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=457cb21e-13d2-4020-8205-0aff100baced&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -7979,24 +7694,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Tierbestand Wirbellose 2025) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_F346D6FB31", .name = "opendata.nhsbsa.net - UOA_CONTRACTOR_202606",
-    .name_ja = "opendata.nhsbsa.net - UOA_CONTRACTOR_202606",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=dfebda8b-fcf9-455f-9d10-97a2ace9bdbc&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource dfebda8b-fcf9-455f-9d10-97a2ace9bdbc "
-      "(UOA_CONTRACTOR_202606) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_A5C5BFA222", .name = "opendata.ugr.es - estudiantes-matriculados-en-master-2020-21.csv",
     .name_ja = "opendata.ugr.es - estudiantes-matriculados-en-master-2020-21.csv",
@@ -8456,26 +8153,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 3º TRI 2021) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_828BDC8028", .name = "dadosabertos.bndes.gov.br - Por instituição financeira "
-      "credenciada - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por instituição financeira credenciada - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=560c3c9c-5442-4c1e-8f08-be57b3610e97&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 560c3c9c-5442-4c1e-8f08-be57b3610e97 "
-      "(Por instituição financeira credenciada - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_F8888102BF", .name = "dadosabertos.go.gov.br - Arrecadação - 2015",
     .name_ja = "dadosabertos.go.gov.br - Arrecadação - 2015",
@@ -9032,7 +8709,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=fd3f3c8f-af43-4b9a-8e7f-530e47688475&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=fd3f3c8f-af43-4b9a-8e7f-530e47688475&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -9174,24 +8851,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Tierbestand Fischarten 2025) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_B6254F3D22", .name = "opendata.nhsbsa.net - UOA_CONTRACTOR_202607",
-    .name_ja = "opendata.nhsbsa.net - UOA_CONTRACTOR_202607",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=631abe8d-7675-431b-8a5c-2a782b4c577c&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 631abe8d-7675-431b-8a5c-2a782b4c577c "
-      "(UOA_CONTRACTOR_202607) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_0A2465AFD2", .name = "opendata.ugr.es - estudiantes-matriculados-en-master-2021-22.csv",
     .name_ja = "opendata.ugr.es - estudiantes-matriculados-en-master-2021-22.csv",
@@ -9633,26 +9292,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 3º TRI 2021) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_238DA5ECC6", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação do "
-      "produto EXIM - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação do produto EXIM - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=59f65cc8-cb35-4e82-9489-efb972f52824&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 59f65cc8-cb35-4e82-9489-efb972f52824 "
-      "(Por financiamento exportação do produto EXIM - Desembolsos "
-      "MPME) on dadosabertos.bndes.gov.br. datastore_search API, offset "
-      "paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_4F1A6548C6", .name = "data.bodik.jp - オープンデータ一覧（CSV版）",
     .name_ja = "data.bodik.jp - オープンデータ一覧（CSV版）",
@@ -10174,7 +9813,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=a6cc8f03-85bb-48b3-b262-497975dad928&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=a6cc8f03-85bb-48b3-b262-497975dad928&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -10316,24 +9955,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Veränderungen im Tierbestand 2024) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_100A16854C", .name = "opendata.nhsbsa.net - UDA_CONTRACTOR_202404",
-    .name_ja = "opendata.nhsbsa.net - UDA_CONTRACTOR_202404",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=828c0dc7-1eb1-4017-8be9-c9dfc581c901&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 828c0dc7-1eb1-4017-8be9-c9dfc581c901 "
-      "(UDA_CONTRACTOR_202404) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_9506A05C2D", .name = "opendata.ugr.es - estudiantes-matriculados-en-master-2022-23.csv",
     .name_ja = "opendata.ugr.es - estudiantes-matriculados-en-master-2022-23.csv",
@@ -10795,26 +10416,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2021) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_6235EC7FC3", .name = "dadosabertos.bndes.gov.br - Por porte de empresa (em dólar) - "
-      "Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa (em dólar) - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=846bac4f-5e39-40e6-b8cd-64c5fefde4c1&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 846bac4f-5e39-40e6-b8cd-64c5fefde4c1 "
-      "(Por porte de empresa (em dólar) - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_A0926957B9", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2013",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2013",
@@ -11352,7 +10953,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d25c85f6-02e5-4618-ba1c-5c2f22c86565&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d25c85f6-02e5-4618-ba1c-5c2f22c86565&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -11493,24 +11094,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Tierbestand Wirbellose 2024) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_60DE8BF9D9", .name = "opendata.nhsbsa.net - UDA_CONTRACTOR_202604",
-    .name_ja = "opendata.nhsbsa.net - UDA_CONTRACTOR_202604",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=84c6efd6-fc03-4526-9542-a3696be3cde0&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 84c6efd6-fc03-4526-9542-a3696be3cde0 "
-      "(UDA_CONTRACTOR_202604) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_3238F00C9C", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2016-17.csv",
@@ -11954,26 +11537,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2021) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_D959DB1526", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e "
-      "produto (em dólar) - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e produto (em dólar) - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=05585dde-548f-4dc1-835f-3a42234f6347&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 05585dde-548f-4dc1-835f-3a42234f6347 "
-      "(Por forma de apoio (diretas) e produto (em dólar) - Desembolsos "
-      "MPME) on dadosabertos.bndes.gov.br. datastore_search API, offset "
-      "paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_EC2BAB68A0", .name = "data.boston.gov - 311 SERVICE REQUESTS - 2012",
     .name_ja = "data.boston.gov - 311 SERVICE REQUESTS - 2012",
@@ -12530,7 +12093,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d81dae54-0200-4171-b836-ca0859f4e66a&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d81dae54-0200-4171-b836-ca0859f4e66a&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -12670,24 +12233,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Tierbestand Fischarten 2024) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_72A4888BF9", .name = "opendata.nhsbsa.net - UDA_CONTRACTOR_202605",
-    .name_ja = "opendata.nhsbsa.net - UDA_CONTRACTOR_202605",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=354c2bbb-b8db-4df5-90d9-998ffd3efceb&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 354c2bbb-b8db-4df5-90d9-998ffd3efceb "
-      "(UDA_CONTRACTOR_202605) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_39F74F9102", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2017-18.csv",
@@ -13111,26 +12656,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 4º TRI 2020) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_014E539DD6", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e "
-      "produto (em dólar) - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e produto (em dólar) - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=08724e67-3686-43cd-852d-f3b16987abcc&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 08724e67-3686-43cd-852d-f3b16987abcc "
-      "(Por forma de apoio (indiretas) e produto (em dólar) - "
-      "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_3C97719119", .name = "data.bodik.jp - オープンデータ一覧（csv）",
     .name_ja = "data.bodik.jp - オープンデータ一覧（csv）",
@@ -13670,7 +13195,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=e2085f0d-88f6-4ea2-8cb0-4396d8a59d07&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=e2085f0d-88f6-4ea2-8cb0-4396d8a59d07&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -13811,24 +13336,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Veränderungen im Tierbestand 2023) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_53A086936A", .name = "opendata.nhsbsa.net - UDA_CONTRACTOR_202606",
-    .name_ja = "opendata.nhsbsa.net - UDA_CONTRACTOR_202606",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=7fdf3897-166d-4231-8905-1c4094aae238&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 7fdf3897-166d-4231-8905-1c4094aae238 "
-      "(UDA_CONTRACTOR_202606) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_9B2C5E66A3", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2018-19.csv",
@@ -14271,26 +13778,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 4º TRI 2020) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_84CF14C735", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação do "
-      "produto EXIM (em dólar) - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação do produto EXIM (em dólar) - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=339360e4-8755-4a76-946e-b3c2069099fa&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 339360e4-8755-4a76-946e-b3c2069099fa "
-      "(Por financiamento exportação do produto EXIM (em dólar) - "
-      "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_F0525C3AE1", .name = "dadosabertos.go.gov.br - Arrecadação - 2010",
     .name_ja = "dadosabertos.go.gov.br - Arrecadação - 2010",
@@ -14843,7 +14330,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=12f1e2ae-e358-4999-a912-943923358676&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=12f1e2ae-e358-4999-a912-943923358676&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -14988,24 +14475,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Tierbestand Wirbellose 2023) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_E4AC5177AE", .name = "opendata.nhsbsa.net - UDA_CONTRACTOR_202607",
-    .name_ja = "opendata.nhsbsa.net - UDA_CONTRACTOR_202607",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=3691af09-5827-4f38-a079-5461be276238&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "COMMISSIONER_NAME,PROVIDER_NAME,_id",
-    .description = "CKAN datastore resource 3691af09-5827-4f38-a079-5461be276238 "
-      "(UDA_CONTRACTOR_202607) on opendata.nhsbsa.net. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_6C61F08216", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2019-20.csv",
@@ -15485,27 +14954,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource b9c5aabf-bfe8-4933-95df-c880ff927dc0 "
       "(Dados do SP156 - 3º TRI 2020) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_CE55E449ED", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação por "
-      "setor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação por setor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=779b336e-2ee9-4515-881c-17107bd925b5&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 779b336e-2ee9-4515-881c-17107bd925b5 "
-      "(Por financiamento exportação por setor CNAE do produto EXIM (em "
-      "dólar) - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -16026,7 +15474,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=b85fbe83-25cc-48b0-8b04-b805bb582271&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=b85fbe83-25cc-48b0-8b04-b805bb582271&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -16172,24 +15620,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Tierbestand Fischarten 2023) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_8525A7E44E", .name = "opendata.nhsbsa.net - EPD_202104",
-    .name_ja = "opendata.nhsbsa.net - EPD_202104",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=928409f4-4a34-4bec-93c9-61380173df58&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 928409f4-4a34-4bec-93c9-61380173df58 "
-      "(EPD_202104) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_0D2C06D0FC", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2020-21.csv",
@@ -16667,27 +16097,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 03bd7d5e-604f-4390-a723-80dd7f67fe5a "
       "(Dados do SP156 - 3º TRI 2020) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_D278BDD250", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação por "
-      "subsetor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação por subsetor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=391e8f85-76da-405e-b203-8808a57c9713&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 391e8f85-76da-405e-b203-8808a57c9713 "
-      "(Por financiamento exportação por subsetor CNAE do produto EXIM "
-      "(em dólar) - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -17246,7 +16655,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d8bd2d2b-b4ab-42af-ad4c-25eada86cbe9&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d8bd2d2b-b4ab-42af-ad4c-25eada86cbe9&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -17388,24 +16797,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Daten Tierpark Hellabrunn) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_29135F855D", .name = "opendata.nhsbsa.net - EPD_202105",
-    .name_ja = "opendata.nhsbsa.net - EPD_202105",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=3a608346-73ff-4b58-aec2-935fb9f765e6&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 3a608346-73ff-4b58-aec2-935fb9f765e6 "
-      "(EPD_202105) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_0C272F91AA", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2021-22.csv",
@@ -17883,27 +17274,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 75356e9d-585d-4aa6-ac6c-b6245624623b "
       "(Dados do SP156 - 2º TRI 2020) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_06B5E44922", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
-      "forma de apoio (diretas) e produto - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por forma de apoio (diretas) e produto - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=521b9df4-c0de-459d-9314-8fb62b57d453&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 521b9df4-c0de-459d-9314-8fb62b57d453 "
-      "(Por quantidade de operações por forma de apoio (diretas) e "
-      "produto - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -18436,7 +17806,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d6f0b796-115a-49f4-88ae-07138204a837&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d6f0b796-115a-49f4-88ae-07138204a837&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -18596,24 +17966,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Oktoberfest 1985 - 2025) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_BCF1B52A6E", .name = "opendata.nhsbsa.net - EPD_202106",
-    .name_ja = "opendata.nhsbsa.net - EPD_202106",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=24291a1c-f47a-40fc-a4df-1d062b21adfb&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 24291a1c-f47a-40fc-a4df-1d062b21adfb "
-      "(EPD_202106) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_4906E704C6", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-por-paises-2022-23.csv",
@@ -19093,27 +18445,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 52d2cd9f-e8a1-4143-a1c6-1e71204db810 "
       "(Dados do SP156 - 2º TRI 2020) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_138D8A8356", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
-      "forma de apoio (indiretas) e produto - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por forma de apoio (indiretas) e produto - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0a64542b-46e6-4c4b-b32e-5fedad44caed&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 0a64542b-46e6-4c4b-b32e-5fedad44caed "
-      "(Por quantidade de operações por forma de apoio (indiretas) e "
-      "produto - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -19666,7 +18997,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=060145ef-5371-4080-9be3-8fb620877de8&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=060145ef-5371-4080-9be3-8fb620877de8&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -19827,24 +19158,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Oktoberfest Bierkonsum 1985 - 2025) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_B1DDB166C8", .name = "opendata.nhsbsa.net - EPD_202107",
-    .name_ja = "opendata.nhsbsa.net - EPD_202107",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=a3644305-ac6a-4aa9-a4b0-ffd8f4a788fe&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource a3644305-ac6a-4aa9-a4b0-ffd8f4a788fe "
-      "(EPD_202107) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_59D2FB2995", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2016-17.csv",
@@ -20303,26 +19616,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2020) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_C6F2EE20C6", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
-      "porte - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por porte - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a7b375cc-9a7a-420a-9143-d911cbf1e7b8&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource a7b375cc-9a7a-420a-9143-d911cbf1e7b8 "
-      "(Por quantidade de operações por porte - Desembolsos MPME) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_00CB36DCE5", .name = "data.boston.gov - Building and Property Violations",
     .name_ja = "data.boston.gov - Building and Property Violations",
@@ -20875,7 +20168,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=af2d441e-ec19-4c40-8d99-5fafef749c28&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=af2d441e-ec19-4c40-8d99-5fafef749c28&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -21039,24 +20332,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Oktoberfest Bierpreise 1985 - 2025) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_567A341D1A", .name = "opendata.nhsbsa.net - EPD_202108",
-    .name_ja = "opendata.nhsbsa.net - EPD_202108",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=7c6ce8dc-0b10-4a22-a54d-06476b0db1b3&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 7c6ce8dc-0b10-4a22-a54d-06476b0db1b3 "
-      "(EPD_202108) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_694D72BC37", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2017-18.csv",
@@ -21513,26 +20788,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2020) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_D257B92455", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
-      "instituição financeira - Desembolsos MPME",
-    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por instituição financeira - Desembolsos MPME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=1e196e7e-b046-40ce-8898-824c3c807dc7&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 1e196e7e-b046-40ce-8898-824c3c807dc7 "
-      "(Por quantidade de operações por instituição financeira - "
-      "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_56BCF327D0", .name = "data.boston.gov - CityScore Full Metric List",
     .name_ja = "data.boston.gov - CityScore Full Metric List",
@@ -22088,7 +21343,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=fe9a4b5e-f0f0-419d-8da3-c7ab26ad4442&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=fe9a4b5e-f0f0-419d-8da3-c7ab26ad4442&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -22253,24 +21508,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Oktoberfest Besucherinnen und Besucher 1985 - 2025) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_44C1E2C8E8", .name = "opendata.nhsbsa.net - EPD_202109",
-    .name_ja = "opendata.nhsbsa.net - EPD_202109",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=b98f8fe1-43ee-44ee-817d-f45ba3d179b8&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource b98f8fe1-43ee-44ee-817d-f45ba3d179b8 "
-      "(EPD_202109) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_2F70170989", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2018-19.csv",
@@ -22746,25 +21983,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 0444ac8b-c47d-4799-9b29-69a8906419db "
       "(Dados do SP156 - 4º TRI 2019) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_DE49CD568E", .name = "dadosabertos.bndes.gov.br - Desembolsos Mensais",
-    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos Mensais",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=179950b8-b504-4cc7-b0db-9c9eed99e9ba&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 179950b8-b504-4cc7-b0db-9c9eed99e9ba "
-      "(Desembolsos Mensais) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -23344,7 +22562,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=e37128b8-c7f7-4a89-875e-908c817c56b6&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=e37128b8-c7f7-4a89-875e-908c817c56b6&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -23508,24 +22726,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Oktoberfest Bierpreise in den Festzelten 2000 - 2025) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_4DF9867CBE", .name = "opendata.nhsbsa.net - EPD_202110",
-    .name_ja = "opendata.nhsbsa.net - EPD_202110",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=ab642d37-f136-4c85-9708-9ed0486523bf&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource ab642d37-f136-4c85-9708-9ed0486523bf "
-      "(EPD_202110) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_B639AA989C", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2019-20.csv",
@@ -23999,25 +23199,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 5831d275-4bae-4525-898b-6de5aaf9e2bf "
       "(Dados do SP156 - 4º TRI 2019) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_D23ED7B46F", .name = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
-    .name_ja = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=94ca01fe-7554-49a2-9200-e9625a304b88&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 94ca01fe-7554-49a2-9200-e9625a304b88 "
-      "(Mapeamento de BNDES para CNAE) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -24554,7 +23735,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=ff8970a6-e976-470d-ae4c-78a4f2bcb561&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=ff8970a6-e976-470d-ae4c-78a4f2bcb561&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -24719,24 +23900,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Oktoberfest Speisen und Getränkepreise in den Festzelten 2018 - "
       "2025) on opendata.muenchen.de. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_EFBC20AD6C", .name = "opendata.nhsbsa.net - EPD_202111",
-    .name_ja = "opendata.nhsbsa.net - EPD_202111",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=1ec38b44-395f-40ac-a8a9-81e661ef0a84&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 1ec38b44-395f-40ac-a8a9-81e661ef0a84 "
-      "(EPD_202111) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_DACD736648", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2020-21.csv",
@@ -25192,25 +24355,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource d5632822-913a-4fac-bf53-fe7c123b70c4 "
       "(Dados do SP156 - 3º TRI 2019) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_16C1A68353", .name = "dadosabertos.bndes.gov.br - Desembolsos FINAME Mensal",
-    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos FINAME Mensal",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8871a48f-e4b0-470f-80ea-9cee901b0dc3&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 8871a48f-e4b0-470f-80ea-9cee901b0dc3 "
-      "(Desembolsos FINAME Mensal) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -25745,7 +24889,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=5c9d90ee-5d63-4246-b3bd-7c1d50dab104&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=5c9d90ee-5d63-4246-b3bd-7c1d50dab104&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -25910,24 +25054,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Bestattungen und Beisetzungen städtische Friedhöfe München) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_A7B8D338BD", .name = "opendata.nhsbsa.net - EPD_202112",
-    .name_ja = "opendata.nhsbsa.net - EPD_202112",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=5f30033f-ecfa-4b78-a0df-5bba0aa59954&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 5f30033f-ecfa-4b78-a0df-5bba0aa59954 "
-      "(EPD_202112) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_8426781ACC", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2021-22.csv",
@@ -26385,25 +25511,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 4c93fbb6-0940-432b-a85f-e3d1e7ec8654 "
       "(Dados do SP156 - 3º TRI 2019) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_FA79D47CA2", .name = "dadosabertos.bndes.gov.br - Desembolsos FINAME Anual",
-    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos FINAME Anual",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=655881d5-752f-4962-9f45-34bac1c49b7a&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 655881d5-752f-4962-9f45-34bac1c49b7a "
-      "(Desembolsos FINAME Anual) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -26941,7 +26048,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=c3ef4e9f-8d28-4dcc-8ef3-26abfe20c02e&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=c3ef4e9f-8d28-4dcc-8ef3-26abfe20c02e&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -27103,24 +26210,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Liste städtische Friedhöfe München) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_E5DF7F7E6D", .name = "opendata.nhsbsa.net - EPD_202201",
-    .name_ja = "opendata.nhsbsa.net - EPD_202201",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=daf7515b-1176-4fb7-be02-1422819e6683&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource daf7515b-1176-4fb7-be02-1422819e6683 "
-      "(EPD_202201) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_30B9AA75B9", .name = "opendata.ugr.es - "
       "estudiantes-matriculados-en-master-nuevo-ingreso-2022-23.csv",
@@ -27577,25 +26666,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource ca0c51f6-3a48-478e-817e-b5a396474923 "
       "(Dados do SP156 - 2º TRI 2019) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_90379B0763", .name = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
-    .name_ja = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=25b2a60a-fe4d-4361-85e9-3e2ca015e586&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 25b2a60a-fe4d-4361-85e9-3e2ca015e586 "
-      "(Mapeamento de BNDES para CNAE) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -28131,7 +27201,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7721d5e4-1702-4f0d-bbc9-17fa7d432cf6&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7721d5e4-1702-4f0d-bbc9-17fa7d432cf6&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -28295,24 +27365,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Geburten in der München Klinik gGmbH) on opendata.muenchen.de. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_A68C0128D7", .name = "opendata.nhsbsa.net - EPD_202202",
-    .name_ja = "opendata.nhsbsa.net - EPD_202202",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=bbc61860-e866-45aa-b3d5-fc263d7bbe36&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource bbc61860-e866-45aa-b3d5-fc263d7bbe36 "
-      "(EPD_202202) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_85FC3DC410", .name = "opendata.ugr.es - rendimiento-academico-en-master-2016-17.csv",
     .name_ja = "opendata.ugr.es - rendimiento-academico-en-master-2016-17.csv",
@@ -28789,46 +27841,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 2° TRI 2019) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_91DDC01D50", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e "
-      "produto - Desembolsos",
-    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e produto - Desembolsos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=e02b946c-823c-4bb8-976f-45e6b0eb09e5&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource e02b946c-823c-4bb8-976f-45e6b0eb09e5 "
-      "(Por forma de apoio (diretas) e produto - Desembolsos) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_003A5C3E2D", .name = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - "
-      "Abril/2026",
-    .name_ja = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - Abril/2026",
-    .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.go.gov.br/api/3/action/datastore_search?resource_id=c6bdecf2-1146-4987-abc0-56fbb89df26f&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource c6bdecf2-1146-4987-abc0-56fbb89df26f "
-      "(Beneficiários dos Pagamentos - Abril/2026) on "
-      "dadosabertos.go.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_CA8FFA0DD3", .name = "data.boston.gov - CSV",
     .name_ja = "data.boston.gov - CSV",
@@ -29346,7 +28358,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=787ba586-809f-4065-9f91-a73e1ef922f2&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=787ba586-809f-4065-9f91-a73e1ef922f2&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -29511,24 +28523,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Schulen und Schüler*innenzahlen Schuljahr 2025/26) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_9DA85B3A96", .name = "opendata.nhsbsa.net - EPD_202203",
-    .name_ja = "opendata.nhsbsa.net - EPD_202203",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=fc65d1c3-e6c1-432c-8809-ac4540a962fd&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource fc65d1c3-e6c1-432c-8809-ac4540a962fd "
-      "(EPD_202203) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_52B9561D34", .name = "opendata.ugr.es - rendimiento-academico-en-master-2017-18.csv",
     .name_ja = "opendata.ugr.es - rendimiento-academico-en-master-2017-18.csv",
@@ -30004,46 +28998,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2019) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_D04AD5EDEC", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e "
-      "produto - Desembolsos",
-    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e produto - Desembolsos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=38499374-b4b0-4422-a846-c11f3f6e3d24&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 38499374-b4b0-4422-a846-c11f3f6e3d24 "
-      "(Por forma de apoio (indiretas) e produto - Desembolsos) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_2EC894B2A5", .name = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - "
-      "Março/2026",
-    .name_ja = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - Março/2026",
-    .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.go.gov.br/api/3/action/datastore_search?resource_id=8becde1e-d440-4567-946e-39b9cada705d&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 8becde1e-d440-4567-946e-39b9cada705d "
-      "(Beneficiários dos Pagamentos - Março/2026) on "
-      "dadosabertos.go.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_9BBB88BCF7", .name = "data.boston.gov - CSV",
     .name_ja = "data.boston.gov - CSV",
@@ -30543,7 +29497,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=3e5ff383-7ae1-4adb-84ee-3850955efe50&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=3e5ff383-7ae1-4adb-84ee-3850955efe50&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -30707,24 +29661,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Schulen und Schüler*innenzahlen Schuljahr 2024/25) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_2711696154", .name = "opendata.nhsbsa.net - EPD_202204",
-    .name_ja = "opendata.nhsbsa.net - EPD_202204",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=af8dd944-fb82-42c1-a955-646c8866b939&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,STP_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource af8dd944-fb82-42c1-a955-646c8866b939 "
-      "(EPD_202204) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_35694C085A", .name = "opendata.ugr.es - rendimiento-academico-en-master-2018-19.csv",
     .name_ja = "opendata.ugr.es - rendimiento-academico-en-master-2018-19.csv",
@@ -31204,25 +30140,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 1º TRI 2019) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_2AE85A7AE4", .name = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos",
-    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=849cf14d-2dde-442d-9c67-3293b1833960&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 849cf14d-2dde-442d-9c67-3293b1833960 "
-      "(Por porte de empresa - Desembolsos) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_4A2E5B596F", .name = "data.boston.gov - BPRD Accessible Park Details Augmented",
     .name_ja = "data.boston.gov - BPRD Accessible Park Details Augmented",
@@ -31747,7 +30664,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=62cdd9eb-5966-4d2d-8dd4-7b525f2fcb4b&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=62cdd9eb-5966-4d2d-8dd4-7b525f2fcb4b&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -31909,24 +30826,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Schulen und Schüler*innenzahlen Schuljahr 2023/24) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_1068F2B9AE", .name = "opendata.nhsbsa.net - EPD_202205",
-    .name_ja = "opendata.nhsbsa.net - EPD_202205",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=66e90e83-8a73-4a44-9ba7-68f15e2da690&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,ICB_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 66e90e83-8a73-4a44-9ba7-68f15e2da690 "
-      "(EPD_202205) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_3853471142", .name = "opendata.ugr.es - rendimiento-academico-en-master-2019-20.csv",
     .name_ja = "opendata.ugr.es - rendimiento-academico-en-master-2019-20.csv",
@@ -32405,46 +31304,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Dados do SP156 - 4º TRI 2018) on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
-
-  { .id = "JO66_CKANDS_5C8C1171E6", .name = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - "
-      "Desembolsos",
-    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - Desembolsos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=97de8ebd-c6fc-4566-ac36-75c82179f1c9&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 97de8ebd-c6fc-4566-ac36-75c82179f1c9 "
-      "(Por porte de empresa PF e PJ - Desembolsos) on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_45D748FA87", .name = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - "
-      "Janeiro/2026",
-    .name_ja = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - Janeiro/2026",
-    .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.go.gov.br/api/3/action/datastore_search?resource_id=2b742fc4-b4a0-4064-8e94-0107a321579b&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 2b742fc4-b4a0-4064-8e94-0107a321579b "
-      "(Beneficiários dos Pagamentos - Janeiro/2026) on "
-      "dadosabertos.go.gov.br. datastore_search API, offset paging, "
-      "deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_011EAA738A", .name = "data.boston.gov - CSV",
     .name_ja = "data.boston.gov - CSV",
@@ -32962,7 +31821,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=abca46e1-5394-4ccc-aa88-316fbdbf32f9&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=abca46e1-5394-4ccc-aa88-316fbdbf32f9&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -33125,24 +31984,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Schulen und Schüler*innenzahlen Schuljahr 2022/23) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_ADD0AC9454", .name = "opendata.nhsbsa.net - EPD_202206",
-    .name_ja = "opendata.nhsbsa.net - EPD_202206",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=fbed03dd-df68-46dc-a283-8e5beda931a3&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,ICB_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource fbed03dd-df68-46dc-a283-8e5beda931a3 "
-      "(EPD_202206) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_1510E07B58", .name = "opendata.ugr.es - rendimiento-academico-en-master-2020-21.csv",
     .name_ja = "opendata.ugr.es - rendimiento-academico-en-master-2020-21.csv",
@@ -33620,25 +32461,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource 78ebb881-83b9-43c1-8e44-4b5cce0733b8 "
       "(Dados do SP156 - 4º TRI 2018) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_5A893C451F", .name = "dadosabertos.bndes.gov.br - Por UF - Desembolsos",
-    .name_ja = "dadosabertos.bndes.gov.br - Por UF - Desembolsos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=51094971-4f4f-4c43-9912-3b2f1c9c60ed&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 51094971-4f4f-4c43-9912-3b2f1c9c60ed "
-      "(Por UF - Desembolsos) on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 
@@ -34177,7 +32999,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=940ae518-0b12-4e18-a907-f26ba1d50c4c&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=940ae518-0b12-4e18-a907-f26ba1d50c4c&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -34340,24 +33162,6 @@ static const hp_source HP3B66_CKANDS[] = {
       "(Schulen und Schüler*innenzahlen Schuljahr 2021/22) on "
       "opendata.muenchen.de. datastore_search API, offset paging, "
       "deepest pass (to 400/portal)." },
-
-  { .id = "JO66_CKANDS_DB8A700F8E", .name = "opendata.nhsbsa.net - EPD_202207",
-    .name_ja = "opendata.nhsbsa.net - EPD_202207",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=1ebdc71d-6285-4a89-abaf-ffaa406671bd&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "REGIONAL_OFFICE_NAME,ICB_NAME,PCO_NAME,_id",
-    .description = "CKAN datastore resource 1ebdc71d-6285-4a89-abaf-ffaa406671bd "
-      "(EPD_202207) on opendata.nhsbsa.net. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_1B36D3CA49", .name = "opendata.ugr.es - rendimiento-academico-en-master-2021-22.csv",
     .name_ja = "opendata.ugr.es - rendimiento-academico-en-master-2021-22.csv",
@@ -34835,44 +33639,6 @@ static const hp_source HP3B66_CKANDS[] = {
     .title_keys = "Tema,Assunto,_id",
     .description = "CKAN datastore resource bdcd19e1-d5a0-4972-ae6f-53b9b76994cf "
       "(Dados do SP156 - 3º TRI 2018) on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_3660FA1CAE", .name = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos",
-    .name_ja = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=811a2f38-7ed8-4b79-91f4-c237c2317992&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 811a2f38-7ed8-4b79-91f4-c237c2317992 "
-      "(Por setor CNAE - Desembolsos) on dadosabertos.bndes.gov.br. "
-      "datastore_search API, offset paging, deepest pass (to "
-      "400/portal)." },
-
-  { .id = "JO66_CKANDS_CD0CDD5AC0", .name = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - 2023",
-    .name_ja = "dadosabertos.go.gov.br - Beneficiários dos Pagamentos - 2023",
-    .category = "open-data", .portal = "https://dadosabertos.go.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.go.gov.br/api/3/action/datastore_search?resource_id=81c850d7-6593-4e3f-a540-7fb296c6467d&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 81c850d7-6593-4e3f-a540-7fb296c6467d "
-      "(Beneficiários dos Pagamentos - 2023) on dadosabertos.go.gov.br. "
       "datastore_search API, offset paging, deepest pass (to "
       "400/portal)." },
 

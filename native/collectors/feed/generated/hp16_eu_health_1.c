@@ -17,26 +17,27 @@ static const hp_source T[] = {
     .name = "Europe PMC citations of an article",
     .collector = "eu_health", .category = "health",
     .description = "246 citing records for one MED id, each with id, source (MED/PPR/PMC), citationType, title, authorString, journal, year, page and citedByCount - i.e. the citing works already hydrated, including preprints. Forward-citation hop the tree lacked.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\"", .lang = "en",
     /* `&page=1` bound 2026-11-12: this citations/references API is 1-based
      * (measured: no page and page=1 answer the same first ids, page=2 the next
      * 25, page=0 is refused "Invalid page number"), so an unbound first page
      * cost the page_walk probe a repeat request of page 1 (CLAUDE.md, "A
      * UID-COLLISION of exactly one page size on a page_walk row"). */
     .url = "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/29456894/citations?format=json&pageSize=25&page=1",
+    /* DETAIL HOP REMOVED 2026-11-24 (measured 2026-11-16): its detail_key resolved on NO list record, so every record was stamped _detail_error for a detail that was never requested. docs/detail-hop-unkeyed-2026-11-16.tsv */
     .array_path = "citationlist.citation",
-    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/{v}/citations?format=json&pageSize=100", .detail_key = "pmid",
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 
   { .id = "europepmc-core-record",
     .name = "Europe PMC core record (full metadata)",
     .collector = "eu_health", .category = "health",
-    .description = "resultType=core returns the deep record: abstract, full author list with first/last names and affiliations, grants list (agency, grant id, acronym), MeSH terms, chemicals, full text ids, licence, and comment/correction links. Much richer than the lite search rows already in the tree.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .description = "resultType=core returns the deep record: abstract, full author list with first/last names and affiliations, grants list (agency, grant id, acronym), MeSH terms, chemicals, full text ids, licence, and comment/correction links. Much richer than the lite search rows already in the tree.",
+    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\"", .lang = "en",
     .url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29456894&resultType=core&format=json",
     .array_path = "resultlist.result",
-    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{v}&resultType=core&format=json", .detail_key = "pmid",
+    /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
+    .id_keys = "id",   /* was the fallback (ID_FALLBACK:id); declared so the uid no longer depends on what a merged detail body offered */
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 
@@ -44,15 +45,15 @@ static const hp_source T[] = {
     .name = "Europe PMC reference list of an article",
     .collector = "eu_health", .category = "health",
     .description = "The parsed and matched reference list: each reference with its own id/source, title, authors, journal, year, volume, pages, citedOrder and a match flag showing whether Europe PMC resolved it to a real record.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\"", .lang = "en",
     /* `&page=1` bound 2026-11-12: this citations/references API is 1-based
      * (measured: no page and page=1 answer the same first ids, page=2 the next
      * 25, page=0 is refused "Invalid page number"), so an unbound first page
      * cost the page_walk probe a repeat request of page 1 (CLAUDE.md, "A
      * UID-COLLISION of exactly one page size on a page_walk row"). */
     .url = "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/29456894/references?format=json&pageSize=25&page=1",
+    /* DETAIL HOP REMOVED 2026-11-24 (measured 2026-11-16): its detail_key resolved on NO list record, so every record was stamped _detail_error for a detail that was never requested. docs/detail-hop-unkeyed-2026-11-16.tsv */
     .array_path = "referencelist.reference",
-    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/{v}/references?format=json&pageSize=100", .detail_key = "pmid",
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 
@@ -63,7 +64,7 @@ static const hp_source T[] = {
     .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
     .url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=GRANT_AGENCY:%22Wellcome%20Trust%22&format=json&pageSize=10",
     .array_path = "resultlist.result",
-    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{v}&resultType=core&format=json", .detail_key = "pmid",
+    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{v}&resultType=core&format=json", .detail_key = "pmid",   /* detail-self-hop-ok: measured 2026-11-16 on one list record: the hop adds 8 field(s) the list record lacks (docs/detail-hop-measured-2026-11-16.tsv) */
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 
@@ -71,10 +72,10 @@ static const hp_source T[] = {
     .name = "Europe PMC works by grant ID",
     .collector = "eu_health", .category = "health",
     .description = "108 publications acknowledging one specific grant reference. Grant->outputs hop: takes a grant number from UKRI/GtR, ORCID fundings or a CV and returns the papers it produced.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
-    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\",\"detail-hop\",\"deep-record\"", .lang = "en",
+    .record_type = "health-record", .tags = "\"eu\",\"health\",\"batch16\"", .lang = "en",
     .url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28GRANT_ID%3A%22MR%2FN013468%2F1%22%29&format=json",
+    /* DETAIL HOP REMOVED 2026-11-24 (measured 2026-11-16): its detail_key resolved on NO list record, so every record was stamped _detail_error for a detail that was never requested. docs/detail-hop-unkeyed-2026-11-16.tsv */
     .array_path = "resultlist.result",
-    .detail_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28GRANT_ID%3A%22{v}%22%29&resultType=core&format=json", .detail_key = "grantId",
     .page_walk = 1,
     .interval = 43200, .free_tier = 1 },
 

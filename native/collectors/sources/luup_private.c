@@ -51,8 +51,6 @@ static int emit_row(intel_sink *sink, intel_item *it) {
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *token = jo_getenv("LUUP_MOBILE_TOKEN");
   int has_key = token && *token;
-  int portal_live = probe_head(ctx->http, HOMEPAGE);
-  char now[32]; probe_iso_now(now, sizeof now);
 
   if (!has_key) {
     /* Gated: log it and emit NOTHING. This used to publish a "portal-pointer"
@@ -60,11 +58,17 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
      * enable" — a row that reads as a result in every list and carries no
      * measurement. An honest empty is the correct output for a source that
      * cannot run; 0 (not -1) so the scheduler doesn't quarantine it. */
-    (void)portal_live; (void)now;
     fprintf(stderr, "[luup-private] gated (no LUUP_MOBILE_TOKEN) — "
                     "per-port reads need a bearer from LUUP mobile sign-up\n");
     return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "luup-private", "luup-private", (const char *const[]){"LUUP_MOBILE_TOKEN", NULL}, NULL, NULL);
   }
+
+  /* The homepage HEAD probe is gone rather than moved: `portal_live` was never
+   * read on EITHER path -- the gated path cast it to void and the keyed path
+   * below never mentions it -- so it was one request a run whose answer went
+   * nowhere, which the compiler says out loud once the gate stops consuming
+   * it. `now` is kept; it is this run's published_at. */
+  char now[32]; probe_iso_now(now, sizeof now);
 
   char authh[512];
   snprintf(authh, sizeof authh, "Authorization: Bearer %s", token);

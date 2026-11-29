@@ -6,6 +6,7 @@
  * since — this file, not the manifest, is the current copy. The
  * generator refuses to overwrite it without --force. */
 #include "_verified_macros.inc"
+#include "_vjson_idkeys.inc"
 
 /* 2026-11-09: DHS answered 100 of its declared RecordCount (Uganda 20,391) a
  * run, and keyed on VJSON's title fallback — the Indicator label, shared by

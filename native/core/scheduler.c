@@ -13,6 +13,8 @@
 #include "hostgate.h"
 #include "source_trust.h"
 #include "source_settings.h"
+#include "../lib/feedlib.h"
+#include "../lib/jocore.h"
 #include "../third_party/sqlite3.h"
 #include "../third_party/cJSON.h"
 #include <stdio.h>
@@ -752,16 +754,48 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(tls));
     }
   }
+  /* The text and JSON fetch helpers record what they met (lib/feedlib.h), so
+   * for a collector that fetches through them the status IS measured, and a
+   * refused body can say the one thing whose remedy is to wait. Two limits,
+   * both stated in the record: it is the LAST such fetch on this thread, which
+   * for a collector making several requests is not necessarily the one that
+   * mattered, and a collector that calls http_request() itself records
+   * nothing here — then the field is absent, never guessed. */
+  long fst = feed_last_json_status();
+  if (fst != FEED_ST_UNKNOWN) {
+    char fdesc[96];
+    int maint = 0;
+    feed_status_describe(fst, fdesc, sizeof fdesc);
+    cJSON_AddStringToObject(p, "last_fetch", fdesc);
+    if (fst > 0) cJSON_AddNumberToObject(p, "last_fetch_http_status", (double)fst);
+    cJSON_AddStringToObject(p, "last_fetch_scope",
+      "the last fetch this run made through the shared fetch helpers — one "
+      "request, not a summary of the run");
+    const char *fb = feed_last_failed_body();
+    if (fb && jo_title_says_maintenance(fb)) maint = 1;
+    else if (fb && (fst < 200 || fst >= 300) && jo_body_says_maintenance(fb)) maint = 2;
+    if (maint) {
+      cJSON_AddBoolToObject(p, "maintenance", 1);
+      cJSON_AddStringToObject(p, "maintenance_basis",
+        maint == 1 ? "the refused body's own <title> says the site is in maintenance"
+                   : "the refused body (an HTML page with no such title) states the service is in maintenance");
+      cJSON_AddStringToObject(p, "maintenance_remedy",
+        "WAIT AND RE-READ THE ROW: do not re-point the URL, add a gap or "
+        "change the agent on this reading. A window can be a start date with "
+        "no end; the publisher's parent site answering is the check");
+    }
+  }
   cJSON_AddStringToObject(p, "run_status_reason", why ? why : "");
   cJSON_AddStringToObject(p, "outcome", outcome);
   cJSON_AddStringToObject(p, "note",
     "NOTHING was stored for this run. This record exists so that a refused "
     "fetch cannot be mistaken for a source that ran and found nothing — the "
     "two are identical in the data without it. It is filed by the SCHEDULER, "
-    "for a collector that files no disclosure of its own, so it carries no "
-    "HTTP status: this collector never reported one, and naming a status "
-    "nobody measured would make this notice the fabrication it exists to "
-    "prevent.");
+    "for a collector that files no disclosure of its own. It names an HTTP "
+    "status ONLY in `last_fetch`, and only when the collector fetched through "
+    "the shared helpers that record one; where that field is absent no status "
+    "was measured, and naming one would make this notice the fabrication it "
+    "exists to prevent.");
   cJSON_AddStringToObject(p, "remedy",
     hosts == 0
       ? "no request was attempted, so this is not an upstream problem: run the "
@@ -777,7 +811,11 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
         "should return 0, and returning non-zero is what put this record here"
       : "run the source directly (`--run <id>`) and read its stderr for the "
         "status the collector saw. Then: a 401/403 wants a credential or the "
-        "per-host agent table in core/host_agents.def; a 429 wants a per-host "
+        "per-host agent table in core/host_agents.def — but read that row's "
+        "BODY before spending requests on the ladder, because over 40 "
+        "Cloudflare-challenge hosts not one of the four rungs recovered "
+        "anything (docs/refused-403-sample-2026-11-11.tsv), and 299 of 738 "
+        "refused rows simply answered on a re-read; a 429 wants a per-host "
         "gap in core/hostgate.c, measured rather than guessed; a transport "
         "error may be OURS rather than the upstream's — in a container behind "
         "an egress proxy a peer reset can be the tunnel closing, so check "
@@ -915,6 +953,10 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * worker thread outlives the run, and a leaked ceiling would widen the next
    * source's fetch. An explicit $JO_HTTP_MAX_BODY still clamps it. */
   size_t prev_ceiling = http_run_body_ceiling_set(ctx.body_ceiling);
+  /* What the collector's last feedlib fetch met is read back by
+   * sched_disclose_fetch_failure; clear it so a status from the PREVIOUS run
+   * on this worker thread cannot be attributed to this one. */
+  feed_last_json_status_reset();
   int rc = d->run(&ctx, &sink);
   http_run_body_ceiling_set(prev_ceiling);
   hostgate_set_cancel(NULL);

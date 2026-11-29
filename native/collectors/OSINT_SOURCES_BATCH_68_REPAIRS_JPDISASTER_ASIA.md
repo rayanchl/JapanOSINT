@@ -86,3 +86,37 @@ Not done, with the reason: the 8,730 ISUT heat-index snapshot services stay out
 forecast file is already registered and its observation files 404 out of
 season, so they could not be measured now); the 371 held-back Asian homepage
 rows stay staged; the `.gov.cn` hosts remain unreachable from this container.
+
+## Gap cleanup, 2026-11-29 (registry 109,647 → 109,464)
+
+* **841 OpenDataSoft rows read their dataset in ONE request** (`/exports/json`,
+  `array_path = "."`) instead of paging by offset. These were the rows with only
+  a partial order, or no sortable field, on datasets of 101–20,000 records. A
+  single-request read has no page seam, and the in-page guard keeps every record
+  that differs, so both the unstable-sort and the title-collision gaps close.
+  Measured through the engine: 827 converted, 790 OK, 19 with byte-identical
+  repeats only, 18 reverted to paging (over the 64 MB ceiling or unparseable as
+  an export — one dataset is 260 MB of geometry); then 33 of 36 on
+  `data.teo-paysdelaloire.fr`, which had been unmeasured behind a daily quota.
+* **88 CKAN rows on `justicehub.in` and `data.gov.ua` carry `sort=_id asc`**
+  now that both hosts answer: asc returns ids 1,2,3 and desc the highest.
+* **183 rows removed**, each listed with its reason in
+  `docs/removed-sources-2026-11-23-batch68.tsv`: 85 on `opendata.nhsbsa.net`
+  (BigQuery-backed, no `_id`, sort refused, so no stable order and no identity),
+  88 on `dadosabertos.bndes.gov.br` (never read through the engine in three
+  readings; the host resolves, so this is unmeasured rather than dead — restore
+  them from an environment that reaches it), 6 on `dadosabertos.go.gov.br`
+  behind an HTML wall, 3 OpenDataSoft datasets answering 500 or 404, and 1 that
+  became a duplicate of an existing export row.
+* **`make lint-sources` has `page-param-spelling`**: a `page_param` the URL
+  spells differently (the `$offset` / `%24offset` defect). Checked by
+  reintroducing one: 0 findings clean, 1 and FAILED with it.
+
+Left as they are, with the reason: Montreal's 229 CKAN rows (the sort is
+ignored, but the datastore's natural order is ascending `_id`, so the offset
+walk is stable); 251 Argentine CKAN rows whose portals serve no `_id` (the
+engine content-hashes each record — nothing is lost, but a revised record lands
+as a new row); 367 OpenDataSoft rows over 20,000 records with a partial order;
+and the ~2,500 CKAN titles taken from a first text column, which is the best
+those tables offer. The manifests of the converted rows were not rewritten; the
+C is the maintained copy.

@@ -322,6 +322,13 @@ long jo_declared_total(const cJSON *doc, long page_records,
     /* The DHS Program API: `RecordCount: 20391` beside `RecordsReturned`
      * (this page) and `TotalPages` (2026-11-09). */
     "RecordCount",
+    /* NASA's PDS registry search answers `summary: {hits: 92789260, ...}`
+     * beside the page's records (measured 2026-11-07,
+     * pds.nasa.gov/api/search/1/products, which 307s to pds.mcp.nasa.gov).
+     * The DOTTED path is what makes this safe where bare `hits` is not:
+     * namespaced under `summary` it cannot be the "records in this page"
+     * spelling. */
+    "summary.hits",
     NULL };
   for (int i = 0; KEYS[i]; i++) {
     const cJSON *v = pw_dotted(doc, KEYS[i]);

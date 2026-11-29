@@ -37,6 +37,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *apiHash = jo_getenv("TELEGRAM_API_HASH");
 
   if (!(tgstat && *tgstat)) {
+    /* The inner test only chose the WORDING: both branches fell through to the
+     * same `return 0`, so the MTProto pair being set changed nothing but a log
+     * line. The credential this collector actually reads is TGSTAT_API_KEY —
+     * the MTProto route is not implemented here — so that is the one the
+     * notice names, and an operator who set the pair still gets told why it
+     * does not help. */
     if (apiId && *apiId && apiHash && *apiHash)
       fprintf(stderr, "[telegram-jp-channels] TELEGRAM_API_ID/HASH present but "
                       "no MTProto session — honest empty\n");

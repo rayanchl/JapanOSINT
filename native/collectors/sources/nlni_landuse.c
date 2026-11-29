@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "_credential_notice.inc"
 
 /* L03-b 土地利用種別 code → label (Node LANDUSE_LABELS). */
 static const char *landuse_label(const char *code) {
