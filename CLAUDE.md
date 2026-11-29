@@ -1606,8 +1606,9 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,734** (2026-11-29, `make source-count`, both
-floors re-recorded): 110,378 plus 356 more batch-69 rows — 111 feeds and
+**The registered count is 110,551** (2026-11-29, `make source-count` on the merge
+of main's 110,195 with this branch, both floors re-recorded): 356 more
+batch-69 rows — 111 feeds and
 WordPress collections of Japanese prefectures and designated cities, 187 feeds
 declared on non-Japanese hosts the registry already read through an API or
 HTML row, and 58 WordPress collections of 18 foreign government hosts. Batch
@@ -1617,6 +1618,14 @@ host declares can be a second reading of what its API row already stores** —
 `vulnerability.circl.lu`) were dropped for that, and `--discover-feeds` cannot
 see it, because it compares feed URLs and not collections. List what the
 registry reads on the host first. Details in the batch note.
+
+**Main's count was 110,195** (2026-11-29, measured on the merge of main's 110,378 with the gap cleanup): 183 rows fewer, rows that
+could not be made to read reliably (list and reasons in
+`docs/removed-sources-2026-11-23-batch68.tsv`). The same pass moved 841
+OpenDataSoft rows that had no total order onto the dataset's `/exports/json` —
+**where a collection fits in one response, a single-request read removes the
+page seam and the key question together** — and added the `page-param-spelling`
+lint.
 
 **The registered count was 110,378** (2026-11-29, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
