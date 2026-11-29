@@ -11,7 +11,6 @@ ADSB_FI
 ADSB_GLOBAL
 AFRICA2_REGISTRY
 AFRICA_REGISTRY
-AIRCRAFT_NEARBY
 AISSTREAM
 ALEPH_SEARCH
 ARCHIVE_IT_TIMEMAP
@@ -629,8 +628,6 @@ afr-za-thesouthafrican
 afr-zm-mwebantu
 afr-zw-zimeye
 agoop-flow
-airplanes-live-ladd
-airplanes-live-mil
 airport-infra
 alienvault-otx-jp
 almalinux-errata-full
@@ -4805,7 +4802,6 @@ navitime-api
 ncei-multibeam
 ndbc-active-stations
 ndbc-buoy-latest
-nerv-feed
 netherlands-rdw-carpool-sites
 netherlands-rdw-parking-garages
 netlas-jp

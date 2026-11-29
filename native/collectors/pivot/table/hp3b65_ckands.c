@@ -7324,25 +7324,6 @@ static const hp_source HP3B65_CKANDS[] = {
       "datos.magyp.gob.ar. datastore_search API, offset paging, deeper "
       "pass beyond batch 64's first 60/portal." },
 
-  { .id = "JO65_CKANDS_B3A756FF78", .name = "data.zagreb.hr - Podaci o gradskim zastupnicima/cama",
-    .name_ja = "data.zagreb.hr - Podaci o gradskim zastupnicima/cama",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.zagreb.hr/api/3/action/datastore_search?resource_id=b8bc32a8-4396-4e74-8072-84b3b5d1423a&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "Gradski zastupnik / Gradska zastupnica,_id",
-    .description = "CKAN datastore resource b8bc32a8-4396-4e74-8072-84b3b5d1423a "
-      "(Podaci o gradskim zastupnicima/cama) from dataset Gradska "
-      "skupština Grada Zagreba on data.zagreb.hr. datastore_search API, "
-      "offset paging, deeper pass beyond batch 64's first 60/portal." },
-
   { .id = "JO65_CKANDS_4524F24B88", .name = "dati.toscana.it - montepiano_2025.csv",
     .name_ja = "dati.toscana.it - montepiano_2025.csv",
     .category = "open-data", .portal = "https://dati.toscana.it",

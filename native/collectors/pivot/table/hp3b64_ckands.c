@@ -32484,25 +32484,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(CCRS) on data.ca.gov. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_5DE53090AF", .name = "data.corkcity.ie - Graveyards",
-    .name_ja = "data.corkcity.ie - Graveyards",
-    .category = "open-data", .portal = "https://data.corkcity.ie",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.corkcity.ie/api/3/action/datastore_search?resource_id=4ee7dbf5-74f8-48a2-98a9-98e7ca2fa69c&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 4ee7dbf5-74f8-48a2-98a9-98e7ca2fa69c "
-      "(Graveyards) from dataset Cork City Graveyards on "
-      "data.corkcity.ie. datastore_search API, offset paging, each row "
-      "is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_979ABF9887", .name = "data.city.fukuyama.hiroshima.jp - 2026年1月新規食品営業許認可施設一覧.xlsx",
     .name_ja = "data.city.fukuyama.hiroshima.jp - 2026年1月新規食品営業許認可施設一覧.xlsx",
     .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",

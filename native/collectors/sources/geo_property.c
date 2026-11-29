@@ -15,7 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
-#include "_credential_notice.inc"
+#include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
 typedef struct { const char *id, *url, *base, *service, *rectype; } scrape_row;
 static const scrape_row ROWS[] = {
@@ -41,17 +41,13 @@ static int run_scrape(const source_ctx *ctx, intel_sink *sink) {
 
 static int run_touki(const source_ctx *ctx, intel_sink *sink) {
   (void)sink;
-  if (!jo_env("TOUKI_API_KEY")) { return jo_needs_credential(sink, ctx->source_id, "touki",
-                              (const char *[]){ "TOUKI_API_KEY", NULL },
-                              NULL, "paid"); }
+  if (!jo_env("TOUKI_API_KEY")) return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "touki", "touki", (const char *const[]){"TOUKI_API_KEY", NULL}, NULL, NULL);
   fprintf(stderr, "[touki] key present but endpoint not provisioned\n");
   return 0;
 }
 static int run_zenrin(const source_ctx *ctx, intel_sink *sink) {
   (void)sink;
-  if (!jo_env("ZENRIN_API_KEY")) { return jo_needs_credential(sink, ctx->source_id, "zenrin",
-                              (const char *[]){ "ZENRIN_API_KEY", NULL },
-                              NULL, "paid"); }
+  if (!jo_env("ZENRIN_API_KEY")) return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "zenrin", "zenrin", (const char *const[]){"ZENRIN_API_KEY", NULL}, NULL, NULL);
   fprintf(stderr, "[zenrin] key present but endpoint not provisioned\n");
   return 0;
 }

@@ -236,7 +236,9 @@ static void cand_offer(cf_cands *C, const char *group, const char *url,
   if (!c || rank >= c->rank) return;
   c->url = url;
   c->rank = rank;
-  snprintf(c->key, sizeof c->key, "%s", key);
+  /* A key longer than the slot is cut on purpose; the precision says so to
+   * -Wformat-truncation, which otherwise sees a 255-byte caller buffer. */
+  snprintf(c->key, sizeof c->key, "%.*s", (int)sizeof c->key - 1, key);
 }
 
 /* Override path match: case-insensitive, `#` = a digit run. On a match that

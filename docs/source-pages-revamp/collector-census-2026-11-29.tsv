@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 110551 sources)
+# collector census - ./bin/japanosint --collector-census (registry 110524 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -62,7 +62,7 @@ ci_aid	2	aid:2
 ci_health	1	health:1
 ci_markets	1	markets:1
 ci_microdata	1	microdata:1
-classifieds	2	:2
+classifieds	1	:1
 climate_air	50	environment:49;geodata:1
 cm_aid	2	aid:2
 cm_health	1	health:1
@@ -102,7 +102,7 @@ eg_health	1	health:1
 eg_microdata	1	microdata:1
 eg_statistics	6	statistics:6
 energy	77	energy-grid:71;commodities:3;statistics:3
-environment	258	environment:100;weather:45;:27
+environment	257	environment:100;weather:45;:26
 es_government	8	government:8
 es_opendata	57	opendata:57
 et_aid	2	aid:2
@@ -120,7 +120,7 @@ eu_research	13	research:13
 eu_transport	2	transport:2
 europe_data	343	opendata:343
 europe_env	120	geo:88;environment:26;hazard:6
-europe_gov	118	politics:50;statistics:44;economy:11
+europe_gov	117	politics:49;statistics:44;economy:11
 europe_news	150	news:150
 fi_transport	3	transport:3
 finance	53	regulator:21;statistics:20;registry:12
@@ -181,7 +181,7 @@ hp3_corp	13	corporate:7;economy:6
 hp3_energy	14	energy:5;environment:4;disaster:3
 hp3_geo	26	environment:16;disaster:6;infrastructure:1
 hp3_gov	16	government:11;legal:3;economy:1
-hp3_inat	3	biodiversity:3
+hp3_inat	5	biodiversity:5
 hp3_infra	7	economy:3;energy:1;government:1
 hp3_maritime	7	maritime:4;aviation:2;transport:1
 hp3_netintel	19	infrastructure:12;osint:4;threat:3
@@ -195,7 +195,7 @@ hp3_worldbank_sanctions	1	sanctions:1
 hp3b19_africa	52	research:23;government:10;reference:7
 hp3b19_apac	79	environment:22;corporate:18;government:12
 hp3b19_crypto	7	economy:5;government:2
-hp3b19_cyber	123	threat:52;infrastructure:51;research:14
+hp3b19_cyber	122	infrastructure:51;threat:51;research:14
 hp3b19_defence	66	government:32;legal:13;energy:6
 hp3b19_energyenv	87	energy:59;environment:18;space:5
 hp3b19_eurasia	184	economy:44;reference:33;government:25
@@ -260,7 +260,7 @@ hp3b25_jpmedia	136	media:71;social:27;reference:10
 hp3b25_jpmedia2	17	media:17
 hp3b25_jpmuni2	178	government:178
 hp3b25_jpmunireserve	74	government:74
-hp3b25_jpnatgov	148	labour:52;government:40;research:14
+hp3b25_jpnatgov	147	labour:52;government:40;research:14
 hp3b25_jppolice	117	police:107;government:5;cyber:3
 hp3b25_jppref	110	government:110
 hp3b25_jprecovered	4	security:2;business:1;infrastructure:1
@@ -284,7 +284,7 @@ hp3b30_jpscada	93	transport:47;infrastructure:36;weather:6
 hp3b31_afrgov	12	government:11;legal:1
 hp3b31_apacgov	17	government:16;legal:1
 hp3b31_assetreg	12	government:4;transport:4;environment:2
-hp3b31_eunat	18	government:18
+hp3b31_eunat	17	government:17
 hp3b31_eutrans	17	government:12;finance:2;energy:1
 hp3b31_intlbody	9	government:8;finance:1
 hp3b31_jpgov	15	government:10;finance:2;research:2
@@ -317,7 +317,7 @@ hp3b36_africa	59	economy:59
 hp3b36_china	7	government:6;transport:1
 hp3b36_france	31	government:28;economy:2;research:1
 hp3b36_uk	28	government:9;environment:8;crime:3
-hp3b36_usa	46	government:25;health:19;environment:2
+hp3b36_usa	45	government:24;health:19;environment:2
 hp3b37_eu	4	opendata:3;finance:1
 hp3b37_fr	1	opendata:1
 hp3b37_jp	3	government:2;opendata:1
@@ -344,8 +344,8 @@ hp3b42_jpcptbank	21	finance:21
 hp3b42_jpcptcorp	905	corporate:905
 hp3b42_jpcptmuni	22	government:22
 hp3b42_jpcptuni	205	research:205
-hp3b42_jppages	408	corporate:355;research:24;finance:15
-hp3b42_jpusers	346	corporate:305;research:18;government:14
+hp3b42_jppages	407	corporate:355;research:24;finance:15
+hp3b42_jpusers	345	corporate:305;research:18;government:13
 hp3b43_jprss	1151	government:1151
 hp3b44_ukgov	1714	government:1714
 hp3b44_usgov	2023	government:2023
@@ -366,7 +366,7 @@ hp3b49_jpwpcommerce	259	business:259
 hp3b49_jpwpcoop	389	commerce:389
 hp3b49_jpwpculture	302	culture:302
 hp3b49_jpwpedu	3	education:3
-hp3b49_jpwpfire	177	public-safety:177
+hp3b49_jpwpfire	176	public-safety:176
 hp3b49_jpwpjc	745	social:745
 hp3b49_jpwpmedical	1041	health:1041
 hp3b49_jpwpprof	431	legal:431
@@ -400,10 +400,10 @@ hp3b61_us	3908	infrastructure:1358;geospatial:829;safety:816
 hp3b62_eu	4535	geospatial:2936;infrastructure:910;transport:337
 hp3b63_euods	1855	open-data:1855
 hp3b63_euwfs	591	geospatial:591
-hp3b64_ckands	2052	open-data:2052
+hp3b64_ckands	2051	open-data:2051
 hp3b64_derest	851	geospatial:851
 hp3b64_ods	2412	open-data:2412
-hp3b65_ckands	1935	open-data:1935
+hp3b65_ckands	1934	open-data:1934
 hp3b65_ods	2529	open-data:2529
 hp3b66_ckands	1784	open-data:1784
 hp3b66_ods	28	open-data:28
@@ -454,7 +454,7 @@ hp_netintel_deep	27	cyber:24;investigation:2;infrastructure:1
 hp_nordic_baltic	17	government:15;economy:1;geospatial:1
 hp_people_ident	25	social:16;cyber:4;investigation:3
 hp_procurement_aid	12	government:12
-hp_research_ip	22	research:19;economy:2;health:1
+hp_research_ip	21	research:18;economy:2;health:1
 hp_sanctions_deep	19	investigation:9;government:5;safety:3
 hp_uk_deep	22	government:19;economy:2;health:1
 hr_opendata	6	opendata:6
@@ -474,7 +474,7 @@ il_legislative	10	legislative:10
 il_procurement	1	procurement:1
 il_professional-register	6	professional-register:6
 in_markets	1	markets:1
-industry	16	:10;industry:6
+industry	15	:10;industry:5
 infrastructure	196	outage:56;utility:32;routing:30
 int_aid	7	aid:7
 int_disaster	7	disaster:7
@@ -518,7 +518,7 @@ latam_data	169	opendata:82;economy:32;reference:25
 latam_gov	32	legal:9;economy:7;gov:6
 latam_hazard	13	hazard:11;geo:2
 latam_news	92	news:91;reference:1
-legal	145	parliament:79;courts:45;gazette:7
+legal	137	parliament:72;courts:45;gazette:7
 lk_customs	1	customs:1
 lk_disaster	1	disaster:1
 lk_energy	1	energy:1
@@ -605,7 +605,7 @@ osint_safety	1	safety:1
 osint_satellite	4	satellite:4
 osint_social	17	social:17
 osint_telecom	6	telecom:6
-osint_transport	28	transport:28
+osint_transport	27	transport:27
 osm	2	civilian:2
 pa_energy	2	energy:2
 pa_infrastructure	1	infrastructure:1
@@ -632,11 +632,11 @@ sanctions	39	government:33;safety:6
 sasia_gov	25	news:18;economy:7
 sasia_hazard	10	hazard:10
 satellite	34	satellite:25;:9
-science	396	science:61;earthobs:60;spaceweather:51
+science	394	science:61;earthobs:60;spaceweather:51
 science_press	15	news:15
 seasia_gov	64	news:31;environment:9;opendata:8
 seasia_hazard	27	hazard:26;environment:1
-security	130	advisory:84;vulnerability:26;policy:13
+security	129	advisory:83;vulnerability:26;policy:13
 sg_company-registry	4	company-registry:4
 si_opendata	3	opendata:3
 sk_corporate	6	corporate:6
@@ -660,7 +660,7 @@ tourism	9	:9
 tr_government	2	government:2
 trade_press	20	news:20
 transparency	61	politics:45;corporate:8;procurement:6
-transport	192	transport:111;:39;transit:30
+transport	191	transport:110;:39;transit:30
 tw_registry	3	registry:3
 tz_aid	2	aid:2
 tz_company-registry	1	company-registry:1
@@ -674,16 +674,16 @@ uk_opendata	34	opendata:34
 us_cameras	35	transport:23;cameras:12
 us_civilian	14	civilian:14
 us_corporate	8	corporate:8
-us_environment	15	environment:15
+us_environment	17	environment:17
 us_government	195	government:195
 us_health	24	health:24
 us_infrastructure	12	infrastructure:12
 us_legal	101	legal:101
 us_local	598	government:501;opendata:29;transport:25
-us_opendata	133	opendata:133
+us_opendata	131	opendata:131
 us_procurement	4	procurement:4
 us_research	240	science:228;research:12
-us_state	195	opendata:57;registry:33;transport:19
+us_state	193	opendata:56;registry:32;transport:19
 us_transport	12	transport:12
 vn_finance	1	finance:1
 vn_geography	3	geography:3

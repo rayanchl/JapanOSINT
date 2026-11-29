@@ -88,7 +88,7 @@ static int emit_entity(intel_sink *sink, const cJSON *e) {
   if (coll)         cJSON_AddStringToObject(p, "collection", coll);
   if (countries[0]) cJSON_AddStringToObject(p, "countries", countries);
   cJSON_AddBoolToObject(p, "success", 1);
-  char *pj = cJSON_PrintUnformatted(p);
+  jo_props_absorb(p, bj); char *pj = cJSON_PrintUnformatted(p);
   cJSON_Delete(p);
 
   char link[512] = {0};
@@ -98,7 +98,7 @@ static int emit_entity(intel_sink *sink, const cJSON *e) {
   it.remote_key      = id ? id : name;
   it.title           = name ? name : id;
   it.summary         = schema;
-  it.body            = bj;
+  it.body = bj;
   it.link            = link[0] ? link : NULL;
   it.record_type     = "aleph-entity";
   it.properties_json = pj;
@@ -149,18 +149,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * failed fetch and not an honest empty — Aleph answers an unmatched search
    * with 200 and an empty `results`, which is handled below. */
   char *body = jo_get(ctx, url, hdrs, "aleph");
-  if (!body) {
-    fprintf(stderr, "[aleph] fetch failed with a key present (%s) — reporting "
-                    "a failed fetch, not an empty search\n", url);
-    return -1;
-  }
+  if (!body) return jo_fail_rc(jo_last_status(), 0);                 /* 2026-11-07: 404/204 empty, any other refusal -1 (was "non-200 → honest empty") */
   cJSON *root = cJSON_Parse(body);
   free(body);
-  if (!root) {
-    fprintf(stderr, "[aleph] unreadable body (not JSON) — reporting a failed "
-                    "fetch, not an empty search\n");
-    return -1;
-  }
+  if (!root) return -1;
 
   cJSON *results = cJSON_GetObjectItem(root, "results");
   int emitted = 0;

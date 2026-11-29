@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include "_credential_notice.inc"
+#include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
 #define HOMEPAGE  "https://luup.sc/"
 #define PORTS_API "https://api.luup.sc/v1/ports"
@@ -49,25 +49,18 @@ static int emit_row(intel_sink *sink, intel_item *it) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *token = getenv("LUUP_MOBILE_TOKEN");
+  const char *token = jo_getenv("LUUP_MOBILE_TOKEN");
   int has_key = token && *token;
 
   if (!has_key) {
-    /* Gated: emit NOTHING OF SUBSTANCE. This used to publish a
-     * "portal-pointer" row whose entire content was a link plus "Set
-     * LUUP_MOBILE_TOKEN to enable" — a row that reads as a result in every
-     * list and carries no measurement. The status notice is not that row: it
-     * carries record_type "collector-status-notice", which every findings
-     * surface filters out, and no observation at all. 0 (not -1) so the
-     * scheduler doesn't quarantine it.
-     *
-     * The homepage HEAD probe used to run ABOVE this gate and its result was
-     * then thrown away with `(void)portal_live` — one request every run, for a
-     * source that cannot do anything with the answer. It is below the gate
-     * now, so a gated run reads requests=0 instead of requests=1. */
-    return jo_needs_credential(sink, ctx->source_id, "luup-private",
-                                (const char *[]){ "LUUP_MOBILE_TOKEN", NULL },
-                                NULL, NULL);
+    /* Gated: log it and emit NOTHING. This used to publish a "portal-pointer"
+     * row whose entire content was a link plus "Set LUUP_MOBILE_TOKEN to
+     * enable" — a row that reads as a result in every list and carries no
+     * measurement. An honest empty is the correct output for a source that
+     * cannot run; 0 (not -1) so the scheduler doesn't quarantine it. */
+    fprintf(stderr, "[luup-private] gated (no LUUP_MOBILE_TOKEN) — "
+                    "per-port reads need a bearer from LUUP mobile sign-up\n");
+    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "luup-private", "luup-private", (const char *const[]){"LUUP_MOBILE_TOKEN", NULL}, NULL, NULL);
   }
 
   /* The homepage HEAD probe is gone rather than moved: `portal_live` was never
@@ -81,7 +74,6 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   snprintf(authh, sizeof authh, "Authorization: Bearer %s", token);
   const char *hdrs[] = {
     authh,
-    "User-Agent: JapanOSINT/1.0 (defensive-infra-research; read-only)",
     "Accept: application/json",
     NULL,
   };
