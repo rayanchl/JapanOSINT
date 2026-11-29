@@ -71,6 +71,7 @@
 #include <string.h>
 #include <time.h>
 #include <sys/time.h>
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 /* ── collectorCache.js constants (verbatim) ─────────────────────────────── */
 #define DEFAULT_TTL_MS (15LL * 60 * 1000)        /* 15 min */

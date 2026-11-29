@@ -13,6 +13,7 @@
 #include <string.h>
 #include <time.h>
 #include <sys/time.h>
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 /* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 

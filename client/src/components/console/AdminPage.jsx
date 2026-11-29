@@ -694,16 +694,8 @@ function StepCard({ n, title, hint, children }) {
 }
 
 function BreachTab() {
-  /* The catalogue counters come from /api/status?summary=1 (2026-11-07): the
-   * full /api/status this read is the whole source catalogue plus every
-   * breach row, tens of MB, for two numbers the summary carries
-   * (breachTotal / breachMaterialized are counted over every row server
-   * side). The breach-id suggestions need the rows themselves and no route
-   * lists breach-catalogue ids on their own, so that download happens only
-   * when asked for. */
+  // Counters only; breach source ids come from the server's category search.
   const status = useApi('/api/status?summary=1');
-  const [wantIds, setWantIds] = useState(false);
-  const idsQ = useApi(wantIds ? '/api/status' : null, { enabled: wantIds, deps: [wantIds] });
   const jobsQ = useApi('/api/admin/breach/jobs');
   const jobs = jobsQ.data?.jobs || [];
   const busyAny = jobs.some(isRunning);
@@ -735,12 +727,10 @@ function BreachTab() {
   const [confirmIngest, setConfirmIngest] = useState(false);
 
   const summary = status.data?.summary;
-  const breachSources = useMemo(() => (idsQ.data?.apis || []).filter((s) => s.category === 'breach'), [idsQ.data]);
-  const suggestions = useMemo(() => {
-    const q = sourceId.toLowerCase();
-    const pool = q ? breachSources.filter((s) => s.id.toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q)) : breachSources;
-    return pool.slice(0, 25);
-  }, [breachSources, sourceId]);
+  const [sugQ, setSugQ] = useState('');
+  useEffect(() => { const t = setTimeout(() => setSugQ(sourceId.trim()), 250); return () => clearTimeout(t); }, [sourceId]);
+  const sugResp = useApi(`/api/sources/search?category=breach&limit=25${sugQ ? `&q=${encodeURIComponent(sugQ)}` : ''}`, { deps: [sugQ] });
+  const suggestions = useMemo(() => (Array.isArray(sugResp.data?.data) ? sugResp.data.data : []), [sugResp.data]);
   const fetchBusy = jobs.some((j) => j.kind === 'fetch' && isRunning(j));
   const ingestBusy = jobs.some((j) => j.kind === 'ingest' && isRunning(j));
 
@@ -841,10 +831,7 @@ function BreachTab() {
           <Field label="Source (breach id)">
             <Input mono list="breach-source-ids" placeholder="breach id" value={sourceId} onChange={(e) => setSourceId(e.target.value)} />
             <datalist id="breach-source-ids">{suggestions.map((s) => <option key={s.id} value={s.id}>{s.name || s.id}</option>)}</datalist>
-            {!wantIds && <button type="button" className="mt-1 text-[10px] text-accent hover:underline" onClick={() => setWantIds(true)}>suggest breach ids (downloads the full status catalogue)</button>}
-            {idsQ.loading && <div className="text-[10px] text-osint-muted">loading breach ids…</div>}
-            {idsQ.error && <div className="text-[10px] text-neon-red font-mono">breach ids unavailable — {errorMessage(idsQ.error)}</div>}
-            {idsQ.data && breachSources.length > suggestions.length && <div className="text-[10px] text-osint-muted">suggesting {suggestions.length} of {breachSources.length} matching breach ids — type more to narrow</div>}
+            {sugResp.error && <div className="text-[10px] text-neon-red font-mono">breach ids unavailable — {errorMessage(sugResp.error)}</div>}
           </Field>
           <Field label="Stage from URL">
             <div className="flex gap-2">

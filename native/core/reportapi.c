@@ -39,6 +39,7 @@
 #include <string.h>
 #include <sys/time.h>
 #include <time.h>
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 /* ── caps ────────────────────────────────────────────────────────────────
  * Every cap below exists because the mongoose send buffer holds the WHOLE

@@ -349,7 +349,61 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 105,208** (2026-11-14, `make source-count` on the
+**The registered count is 109,624** (2026-11-29, `make source-count` on the
+merge of main's batch 68, its Socrata repair and its audit fix pass, both
+floors re-recorded from that build): main's 109,647 less this branch's same net
+21, less **two twins only the MERGE could see**
+(`docs/removed-sources-2026-11-27-twins.tsv`). Batches 64 and 65 on main had
+registered the Cork graveyards and Zagreb councillors CKAN resources that batch
+19 already reads; `dup-endpoint` compares URLs as text, main's curated rows
+carried no sort and this branch — which had added `sort=_id asc` to them on
+2026-11-07 — carried no batch 64, so each tree linted clean and the merged one
+did not. The curated rows are kept. **A resource-id scan then found 21 more
+pairs of the same shape already on main** (one CKAN `resource_id` read by a
+curated row and by a batch 64–66 `ckands` row under a different limit or sort):
+they are NOT removed in the merge, because a different query on one resource
+can be a different read and each wants its own measurement.
+
+**That merge was 54 conflicted files, because two sessions had audited the
+same code the same fortnight and fixed the same defects two ways** — the 403 on
+a foreign `X-Tenant-Id`, the private `iso_now` copies, the CP932 decode, the
+per-run body ceiling, the key overlay's unchecked write, the SUUMO slugs, the
+law.go.kr key, the collector-run gate, the off-loop routes. Each was resolved
+by reading both and keeping ONE mechanism (`tenant_or_reply`,
+`collector_run_gate`, `http_run_body_ceiling_set`, `jo_iso_now_ms`,
+`LAW_GO_KR_OC`), never both side by side: two helpers for one rule is how the
+next fix lands in one of them. Where the designs differed rather than
+duplicated, both are kept and say which is which — the outbound floor is strict
+BY DEFAULT with `http_request_service()` as the operator-endpoint exemption
+(this branch, the owner's decision of 2026-11-12), and `http_request_strict()`
+is main's always-strict call for a webhook or scraped image URL whatever the
+floor is set to. A next link spelt `//host/p` is REFUSED (this branch's rule,
+pinned by `pagewalktest`; main's copy resolved it). **And it was resolved
+TWICE**: the first resolution sat uncommitted while the full suite ran, the
+container was reclaimed while idle, and all 54 files were lost with it. **A
+merge is committed and pushed as soon as it builds** — the suite then runs
+against a commit, not against a working tree nothing else holds.
+
+**Main's count was 109,647** (2026-11-24): 109,801 less 154 Socrata
+rows on seven domains that no longer resolve in public DNS. The same pass found
+that **all 8,282 Socrata rows of batches 66 and 67 failed on page 2**: the URL
+spelt the offset `%24offset` and the row declared `page_param = "$offset"`, so
+the engine appended a second offset instead of replacing the first and Socrata
+answered 400. **`page_param` must be spelt exactly as the URL spells it**, and a
+sweep braked at `JO_PAGE_MAX=2` reads such a row as OK because page 1 stores —
+read the truncation notice, or run `audit_cycle_advance.py`.
+
+**The registered count was 109,801** (2026-11-23, `make source-count`, both
+floors re-recorded): batches 58–67 took it to 105,229, and batch 68 added 5,058
+and removed 486 (`native/collectors/OSINT_SOURCES_BATCH_68_REPAIRS_JPDISASTER_ASIA.md`).
+One lesson from it belongs here: **on an hpengine row with no `id_keys`, the
+TITLE is the identity, so a title-key change is an identity change.** Giving
+4,862 OpenDataSoft rows real titles collapsed records that share one (109 of
+200 stored) until the rows were keyed on a tuple measured unique. Re-run a row
+through the engine after a title pass, exactly as after a URL change.
+
+
+**This branch's count was 105,208** (2026-11-14, `make source-count` on the
 merge of main's batch 67 and its scheduling audit, both floors re-recorded from
 that build): main's 105,229 less this branch's same net 21.
 
@@ -398,7 +452,6 @@ read twice, five rows on `chronicdata.cdc.gov`, which is an alias of
 (`docs/removed-sources-2026-11-11-dead.tsv`), each the owner's decision with
 its evidence recorded. Round two of the audit and what it measured:
 `docs/audit-round2-2026-11-09.md`.
-
 **The registered count is 61,527** (2026-10-30, `make source-count`, both
 floors re-recorded from that build): 57,905 plus **batch 57's 3,622 Japanese
 rows** — eight beats in `collectors/pivot/table/hp3b57_*.c`, every one measured
@@ -2605,10 +2658,47 @@ pinned in `test_sched_backoff.c` / `test_sched_pool.c`:
 Two numbers it measured that are decisions rather than defects: at a mean run
 of 6.2 s (uniform sample of 400) the default 8 workers lap the fleet in about
 18 h, so **the 6 h policy needs `JO_SCHED_WORKERS=24`** (27 on the 90,907
-scheduled rows main held by the time this merged); and the policy held
-the 22 real-time feeds (`wolfx-eew` 10 s, `jma-tsunami` 60 s) at six hours
-until each was given its own interval — which the next paragraph's rule ended
-the same day.
+scheduled rows main held by the time this merged). **The default is 40 since
+2026-11-16** (the owner's decision, "Fixed default of 40"; ceiling 128). Two
+sessions measured the pool that week and agree on what bounds it: one on the
+full registry over 180 s boots (8 / 24 / 48 workers: 1.38 / 2.09 / 2.50 runs/s,
+no refused write at any of them; the 6 h policy needs ~4.5, which no setting
+reached from the measuring container) — a reading that alone suggested 24 and
+shipped on main as 24 for nine days — and one against a single database for
+240 s a setting (8 / 32 / 40 workers: 250 / 483 / 479 runs, no lock error). 40
+is the owner's choice knowing both. The dispatcher also walks the registry on a
+stride (`sched_walk_index`) so one host's rows do not fill the queue together,
+and a wall-clock step shifts the whole plan (`sched_clock_step`); and the
+policy held the 22 real-time feeds (`wolfx-eew` 10 s, `jma-tsunami` 60 s) at
+six hours until the two rules below ended it.
+
+**TWO REALTIME RULES, ONE INSIDE THE OTHER, AND THEY DO DIFFERENT JOBS** (both
+the owner's decisions of 2026-11-14, taken in two sessions and merged on
+2026-11-29). *Which rows the cadence policy does not govern* is the wider one,
+this branch's: a transport source, or any source declaring under an hour
+(`cadence_exempt_reason()`, the paragraph after next). *Which rows get the
+front of the queue under a backlog* is the narrower one, main's: a row
+declaring under 300 s (`CAD_REALTIME_SEC`, `cadence_is_realtime()`), because
+64 reserved slots can serve 22 feeds and cannot serve 3,149. Every row of the
+narrow class is in the wide one, so no row is exempt by one rule and held by
+the other.
+
+**A REAL-TIME FEED GETS THE FRONT OF THE QUEUE** (`CAD_REALTIME_SEC` in
+`core/cadence.h`): a row that DECLARES an interval under 300 s runs as
+declared under any policy — global, floor or ceiling — because an earthquake
+early warning read every six hours is not a slower feed, it is a useless one.
+To slow one down, set its own interval from its page. Two things in the
+dispatcher make the interval real under a backlog, which is the normal state
+at 96,472 scheduled rows: the last `SCHED_RT_RESERVE` (64) slots of the queue
+are theirs alone, and a healthy real-time row's key sits below every priority
+band — a failing one keeps its band, so backoff is not bypassed. Measured on a
+live boot at 8 workers with the queue pinned full and 17,187 rows deferred:
+`wolfx-eew` ran 21 times in 240 s, the 60 s feeds 4 times, `odpt-train`
+(30 s) 8 times. Run one by one the same day, 16 of the 22 store records;
+`odpt-train` needs its ODPT key and says so, and `certstream-jp`, `odpt-bus`,
+`flightradar-jp`, `airplanes-live-mil` and `nerv-feed` returned nothing or
+were refused from the measuring container — one reading each, nothing changed
+on it.
 
 **Realtime rows run outside the policy** (2026-11-14, the owner's decision:
 "let all transport or live-needing sources be real time"). A transport source
@@ -4872,7 +4962,7 @@ failing tests repaired. What it guarantees, and the knobs it adds:
   translation inputs are FENCED as untrusted text; a run's synthesis row is
   neither translated nor mined for entities. An LLM outage is NOT charged to
   the items it was asked about (only an answer the model gave is).
-* **Scheduler**: `JO_SCHED_WORKERS` defaults to **40** (ceiling 64; was 8 and
+* **Scheduler**: `JO_SCHED_WORKERS` defaults to **40** (ceiling 128; was 8 and
   32, the owner's decision of 2026-11-16) — the fleet needs ~38 busy workers to
   hold the 6 h policy (~529,000 runs a day at a 6.2 s mean run), and the old
   ceiling SILENTLY clamped a request for 40 to 32 (`busy=32/32`); every

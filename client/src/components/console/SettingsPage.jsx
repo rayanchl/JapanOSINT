@@ -1,15 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LuWifi, LuCircleCheck, LuCircleX, LuSun, LuMoon, LuRefreshCw } from 'react-icons/lu';
-import { api, errorMessage } from '../../api/client.js';
-import { usePagedList } from '../../hooks/usePagedList.js';
-import { useKeyedSources } from '../../hooks/useKeyedSources.js';
-import { searchPath } from '../../utils/sourceFormat.js';
+import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { savedStore } from '../../store/savedStore.js';
 import { ServerSettings } from '../auth/OnboardingFlow.jsx';
-import { ProbeActions, mergeStatusRow } from './ApiKeysPage.jsx';
+import { ProbeActions } from './ApiKeysPage.jsx';
+import { usePagedList } from '../../hooks/usePagedList.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
   Page, Section, Row, Pill, Button, Input, Segmented, ConfirmDialog,
@@ -20,10 +18,9 @@ import {
  * Settings — port of the iOS `SettingsTab` (+ `SourceScheduleSettingsView`).
  * Device-only preferences live in localStorage; server-side settings talk to:
  *   GET /api/health                       {status,timestamp}
- *   GET /api/sources/search               the list (server-searched, paged)
- *   GET /api/sources/:id                  one sources row (schedule_mode), per visible row
+ *   GET /api/sources/search, /api/sources/:id   paged search + one raw row (schedule_mode)
  *   PUT /api/sources/:id/schedule         {mode:"map_cron"|"search_only"}   (platform operator)
- *   GET /api/status                       {summary, apis[]}  (probe consent; loaded on demand)
+ *   GET /api/status/:id                   one status row (probe consent lives on probeConsent)
  */
 
 const THEME_KEY = 'osint:theme';
@@ -218,54 +215,25 @@ function DataCacheSection() {
 
 /* ---------------------------------------------------- source scheduling */
 
-/* Server-searched since 2026-11-07. This downloaded GET /api/sources — every
- * row of the sources table — and filtered it in the browser to show 60. The
- * list now comes from GET /api/sources/search (q, paged, measured total), and
- * each visible row reads its own mode from GET /api/sources/:id, because
- * search rows do not carry `schedule_mode`. What that costs, stated rather
- * than hidden: the fleet-wide "N cron · M search" tally is gone — no route
- * reports it without the whole table (a schedule_mode facet on search would). */
-function SourceScheduleSection() {
-  const [draft, setDraft] = useState('');
-  const [q, setQ] = useState('');
-  const list = usePagedList(searchPath({ q }), { pageSize: 25 });
-
-  return (
-    <Section label="Source scheduling" right={<Button size="sm" variant="ghost" onClick={() => list.reload()}><LuRefreshCw size={12} /></Button>}>
-      <div className="text-[11px] text-osint-muted">Map cron pre-collects on a schedule so the map is ready instantly. Search only skips the schedule and grabs live from the Search tab. Both still feed Intel everywhere. Server-wide: platform operators only.</div>
-      <form className="flex items-center gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); setQ(draft.trim()); }}>
-        <Input placeholder="Search sources (id, name, collector, host)…" value={draft} onChange={(e) => setDraft(e.target.value)} />
-        <Button type="submit" size="sm">Search</Button>
-      </form>
-      {list.loading && list.rows.length === 0 && <LoadingState label="Searching sources…" />}
-      {list.error && <ErrorNotice error={list.error} title="Could not search sources" onRetry={list.reload} className="mt-2" />}
-      {list.loaded && !list.error && (
-        <div className="mt-2 max-h-[420px] overflow-auto -mx-1 px-1">
-          {list.rows.length === 0 && <EmptyState title="No sources match." />}
-          {list.rows.map((r) => <ScheduleRow key={r.id} row={r} />)}
-          {list.rows.length > 0 && <PagedFooter shown={list.rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" className="pt-2" />}
-        </div>
-      )}
-    </Section>
-  );
-}
-
+/* The server searches and pages the registry (GET /api/sources/search); the
+ * schedule mode of ONE source is read when its row is opened (GET
+ * /api/sources/:id). This section used to download all /api/sources (~61k
+ * rows) to show sixty of them and rewrote that array on every toggle. */
 function ScheduleRow({ row }) {
-  const one = useApi(`/api/sources/${encodeURIComponent(row.id)}`, { deps: [row.id] });
+  const [open, setOpen] = useState(false);
+  const one = useApi(open ? `/api/sources/${encodeURIComponent(row.id)}` : null);
+  const [mode, setMode] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
-  const mode = one.data?.schedule_mode || (one.data ? 'map_cron' : null);
-  const setMode = async (m) => {
-    if (!mode || mode === m) return;
+  const current = mode || one.data?.schedule_mode || 'map_cron';
+  const choose = async (m) => {
+    if (m === current) return;
     setSaving(true); setSaveError(null);
-    const prev = one.data;
-    one.setData((d) => (d ? { ...d, schedule_mode: m } : d));
     try {
       await api.put(`/api/sources/${encodeURIComponent(row.id)}/schedule`, { mode: m });
-    } catch (e) {
-      one.setData(prev);
-      setSaveError(e);
-    } finally { setSaving(false); }
+      setMode(m);
+    } catch (e) { setSaveError(new Error(`Save failed for ${row.name || row.id}: ${e.message}`)); }
+    finally { setSaving(false); }
   };
   return (
     <div className="py-1 border-b border-osint-border last:border-0">
@@ -274,76 +242,96 @@ function ScheduleRow({ row }) {
           <span className="block text-xs text-osint-text truncate">{row.name || row.id}</span>
           <span className="block text-[10px] text-osint-muted font-mono truncate">{row.id}{row.category ? ` · ${row.category}` : ''}</span>
         </span>
-        <span className="flex items-center gap-1.5">
-          {(saving || one.loading) && <Spinner size={11} />}
-          {one.error
-            ? <span className="text-[10px] text-neon-red font-mono">mode unreadable — {errorMessage(one.error)}</span>
-            : mode && <Segmented value={mode} onChange={setMode} options={[{ value: 'map_cron', label: 'Map cron' }, { value: 'search_only', label: 'Search only' }]} />}
-        </span>
+        {!open
+          ? <Button size="sm" onClick={() => setOpen(true)} aria-label={`Edit schedule mode of ${row.id}`}>Mode…</Button>
+          : (
+            <span className="flex items-center gap-1.5">
+              {(saving || one.loading) && <Spinner size={11} />}
+              {one.data && <Segmented value={current} onChange={choose} options={[{ value: 'map_cron', label: 'Map cron' }, { value: 'search_only', label: 'Search only' }]} />}
+            </span>
+          )}
       </div>
-      {saveError && <div className="text-[10px] text-neon-red font-mono">Schedule change refused — {errorMessage(saveError)}</div>}
+      {one.error && <div className="text-[10px] text-neon-red font-mono">{one.error.message}</div>}
+      {saveError && <div className="text-[10px] text-neon-red font-mono">{saveError.message}</div>}
     </div>
+  );
+}
+
+function SourceScheduleSection() {
+  const [q, setQ] = useState('');
+  const [qApplied, setQApplied] = useState('');
+  const list = usePagedList(`/api/sources/search${qApplied ? `?q=${encodeURIComponent(qApplied)}&sort=name` : '?sort=name'}`, { pageSize: 50 });
+  return (
+    <Section label="Source scheduling" right={<Button size="sm" variant="ghost" onClick={() => list.reload()} aria-label="Reload sources"><LuRefreshCw size={12} /></Button>}>
+      <div className="text-[11px] text-osint-muted">Map cron pre-collects on a schedule so the map is ready instantly. Search only skips the schedule and grabs live from the Search tab. Both still feed Intel everywhere. Server-wide: platform operators only. Search for a source, then open its mode.</div>
+      <form className="flex items-center gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }}>
+        <Input aria-label="Search sources to schedule" placeholder="Search sources (Enter)…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Button type="submit" size="sm">Search</Button>
+      </form>
+      {list.loading && list.rows.length === 0 && <LoadingState label="Searching sources…" />}
+      {list.error && <ErrorNotice error={list.error} title="Could not load sources" onRetry={list.reload} className="mt-2" />}
+      {list.loaded && !list.error && (
+        <div className="mt-2 max-h-[420px] overflow-auto -mx-1 px-1">
+          {list.rows.length === 0 && <EmptyState title="No sources match." />}
+          {list.rows.map((r) => <ScheduleRow key={r.id} row={r} />)}
+          <PagedFooter className="pt-2" shown={list.rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />
+        </div>
+      )}
+    </Section>
   );
 }
 
 /* --------------------------------------------------------- probe consent */
 
-function ProbeConsentSection() {
-  /* Loaded on demand (useKeyedSources): this downloaded the whole
-   * /api/status catalogue every time Settings opened, to list the keyed
-   * sources, and no smaller route can filter to them yet. */
-  const keyed = useKeyedSources();
-  const [q, setQ] = useState('');
-  const rows = keyed.rows;
-  const filtered = useMemo(() => {
-    const qq = q.trim().toLowerCase();
-    return qq ? rows.filter((r) => (r.name || '').toLowerCase().includes(qq) || r.id.toLowerCase().includes(qq)) : rows;
-  }, [rows, q]);
-  const LIMIT = 40;
-  const [expanded, setExpanded] = useState(false);
-  const shown = expanded ? filtered : filtered.slice(0, LIMIT);
-  const onUpdate = (updated) => keyed.setData((d) => (d ? { ...d, apis: mergeStatusRow(d.apis, updated) } : d));
+/* A keyed source's probe consent, one source's status row at a time
+ * (GET /api/status/:id) — the old section downloaded the whole status dump
+ * to find the keyed rows. Opens on the sources the server reports as gated
+ * (waiting on a credential); a search reaches any other source. */
+function ProbeRow({ row }) {
+  const [open, setOpen] = useState(false);
+  const full = useApi(open ? `/api/status/${encodeURIComponent(row.id)}` : null);
+  const [upd, setUpd] = useState(null);
+  const r = upd || full.data;
+  return (
+    <div className="py-1.5 border-b border-osint-border last:border-0">
+      <div className="flex items-center gap-2">
+        <span className={cx('w-2 h-2 rounded-full flex-shrink-0', `status-${row.status || 'pending'}`)} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs text-osint-text truncate">{row.name || row.id}</span>
+          <span className="block text-[10px] text-osint-muted font-mono truncate">{row.id}{row.category ? ` · ${row.category}` : ''}</span>
+        </span>
+        {r ? <Pill tone={r.probeConsent ? 'success' : r.gated ? 'warning' : 'neutral'}>{r.probeConsent ? 'ALLOWED' : r.gated ? 'GATED' : 'MANUAL'}</Pill>
+          : <Button size="sm" onClick={() => setOpen(true)} aria-label={`Open probe consent of ${row.id}`}>Open</Button>}
+        {r && r.configured === false && <Pill tone="danger">NO KEY</Pill>}
+      </div>
+      {open && full.loading && !r && <div className="text-[10px] text-osint-muted ml-4">Loading…</div>}
+      {full.error && <div className="text-[10px] text-neon-red font-mono ml-4">{full.error.message}</div>}
+      {r && (r.requiresKey
+        ? <ProbeActions row={r} onUpdate={(u) => setUpd({ ...r, ...u })} />
+        : <div className="text-[10px] text-osint-muted ml-4">This source reports no credential requirement.</div>)}
+    </div>
+  );
+}
 
+function ProbeConsentSection() {
+  const [q, setQ] = useState('');
+  const [qApplied, setQApplied] = useState('');
+  const path = `/api/sources/search?${qApplied ? `q=${encodeURIComponent(qApplied)}` : 'health=gated'}`;
+  const list = usePagedList(path, { pageSize: 40 });
   return (
     <Section label="Probe consent">
-      <div className="text-[11px] text-osint-muted">Keyed sources are only auto-probed by the scheduler once you allow it here; a manual probe uses the configured key so the request actually reaches the upstream. Platform operators only.</div>
-      {!keyed.wanted && (
-        <div className="flex items-center justify-between gap-2 mt-2 text-[11px] text-osint-muted">
-          <span>Not loaded: listing keyed sources downloads the full source-status catalogue (no smaller route filters to them).</span>
-          <Button size="sm" onClick={keyed.load}>Load keyed sources</Button>
-        </div>
-      )}
-      {keyed.wanted && (
-        <div className="flex items-center gap-2 mt-2">
-          <Input placeholder="Filter keyed sources…" value={q} onChange={(e) => setQ(e.target.value)} />
-          {keyed.loaded && <span className="text-[10px] font-mono text-osint-muted whitespace-nowrap">{rows.filter((r) => r.probeConsent).length}/{rows.length} allowed</span>}
-        </div>
-      )}
-      {keyed.loading && !keyed.data && <LoadingState label="Loading status…" />}
-      {keyed.error && <ErrorNotice error={keyed.error} title="Could not load source status" onRetry={keyed.load} className="mt-2" />}
-      {keyed.data && (
+      <div className="text-[11px] text-osint-muted">Keyed sources are only auto-probed by the scheduler once you allow it here; a manual probe uses the configured key so the request actually reaches the upstream. Platform operators only. {qApplied ? `Showing a search for “${qApplied}”.` : 'Listing the sources currently waiting on a credential; search to reach any other source.'}</div>
+      <form className="flex items-center gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }}>
+        <Input aria-label="Search keyed sources" placeholder="Search sources (Enter)…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Button type="submit" size="sm">Search</Button>
+      </form>
+      {list.loading && list.rows.length === 0 && <LoadingState label="Loading sources…" />}
+      {list.error && <ErrorNotice error={list.error} title="Could not load sources" onRetry={list.reload} className="mt-2" />}
+      {list.loaded && !list.error && (
         <div className="mt-2 max-h-[420px] overflow-auto -mx-1 px-1">
-          {shown.length === 0 && <EmptyState title={rows.length === 0 ? 'No keyed sources in the registry.' : 'No keyed sources match.'} />}
-          {shown.map((r) => (
-            <div key={r.id} className="py-1.5 border-b border-osint-border last:border-0">
-              <div className="flex items-center gap-2">
-                <span className={cx('w-2 h-2 rounded-full flex-shrink-0', `status-${r.status || 'pending'}`)} />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xs text-osint-text truncate">{r.name || r.id}</span>
-                  <span className="block text-[10px] text-osint-muted font-mono truncate">{r.id}{r.category ? ` · ${r.category}` : ''}</span>
-                </span>
-                <Pill tone={r.probeConsent ? 'success' : r.gated ? 'warning' : 'neutral'}>{r.probeConsent ? 'ALLOWED' : r.gated ? 'GATED' : 'MANUAL'}</Pill>
-                {r.configured === false && <Pill tone="danger">NO KEY</Pill>}
-              </div>
-              <ProbeActions row={r} onUpdate={onUpdate} />
-            </div>
-          ))}
-          {filtered.length > shown.length && (
-            <div className="flex items-center justify-between pt-2 text-[11px] font-mono text-accent">
-              <span>showing {shown.length} of {filtered.length} sources</span>
-              <Button size="sm" onClick={() => setExpanded(true)}>Show all</Button>
-            </div>
-          )}
+          {list.rows.length === 0 && <EmptyState title={qApplied ? 'No sources match.' : 'No source is waiting on a credential.'} />}
+          {list.rows.map((r) => <ProbeRow key={r.id} row={r} />)}
+          <PagedFooter className="pt-2" shown={list.rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />
         </div>
       )}
     </Section>
@@ -356,7 +344,7 @@ function CredentialsSection() {
   const auth = useAuth();
   return (
     <Section label="Credentials">
-      <Row label="API keys (BYOK)" hint="Stored encrypted per workspace. Not yet used by collectors, which run on the platform keys.">
+      <Row label="API keys (BYOK)" hint="Stored encrypted per workspace and used for this workspace's entity pivots. Scheduled collection runs on the platform keys.">
         <Link to="/console/api-keys" className="text-accent hover:underline">Open ›</Link>
       </Row>
       {auth.role === 'owner' && (
@@ -365,7 +353,7 @@ function CredentialsSection() {
         </Row>
       )}
       {auth.isPlatformAdmin && (
-        <Row label="Platform keys" hint="The credentials collectors actually run with.">
+        <Row label="Platform keys" hint="The credentials scheduled collectors run with; a workspace key overrides one for that workspace's pivots.">
           <Link to="/console/api-keys?scope=platform" className="text-accent hover:underline">Open ›</Link>
         </Row>
       )}

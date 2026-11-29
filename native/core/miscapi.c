@@ -9,6 +9,7 @@
 #include <string.h>
 #include <time.h>
 #include <sys/time.h>
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 /* one SELECT * row → cJSON object, sqlite type → JSON type (mirrors
  * better-sqlite3 row objects + JSON.stringify). */

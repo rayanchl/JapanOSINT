@@ -15,6 +15,7 @@
 #include <sys/time.h>
 #include <math.h>
 #include "source_trust.h"
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 /* explicit column order shared by item-by-uid and list-items so rows can be
  * read by fixed index (== rowToItem field access in intelStore.js). */

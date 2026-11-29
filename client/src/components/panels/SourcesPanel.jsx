@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { errorMessage } from '../../api/client.js';
-import { probeSource, setProbeConsent } from '../../api/probe.js';
+import apiUrl from '../../utils/apiUrl.js';
 import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
-import { searchPath } from '../../utils/sourceFormat.js';
+import { useAuthOptional } from '../../auth/AuthContext.jsx';
+import { PagedFooter } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import StatusBadge from '../ui/StatusBadge';
 import LoadingSpinner from '../ui/LoadingSpinner';
@@ -12,35 +12,26 @@ import FollowPanel from './FollowPanel';
 import DatabaseExplorerTab from './DatabaseExplorerTab';
 import DatabaseSchedulerTab from './DatabaseSchedulerTab';
 
-/* Each filter is a SERVER filter on GET /api/sources/search (2026-11-07):
- * this panel used to download the whole /api/status catalogue every 30 s and
- * filter it in the browser. `health=gated` is the search's state for a source
- * that needs a credential it does not have; the old separate "Missing key"
- * filter (requiresKey && !configured) has no search counterpart and is folded
- * into it — a `requires_key` filter on search would bring it back. */
 const FILTERS = [
-  { key: 'all', label: 'All', q: {} },
-  { key: 'working', label: 'Working', q: { health: 'ok' } },
-  { key: 'online', label: 'Online', q: { status: 'online' } },
-  { key: 'degraded', label: 'Degraded', q: { status: 'degraded' } },
-  { key: 'offline', label: 'Offline', q: { status: 'offline' } },
-  { key: 'pending', label: 'Pending', q: { status: 'pending' } },
-  { key: 'gated', label: 'Gated (needs key)', q: { health: 'gated' } },
+  { key: 'all', label: 'All' },
+  { key: 'working', label: 'Working' },
+  { key: 'online', label: 'Online' },
+  { key: 'degraded', label: 'Degraded' },
+  { key: 'offline', label: 'Offline' },
+  { key: 'pending', label: 'Pending' },
+  { key: 'gated', label: 'Gated / needs key' },
 ];
 
-/* A search row in the field names this panel's renderers were written for
- * (statusapi's camelCase). Key/probe fields are not on a search row; they
- * arrive from GET /api/status/:id when the card is opened. */
-function fromSearchRow(r) {
-  return {
-    id: r.id, name: r.name || r.id, nameJa: r.name_ja, category: r.category, type: r.type,
-    description: r.description, url: r.url, status: r.status || 'pending',
-    gated: r.health?.state === 'gated', health: r.health,
-    lastCheck: r.last_check, lastSuccess: r.last_success,
-    responseTimeMs: r.response_time_ms, recordsCount: r.records_last_run, errorMessage: r.error_message,
-    intelTotal: r.item_count, intelGeocoded: r.geocoded,
-  };
-}
+/* The panel pages through the server's own search instead of downloading
+ * every registered source: each filter is a query the server answers. */
+const FILTER_QUERY = {
+  working: 'health=ok&status=online',
+  online: 'status=online',
+  degraded: 'status=degraded',
+  offline: 'status=offline',
+  pending: 'status=pending',
+  gated: 'health=gated',
+};
 
 function prettyJson(str) {
   if (!str) return '';
@@ -150,14 +141,9 @@ function ProbeDetail({ api }) {
   );
 }
 
-function ApiRow({ api: listRow, expanded, onToggle }) {
-  // The full status row (keys, probe request/response) for this one source,
-  // read when the card opens — GET /api/status/:id, not the whole catalogue.
-  const one = useApi(expanded ? `/api/status/${encodeURIComponent(listRow.id)}` : null, { enabled: expanded, deps: [expanded, listRow.id] });
-  const [patch, setPatch] = useState(null);
-  const api = { ...listRow, ...(one.data || {}), ...(patch || {}), name: (one.data?.name || listRow.name) };
-  const keysKnown = Boolean(one.data);
-  const onApiUpdate = (updated) => { const { ok: _ok, ...rest } = updated || {}; setPatch((p) => ({ ...(p || {}), ...rest })); };
+function ApiRowBody({ api, expanded, onToggle, onApiUpdate }) {
+  const auth = useAuthOptional();
+  const isOperator = Boolean(auth?.isPlatformAdmin);
   const [pinging, setPinging] = useState(false);
   const [consentBusy, setConsentBusy] = useState(false);
   const [actionError, setActionError] = useState(null);
@@ -167,9 +153,14 @@ function ApiRow({ api: listRow, expanded, onToggle }) {
     setActionError(null);
     setPinging(true);
     try {
-      onApiUpdate(await probeSource(api.id));
+      const res = await fetch(apiUrl(`/api/status/${encodeURIComponent(api.id)}/probe`), {
+        method: 'POST',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const updated = await res.json();
+      onApiUpdate?.(updated);
     } catch (err) {
-      setActionError(`Ping refused — ${errorMessage(err)}`);
+      setActionError(err.message || 'Ping failed');
     } finally {
       setPinging(false);
     }
@@ -180,9 +171,17 @@ function ApiRow({ api: listRow, expanded, onToggle }) {
     setActionError(null);
     setConsentBusy(true);
     try {
-      onApiUpdate(await setProbeConsent(api.id, !api.probeConsent));
+      const res = await fetch(apiUrl(`/api/status/${encodeURIComponent(api.id)}/consent`), {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        // The server reads `consent` (httpd.c) and 400s anything else.
+        body: JSON.stringify({ consent: !api.probeConsent }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const updated = await res.json();
+      onApiUpdate?.(updated);
     } catch (err) {
-      setActionError(`Consent update refused — ${errorMessage(err)}`);
+      setActionError(err.message || 'Consent update failed');
     } finally {
       setConsentBusy(false);
     }
@@ -217,9 +216,7 @@ function ApiRow({ api: listRow, expanded, onToggle }) {
           <StatusBadge type="status" value={api.gated ? 'gated' : api.status} />
         </div>
         <div className="col-span-3 flex justify-end">
-          {keysKnown ? <KeyPills api={api} /> : (api.gated && api.health?.credentials_required?.length
-            ? <span className="px-1.5 py-0.5 rounded text-[9px] bg-status-offline/15 text-status-offline border border-status-offline/30 font-mono">needs {api.health.credentials_required.join(', ')}</span>
-            : null)}
+          <KeyPills api={api} />
         </div>
         <div className="col-span-1 text-osint-muted text-xs text-right">
           {expanded ? '▾' : '▸'}
@@ -228,8 +225,6 @@ function ApiRow({ api: listRow, expanded, onToggle }) {
 
       {expanded && (
         <div className="px-3 pb-2 pt-1 text-[10px] text-osint-muted border-t border-osint-border/40 space-y-1">
-          {one.loading && !one.data && <div>Loading this source's key and probe detail…</div>}
-          {one.error && <div className="text-status-offline">Key and probe detail unavailable — {errorMessage(one.error)}</div>}
           {api.description && (
             <div className="text-osint-text">{api.description}</div>
           )}
@@ -317,7 +312,10 @@ function ApiRow({ api: listRow, expanded, onToggle }) {
               </div>
             </div>
           )}
-          {keysKnown && api.requiresKey && (
+          {api.requiresKey && !isOperator && (
+            <div className="pt-1 text-[10px] text-osint-muted">Ping and scheduled probing are operator actions (read-only for you).</div>
+          )}
+          {api.requiresKey && isOperator && (
             <div className="pt-1 flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -368,32 +366,63 @@ function ApiRow({ api: listRow, expanded, onToggle }) {
               </a>
             </div>
           )}
-          {keysKnown && <ProbeDetail api={api} />}
+          <ProbeDetail api={api} />
         </div>
       )}
     </div>
   );
 }
 
+/* One search-result row. Collapsed it shows what the search carries; opening
+ * it reads that ONE source's status row (GET /api/status/:id) — the probe
+ * request/response, env vars and consent that the list never needed. */
+function adaptRow(row) {
+  const need = row.health?.credentials_required || [];
+  return {
+    id: row.id, name: row.name || row.id, nameJa: row.name_ja, status: row.status || 'pending',
+    gated: row.health?.state === 'gated', requiresKey: need.length > 0, configured: false,
+    envVars: [], missingVars: need, category: row.category, type: row.type, description: row.description,
+  };
+}
+
+function ApiRow({ row, expanded, onToggle }) {
+  const full = useApi(expanded ? `/api/status/${encodeURIComponent(row.id)}` : null);
+  const [upd, setUpd] = useState(null);
+  const api = upd || full.data || adaptRow(row);
+  const have = Boolean(upd || full.data);
+  return (
+    <>
+      <ApiRowBody api={api} expanded={expanded && have} onToggle={onToggle} onApiUpdate={(u) => setUpd({ ...(full.data || adaptRow(row)), ...u })} />
+      {expanded && !have && (
+        <div className="text-[10px] text-osint-muted px-2 pb-1">
+          {full.error ? `Could not load this source's status row: ${full.error.message}` : 'Loading this source…'}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function SourcesPanel({ onClose }) {
   const [filter, setFilter] = useState('all');
-  const [draft, setDraft] = useState('');
   const [search, setSearch] = useState('');
+  const [searchApplied, setSearchApplied] = useState('');
   const [expandedId, setExpandedId] = useState(null);
   // Tabs: sources | discovery | follow | tables | scheduler
   const [tab, setTab] = useState('sources');
-  useEffect(() => { const t = setTimeout(() => setSearch(draft.trim()), 300); return () => clearTimeout(t); }, [draft]);
 
-  // The counters: /api/status?summary=1, which counts every source server
-  // side and ships no rows. Polled every 30 s as the panel always was.
-  const sum = useApi(tab === 'sources' ? '/api/status?summary=1' : null, { enabled: tab === 'sources', poll: 30_000, deps: [tab] });
-  const f = FILTERS.find((x) => x.key === filter) || FILTERS[0];
-  const path = useMemo(() => searchPath({ q: search, ...f.q, sort: 'name' }), [search, f]);
-  const list = usePagedList(tab === 'sources' ? path : null, { pageSize: 50, enabled: tab === 'sources' });
-  const filtered = useMemo(() => list.rows.map(fromSearchRow), [list.rows]);
+  // Counters only (?summary=1): the whole catalogue is never downloaded.
+  const sum = useApi('/api/status?summary=1', { poll: 30_000 });
   const data = sum.data;
-  const loading = list.loading;
-  const error = list.error ? errorMessage(list.error) : null;
+  const loading = sum.loading;
+  const error = sum.error ? (sum.error.message || 'Failed to load') : null;
+  const path = useMemo(() => {
+    const parts = [];
+    if (FILTER_QUERY[filter]) parts.push(FILTER_QUERY[filter]);
+    if (searchApplied) parts.push(`q=${encodeURIComponent(searchApplied)}`);
+    return `/api/sources/search${parts.length ? `?${parts.join('&')}` : ''}`;
+  }, [filter, searchApplied]);
+  const list = usePagedList(path, { pageSize: 50, enabled: tab === 'sources' });
+  const filtered = list.rows;
 
   const summary = data?.summary;
 
@@ -504,10 +533,12 @@ export default function SourcesPanel({ onClose }) {
 
       <div className="px-3 py-2 border-b border-osint-border/40 space-y-2 flex-shrink-0">
         <input
-          type="text"
-          placeholder="Search sources (server-side: id, name, 日本語, collector, host)…"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          type="search"
+          aria-label="Search sources"
+          placeholder="Search sources (press Enter)…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') setSearchApplied(search.trim()); }}
           className="w-full bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-xs text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-neon-cyan/50"
         />
         <div className="flex flex-wrap gap-1">
@@ -515,6 +546,7 @@ export default function SourcesPanel({ onClose }) {
             <button
               key={f.key}
               type="button"
+              aria-pressed={filter === f.key}
               onClick={() => setFilter(f.key)}
               className={`px-2 py-0.5 rounded text-[10px] border transition-colors ${
                 filter === f.key
@@ -529,7 +561,7 @@ export default function SourcesPanel({ onClose }) {
       </div>
 
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-        {loading && list.rows.length === 0 && (
+        {loading && !data && (
           <div className="flex items-center justify-center py-6">
             <LoadingSpinner />
           </div>
@@ -540,43 +572,36 @@ export default function SourcesPanel({ onClose }) {
         {error && (
           <div className="text-status-offline text-xs px-2 py-3">
             Failed to load sources: {error}
-            {list.rows.length > 0 && ' — the rows below are the last successful fetch, not current.'}
+            {data && ' — the rows below are the last successful fetch, not current.'}
           </div>
         )}
-        {sum.error && (
-          <div className="text-status-offline text-[10px] px-2">Fleet counters unavailable — {errorMessage(sum.error)}</div>
+        {list.loading && filtered.length === 0 && (
+          <div className="flex items-center justify-center py-6"><LoadingSpinner /></div>
         )}
-        {list.loaded && !error && filtered.length === 0 && (
+        {list.error && (
+          <div className="text-status-offline text-xs px-2 py-3">Failed to search sources: {list.error.message}</div>
+        )}
+        {list.loaded && !list.error && filtered.length === 0 && (
           <div className="text-osint-muted text-xs px-2 py-4 text-center">
             No sources match the current filter.
           </div>
         )}
-        {filtered.map((api) => (
-            <ApiRow
-              key={api.id}
-              api={api}
-              expanded={expandedId === api.id}
-              onToggle={() =>
-                setExpandedId((id) => (id === api.id ? null : api.id))
-              }
-            />
-          ))}
+        {filtered.map((row) => (
+          <ApiRow
+            key={row.id}
+            row={row}
+            expanded={expandedId === row.id}
+            onToggle={() => setExpandedId((id) => (id === row.id ? null : row.id))}
+          />
+        ))}
         {filtered.length > 0 && (
-          <div className="flex items-center gap-2 px-1 py-1 text-[10px] font-mono text-osint-muted">
-            <span>{filtered.length.toLocaleString()} of {list.total != null ? list.total.toLocaleString() : 'an unreported number of'} sources</span>
-            {list.hasMore && (
-              <button type="button" onClick={list.loadMore} disabled={list.loadingMore} className="px-2 py-0.5 rounded border border-osint-border hover:text-neon-cyan disabled:opacity-40">
-                {list.loadingMore ? 'Loading…' : 'Load more'}
-              </button>
-            )}
-            {list.moreError && <span className="text-status-offline">next page failed — {errorMessage(list.moreError)}</span>}
-          </div>
+          <PagedFooter shown={filtered.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />
         )}
       </div>
 
       {data && (
         <div className="px-3 py-1.5 border-t border-osint-border/40 text-[10px] text-osint-muted flex items-center justify-between flex-shrink-0">
-          <span>Counters refresh every 30 s; the list is a server search (reload with the filter buttons)</span>
+          <span>Counters refresh every 30 s</span>
           <span className="font-mono">
             Updated {relativeTime(data.timestamp)}
           </span>

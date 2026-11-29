@@ -10,7 +10,7 @@ import { rejectBodyError, ApiError } from '../../api/client.js';
 import ErrorBoundary from '../ui/ErrorBoundary.jsx';
 import StationPopup from '../map/popups/StationPopup.jsx';
 import VehiclePopup from '../map/popups/VehiclePopup.jsx';
-import SourceDetailPage, { describeEffective, describePaging, RunsLog } from '../sources/SourceDetailPage.jsx';
+import SourceDetailPage, { describeEffective, describePaging, RunHistory } from '../sources/SourceDetailPage.jsx';
 import CadenceCard from '../sources/CadenceCard.jsx';
 
 const realFetch = globalThis.fetch;
@@ -133,7 +133,7 @@ describe('source detail', () => {
       return { data: Array.from({ length: n }, (_, i) => ({ id: offset + i, timestamp: '2026-11-01T00:00:00Z', status: 'ok', records_fetched: 1, stored: 1 })),
         page: { limit, offset, total: 70 } };
     });
-    render(<MemoryRouter><RunsLog sourceId="S1" /></MemoryRouter>);
+    render(<MemoryRouter><RunHistory sourceId="S1" /></MemoryRouter>);
     await waitFor(() => expect(screen.getByText(/50 of 70/)).toBeTruthy());
     fireEvent.click(screen.getByRole('button', { name: /Load more/ }));
     await waitFor(() => expect(calls.some((u) => qp(u, 'offset') === '50')).toBe(true));

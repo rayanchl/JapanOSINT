@@ -24,6 +24,7 @@
 #include <math.h>
 #include <sys/time.h>
 #include <time.h>
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 #define CAMERA_SOURCE_ID "camera-discovery"
 

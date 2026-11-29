@@ -49,6 +49,11 @@
  * caller MUST pair it with hostgate_release), 0 if it timed out or the host
  * is exempt/unparseable (the caller must NOT release). */
 int  hostgate_acquire(const char *url, int max_wait_ms);
+/* The calling thread's run-cancel flag (NULL clears it). While it reads
+ * non-zero, hostgate_acquire returns 0 at once instead of waiting, and the
+ * HTTP client makes no request; see hostgate_cancelled(). */
+void hostgate_set_cancel(volatile int *flag);
+int hostgate_cancelled(void);
 
 /* Releases the slot taken by a hostgate_acquire that returned 1. */
 void hostgate_release(const char *url);
@@ -129,6 +134,14 @@ const char *hostgate_url_reason(int rc);
  * restores on every exit path. NEVER for a URL a collector, a tenant or an LLM
  * chose — the flag marks a call whose URL came from operator configuration. */
 int hostgate_service_scope(int on);
+
+/* Classifies one already-resolved address in its textual form ("93.184.216.34",
+ * "::1"). `strict` selects the two strengths: 0 = metadata and link-local
+ * only, 1 = loopback, RFC1918, CGNAT and unique-local too. Public because
+ * http_request_strict()'s per-connection hook and the raw-socket probes
+ * (port_scanner, ssl_analyzer, email_validator) judge an address at the strict
+ * strength whatever the floor is set to. Unparseable text is allowed. */
+int hostgate_addr_check(const char *ip_text, int strict);
 
 /* hostgate_addr_check() at the CURRENT floor, i.e. honouring
  * JO_HTTP_BLOCK_PRIVATE and hostgate_service_scope(). Use this — not hostgate_addr_check(ip, 0) — anywhere

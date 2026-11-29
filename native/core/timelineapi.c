@@ -40,6 +40,7 @@
 #include <string.h>
 #include <time.h>
 #include <sys/time.h>
+#include "../lib/jocore.h"   /* jo_iso_now */
 
 /* strftime() format literals, kept as SQL string literals so they can be
  * spliced into generated SQL with %s — never as a printf format, or the %Y

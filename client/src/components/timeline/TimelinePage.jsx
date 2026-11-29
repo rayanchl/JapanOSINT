@@ -3,8 +3,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { LuRefreshCw, LuMapPin, LuFileText, LuAtSign, LuBell, LuX } from 'react-icons/lu';
 import { api } from '../../api/client.js';
-import SourcePicker from '../sources/SourcePicker.jsx';
 import { Page, Card, Button, Input, Field, Segmented, ErrorNotice, EmptyState, LoadingState, CopyButton, cx } from '../ui/kit.jsx';
+import Typeahead from '../ui/Typeahead.jsx';
 import { fmtAbs } from '../../utils/time.js';
 
 /**
@@ -137,6 +137,10 @@ export default function TimelinePage() {
     finally { setLoadingMore(false); }
   };
 
+  // The source filter is a typeahead on the server's search: the catalogue is
+  // never loaded (it was /api/intel/sources, every source, to fill a <select>).
+  const [sourceLabel, setSourceLabel] = useState('');
+
   const totals = meta?.totals || buckets.reduce((a, b) => ({ intel: a.intel + (b.intel || 0), mentions: a.mentions + (b.mentions || 0), alerts: a.alerts + (b.alerts || 0) }), { intel: 0, mentions: 0, alerts: 0 });
   const notes = [...(meta?.notes || []), ...(meta?.listNotes || [])].filter((v, i, a) => a.indexOf(v) === i);
   const caseFilterDropped = caseId && notes.some((n) => n === 'case_items_table_missing' || n === 'cases_table_missing');
@@ -158,9 +162,10 @@ export default function TimelinePage() {
           <Field label="Window"><Segmented value={windowSel} onChange={(v) => { setWindowSel(v); setFocused(null); }} options={WINDOWS} /></Field>
           <Field label="Histogram"><Segmented value={bucket} onChange={(v) => { setBucket(v); setFocused(null); }} options={[{ value: 'hour', label: 'Hourly' }, { value: 'day', label: 'Daily' }]} /></Field>
           <Field label="Source">
-            {/* Server-searched (SourcePicker); this used to download the whole
-              * /api/intel/sources catalogue to fill a <select>. Empty = all. */}
-            <SourcePicker value={source} onChange={setSource} placeholder="all sources — type to search" className="inline-block max-w-[240px]" />
+            <Typeahead label="Source" value={source} valueLabel={sourceLabel} clearLabel="All sources" placeholder="All sources — type to search"
+              onChange={(v, o) => { setSource(v); setSourceLabel(o?.label || ''); }}
+              pathFor={(t) => `/api/sources/search?limit=20&has_items=1${t ? `&q=${encodeURIComponent(t)}` : '&sort=items&desc=1'}`}
+              pick={(j) => (Array.isArray(j?.data) ? j.data : []).map((r) => ({ value: r.id, label: r.name || r.id, sub: r.id }))} />
           </Field>
           <Field label="By meaning (semantic)">
             <form className="inline-flex gap-1" onSubmit={(e) => { e.preventDefault(); setSemQ(semDraft.trim()); setFocused(null); }}>

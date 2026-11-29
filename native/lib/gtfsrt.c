@@ -323,7 +323,7 @@ static int m_tu(rd *r, gtfsrt_trip_update *t) {
 static int m_position(rd *r, gtfsrt_vehicle *v) {
   int have_lat = 0, have_lon = 0;
   LOOP(r)
-    int rc; float fl;
+    int rc; float fl = 0;
     switch (f) {
     case 1: rc = rd_float(r, wt, &fl); v->lat = fl; have_lat = 1; break;
     case 2: rc = rd_float(r, wt, &fl); v->lon = fl; have_lon = 1; break;

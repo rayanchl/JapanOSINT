@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams, Link, useParams } from 'react-router-dom';
-import { LuPlay } from 'react-icons/lu';
-import { api, errorMessage } from '../../api/client.js';
+import RunControl from '../sources/RunControl.jsx';
 import { useApi } from '../../hooks/useApi.js';
+import { errorMessage } from '../../api/client.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
 import { useRecordSearch } from '../../api/searchHistory.js';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
@@ -15,28 +15,19 @@ import { relativeTime, fmtAbs } from '../../utils/time.js';
 /** Items of one source — iOS `IntelSourceItemsView`. */
 export default function IntelSourceItemsPage() {
   const { id } = useParams();
-  /* One source's header from GET /api/sources/:id/detail (2026-11-07). It
-   * used to download the whole GET /api/intel/sources catalogue — every
-   * registered source with its aggregates — to read one row's name. The
-   * detail route answers 404 for an id the registry does not hold (a breach
-   * catalogue entry, a retired source whose items remain), which is said as
-   * such below rather than as a failure. The catalogue's `ttl_ms` has no
-   * counterpart in the detail body and is no longer shown. */
-  const detail = useApi(`/api/sources/${encodeURIComponent(id)}/detail`, { deps: [id] });
-  const notRegistered = detail.error?.status === 404;
+  // ONE source's metadata: the detail route, not the whole registry joined to
+  // its aggregates (which this page used to download to find() a single row).
+  const sources = useApi(`/api/sources/${encodeURIComponent(id)}/detail`);
   const source = useMemo(() => {
-    const d = detail.data;
+    const d = sources.data;
     if (!d?.registry) return null;
-    const r = d.registry, x = d.data || {};
     return {
-      id: r.id, name: r.name, name_ja: r.name_ja, description: r.description, category: r.category, url: r.url, kind: r.kind,
-      item_count: x.item_count, geocoded: x.geocoded, awaiting_geo: x.awaiting_geo, last_fetched: x.last_fetched, last_published: x.last_published,
+      id: d.registry.id, name: d.registry.name, name_ja: d.registry.name_ja, description: d.registry.description,
+      category: d.registry.category, kind: d.registry.kind, url: d.registry.url,
+      item_count: d.data?.item_count, geocoded: d.data?.geocoded, awaiting_geo: d.data?.awaiting_geo,
+      last_fetched: d.data?.last_fetched, last_published: d.data?.last_published,
     };
-  }, [detail.data]);
-  const auth = useAuthOptional();
-  /* Same gate as the server's /run route: platform operator, or owner/admin
-   * of the active workspace. */
-  const canRun = auth?.isPlatformAdmin === true || Boolean(auth?.canManageWorkspace);
+  }, [sources.data]);
   // ?q= reopens a search made here (a history or shared link).
   const [urlParams] = useSearchParams();
   const [q, setQ] = useState(() => urlParams.get('q') || '');
@@ -46,7 +37,6 @@ export default function IntelSourceItemsPage() {
   const [geo, setGeo] = useState(false);
   const [sort, setSort] = useState('newest');
   const [view, setView] = useState('original');
-  const [running, setRunning] = useState(false);
 
   // Pinned per preset choice — sinceIso() per render refetched forever.
   const sinceAt = useSinceIso(since);
@@ -79,27 +69,15 @@ export default function IntelSourceItemsPage() {
     } catch (e) { toast(`Export refused — ${errorMessage(e)}`, { tone: 'danger', ttl: 6000 }); }
     finally { setExporting(false); }
   };
-
-  const run = async () => {
-    setRunning(true);
-    try {
-      const r = await api.post(`/api/intel/sources/${encodeURIComponent(id)}/run`);
-      toast(`ran: ${r?.ingested ?? '?'} new rows in ${r?.duration_ms ?? '?'} ms`, { tone: 'accent', ttl: 5000 });
-      reload(); detail.reload({ silent: true, query: { fresh: 1 } });
-    } catch (e) { toast(e?.status === 409 ? 'a run is already in flight' : errorMessage(e), { tone: 'danger', ttl: 5000 }); }
-    finally { setRunning(false); }
-  };
-
   const isBreach = source?.category === 'breach';
 
   return (
     <Page wide
       title={<span className="flex items-center gap-2 flex-wrap">{source?.name || id}{source?.name_ja && source.name_ja !== source.name && <span className="text-sm text-osint-muted font-normal">{source.name_ja}</span>}</span>}
       subtitle={<span><Link to="/intel?view=sources" className="hover:text-accent">← all sources</Link> · <span className="font-mono">{id}</span> · <Link to={`/console/sources/${encodeURIComponent(id)}`} className="text-accent hover:underline">how this source works →</Link>{source?.description ? ` — ${source.description}` : ''}</span>}
-      actions={!isBreach && source && source.kind !== 'internal' && canRun && <Button variant="primary" busy={running} onClick={run}><LuPlay size={13} /> Run now</Button>}
+      actions={!isBreach && source && <RunControl source={source} onDone={() => { reload(); sources.reload({ silent: true }); }} />}
     >
-      {detail.error && !notRegistered && <ErrorNotice error={detail.error} title="Could not load source metadata" onRetry={detail.reload} />}
-      {notRegistered && <div className="text-[11px] text-osint-muted">No registered source has this id (a breach-catalogue entry or a retired source); its stored items are listed below.</div>}
+      {sources.error && sources.error.status !== 404 && <ErrorNotice error={sources.error} title="Could not load source metadata" onRetry={sources.reload} />}
       {source && (
         <Card>
           <KV pairs={[
@@ -115,10 +93,10 @@ export default function IntelSourceItemsPage() {
       )}
 
       <form onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }} className="flex flex-wrap items-center gap-2">
-        <Input className="flex-1 min-w-[180px]" placeholder="search within this source…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Input className="flex-1 min-w-[180px]" aria-label="Search within this source" placeholder="search within this source…" value={q} onChange={(e) => setQ(e.target.value)} />
         <Button type="submit">Search</Button>
         <Segmented value={since} onChange={setSince} options={SINCE_PRESETS} />
-        <Input className="w-[140px]" placeholder="record_type" value={rt} onChange={(e) => setRt(e.target.value)} />
+        <Input className="w-[140px]" aria-label="Record type filter" placeholder="record_type" value={rt} onChange={(e) => setRt(e.target.value)} />
         <Toggle on={geo} onChange={setGeo} label="geolocated" />
         {qApplied && <Segmented value={sort} onChange={setSort} options={[{ value: 'newest', label: 'newest' }, { value: 'relevance', label: 'relevance' }, { value: 'trust', label: 'trust' }, { value: 'hybrid', label: 'hybrid' }]} />}
         <Segmented value={view} onChange={setView} options={[{ value: 'original', label: '原文' }, { value: 'translated', label: 'EN' }, { value: 'both', label: 'both' }]} />
