@@ -57,6 +57,18 @@ long intel_sink_stored(const intel_sink *k, int *exact);
  * stored MINUS this. Same -1 contract as intel_sink_stored(). */
 long intel_sink_stored_notices(const intel_sink *k);
 
+/* BATCHED WRITES, opt-in per sink. With n > 1 emit() copies the record and
+ * returns 0; records are written n to a transaction, when the batch fills,
+ * when the oldest has waited two seconds (checked on the next emit), and
+ * always before intel_sink_stored*(), intel_sink_flush() and
+ * intel_sink_free(). A record a batch could not store is counted in
+ * intel_sink_failed() instead of being reported by emit()'s return value, and
+ * a failed COMMIT loses its whole batch. One commit per record costs about
+ * 2 ms each under a busy scheduler; see docs/source-scheduling-audit. */
+void intel_sink_set_batch(intel_sink *k, int n);
+void intel_sink_flush(intel_sink *k);
+long intel_sink_failed(const intel_sink *k);
+
 /* 1 if `it` is a `collector-*-notice` record — collector-truncation-notice,
  * collector-shape-notice, collector-status-notice (which carries
  * needs_credential): data ABOUT a run, not a record OF the source.

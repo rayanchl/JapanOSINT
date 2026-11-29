@@ -1,3 +1,4 @@
+#include "../lib/joclock.h"
 #include "intel.h"
 #include "fts.h"
 #include "fts_schema.h"
@@ -97,7 +98,16 @@ typedef struct {
   sqlite3_stmt *q_probe, *q_upsert, *q_touch;
   fts_stmts     fts;
   EVP_MD_CTX   *md;           /* content-hash context, reused across emits */
+  /* BATCHED WRITES (intel_sink_set_batch). Items wait here, deep-copied, and
+   * are written `batch_cap` to a transaction. Nothing holds a database lock
+   * while they wait, so a collector that blocks between emits blocks nobody. */
+  int          batch_cap;     /* 0 = one transaction per record, as before */
+  int          batch_n;
+  intel_item  *batch;         /* batch_cap owned copies */
+  long long    batch_t0;      /* jo_mono_ms() of the oldest waiting item */
+  long         failed;        /* records a batch could not store */
 } sink_state;
+
 
 static void fts_stmts_free(fts_stmts *f) {
   sqlite3_finalize(f->map_sel); sqlite3_finalize(f->ins);
@@ -509,8 +519,18 @@ static int content_hash(sink_state *st, const intel_item *it,
   return 1;
 }
 
-static int emit(struct intel_sink *self, const intel_item *it) {
-  sink_state *st = self->ctx;
+/* What emit_row() leaves for after the COMMIT when it runs inside a batch. */
+typedef struct {
+  char uid[UID_CAP];
+  int  ok, notice, changes, is_new;
+  char *seg_title, *seg_body;       /* owned; NULL on the unchanged path */
+} row_post;
+
+/* One record. `post` NULL: its own transaction and its after-commit work, as
+ * always. `post` set: the caller holds one transaction for the whole batch,
+ * so this neither begins nor commits, a failed statement undoes only itself,
+ * and the after-commit work is handed back in *post. */
+static int emit_row(sink_state *st, const intel_item *it, row_post *post) {
   sqlite3 *h = st->db->h;
   /* Statements belong to a connection; a sink re-pointed at another handle
    * (never done today) must not step a statement from the old one. */
@@ -602,6 +622,11 @@ static int emit(struct intel_sink *self, const intel_item *it) {
                       "row not counted\n", st->source_id, uid, sqlite3_errmsg(h));
       return -1;
     }
+    if (post) {
+      snprintf(post->uid, sizeof post->uid, "%s", uid);
+      post->ok = 1; post->notice = intel_item_is_notice(it);
+      return 0;
+    }
     if (seen_add(st, uid) && intel_item_is_notice(it)) st->seen_notice_n++;
     return 0;
   }
@@ -611,10 +636,10 @@ static int emit(struct intel_sink *self, const intel_item *it) {
   char *seg_title = fts_segment(it->title ? it->title : "");
   char *seg_body  = fts_segment_body(it->body);
 
-  sqlite3_exec(h, "BEGIN", NULL, NULL, NULL);
+  if (!post) sqlite3_exec(h, "BEGIN", NULL, NULL, NULL);
   sqlite3_stmt *s = stmt_get(h, &st->q_upsert, SQL_UPSERT);
   if (!s) {
-    sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    if (!post) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
     free(seg_title); free(seg_body);
     return -1;
   }
@@ -643,7 +668,9 @@ static int emit(struct intel_sink *self, const intel_item *it) {
   int rc = sqlite3_step(s);
   sqlite3_reset(s);
   if (rc != SQLITE_DONE) {
-    sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    if (!post) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    else fprintf(stderr, "[intel] %s: upsert failed for %s (%s) — row not stored\n",
+                 st->source_id, uid, sqlite3_errmsg(h));
     free(seg_title); free(seg_body);
     return -1;
   }
@@ -658,6 +685,13 @@ static int emit(struct intel_sink *self, const intel_item *it) {
    * written, and `stored` counting it. Roll back explicitly — some failures
    * leave the transaction open on this connection, and the next emit's BEGIN
    * would then fail and fold it into an unrelated row's transaction. */
+  if (post) {
+    snprintf(post->uid, sizeof post->uid, "%s", uid);
+    post->ok = 1; post->notice = intel_item_is_notice(it);
+    post->changes = changes; post->is_new = is_new;
+    post->seg_title = seg_title; post->seg_body = seg_body;
+    return (changes && is_new) ? 1 : 0;
+  }
   if (sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK) {
     fprintf(stderr, "[intel] %s: COMMIT failed for %s (%s) — row not stored\n",
             st->source_id, uid, sqlite3_errmsg(h));
@@ -686,6 +720,128 @@ static int emit(struct intel_sink *self, const intel_item *it) {
   free(seg_title); free(seg_body);
 
   return (changes && is_new) ? 1 : 0;
+}
+
+static char *dupz(const char *x) { return x ? strdup(x) : NULL; }
+static void item_free(intel_item *c) {
+  free((char *)c->uid); free((char *)c->remote_key); free((char *)c->title);
+  free((char *)c->body); free((char *)c->summary); free((char *)c->link);
+  free((char *)c->author); free((char *)c->lang); free((char *)c->published_at);
+  free((char *)c->geometry_geojson); free((char *)c->record_type);
+  free((char *)c->sub_source_id); free((char *)c->properties_json);
+  free((char *)c->tags_json);
+  memset(c, 0, sizeof *c);
+}
+static void item_copy(intel_item *c, const intel_item *it) {
+  *c = *it;
+  c->uid = dupz(it->uid); c->remote_key = dupz(it->remote_key);
+  c->title = dupz(it->title); c->body = dupz(it->body);
+  c->summary = dupz(it->summary); c->link = dupz(it->link);
+  c->author = dupz(it->author); c->lang = dupz(it->lang);
+  c->published_at = dupz(it->published_at);
+  c->geometry_geojson = dupz(it->geometry_geojson);
+  c->record_type = dupz(it->record_type);
+  c->sub_source_id = dupz(it->sub_source_id);
+  c->properties_json = dupz(it->properties_json);
+  c->tags_json = dupz(it->tags_json);
+}
+
+/* Write everything waiting, in ONE transaction, then do each row's
+ * after-commit work. A row whose statement fails is counted and the rest of
+ * the batch still commits; a COMMIT that fails loses the whole batch, and
+ * every row of it is counted as failed — nothing is reported stored that is
+ * not a row. */
+static void batch_flush(sink_state *st) {
+  int n = st->batch_n;
+  if (n <= 0) return;
+  sqlite3 *h = st->db->h;
+  if (st->stmt_db != h) { sink_stmts_free(st); st->stmt_db = h; }
+  row_post *post = calloc((size_t)n, sizeof *post);
+  if (!post) {                       /* no memory for a batch: row by row */
+    for (int i = 0; i < n; i++) {
+      if (emit_row(st, &st->batch[i], NULL) < 0) st->failed++;
+      item_free(&st->batch[i]);
+    }
+    st->batch_n = 0;
+    return;
+  }
+  int began = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
+  int committed = 0;
+  if (began) {
+    for (int i = 0; i < n; i++)
+      if (emit_row(st, &st->batch[i], &post[i]) < 0) st->failed++;
+    committed = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) == SQLITE_OK;
+  }
+  if (!committed) {
+    fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
+            st->source_id, n, sqlite3_errmsg(h));
+    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    for (int i = 0; i < n; i++) if (post[i].ok || !began) st->failed++;
+  } else {
+    const char *ten = st->tenant_id[0] ? st->tenant_id : "legacy";
+    for (int i = 0; i < n; i++) {
+      if (!post[i].ok) continue;
+      if (seen_add(st, post[i].uid) && post[i].notice) st->seen_notice_n++;
+      if (post[i].changes && post[i].is_new)
+        alert_eval_on_item(st->db, ten, post[i].uid);
+    }
+    /* The fingerprints are a second write per row; one transaction for the
+     * batch's, for the same reason as the rows'. Losing it loses only the
+     * near-duplicate clustering of these rows, never the rows. */
+    int sb = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
+    for (int i = 0; i < n; i++)
+      if (post[i].ok && post[i].changes && post[i].seg_title)
+        simhash_on_item_segmented(st->db, ten, post[i].uid,
+                                  post[i].seg_title, post[i].seg_body);
+    if (sb && sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK)
+      sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+  }
+  for (int i = 0; i < n; i++) {
+    free(post[i].seg_title); free(post[i].seg_body);
+    item_free(&st->batch[i]);
+  }
+  free(post);
+  st->batch_n = 0;
+}
+
+/* Items wait at most this long for the batch to fill (a websocket collector
+ * can emit one record a minute). Checked on the next emit and at the end of
+ * the run; nothing is held open in between. */
+#define BATCH_MAX_AGE_MS 2000
+
+static int emit(struct intel_sink *self, const intel_item *it) {
+  sink_state *st = self->ctx;
+  if (st->batch_cap <= 0) {
+    row_post *none = NULL;
+    int r = emit_row(st, it, none);
+    return r;
+  }
+  if (st->batch_n == 0) st->batch_t0 = jo_mono_ms();
+  item_copy(&st->batch[st->batch_n++], it);
+  if (st->batch_n >= st->batch_cap ||
+      jo_mono_ms() - st->batch_t0 >= BATCH_MAX_AGE_MS)
+    batch_flush(st);
+  return 0;
+}
+
+void intel_sink_set_batch(intel_sink *k, int n) {
+  if (!k || !k->ctx || k->emit != emit) return;
+  sink_state *st = k->ctx;
+  batch_flush(st);
+  if (n > 4096) n = 4096;
+  free(st->batch); st->batch = NULL; st->batch_cap = 0;
+  if (n > 1 && (st->batch = calloc((size_t)n, sizeof *st->batch)))
+    st->batch_cap = n;
+}
+
+void intel_sink_flush(intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return;
+  batch_flush(k->ctx);
+}
+
+long intel_sink_failed(const intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return 0;
+  return ((const sink_state *)k->ctx)->failed;
 }
 
 /* emit() for a sink that failed to allocate its state. This runs on every
@@ -726,6 +882,7 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
 long intel_sink_stored(const intel_sink *k, int *exact) {
   if (exact) *exact = 1;
   if (!k || !k->ctx || k->emit != emit) return -1;
+  batch_flush((sink_state *)k->ctx);   /* waiting rows are not stored yet */
   const sink_state *st = k->ctx;
   if (exact) *exact = st->seen_exact;
   return (long)st->seen_n;
@@ -733,6 +890,7 @@ long intel_sink_stored(const intel_sink *k, int *exact) {
 
 long intel_sink_stored_notices(const intel_sink *k) {
   if (!k || !k->ctx || k->emit != emit) return -1;
+  batch_flush((sink_state *)k->ctx);
   const sink_state *st = k->ctx;
   return (long)st->seen_notice_n;
 }
@@ -751,6 +909,8 @@ int intel_sink_rebind(const intel_sink *base, const char *source_id,
 void intel_sink_free(intel_sink *k) {
   if (!k || !k->ctx) return;
   sink_state *st = k->ctx;
+  if (k->emit == emit) batch_flush(st);   /* never drop what is still waiting */
+  free(st->batch);
   /* Before the connection closes: sqlite3_close() refuses (SQLITE_BUSY) a
    * connection that still has prepared statements. */
   sink_stmts_free(st);

@@ -242,9 +242,25 @@ one container. One reading per configuration.
   mutex instead of SQLite's busy-wait: 375 records/s (no gain). One shared
   writer connection for every worker: 539 against 472 (about 14%, one reading
   each, not enough to justify the change).
-* **Not yet measured:** what the single writer spends its roughly 2 ms per
-  record on (the row, its full-text mirror, the near-duplicate fingerprint), and
-  whether committing several records per transaction removes it. Every record is
-  its own transaction today.
+* **Batched writes are the fix** (2026-11-29, `intel_sink_set_batch`,
+  `JO_INGEST_BATCH`, default 64; 0 or 1 restores one transaction per record).
+  Same 300 s run at 24 workers, one reading each:
+
+  | | runs/s | records stored/s | workers inside a request |
+  | --- | --- | --- | --- |
+  | one transaction per record | 1.59 | 472 | 5 to 10 of 24 |
+  | 64 records per transaction | 2.69 | 1,589 | 19 of 24 |
+
+  No write was refused in either run. One source alone went from 6.4 s to 3.6 s
+  for 9,500 records. A third quick prototype (one warm shared connection, lock
+  held only around the writes) had stayed at about 500 records/s, which is what
+  pointed at the commit itself.
+* **What batching changes:** a record is copied and written with its batch, so
+  `emit()` answers 0 and a refused record is counted afterwards
+  (`intel_sink_failed`); a COMMIT that fails loses its whole batch, up to 64
+  records, where it used to lose one; a record can wait up to two seconds, or
+  until the run ends, before it is a row. Nothing holds a database lock while
+  records wait. Only scheduled and manual collector runs use it; every other
+  sink still commits per record.
 * **More workers will not reach the 6-hour policy on their own**, because the
   extra workers queue behind the same writer.
