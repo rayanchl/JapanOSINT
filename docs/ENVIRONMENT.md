@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-480 variables. A first-boot subset, with example values, is in `.env.example`.
+483 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -158,7 +158,9 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_COOPS_MAX_STATIONS` |  | `1..INT_MAX` | `collectors/sources/geoeo_coops_water.c` |
 | `JO_CORS_ORIGINS` |  |  | `core/cors.c` |
 | `JO_DB` |  |  | `core/db.c` |
+| `JO_DB_BUSY_MS` | `20000` | `1000..600000` | `core/db.c` |
 | `JO_DB_RESEED` |  |  | `core/db.c` |
+| `JO_DB_SLOW_MS` | `0` | `0..3600000` | `core/db.c` |
 | `JO_DISTRO_PAGE_MAX` |  | `1..INT_MAX` | `collectors/sources/cert_distro_json.c` |
 | `JO_DOCS_DIR` |  |  | `core/sourceapi.c` |
 | `JO_EA_STATION_PAGES` |  | `1..INT_MAX` | `collectors/sources/geoeo_uk_flood_stations.c` |
@@ -272,6 +274,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SANC_SDN_TAIL_MB` | `48` | `1..INT_MAX` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
 | `JO_SCHED_BACKOFF_CAP_SEC` | `86400` | `1..LONG_MAX / 4` | `core/scheduler.c` |
 | `JO_SCHED_CANCEL_MAX_SEC` | `900` | `1..INT_MAX` | `core/scheduler.c` |
+| `JO_SCHED_DB_BUSY_MS` | `120000` | `1000..3600000` | `core/scheduler.c` |
 | `JO_SCHED_DEADLINE_SEC` | `300` | `0..INT_MAX` | `core/scheduler.c` |
 | `JO_SCHED_HOST_INFLIGHT` | `2` | `1..64` | `core/scheduler.c` |
 | `JO_SCHED_HOST_SKIP_MAX` | `1000` | `1..1000000` | `core/scheduler.c` |
