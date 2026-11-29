@@ -38,10 +38,9 @@ static const hp_source HP3B69_WWECOFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 5 items, RSS feed, newest 2025-10-11. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.bpp.gov.ng/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ECO_NGXGROUP_COM_28292", .name = "Nigerian Exchange Limited - Nigerian Exchange Group - Podcast "
       "(ngxgroup.com)",
@@ -59,10 +58,10 @@ static const hp_source HP3B69_WWECOFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, RSS feed, newest 2023-05-30. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ngxgroup.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ECO_NGXGROUP_COM_3E3FD", .name = "Nigerian Exchange Limited - Nigerian Exchange Group "
       "(ngxgroup.com)",
@@ -80,10 +79,10 @@ static const hp_source HP3B69_WWECOFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-23. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ngxgroup.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ECO_PPRA_GO_KE_349AA", .name = "Public Procurement Regulatory Authority (ppra.go.ke)",
     .name_ja = "Public Procurement Regulatory Authority (ppra.go.ke)",
@@ -100,10 +99,9 @@ static const hp_source HP3B69_WWECOFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-17. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ppra.go.ke/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWECOFEEDS)

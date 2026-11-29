@@ -714,30 +714,6 @@ static const hp_source HP3B69_JPPREFGOV[] = {
       "and declares 201 in X-WP-Total. Discovered from this host's own "
       "REST root (/wp/v2/types), not guessed. Post-shaped: "
       "title.rendered, date, link and content.rendered are kept." },
-
-  { .id = "JO69_WP_GIKAICITYFUKUOKA_USERS", .name = "福岡市議会 — author/staff register (WordPress REST)",
-    .name_ja = "福岡市議会 利用者一覧（WordPress REST）",
-    .category = "government", .portal = "https://gikai.city.fukuoka.lg.jp/",
-    .record_type = "site-user",
-    .tags = "\"jpprefgov\",\"japan\",\"wordpress\",\"users\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gikai.city.fukuoka.lg.jp/wp-json/wp/v2/users?per_page=100",
-    .array_path = ".",
-    .body_keys = "description",
-    .id_keys = "id",
-    .interval = 86400,
-    .link_keys = "link",
-    .page_max = 60,
-    .page_param = "page",
-    .page_start = 1,
-    .timeout_ms = 30000,
-    .title_keys = "name",
-    .description = "WordPress REST author/staff register of 福岡市議会 "
-      "(gikai.city.fukuoka.lg.jp). Fetched 2026-11-29: the collection "
-      "answered with 3 record(s) and declares 3 in X-WP-Total. "
-      "Discovered from this host's own REST root (/wp/v2/types), not "
-      "guessed. Keyed on the user id with name as the title: a user "
-      "record carries no date field." },
 };
 
 HP_REGISTER_TABLE(HP3B69_JPPREFGOV)

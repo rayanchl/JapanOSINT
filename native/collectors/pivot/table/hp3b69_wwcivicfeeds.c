@@ -40,14 +40,14 @@ static const hp_source HP3B69_WWCIVICFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 200 items, Atom feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://howtheyvote.eu/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_CIVIC_INE_MX_CE04F", .name = "Instituto Nacional Electoral – INE - Instituto Nacional "
       "Electoral (www.ine.mx)",
     .name_ja = "Instituto Nacional Electoral – INE - Instituto Nacional Electoral (www.ine.mx)",
-    .category = "government", .portal = "https://www.ine.mx/",
+    .category = "government", .portal = "https://www.ine.mx/feed/",
     .record_type = "civic-notice",
     .tags = "\"wwcivicfeeds\",\"government\",\"mx\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
@@ -60,10 +60,10 @@ static const hp_source HP3B69_WWCIVICFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.ine.mx/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_CIVIC_NOSDEPUTES_FR_8CDDA", .name = "NosDéputés.fr : Observatoire citoyen de l'activité parlementaire "
       "- Les derniers commentaires sur NosDéputés.fr "
@@ -82,10 +82,10 @@ static const hp_source HP3B69_WWCIVICFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2024-07-21. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.nosdeputes.fr/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_CIVIC_OPENPARLIAMENT_CA_5D693", .name = "Keeping tabs on Canada’s Parliament openparliament.ca - "
       "openparliament.ca: Site news (openparliament.ca)",
@@ -103,10 +103,10 @@ static const hp_source HP3B69_WWCIVICFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 6 items, RSS feed, newest (no date "
-      "field). A feed the publisher declares on its own homepage "
-      "(https://openparliament.ca/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "field). A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_CIVIC_PROPUBLICA_ORG_8ECF1", .name = "News App Archives — ProPublica (www.propublica.org)",
     .name_ja = "News App Archives — ProPublica (www.propublica.org)",
@@ -123,15 +123,15 @@ static const hp_source HP3B69_WWCIVICFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-25. "
-      "A feed the publisher declares on its own homepage "
-      "(https://projects.propublica.org/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_CIVIC_THEYWORKFORYOU_COM_B353A", .name = "TheyWorkForYou: Hansard and Official Reports for the UK "
       "Parliament, Scottish Parliament, a (www.theyworkforyou.com)",
     .name_ja = "TheyWorkForYou: Hansard and Official Reports for the UK Parliament, Scottish Parliament, a (www.theyworkforyou.com)",
-    .category = "government", .portal = "https://www.theyworkforyou.com/",
+    .category = "government", .portal = "https://www.theyworkforyou.com/news/index.rdf",
     .record_type = "civic-notice",
     .tags = "\"wwcivicfeeds\",\"government\",\"com\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
@@ -145,9 +145,9 @@ static const hp_source HP3B69_WWCIVICFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS 1.0 (RDF) feed, newest "
       "2009-01-21. A feed the publisher declares on its own homepage "
-      "(https://www.theyworkforyou.com/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWCIVICFEEDS)

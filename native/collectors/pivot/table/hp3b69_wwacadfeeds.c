@@ -37,10 +37,9 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 42 items, RSS feed, newest 2024-01-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://delphi.cmu.edu/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ACAD_DIRECTORY_DOABOOKS_ORG_72DCD", .name = "DOAB Home - DOAB PROD Instance (directory.doabooks.org)",
     .name_ja = "DOAB Home - DOAB PROD Instance (directory.doabooks.org)",
@@ -58,9 +57,9 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 4 items, RSS 1.0 (RDF) feed, newest "
       "2026-11-05. A feed the publisher declares on its own homepage "
-      "(https://directory.doabooks.org/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_ACAD_DSPACE_UNIV_TLEMCEN_DZ_3795A", .name = "DSpace Repository :: Home - Sitewide (dspace.univ-tlemcen.dz)",
     .name_ja = "DSpace Repository :: Home - Sitewide (dspace.univ-tlemcen.dz)",
@@ -77,10 +76,10 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-26. "
-      "A feed the publisher declares on its own homepage "
-      "(https://dspace.univ-tlemcen.dz/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ACAD_REPOSITORY_AU_IBAR_ORG_C2595", .name = "AU-IBAR Repository :: Home - Sitewide (repository.au-ibar.org)",
     .name_ja = "AU-IBAR Repository :: Home - Sitewide (repository.au-ibar.org)",
@@ -97,10 +96,10 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-09-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://repository.au-ibar.org/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ACAD_REPOSITORY_MZUNI_AC_MW_B3B26", .name = "Mzuni Repository :: Home - Sitewide (repository.mzuni.ac.mw)",
     .name_ja = "Mzuni Repository :: Home - Sitewide (repository.mzuni.ac.mw)",
@@ -117,10 +116,9 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-01-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://repository.mzuni.ac.mw/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ACAD_SCHOLAR_SUN_AC_ZA_0F999", .name = "SUNScholar - Home - Sitewide (scholar.sun.ac.za)",
     .name_ja = "SUNScholar - Home - Sitewide (scholar.sun.ac.za)",
@@ -137,10 +135,9 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2025-11-20. "
-      "A feed the publisher declares on its own homepage "
-      "(https://scholar.sun.ac.za/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ACAD_UBRISA_UB_BW_CD19E", .name = "Ubrisa Home - University of Botswana Research, Innovation and "
       "Scholarship Archive (ubrisa.ub.bw)",
@@ -159,9 +156,9 @@ static const hp_source HP3B69_WWACADFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 4 items, RSS 1.0 (RDF) feed, newest "
       "2026-01-01. A feed the publisher declares on its own homepage "
-      "(https://ubrisa.ub.bw/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWACADFEEDS)

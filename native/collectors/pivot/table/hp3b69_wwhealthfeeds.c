@@ -38,10 +38,9 @@ static const hp_source HP3B69_WWHEALTHFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 15 items, RSS feed, newest 2026-11-19. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.chhs.ca.gov/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWHEALTHFEEDS)

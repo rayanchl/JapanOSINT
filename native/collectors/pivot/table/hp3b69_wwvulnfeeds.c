@@ -38,9 +38,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 100 items, RSS feed, newest "
       "2026-11-16. A feed the publisher declares on its own homepage "
-      "(https://www.first.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_MISP_PROJECT_ORG_4DD12", .name = "MISP Open Source Threat Intelligence Platform & Open Standards "
       "For Threat Intelligence Sha - MISP Open Source Threat "
@@ -60,9 +60,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 290 items, RSS feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://www.misp-project.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_OPENSANCTIONS_ORG_A592E", .name = "OpenSanctions: The open database of sanctions, PEPs and "
       "watchlists - OpenSanctions Articles (www.opensanctions.org)",
@@ -80,10 +80,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 15 items, RSS feed, newest 2026-11-26. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.opensanctions.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_OSV_DEV_F97E7", .name = "OSV - Open Source Vulnerabilities (osv.dev)",
     .name_ja = "OSV - Open Source Vulnerabilities (osv.dev)",
@@ -100,10 +100,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 22 items, RSS feed, newest 2026-08-11. "
-      "A feed the publisher declares on its own homepage "
-      "(https://osv.dev/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_URLSCAN_IO_1E27E", .name = "URL and website scanner - urlscan.io - Blog - urlscan.io "
       "(urlscan.io)",
@@ -122,9 +122,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-19. A feed the publisher declares on its own homepage "
-      "(https://urlscan.io/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_0167D", .name = "Vulnerability-Lookup - Recent vulnerabilities from cvelistv5. "
       "(vulnerability.circl.lu)",
@@ -143,9 +143,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_02558", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_dhi. "
       "(vulnerability.circl.lu)",
@@ -164,9 +164,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_033BD", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_root. "
       "(vulnerability.circl.lu)",
@@ -185,9 +185,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_04B10", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_rustsec. "
       "(vulnerability.circl.lu)",
@@ -206,9 +206,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_083E8", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "csaf_opensuse. (vulnerability.circl.lu)",
@@ -227,9 +227,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_08CB2", .name = "Vulnerability-Lookup - Recent vulnerabilities from ads-tec "
       "Industrial IT GmbH. (vulnerability.circl.lu)",
@@ -247,10 +247,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 5 items, Atom feed, newest 2026-11-10. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_097EF", .name = "Vulnerability-Lookup - Recent vulnerabilities from Festo SE & "
       "Co. KG. (vulnerability.circl.lu)",
@@ -269,9 +269,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-05. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_20116", .name = "Vulnerability-Lookup - Recent vulnerabilities from Frauscher "
       "Sensortechnik GmbH. (vulnerability.circl.lu)",
@@ -289,10 +289,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 5 items, Atom feed, newest 2026-08-20. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_22FB9", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_ossfuzz. "
       "(vulnerability.circl.lu)",
@@ -311,9 +311,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_25B66", .name = "Vulnerability-Lookup - Recent vulnerabilities from Trumpf SE + "
       "Co. KG. (vulnerability.circl.lu)",
@@ -332,9 +332,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-09-15. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_25BE2", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "osv_almalinux. (vulnerability.circl.lu)",
@@ -353,9 +353,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_2DCC9", .name = "Vulnerability-Lookup - Recent vulnerabilities from Lenze SE. "
       "(vulnerability.circl.lu)",
@@ -373,10 +373,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 7 items, Atom feed, newest 2026-09-21. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_2F6ED", .name = "Vulnerability-Lookup - Recent vulnerabilities from jvndb. "
       "(vulnerability.circl.lu)",
@@ -395,9 +395,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_35D90", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_ubuntu. "
       "(vulnerability.circl.lu)",
@@ -416,9 +416,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_3B2DD", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_redhat. "
       "(vulnerability.circl.lu)",
@@ -437,9 +437,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_3D9B1", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_ocaml. "
       "(vulnerability.circl.lu)",
@@ -458,9 +458,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-06. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_3F719", .name = "Vulnerability-Lookup - TID threats from from Emb3d. "
       "(vulnerability.circl.lu)",
@@ -479,9 +479,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_41DEE", .name = "Vulnerability-Lookup - Recent vulnerabilities from Moksha. "
       "(vulnerability.circl.lu)",
@@ -500,9 +500,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-04-24. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_420CC", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_bellsoft. "
       "(vulnerability.circl.lu)",
@@ -521,9 +521,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_43ED9", .name = "Vulnerability-Lookup - Recent vulnerabilities from Helmholz GmbH "
       "& Co. KG. (vulnerability.circl.lu)",
@@ -542,9 +542,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-10. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_47476", .name = "Vulnerability-Lookup - Recent vulnerabilities from fstec. "
       "(vulnerability.circl.lu)",
@@ -563,9 +563,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_47974", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "Murrelektronik GmbH. (vulnerability.circl.lu)",
@@ -583,10 +583,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 5 items, Atom feed, newest 2026-10-06. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_49664", .name = "Vulnerability-Lookup - Recent vulnerabilities from Phoenix "
       "Contact GmbH & Co. KG. (vulnerability.circl.lu)",
@@ -605,9 +605,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-18. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_4AD1C", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "Mettler-Toledo GmbH. (vulnerability.circl.lu)",
@@ -625,10 +625,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 8 items, Atom feed, newest 2026-10-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_4C220", .name = "Vulnerability-Lookup - Recent vulnerabilities from AVID. "
       "(vulnerability.circl.lu)",
@@ -647,9 +647,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_4D4B8", .name = "Vulnerability-Lookup - Recent vulnerabilities from Sauter AG. "
       "(vulnerability.circl.lu)",
@@ -667,10 +667,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2 items, Atom feed, newest 2026-09-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_4EC40", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_abb. "
       "(vulnerability.circl.lu)",
@@ -689,9 +689,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_5097D", .name = "Vulnerability-Lookup - Recent vulnerabilities from Miele & Cie "
       "KG. (vulnerability.circl.lu)",
@@ -709,10 +709,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 4 items, Atom feed, newest 2025-05-14. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_5679D", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_suse. "
       "(vulnerability.circl.lu)",
@@ -731,9 +731,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_57E27", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "csaf_microsoft. (vulnerability.circl.lu)",
@@ -752,9 +752,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_59C53", .name = "Vulnerability-Lookup - Recent vulnerabilities from drupal. "
       "(vulnerability.circl.lu)",
@@ -773,9 +773,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_60AC3", .name = "Vulnerability-Lookup - Recent vulnerabilities from Wiesemann & "
       "Theis GmbH. (vulnerability.circl.lu)",
@@ -793,10 +793,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 8 items, Atom feed, newest 2026-11-23. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_60E7D", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "Endress+Hauser AG. (vulnerability.circl.lu)",
@@ -815,9 +815,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-16. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_61103", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_cisa. "
       "(vulnerability.circl.lu)",
@@ -836,9 +836,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-24. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_671C9", .name = "Vulnerability-Lookup - Recent vulnerabilities from METZ CONNECT "
       "GmbH. (vulnerability.circl.lu)",
@@ -856,10 +856,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, Atom feed, newest 2025-11-18. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_68323", .name = "Vulnerability-Lookup - Recent vulnerabilities from JUMO GmbH & "
       "Co. KG. (vulnerability.circl.lu)",
@@ -877,10 +877,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 3 items, Atom feed, newest 2026-07-08. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_697C0", .name = "Vulnerability-Lookup - Recent vulnerabilities from HIMA Paul "
       "Hildebrandt GmbH. (vulnerability.circl.lu)",
@@ -898,10 +898,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2 items, Atom feed, newest 2025-05-22. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_705B0", .name = "Vulnerability-Lookup - Recent vulnerabilities from Baade "
       "M2M-Products GmbH. (vulnerability.circl.lu)",
@@ -919,10 +919,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, Atom feed, newest 2026-04-02. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_71BC5", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_haskell. "
       "(vulnerability.circl.lu)",
@@ -941,9 +941,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-17. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_73019", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_psf. "
       "(vulnerability.circl.lu)",
@@ -962,9 +962,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-10-30. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_740AF", .name = "Vulnerability-Lookup - Recent vulnerabilities from tailscale. "
       "(vulnerability.circl.lu)",
@@ -983,9 +983,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_74CAC", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "csaf_certbund. (vulnerability.circl.lu)",
@@ -1004,9 +1004,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_7CD7A", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_sick. "
       "(vulnerability.circl.lu)",
@@ -1025,9 +1025,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-18. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_7E383", .name = "Vulnerability-Lookup - Recent vulnerabilities from cnvd. "
       "(vulnerability.circl.lu)",
@@ -1046,9 +1046,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_7F3B5", .name = "Vulnerability-Lookup - Recent vulnerabilities from pysec. "
       "(vulnerability.circl.lu)",
@@ -1067,9 +1067,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2027-07-09. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_80E9D", .name = "Vulnerability-Lookup - Recent vulnerabilities from gsd. "
       "(vulnerability.circl.lu)",
@@ -1088,9 +1088,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_825E9", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_homebrew. "
       "(vulnerability.circl.lu)",
@@ -1109,9 +1109,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_8979F", .name = "Vulnerability-Lookup - Recent vulnerabilities from MB connect "
       "line GmbH. (vulnerability.circl.lu)",
@@ -1130,9 +1130,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-10. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_962D5", .name = "Vulnerability-Lookup - Recent vulnerabilities from FKIE NVD. "
       "(vulnerability.circl.lu)",
@@ -1151,9 +1151,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_97EC7", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_ncscnl. "
       "(vulnerability.circl.lu)",
@@ -1172,9 +1172,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_9C035", .name = "Vulnerability-Lookup - Recent vulnerabilities from Pilz GmbH & "
       "Co. KG. (vulnerability.circl.lu)",
@@ -1193,9 +1193,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-17. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_9C1C6", .name = "Vulnerability-Lookup - Recent vulnerabilities from CODESYS GmbH. "
       "(vulnerability.circl.lu)",
@@ -1214,9 +1214,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-24. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_9C76F", .name = "Vulnerability-Lookup - Recent vulnerabilities from SMA Solar "
       "Technology AG. (vulnerability.circl.lu)",
@@ -1234,10 +1234,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 7 items, Atom feed, newest 2025-08-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_9D268", .name = "Vulnerability-Lookup - Recent vulnerabilities from Trend Micro. "
       "(vulnerability.circl.lu)",
@@ -1255,10 +1255,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 7 items, Atom feed, newest 2026-11-12. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_9D766", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_siemens. "
       "(vulnerability.circl.lu)",
@@ -1277,9 +1277,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_A2481", .name = "Vulnerability-Lookup - Recent vulnerabilities from Bender GmbH & "
       "Co. KG. (vulnerability.circl.lu)",
@@ -1297,10 +1297,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 6 items, Atom feed, newest 2026-11-10. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_A2B7C", .name = "Vulnerability-Lookup - Recent vulnerabilities from CERT@VDE. "
       "(vulnerability.circl.lu)",
@@ -1318,10 +1318,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2 items, Atom feed, newest 2026-01-06. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_A3D1D", .name = "Vulnerability-Lookup - Recent vulnerabilities from VEGA "
       "Grieshaber KG. (vulnerability.circl.lu)",
@@ -1339,10 +1339,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 4 items, Atom feed, newest 2026-10-30. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_A7263", .name = "Vulnerability-Lookup - Recent vulnerabilities from TIBCO. "
       "(vulnerability.circl.lu)",
@@ -1361,9 +1361,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2023-05-23. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_A8F92", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_rocky. "
       "(vulnerability.circl.lu)",
@@ -1382,9 +1382,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_A9654", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "debian_tracker. (vulnerability.circl.lu)",
@@ -1403,9 +1403,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_AB5C1", .name = "Vulnerability-Lookup - Recent vulnerabilities from Beckhoff "
       "Automation GmbH & Co. KG. (vulnerability.circl.lu)",
@@ -1424,9 +1424,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-11. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_B13CA", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "csaf_nozominetworks. (vulnerability.circl.lu)",
@@ -1445,9 +1445,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-10-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_B42D0", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_julia. "
       "(vulnerability.circl.lu)",
@@ -1466,9 +1466,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-24. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_B47C5", .name = "Vulnerability-Lookup - Recent vulnerabilities from CERT FR "
       "(alerte). (vulnerability.circl.lu)",
@@ -1487,9 +1487,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_B60E6", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_go. "
       "(vulnerability.circl.lu)",
@@ -1508,9 +1508,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-24. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_BD127", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "bitnami_vulndb. (vulnerability.circl.lu)",
@@ -1529,9 +1529,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_BECD4", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_v8. "
       "(vulnerability.circl.lu)",
@@ -1549,10 +1549,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, Atom feed, newest 2026-11-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_C2534", .name = "Vulnerability-Lookup - Recent vulnerabilities from cleanstart. "
       "(vulnerability.circl.lu)",
@@ -1571,9 +1571,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_C2ECC", .name = "Vulnerability-Lookup - Recent vulnerabilities from CERT FR "
       "(avis). (vulnerability.circl.lu)",
@@ -1592,9 +1592,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_C89DB", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_cisco. "
       "(vulnerability.circl.lu)",
@@ -1613,9 +1613,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_C8EF1", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_r. "
       "(vulnerability.circl.lu)",
@@ -1634,9 +1634,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-03-13. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_CB999", .name = "Vulnerability-Lookup - Recent security fixes from Alpine Linux. "
       "(vulnerability.circl.lu)",
@@ -1655,9 +1655,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_CE241", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "osv_debian_elts. (vulnerability.circl.lu)",
@@ -1676,9 +1676,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_CFDEB", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "osv_azurelinux. (vulnerability.circl.lu)",
@@ -1697,9 +1697,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D0727", .name = "Vulnerability-Lookup - Recent vulnerabilities from Carlo Gavazzi "
       "Automation. (vulnerability.circl.lu)",
@@ -1717,10 +1717,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2 items, Atom feed, newest 2026-09-16. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D1AD1", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_se. "
       "(vulnerability.circl.lu)",
@@ -1739,9 +1739,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-25. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D23CC", .name = "Vulnerability-Lookup - Recent vulnerabilities from Pepperl+Fuchs "
       "SE. (vulnerability.circl.lu)",
@@ -1760,9 +1760,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-09-16. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D3636", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "osv_openeuler. (vulnerability.circl.lu)",
@@ -1781,9 +1781,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-19. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D3CDD", .name = "Vulnerability-Lookup - Recent vulnerabilities from csaf_ox. "
       "(vulnerability.circl.lu)",
@@ -1802,9 +1802,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-05-12. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D4056", .name = "Vulnerability-Lookup - Recent vulnerabilities from github. "
       "(vulnerability.circl.lu)",
@@ -1823,9 +1823,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_D4164", .name = "Vulnerability-Lookup - Recent vulnerabilities. "
       "(vulnerability.circl.lu)",
@@ -1844,9 +1844,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_DD27C", .name = "Vulnerability-Lookup - Recent vulnerabilities from ifm "
       "electronic GmbH. (vulnerability.circl.lu)",
@@ -1864,10 +1864,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 6 items, Atom feed, newest 2026-11-23. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_E0AA3", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "csaf_trustsource. (vulnerability.circl.lu)",
@@ -1885,10 +1885,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, Atom feed, newest 2025-10-06. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_E4BFF", .name = "Vulnerability-Lookup - Recent vulnerabilities from Weidmueller "
       "Interface GmbH & Co. KG. (vulnerability.circl.lu)",
@@ -1907,9 +1907,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-10. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_E64F4", .name = "Vulnerability-Lookup - Recent vulnerabilities from SWARCO "
       "TRAFFIC SYSTEMS GmbH. (vulnerability.circl.lu)",
@@ -1927,10 +1927,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, Atom feed, newest 2020-05-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_ECC18", .name = "Vulnerability-Lookup - Recent vulnerabilities from "
       "ossf_malicious_packages. (vulnerability.circl.lu)",
@@ -1949,9 +1949,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_EDBDF", .name = "Vulnerability-Lookup - Recent vulnerabilities from WAGO GmbH & "
       "Co. KG. (vulnerability.circl.lu)",
@@ -1970,9 +1970,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-23. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_F12DF", .name = "Vulnerability-Lookup - Recent vulnerabilities from AUMA Riester "
       "GmbH & Co. KG. (vulnerability.circl.lu)",
@@ -1990,10 +1990,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 6 items, Atom feed, newest 2025-06-10. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_F3C51", .name = "Vulnerability-Lookup - Recent vulnerabilities from Janitza "
       "electronics GmbH. (vulnerability.circl.lu)",
@@ -2011,10 +2011,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2 items, Atom feed, newest 2026-03-10. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_F7EA2", .name = "Vulnerability-Lookup - Recent vulnerabilities from VARTA Storage "
       "GmbH. (vulnerability.circl.lu)",
@@ -2032,10 +2032,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, Atom feed, newest 2023-03-15. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_F8D12", .name = "Vulnerability-Lookup - Recent vulnerabilities from Harman "
       "International. (vulnerability.circl.lu)",
@@ -2053,10 +2053,10 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 3 items, Atom feed, newest 2026-11-13. "
-      "A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_F9730", .name = "Vulnerability-Lookup - Recent vulnerabilities from osv_android. "
       "(vulnerability.circl.lu)",
@@ -2075,9 +2075,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_VULN_VULNERABILITY_CIRCL_LU_F9AC2", .name = "Vulnerability-Lookup - Recent vulnerabilities from Welotec GmbH. "
       "(vulnerability.circl.lu)",
@@ -2096,9 +2096,9 @@ static const hp_source HP3B69_WWVULNFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-11-16. A feed the publisher declares on its own homepage "
-      "(https://vulnerability.circl.lu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWVULNFEEDS)

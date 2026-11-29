@@ -37,10 +37,10 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-20. "
-      "A feed the publisher declares on its own homepage "
-      "(https://atproto.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_TECH_CROSSREF_ORG_52BB0", .name = "Crossref - Crossref Blog (www.crossref.org)",
     .name_ja = "Crossref - Crossref Blog (www.crossref.org)",
@@ -58,9 +58,9 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 696 items, RSS feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://www.crossref.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_TECH_HEX_PM_48E95", .name = "Hex - RSS - Blog (hex.pm)",
     .name_ja = "Hex - RSS - Blog (hex.pm)",
@@ -77,10 +77,10 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 28 items, RSS feed, newest 2026-11-24. "
-      "A feed the publisher declares on its own homepage "
-      "(https://hex.pm/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_TECH_MATRIX_ORG_DC372", .name = "Matrix.org (matrix.org)",
     .name_ja = "Matrix.org (matrix.org)",
@@ -98,9 +98,9 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 15 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://matrix.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_TECH_METACPAN_ORG_CD2E6", .name = "Search the CPAN - metacpan.org - Recent CPAN Uploads - MetaCPAN "
       "(metacpan.org)",
@@ -119,9 +119,9 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 100 items, RSS feed, newest "
       "2026-11-29. A feed the publisher declares on its own homepage "
-      "(https://metacpan.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_TECH_OASIS_OPEN_ORG_CA4CF", .name = "OASIS Open Setting The Standard For Open Collaboration "
       "(www.oasis-open.org)",
@@ -139,10 +139,10 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-20. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.oasis-open.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_TECH_PHP_NET_F7344", .name = "PHP - PHP: Hypertext Preprocessor (www.php.net)",
     .name_ja = "PHP - PHP: Hypertext Preprocessor (www.php.net)",
@@ -160,9 +160,9 @@ static const hp_source HP3B69_WWTECHFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 903 items, Atom feed, newest "
       "2026-11-26. A feed the publisher declares on its own homepage "
-      "(https://www.php.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWTECHFEEDS)

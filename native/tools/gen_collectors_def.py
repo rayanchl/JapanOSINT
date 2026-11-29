@@ -568,6 +568,7 @@ LABELS_AUDIT = {
     "hp3b69_jppreftransport": "Japan — municipal transport bureaus, feeds & WordPress collections (batch 69)",
     "hp3b69_jpprefhealth": "Japan — prefectural & municipal hospitals, feeds (batch 69)",
     "hp3b69_jpprefopendata": "Japan — prefectural open-data catalogues (batch 69)",
+    "hp3b69_wwgovwp": "World — government bodies, WordPress collections on hosts already read (batch 69)",
     "hp3b69_wwgovfeeds": "World — government bodies, feeds declared on hosts already read (batch 69)",
     "hp3b69_wwcivicfeeds": "World — parliamentary monitors & civic organisations, feeds (batch 69)",
     "hp3b69_wwecofeeds": "World — central banks, exchanges & economic bodies, feeds (batch 69)",

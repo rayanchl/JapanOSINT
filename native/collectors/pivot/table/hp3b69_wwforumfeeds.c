@@ -37,10 +37,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 30 items, RSS feed, newest 2026-11-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://community.auth0.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_COMMUNITY_AUTH0_COM_7CDC2", .name = "Auth0 Community - Latest posts (community.auth0.com)",
     .name_ja = "Auth0 Community - Latest posts (community.auth0.com)",
@@ -57,10 +57,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://community.auth0.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_COMMUNITY_N8N_IO_42030", .name = "n8n Community - Connect, Learn, and Share Automation Insights - "
       "n8n - Latest posts (community.n8n.io)",
@@ -78,10 +78,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://community.n8n.io/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_COMMUNITY_N8N_IO_C8441", .name = "n8n Community - Connect, Learn, and Share Automation Insights - "
       "n8n - Latest topics (community.n8n.io)",
@@ -99,10 +99,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 30 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://community.n8n.io/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_COMMUNITY_PLOTLY_COM_D14FA", .name = "Plotly Community Forum - Community Forum for AI data analytics, "
       "Python Data Visualization, - Latest posts (community.plotly.com)",
@@ -120,10 +120,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://community.plotly.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_DISCUSS_LINUXCONTAINERS_ORG_4914C", .name = "Linux Containers Forum - Latest topics "
       "(discuss.linuxcontainers.org)",
@@ -141,11 +141,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 30 items, RSS feed, newest 2026-11-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://discuss.linuxcontainers.org/, <link rel=alternate>), "
-      "found by --discover-feeds on a host the registry previously read "
-      "only through an API or HTML row; classified by what the "
-      "publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_DISCUSS_LINUXCONTAINERS_ORG_E0C68", .name = "Linux Containers Forum - Latest posts "
       "(discuss.linuxcontainers.org)",
@@ -163,11 +162,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://discuss.linuxcontainers.org/, <link rel=alternate>), "
-      "found by --discover-feeds on a host the registry previously read "
-      "only through an API or HTML row; classified by what the "
-      "publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_FORUM_GOLANGBRIDGE_ORG_99227", .name = "Go Forum - Latest posts (forum.golangbridge.org)",
     .name_ja = "Go Forum - Latest posts (forum.golangbridge.org)",
@@ -184,10 +182,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://forum.golangbridge.org/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_FORUM_GOLANGBRIDGE_ORG_B4DAD", .name = "Go Forum - Latest topics (forum.golangbridge.org)",
     .name_ja = "Go Forum - Latest topics (forum.golangbridge.org)",
@@ -204,10 +202,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 30 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://forum.golangbridge.org/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_FORUM_RCLONE_ORG_F47F7", .name = "rclone forum - Latest posts (forum.rclone.org)",
     .name_ja = "rclone forum - Latest posts (forum.rclone.org)",
@@ -224,10 +222,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 50 items, RSS feed, newest 2026-11-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://forum.rclone.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_MONITOR_GROSSERMENSCH_EU_7E0C4", .name = "GrosserMensch PeerTube - GrosserMensch PeerTube - Videos "
       "(monitor.grossermensch.eu)",
@@ -245,10 +243,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-09-19. "
-      "A feed the publisher declares on its own homepage "
-      "(https://monitor.grossermensch.eu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_PEER_ADALTA_SOCIAL_30A30", .name = "Ad Alta Social (Peertube) - Ad Alta Social (Peertube) - Videos "
       "(peer.adalta.social)",
@@ -266,10 +264,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://peer.adalta.social/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_RAJITH_NETWORK_9FDAB", .name = "Rajith Videos - Rajith Videos - Videos (rajith.network)",
     .name_ja = "Rajith Videos - Rajith Videos - Videos (rajith.network)",
@@ -286,10 +284,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 4 items, RSS feed, newest 2026-07-10. "
-      "A feed the publisher declares on its own homepage "
-      "(https://rajith.network/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_STREAM_UXD_UNI_BAMBERG_DE_1A58A", .name = "UxD Stream Lab - UxD Stream Lab - Videos "
       "(stream.uxd.uni-bamberg.de)",
@@ -307,11 +305,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-18. "
-      "A feed the publisher declares on its own homepage "
-      "(https://stream.uxd.uni-bamberg.de/, <link rel=alternate>), "
-      "found by --discover-feeds on a host the registry previously read "
-      "only through an API or HTML row; classified by what the "
-      "publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_TUBE_FJARDS_FR_E19F5", .name = "Fjards - Fjards - Videos (tube.fjards.fr)",
     .name_ja = "Fjards - Fjards - Videos (tube.fjards.fr)",
@@ -328,10 +325,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 7 items, RSS feed, newest 2025-04-25. "
-      "A feed the publisher declares on its own homepage "
-      "(https://tube.fjards.fr/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_TUBE_FULDA_SOCIAL_C5600", .name = "PeerTube aus Fulda - PeerTube aus Fulda - Videos "
       "(tube.fulda.social)",
@@ -349,10 +346,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://tube.fulda.social/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_TUBE_MARTINS_ALMEIDA_COM_CC423", .name = "PeerTube - PeerTube - Videos (tube.martins-almeida.com)",
     .name_ja = "PeerTube - PeerTube - Videos (tube.martins-almeida.com)",
@@ -369,10 +366,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, RSS feed, newest 2026-05-07. "
-      "A feed the publisher declares on its own homepage "
-      "(https://tube.martins-almeida.com/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_TUBE_RFC1149_NET_7ADC2", .name = "PeerTube on rfc1149.net - PeerTube on rfc1149.net - Videos "
       "(tube.rfc1149.net)",
@@ -390,10 +387,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-25. "
-      "A feed the publisher declares on its own homepage "
-      "(https://tube.rfc1149.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEOS_SIDE_WAYS_NET_AD34B", .name = "Les vidéos de SideWays, la websérie itinérante "
       "(https://side-ways.net) - Les vidéos de SideWays, la websérie "
@@ -412,10 +409,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 16 items, RSS feed, newest 2019-01-04. "
-      "A feed the publisher declares on its own homepage "
-      "(https://videos.side-ways.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEOS_TBQDRN_DE_F1811", .name = "videos.tbqdrn.de - videos.tbqdrn.de - Videos (videos.tbqdrn.de)",
     .name_ja = "videos.tbqdrn.de - videos.tbqdrn.de - Videos (videos.tbqdrn.de)",
@@ -432,10 +429,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, RSS feed, newest 2026-08-21. "
-      "A feed the publisher declares on its own homepage "
-      "(https://videos.tbqdrn.de/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEOS_TFCCONNECTION_ORG_E7F55", .name = "TFC Videos - TFC Videos - Videos (videos.tfcconnection.org)",
     .name_ja = "TFC Videos - TFC Videos - Videos (videos.tfcconnection.org)",
@@ -452,10 +449,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 14 items, RSS feed, newest 2026-08-07. "
-      "A feed the publisher declares on its own homepage "
-      "(https://videos.tfcconnection.org/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEO_DRONEGENERATION_XYZ_66D8B", .name = "PeerTube - PeerTube - Videos (video.dronegeneration.xyz)",
     .name_ja = "PeerTube - PeerTube - Videos (video.dronegeneration.xyz)",
@@ -472,11 +469,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-26. "
-      "A feed the publisher declares on its own homepage "
-      "(https://video.dronegeneration.xyz/, <link rel=alternate>), "
-      "found by --discover-feeds on a host the registry previously read "
-      "only through an API or HTML row; classified by what the "
-      "publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEO_GREGTECH_EU_CAD54", .name = "GregTech Videos - GregTech Videos - Videos (video.gregtech.eu)",
     .name_ja = "GregTech Videos - GregTech Videos - Videos (video.gregtech.eu)",
@@ -493,10 +489,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://video.gregtech.eu/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEO_SABATINO_CLOUD_6E43A", .name = "PeerTube - PeerTube - Videos (video.sabatino.cloud)",
     .name_ja = "PeerTube - PeerTube - Videos (video.sabatino.cloud)",
@@ -513,10 +509,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://video.sabatino.cloud/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_FORUM_VIDEO_STEVESWORLD_CO_E8402", .name = "PeerTube Video from StevesWorld - PeerTube Video from "
       "StevesWorld - Videos (video.stevesworld.co)",
@@ -534,10 +530,10 @@ static const hp_source HP3B69_WWFORUMFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-03-07. "
-      "A feed the publisher declares on its own homepage "
-      "(https://video.stevesworld.co/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWFORUMFEEDS)

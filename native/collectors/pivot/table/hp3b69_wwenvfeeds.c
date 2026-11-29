@@ -38,10 +38,10 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-24. "
-      "A feed the publisher declares on its own homepage "
-      "(https://data.inpe.br/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ENV_GCOOS_ORG_776BA", .name = "Home - GCOOS - Gulf of America Coastal Ocean Observing System "
       "(gcoos.org)",
@@ -59,10 +59,10 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-24. "
-      "A feed the publisher declares on its own homepage "
-      "(https://gcoos.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ENV_HEIGIT_ORG_8930A", .name = "HeiGIT – Heidelberg Institute for Geoinformation Technology "
       "(heigit.org)",
@@ -80,10 +80,10 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-11-23. "
-      "A feed the publisher declares on its own homepage "
-      "(https://heigit.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ENV_IR_BUSE_AC_ZW_C6108", .name = "DSpace Repository :: Home - Sitewide (ir.buse.ac.zw)",
     .name_ja = "DSpace Repository :: Home - Sitewide (ir.buse.ac.zw)",
@@ -100,10 +100,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-06-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ir.buse.ac.zw/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_IR_KNUST_EDU_GH_2C87F", .name = "DSpace Angular :: Home - Sitewide (ir.knust.edu.gh)",
     .name_ja = "DSpace Angular :: Home - Sitewide (ir.knust.edu.gh)",
@@ -120,10 +119,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2025-06-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ir.knust.edu.gh/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_IR_MKSU_AC_KE_83A56", .name = "DSpace Repository :: Home - Sitewide (ir.mksu.ac.ke)",
     .name_ja = "DSpace Repository :: Home - Sitewide (ir.mksu.ac.ke)",
@@ -140,10 +138,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2024-01-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ir.mksu.ac.ke/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_LASP_COLORADO_EDU_62758", .name = "Home - Laboratory for Atmospheric and Space Physics "
       "(lasp.colorado.edu)",
@@ -161,10 +158,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 16 items, RSS feed, newest 2026-10-23. "
-      "A feed the publisher declares on its own homepage "
-      "(https://lasp.colorado.edu/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_MADES_GOV_PY_5A149", .name = "Ministerio del Ambiente y Desarrollo Sostenible "
       "(www.mades.gov.py)",
@@ -182,10 +178,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.mades.gov.py/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_REPOSITORY_MSA_EDU_EG_476A2", .name = "DSpace Repository :: Home - Sitewide (repository.msa.edu.eg)",
     .name_ja = "DSpace Repository :: Home - Sitewide (repository.msa.edu.eg)",
@@ -202,10 +197,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2027-01-06. "
-      "A feed the publisher declares on its own homepage "
-      "(https://repository.msa.edu.eg/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_REPOSITORY_NWU_AC_ZA_4F6A6", .name = "DSpace Repository :: Home - Sitewide (repository.nwu.ac.za)",
     .name_ja = "DSpace Repository :: Home - Sitewide (repository.nwu.ac.za)",
@@ -222,10 +216,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-01-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://repository.nwu.ac.za/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_SU_PLUS_STRATHMORE_EDU_FC964", .name = "DSpace Repository :: Home - Sitewide (su-plus.strathmore.edu)",
     .name_ja = "DSpace Repository :: Home - Sitewide (su-plus.strathmore.edu)",
@@ -242,10 +235,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-01-01. "
-      "A feed the publisher declares on its own homepage "
-      "(https://su-plus.strathmore.edu/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_TERRABRASILIS_DPI_INPE_BR_46B9A", .name = "Terrabrasilis – Plataforma de dados geográficos - Feed para "
       "Terrabrasilis » (terrabrasilis.dpi.inpe.br)",
@@ -263,11 +255,10 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 7 items, RSS feed, newest 2020-03-31. "
-      "A feed the publisher declares on its own homepage "
-      "(https://terrabrasilis.dpi.inpe.br/, <link rel=alternate>), "
-      "found by --discover-feeds on a host the registry previously read "
-      "only through an API or HTML row; classified by what the "
-      "publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_ENV_UGSPACE_UG_EDU_GH_87992", .name = "UGSpace Repository :: Home - Sitewide (ugspace.ug.edu.gh)",
     .name_ja = "UGSpace Repository :: Home - Sitewide (ugspace.ug.edu.gh)",
@@ -284,10 +275,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-06-10. "
-      "A feed the publisher declares on its own homepage "
-      "(https://ugspace.ug.edu.gh/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_WIREDSPACE_WITS_AC_ZA_A6A39", .name = "WIReDSpace Repository :: Home - Sitewide (wiredspace.wits.ac.za)",
     .name_ja = "WIReDSpace Repository :: Home - Sitewide (wiredspace.wits.ac.za)",
@@ -304,10 +294,9 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-26. "
-      "A feed the publisher declares on its own homepage "
-      "(https://wiredspace.wits.ac.za/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_ENV_WORLDPOP_ORG_97782", .name = "Open Spatial Demographic Data and Research - WorldPop "
       "(www.worldpop.org)",
@@ -325,10 +314,10 @@ static const hp_source HP3B69_WWENVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.worldpop.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWENVFEEDS)

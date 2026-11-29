@@ -1606,7 +1606,19 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,378** (2026-11-29, `make source-count`, the
+**The registered count is 110,734** (2026-11-29, `make source-count`, both
+floors re-recorded): 110,378 plus 356 more batch-69 rows — 111 feeds and
+WordPress collections of Japanese prefectures and designated cities, 187 feeds
+declared on non-Japanese hosts the registry already read through an API or
+HTML row, and 58 WordPress collections of 18 foreign government hosts. Batch
+69 is 2,012 rows in all, every one engine-measured. One lesson: **a feed a
+host declares can be a second reading of what its API row already stores** —
+168 discovered feeds (Lemmy instances, status pages, `cve.circl.lu` beside
+`vulnerability.circl.lu`) were dropped for that, and `--discover-feeds` cannot
+see it, because it compares feed URLs and not collections. List what the
+registry reads on the host first. Details in the batch note.
+
+**The registered count was 110,378** (2026-11-29, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 108,722 plus **batch 69's 1,656 rows**, the Japanese
 WordPress collections batch 57 measured and held back, re-beated by what each

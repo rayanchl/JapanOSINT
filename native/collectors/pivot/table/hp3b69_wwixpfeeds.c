@@ -38,9 +38,9 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2300 items, RSS feed, newest "
       "2026-11-24. A feed the publisher declares on its own homepage "
-      "(https://www.arin.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_IXP_EPIX_NET_PL_47236", .name = "EPIX – Punkt Wymiany ruchu stowarzyszenia e-Południe - EPIX » "
       "Kanał z wpisami (www.epix.net.pl)",
@@ -58,10 +58,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-16. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.epix.net.pl/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_GETAFIX_PH_D6E85", .name = "GetaFIX – Philippines based Internet Exchange (getafix.ph)",
     .name_ja = "GetaFIX – Philippines based Internet Exchange (getafix.ph)",
@@ -78,10 +78,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 3 items, RSS feed, newest 2020-10-19. "
-      "A feed the publisher declares on its own homepage "
-      "(https://getafix.ph/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_INEX_IE_4952E", .name = "INEX – Ireland's Internet Peering Point (www.inex.ie)",
     .name_ja = "INEX – Ireland's Internet Peering Point (www.inex.ie)",
@@ -98,10 +98,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-10-08. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.inex.ie/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_INTERLAN_RO_A2EA0", .name = "InterLAN – The Largest Romanian Interconnection Platform - "
       "InterLAN » Flux (www.interlan.ro)",
@@ -119,10 +119,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-24. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.interlan.ro/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_KLEYREX_NET_65DE2", .name = "Willkommen – KleyReX® – We make distance disappear (kleyrex.net)",
     .name_ja = "Willkommen – KleyReX® – We make distance disappear (kleyrex.net)",
@@ -139,10 +139,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2025-01-19. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.kleyrex.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_LONAP_NET_53FC3", .name = "LONAP: London-based Internet Exchange Point (www.lonap.net)",
     .name_ja = "LONAP: London-based Internet Exchange Point (www.lonap.net)",
@@ -160,13 +160,13 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, Atom feed, newest "
       "2026-10-20. A feed the publisher declares on its own homepage "
-      "(https://www.lonap.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_IXP_MEASUREMENTLAB_NET_6EDD1", .name = "Measurement Lab (www.measurementlab.net)",
     .name_ja = "Measurement Lab (www.measurementlab.net)",
-    .category = "telecom", .portal = "https://www.measurementlab.net/",
+    .category = "telecom", .portal = "https://www.measurementlab.net/rss.xml",
     .record_type = "network-notice",
     .tags = "\"wwixpfeeds\",\"telecom\",\"net\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
@@ -180,9 +180,9 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 144 items, RSS feed, newest "
       "2026-08-18. A feed the publisher declares on its own homepage "
-      "(https://www.measurementlab.net/, <link rel=alternate>), found "
-      "by --discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_IXP_MEGAPORT_COM_CF04C", .name = "Megaport Compute, Network & Storage On Demand. "
       "(www.megaport.com)",
@@ -201,9 +201,9 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 387 items, RSS feed, newest "
       "2026-11-16. A feed the publisher declares on its own homepage "
-      "(https://www.megaport.com/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_IXP_MIX_IT_NET_55A68", .name = "MIX - Italy’s Largest Interconnection Platform (www.mix-it.net)",
     .name_ja = "MIX - Italy’s Largest Interconnection Platform (www.mix-it.net)",
@@ -220,10 +220,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-09-29. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.mix-it.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_NAMEX_IT_25F36", .name = "Namex – Roma Internet Exchange Point – Namex – Roma Internet "
       "Exchange Point - Namex - Roma Internet Exchange Point "
@@ -242,10 +242,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 4 items, RSS feed, newest 2026-07-31. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.namex.it/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_NAPAFRICA_NET_90D61", .name = "Home - NAPAfrica (www.napafrica.net)",
     .name_ja = "Home - NAPAfrica (www.napafrica.net)",
@@ -262,10 +262,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-18. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.napafrica.net/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_IXP_TOP_IX_ORG_5AF49", .name = "Homepage - TOP-IX (www.top-ix.org)",
     .name_ja = "Homepage - TOP-IX (www.top-ix.org)",
@@ -282,10 +282,10 @@ static const hp_source HP3B69_WWIXPFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-19. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.top-ix.org/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWIXPFEEDS)

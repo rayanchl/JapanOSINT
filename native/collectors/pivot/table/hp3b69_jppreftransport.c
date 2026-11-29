@@ -284,30 +284,6 @@ static const hp_source HP3B69_JPPREFTRANSPORT[] = {
       "guessed. Post-shaped: title.rendered, date, link and "
       "content.rendered are kept." },
 
-  { .id = "JO69_WP_KOTSUCITYKOBE_USERS", .name = "神戸市交通局 — author/staff register (WordPress REST)",
-    .name_ja = "神戸市交通局 利用者一覧（WordPress REST）",
-    .category = "transport", .portal = "https://kotsu.city.kobe.lg.jp/",
-    .record_type = "site-user",
-    .tags = "\"jppreftransport\",\"japan\",\"wordpress\",\"users\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kotsu.city.kobe.lg.jp/wp-json/wp/v2/users?per_page=100",
-    .array_path = ".",
-    .body_keys = "description",
-    .id_keys = "id",
-    .interval = 86400,
-    .link_keys = "link",
-    .page_max = 60,
-    .page_param = "page",
-    .page_start = 1,
-    .timeout_ms = 30000,
-    .title_keys = "name",
-    .description = "WordPress REST author/staff register of 神戸市交通局 "
-      "(kotsu.city.kobe.lg.jp). Fetched 2026-11-29: the collection "
-      "answered with 31 record(s) and declares 31 in X-WP-Total. "
-      "Discovered from this host's own REST root (/wp/v2/types), not "
-      "guessed. Keyed on the user id with name as the title: a user "
-      "record carries no date field." },
-
   { .id = "JO69_WP_KOTSUCITYSENDAI_ICSCANEWS", .name = "仙台市交通局 — custom post type `icsca_news` (新着情報（icsca）) (WordPress "
       "REST)",
     .name_ja = "仙台市交通局 新着情報（icsca）（WordPress REST）",
@@ -515,30 +491,6 @@ static const hp_source HP3B69_JPPREFTRANSPORT[] = {
       "declares 35 in X-WP-Total. Discovered from this host's own REST "
       "root (/wp/v2/types), not guessed. Post-shaped: title.rendered, "
       "date, link and content.rendered are kept." },
-
-  { .id = "JO69_WP_KOTSUCITYSENDAI_USERS", .name = "仙台市交通局 — author/staff register (WordPress REST)",
-    .name_ja = "仙台市交通局 利用者一覧（WordPress REST）",
-    .category = "transport", .portal = "https://www.kotsu.city.sendai.jp/",
-    .record_type = "site-user",
-    .tags = "\"jppreftransport\",\"japan\",\"wordpress\",\"users\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.kotsu.city.sendai.jp/wp-json/wp/v2/users?per_page=100",
-    .array_path = ".",
-    .body_keys = "description",
-    .id_keys = "id",
-    .interval = 86400,
-    .link_keys = "link",
-    .page_max = 60,
-    .page_param = "page",
-    .page_start = 1,
-    .timeout_ms = 30000,
-    .title_keys = "name",
-    .description = "WordPress REST author/staff register of 仙台市交通局 "
-      "(kotsu.city.sendai.jp). Fetched 2026-11-29: the collection "
-      "answered with 22 record(s) and declares 22 in X-WP-Total. "
-      "Discovered from this host's own REST root (/wp/v2/types), not "
-      "guessed. Keyed on the user id with name as the title: a user "
-      "record carries no date field." },
 };
 
 HP_REGISTER_TABLE(HP3B69_JPPREFTRANSPORT)

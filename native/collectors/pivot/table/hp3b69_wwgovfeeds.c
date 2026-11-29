@@ -37,10 +37,10 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 8 items, RSS feed, newest 2026-08-04. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.archaeology.ie/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_GOV_BURTGEL_GOV_MN_661D4", .name = "Улсын бүртгэлийн ерөнхий газар - burtgel.gov.mn (burtgel.gov.mn)",
     .name_ja = "Улсын бүртгэлийн ерөнхий газар - burtgel.gov.mn (burtgel.gov.mn)",
@@ -57,10 +57,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 2386 items, RSS feed, newest (no date "
-      "field). A feed the publisher declares on its own homepage "
-      "(https://burtgel.gov.mn/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "field). A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_GOV_DATA_PUBLIC_LU_D7A06", .name = "Accueil - Portail Open Data - Réutilisations récentes "
       "(data.public.lu)",
@@ -79,9 +78,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 15 items, Atom feed, newest "
       "2026-11-28. A feed the publisher declares on its own homepage "
-      "(https://data.public.lu/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_GOV_NAHLIZENIDOKN_CUZK_CZ_2D10E", .name = "Úvodní stránka Nahlížení do katastru nemovitostí "
       "(nahlizenidokn.cuzk.cz)",
@@ -99,10 +98,10 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, RSS feed, newest 2026-10-27. "
-      "A feed the publisher declares on its own homepage "
-      "(https://nahlizenidokn.cuzk.cz/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row; classified by "
+      "what the publisher is." },
 
   { .id = "JO69_GOV_PI_GOV_BR_6D534", .name = "pi.gov – Governo do Piauí – Site Oficial do Governo do Estado do "
       "Piauí - Feed para pi.gov » (www.pi.gov.br)",
@@ -120,10 +119,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-11-28. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.pi.gov.br/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_GOV_PSE_PL_5AB24", .name = "Polskie Sieci Elektroenergetyczne S.A. - PSE (www.pse.pl)",
     .name_ja = "Polskie Sieci Elektroenergetyczne S.A. - PSE (www.pse.pl)",
@@ -141,9 +139,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://www.pse.pl/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_GOV_PSE_PL_AA5D3", .name = "Polskie Sieci Elektroenergetyczne S.A. - PSE (www.pse.pl)",
     .name_ja = "Polskie Sieci Elektroenergetyczne S.A. - PSE (www.pse.pl)",
@@ -161,35 +159,14 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 20 items, Atom feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://www.pse.pl/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
-
-  { .id = "JO69_GOV_SEJM_GOV_PL_B9CD6", .name = "Sejm Rzeczypospolitej Polskiej - RSS Sejm Rzeczypospolitej "
-      "Polskiej (www.sejm.gov.pl)",
-    .name_ja = "Sejm Rzeczypospolitej Polskiej - RSS Sejm Rzeczypospolitej Polskiej (www.sejm.gov.pl)",
-    .category = "government", .portal = "https://www.sejm.gov.pl/",
-    .record_type = "government-notice",
-    .tags = "\"wwgovfeeds\",\"government\",\"pl\",\"notice\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.sejm.gov.pl/rss.nsf/feed.xsp?symbol=NEWS",
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 3600,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Probe reading 2026-11-29: 100 items, RSS feed, newest "
-      "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://www.sejm.gov.pl/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_GOV_TURKIYE_GOV_TR_11A85", .name = "e-Devlet Kapısı Devletin Kısayolu www.türkiye.gov.tr "
       "(www.turkiye.gov.tr)",
     .name_ja = "e-Devlet Kapısı Devletin Kısayolu www.türkiye.gov.tr (www.turkiye.gov.tr)",
-    .category = "government", .portal = "https://www.turkiye.gov.tr/",
+    .category = "government", .portal = "https://www.turkiye.gov.tr/rss",
     .record_type = "government-notice",
     .tags = "\"wwgovfeeds\",\"government\",\"tr\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
@@ -202,10 +179,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 1 items, RSS feed, newest (no date "
-      "field). A feed the publisher declares on its own homepage "
-      "(https://www.turkiye.gov.tr/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "field). A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 
   { .id = "JO69_GOV_VEGAGERDIN_IS_802BB", .name = "Vegagerðin - Vegagerðin.is (vegagerdin.is)",
     .name_ja = "Vegagerðin - Vegagerðin.is (vegagerdin.is)",
@@ -223,9 +199,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 815 items, RSS feed, newest "
       "2026-11-27. A feed the publisher declares on its own homepage "
-      "(https://www.vegagerdin.is/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row; classified by what the publisher is." },
+      "(link rel=alternate), found by --discover-feeds on a host the "
+      "registry previously read only through an API or HTML row; "
+      "classified by what the publisher is." },
 
   { .id = "JO69_GOV_VUE_GOV_PY_D9E3F", .name = "Homepage - VUE - Ventanilla Única de Exportación "
       "(www.vue.gov.py)",
@@ -243,10 +219,9 @@ static const hp_source HP3B69_WWGOVFEEDS[] = {
     .timeout_ms = 30000,
     .title_keys = "title",
     .description = "Probe reading 2026-11-29: 10 items, RSS feed, newest 2026-09-04. "
-      "A feed the publisher declares on its own homepage "
-      "(https://www.vue.gov.py/, <link rel=alternate>), found by "
-      "--discover-feeds on a host the registry previously read only "
-      "through an API or HTML row." },
+      "A feed the publisher declares on its own homepage (link "
+      "rel=alternate), found by --discover-feeds on a host the registry "
+      "previously read only through an API or HTML row." },
 };
 
 HP_REGISTER_TABLE(HP3B69_WWGOVFEEDS)
