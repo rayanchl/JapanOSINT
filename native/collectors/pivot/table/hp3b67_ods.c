@@ -1781,12 +1781,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.brussel.be/api/explore/v2.1/catalog/datasets/arbres-bomen-vbx-be-bm/records?limit=100&offset=0&order_by=id%2Cgoogle_maps%2Cpostal_code",
-    .array_path = "results",
+    .url = "https://opendata.brussel.be/api/explore/v2.1/catalog/datasets/arbres-bomen-vbx-be-bm/exports/json",
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "address_fr,id",
     .description = "OpenDataSoft dataset arbres-bomen-vbx-be-bm on "
       "opendata.brussel.be, a portal new to the tree in batch 67 (own "
@@ -3572,12 +3570,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.brussel.be/api/explore/v2.1/catalog/datasets/pandemie-covid-19-statistiques-mondiales-arretees-au-31-mars-2023/records?limit=100&offset=0&order_by=total_for_month%2Cdate%2Czone",
-    .array_path = "results",
+    .url = "https://opendata.brussel.be/api/explore/v2.1/catalog/datasets/pandemie-covid-19-statistiques-mondiales-arretees-au-31-mars-2023/exports/json",
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "sub_zone,zone,category",
     .description = "OpenDataSoft dataset "
       "pandemie-covid-19-statistiques-mondiales-arretees-au-31-mars-2023 "
@@ -4937,12 +4933,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/park-bookings-historical/records?limit=100&offset=0&order_by=park_number%2Cevent_date%2Cend_time",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/park-bookings-historical/exports/json",
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "park_name,park_name_list,application_service_type,park_number",
     .description = "OpenDataSoft dataset park-bookings-historical on "
       "www.data.brisbane.qld.gov.au, a portal new to the tree in batch "

@@ -38528,6 +38528,578 @@ static const hp_source HP3B65_CKANDS[] = {
       "(施術所（柔整）廃止一覧2025年度) from dataset 施術所（柔整）一覧 on "
       "opendata.city.minato.tokyo.jp. datastore_search API, offset "
       "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_7D89BE7B7F", .name = "dadosabertos.bndes.gov.br - Membros de Conselhos e assemelhados",
+    .name_ja = "dadosabertos.bndes.gov.br - Membros de Conselhos e assemelhados",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=e590789b-2b63-4d27-ae8f-ca71e35c13cd&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource e590789b-2b63-4d27-ae8f-ca71e35c13cd "
+      "(Membros de Conselhos e assemelhados) from dataset Membros de "
+      "Conselhos on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C5BE50CB3E", .name = "dadosabertos.bndes.gov.br - Medidas emergenciais Covid19",
+    .name_ja = "dadosabertos.bndes.gov.br - Medidas emergenciais Covid19",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=35c66d66-0c18-4fd5-a944-4e583e91825c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 35c66d66-0c18-4fd5-a944-4e583e91825c "
+      "(Medidas emergenciais Covid19) from dataset Medidas Emergenciais "
+      "COVID19 on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_AC2FEAB119", .name = "dadosabertos.bndes.gov.br - Licitações",
+    .name_ja = "dadosabertos.bndes.gov.br - Licitações",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=989d3d06-e372-437d-ae29-6f1cb8f8be18&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 989d3d06-e372-437d-ae29-6f1cb8f8be18 "
+      "(Licitações) from dataset Licitações on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_80227C5E2A", .name = "dadosabertos.bndes.gov.br - Itens financiáveis",
+    .name_ja = "dadosabertos.bndes.gov.br - Itens financiáveis",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=7c1cc25f-f6a8-45c6-8c21-7377fdbcd167&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7c1cc25f-f6a8-45c6-8c21-7377fdbcd167 "
+      "(Itens financiáveis) from dataset Itens financiáveis on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_04ECC05999", .name = "dadosabertos.bndes.gov.br - Instituições credenciadas",
+    .name_ja = "dadosabertos.bndes.gov.br - Instituições credenciadas",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=532c7024-471f-424a-b1a0-475302507c33&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 532c7024-471f-424a-b1a0-475302507c33 "
+      "(Instituições credenciadas) from dataset Instituições "
+      "credenciadas on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_0713C91521", .name = "dadosabertos.bndes.gov.br - Indicadores Financeiros - Série "
+      "Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Indicadores Financeiros - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ffa41c30-21aa-4122-aa81-0f835b3553f3&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ffa41c30-21aa-4122-aa81-0f835b3553f3 "
+      "(Indicadores Financeiros - Série Histórica) from dataset "
+      "Indicadores Financeiros on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_60220B8BB6", .name = "dadosabertos.bndes.gov.br - DRE - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - DRE - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=14295391-b579-43e7-b64f-e4196e20ee76&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 14295391-b579-43e7-b64f-e4196e20ee76 "
+      "(DRE - Série Histórica) from dataset Indicadores Financeiros on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_224CB7EFD5", .name = "dadosabertos.bndes.gov.br - Segmento - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Segmento - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=312b02db-07a4-4748-a456-27a7aba4904c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 312b02db-07a4-4748-a456-27a7aba4904c "
+      "(Segmento - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_85447CEF03", .name = "dadosabertos.bndes.gov.br - Recorrente - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Recorrente - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d4816f91-9cd6-4115-98a4-0e63b6ab2ce8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource d4816f91-9cd6-4115-98a4-0e63b6ab2ce8 "
+      "(Recorrente - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_3A511BCDCB", .name = "dadosabertos.bndes.gov.br - Balanço Patrimonial - Série "
+      "Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Balanço Patrimonial - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=355f1872-bd9d-4e02-8261-e70ab8b8b52e&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 355f1872-bd9d-4e02-8261-e70ab8b8b52e "
+      "(Balanço Patrimonial - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_88F5F1E373", .name = "dadosabertos.bndes.gov.br - Carteira de Crédito e Repasses - "
+      "Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Carteira de Crédito e Repasses - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=948a9470-1acd-4ec7-8562-191d28a33b0a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 948a9470-1acd-4ec7-8562-191d28a33b0a "
+      "(Carteira de Crédito e Repasses - Série Histórica) from dataset "
+      "Indicadores Financeiros on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_715A347706", .name = "dadosabertos.bndes.gov.br - Basileia - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Basileia - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=eaccad77-5710-44e4-859f-8fedafb04403&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource eaccad77-5710-44e4-859f-8fedafb04403 "
+      "(Basileia - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_8C0F2E62EF", .name = "dadosabertos.bndes.gov.br - Remuneração do Acionista - Série "
+      "Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Remuneração do Acionista - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a5ee72d4-4df0-40ab-934a-ca2c86612e15&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a5ee72d4-4df0-40ab-934a-ca2c86612e15 "
+      "(Remuneração do Acionista - Série Histórica) from dataset "
+      "Indicadores Financeiros on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_FA6B1064EA", .name = "dadosabertos.bndes.gov.br - Indicadores estratégicos "
+      "corporativos",
+    .name_ja = "dadosabertos.bndes.gov.br - Indicadores estratégicos corporativos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=52753cb3-633b-46b0-8b1a-97311e730f7c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 52753cb3-633b-46b0-8b1a-97311e730f7c "
+      "(Indicadores estratégicos corporativos) from dataset Indicadores "
+      "estratégicos on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_8833188013", .name = "dadosabertos.bndes.gov.br - Fontes de recursos do BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Fontes de recursos do BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=b22fffcb-1382-4728-b718-1568693341fb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource b22fffcb-1382-4728-b718-1568693341fb "
+      "(Fontes de recursos do BNDES) from dataset Fontes de recursos do "
+      "BNDES on dadosabertos.bndes.gov.br. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F48A8E6E3E", .name = "dadosabertos.bndes.gov.br - Sistema BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Sistema BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=7a0382fe-9be3-4467-9568-367b2bcfe165&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7a0382fe-9be3-4467-9568-367b2bcfe165 "
+      "(Sistema BNDES) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_44621E8249", .name = "dadosabertos.bndes.gov.br - BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=3f4ad3fe-1756-4102-863c-d783ad0707cb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 3f4ad3fe-1756-4102-863c-d783ad0707cb "
+      "(BNDES) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_DA4F137BA3", .name = "dadosabertos.bndes.gov.br - FINAME",
+    .name_ja = "dadosabertos.bndes.gov.br - FINAME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=dc4262ac-a361-4035-8256-c080d34168e1&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource dc4262ac-a361-4035-8256-c080d34168e1 "
+      "(FINAME) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_805244FDAC", .name = "dadosabertos.bndes.gov.br - BNDESPAR",
+    .name_ja = "dadosabertos.bndes.gov.br - BNDESPAR",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=7e65fa71-2728-4dba-b7e0-0c70c653e68a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7e65fa71-2728-4dba-b7e0-0c70c653e68a "
+      "(BNDESPAR) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_979EACCDA3", .name = "dadosabertos.bndes.gov.br - BNDES Limited",
+    .name_ja = "dadosabertos.bndes.gov.br - BNDES Limited",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=43963009-86c6-4381-8e98-b56089bdf135&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 43963009-86c6-4381-8e98-b56089bdf135 "
+      "(BNDES Limited) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_B8D3C462F0", .name = "dadosabertos.bndes.gov.br - Empregados Terceirizados no BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Empregados Terceirizados no BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=297d195e-b2be-41b9-a34e-0b7d45d8bacb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 297d195e-b2be-41b9-a34e-0b7d45d8bacb "
+      "(Empregados Terceirizados no BNDES) from dataset Empregados "
+      "Terceirizados no BNDES on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_542765A2A0", .name = "dadosabertos.bndes.gov.br - Empregados e Estagiários do BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Empregados e Estagiários do BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0f9b0b80-897a-40e2-8bcb-4431b771a9c1&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0f9b0b80-897a-40e2-8bcb-4431b771a9c1 "
+      "(Empregados e Estagiários do BNDES) from dataset Empregados e "
+      "Estagiários do BNDES on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_386738CEB9", .name = "dadosabertos.bndes.gov.br - Emissões de títulos externos pelo "
+      "BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Emissões de títulos externos pelo BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=bb09784d-2eb0-4320-8300-ab1ad596e899&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource bb09784d-2eb0-4320-8300-ab1ad596e899 "
+      "(Emissões de títulos externos pelo BNDES) from dataset Emissões "
+      "de títulos externos on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C464252000", .name = "dadosabertos.bndes.gov.br - Distribuição de dividendos e juros",
+    .name_ja = "dadosabertos.bndes.gov.br - Distribuição de dividendos e juros",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=5bef6bf5-9740-4e3b-937b-f168d9a4dac5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5bef6bf5-9740-4e3b-937b-f168d9a4dac5 "
+      "(Distribuição de dividendos e juros) from dataset Distribuição "
+      "de dividendos on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_46674C91C3", .name = "dadosabertos.bndes.gov.br - Despesas viagens",
+    .name_ja = "dadosabertos.bndes.gov.br - Despesas viagens",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d117404f-092b-435d-a229-dc72c9b27dad&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource d117404f-092b-435d-a229-dc72c9b27dad "
+      "(Despesas viagens) from dataset Despesas viagens on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_29A2DC3A5D", .name = "dadosabertos.bndes.gov.br - Desembolso Anual na modalidade "
+      "pós-embarque por destino das exportações",
+    .name_ja = "dadosabertos.bndes.gov.br - Desembolso Anual na modalidade pós-embarque por destino das exportações",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=4969971d-d358-4ba1-afba-f1c700ed56f2&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 4969971d-d358-4ba1-afba-f1c700ed56f2 "
+      "(Desembolso Anual na modalidade pós-embarque por destino das "
+      "exportações) from dataset Desembolso Anual na modalidade "
+      "pós-embarque por destino das exportações on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_9F72E6E92B", .name = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .name_ja = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0492ea21-37a1-4cf9-9182-c6b10e042419&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0492ea21-37a1-4cf9-9182-c6b10e042419 "
+      "(Mapeamento de BNDES para CNAE) from dataset Estatísticas "
+      "Desembolsos MPME on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_B9CE482E28", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e "
+      "produto - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e produto - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8ad69bd0-b0c7-4fb4-b233-069c420c30b4&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 8ad69bd0-b0c7-4fb4-b233-069c420c30b4 "
+      "(Por forma de apoio (diretas) e produto - Desembolsos MPME) from "
+      "dataset Estatísticas Desembolsos MPME on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_5128B84825", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e "
+      "produto - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e produto - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=69489179-bdc4-4aa1-9328-fc65ed45f43a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 69489179-bdc4-4aa1-9328-fc65ed45f43a "
+      "(Por forma de apoio (indiretas) e produto - Desembolsos MPME) "
+      "from dataset Estatísticas Desembolsos MPME on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
 };
 
 HP_REGISTER_TABLE(HP3B65_CKANDS)
