@@ -382,9 +382,16 @@ jobs:
   # own run for batch 68 took 83.6 min; the next run on the same tree was
   # cancelled at 90 inside test_source_category. The ceiling is 150 so the job
   # reports a result; the real fix is still what those two tests cover.
+  #
+  # 2026-11-29: that fix is in. test_source_category and test_service_vec run
+  # on one registration in 8 in a sanitizer tree (tests/unit/run.sh), and the
+  # whole test step measured 20 min 48 s on the first run with it (17 s and
+  # 44 s for the two). test_sourceindexapi is the next largest at about 3 min
+  # and is not sampled. 90 is the old ceiling back, with roughly 3x headroom on
+  # one reading.
   thread-sanitizer:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 90
     env:
       DEBIAN_FRONTEND: noninteractive
     steps:
