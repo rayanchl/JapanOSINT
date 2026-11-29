@@ -180,9 +180,23 @@ static int registry_sampled_out(const source_def *def) {
     g_stride = v > 1 && v <= 1000 ? (int)v : 0;
   }
   if (!g_stride) return 0;
-  int k = g_offered++;
+  g_offered++;
   if (def->collector && def->collector[0] == '_') return 0;
-  if (k % g_stride == 0) return 0;
+  const char *id = def->id ? def->id : "";
+  /* By a hash of the id, never by registration order: link order differs
+   * between machines, and a test that names a source must find it everywhere. */
+  unsigned h = 2166136261u;
+  for (const unsigned char *c = (const unsigned char *)id; *c; c++) h = (h ^ *c) * 16777619u;
+  if (h % (unsigned)g_stride == 0) return 0;
+  /* JO_TEST_REGISTRY_KEEP=id,id — sources a sampled test names outright. */
+  const char *keep = getenv("JO_TEST_REGISTRY_KEEP");
+  size_t n = strlen(id);
+  for (const char *q = keep; q && *q && n; ) {
+    const char *e = strchr(q, ',');
+    size_t len = e ? (size_t)(e - q) : strlen(q);
+    if (len == n && !memcmp(q, id, n)) return 0;
+    q = e ? e + 1 : NULL;
+  }
   g_skipped++;
   return 1;
 }

@@ -193,7 +193,8 @@ for src in tests/unit/test_*.c; do
   # Two tests index or vote over EVERY registered source, by design, and under
   # a sanitizer that is most of the job: at 109,801 sources the thread-sanitizer
   # job was cancelled at 90 minutes inside test_source_category. In a sanitizer
-  # tree they run on every 8th registration instead (JO_TEST_REGISTRY_STRIDE,
+  # tree they run on one registration in 8, chosen by a hash of its id, plus
+  # the one source test_service_vec names (JO_TEST_REGISTRY_STRIDE / _KEEP,
   # registry.c). The plain tree keeps the whole registry, so full-size coverage
   # still runs on every PR in build-and-test. A sampled registry does not match
   # the template's seed stamp, so those runs start from an empty database.
@@ -204,7 +205,7 @@ for src in tests/unit/test_*.c; do
   esac
   if [ -n "$stride" ] && [ "$stride" != 0 ]; then
     echo "    (sanitizer tree: registry sampled 1 in $stride)"
-    JO_TEST_REGISTRY_STRIDE="$stride" JO_DB="$SCRATCH/$name.db" $RUNNER "$SCRATCH/$name"
+    JO_TEST_REGISTRY_KEEP="DOMAIN_WHOIS" JO_TEST_REGISTRY_STRIDE="$stride" JO_DB="$SCRATCH/$name.db" $RUNNER "$SCRATCH/$name"
   else
     [ -n "$TEMPLATE" ] && cp "$TEMPLATE" "$SCRATCH/$name.db"
     JO_DB="$SCRATCH/$name.db" $RUNNER "$SCRATCH/$name"
