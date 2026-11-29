@@ -179,7 +179,7 @@ The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling t
 
 ## Cadence policy
 
-Every source declares `update_interval_sec`; one operator policy (`core/cadence.{c,h}`, `app_settings` keys `sched.global_interval_sec`/`min`/`max`, `GET`/`PUT /api/sources/cadence`) sits above. Compiled default: global 6 h (`CAD_DEFAULT_GLOBAL_SEC`); bootstrap vars `JO_SCHED_INTERVAL_SEC` etc. apply to an EMPTY database only. Scale with `JO_SCHED_WORKERS` (6 h policy needs about 24+).
+Every source declares `update_interval_sec`; one operator policy (`core/cadence.{c,h}`, `app_settings` keys `sched.global_interval_sec`/`min`/`max`, `GET`/`PUT /api/sources/cadence`) sits above. Compiled default: global 6 h (`CAD_DEFAULT_GLOBAL_SEC`); bootstrap vars `JO_SCHED_INTERVAL_SEC` etc. apply to an EMPTY database only. `JO_SCHED_WORKERS` defaults to 96 (measured 2026-11-29: 296 runs/min, one pass in 5.8 h; 24 gives 75/min). Bulk writers queue on the writer gate (`db_writer_enter`, `db_set_busy_ms`, never `PRAGMA busy_timeout`); under load the sink leaves `simhash` NULL for the `simhash-backfill` pod. `JO_DB_SLOW_MS` names slow statements and long write transactions.
 
 - `sched_row_interval()` is the one composition: per-source override (`core/source_interval.{c,h}`, `/api/sources/:id/interval`, settings key `interval_sec`) > `cadence_apply(sched_state_base(...))` (measured freshness inside, policy outside). Entity pivots (interval 0) are never touched.
 - Rows with `adaptive_interval=1` are re-bucketed from the newest `published_at` after a run that worked; a refused fetch changes nothing.

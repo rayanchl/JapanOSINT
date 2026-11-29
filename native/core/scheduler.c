@@ -1987,7 +1987,16 @@ void scheduler_loop(db_handle *db) {
    * (0.72/s), 24 workers 363 runs (1.21/s), and at 24 zero failed= emits and
    * zero SQLITE_BUSY lines. The 1.7x (not 3x) gain is the boot ramp, hostgate
    * pacing and shared egress, not the database. The clamp stays 1-32. */
-  int workers = (int)jo_env_long("JO_SCHED_WORKERS", 24, 1, 256);
+  /* RE-MEASURED 2026-11-29 on the batched sink with the writer gate (db.c) and
+   * near-duplicate fingerprinting standing aside under load, real boots from an
+   * empty database on a 4-core machine, network via proxy:
+   *   24 workers, 21 min: 1,569 runs (75/min), 1.29M records, 0 refused
+   *   96 workers, 15 min: 4,434 runs (296/min), 3.81M records, 0 refused,
+   *                       no writer waited over 10 s
+   * 296 runs a minute is one pass over 102,973 feeds in 5.8 h, which is the
+   * first worker count that keeps the 6 h policy. Workers spend their time
+   * waiting on upstreams, not on a core, so the count is not tied to cores. */
+  int workers = (int)jo_env_long("JO_SCHED_WORKERS", 96, 1, 256);
   /* The pods are few, mostly short, and must never wait on the fleet. Two, so
    * one long LLM-bound pod (repair, enrichment) cannot hold the WAL
    * checkpoint or retention behind it. */
