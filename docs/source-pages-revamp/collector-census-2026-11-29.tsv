@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 110168 sources)
+# collector census - ./bin/japanosint --collector-census (registry 110164 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -293,7 +293,7 @@ hp3b31_menacis	15	government:12;legal:2;finance:1
 hp3b31_survcam	13	surveillance:13
 hp3b31_survnet	15	surveillance:15
 hp3b31_survsensor	10	surveillance:10
-hp3b31_survtransport	13	transport:10;maritime:3
+hp3b31_survtransport	11	transport:8;maritime:3
 hp3b31_ukie	16	government:13;finance:1;health:1
 hp3b31_usfed	23	government:18;finance:2;health:1
 hp3b31_usstate	22	government:22
@@ -430,7 +430,7 @@ hp_chain_finance	20	cyber:12;economy:8
 hp_courts_legal	15	legal:13;government:2
 hp_eu_deep	22	government:18;legal:3;geospatial:1
 hp_exposure_geo	14	cyber:9;geospatial:4;satellite:1
-hp_maritime_air	16	transport:16
+hp_maritime_air	15	transport:15
 hp_mena_africa_cis	14	government:12;legal:2
 hp_netintel_deep	27	cyber:24;investigation:2;infrastructure:1
 hp_nordic_baltic	17	government:15;economy:1;geospatial:1
@@ -579,7 +579,7 @@ osint_geospatial	28	geospatial:28
 osint_government	143	government:143
 osint_health	10	health:10
 osint_industry	2	industry:2
-osint_infrastructure	6	infrastructure:6
+osint_infrastructure	5	infrastructure:5
 osint_investigation	62	investigation:62
 osint_media	9	media:9
 osint_news	11	news:11

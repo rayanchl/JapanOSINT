@@ -590,7 +590,7 @@ COLLECTOR("hp3_sigint", "Signals & tracking — OpenSky, launches, repeater netw
 COLLECTOR("hp3b19_iana", "Internet registries — IANA and RIPE allocations (batch 19)", NULL, NULL, "grp_telecom")  /* 6 src; infrastructure 4, reference 1, telecom 1 */
 COLLECTOR("osint_telecom", "OSINT pivots — telecom", "OSINTピボット — telecom", "Hand-written entity pivots whose category is telecom (collectors/sources/, DEFR/DEF rows).", "grp_telecom")  /* 6 src; telecom 6 */
 
-/* Infrastructure, energy & utilities: 27 collector(s), 1188 sources */
+/* Infrastructure, energy & utilities: 27 collector(s), 1187 sources */
 COLLECTOR("itgov_servizi_pubblici", "Italy — public-service operators & utilities", "イタリア — 公共サービス事業者", "IPA 'gestori di pubblici servizi' and public companies: water, waste, transport, energy and port operators.", "grp_infrastructure")  /* 448 src; utility 448 */
 COLLECTOR("infrastructure", "Infrastructure", "インフラ", NULL, "grp_infrastructure")  /* 196 src; outage 56, utility 32, routing 30 */
 COLLECTOR("hp3b30_jpscada", "Japan — SCADA and infrastructure telemetry (batch 30)", "日本 SCADA・インフラ", NULL, "grp_infrastructure")  /* 93 src; transport 47, infrastructure 36, weather 6 */
@@ -603,8 +603,8 @@ COLLECTOR("hp3b57_jpinfra", "Japan — airports, railways & transit operators (b
 COLLECTOR("hp3b32_jptelemetry", "Japan — road-closure, road-sensor & traffic-counter telemetry (batch 32)", NULL, NULL, "grp_infrastructure")  /* 25 src; infrastructure 22, transport 3 */
 COLLECTOR("hp3_energy", "Hazard & commodity data — GDACS, World Bank metals (hp3)", NULL, NULL, "grp_infrastructure")  /* 14 src; energy 5, environment 4, disaster 3 */
 COLLECTOR("us_infrastructure", "United States — infrastructure", NULL, NULL, "grp_infrastructure")  /* 12 src; infrastructure 12 */
-COLLECTOR("osint_infrastructure", "OSINT pivots — infrastructure", "OSINTピボット — infrastructure", "Hand-written entity pivots whose category is infrastructure (collectors/sources/, DEFR/DEF rows).", "grp_infrastructure")  /* 6 src; infrastructure 6 */
 COLLECTOR("eu_infrastructure", "EU — infrastructure", NULL, NULL, "grp_infrastructure")  /* 5 src; infrastructure 5 */
+COLLECTOR("osint_infrastructure", "OSINT pivots — infrastructure", "OSINTピボット — infrastructure", "Hand-written entity pivots whose category is infrastructure (collectors/sources/, DEFR/DEF rows).", "grp_infrastructure")  /* 5 src; infrastructure 5 */
 COLLECTOR("eu_energy", "EU — energy", NULL, NULL, "grp_infrastructure")  /* 4 src; energy 4 */
 COLLECTOR("gb_energy", "UK — energy", NULL, NULL, "grp_infrastructure")  /* 4 src; energy 4 */
 COLLECTOR("gb_infrastructure", "UK — infrastructure", NULL, NULL, "grp_infrastructure")  /* 2 src; infrastructure 2 */
@@ -619,7 +619,7 @@ COLLECTOR("nl_infrastructure", "Netherlands — infrastructure", NULL, NULL, "gr
 COLLECTOR("np_infrastructure", "Nepal — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("pa_infrastructure", "Panama — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 
-/* Transport, aviation & maritime: 17 collector(s), 591 sources */
+/* Transport, aviation & maritime: 17 collector(s), 588 sources */
 COLLECTOR("transport", "Transport", "交通", NULL, "grp_transport")  /* 191 src; transport 110,  39, transit 30 */
 COLLECTOR("aviation", "Aviation & airspace", "航空・空域", NULL, "grp_transport")  /* 91 src; airspace 49, aviation-safety 20, space 14 */
 COLLECTOR("hp3b19_transport", "Transport — rail, flight plans & freight rates (batch 19)", NULL, NULL, "grp_transport")  /* 79 src; transport 42, maritime 16, aviation 14 */
@@ -627,9 +627,9 @@ COLLECTOR("maritime", "Maritime", "海事", NULL, "grp_transport")  /* 77 src; t
 COLLECTOR("hp3b20_airspace", "Aviation — FAA airport mapping & NASR pending cycles (batch 20)", NULL, NULL, "grp_transport")  /* 41 src; aviation 41 */
 COLLECTOR("osint_transport", "OSINT pivots — transport", "OSINTピボット — transport", "Hand-written entity pivots whose category is transport (collectors/sources/, DEFR/DEF rows).", "grp_transport")  /* 27 src; transport 27 */
 COLLECTOR("hp3b21_vehiclereg", "Vehicle registers — RDW roadworthiness & recalls (batch 21)", NULL, NULL, "grp_transport")  /* 19 src; transport 19 */
-COLLECTOR("hp_maritime_air", "Maritime & aviation — ADS-B, USCG vessels, airports (hp)", NULL, NULL, "grp_transport")  /* 16 src; transport 16 */
-COLLECTOR("hp3b31_survtransport", "Transit & AIS — Transitland and national AIS feeds (batch 31)", NULL, NULL, "grp_transport")  /* 13 src; transport 10, maritime 3 */
+COLLECTOR("hp_maritime_air", "Maritime & aviation — ADS-B, USCG vessels, airports (hp)", NULL, NULL, "grp_transport")  /* 15 src; transport 15 */
 COLLECTOR("us_transport", "United States — transport", NULL, NULL, "grp_transport")  /* 12 src; transport 12 */
+COLLECTOR("hp3b31_survtransport", "Transit & AIS — Transitland and national AIS feeds (batch 31)", NULL, NULL, "grp_transport")  /* 11 src; transport 8, maritime 3 */
 COLLECTOR("gb_transport", "UK — transport", NULL, NULL, "grp_transport")  /* 8 src; transport 8 */
 COLLECTOR("hp3_maritime", "Maritime & coastal — NOAA CO-OPS tides, helipad maps (hp3)", NULL, NULL, "grp_transport")  /* 7 src; maritime 4, aviation 2, transport 1 */
 COLLECTOR("de_transport", "Germany — transport", NULL, NULL, "grp_transport")  /* 3 src; transport 3 */

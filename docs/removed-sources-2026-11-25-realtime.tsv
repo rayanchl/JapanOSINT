@@ -3,3 +3,7 @@ nerv-feed	unii-api.nerv.app	the host has no DNS answer (getent and curl, 2026-11
 airplanes-live-mil	api.airplanes.live	HTTP 403 from the upstream itself (Cloudflare, body: "Please contact us at contact@airplanes.live") for three client identities on 2026-11-16 and 2026-11-25, read from one cloud container
 airplanes-live-ladd	api.airplanes.live	same upstream 403 on /v2/ladd, re-read 2026-11-29; removed with its file (owner's decision)
 AIRCRAFT_NEARBY	api.airplanes.live	same upstream 403 on /v2/point, re-read 2026-11-29; removed with its file (owner's decision)
+AIRPLANES_LIVE	api.airplanes.live	entity pivot on /v2/{hex,reg,callsign}; same upstream 403 ("Please contact us at contact@airplanes.live"), re-read 2026-11-29 on hex, callsign, reg and point; removed (owner's decision). ADSB_LOL reads the same API shape and stays
+AIRPLANES_LIVE_HEX	api.airplanes.live	same 403 on /v2/hex, re-read 2026-11-29; removed (owner's decision)
+AIRPLANES_LIVE_CALLSIGN	api.airplanes.live	same 403 on /v2/callsign, re-read 2026-11-29; removed (owner's decision)
+AIRPLANES_LIVE_REGISTRATION	api.airplanes.live	same 403 on /v2/reg, re-read 2026-11-29; removed (owner's decision)
