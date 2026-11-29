@@ -336,7 +336,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset correspondance-code-siren-gfp-2023 "
       "(Méthodologie OFGL - Historique des groupements à fiscalité "
       "propre - périmètre 2023) on data.ofgl.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -1213,7 +1213,7 @@ static const hp_source HP3B65_ODS[] = {
       "causes-des-accidents-de-trajet-par-secteur-d-activite-naf-1-et-naf-5 "
       "(Risques professionnels : causes des accidents de trajet par "
       "secteur d’activité (NAF 1 et NAF 5)) on data.ameli.fr (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -1368,10 +1368,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://tourisme62.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-touristiques-pas-de-calais/exports/json",
-    .array_path = ".",
+    .url = "https://tourisme62.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-touristiques-pas-de-calais/records?limit=100&offset=0&order_by=id",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset donnees-touristiques-pas-de-calais "
       "(Pas-de-Calais - Données Touristiques) on "
@@ -1783,7 +1785,7 @@ static const hp_source HP3B65_ODS[] = {
       "dares_offres_collectees_satisfaites_france_travail_brutes_mens "
       "(Offres collectées et satisfaites par France Travail (brutes, "
       "mensuelles)) on data.dares.travail-emploi.gouv.fr (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -2399,10 +2401,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-sex-age-groups/exports/json",
-    .array_path = ".",
+    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-sex-age-groups/records?limit=100&offset=0&order_by=total%2Cage65plus%2Cage45to64",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "region",
     .description = "OpenDataSoft dataset "
       "population-projections-by-race-sex-age-groups (Population "
@@ -2936,7 +2940,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "adresse,commune,region,device_type",
     .description = "OpenDataSoft dataset alerteurcloud_evenements (Alerteur cloud - "
       "événements) on birdz.opendatasoft.com (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -4688,7 +4692,7 @@ static const hp_source HP3B65_ODS[] = {
       "effectifs-salaries-et-masse-salariale-du-secteur-prive-par-region-x-na38 "
       "(Effectifs salariés et masse salariale trimestriels du secteur "
       "privé, par région x secteur NA28i) on open.urssaf.fr (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -4719,10 +4723,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/d38_eau_etude_eau_changement_climatique_donnees_debit/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/d38_eau_etude_eau_changement_climatique_donnees_debit/records?limit=100&offset=0&order_by=percentile_50%2Cetendue",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom_sta,indicateur,indicateur_et",
     .description = "OpenDataSoft dataset "
       "d38_eau_etude_eau_changement_climatique_donnees_debit (Etude eau "
@@ -4906,7 +4912,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "facility_title,location,pass_type",
     .description = "OpenDataSoft dataset open-gym (Open Gym) on data.townofcary.org "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -5680,10 +5686,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/maladies-professionnelles-par-groupe-et-secteur-d-activite-naf-1-et-naf-5/exports/json",
-    .array_path = ".",
+    .url = "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/maladies-professionnelles-par-groupe-et-secteur-d-activite-naf-1-et-naf-5/records?limit=100&offset=0&order_by=code_chapitre_cim10%2Clibelle_naf5%2Clibelle_groupe_mp",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_chapitre_cim10,libelle_naf5,libelle_groupe_mp,libelle_naf1",
     .description = "OpenDataSoft dataset "
       "maladies-professionnelles-par-groupe-et-secteur-d-activite-naf-1-et-naf-5 "
@@ -5996,7 +6004,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "type_menage,zone_geo_residence,zone_geo_travail,indic_lieu_travail",
     .description = "OpenDataSoft dataset in_dep_dom_trav_sicoval (Déplacements "
       "domicile-travail) on data.sicoval.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -6259,7 +6267,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "geo_name,ind_name,sex_name,location_type_id",
     .description = "OpenDataSoft dataset acs_ageu5_long (Age Under 5 - Age, Race, "
       "Sex, Poverty - Long format) on cinow.opendatasoft.com (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -6469,7 +6477,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset constat_1d (Effectifs du premier degré dans "
       "l'académie de Nantes) on data.pays-de-la-loire.education.gouv.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -6736,7 +6744,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "type_detablissement",
     .description = "OpenDataSoft dataset statsup-info-02 (ARES - StatSup’Info #02 - "
       "MÉTIERS EN PÉNURIE) on ares-digitalwallonia.opendatasoft.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -6851,10 +6859,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-age-groups/exports/json",
-    .array_path = ".",
+    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-age-groups/records?limit=100&offset=0&order_by=age25to34%2Cage0to17%2Ctotal",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "region",
     .description = "OpenDataSoft dataset population-projections-by-race-age-groups "
       "(Population Projections by Race & Age Groups) on "
@@ -7952,8 +7962,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "track_title,album_name,mbid",
     .description = "OpenDataSoft dataset lastfm-data (lastfm-data) on "
-      "newexp-troussos.opendatasoft.com (portal's own dataset). Records "
-      "API Explore v2.1, offset paging. Portal discovered via the "
+      "newexp-troussos.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -7989,8 +7998,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "measure_name_analytics,measure_name_full,agency_name,report_name_abbreviation",
     .description = "OpenDataSoft dataset ctco_data (Chicago Gateway Data) on "
-      "opendata.stb.gov (portal's own dataset). Records API Explore "
-      "v2.1, offset paging. Portal discovered via the "
+      "opendata.stb.gov (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -8169,10 +8177,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.aide-developpement.gouv.fr/api/explore/v2.1/catalog/datasets/aide-publique-au-developpement/exports/json",
-    .array_path = ".",
+    .url = "https://data.aide-developpement.gouv.fr/api/explore/v2.1/catalog/datasets/aide-publique-au-developpement/records?limit=100&offset=0&order_by=num_identification_snpc%2Cdescription_courte%2Cmontant_verse_k_usd",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "description_courte,description,objet,pays_beneficiaire",
     .description = "OpenDataSoft dataset aide-publique-au-developpement (Aide "
       "Publique au Développement 2018 - 2023) on "
@@ -8303,7 +8313,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset carbon-inventory (Carbon inventory - From "
       "July 2018) on opendata.portphillip.vic.gov.au (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -8382,7 +8392,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "commune_residence,commune_travail",
     .description = "OpenDataSoft dataset flux-domicile-travail "
       "(flux-domicile-travail) on jpriou.opendatasoft.com (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -8643,8 +8653,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "measure_name_analytics,measure_name_full,agency_name,report_name_abbreviation",
     .description = "OpenDataSoft dataset ctco_data (Chicago Gateway Data) on "
-      "stb.opendatasoft.com (portal's own dataset). Records API Explore "
-      "v2.1, offset paging. Portal discovered via the "
+      "stb.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -10302,7 +10311,7 @@ static const hp_source HP3B65_ODS[] = {
       "(Inscrits à France Travail - Entrées et sorties des listes - "
       "France et régions (mensuelles, CVS-CJO)) on "
       "data.dares.travail-emploi.gouv.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -10508,7 +10517,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "1_01-verbruiksgegevens-op-nace-sectorniveau000 "
       "(Verbruiksgegevens per NACE Sector) on opendata.fluvius.be "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -10526,7 +10535,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom_etab,commune,secteur,departement",
     .description = "OpenDataSoft dataset constat_2d (Effectifs du second degré dans "
       "l'académie de Nantes) on data.pays-de-la-loire.education.gouv.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -11246,8 +11255,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset bin-sensors (Mount Victoria Bin Sensors) on "
-      "data.bmcc.nsw.gov.au (portal's own dataset). Records API Explore "
-      "v2.1, offset paging. Portal discovered via the "
+      "data.bmcc.nsw.gov.au (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -11354,7 +11362,7 @@ static const hp_source HP3B65_ODS[] = {
       "bayonne-liste-annuelle-des-prenoms-des-nouveaux-nes-declares-a-letat-civil "
       "(Bayonne - liste annuelle des prénoms des nouveaux-nés déclarés "
       "à l'État-civil) on bayonne-opendatapaysbasque.opendatasoft.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -11921,8 +11929,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "dataset_2_anual_revenue_and_spend_2009-2017_by_programs_millions "
       "(Presupuesto y Gasto Anual de las Instituciones Públicas) on "
-      "datathon-chile.opendatasoft.com (portal's own dataset). Records "
-      "API Explore v2.1, offset paging. Portal discovered via the "
+      "datathon-chile.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -12269,7 +12276,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "site_name,site_id,utility_type,utility_sub_type",
     .description = "OpenDataSoft dataset all-utilities (All utilities - From July "
       "2018) on opendata.portphillip.vic.gov.au (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -12830,7 +12837,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset populations-ofgl-ei (Interne - Population "
       "des ensembles intercommunaux 2012-2025) on data.ofgl.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -13666,8 +13673,7 @@ static const hp_source HP3B65_ODS[] = {
       "entreprises-et-salaries-par-taille-d-entreprise-et-secteur-d-activite-naf-1-et-naf-5 "
       "(Risques professionnels : entreprises et salariés par taille "
       "d’entreprise et secteur d’activité (NAF 1 et NAF 5)) on "
-      "data.ameli.fr (portal's own dataset). Records API Explore v2.1, "
-      "offset paging. Portal discovered via the data.opendatasoft.com "
+      "data.ameli.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the data.opendatasoft.com "
       "federation facet (tier 2, beyond the top-100)." },
 
   { .id = "JO65_EUODS_5F5EB00B71", .name = "vendome-catv41-centrevaldeloire.opendatasoft.com - "
@@ -13963,7 +13969,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "epci_name",
     .description = "OpenDataSoft dataset clubs_cc (Etablissements sportifs par "
       "commune (2023)) on data.sports.gouv.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -14212,7 +14218,7 @@ static const hp_source HP3B65_ODS[] = {
       "(Inscrits à France Travail - Entrées et sorties des listes "
       "France et régions (trimestrielles, brutes)) on "
       "data.dares.travail-emploi.gouv.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -14360,7 +14366,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset donnees-hydrometriques (Flows and natural "
       "inflows at Hydro-Québec facilities) on donnees.hydroquebec.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -14827,7 +14833,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "population-projections-by-hispanic-origin-race (Population "
       "Projections by Hispanic Origin & Race) on demography.osbm.nc.gov "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -14969,8 +14975,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset lignes-souterraines-moyenne-tension-hta "
       "(Lignes souterraines moyenne tension (HTA)) on "
-      "opendata.srd-energies.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "opendata.srd-energies.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -15090,7 +15095,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset esm5k (Sensor: Environmental Frank McKay "
       "Building Picton) on data.wollondilly.nsw.gov.au (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -15309,10 +15314,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/chiffres-cles-2023-entreprises-grand-est/exports/json",
-    .array_path = ".",
+    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/chiffres-cles-2023-entreprises-grand-est/records?limit=100&offset=0&order_by=siren%2Ccode_postal%2Ccode_ape",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset chiffres-cles-2023-entreprises-grand-est "
       "(Chiffres Clés 2023 Entreprises Grand Est) on "
@@ -15356,7 +15363,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "reseaux-gaz-naturel-departement-de-la-vienne-86 (Réseaux Gaz "
       "Naturel - Département de la Vienne (86)) on opendata.soregies.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -17276,8 +17283,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "code_etablissement,identite_etablissement,commune,secteur",
     .description = "OpenDataSoft dataset constat-1d-par-etablissementformation "
       "(Constat 1D par établissement/formation) on "
-      "data.normandie.education.gouv.fr (portal's own dataset). Records "
-      "API Explore v2.1, offset paging. Portal discovered via the "
+      "data.normandie.education.gouv.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -17433,7 +17439,7 @@ static const hp_source HP3B65_ODS[] = {
       "incapacites-permanentes-par-secteur-d-activite-naf-1-et-naf-5 "
       "(Risques professionnels : incapacités permanentes par secteur "
       "d’activité (NAF 1 et NAF 5)) on data.ameli.fr (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -17567,10 +17573,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data-autonomie.cnsa.fr/api/explore/v2.1/catalog/datasets/finess_consolide_cl_012025/exports/json",
-    .array_path = ".",
+    .url = "https://data-autonomie.cnsa.fr/api/explore/v2.1/catalog/datasets/finess_consolide_cl_012025/records?limit=100&offset=0&order_by=date_maj_de_l_installation%2Cdate_de_derniere_installation",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "raison_sociale,libelle_departement,departement_nom,libelle_du_code_clientele",
     .description = "OpenDataSoft dataset finess_consolide_cl_012025 (Liste des "
       "structures médico-sociales - FINESS) on data-autonomie.cnsa.fr "
@@ -17721,7 +17729,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "cc_lib",
     .description = "OpenDataSoft dataset pop_cc_age (Population de moins de 20 ans "
       "et plus de 65 ans (2021)) on data.sports.gouv.fr (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -17941,8 +17949,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset passsports-et-qpv (PassSports et QPV) on "
-      "equipements.sports.gouv.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "equipements.sports.gouv.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -17953,10 +17960,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.dares.travail-emploi.gouv.fr/api/explore/v2.1/catalog/datasets/dares_defm_stock_region_cvs_trim/exports/json",
-    .array_path = ".",
+    .url = "https://data.dares.travail-emploi.gouv.fr/api/explore/v2.1/catalog/datasets/dares_defm_stock_region_cvs_trim/records?limit=100&offset=0&order_by=nombre_de_demandeurs_d_emploi%2Ccode_departement%2Ccode_region",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "departement,region,categorie,type_de_donnees",
     .description = "OpenDataSoft dataset dares_defm_stock_region_cvs_trim (Inscrits "
       "à France Travail - Stock - France et régions (trimestrielles, "
@@ -18289,7 +18298,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "dossiernr,registr_oms,straat,lokatie",
     .description = "OpenDataSoft dataset evenementen-den-haag (Evenementen Den Haag) "
       "on gemeente-intodq2.opendatasoft.com (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -18444,10 +18453,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.grdf.fr/api/explore/v2.1/catalog/datasets/consommation-annuelle-de-gaz-par-epci-et-code-naf/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.grdf.fr/api/explore/v2.1/catalog/datasets/consommation-annuelle-de-gaz-par-epci-et-code-naf/records?limit=100&offset=0&order_by=consommation_annuelle_en_mwh%2Ccode_division_naf%2Ccode_epci",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_division_naf,libelle_epci,libelle_section_naf,libelle_grand_secteur_activite",
     .description = "OpenDataSoft dataset "
       "consommation-annuelle-de-gaz-par-epci-et-code-naf (Consommation "
@@ -19099,10 +19110,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sports-sgsocialgouv.opendatasoft.com/api/explore/v2.1/catalog/datasets/passsports-asso_volontaires/exports/json",
-    .array_path = ".",
+    .url = "https://sports-sgsocialgouv.opendatasoft.com/api/explore/v2.1/catalog/datasets/passsports-asso_volontaires/records?limit=100&offset=0&order_by=nom%2Ccom_code%2Ccourriel",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset passsports-asso_volontaires (Pass'sports - "
       "Associations volontaires) on "
@@ -19333,7 +19346,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "country",
     .description = "OpenDataSoft dataset weather-statistics-hourly (Weather "
       "statistics – Hourly) on aigc.opendatasoft.com (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -19627,7 +19640,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "measure_name,report_name_full,sub_measure_category",
     .description = "OpenDataSoft dataset employment-data-discontinued (Employment "
       "Data Discontinued (EP 770)) on opendata.stb.gov (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -19852,7 +19865,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "measure_name,report_name_full,sub_measure_category",
     .description = "OpenDataSoft dataset employment-data-discontinued (Employment "
       "Data Discontinued (EP 770)) on stb.opendatasoft.com (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -20168,7 +20181,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset donnees_carto_eis ([CARTOGRAPHIE] "
       "donnees_carto_ei) on data.ofgl.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -21488,8 +21501,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "commune_nom,bassin_de_vie_nom,epci_nom,arrondissement_nom",
     .description = "OpenDataSoft dataset communes (INSEE Communes 2026) on "
-      "equipements.sports.gouv.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "equipements.sports.gouv.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -21508,7 +21520,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset dares_defm_age_detaille_mens (Inscrits à "
       "France Travail - Stock détaillé par âge (mensuelles, brutes)) on "
       "data.dares.travail-emploi.gouv.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -22048,7 +22060,7 @@ static const hp_source HP3B65_ODS[] = {
       "consommation-annuelle-de-gaz-par-departement-et-code-naf "
       "(Consommation annuelle de gaz par département et code NAF "
       "(depuis 2018)) on opendata.grdf.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -22569,7 +22581,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "municipio,bairro",
     .description = "OpenDataSoft dataset relatorio-mmgd-edp-sp (Minigeração e "
       "Microgeração Distribuída - EDP SP) on edpbr.opendatasoft.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -22893,7 +22905,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset flood-monitoring-historical (Flood "
       "Monitoring Historical) on nsw-bayside.opendatasoft.com (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -24196,8 +24208,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "code_etablissement,identite_etablissement,secteur,specialite",
     .description = "OpenDataSoft dataset constat-2d-par-etablissement-formation "
       "(Constat 2D par établissement/formation) on "
-      "data.normandie.education.gouv.fr (portal's own dataset). Records "
-      "API Explore v2.1, offset paging. Portal discovered via the "
+      "data.normandie.education.gouv.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -24319,7 +24330,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset population_2024 (Population et état civil "
       "en Brabant wallon - 2024) on www.e-zybw.be (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -24337,8 +24348,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "libelle_departement,libelle_region",
     .description = "OpenDataSoft dataset patientele (Professionnels de santé "
       "libéraux : patientèle par territoire (département, région)) on "
-      "data.ameli.fr (portal's own dataset). Records API Explore v2.1, "
-      "offset paging. Portal discovered via the data.opendatasoft.com "
+      "data.ameli.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the data.opendatasoft.com "
       "federation facet (tier 2, beyond the top-100)." },
 
   { .id = "JO65_EUODS_DE77EF337F", .name = "vendome-catv41-centrevaldeloire.opendatasoft.com - Indice "
@@ -24464,10 +24474,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data-autonomie.cnsa.fr/api/explore/v2.1/catalog/datasets/liste_des_structures_offre_ms_offre_vo/exports/json",
-    .array_path = ".",
+    .url = "https://data-autonomie.cnsa.fr/api/explore/v2.1/catalog/datasets/liste_des_structures_offre_ms_offre_vo/records?limit=100&offset=0&order_by=identifiant%2Ccode_postal%2Cadresse_code_postal",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom_commune,libelle_de_la_structure,departement_nom,region_nom",
     .description = "OpenDataSoft dataset liste_des_structures_offre_ms_offre_vo "
       "(Liste des structures médico-sociales - FINESS - Vie ordinaire) "
@@ -25085,10 +25097,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets/1-19-totaal-gealloceerd-volume/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets/1-19-totaal-gealloceerd-volume/records?limit=100&offset=0&order_by=totaal_volume_afname%2Cleveringsadrespostcode%2Cklantengroep",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset 1-19-totaal-gealloceerd-volume (Totaal "
       "gealloceerd volume) on opendata.fluvius.be (portal's own "
@@ -25372,7 +25386,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset statsup-info-04 (ARES - StatSup'Info #04 - "
       "FORMATION INTIALE DES ENSEIGNANTS) on "
       "ares-digitalwallonia.opendatasoft.com (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -25926,7 +25940,7 @@ static const hp_source HP3B65_ODS[] = {
       "csv-lang-fr-and-timezone-europe-2fberlin-and-use_labels-true-and-delimiter-3b "
       "(RSA - Répartition des allocataires selon le type de RSA "
       "[Communal]) on odds-cd93seinesaintdenis.opendatasoft.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -26123,10 +26137,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets/donnees-de-vaccination-par-commune/exports/json",
-    .array_path = ".",
+    .url = "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets/donnees-de-vaccination-par-commune/records?limit=100&offset=0&order_by=effectif_cumu_termine%2Ceffectif_cumu_1_inj%2Csemaine_injection",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_classe_age,libelle_commune",
     .description = "OpenDataSoft dataset donnees-de-vaccination-par-commune (Données "
       "vaccination par commune (Lyon, Marseille, Paris)) on "
@@ -26479,7 +26495,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "area_name,naics_type,variable,area_type",
     .description = "OpenDataSoft dataset 2020-county-business-patterns (2020 County "
       "Business Patterns) on linc.osbm.nc.gov (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -26978,10 +26994,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.occitanie.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-ac-montpellier-effectifs-specialites-terminale-generale-avec-langues/exports/json",
-    .array_path = ".",
+    .url = "https://data.occitanie.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-ac-montpellier-effectifs-specialites-terminale-generale-avec-langues/records?limit=100&offset=0&order_by=combinaisonspecialite%2Ceffectif_total_garcons%2Ceffectif_total_en_terminale_generale",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "fr-en-ac-montpellier-effectifs-specialites-terminale-generale-avec-langues "
@@ -27500,10 +27518,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.e-zybw.be/api/explore/v2.1/catalog/datasets/population2023/exports/json",
-    .array_path = ".",
+    .url = "https://www.e-zybw.be/api/explore/v2.1/catalog/datasets/population2023/records?limit=100&offset=0&order_by=cd_age%2Cms_population%2Cpost_code",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset population2023 (Population et état civil en "
       "Brabant wallon) on www.e-zybw.be (portal's own dataset). Records "
@@ -27518,10 +27538,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/entreprises-et-salaries-par-region-administrative-et-secteur-d-activite-naf-1-et-naf-5/exports/json",
-    .array_path = ".",
+    .url = "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/entreprises-et-salaries-par-region-administrative-et-secteur-d-activite-naf-1-et-naf-5/records?limit=100&offset=0&order_by=code_region_admin%2Ccode_naf5%2Ccode_naf1",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_region_admin,libelle_naf5,libelle_naf1",
     .description = "OpenDataSoft dataset "
       "entreprises-et-salaries-par-region-administrative-et-secteur-d-activite-naf-1-et-naf-5 "
@@ -28615,10 +28637,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.grdf.fr/api/explore/v2.1/catalog/datasets/consommation-annuelle-de-gaz-par-departement-par-code-naf-2011-a-2019/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.grdf.fr/api/explore/v2.1/catalog/datasets/consommation-annuelle-de-gaz-par-departement-par-code-naf-2011-a-2019/records?limit=100&offset=0&order_by=consommation_annuelle_en_mwh%2Ccode_division_naf%2Ccode_departement",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_division_naf,libelle_section_naf,libelle_departement,libelle_grand_secteur_activite",
     .description = "OpenDataSoft dataset "
       "consommation-annuelle-de-gaz-par-departement-par-code-naf-2011-a-2019 "
@@ -29384,8 +29408,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "country,indicator",
     .description = "OpenDataSoft dataset oil-capacity (Oil Capacity) on "
-      "aigc.opendatasoft.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "aigc.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -29447,7 +29470,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "frequentation-journaliere-par-tranche-horaire (Fréquentation "
       "journalière par tranche horaire) on opendata.tpg.ch (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -29523,7 +29546,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "area_name,variable",
     .description = "OpenDataSoft dataset state-comparisons-business-and-industry "
       "(State Comparisons - Business and Industry) on linc.osbm.nc.gov "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -29830,10 +29853,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-departements-consolidee/exports/json",
-    .array_path = ".",
+    .url = "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-departements-consolidee/records?limit=100&offset=0&order_by=montant%2Cdep_code%2Csiren",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "dep_name,reg_name,lbudg",
     .description = "OpenDataSoft dataset ofgl-base-departements-consolidee (Comptes "
       "consolidés des départements 2012-2025) on data.ofgl.fr (portal's "
@@ -30150,10 +30175,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/21-contadores-de-energia/exports/json",
-    .array_path = ".",
+    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/21-contadores-de-energia/records?limit=100&offset=0&order_by=coddistritoconcelhofreguesia%2Ccpes",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "freguesia,concelho",
     .description = "OpenDataSoft dataset 21-contadores-de-energia (Number of active "
       "energy contracts by meter type) on e-redes.opendatasoft.com "
@@ -30573,7 +30600,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset immo_by_municipality_2010-2019 (Ventes de "
       "biens immobiliers par commune selon la nature du bien dans le "
       "plan cadastral (2010-2017)) on www.e-zybw.be (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -31354,7 +31381,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "gemeente,groep_type",
     .description = "OpenDataSoft dataset energiedelen-in-vlaanderen-per-gemeente "
       "(Energiedelen in Vlaanderen per gemeente) on opendata.fluvius.be "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -31622,10 +31649,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ares-digitalwallonia.opendatasoft.com/api/explore/v2.1/catalog/datasets/inscriptions-enseignement-superieur-compact/exports/json",
-    .array_path = ".",
+    .url = "https://ares-digitalwallonia.opendatasoft.com/api/explore/v2.1/catalog/datasets/inscriptions-enseignement-superieur-compact/records?limit=100&offset=0&order_by=code_etudes_ares%2Cnombre_d_etudiants%2Cnombre_de_primo_inscrits",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "intitule_des_etudes,libelle_grand_domaine,secteur_paysage,region",
     .description = "OpenDataSoft dataset inscriptions-enseignement-superieur-compact "
       "(ARES - Inscriptions dans l'enseignement supérieur hors "
@@ -31885,8 +31914,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "postes-de-distribution-publique-postes-htabt (Postes HTA/BT) on "
-      "opendata.srd-energies.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "opendata.srd-energies.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -32289,8 +32317,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset railroad-line (国土数値情報 鉄道データ（路線データ）) on "
-      "pacificspatial.opendatasoft.com (portal's own dataset). Records "
-      "API Explore v2.1, offset paging. Portal discovered via the "
+      "pacificspatial.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -33084,7 +33111,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "con_name",
     .description = "OpenDataSoft dataset 16-pedidos-concluidos-plrs (Network "
       "connections) on e-redes.opendatasoft.com (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -33365,10 +33392,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.normandie.education.gouv.fr/api/explore/v2.1/catalog/datasets/data_tb_etab_2d_clg/exports/json",
-    .array_path = ".",
+    .url = "https://data.normandie.education.gouv.fr/api/explore/v2.1/catalog/datasets/data_tb_etab_2d_clg/records?limit=100&offset=0&order_by=valeur_numerateur%2Cuai",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset data_tb_etab_2d_clg (Données du tableau de "
       "bord des collèges) on data.normandie.education.gouv.fr (portal's "
@@ -33507,7 +33536,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "type_somme",
     .description = "OpenDataSoft dataset depenses (Pathologies : dépenses "
       "remboursées affectées à chaque pathologie) on data.ameli.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -33837,8 +33866,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "acte",
     .description = "OpenDataSoft dataset open-ccam-national (Open CCAM - National) "
-      "on atih.opendatasoft.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "on atih.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -34188,8 +34216,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "historique-production-consommation-proxy-horaire (History of "
       "electricity generation and consumption data in Québec - Proxy) "
-      "on donnees.hydroquebec.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "on donnees.hydroquebec.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -34247,7 +34274,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "hoofdgemeente",
     .description = "OpenDataSoft dataset 1_08-aantal-actieve-budgetmeters (Aantal "
       "digitale meters met prepaid) on opendata.fluvius.be (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -34788,8 +34815,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset lignes-souterraines-basse-tension-bt "
       "(Lignes souterraines Basse Tension (BT)) on "
-      "opendata.srd-energies.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "opendata.srd-energies.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -34799,10 +34825,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.longbeach.gov/api/explore/v2.1/catalog/datasets/police-stop-data-ripa-copy/exports/json",
-    .array_path = ".",
+    .url = "https://data.longbeach.gov/api/explore/v2.1/catalog/datasets/police-stop-data-ripa-copy/records?limit=100&offset=0&order_by=stopid%2Call_result_of_stop_code%2Call_reason_for_stop_code",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "street,stop_type,city,stopid",
     .description = "OpenDataSoft dataset police-stop-data-ripa-copy (Police Stop "
       "Data (RIPA) V2) on data.longbeach.gov (portal's own dataset). "
@@ -34859,8 +34887,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "acte",
     .description = "OpenDataSoft dataset open-ccam-national (Open CCAM - National) "
-      "on data-essentiel.atih.sante.fr (portal's own dataset). Records "
-      "API Explore v2.1, offset paging. Portal discovered via the "
+      "on data-essentiel.atih.sante.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -35287,7 +35314,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "geographic-mobility-in-the-past-year-by-race (Geographic "
       "Mobility in the Past Year by Race) on linc.osbm.nc.gov (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -35594,7 +35621,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "methodologie-ofgl-formules-des-agregats-financiers (Méthodologie "
       "OFGL - Formules des agrégats financiers) on data.ofgl.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -36332,8 +36359,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "arrets-de-travail-par-secteur-d-activite-naf-1-et-naf-5 (Risques "
       "professionnels : arrêts de travail par secteur d’activité (NAF 1 "
-      "et NAF 5)) on data.ameli.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "et NAF 5)) on data.ameli.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -36661,8 +36687,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "region,type_etab,type_hospit",
     .description = "OpenDataSoft dataset mco-hospitalisations (MCO - "
       "Hospitalisations en France pour les 5 dernières années) on "
-      "atih.opendatasoft.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "atih.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -36757,10 +36782,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/reussite-aux-examens-de-2018-a-2024/exports/json",
-    .array_path = ".",
+    .url = "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/reussite-aux-examens-de-2018-a-2024/records?limit=100&offset=0&order_by=uai_elem_commune_code%2Coption_lib_usuel%2Cinscrits_verrouilles",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_court_mirex,uai_elem_commune,refuai_commune,uai_elem_departement",
     .description = "OpenDataSoft dataset reussite-aux-examens-de-2018-a-2024 "
       "(Réussite aux examens de 2018 à 2025) on "
@@ -36888,7 +36915,7 @@ static const hp_source HP3B65_ODS[] = {
       "(Inscrits à France Travail - Entrées et sorties des listes "
       "France et régions (mensuelles, brutes)) on "
       "data.dares.travail-emploi.gouv.fr (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -36918,10 +36945,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://valenciennesmetro.opendatasoft.com/api/explore/v2.1/catalog/datasets/courbes-de-niveau-1m/exports/json",
-    .array_path = ".",
+    .url = "https://valenciennesmetro.opendatasoft.com/api/explore/v2.1/catalog/datasets/courbes-de-niveau-1m/records?limit=100&offset=0&order_by=name%2Cclosed_con",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset courbes-de-niveau-1m (Courbes de niveau "
       "(1m)) on valenciennesmetro.opendatasoft.com (portal's own "
@@ -37362,7 +37391,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "intitule_des_etudes,libelle_domaine_detaille,libelle_domaine_specialise,libelle_grand_domaine",
     .description = "OpenDataSoft dataset statsup-info-01 (ARES - StatSup’Info #01 - "
       "STIM) on ares-digitalwallonia.opendatasoft.com (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -37669,8 +37698,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "region,type_etab,type_hospit",
     .description = "OpenDataSoft dataset mco-hospitalisations (MCO - "
       "Hospitalisations en France pour les 5 dernières années) on "
-      "data-essentiel.atih.sante.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "data-essentiel.atih.sante.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -37707,7 +37735,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "open-data-menus-collectifs-grandchamps-des-fontaines-2024 "
       "(Menus-collectifs-Grandchamp des fontaines 2024) on data.cceg.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -37831,7 +37859,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "municipio,bairro",
     .description = "OpenDataSoft dataset relatorio-mmgd-edp-es (Minigeração e "
       "Microgeração Distribuída - EDP ES) on edpbr.opendatasoft.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -37842,10 +37870,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/liste-des-entreprises-rge/exports/json",
-    .array_path = ".",
+    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/liste-des-entreprises-rge/records?limit=100&offset=0&order_by=siret%2Cadresse%2Ccode_postal",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom_entreprise,nom_qualification,nom_certificat,adresse",
     .description = "OpenDataSoft dataset liste-des-entreprises-rge (Liste des "
       "entreprises RGE) on observatoire.commandepublique-grandest.fr "
@@ -37930,7 +37960,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "local_time",
     .description = "OpenDataSoft dataset camperdown-weather-station (Camperdown "
       "Weather Station) on data.corangamite.vic.gov.au (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -38476,10 +38506,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.occitanie.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-occitanie-effectifs-eleves-etablissement/exports/json",
-    .array_path = ".",
+    .url = "https://data.occitanie.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-occitanie-effectifs-eleves-etablissement/records?limit=100&offset=0&order_by=nombre_d_eleves%2Cformation_detail_11%2Cuai",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "denomination_principale,commune,type_d_etablissement,secteur",
     .description = "OpenDataSoft dataset "
       "fr-en-occitanie-effectifs-eleves-etablissement (Effectifs "
@@ -38824,8 +38856,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "place_name,lga_name,alternative_name,type",
     .description = "OpenDataSoft dataset queensland-place-names-gazetteer "
       "(Queensland Place Names Gazetteer) on "
-      "queensland.opendatasoft.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "queensland.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -39221,7 +39252,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset valeurs-foncieres-capb-terrains-locaux-pro "
       "(Valeurs foncières CAPB terrains + locaux pro - 2021) on "
       "dataeko-opendatapaysbasque.opendatasoft.com (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -39779,7 +39810,7 @@ static const hp_source HP3B65_ODS[] = {
       "1_09-aantal-toegangspunten-bij-de-sociale-uitzondering-en-noodleverancier-vanaf- "
       "(Aantal toegangspunten bij de Sociale-, Uitzondering- en "
       "noodleverancier vanaf 01/2022) on opendata.fluvius.be (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -39920,7 +39951,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "parent_station,lijnen",
     .description = "OpenDataSoft dataset haltes-nederland (Haltes in Nederland) on "
       "gemeente-intodq2.opendatasoft.com (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -40637,7 +40668,7 @@ static const hp_source HP3B65_ODS[] = {
       "municipal-population-counts-certified-population-estimates-population-density "
       "(Municipal Population Counts, Certified Population Estimates, "
       "Population Density) on linc.osbm.nc.gov (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -41335,10 +41366,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.wewis.vlaanderen.be/api/explore/v2.1/catalog/datasets/dce02_bijkomende_kost_actieve_regio_v1/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.wewis.vlaanderen.be/api/explore/v2.1/catalog/datasets/dce02_bijkomende_kost_actieve_regio_v1/records?limit=100&offset=0&order_by=postcode%2Cwerkingsgebied%2Cerkenningsnummer",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "onderneming_naam,gemeente,werkingsgebied",
     .description = "OpenDataSoft dataset dce02_bijkomende_kost_actieve_regio_v1 "
       "(DCE02 - Actieve regio's van dienstencheque-onderneming) on "
@@ -41657,8 +41690,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset demographie-exercices-liberaux "
       "(Professionnels de santé libéraux : effectif par type d’exercice "
       "libéral et par territoire (département, région)) on "
-      "data.ameli.fr (portal's own dataset). Records API Explore v2.1, "
-      "offset paging. Portal discovered via the data.opendatasoft.com "
+      "data.ameli.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the data.opendatasoft.com "
       "federation facet (tier 2, beyond the top-100)." },
 
   { .id = "JO65_EUODS_CF70C58178", .name = "vendome-catv41-centrevaldeloire.opendatasoft.com - Population "
@@ -41713,8 +41745,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "trip_id",
     .description = "OpenDataSoft dataset trips (Viatges GTFS_trips) on "
-      "dadesobertes.fgc.cat (portal's own dataset). Records API Explore "
-      "v2.1, offset paging. Portal discovered via the "
+      "dadesobertes.fgc.cat (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -41955,7 +41986,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset enc-mco-ghm-transpose (ENC MCO - Couts des "
       "prises en charge par GHM - transpose) on atih.opendatasoft.com "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -42034,8 +42065,7 @@ static const hp_source HP3B65_ODS[] = {
     .timeout_ms = 180000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset osm-fr-ecoles ([OSM-FR] Écoles) on "
-      "babel.opendatasoft.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "babel.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -42180,7 +42210,7 @@ static const hp_source HP3B65_ODS[] = {
       "dares_offres_collectees_satisfaites_france_travail_brutes_trim "
       "(Offres collectées et satisfaites par France Travail (brutes, "
       "trimestrielles)) on data.dares.travail-emploi.gouv.fr (portal's "
-      "own dataset). Records API Explore v2.1, offset paging. Portal "
+      "own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -42317,10 +42347,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://donnees.hydroquebec.com/api/explore/v2.1/catalog/datasets/donnees-hydrometeorologiques/exports/json",
-    .array_path = ".",
+    .url = "https://donnees.hydroquebec.com/api/explore/v2.1/catalog/datasets/donnees-hydrometeorologiques/records?limit=100&offset=0&order_by=date%2Ccomposition_depil_type_point_donnee%2Cidentifiant",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset donnees-hydrometeorologiques (Flows, water "
       "levels and Hydro-Québec weather data) on donnees.hydroquebec.com "
@@ -42787,10 +42819,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://codeforcary.opendatasoft.com/api/explore/v2.1/catalog/datasets/cary-building-inspections/exports/json",
-    .array_path = ".",
+    .url = "https://codeforcary.opendatasoft.com/api/explore/v2.1/catalog/datasets/cary-building-inspections/records?limit=100&offset=0&order_by=permit%2Capplication%2Cparcel_id",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "tenant_name,address,application_type,zoning_description",
     .description = "OpenDataSoft dataset cary-building-inspections (Cary Building "
       "Inspections) on codeforcary.opendatasoft.com (portal's own "
@@ -42930,8 +42964,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset enc-mco-ghm-transpose (ENC MCO - Couts des "
       "prises en charge par GHM - transpose) on "
-      "data-essentiel.atih.sante.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "data-essentiel.atih.sante.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -43111,7 +43144,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "reseaux-gaz-propane-departement-de-la-vienne-86 (Réseaux Gaz "
       "Propane - Département de la Vienne (86)) on opendata.soregies.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -43417,7 +43450,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "bilan-des-comptages-routiers-mensuels-depuis-2021 (Bilan des "
       "comptages routiers mensuels depuis 2021) on data.le64.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -43897,10 +43930,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.wewis.vlaanderen.be/api/explore/v2.1/catalog/datasets/vov05_vov_opleidingsverstrekkers_v1/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.wewis.vlaanderen.be/api/explore/v2.1/catalog/datasets/vov05_vov_opleidingsverstrekkers_v1/records?limit=100&offset=0&order_by=registratienummer%2Copleiding_naam%2Copleiding_start_datum",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "opleiding_naam,opleidingsverstrekker_naam,opleidingsverstrekker_gemeente,registratienummer",
     .description = "OpenDataSoft dataset vov05_vov_opleidingsverstrekkers_v1 (VOV05 "
       "- Profiel van opleidingsverstrekkers en opleidingen gevolgd met "
@@ -44211,10 +44246,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-secteurs-conventionnels/exports/json",
-    .array_path = ".",
+    .url = "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-secteurs-conventionnels/records?limit=100&offset=0&order_by=libelle_departement%2Cregion%2Csecteur_conventionnel",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_departement,libelle_region,libelle_secteur_conventionnel",
     .description = "OpenDataSoft dataset demographie-secteurs-conventionnels "
       "(Professionnels de santé libéraux : effectif par secteur "
@@ -44917,7 +44954,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "gemeente,groep_type",
     .description = "OpenDataSoft dataset gedeelde-volumes-energiedelen (Gedeelde "
       "volumes energiedelen) on opendata.fluvius.be (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -45331,8 +45368,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset lignes-aeriennes-moyenne-tension-hta "
       "(Lignes aériennes moyenne tension (HTA)) on "
-      "opendata.srd-energies.fr (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "opendata.srd-energies.fr (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -45349,7 +45385,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nibrs_offense_category,offense_location,crime_category,id",
     .description = "OpenDataSoft dataset lbpd-criminal-incident-data (LBPD Criminal "
       "Incident Data) on data.longbeach.gov (portal's own dataset). "
-      "Records API Explore v2.1, offset paging. Portal discovered via "
+      "Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via "
       "the data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -46298,7 +46334,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "etat_de_l_objet,commune,id_bati",
     .description = "OpenDataSoft dataset referentiel-batiments-roumois-seine "
       "(Etalement urbain en Roumois Seine) on opendata.roumoiseine.fr "
-      "(portal's own dataset). Records API Explore v2.1, offset paging. "
+      "(portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). "
       "Portal discovered via the data.opendatasoft.com federation facet "
       "(tier 2, beyond the top-100)." },
 
@@ -46689,8 +46725,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "site_or_service",
     .description = "OpenDataSoft dataset carbon-inventory (Carbon/Emission inventory "
       "- Electricity, Gas, Fuel etc (Hawkesbury City Council)) on "
-      "data.hawkesbury.nsw.gov.au (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "data.hawkesbury.nsw.gov.au (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -46722,10 +46757,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.doubs.fr/api/explore/v2.1/catalog/datasets/reglementation-boisement/exports/json",
-    .array_path = ".",
+    .url = "https://opendata.doubs.fr/api/explore/v2.1/catalog/datasets/reglementation-boisement/records?limit=100&offset=0&order_by=commune",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "commune",
     .description = "OpenDataSoft dataset reglementation-boisement (Réglementation de "
       "boisement) on opendata.doubs.fr (portal's own dataset). Records "
@@ -47725,7 +47762,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset demo-usage-journaux (Usage du portail – "
       "appels API et navigation (démo)) on bli.huwise.com (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -47971,7 +48008,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset elections-nimes-participation (Elections à "
       "Nîmes - Participation) on data.nimes-metropole.fr (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -48219,10 +48256,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/nomenclatures-budgetaires/exports/json",
-    .array_path = ".",
+    .url = "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/nomenclatures-budgetaires/records?limit=100&offset=0&order_by=ordre%2Cnumero_compte%2Clibelle_compte",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_compte,libelle_compte_standardise",
     .description = "OpenDataSoft dataset nomenclatures-budgetaires (Nomenclatures "
       "budgétaires 2012-2026) on data.ofgl.fr (portal's own dataset). "
@@ -48757,8 +48796,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset "
       "queensland-government-population-projection-2023-edition "
       "(Queensland Government population projection 2023 edition) on "
-      "queensland.opendatasoft.com (portal's own dataset). Records API "
-      "Explore v2.1, offset paging. Portal discovered via the "
+      "queensland.opendatasoft.com (portal's own dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal discovered via the "
       "data.opendatasoft.com federation facet (tier 2, beyond the "
       "top-100)." },
 
@@ -49446,10 +49484,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/annuaire-educ/exports/json",
-    .array_path = ".",
+    .url = "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/annuaire-educ/records?limit=100&offset=0&order_by=identifiant_de_l_etablissement%2Ccode_commune%2Ccode_postal",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom_commune,nom_etablissement,libelle_bassin_formation,libelle_departement",
     .description = "OpenDataSoft dataset annuaire-educ (Annuaire de l'éducation) on "
       "equipements.sports.gouv.fr (portal's own dataset). Records API "
@@ -49577,7 +49617,7 @@ static const hp_source HP3B65_ODS[] = {
     .description = "OpenDataSoft dataset effectifsniveaux_1d_rabfc_r2017-r2025 "
       "(Effectifs par niveaux pour les écoles de la Région académique "
       "Bourgogne Franche-Comté) on tne25.opendatasoft.com (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -50086,7 +50126,7 @@ static const hp_source HP3B65_ODS[] = {
     .title_keys = "area_name,area_type,variable",
     .description = "OpenDataSoft dataset veteran-population-characteristics (Veteran "
       "Population Characteristics) on linc.osbm.nc.gov (portal's own "
-      "dataset). Records API Explore v2.1, offset paging. Portal "
+      "dataset). Whole dataset in one request (Explore v2.1 exports/json). Portal "
       "discovered via the data.opendatasoft.com federation facet (tier "
       "2, beyond the top-100)." },
 
@@ -50919,10 +50959,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.sbb.ch/api/explore/v2.1/catalog/datasets/verkehrsperiode-jahresformation/exports/json",
-    .array_path = ".",
+    .url = "https://data.sbb.ch/api/explore/v2.1/catalog/datasets/verkehrsperiode-jahresformation/records?limit=100&offset=0&order_by=vp%2Canz_tage%2Cvpgru_bitmap2",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset verkehrsperiode-jahresformation (Annual "
       "formation transport periods) on data.sbb.ch (portal's own "
@@ -51454,10 +51496,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://babel.opendatasoft.com/api/explore/v2.1/catalog/datasets/osm-fr-arrets-de-transport-public/exports/json",
-    .array_path = ".",
+    .url = "https://babel.opendatasoft.com/api/explore/v2.1/catalog/datasets/osm-fr-arrets-de-transport-public/records?limit=100&offset=0&order_by=name%2Cshelter",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset osm-fr-arrets-de-transport-public ([OSM-FR] "
       "Arrêts de transport public (non maintenu)) on "
@@ -51473,10 +51517,12 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/effectifs-dans-les-etablissements-de-niveau-2-des-7-dernieres-annees_scolaire/exports/json",
-    .array_path = ".",
+    .url = "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/effectifs-dans-les-etablissements-de-niveau-2-des-7-dernieres-annees_scolaire/records?limit=100&offset=0&order_by=section_lib_usuel%2Cpresent%2Cuai_regroupement_lycee",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 180000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "departement,region,secteur,type_contrat",
     .description = "OpenDataSoft dataset "
       "effectifs-dans-les-etablissements-de-niveau-2-des-7-dernieres-annees_scolaire "

@@ -1606,7 +1606,21 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,195** (2026-11-29, measured on the merge of main's 110,378 with the gap cleanup): 183 rows fewer, rows that
+**The registered count is 110,282** (2026-11-29, `make source-count`, the
+binary's registry agreeing, both floors re-recorded): 110,195 plus the 88
+`dadosabertos.bndes.gov.br` rows restored and marked down under rule 1b, less
+one duplicate (`JO63_EUODS_67C6DE3BA3` read a Strasbourg dataset that
+`eur-ods-stras-prenom-nouveaux-nes` already reads from the same export;
+`docs/removed-sources-2026-11-29-duplicate.tsv`). The same pass moved 203 more
+partially-ordered OpenDataSoft rows (20,000 to 300,000 records) onto
+`/exports/json`, each read whole through the engine; 72 others were tried and
+put back on paging because their export is larger than the 64 MB response
+ceiling, and the manifests of every export-converted row now match the C.
+**An export over the body ceiling fails as `rc=-1 bytes=0` in ~20 s and the
+fetch-failure note blames transport or egress; the `[http]` log line
+("response exceeded … byte ceiling") is what names the cause.**
+
+**The registered count was 110,195** (2026-11-29, measured on the merge of main's 110,378 with the gap cleanup): 183 rows fewer, rows that
 could not be made to read reliably (list and reasons in
 `docs/removed-sources-2026-11-23-batch68.tsv`). The same pass moved 841
 OpenDataSoft rows that had no total order onto the dataset's `/exports/json` —

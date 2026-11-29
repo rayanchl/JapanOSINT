@@ -1,0 +1,2 @@
+id	host	removed	reason
+JO63_EUODS_67C6DE3BA3	data.strasbourg.eu	2026-11-29	second reading of dataset prenom-nouveaux-nes, which eur-ods-stras-prenom-nouveaux-nes (vsrc13_europe_data_5.c) already reads whole from the same exports/json URL; the duplicate became visible to dup-endpoint when this row moved from the paged records URL to the export
