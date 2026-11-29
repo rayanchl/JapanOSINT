@@ -769,6 +769,7 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
     *begin_failed = 1;
     return 0;
   }
+  long long tb1 = jo_mono_ms();          /* the lock is ours from here */
   for (int i = lo; i < hi; i++) {
     res[i] = rec_write(st, h, b[i], &isnew[i]);
     if (res[i] == RW_FAIL) {
@@ -791,10 +792,10 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
     sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
     return 0;
   }
-  { long long held = jo_mono_ms() - tb0;
-    if (held > 2000)
-      fprintf(stderr, "[intel] %s: held the writer lock %lld ms for %d record(s) "
-                      "(lock wait included)\n", st->source_id, held, hi - lo); }
+  { long long now = jo_mono_ms(), held = now - tb1, waited = tb1 - tb0;
+    if (held > 2000 || waited > 10000)
+      fprintf(stderr, "[intel] %s: writer lock waited %lld ms, held %lld ms for %d record(s)\n",
+              st->source_id, waited, held, hi - lo); }
   return 1;
 }
 
