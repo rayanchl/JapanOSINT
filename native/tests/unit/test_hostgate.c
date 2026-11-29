@@ -176,14 +176,14 @@ static void test_penalize(void) {
 /* 7. A penalty that lands while a thread is ALREADY parked is honoured: the
  * waiter's deadline was computed before the 429 arrived and used to fail open
  * inside the back-off. */
+static volatile int g_late_started;
+static volatile long long g_late_done_ms;
 static void *late_waiter(void *arg) {
-  struct timespec a, b;
-  clock_gettime(CLOCK_MONOTONIC, &a);
+  g_late_started = 1;
   int got = hostgate_acquire((const char *)arg, 100);
-  clock_gettime(CLOCK_MONOTONIC, &b);
-  long el = (long)((b.tv_sec - a.tv_sec) * 1000 + (b.tv_nsec - a.tv_nsec) / 1000000);
+  g_late_done_ms = mono_ms();
   if (got) hostgate_release((const char *)arg);
-  return (void *)(intptr_t)el;
+  return NULL;
 }
 static void test_penalty_reaches_a_parked_waiter(void) {
   reset_table();
@@ -192,13 +192,24 @@ static void test_penalty_reaches_a_parked_waiter(void) {
   assert(hostgate_acquire(u, 1000) == 1);
   assert(hostgate_acquire(u, 1000) == 1);   /* host now at its concurrency cap */
   pthread_t th;
+  g_late_started = 0; g_late_done_ms = 0;
   pthread_create(&th, NULL, late_waiter, (void *)u);
+  /* Wait until the waiter thread is RUNNING, then give it 30 ms to park. The
+   * test used to nap 30 ms from pthread_create and then assert on the
+   * waiter's own elapsed time: on a loaded runner the thread can start tens
+   * of milliseconds late, so it legitimately waited less than "350 ms" while
+   * still honouring the penalty to the millisecond (macOS CI, 2026-11-27). */
+  struct timespec tick = { 0, 1000000L };
+  for (int i = 0; i < 5000 && !g_late_started; i++) nanosleep(&tick, NULL);
+  assert(g_late_started);
   struct timespec nap = { 0, 30 * 1000000L };
   nanosleep(&nap, NULL);                    /* the waiter is parked, budget 100 ms */
+  long long penalised_at = mono_ms();
   hostgate_penalize(u, 400);
-  void *ret;
-  pthread_join(th, &ret);
-  assert((long)(intptr_t)ret >= 350);       /* waited the penalty, not 100 ms */
+  pthread_join(th, NULL);
+  /* It waited out the PENALTY (measured from when the penalty landed), not
+   * its own 100 ms budget, which would have ended ~70 ms after the penalty. */
+  assert(g_late_done_ms - penalised_at >= 350);
   /* It failed open at the cap, and that start is stamped. */
   hg_slot *s = lookup("late.example");
   assert(s && mono_ms() - s->last_start_ms < 200);
