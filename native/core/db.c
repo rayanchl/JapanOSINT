@@ -431,7 +431,7 @@ void db_set_busy_ms(sqlite3 *h, long ms) {
   sqlite3_busy_handler(h, db_gate_busy, (void *)(size_t)ms);
 }
 
-typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; } db_trace_ctx;
+typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; long nstmt; } db_trace_ctx;
 static long long db_trace_now(void) {
   struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
   return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
@@ -447,20 +447,24 @@ static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
   int is_end = !strncmp(sql, "COMMIT", 6) || !strncmp(sql, "ROLLBACK", 8) || !strncmp(sql, "END", 3);
   long long now = db_trace_now();
   if (is_begin) {
-    c->in_txn = 1; c->first[0] = 0; c->tw = 0;
-    if (strstr(sql, "IMMEDIATE") || strstr(sql, "EXCLUSIVE")) { c->tw = now; snprintf(c->first, sizeof c->first, "%s", sql); }
+    c->in_txn = 1; c->first[0] = 0; c->tw = 0; c->nstmt = 0;
+    if (strstr(sql, "IMMEDIATE") || strstr(sql, "EXCLUSIVE")) c->tw = now;   /* the lock is held from here */
     return 0;
   }
   if (is_end) {
     /* A transaction that held the writer lock a long time while each of its
      * statements was fast: the time went on work done BETWEEN statements. */
     if (c->in_txn && c->tw && now - c->tw >= c->limit_ms)
-      fprintf(stderr, "[db] long write transaction %lld ms, first write: %.130s\n", now - c->tw, c->first);
+      fprintf(stderr, "[db] long write transaction %lld ms, %ld statement(s), first write: %.110s\n", now - c->tw, c->nstmt, c->first);
     c->in_txn = 0; c->tw = 0;
     return 0;
   }
   int is_write = strncmp(sql, "SELECT", 6) && strncmp(sql, "PRAGMA", 6) && strncmp(sql, "WITH", 4);
-  if (c->in_txn && !c->tw && is_write) { c->tw = now - ms; snprintf(c->first, sizeof c->first, "%s", sql); }
+  if (c->in_txn && is_write && !c->first[0]) {
+    if (!c->tw) c->tw = now - ms;
+    snprintf(c->first, sizeof c->first, "%s", sql);
+  }
+  if (c->in_txn) c->nstmt++;
   if (ms >= c->limit_ms)
     fprintf(stderr, "[db] slow statement %lld ms (lock wait included): %.160s\n", ms, sql);
   return 0;
