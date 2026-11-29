@@ -1760,10 +1760,54 @@ def check_gated_without_notice():
     return out
 
 
+def check_page_param_spelling():
+    """An hp row's `page_param` must be spelt exactly as its URL spells it.
+
+    hp_url_set_param REPLACES a parameter it finds by name and APPENDS one it
+    does not. 8,282 Socrata rows (batches 66/67) wrote the offset as
+    `%24offset=0` in the URL and declared `page_param = "$offset"`, so page 2
+    asked for `...%24offset=0&$offset=100`, Socrata answered 400, and every row
+    stored its first page only -- with a sweep braked at two pages reading OK."""
+    from urllib.parse import unquote
+    out = []
+    for path in source_files():
+        text = read(path)
+        if "hp_source" not in text or ".page_param" not in text:
+            continue
+        for m in _HP_TBL_RE.finditer(text):
+            block = _brace_block(text, m.end() - 1)
+            if not block:
+                continue
+            for row in _hp_rows(block):
+                pm = re.search(r"\.page_param\s*=", row)
+                um = re.search(r"\.url\s*=", row)
+                if not pm or not um:
+                    continue
+                param = _read_string_concat(row, pm.end()) or ""
+                url = _read_string_concat(row, um.end()) or ""
+                if "?" not in url or not param:
+                    continue
+                names = [kv.split("=", 1)[0]
+                         for kv in url.split("?", 1)[1].split("#")[0].split("&")]
+                if param in names:
+                    continue
+                if unquote(param) not in [unquote(n) for n in names]:
+                    continue              # not bound in the URL at all: fine
+                idm = re.search(r"\.id\s*=", row)
+                sid = _read_string_concat(row, idm.end()) if idm else "?"
+                ln = text.count("\n", 0, text.find(row)) + 1
+                out.append("%s:%d: %s declares page_param `%s` but its url "
+                           "spells that parameter differently -- the engine "
+                           "appends a second copy and page 2 is refused"
+                           % (os.path.relpath(path, REPO), ln, sid, param))
+    return out
+
+
 CHECKS = [
     ("dup-id", check_dup_id),
     ("page-size-on-page-number", check_page_size_on_page_number),
     ("csv-delim-name", check_csv_delim_name),
+    ("page-param-spelling", check_page_param_spelling),
     ("detail-self-hop", check_detail_self_hop),
     ("feed-format-twin", check_feed_format_twin),
     ("gated-without-notice", check_gated_without_notice),
