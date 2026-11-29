@@ -386,7 +386,23 @@ static void vec_register(void) {
   sqlite3_auto_extension((void (*)(void))sqlite3_vec_init);
 }
 
+/* JO_DB_SLOW_MS > 0: name every statement that ran longer than that on stderr.
+ * A slow WRITE holds the single WAL writer lock for its whole run, and the
+ * waiters only ever show up as "database is locked"; this names the holder. */
+static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
+  (void)mask;
+  long long ns = *(sqlite3_int64 *)x;
+  long limit_ms = (long)(size_t)ctx;
+  if (ns / 1000000 < limit_ms) return 0;
+  const char *sql = sqlite3_sql((sqlite3_stmt *)p);
+  if (sql && !strncmp(sql, "BEGIN", 5)) return 0;      /* a waiter, not a holder */
+  fprintf(stderr, "[db] slow statement %lld ms: %.160s\n", ns / 1000000, sql ? sql : "?");
+  return 0;
+}
+
 static void db_apply_pragmas(sqlite3 *h) {
+  { long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
+    if (slow > 0) sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE, db_slow_trace, (void *)(size_t)slow); }
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
   /* How long a writer waits for the single WAL writer lock. 5 s was measured
