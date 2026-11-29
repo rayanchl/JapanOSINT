@@ -1987,7 +1987,7 @@ void scheduler_loop(db_handle *db) {
    * (0.72/s), 24 workers 363 runs (1.21/s), and at 24 zero failed= emits and
    * zero SQLITE_BUSY lines. The 1.7x (not 3x) gain is the boot ramp, hostgate
    * pacing and shared egress, not the database. The clamp stays 1-32. */
-  int workers = (int)jo_env_long("JO_SCHED_WORKERS", 24, 1, 32);
+  int workers = (int)jo_env_long("JO_SCHED_WORKERS", 24, 1, 256);
   /* The pods are few, mostly short, and must never wait on the fleet. Two, so
    * one long LLM-bound pod (repair, enrichment) cannot hold the WAL
    * checkpoint or retention behind it. */
