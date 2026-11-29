@@ -89,6 +89,7 @@ typedef struct {
 typedef struct {
   unsigned magic;
   db_handle *db; char source_id[128]; char tenant_id[64];
+  long simhash_deferred;        /* fingerprints left to the backfill pod under load */
   seen_hset seen;             /* distinct uids stored this run (lib/seenset); n is a
                                * floor once .inexact is set                    */
   size_t seen_notice_n;       /* ...of which collector-*-notice records       */
@@ -880,7 +881,42 @@ static int flush_buf(sink_state *st, int *new_out) {
    * open on the connection, so a batch of them shares one commit instead of
    * paying one each; a failure there leaves simhash NULL for the backfill, as
    * it always has, and cannot touch the ingest, which is already committed. */
+  /* UNDER LOAD IT STANDS ASIDE. Measured 2026-11-29 (24 workers, 6 min): this
+   * step held the single writer 85% of the time - 3.4 ms a record against the
+   * 0.4 ms it takes to store one - and that, not the worker count, capped the
+   * fleet at ~40 runs a minute. A fingerprint is derived data and its absence
+   * (simhash IS NULL) is exactly the predicate the simhash-backfill pod reads,
+   * so when other writers are queued the rows are left to the pod. */
+  if (nsimhash > 0 && db_writer_waiters() > 0) {
+    /* A NEW row already has simhash NULL. A row whose text CHANGED carries the
+     * fingerprint of the old text, which the pod would never revisit, so it is
+     * reset to NULL here: one indexed statement a row, a few rows a batch. */
+    int stale = 0;
+    for (int i = 0; i < n; i++) if (res[i] == RW_WRITTEN && !isnew[i]) stale++;
+    if (stale > 0) {
+      sqlite3_stmt *z = NULL;
+      db_writer_enter();
+      if (sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK) {
+        if (sqlite3_prepare_v2(h, "UPDATE intel_items SET simhash=NULL WHERE uid=?1 AND simhash IS NOT NULL",
+                               -1, &z, NULL) == SQLITE_OK) {
+          for (int i = 0; i < n; i++) {
+            if (res[i] != RW_WRITTEN || isnew[i]) continue;
+            sqlite3_reset(z);
+            sqlite3_bind_text(z, 1, b[i]->uid, -1, SQLITE_TRANSIENT);
+            sqlite3_step(z);
+          }
+          sqlite3_finalize(z);
+        }
+        if (sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK)
+          sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+      }
+      db_writer_leave();
+    }
+    st->simhash_deferred += nsimhash;
+    nsimhash = 0;
+  }
   if (nsimhash > 0) {
+    db_writer_enter();
     int wrap = nsimhash > 1 &&
                sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
     for (int i = 0; i < n; i++)
@@ -893,6 +929,7 @@ static int flush_buf(sink_state *st, int *new_out) {
               sqlite3_errmsg(h));
       sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
     }
+    db_writer_leave();
   }
 
   if (st->trace)       /* JO_SINK_TRACE=1: what a flush costs, i.e. the lock hold */

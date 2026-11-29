@@ -1,5 +1,6 @@
 #include <unistd.h>
 #include <time.h>
+#include <stdatomic.h>
 #include "../lib/joenv.h"
 #include "db.h"
 #include "entitystore.h"
@@ -411,7 +412,17 @@ static long long db_gate_now(void) {
   struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
   return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
 }
-void db_writer_enter(void) { pthread_mutex_lock(&g_wgate); t_wgate_held = 1; }
+static _Atomic int g_wgate_waiters;
+void db_writer_enter(void) {
+  atomic_fetch_add(&g_wgate_waiters, 1);
+  pthread_mutex_lock(&g_wgate);
+  atomic_fetch_sub(&g_wgate_waiters, 1);
+  t_wgate_held = 1;
+}
+/* How many bulk writers are queued behind the gate right now. Optional work
+ * that needs the writer (near-duplicate fingerprints) reads this and stands
+ * aside when it is non-zero: storing a record outranks clustering it. */
+int db_writer_waiters(void) { return atomic_load(&g_wgate_waiters); }
 void db_writer_leave(void) { t_wgate_held = 0; pthread_mutex_unlock(&g_wgate); }
 static int db_gate_busy(void *ctx, int count) {
   long limit = (long)(size_t)ctx;

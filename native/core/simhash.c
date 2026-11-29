@@ -644,7 +644,9 @@ long simhash_backfill(db_handle *db, int limit, volatile int *cancel) {
       /* Unchecked, a failed BEGIN would drop the batch into autocommit — one
        * write lock acquisition per row instead of one for the batch, which is
        * the cost this phase exists to avoid. */
+      db_writer_enter();            /* queue with the other bulk writers (db.c) */
       if (sqlite3_exec(db->h, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK) {
+        db_writer_leave();
         fprintf(stderr, "[simhash] backfill BEGIN failed: %s\n",
                 sqlite3_errmsg(db->h));
         free(rows);
@@ -661,9 +663,11 @@ long simhash_backfill(db_handle *db, int limit, volatile int *cancel) {
         fprintf(stderr, "[simhash] backfill COMMIT failed: %s\n",
                 sqlite3_errmsg(db->h));
         sqlite3_exec(db->h, "ROLLBACK", NULL, NULL, NULL);
+        db_writer_leave();
         free(rows);
         break;
       }
+      db_writer_leave();
       done += hashed;
     }
     free(rows);
