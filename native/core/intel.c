@@ -791,6 +791,10 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
     sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
     return 0;
   }
+  { long long held = jo_mono_ms() - tb0;
+    if (held > 2000)
+      fprintf(stderr, "[intel] %s: held the writer lock %lld ms for %d record(s) "
+                      "(lock wait included)\n", st->source_id, held, hi - lo); }
   return 1;
 }
 
