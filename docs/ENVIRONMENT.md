@@ -287,7 +287,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHED_RAMP_SEC` | `900` | `0..7L * 86400L` | `core/scheduler.c` |
 | `JO_SCHED_REALTIME_MAX_SEC` |  | `0..LONG_MAX` | `core/cadence.c` |
 | `JO_SCHED_STAGGER_SEC` | `3` | `0..86400` | `core/scheduler.c` |
-| `JO_SCHED_WORKERS` | `24` | `1..32` | `core/scheduler.c` |
+| `JO_SCHED_WORKERS` | `96` | `1..256` | `core/scheduler.c` |
 | `JO_SCHEMA` |  |  | `core/db.c` |
 | `JO_SENSORCOMMUNITY_MAX` |  | `1..INT_MAX` | `collectors/sources/eni_sensor_community_air.c` |
 | `JO_SHAPE_NOTICES` |  |  | `lib/osintemit.h` |
