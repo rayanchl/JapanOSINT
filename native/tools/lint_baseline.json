@@ -425,7 +425,6 @@
       "native/collectors/sources/anime_pilgrimage.c": 1,
       "native/collectors/sources/atlas_jp.c": 2,
       "native/collectors/sources/auto_plants.c": 1,
-      "native/collectors/sources/av_airplanes_live.c": 1,
       "native/collectors/sources/av_awc_bbox.c": 2,
       "native/collectors/sources/av_awc_hazards.c": 4,
       "native/collectors/sources/av_common.inc": 1,
