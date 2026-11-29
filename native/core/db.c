@@ -1,3 +1,4 @@
+#include "../lib/joenv.h"
 #include "db.h"
 #include "entitystore.h"
 /* sqlite3_vec_init is declared here rather than via third_party/sqlite-vec.h:
@@ -388,7 +389,12 @@ static void vec_register(void) {
 static void db_apply_pragmas(sqlite3 *h) {
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
-  sqlite3_exec(h, "PRAGMA busy_timeout=5000;", NULL, NULL, NULL);
+  /* How long a writer waits for the single WAL writer lock. 5 s was measured
+   * too short at production load (2026-11-29, 24 workers, 21 min, 2.4 GB DB):
+   * 105 "database is locked" lines and 19 runs whose sink refused records.
+   * A worker that waits loses nothing; one that gives up drops data. The event
+   * loop is not affected: core/loopdl.c installs its own busy handler there. */
+  sqlite3_busy_timeout(h, jo_env_int("JO_DB_BUSY_MS", 20000, 1000, 600000));
   sqlite3_exec(h, "PRAGMA synchronous=NORMAL;", NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA cache_size=-65536;", NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA mmap_size=268435456;", NULL, NULL, NULL);

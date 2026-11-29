@@ -761,9 +761,11 @@ static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out)
 static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
                      int *res, int *isnew, int *begin_failed) {
   *begin_failed = 0;
+  long long tb0 = jo_mono_ms();
   if (sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK) {
-    fprintf(stderr, "[intel] %s: BEGIN failed (%s)\n", st->source_id,
-            sqlite3_errmsg(h));
+    fprintf(stderr, "[intel] %s: BEGIN failed (%s, extended code %d) after waiting %lld ms for the writer lock\n",
+            st->source_id, sqlite3_errmsg(h), sqlite3_extended_errcode(h),
+            jo_mono_ms() - tb0);
     *begin_failed = 1;
     return 0;
   }
