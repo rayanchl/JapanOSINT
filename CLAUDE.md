@@ -349,7 +349,15 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 109,647** (2026-11-24): 109,801 less 154 Socrata
+**The registered count is 109,464** (2026-11-29): 109,647 less 183 rows that
+could not be made to read reliably (list and reasons in
+`docs/removed-sources-2026-11-23-batch68.tsv`). The same pass moved 841
+OpenDataSoft rows that had no total order onto the dataset's `/exports/json` —
+**where a collection fits in one response, a single-request read removes the
+page seam and the key question together** — and added the `page-param-spelling`
+lint.
+
+**The registered count was 109,647** (2026-11-24): 109,801 less 154 Socrata
 rows on seven domains that no longer resolve in public DNS. The same pass found
 that **all 8,282 Socrata rows of batches 66 and 67 failed on page 2**: the URL
 spelt the offset `%24offset` and the row declared `page_param = "$offset"`, so
