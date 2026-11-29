@@ -24,7 +24,8 @@ static const char *BOARDS[] = {
 #define NBOARD ((int)(sizeof(BOARDS) / sizeof(BOARDS[0])))
 
 #define TIMEOUT_MS       12000
-#define PER_BOARD_LIMIT  40
+/* No per-board limit (2026-11-07): the old PER_BOARD_LIMIT of 40 dropped
+ * every thread after the 40th of a subject.txt already fetched (rule 2). */
 
 /* Parse one subject.txt line into tid / title / replies.
  *   JS: /^(\d+)\.dat\s*[<\t> ]+(.*?)\s*\((\d+)\)\s*$/  (fallback variant
@@ -122,10 +123,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     free(raw);
     if (!text) continue;
 
-    /* split on \r?\n, drop empties, slice(0, PER_BOARD_LIMIT) */
+    /* split on \r?\n, drop empties — every line */
     int count = 0;
     char *save = text;
-    while (count < PER_BOARD_LIMIT) {
+    for (;;) {
       char *nl = strpbrk(save, "\r\n");
       char *line = save;
       if (nl) {

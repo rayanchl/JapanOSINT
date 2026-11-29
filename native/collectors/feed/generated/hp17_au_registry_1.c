@@ -57,7 +57,16 @@ static const hp_source T[] = {
     .collector = "au_registry", .category = "registry",
     .description = "Every registered Australian trading name with BN_NAME, BN_STATUS, BN_REG_DT, BN_CANCEL_DT, BN_STATE_NUM, BN_STATE_OF_REG and — the pivot that matters — BN_ABN linking the trading name to the legal entity behind it.  The per-record detail endpoint this row shipped with re-read the same record under another query and is retired; see the note at the head of this file.",
     .record_type = "registry-record", .tags = "\"au\",\"registry\",\"batch17\",\"retired-self-hop\"", .lang = "en",
-    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=55ad4b1c-5eeb-44ea-8b29-d410da431be3&limit=100",
+    /* 2026-11-07: `sort=_id asc` and `id_keys = "_id"`. The walk follows the
+     * datastore's own `_links.next`, which is an OFFSET link with no sort
+     * unless the request carries one — measured: with it, the next link
+     * reads `…&sort=_id+asc&offset=50`, so the order is kept on every page.
+     * On four data.gov.au resources (5515dfcc, 91d80440, 55ad4b1c, 90b13a5b):
+     * sort=frobnicate 409, asc and desc differ, totals unchanged, offset
+     * pages disjoint. No id_keys was declared and `_id` is not in the
+     * engine's fallback list, so records keyed on a title and could
+     * collapse across pages. */
+    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=55ad4b1c-5eeb-44ea-8b29-d410da431be3&limit=100&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id", .title_keys = "BN_NAME",
     .page_walk = 1,
@@ -68,7 +77,16 @@ static const hp_source T[] = {
     .collector = "au_registry", .category = "registry",
     .description = "Every registered and official liquidator in Australia: LIQ_NAME, LIQ_NUM, OFF_LIQ_NUM, registration start dates, LIQ_STATUS, suspension date, locality/state/postcode and LIQ_FIRM — the insolvency practitioner behind a collapse, tied to their firm.  The per-record detail endpoint this row shipped with re-read the same record under another query and is retired; see the note at the head of this file.",
     .record_type = "registry-record", .tags = "\"au\",\"registry\",\"batch17\",\"retired-self-hop\"", .lang = "en",
-    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=02388d87-3f0b-48fd-bffa-c4a661962fc3&limit=100",
+    /* 2026-11-07: `sort=_id asc` and `id_keys = "_id"`. The walk follows the
+     * datastore's own `_links.next`, which is an OFFSET link with no sort
+     * unless the request carries one — measured: with it, the next link
+     * reads `…&sort=_id+asc&offset=50`, so the order is kept on every page.
+     * On four data.gov.au resources (5515dfcc, 91d80440, 55ad4b1c, 90b13a5b):
+     * sort=frobnicate 409, asc and desc differ, totals unchanged, offset
+     * pages disjoint. No id_keys was declared and `_id` is not in the
+     * engine's fallback list, so records keyed on a title and could
+     * collapse across pages. */
+    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=02388d87-3f0b-48fd-bffa-c4a661962fc3&limit=100&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id", .title_keys = "LIQ_NAME",
     .page_walk = 1,
@@ -79,7 +97,16 @@ static const hp_source T[] = {
     .collector = "au_registry", .category = "registry",
     .description = "Registered auditors and audit firms: REG_AUD_NAME, REG_AUD_NUM, REG_AUD_ACN, registration date, status, suspension date and address. The ACN links an audit firm to its own company record.  The per-record detail endpoint this row shipped with re-read the same record under another query and is retired; see the note at the head of this file.",
     .record_type = "registry-record", .tags = "\"au\",\"registry\",\"batch17\",\"retired-self-hop\"", .lang = "en",
-    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=0f2e41ec-6f49-4d35-8e6d-ebcd4a0e3e27&limit=100",
+    /* 2026-11-07: `sort=_id asc` and `id_keys = "_id"`. The walk follows the
+     * datastore's own `_links.next`, which is an OFFSET link with no sort
+     * unless the request carries one — measured: with it, the next link
+     * reads `…&sort=_id+asc&offset=50`, so the order is kept on every page.
+     * On four data.gov.au resources (5515dfcc, 91d80440, 55ad4b1c, 90b13a5b):
+     * sort=frobnicate 409, asc and desc differ, totals unchanged, offset
+     * pages disjoint. No id_keys was declared and `_id` is not in the
+     * engine's fallback list, so records keyed on a title and could
+     * collapse across pages. */
+    .url = "https://data.gov.au/data/api/3/action/datastore_search?resource_id=0f2e41ec-6f49-4d35-8e6d-ebcd4a0e3e27&limit=100&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id", .title_keys = "REG_AUD_NAME",
     .page_walk = 1,

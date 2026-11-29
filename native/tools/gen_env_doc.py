@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate docs/ENVIRONMENT.md: every environment variable the native tree reads.
 
-Scans native/{core,lib,collectors,main.c,registry.c} for getenv("NAME") and the
+Scans native/{core,lib,collectors,main.c,registry.c} for getenv("NAME"), jo_getenv("NAME") (a
+credential a workspace key can supply, lib/joenv.c) and the
 helper forms env_int/env_long/env_ll/env_double/env_days/env_pos/env_nonempty/
 env_truthy/env_str/jo_env/sanc_env_int ("NAME", default). A default is reported
 only when the call site spells a literal; otherwise the cell says "-". It is a
@@ -19,7 +20,7 @@ OUT = os.path.join(os.path.dirname(NATIVE), "docs", "ENVIRONMENT.md")
 ROOTS = ["core", "lib", "collectors", "main.c", "registry.c"]
 EXTS = (".c", ".h", ".inc")
 
-HELPERS = r"(?:getenv|jo_env|env_int|env_long|env_ll|env_double|env_days|env_pos|env_nonempty|env_truthy|env_str|sanc_env_int)"
+HELPERS = r"(?:getenv|jo_getenv|jo_env|env_int|env_long|env_ll|env_double|env_days|env_pos|env_nonempty|env_truthy|env_str|sanc_env_int)"
 CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"\s*(?:,\s*([^,)]*(?:\([^)]*\))?[^,)]*))?')
 NUM = re.compile(r'^\(?-?\d[\d.]*[uUlLfF]*\)?$|^"[^"]*"$|^(?:true|false)$')
 
@@ -47,7 +48,7 @@ def scan():
         for m in CALL.finditer(text):
             fn, name, dflt = m.group(1), m.group(2), m.group(3)
             where[name].add(rel)
-            if fn != "getenv" and fn != "jo_env" and dflt is not None:
+            if fn not in ("getenv", "jo_getenv", "jo_env") and dflt is not None:
                 d = dflt.strip()
                 if NUM.match(d):
                     defaults[name].add(d)

@@ -73,6 +73,9 @@ static void *acceptor(void *vp) {
 }
 
 int main(void) {
+  /* The stub is on 127.0.0.1 and the outbound floor refuses private addresses
+   * by default (2026-11-12); a test talking to its own stub says so. */
+  setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   http_client_global_init();
   int s = socket(AF_INET, SOCK_STREAM, 0);
   assert(s >= 0);

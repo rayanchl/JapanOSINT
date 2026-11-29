@@ -131,7 +131,8 @@ static const hp_source T[] = {
     .collector = "jp_research", .category = "research",
     .description = "Researchers whose last known affiliation is a given institution (meta.count=45,762 at Kyoto University), each with ORCID, name variants, h-index and full affiliation history. The institution->people roster hop.",
     .record_type = "research-record", .tags = "\"jp\",\"research\",\"batch16\"", .lang = "en",
-    .url = "https://api.openalex.org/authors?filter=last_known_institutions.id:I22299242&per_page=10",
+    .url = "https://api.openalex.org/authors?filter=last_known_institutions.id:I22299242&per_page=10&api_key={key}",
+    .key_env = "OPENALEX_API_KEY",   /* 2026-11-11, owner's decision: keyless OpenAlex is an IP-shared daily budget (HTTP 429 "no API key"); gated like its siblings */
     .array_path = "results",
     /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
     .id_keys = "id",   /* was the fallback (ID_FALLBACK:id); declared so the uid no longer depends on what a merged detail body offered */
@@ -143,7 +144,8 @@ static const hp_source T[] = {
     .collector = "jp_research", .category = "research",
     .description = "1,140 Japanese funding bodies (JSPS/KAKENHI first), each with alternate names in Japanese and English, awards_count, works_count and cross-ids. Entry point for tracing Japanese public research money.",
     .record_type = "research-record", .tags = "\"jp\",\"research\",\"batch16\"", .lang = "en",
-    .url = "https://api.openalex.org/funders?filter=country_code:jp&per_page=25",
+    .url = "https://api.openalex.org/funders?filter=country_code:jp&per_page=25&api_key={key}",
+    .key_env = "OPENALEX_API_KEY",   /* 2026-11-11, owner's decision: keyless OpenAlex is an IP-shared daily budget (HTTP 429 "no API key"); gated like its siblings */
     .array_path = "results",
     /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
     .id_keys = "id",   /* was the fallback (ID_FALLBACK:id); declared so the uid no longer depends on what a merged detail body offered */
@@ -155,7 +157,8 @@ static const hp_source T[] = {
     .collector = "jp_research", .category = "research",
     .description = "All 19 institutions whose lineage contains Kyoto University - the sub-institutes, hospitals and centres rolled up under one parent org, each a full institution record with ROR and geo.",
     .record_type = "research-record", .tags = "\"jp\",\"research\",\"batch16\"", .lang = "en",
-    .url = "https://api.openalex.org/institutions?filter=lineage:I22299242&per_page=25",
+    .url = "https://api.openalex.org/institutions?filter=lineage:I22299242&per_page=25&api_key={key}",
+    .key_env = "OPENALEX_API_KEY",   /* 2026-11-11, owner's decision: keyless OpenAlex is an IP-shared daily budget (HTTP 429 "no API key"); gated like its siblings */
     .array_path = "results",
     /* DETAIL HOP REMOVED 2026-11-23 (SAME, measured 2026-11-16, one list record against its own hop: the detail returned no field the list record lacks). It cost a request per record and stamped the rest _detail_pending for nothing. docs/detail-hop-measured-2026-11-16.tsv */
     .id_keys = "id",   /* was the fallback (ID_FALLBACK:id); declared so the uid no longer depends on what a merged detail body offered */

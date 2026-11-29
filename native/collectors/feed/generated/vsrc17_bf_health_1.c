@@ -8,19 +8,16 @@
 #include "_verified_macros.inc"
 #include "_vjson_idkeys.inc"
 
-/* id_keys "DataId", MEASURED 2026-11-14: no name on VJSON's uid list matches a
-   DHS record, so it keyed on hash(title, link, date) — 568 distinct of the
-   first 1,000 Morocco records, and 838 of 4,092 collapsed in the engine the
-   moment the row paged. DataId is the API's own observation id: 4,092 of
-   4,092 (MA), 13,057 of 13,057 (EG), 38,088 of 38,088 (SN), each read whole. */
-VJSON_IDKEYS(dhs_data_bf, "dhs-data-bf", "DHS Program indicator data - Burkina Faso", "DHS Program indicator data - Burkina Faso",
+/* 2026-11-09: DHS answered 100 of its declared RecordCount (Uganda 20,391) a
+ * run, and keyed on VJSON's title fallback — the Indicator label, shared by
+ * every survey, sex and region breakdown of that indicator. Measured:
+ * perpage=5000 is honoured, page=2 answers the next 5,000, and DataId is
+ * distinct on every record (5,000 of 5,000 per page; 150,718 = RecordCount
+ * summed over eight countries). `page=1` is bound so lib/jsonlist.c advances
+ * it against the declared RecordCount; keyed on DataId. */
+VJSON_KEYED(dhs_data_bf, "dhs-data-bf", "DHS Program indicator data - Burkina Faso", "DHS Program indicator data - Burkina Faso",
   "bf_health", "health",
-  /* perpage=1000, MEASURED 2026-11-14: this row read ONE page of 100 until
-     `perpage` joined lib/jsonlist.c's PAGERS. The API honours 1,000 a page
-     (RecordsReturned 1000, TotalPages 20 for Ghana's 19,342), so the default
-     20-page ceiling reads up to 20,000; the remainder, if any, is disclosed
-     against the envelope's own RecordCount. */
-  "https://api.dhsprogram.com/rest/dhs/data?countryIds=BF&f=json&perpage=1000",
+  "https://api.dhsprogram.com/rest/dhs/data?countryIds=BF&f=json&perpage=5000&page=1",
   "data",
   "en", "[\"bf\",\"health\",\"batch17\",\"high-penetrancy\"]", 43200,
   "DHS observations for Burkina Faso: indicator label, value, precision, survey id and year.",

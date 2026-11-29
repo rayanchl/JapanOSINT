@@ -57,6 +57,10 @@ export default function TimelinePage() {
   const [customUntil, setCustomUntil] = useState(() => toLocalInput(Date.now()));
   const [bucket, setBucket] = useState('day');
   const [source, setSource] = useState('');
+  // ?q= on /api/timeline: a SEMANTIC timeline — the events of the k nearest
+  // intel items to q (timelineapi.c). The route existed with no UI.
+  const [semDraft, setSemDraft] = useState('');
+  const [semQ, setSemQ] = useState('');
   const [focused, setFocused] = useState(null); // { t } — a histogram bucket
 
   // Resolved request window.
@@ -89,9 +93,10 @@ export default function TimelinePage() {
     } else { q.since = win.since; q.until = win.until; }
     if (source) q.source = source;
     if (caseId) q.case_id = caseId;
+    if (semQ) q.q = semQ;
     if (cur) q.cursor = cur;
     return q;
-  }, [bucket, focused, win, source, caseId]);
+  }, [bucket, focused, win, source, caseId, semQ]);
 
   const load = useCallback(async () => {
     if (!win || tooWide) return;
@@ -162,6 +167,13 @@ export default function TimelinePage() {
               pathFor={(t) => `/api/sources/search?limit=20&has_items=1${t ? `&q=${encodeURIComponent(t)}` : '&sort=items&desc=1'}`}
               pick={(j) => (Array.isArray(j?.data) ? j.data : []).map((r) => ({ value: r.id, label: r.name || r.id, sub: r.id }))} />
           </Field>
+          <Field label="By meaning (semantic)">
+            <form className="inline-flex gap-1" onSubmit={(e) => { e.preventDefault(); setSemQ(semDraft.trim()); setFocused(null); }}>
+              <Input className="w-[220px]" placeholder="optional: describe a topic…" value={semDraft} onChange={(e) => setSemDraft(e.target.value)} />
+              <Button type="submit" size="sm">Apply</Button>
+              {semQ && <Button size="sm" variant="ghost" onClick={() => { setSemDraft(''); setSemQ(''); }}>clear</Button>}
+            </form>
+          </Field>
           {caseId && (
             <Field label="Case scope">
               <span className="inline-flex items-center gap-1">
@@ -179,7 +191,12 @@ export default function TimelinePage() {
             {!win && <span className="text-xs text-neon-red pb-2">Since must be before until.</span>}
           </div>
         )}
-                {win && (
+        {semQ && meta?.semantic && (
+          <div className="text-[11px] text-accent">
+            Semantic scope: the {Number(meta.semantic.vector_hits ?? 0).toLocaleString()} nearest of k={meta.semantic.k} intel items to “{meta.semantic.q}”{meta.semantic.coverage?.embedded_count != null && meta.semantic.coverage?.eligible_count ? ` (index holds ${Number(meta.semantic.coverage.embedded_count).toLocaleString()} of ${Number(meta.semantic.coverage.eligible_count).toLocaleString()} eligible items)` : ''}. {meta.semantic.note}
+          </div>
+        )}
+        {win && (
           <div className="text-[11px] text-osint-muted font-mono">
             {fmtAbs(win.since)} → {fmtAbs(win.until)} JST
             {meta?.since && meta?.until && !focused && <> · server resolved {meta.since} → {meta.until}</>}
