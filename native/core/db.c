@@ -1,3 +1,5 @@
+#include <unistd.h>
+#include <time.h>
 #include "../lib/joenv.h"
 #include "db.h"
 #include "entitystore.h"
@@ -389,6 +391,46 @@ static void vec_register(void) {
 /* JO_DB_SLOW_MS > 0: name every statement that ran longer than that on stderr.
  * A slow WRITE holds the single WAL writer lock for its whole run, and the
  * waiters only ever show up as "database is locked"; this names the holder. */
+/* ---- the writer gate --------------------------------------------------------
+ * WAL has ONE writer. SQLite's own wait for it is a poll (sleep, retry, up to
+ * 100 ms apart) and is not fair: measured 2026-11-29 on a 21-minute boot at 24
+ * workers, no transaction held the lock longer than ~5 s, yet 105 writers
+ * polled for a full 30 s without ever finding it free, gave up, and the sink
+ * dropped their records (disclosed as EMIT-FAILED, but dropped).
+ *
+ * So the bulk writers (the sink's batch transaction) queue on a process-wide
+ * mutex instead of polling, and every other writer's busy handler waits on the
+ * same mutex: it wakes when the holder commits rather than up to 100 ms later.
+ * A holder that is not behind the gate (a small autocommit write) is waited
+ * out with a short sleep. The handler still gives up at the connection's
+ * limit; the gate itself has none, because a queued writer loses nothing. */
+static pthread_mutex_t g_wgate = PTHREAD_MUTEX_INITIALIZER;
+static __thread int t_wgate_held;
+static __thread long long t_busy_t0;
+static long long db_gate_now(void) {
+  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
+  return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
+}
+void db_writer_enter(void) { pthread_mutex_lock(&g_wgate); t_wgate_held = 1; }
+void db_writer_leave(void) { t_wgate_held = 0; pthread_mutex_unlock(&g_wgate); }
+static int db_gate_busy(void *ctx, int count) {
+  long limit = (long)(size_t)ctx;
+  long long now = db_gate_now();
+  if (count == 0) t_busy_t0 = now;
+  if (now - t_busy_t0 >= limit) return 0;                 /* give up: SQLITE_BUSY */
+  if (t_wgate_held) { usleep(1000); return 1; }           /* we are the queued writer; the holder is a small one */
+  if (pthread_mutex_trylock(&g_wgate) == 0) {             /* nobody behind the gate holds it */
+    pthread_mutex_unlock(&g_wgate); usleep(2000); return 1;
+  }
+  pthread_mutex_lock(&g_wgate);                           /* sleep until the gated writer commits */
+  pthread_mutex_unlock(&g_wgate);
+  return 1;
+}
+void db_set_busy_ms(sqlite3 *h, long ms) {
+  if (ms < 1) ms = 1;
+  sqlite3_busy_handler(h, db_gate_busy, (void *)(size_t)ms);
+}
+
 typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; } db_trace_ctx;
 static long long db_trace_now(void) {
   struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
@@ -437,7 +479,7 @@ static void db_apply_pragmas(sqlite3 *h) {
    * 105 "database is locked" lines and 19 runs whose sink refused records.
    * A worker that waits loses nothing; one that gives up drops data. The event
    * loop is not affected: core/loopdl.c installs its own busy handler there. */
-  sqlite3_busy_timeout(h, jo_env_int("JO_DB_BUSY_MS", 20000, 1000, 600000));
+  db_set_busy_ms(h, jo_env_int("JO_DB_BUSY_MS", 20000, 1000, 600000));
   sqlite3_exec(h, "PRAGMA synchronous=NORMAL;", NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA cache_size=-65536;", NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA mmap_size=268435456;", NULL, NULL, NULL);

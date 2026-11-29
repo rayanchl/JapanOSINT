@@ -1623,7 +1623,7 @@ static int worker_attach(db_handle *own, int ln) {
       /* N concurrent writers contend for the WAL write lock far more than one
        * did; 5 s (db_attach's default) starts returning SQLITE_BUSY on a busy
        * fleet, which surfaces as a spurious emit failure. */
-      sqlite3_exec(own->h, "PRAGMA busy_timeout=30000;", NULL, NULL, NULL);
+      db_set_busy_ms(own->h, jo_env_long("JO_SCHED_DB_BUSY_MS", 120000, 1000, 3600000));
       return 0;
     }
     long n = atomic_fetch_add(&g_attach_failures, 1) + 1;

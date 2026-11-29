@@ -762,7 +762,9 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
                      int *res, int *isnew, int *begin_failed) {
   *begin_failed = 0;
   long long tb0 = jo_mono_ms();
+  db_writer_enter();                      /* queue, do not poll (db.c, the writer gate) */
   if (sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK) {
+    db_writer_leave();
     fprintf(stderr, "[intel] %s: BEGIN failed (%s, extended code %d) after waiting %lld ms for the writer lock\n",
             st->source_id, sqlite3_errmsg(h), sqlite3_extended_errcode(h),
             jo_mono_ms() - tb0);
@@ -776,6 +778,7 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
       fprintf(stderr, "[intel] %s: write failed for %s (%s)\n", st->source_id,
               b[i]->uid, sqlite3_errmsg(h));
       sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+      db_writer_leave();
       return 0;
     }
   }
@@ -790,8 +793,10 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
                     "(%s) — not stored\n", st->source_id, hi - lo, b[lo]->uid,
             sqlite3_errmsg(h));
     sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+      db_writer_leave();
     return 0;
   }
+  db_writer_leave();
   { long long now = jo_mono_ms(), held = now - tb1, waited = tb1 - tb0;
     if (held > 2000 || waited > 10000)
       fprintf(stderr, "[intel] %s: writer lock waited %lld ms, held %lld ms for %d record(s)\n",

@@ -81,4 +81,13 @@ int  db_exec(db_handle *db, const char *sql, char **errmsg);
 void ensure_column(db_handle *db, const char *table, const char *col,
                    const char *decl);
 
+/* The writer gate (db.c): bulk writers queue here instead of polling SQLite's
+ * lock; every connection's busy handler waits on the same gate. Hold it only
+ * around BEGIN..COMMIT, never across a fetch. */
+void db_writer_enter(void);
+void db_writer_leave(void);
+/* Lock-wait limit for one connection, through the gate-aware busy handler.
+ * Use this, never PRAGMA busy_timeout (which would replace the handler). */
+void db_set_busy_ms(sqlite3 *h, long ms);
+
 #endif
