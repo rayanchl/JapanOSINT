@@ -389,20 +389,47 @@ static void vec_register(void) {
 /* JO_DB_SLOW_MS > 0: name every statement that ran longer than that on stderr.
  * A slow WRITE holds the single WAL writer lock for its whole run, and the
  * waiters only ever show up as "database is locked"; this names the holder. */
+typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; } db_trace_ctx;
+static long long db_trace_now(void) {
+  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
+  return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
+}
 static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
   (void)mask;
-  long long ns = *(sqlite3_int64 *)x;
-  long limit_ms = (long)(size_t)ctx;
-  if (ns / 1000000 < limit_ms) return 0;
+  db_trace_ctx *c = (db_trace_ctx *)ctx;
+  long long ms = *(sqlite3_int64 *)x / 1000000;
   const char *sql = sqlite3_sql((sqlite3_stmt *)p);
-  if (sql && !strncmp(sql, "BEGIN", 5)) return 0;      /* a waiter, not a holder */
-  fprintf(stderr, "[db] slow statement %lld ms: %.160s\n", ns / 1000000, sql ? sql : "?");
+  if (!sql) return 0;
+  while (*sql == ' ' || *sql == '\n') sql++;
+  int is_begin = !strncmp(sql, "BEGIN", 5);
+  int is_end = !strncmp(sql, "COMMIT", 6) || !strncmp(sql, "ROLLBACK", 8) || !strncmp(sql, "END", 3);
+  long long now = db_trace_now();
+  if (is_begin) {
+    c->in_txn = 1; c->first[0] = 0; c->tw = 0;
+    if (strstr(sql, "IMMEDIATE") || strstr(sql, "EXCLUSIVE")) { c->tw = now; snprintf(c->first, sizeof c->first, "%s", sql); }
+    return 0;
+  }
+  if (is_end) {
+    /* A transaction that held the writer lock a long time while each of its
+     * statements was fast: the time went on work done BETWEEN statements. */
+    if (c->in_txn && c->tw && now - c->tw >= c->limit_ms)
+      fprintf(stderr, "[db] long write transaction %lld ms, first write: %.130s\n", now - c->tw, c->first);
+    c->in_txn = 0; c->tw = 0;
+    return 0;
+  }
+  int is_write = strncmp(sql, "SELECT", 6) && strncmp(sql, "PRAGMA", 6) && strncmp(sql, "WITH", 4);
+  if (c->in_txn && !c->tw && is_write) { c->tw = now - ms; snprintf(c->first, sizeof c->first, "%s", sql); }
+  if (ms >= c->limit_ms)
+    fprintf(stderr, "[db] slow statement %lld ms (lock wait included): %.160s\n", ms, sql);
   return 0;
 }
 
 static void db_apply_pragmas(sqlite3 *h) {
   { long slow = jo_env_long("JO_DB_SLOW_MS", 0, 0, 3600000);
-    if (slow > 0) sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE, db_slow_trace, (void *)(size_t)slow); }
+    if (slow > 0) {
+      db_trace_ctx *c = (db_trace_ctx *)calloc(1, sizeof *c);   /* lives as long as the handle; diagnostic only */
+      if (c) { c->limit_ms = slow; sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE, db_slow_trace, c); }
+    } }
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
   /* How long a writer waits for the single WAL writer lock. 5 s was measured
