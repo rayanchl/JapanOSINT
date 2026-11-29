@@ -1606,7 +1606,22 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,172** (2026-11-29, `make source-count` on the
+**The registered count is 110,255** (2026-11-29, `make source-count` on the
+merge with main, the binary's registry agreeing, both floors re-recorded):
+main's 110,168 (its floor files, and this build's reading) plus the 88
+`dadosabertos.bndes.gov.br` rows restored and marked down under rule 1b, less
+one duplicate (`JO63_EUODS_67C6DE3BA3` read a Strasbourg dataset that
+`eur-ods-stras-prenom-nouveaux-nes` already reads from the same export;
+`docs/removed-sources-2026-11-29-duplicate.tsv`). The same pass moved 203 more
+partially-ordered OpenDataSoft rows (20,000 to 300,000 records) onto
+`/exports/json`, each read whole through the engine; 72 others were tried and
+put back on paging because their export is larger than the 64 MB response
+ceiling, and the manifests of every export-converted row now match the C.
+**An export over the body ceiling fails as `rc=-1 bytes=0` in ~20 s and the
+fetch-failure note blames transport or egress; the `[http]` log line
+("response exceeded … byte ceiling") is what names the cause.**
+
+**The registered count was 110,172** (2026-11-29, `make source-count` on the
 merge of main's gap cleanup and its batch 69, the binary's registry agreeing
 with 0 duplicates, 0 dropped and 0 never-runs, both floors re-recorded from
 that build): main's 110,195 less this branch's 23 (its net 21 and the two
@@ -3189,6 +3204,38 @@ any "verified" number:
   label; OpenDataSoft puts the title at `metas.default.title`, so every ODS
   catalogue record was dropped as unlabelled despite carrying a real title and
   licence. The envelope list now takes dotted paths.
+
+## 1b. A source that stops working is kept and marked down
+
+The repository owner's decision of 2026-11-29. A source we found by a real
+probe, on a publisher's own endpoint, is NOT removed when it stops answering.
+It stays registered and is marked down in two places:
+
+* at run time by the machinery that already exists: the fetch-failure record
+  names the cause (rule 1), `sources.status` reads offline, and after 12
+  consecutive failures the scheduler quarantines the row and re-probes it once
+  a week (`JO_SCHED_QUARANTINE_AFTER`, `JO_SCHED_QUARANTINE_PROBE_SEC`), so a
+  source that comes back is picked up without anyone restoring it;
+* in `docs/down-sources.tsv`, one line per row: the date, the last reading, the
+  reason, and what would bring it back. Take the line out when the row stores
+  records again.
+
+Do not put "down" in a row's name, tags or description: those are shown to
+users and go stale the day the source recovers.
+
+Still removed, because keeping them would store wrong or duplicate data: a
+second reading of something another row reads; a taken-over or injected
+domain; a filter the upstream ignores (rule 4d); a row that only ever stored
+navigation or placeholder content. Those go in a
+`docs/removed-sources-<date>-<why>.tsv` as before.
+
+This replaces the earlier practice ("removed rather than left registered and
+failing every run"). Removals made before this date are not restored
+wholesale; their evidence files say which were unreachable rather than wrong,
+and those can be restored from history when someone asks. The first rows kept
+under this rule are the 88 on `dadosabertos.bndes.gov.br`, removed on
+2026-11-23 as unreadable from the measuring container and restored on
+2026-11-29.
 
 ## 2. Never discard data — a source that is called must be used exhaustively
 
