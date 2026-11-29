@@ -13,6 +13,8 @@
 #include "hostgate.h"
 #include "source_trust.h"
 #include "source_settings.h"
+#include "../lib/feedlib.h"
+#include "../lib/jocore.h"
 #include "../third_party/sqlite3.h"
 #include "../third_party/cJSON.h"
 #include <stdio.h>
@@ -96,6 +98,11 @@ static const char *run_status(int rc, long records, int hosts, int hosts_ok,
   return "error";
 }
 
+const char *sched_run_status(int rc, long records, int hosts, int hosts_ok,
+                             const char **why) {
+  return run_status(rc, records, hosts, hosts_ok, why);
+}
+
 /* fetch_log.stored — house rule 4b's number, kept next to records_fetched so
  * the two can be compared over history rather than only in the run a human
  * happened to be watching. The column is added by db.c's ensure_column()
@@ -126,6 +133,13 @@ static void fetch_log_set_bytes(db_handle *db, long flid, unsigned long long byt
   sqlite3_bind_int64(s, 2, flid);
   sqlite3_step(s);
   sqlite3_finalize(s);
+}
+void sched_fetch_log_set_bytes(db_handle *db, long flid, unsigned long long bytes) {
+  fetch_log_set_bytes(db, flid, bytes);
+}
+static void fetch_log_set_stored(db_handle *db, long flid, long stored, int exact);
+void sched_fetch_log_set_stored(db_handle *db, long flid, long stored, int exact) {
+  fetch_log_set_stored(db, flid, stored, exact);
 }
 static void fetch_log_set_stored(db_handle *db, long flid, long stored,
                                  int exact) {
@@ -177,7 +191,13 @@ static long env_long(const char *name, long dflt, long lo, long hi) {
   char *end = NULL;
   long x = strtol(v, &end, 10);
   if (end == v) return dflt;
-  return x < lo ? lo : (x > hi ? hi : x);
+  long c = x < lo ? lo : (x > hi ? hi : x);
+  /* Say so: JO_SCHED_WORKERS=40 under a ceiling of 32 used to run 32 with
+   * nothing anywhere saying the operator's value was not what ran. */
+  if (c != x)
+    fprintf(stderr, "[sched] %s=%ld is outside %ld..%ld — using %ld\n",
+            name, x, lo, hi, c);
+  return c;
 }
 
 void sched_policy_load(sched_policy *p) {
@@ -282,7 +302,9 @@ long sched_state_base(const sched_state *st, long declared, int adaptive) {
  * (2026-10-20, when they met in a merge): the row's own measurement inside,
  * the operator's system-wide policy outside.
  *
- *   sched_row_interval = cadence_apply( sched_state_base(st, declared, adaptive) )
+ *   sched_row_interval = override, else source_interval_default(st, d)
+ *                      = cadence_apply_for( d, sched_state_base(st, declared, adaptive) )
+ *   (a pod or a realtime row is exempt: cadence_exempt_reason, core/cadence.c)
  *
  * So a feed whose items say "hourly" runs hourly under no policy, six-hourly
  * under an operator floor of six hours, and at the global cadence when one is
@@ -306,7 +328,7 @@ long sched_row_interval(const sched_state *st, const source_def *d) {
     long ov = source_interval_for(d->id);
     if (ov > 0) return ov;
   }
-  return source_interval_default(st, d);   /* the policy over the row's base; a pod is exempt */
+  return source_interval_default(st, d);   /* the policy over the row's base; a pod or realtime row is exempt */
 }
 
 long sched_next_delay(const sched_state *st, const sched_policy *p,
@@ -570,6 +592,15 @@ static void sched_state_record(db_handle *db, const source_def *d,
  * (the run line's second number), falling back to emits when the sink could
  * not count. last_success moves only on a successful run. */
 static void sources_row_record(db_handle *db, const char *id, const char *status,
+                               long records, long duration_ms, const char *why);
+/* The pivot path's copy of the sources-row update (core/osint_dispatch.c):
+ * without it every entity pivot that ever ran read "pending (never ran)" and
+ * records_count 0 on the Sources page and in /api/status (audit 2026-11-07). */
+void sched_sources_row_record(db_handle *db, const char *id, const char *status,
+                              long records, long duration_ms, const char *why) {
+  sources_row_record(db, id, status, records, duration_ms, why);
+}
+static void sources_row_record(db_handle *db, const char *id, const char *status,
                                long records, long duration_ms, const char *why) {
   int ok = status && !strcmp(status, "ok");
   const char *st = !ok ? "offline" : (records > 0 ? "online" : "degraded");
@@ -718,18 +749,40 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
   {
     int tls = http_last_tls_cause();
     if (tls != HTTP_TLS_NONE) {
-      cJSON_AddStringToObject(p, "tls_cause",
-        tls == HTTP_TLS_NO_LOCAL_ISSUER   ? "no_local_issuer"
-      : tls == HTTP_TLS_EXPIRED           ? "expired"
-      : tls == HTTP_TLS_NOT_YET_VALID     ? "not_yet_valid"
-      : tls == HTTP_TLS_HOSTNAME_MISMATCH ? "hostname_mismatch"
-      : tls == HTTP_TLS_SELF_SIGNED       ? "self_signed"
-      : tls == HTTP_TLS_REVOKED           ? "revoked"
-      : tls == HTTP_TLS_UNRECOGNIZED_NAME ? "unrecognized_name"
-      : tls == HTTP_TLS_HANDSHAKE         ? "handshake"
-                                          : "other");
+      cJSON_AddStringToObject(p, "tls_cause", http_tls_cause_name(tls));
       cJSON_AddStringToObject(p, "tls_detail", http_tls_cause_label(tls));
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(tls));
+    }
+  }
+  /* The text and JSON fetch helpers record what they met (lib/feedlib.h), so
+   * for a collector that fetches through them the status IS measured, and a
+   * refused body can say the one thing whose remedy is to wait. Two limits,
+   * both stated in the record: it is the LAST such fetch on this thread, which
+   * for a collector making several requests is not necessarily the one that
+   * mattered, and a collector that calls http_request() itself records
+   * nothing here — then the field is absent, never guessed. */
+  long fst = feed_last_json_status();
+  if (fst != FEED_ST_UNKNOWN) {
+    char fdesc[96];
+    int maint = 0;
+    feed_status_describe(fst, fdesc, sizeof fdesc);
+    cJSON_AddStringToObject(p, "last_fetch", fdesc);
+    if (fst > 0) cJSON_AddNumberToObject(p, "last_fetch_http_status", (double)fst);
+    cJSON_AddStringToObject(p, "last_fetch_scope",
+      "the last fetch this run made through the shared fetch helpers — one "
+      "request, not a summary of the run");
+    const char *fb = feed_last_failed_body();
+    if (fb && jo_title_says_maintenance(fb)) maint = 1;
+    else if (fb && (fst < 200 || fst >= 300) && jo_body_says_maintenance(fb)) maint = 2;
+    if (maint) {
+      cJSON_AddBoolToObject(p, "maintenance", 1);
+      cJSON_AddStringToObject(p, "maintenance_basis",
+        maint == 1 ? "the refused body's own <title> says the site is in maintenance"
+                   : "the refused body (an HTML page with no such title) states the service is in maintenance");
+      cJSON_AddStringToObject(p, "maintenance_remedy",
+        "WAIT AND RE-READ THE ROW: do not re-point the URL, add a gap or "
+        "change the agent on this reading. A window can be a start date with "
+        "no end; the publisher's parent site answering is the check");
     }
   }
   cJSON_AddStringToObject(p, "run_status_reason", why ? why : "");
@@ -738,10 +791,11 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
     "NOTHING was stored for this run. This record exists so that a refused "
     "fetch cannot be mistaken for a source that ran and found nothing — the "
     "two are identical in the data without it. It is filed by the SCHEDULER, "
-    "for a collector that files no disclosure of its own, so it carries no "
-    "HTTP status: this collector never reported one, and naming a status "
-    "nobody measured would make this notice the fabrication it exists to "
-    "prevent.");
+    "for a collector that files no disclosure of its own. It names an HTTP "
+    "status ONLY in `last_fetch`, and only when the collector fetched through "
+    "the shared helpers that record one; where that field is absent no status "
+    "was measured, and naming one would make this notice the fabrication it "
+    "exists to prevent.");
   cJSON_AddStringToObject(p, "remedy",
     hosts == 0
       ? "no request was attempted, so this is not an upstream problem: run the "
@@ -757,7 +811,11 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
         "should return 0, and returning non-zero is what put this record here"
       : "run the source directly (`--run <id>`) and read its stderr for the "
         "status the collector saw. Then: a 401/403 wants a credential or the "
-        "per-host agent table in core/host_agents.def; a 429 wants a per-host "
+        "per-host agent table in core/host_agents.def — but read that row's "
+        "BODY before spending requests on the ladder, because over 40 "
+        "Cloudflare-challenge hosts not one of the four rungs recovered "
+        "anything (docs/refused-403-sample-2026-11-11.tsv), and 299 of 738 "
+        "refused rows simply answered on a re-read; a 429 wants a per-host "
         "gap in core/hostgate.c, measured rather than guessed; a transport "
         "error may be OURS rather than the upstream's — in a container behind "
         "an egress proxy a peer reset can be the tunnel closing, so check "
@@ -800,6 +858,42 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
                          "failure — read the body, not the status"
                        : outcome,
           rc, hosts_ok, hosts, bytes);
+}
+
+/* The disclosure for a run made OUTSIDE the worker pool (core/osint_dispatch.c,
+ * the entity-pivot path), with the transport evidence read off its own client.
+ * Same two triggers as the scheduled path below: the health verdict is not
+ * "ok", or the collector returned non-zero — and either way only when the run
+ * left nothing behind. */
+void sched_disclose_if_silent(intel_sink *sink, const source_def *d,
+                              const char *entity, int rc, long n_emit,
+                              long n_notices, http_client *http) {
+  if (!sink || !d || n_emit != 0 || n_notices != 0) return;
+  int hosts = http ? http_client_host_count(http) : 0, hosts_ok = 0;
+  char hosts_failed[256]; hosts_failed[0] = '\0';
+  for (int i = 0; i < hosts; i++) {
+    int ok = 0;
+    const char *h = http_client_host_at(http, i, NULL, &ok);
+    if (h && ok) { hosts_ok++; continue; }
+    if (!h) continue;
+    size_t have = strlen(hosts_failed), need = strlen(h) + (have ? 2 : 0);
+    if (have + need < sizeof hosts_failed - 1) {
+      if (have) strcat(hosts_failed, ", ");
+      strcat(hosts_failed, h);
+    }
+  }
+  const char *why = NULL;
+  const char *st = run_status(rc, n_emit, hosts, hosts_ok, &why);
+  if (strcmp(st, "ok") != 0 || rc < 0)
+    sched_disclose_fetch_failure(sink, d, entity, rc, hosts, hosts_ok,
+                                 hosts_failed,
+                                 http ? http_client_bytes_in(http) : 0,
+                                 http ? http_client_request_count(http) : 0, why);
+}
+
+size_t sched_body_ceiling_for(db_handle *db, const char *source_id) {
+  if (!db || !source_id) return 0;
+  return (size_t)source_settings_int(db, source_id, SRCSET_BODY_CEILING, 0);
 }
 
 int scheduler_run_source(db_handle *db, const source_def *d,
@@ -863,7 +957,11 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * never do, so the setting was a no-op for them. Restored on return — a
    * worker thread outlives the run, and a leaked ceiling would widen the next
    * source's fetch. An explicit $JO_HTTP_MAX_BODY still clamps it. */
-  size_t prev_ceiling = http_body_ceiling_set(ctx.body_ceiling);
+  size_t prev_ceiling = http_run_body_ceiling_set(ctx.body_ceiling);
+  /* What the collector's last feedlib fetch met is read back by
+   * sched_disclose_fetch_failure; clear it so a status from the PREVIOUS run
+   * on this worker thread cannot be attributed to this one. */
+  feed_last_json_status_reset();
   int rc = d->run(&ctx, &sink);
   /* Everything still waiting in the batch is written NOW, before anything
    * below reads a count. A row a batch could not store was answered 0 at
@@ -874,7 +972,7 @@ int scheduler_run_source(db_handle *db, const source_def *d,
     long bf = intel_sink_failed(&inner);
     if (bf > 0) { cs.failed += bf; cs.n = cs.n > bf ? cs.n - bf : 0; }
   }
-  http_body_ceiling_set(prev_ceiling);
+  http_run_body_ceiling_set(prev_ceiling);
   hostgate_set_cancel(NULL);
   content_change_scope_end();
   evidence_scope_end();
@@ -1620,10 +1718,24 @@ void scheduler_loop(db_handle *db) {
    * was the only variable: 1 worker → 5 runs (a single 55.8 s `5g-coverage`
    * consumed the whole window and the fleet never got past "a"); 8 → 63 runs;
    * 16 → 97 runs. The work is network-bound, not CPU-bound, so the ceiling is
-   * upstream politeness (hostgate), not cores. The default and the 2026-11-16
-   * measurement behind it are in the comment dated 2026-11-16 above. 1 = the old serial
-   * behaviour. */
-  int workers = (int)env_long("JO_SCHED_WORKERS", 24, 1, 128);
+   * upstream politeness (hostgate) and sqlite write contention, not cores.
+   * 1 = the old serial behaviour.
+   *
+   * 40 since 2026-11-16 (the owner's decision, "Fixed default of 40"); main
+   * shipped 24 on its own measurement of the same week (the comment dated
+   * 2026-11-16 above) and the merge keeps the owner's number with main's
+   * ceiling of 128. The fleet, not a guess, sets it: the scheduled rows make
+   * ~529,000 runs a day under the 6 h policy, and at the measured 6.2 s mean
+   * run that is ~38 workers kept busy — at 8 a lap took ~18-24 h, so "every
+   * six hours" was not what ran. The old ceiling of 32 SILENTLY clamped a
+   * request for 40 to 32 (heartbeat busy=32/32), the knob's value not being
+   * what ran. Write contention was measured before the change, 240 s per
+   * setting against one database: 8 → 250 runs (median 1.8 s), 32 → 483
+   * (3.8 s), 40 → 479 (5.2 s); no EMIT-FAILED and no "database is locked" at
+   * any of them. The plateau between 32 and 40 was the measuring container's
+   * egress, not SQLite, so on a deployment the ceiling is its network: read
+   * the heartbeat's deferred=N there before raising this further. */
+  int workers = (int)env_long("JO_SCHED_WORKERS", 40, 1, 128);
   /* The pods are few, mostly short, and must never wait on the fleet. Two, so
    * one long LLM-bound pod (repair, enrichment) cannot hold the WAL
    * checkpoint or retention behind it. */

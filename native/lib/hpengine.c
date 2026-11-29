@@ -7,6 +7,7 @@
 #include "hpengine.h"
 #include "jsonlist.h"      /* jsonlist_next_page: page_walk rows page as VJSON did */
 #include "pagewalk.h"      /* jo_page_max: the tree's one page ceiling */
+#include "feedlib.h"       /* feed_status_body_is_declared_empty, FEED_ST_* — shared with the walkers */
 #include "../core/url_override.h"
 #include "csv.h"
 #include "xlsx.h"
@@ -1266,6 +1267,15 @@ typedef struct {
   int   deep_done, deep_failed, deep_pending;
   int   deep_by_time;       /* the clock, not the count, stopped the hops    */
   double deep_deadline;
+  /* Detail URLs already fetched successfully this run → the fields that hop
+   * merged. Many list records can point at ONE detail record (every DHS data
+   * point names its indicator; 17,451 Ethiopian values share a few hundred
+   * indicator definitions), and the hop used to re-fetch it per record —
+   * spending the run's whole budget on duplicates and stamping the rest
+   * _detail_pending. A cache hit merges the same bytes the fetch would have
+   * and spends no budget. Bounded by HP_DETAIL_CACHE_MAX entries. */
+  cJSON *dcache;
+  int    dcache_n, dcache_hits;
   char *next_url;      /* next-page URL from the response, when declared  */
   /* HTML mode: the href dedupe set spans the WHOLE walk, not one page. Per
    * page it could not tell "page 2 is new content" from "the site ignored our
@@ -1379,6 +1389,23 @@ typedef struct {
    * rate. Naming it keeps a reader from spending the afternoon on the wrong
    * two remedies. */
   int   unreadable_botwall;
+  /* A body whose own `<title>` says the SITE IS IN MAINTENANCE. Third remedy,
+   * third flag, and this one is "wait and re-read" rather than any change to
+   * the row — which is why it must not be folded into either of the two above.
+   * Measured on www.finmac.or.jp: one 7,249-byte page served to `/news/` and
+   * `/tokei-siryo/index_03/` at 200 and to an impossible path at 404, all three
+   * byte-identical. See hp_title_says_maintenance for why the test reads the
+   * title and not the body. */
+  int   unreadable_maintenance;
+  /* Cloudflare's `error code: 1005`, an ASN-level block. Named apart from the
+   * bot wall because it is the one refusal here with no remedy: see
+   * hp_body_refusal. */
+  int   unreadable_ipblock;
+  /* The wall is specifically a JavaScript CHALLENGE (hp_body_is_challenge):
+   * no User-Agent reaches it, so its remedy is the opposite of an Imperva-style
+   * agent wall's. Set beside unreadable_botwall, never instead of it. */
+  int   unreadable_challenge;
+  int   refusal_wants_key;    /* a 401/403/429 body that names a credential  */
 
   /* Repeat guard on the RECORDS of a paged JSON walk (see hp_run_json).
    * Hashing the whole body could not see an ignored cursor when the envelope
@@ -1566,6 +1593,44 @@ static int hp_html_kv(const char *html, cJSON *flat) {
  * "detail.". Never silent: a missing id, a failed fetch or an un-reached record
  * is stamped on the record (`_detail_error`, `_detail_pending`) so an absent
  * detail block is distinguishable from a detail block that came back empty. */
+#define HP_DETAIL_CACHE_MAX 4096
+
+/* The detail URL this record's hop would fetch, or NULL (no key on the record,
+ * or a key that is not a scalar). Shared by the cache lookup and the hop. */
+static char *hp_detail_url_for(hp_run_state *st, const cJSON *flat) {
+  const hp_source *s = st->s;
+  if (!s->detail_url || !s->detail_key) return NULL;
+  const cJSON *idv = hp_flat_get(flat, s->detail_key);
+  if (!idv) return NULL;
+  char idbuf[256];
+  if (cJSON_IsString(idv)) snprintf(idbuf, sizeof idbuf, "%s", idv->valuestring);
+  else if (cJSON_IsNumber(idv)) snprintf(idbuf, sizeof idbuf, "%.0f", idv->valuedouble);
+  else return NULL;
+  if (!idbuf[0]) return NULL;
+  int whole = !strncmp(s->detail_url, "{v}", 3) &&
+              (!strncmp(idbuf, "https://", 8) || !strncmp(idbuf, "http://", 7));
+  char *enc = whole ? NULL : hp_urlenc(idbuf);
+  char *url = hp_expand(s->detail_url, st->vars, "v", enc ? enc : idbuf);
+  free(enc);
+  return url;
+}
+
+/* Merge a cached hop into `flat`. Returns 1 on a hit. */
+static int hp_detail_from_cache(hp_run_state *st, cJSON *flat) {
+  if (!st->dcache) return 0;
+  char *url = hp_detail_url_for(st, flat);
+  if (!url) return 0;
+  const cJSON *hit = cJSON_GetObjectItemCaseSensitive(st->dcache, url);
+  free(url);
+  if (!cJSON_IsObject(hit)) return 0;
+  const cJSON *f;
+  cJSON_ArrayForEach(f, hit)
+    if (!cJSON_GetObjectItemCaseSensitive(flat, f->string))
+      cJSON_AddItemToObject(flat, f->string, cJSON_Duplicate(f, 1));
+  st->dcache_hits++;
+  return 1;
+}
+
 static void hp_deepen(hp_run_state *st, cJSON *flat) {
   const hp_source *s = st->s;
   if (!s->detail_url || !s->detail_key) return;
@@ -1580,6 +1645,9 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
   else if (cJSON_IsNumber(idv)) snprintf(idbuf, sizeof idbuf, "%.0f", idv->valuedouble);
   else return;
   if (!idbuf[0]) return;
+  /* The keys `flat` held before the hop, so a success can cache exactly what
+   * the hop merged and nothing of the list record. */
+  int before = cJSON_GetArraySize(flat);
 
   /* A template that IS the value ("{v}") hands over a whole URL — GBFS's
    * systems.csv publishes each system's Auto-Discovery URL and the hop is
@@ -1588,6 +1656,35 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
   int whole = !strncmp(s->detail_url, "{v}", 3) &&
               (!strncmp(idbuf, "https://", 8) || !strncmp(idbuf, "http://", 7));
   char *enc = whole ? NULL : hp_urlenc(idbuf);
+  /* A value that is a site-relative PATH ("/cma-cases/some-case" — GOV.UK's
+   * search hands back each hit's `link` that way and its content API is
+   * /api/content<that path>) keeps its slashes. Encoded whole it became
+   * "content%2Fcma-cases%2F…", which is a different resource and a 404 on
+   * every hop: eight uk-govuk-search-* rows, measured 2026-11-16. Each
+   * SEGMENT is still encoded, so nothing but `/` passes through. */
+  if (enc && idbuf[0] == '/') {
+    size_t n = strlen(idbuf);
+    char *penc = malloc(n * 3 + 1);
+    if (penc) {
+      size_t j = 0;
+      const char *seg = idbuf;
+      while (*seg) {
+        const char *sl = strchr(seg, '/');
+        size_t sn = sl ? (size_t)(sl - seg) : strlen(seg);
+        char one[256];
+        if (sn >= sizeof one) sn = sizeof one - 1;
+        memcpy(one, seg, sn); one[sn] = 0;
+        char *e1 = hp_urlenc(one);
+        if (e1) { size_t el = strlen(e1); memcpy(penc + j, e1, el); j += el; free(e1); }
+        if (!sl) break;
+        penc[j++] = '/';
+        seg = sl + 1;
+      }
+      penc[j] = 0;
+      free(enc);
+      enc = penc;
+    }
+  }
   char *url = hp_expand(s->detail_url, st->vars, "v", enc ? enc : idbuf);
   free(enc);
   if (!url) return;
@@ -1627,12 +1724,33 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
     cJSON *doc = s->detail_html_kv ? NULL
                                    : jo_json_parse(djp ? djp : dutf8 ? dutf8 : hr.body);
     int kv = s->detail_html_kv ? hp_html_kv(dutf8 ? dutf8 : hr.body, flat) : 0;
+    const int parsed = (doc != NULL);
     free(djp);
     free(dutf8);
     if (doc) {
       cJSON *node = s->detail_path ? hp_path(doc, s->detail_path) : doc;
       if (node) hp_flatten(node, "detail", flat, 1);
       cJSON_Delete(doc);
+    }
+    if (parsed || (s->detail_html_kv && kv > 0)) {
+      /* Cache what this hop merged (the members appended after `before`). */
+      if (st->dcache_n < HP_DETAIL_CACHE_MAX) {
+        if (!st->dcache) st->dcache = cJSON_CreateObject();
+        cJSON *entry = st->dcache ? cJSON_CreateObject() : NULL;
+        if (entry) {
+          int i = 0; const cJSON *f;
+          cJSON_ArrayForEach(f, flat) {
+            if (i++ >= before && f->string)
+              cJSON_AddItemToObject(entry, f->string, cJSON_Duplicate(f, 1));
+          }
+          cJSON_AddStringToObject(entry, "detail_url", url);
+          cJSON_AddItemToObject(st->dcache, url, entry);
+          st->dcache_n++;
+        }
+      }
+    }
+    if (parsed) {
+      /* merged above */
     } else if (s->detail_html_kv) {
       if (kv == 0) {
         st->deep_failed++;
@@ -2011,6 +2129,26 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * caller has already added this slot to `available` and the difference read
    * as a one-record shortfall that never happened. */
   if (cJSON_GetArraySize(flat) == 0) { st->empty++; return; }
+  /* require_keys: a placeholder row the upstream serves while a period is
+   * unpublished carries none of a record's identifying fields. */
+  if (s->require_keys && *s->require_keys) {
+    char tok[128];
+    const char *p = s->require_keys;
+    while (*p) {
+      size_t n = strcspn(p, "+");
+      if (n > 0 && n < sizeof tok) {
+        memcpy(tok, p, n); tok[n] = 0;
+        const cJSON *v = hp_flat_get(flat, tok);
+        if (!v || cJSON_IsNull(v) ||
+            (cJSON_IsString(v) && (!v->valuestring || !v->valuestring[0]))) {
+          st->empty++;
+          return;
+        }
+      }
+      p += n;
+      if (*p == '+') p++;
+    }
+  }
   hp_stamp_date(s, st->vars, flat);
 
   if (s->filter_query && st->vars->raw) {
@@ -2022,7 +2160,26 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
      * in with `available` overstated what the endpoint offered for this query. */
     if (!hit) { st->filtered++; return; }
   }
-  if (hp_detail_admit(st)) hp_deepen(st, flat);
+  /* THE RECORD'S IDENTITY IS TAKEN HERE, BEFORE THE DETAIL HOP, exactly as
+   * hp_collision_map() takes it (same keys, fallbacks, buffer sizes, modes).
+   * It used to be derived after the merge, so on a row with no id in its list
+   * record a fallback could resolve to a `detail.*` field (hp_flat_get's
+   * last-segment match: `id` finds `detail.id`, a title finds detail.Label):
+   * the uid then depended on whether THIS run's hop budget reached the record
+   * — a deepened run and a pending run stored the same record twice — and the
+   * guard, keyed on the list record, never saw the key the emitter used, so
+   * two DHS indicators sharing a detail label collapsed unguarded (measured
+   * 2026-11-08). The hop still enriches the record and its DISPLAY title. */
+  char idk_t[HP_PICK_TEXT_CAP], idk_r[64], idk_last[64], idkey[HP_PICK_TEXT_CAP];
+  {
+    const char *it_ = hp_pick_s(flat, s->title_keys, TITLE_FALLBACK, idk_t, sizeof idk_t, HP_PICK_DISPLAY);
+    const char *ir_ = hp_pick_s(flat, s->id_keys,    ID_FALLBACK,    idk_r, sizeof idk_r, HP_PICK_IDENT);
+    if (!it_ && !ir_) ir_ = hp_first_scalar(flat, idk_last, sizeof idk_last);
+    snprintf(idkey, sizeof idkey, "%s", ir_ ? ir_ : it_ ? it_ : "");
+  }
+
+  if (hp_detail_from_cache(st, flat)) { /* merged from this run's earlier hop */ }
+  else if (hp_detail_admit(st)) hp_deepen(st, flat);
   else if (s->detail_url)
     /* The row has a second hop but this record was past the per-run detail
      * budget. Say so — an un-fetched detail is not an absent detail — and
@@ -2113,7 +2270,7 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    *     suffix — see the note there on why the precision, and the choice of a
    *     content hash, matter. */
   char keybuf[320];
-  const char *kpart = rkey ? rkey : title;
+  const char *kpart = idkey[0] ? idkey : rkey ? rkey : title;
   char khash[17];
   if (strlen(kpart) > 120) { hp_fnv_hex(kpart, khash); kpart = khash; }
 
@@ -2322,33 +2479,264 @@ static char *hp_jsonp_inner(const char *body) {
   return out;
 }
 
+/* THE WALL VOCABULARY, one phrase list per shape, each in its own function
+ * because TWO readers parse them: hp_body_refusal_at below, and the probe
+ * tools, which read these very lists out of this file (tools/jo_http.py,
+ * `_c_markers`) so the probe and the engine cannot disagree about what a wall
+ * says. Keep each phrase a `jo_strcasestr(body, "...")` call on its own.
+ *
+ * Only words a vendor puts in the page it serves INSTEAD of the data. Not
+ * "limit" (a legitimate parameter name, in half the URLs in this tree) and not
+ * "access denied" (a phrase permit decisions and FOI logs really carry). */
+static int hp_body_is_ratelimit(const char *body) {
+  return body && (jo_strcasestr(body, "rate limit") ||
+                  jo_strcasestr(body, "rate-limit") ||
+                  jo_strcasestr(body, "too many requests"));
+}
+
+static int hp_body_is_botwall(const char *body) {
+  return body && (jo_strcasestr(body, "Pardon Our Interruption") ||
+                  /* What Cloudflare serves TODAY (measured 2026-11-03 on two
+                   * UK parish-council feeds); the two spellings below it are
+                   * its older interstitial. */
+                  jo_strcasestr(body, "Just a moment") ||
+                  jo_strcasestr(body, "Checking your browser") ||
+                  jo_strcasestr(body, "Attention Required") ||
+                  jo_strcasestr(body, "cf-browser-verification") ||
+                  /* Imperva's block page, measured 2026-11-07 on
+                   * wl-api.mf.gov.pl. Keyed on the incident TEXT, not on the
+                   * `_Incapsula_Resource` script, which harp.lg.jp also
+                   * serves on an ordinary 404 page. */
+                  jo_strcasestr(body, "Incapsula incident ID") ||
+                  jo_strcasestr(body, "captcha"));
+}
+
+/* A refusal whose body says a CREDENTIAL lifts it. OpenAlex answers 429 with
+ * "no API key … free daily budget shared by everyone on your network's IP":
+ * a hostgate gap cannot help a budget measured in a day, a key does. */
+static int hp_body_wants_key(const char *body) {
+  return body && (jo_strcasestr(body, "api key") || jo_strcasestr(body, "api_key") ||
+                  jo_strcasestr(body, "apikey") || jo_strcasestr(body, "access token"));
+}
+
+/* A CHALLENGE specifically: the vendor wants JavaScript EXECUTED, so no agent
+ * reaches it and the agent ladder is the wrong advice. That is a narrower
+ * claim than "a wall", and it had to be, because the obvious marker is a FALSE
+ * POSITIVE on exactly the hosts the ladder does fix.
+ *
+ * Measured 2026-11-05, two groups: 50 hosts that refused all five agents in
+ * the ladder, against the 6 an agent recovered over two readings each.
+ *
+ *     marker                        refused-all   agent-fixable
+ *     cf_chl_opt                       45/50          0/6     <- discriminates
+ *     cdn-cgi/challenge-platform       46/50          1/6     <- does NOT
+ *     cf-browser-verification           0/50          0/6
+ *
+ * Cloudflare injects the `challenge-platform` script into ORDINARY error
+ * pages too: www.salemcountynj.gov serves a plain 1,901-byte "403 Forbidden"
+ * carrying that tag, and the agent minus the word "collector" fetches its feed
+ * 200 twice over. Keying on it would have told the reader not to try the one
+ * thing that works. `cf_chl_opt` is the challenge's own options variable and
+ * appeared in none of the six. The old `cf-browser-verification` is kept for
+ * Cloudflare's previous generation, measured at 0/50 today. */
+static int hp_body_is_challenge(const char *body) {
+  return body && (jo_strcasestr(body, "cf_chl_opt") ||
+                  jo_strcasestr(body, "cf-browser-verification"));
+}
+
+
+/* ── a 200 whose body is a REFUSAL rather than the data ───────────────────
+ *
+ * Two shapes, named apart because their remedies are opposite: a rate limiter
+ * (a per-host gap in core/hostgate.c, budget measured first) and a bot wall
+ * (an agent in core/host_agents.def; pacing cannot reach a wall that refuses
+ * an automated client at any rate). Both are set from the words the page
+ * carries INSTEAD of the data, never from the status, which says 200.
+ *
+ * THIS LIVED INSIDE hp_run_json AND NOWHERE ELSE, which is this tree's
+ * recurring defect rather than a new one. rule 1 records the bot-wall shape as
+ * fixed on 2026-10-20 and the rate-limit shape on 2026-10-06; both fixes went
+ * into ONE of the five mode drivers. An HP_XML row handed a challenge page
+ * found no records, filed at most an `array-path-missing` notice whose remedy
+ * says RE-POINT THE PATH, and returned 0 — the third reader sent hunting a
+ * move that never happened, which is the exact mistake those two notes exist
+ * to prevent. Measured 2026-11-03 on the 2026-10-25 sweep's largest remaining
+ * family: 15 UK parish-council `/feed` rows, all HP_XML, whose bodies were
+ * byte-identical at 33,245 bytes across 15 unrelated domains.
+ *
+ * `Just a moment` is in the list because that is what Cloudflare serves TODAY
+ * — measured the same day on bosham-pc.gov.uk and branstonparishcouncil.gov.uk,
+ * both `<title>Just a moment...</title>` — while the two spellings this list
+ * already had (`Checking your browser`, `cf-browser-verification`) are its
+ * older interstitial. So a JSON row behind current Cloudflare was getting the
+ * wrong remedy too. A wall's wording is a dated reading, like everything else
+ * in this file.
+ *
+ * The narrowness is the whole reason the test is trustworthy and must not be
+ * widened: each phrase is a vendor's own interstitial, not something a data
+ * body carries. NOT "access denied" (permit decisions and FOI logs are full of
+ * it) and NOT a bare "limit" (a legitimate parameter name, in half the URLs in
+ * this tree).
+ *
+ * A FOURTH SHAPE, AND IT IS THE ONLY ONE THAT READS ITS PHRASE OUT OF THE
+ * `<title>` RATHER THAN THE WHOLE BODY (2026-11-07). A SITE IN MAINTENANCE
+ * MODE SERVES ONE PAGE TO EVERY PATH. Measured on `www.finmac.or.jp`, the
+ * securities-ADR centre: `/news/` answers HTTP **200**,
+ * `/tokei-siryo/index_03/` answers **200**, and a path that cannot exist
+ * answers **404** — and all three bodies are the same 7,249 bytes, md5
+ * d5b3d549, `<title>メンテナンス中｜FINMAC</title>`. So the two registered rows
+ * on those paths read `rc=0 records=0` with no notice, and the identical byte
+ * count was the only hint that it was one host-level cause rather than two row
+ * bugs. The 404 control is what makes it certain: a real 404 serves the same
+ * page, so nothing about the status distinguishes a live path from a dead one
+ * while the site is down. rule 1 has met this before without naming it —
+ * `il-knesset-dates` returning "131,618 bytes of the OData service's HTML
+ * maintenance page" — and there it was only caught because the row returned
+ * non-zero.
+ *
+ * THE REMEDY IS THE OPPOSITE OF EVERY OTHER SHAPE HERE: not a gap, not an
+ * agent, not a re-point. It is to WAIT and read the row again, which is why
+ * naming it matters — a reader told "the endpoint may have moved" re-points a
+ * row whose publisher is back the next morning, and that is a validated row
+ * made unvalidated.
+ *
+ * WHY THE TITLE AND NOT THE BODY. "Maintenance" is ordinary data in this tree:
+ * road maintenance, aircraft maintenance, maintenance of a register. A
+ * substring test over the whole body would read a works register as a refusal,
+ * which is the mistake 45b already blocks for "access denied". A page whose
+ * TITLE says it is under maintenance is making the statement ABOUT ITSELF,
+ * which is exactly the "the body's own words" principle this comment opens
+ * with, sharpened to the one element that is never data. `hptest` 59-59e, with
+ * 59c the control that matters: a body carrying the word in its data and a
+ * data-shaped title stays silent. */
+/* One definition, in lib/jocore.h: the second sighting was a bespoke
+ * collector, which no engine-only test can reach (rule 4c). */
+#define hp_title_says_maintenance(b) jo_title_says_maintenance(b)
+
+/* THE ONE WORD TEST, and it takes the STATUS because one of its five shapes
+ * may only be looked for once the status has already failed. Every mode driver
+ * reaches this with a body the engine chose to parse, so they go through the
+ * `hp_body_refusal` macro below and pass 200; the refusing-status arm in
+ * hp_run passes what the server said. See jo_body_says_maintenance for why
+ * that distinction is the whole safety argument for reading the body there. */
+static void hp_body_refusal_at(hp_run_state *st, const char *body,
+                               long status) {
+  if (!body) return;
+  if (hp_body_is_ratelimit(body))
+    st->unreadable_ratelimit = 1;
+  /* A CHALLENGE is a bot wall whose remedy is NOT the agent ladder: see
+   * hp_body_is_challenge for the marker and the measurement behind it. */
+  else if (hp_body_is_challenge(body)) {
+    st->unreadable_botwall = 1; st->unreadable_challenge = 1;
+  }
+  else if (hp_body_is_botwall(body))
+    st->unreadable_botwall = 1;
+  else if (hp_title_says_maintenance(body))
+    st->unreadable_maintenance = 1;
+  /* The SAME finding by its second route: a maintenance notice with no
+   * <title> at all, read only because the caller already has a refusing
+   * status. jo_body_says_maintenance's comment carries the measurement (164
+   * `*.repo.nii.ac.jp` rows, one 690-byte 503) and the argument for why the
+   * body may be read here when it may not on a 200. The value is 2 rather
+   * than 1 so every notice below can say which route found it: a record that
+   * claimed "the page's own <title> says" of a body with no title would be
+   * this disclosure inventing its own evidence. */
+  else if (status >= 400 && jo_body_says_maintenance(body))
+    st->unreadable_maintenance = 2;
+  /* A FIFTH shape, and it is the one case here with NO remedy at all, which is
+   * why it is named apart from the bot wall it otherwise resembles.
+   * Cloudflare's `error code: 1005` is an ASN block — the whole datacenter
+   * range is refused before any request detail is looked at — so neither an
+   * agent nor a gap nor a browser profile reaches it. The tree has met it
+   * before: collectors/sources/cam_webcamtaxi.c records webcamtaxi.com
+   * answering "error 1005, a hard IP block, NOT a JS challenge" to cloud
+   * hosts. Measured again 2026-11-11 on machi.to: HTTP 403 with a
+   * SEVENTEEN-BYTE body, `error code: 1005`, under all four agent rungs.
+   * Telling it apart from a challenge matters because the challenge's remedy
+   * is an agent to try and this one's is "record it as unmeasurable". */
+  else if (jo_strcasestr(body, "error code: 1005") ||
+           jo_strcasestr(body, "error 1005"))
+    st->unreadable_ipblock = 1;
+}
+
+/* A body the engine chose to parse: the five mode drivers' case. */
+#define hp_body_refusal(st, body) hp_body_refusal_at((st), (body), 200)
+
+/* Is this body an HTML DOCUMENT? For every mode whose data is not HTML — JSON,
+ * XML, CSV, NDJSON — a body that is one is a redirect to a notice, a wall, or
+ * an endpoint that has stopped serving data, and never an empty result set.
+ * lib/rss_atom.c makes the same argument for the RSS collectors ("a 2xx body
+ * that is not a feed AT ALL is not an empty feed either"); this is that rule
+ * reaching the engine's own mode drivers. It is only ever consulted when the
+ * parse found NO records, so it cannot change a run that emitted anything.
+ *
+ * TWO conditions, and the second one is here because the first version of this
+ * failed its own control (hptest 58f): a body is an HTML document when it
+ * BEGINS with markup — not merely when it contains some. `ward,method` /
+ * `Ogaki,"<html>bicycle</html>"` is a CSV, and a register of web pages is an
+ * ordinary thing to publish; reading it as a refusal would discard real
+ * records, which is worse than the silence this test exists to end. A CSV
+ * never opens with `<`, a JSON body never does, and an XML document opens with
+ * `<?xml` or its root element and carries no html doctype.
+ *
+ * Only the LEADING bytes are read for the second condition, which is a
+ * correctness choice before it is a cost one — a document says what it is in
+ * its first bytes — and a cost one too, since this runs per page and these
+ * bodies reach 111 MB. 2 KB is generous for a doctype, an XML declaration and
+ * a comment ahead of the root element. */
+/* ONE stderr phrase for "this body was not readable in the row's mode", shared
+ * by every driver below, because two tools read these lines to corroborate a
+ * verdict (`audit_registry_emit.py`'s FETCH_FAILED and `audit_batch_emit.py`'s
+ * UNPARSEABLE) and four wordings would mean four patterns in each of them —
+ * the drift this whole change is about, moved one layer out into the gates.
+ * Measured: the first version of these sites printed a phrase per mode and
+ * `audit_registry_emit.py` filed 25 of 89 correctly-disclosing rows as
+ * SINK_MISMATCH, "a collector emitting under another id, or a bug".
+ *
+ * hp_run_json keeps its own historical `non-JSON body`, which both tools
+ * already match and which appears in this tree's written record; adding a
+ * second phrase there would be churn without a reader. */
+static void hp_unreadable_log(hp_run_state *st, const char *detail) {
+  fprintf(stderr, "[hp:%s] unreadable body: %s%s\n", st->s->id, detail,
+          st->unreadable_ratelimit   ? " — it is a RATE-LIMIT page served as 200"
+        : st->unreadable_botwall     ? " — it is a BOT-WALL page served as 200"
+        : st->unreadable_maintenance == 2
+                                     ? " — the body says the SITE IS IN MAINTENANCE; wait and re-read the row rather than re-pointing it"
+        : st->unreadable_maintenance ? " — the page's own <title> says the "
+                                       "SITE IS IN MAINTENANCE; wait and re-read the row rather than re-pointing it"
+        : st->unreadable_ipblock     ? " — it is Cloudflare 1005, an ASN block: "
+                                       "no agent or gap reaches it"
+                                     : "");
+}
+
+/* One definition, in lib/jocore.h, for the reason the maintenance tests live
+ * there: three phrase tests depend on knowing what kind of body they read, and
+ * the newest of them is consulted by a bespoke collector's path too. */
+#define hp_body_is_html(b) jo_body_is_html(b)
+
 static int hp_run_json(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
+  /* Every leading UTF-8 BOM, not one: cJSON skips a single BOM itself, and a
+   * WordPress install whose theme and a plugin each emit one serves TWO —
+   * JO41_WP_CORP_4012 answered 100 posts behind `EF BB BF EF BB BF` and the
+   * row read "non-JSON body" every run (measured 2026-11-08). */
+  while (body && (unsigned char)body[0] == 0xEF && (unsigned char)body[1] == 0xBB &&
+         (unsigned char)body[2] == 0xBF) {
+    body += 3;
+    while (*body == ' ' || *body == '\t' || *body == '\r' || *body == '\n') body++;
+  }
   char *jsonp = hp_jsonp_inner(body);                  /* see hp_jsonp_inner */
   cJSON *doc = jo_json_parse(jsonp ? jsonp : body);
   free(jsonp);
   if (!doc) {
-    /* A 200 that is really a refusal. Only the words a rate limiter puts in a
-     * page it serves INSTEAD of the data — not "limit", which is a legitimate
-     * parameter name and appears in half the URLs in this tree. */
-    if (jo_strcasestr(body, "rate limit") || jo_strcasestr(body, "rate-limit") ||
-        jo_strcasestr(body, "too many requests"))
-      st->unreadable_ratelimit = 1;
-    /* And a 200 that is really a BOT WALL. Same rule as above: only the words
-     * the wall puts in the page it serves INSTEAD of the data, and each of
-     * these is a vendor's own interstitial title rather than anything a data
-     * body would carry. Not "access denied", which is a phrase real records
-     * (permit decisions, FOI logs) do carry. */
-    else if (jo_strcasestr(body, "Pardon Our Interruption") ||
-             jo_strcasestr(body, "Checking your browser") ||
-             jo_strcasestr(body, "Attention Required") ||
-             jo_strcasestr(body, "cf-browser-verification") ||
-             jo_strcasestr(body, "captcha"))
-      st->unreadable_botwall = 1;
+    /* A 200 that is really a refusal — the shared test, see hp_body_refusal. */
+    hp_body_refusal(st, body);
     fprintf(stderr, "[hp:%s] non-JSON body%s\n", s->id,
-            st->unreadable_ratelimit ? " — it is a RATE-LIMIT page served as 200"
-          : st->unreadable_botwall   ? " — it is a BOT-WALL page served as 200"
-                                     : "");
+            st->unreadable_ratelimit   ? " — it is a RATE-LIMIT page served as 200"
+          : st->unreadable_botwall     ? " — it is a BOT-WALL page served as 200"
+          : st->unreadable_maintenance ? " — the page says the SITE IS IN "
+                                         "MAINTENANCE; wait and re-read the row rather than re-pointing it"
+                                       : "");
     st->unreadable = 1;
     return st->emitted;
   }
@@ -2613,7 +3001,12 @@ static int hp_run_json(hp_run_state *st, const char *body) {
   /* The upstream's own count of what exists, read the way jsonlist reads it
    * (first page), so a truncation notice can report the real remainder and a
    * page_walk row stops exactly where its VJSON form stopped. */
-  if (st->declared_total < 0) st->declared_total = jsonlist_declared_total(doc);
+  /* The one declared-total reader (lib/pagewalk.c). Bare root `count` is a
+   * total only when it exceeds this page's records — a page-size `count` read
+   * as the total makes a cut-short walk look complete (audit 2026-11-07). */
+  if (st->declared_total < 0)
+    st->declared_total = jo_declared_total(doc, arr ? (long)arr_n : -1,
+                                           NULL, 0);
   /* `total` is what the walk has FETCHED, not what it emitted: the decision
    * compares it with the upstream's declared total, and a row whose
    * filter_query drops records (or whose sink refuses one) emits fewer than
@@ -2773,7 +3166,22 @@ static int hp_run_csv(hp_run_state *st, const char *body) {
    * quoting is broken parses to a different set of records than the upstream
    * served, and the run reports that smaller number as the whole truth. */
   st->sh_csv_repairs += csv_quote_repairs();
+  /* An HTML page "parses" as CSV — every line becomes one unqueryable cell, so
+   * the parse CANNOT refuse it and the row would report records it does not
+   * have. Judged only for a body that is a DOCUMENT: a CSV whose cells happen
+   * to contain markup is not one, because the test wants `<!doctype html` or
+   * `<html`. An xlsx body reaching here was written by lib/xlsx.c and cannot
+   * be a web page, so it is exempt. Read BEFORE `stripped` is freed, because
+   * `body` may be pointing at it. */
+  int served_html = s->mode != HP_XLSX && hp_body_is_html(body);
+  if (served_html) hp_body_refusal(st, body);
   free(stripped);
+  if (served_html) {
+    hp_unreadable_log(st, "an HTML page, not CSV");
+    st->unreadable = 1;
+    cJSON_Delete(rows);
+    return st->emitted;
+  }
   return hp_emit_rows(st, rows);
 }
 
@@ -3261,7 +3669,7 @@ static int hp_xml_record_tag(const char *body, char *out, size_t cap) {
 /* The upstream's own count of what exists, read out of an XML ENVELOPE.
  *
  * hp_run_json has read a declared total since the truncation notice needed one
- * (jsonlist_declared_total), and the XML path never did — so NO XML row in the
+ * (now jo_declared_total, lib/pagewalk.c), and the XML path never did — so NO XML row in the
  * tree could ever state a real remainder. Japan's KKJ procurement API is the
  * case that found it: it answers `<SearchHits>50530</SearchHits>` beside 100
  * results, which is the upstream saying exactly how much it is holding back.
@@ -3274,7 +3682,7 @@ static long hp_xml_declared_total(const char *body, const char *rec_open) {
   static const char *EL[] = {
     "SearchHits", "TotalCount", "TotalResults", "TotalHits", "SearchCount",
     "RecordCount", "ResultCount", "numberMatched", "totalResults",
-    "totalCount", "numFound", NULL };
+    "totalCount", "numFound", "numberOfRecords", NULL };
   /* The first RECORD element, found the way the record loop below finds it: a
    * tag name is only that name when the next character ends it. KKJ wraps its
    * <SearchResult> records in a <SearchResults> envelope and puts the count
@@ -3290,17 +3698,49 @@ static long hp_xml_declared_total(const char *body, const char *rec_open) {
   }
   size_t limit = first ? (size_t)(first - body) : strlen(body);
   for (int i = 0; EL[i]; i++) {
-    char open[64];
-    int n = snprintf(open, sizeof open, "<%s>", EL[i]);
-    if (n <= 0 || (size_t)n >= sizeof open) continue;
-    const char *p = jo_memmem(body, limit, open, (size_t)n);
+    /* `<name>`, or `<prefix:name>` — SRU writes `<srw:numberOfRecords>` and
+     * `<zs:numberOfRecords>`, and a bare-name search could not reach a
+     * prefixed element at all (audit 2026-11-07). The name must be preceded
+     * by `<` or by `prefix:` after a `<`, and end at `>`. */
+    size_t nl = strlen(EL[i]);
+    for (const char *p = jo_memmem(body, limit, EL[i], nl); p;
+         p = jo_memmem(p + nl, limit - (size_t)(p + nl - body), EL[i], nl)) {
+      if (p == body || (size_t)(p - body) + nl >= limit || p[nl] != '>') continue;
+      const char *q = p - 1;
+      if (*q == ':') {
+        while (q > body && (isalnum((unsigned char)q[-1]) || q[-1] == '_' || q[-1] == '-')) q--;
+        if (q == p - 1 || q == body) continue;
+        q--;
+      }
+      if (*q != '<') continue;
+      char *end = NULL;
+      long v = strtol(p + nl + 1, &end, 10);
+      /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is
+       * not a count, and neither is an empty element. */
+      if (end && end != p + nl + 1 && *end == '<' && v >= 0) return v;
+    }
+  }
+  /* A total carried as an ATTRIBUTE, which no element search sees:
+   *   - WFS 2.0 `numberMatched="N"` on the FeatureCollection root (before the
+   *     first member, so inside `limit`; "unknown" is not a number and is
+   *     skipped). NOT `numberOfFeatures`: in WFS 1.1 that is the count in THIS
+   *     response, a page size — reading it as the total would make a cut-short
+   *     walk look complete.
+   *   - OAI-PMH `<resumptionToken completeListSize="N">`, which the protocol
+   *     puts AFTER the records, so it is searched in the whole body; the
+   *     attribute name is the protocol's own and occurs nowhere else.
+   * 415 hp rows are ListRecords/searchRetrieve requests and every one read
+   * "the upstream declares no total" with the number in the envelope. */
+  static const struct { const char *attr; int whole; } AT[] = {
+    { "numberMatched=\"", 0 }, { "completeListSize=\"", 1 }, { NULL, 0 } };
+  for (int i = 0; AT[i].attr; i++) {
+    size_t al = strlen(AT[i].attr);
+    size_t span = AT[i].whole ? strlen(body) : limit;
+    const char *p = jo_memmem(body, span, AT[i].attr, al);
     if (!p) continue;
-    p += n;
     char *end = NULL;
-    long v = strtol(p, &end, 10);
-    /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is not
-     * a count, and neither is an empty element. */
-    if (end && end != p && *end == '<' && v >= 0) return v;
+    long v = strtol(p + al, &end, 10);
+    if (end && end != p + al && *end == '"' && v >= 0) return v;
   }
   return -1;
 }
@@ -3321,6 +3761,14 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
     const char *dot = strrchr(tag, '.');
     if (dot && dot[1] && !strstr(body, open)) memmove(tag, dot + 1, strlen(dot + 1) + 1);
   } else if (!hp_xml_record_tag(body, tag, sizeof tag)) {
+    /* No repeated element AND the body is an HTML document: this is not an
+     * empty page, it is a page. See hp_body_is_html. */
+    if (hp_body_is_html(body)) {
+      hp_body_refusal(st, body);
+      hp_unreadable_log(st, "an HTML page, not XML");
+      st->unreadable = 1;
+      return st->emitted;
+    }
     fprintf(stderr, "[hp:%s] XML with no repeated element\n", s->id);
     return 0;
   }
@@ -3437,6 +3885,22 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
    * of them is the shape this tree keeps finding, so it is one call. */
   hp_collision_ord_free(st);
   cJSON_Delete(flats);
+  /* A declared record element that is absent from a body which is an HTML
+   * DOCUMENT is not schema drift and must not be reported as it: the remedy
+   * for drift is "re-point the path", and there is no path to re-point when
+   * the endpoint has stopped serving XML. This is checked BEFORE the
+   * path-missing notice because an HTML page repeats <div> and <script>
+   * readily, so the notice below would otherwise fire and name one of them as
+   * "the most repeated element" — a true observation and the wrong diagnosis,
+   * the Archive-It shape one engine over. The 15 UK parish `/feed` rows of the
+   * 2026-10-25 sweep are the measured case; see hp_body_refusal. */
+  if (!found && hp_body_is_html(body)) {
+    hp_body_refusal(st, body);
+    hp_unreadable_log(st, "an HTML page, not XML");
+    st->unreadable = 1;
+    st->page_records = 0;
+    return st->emitted;
+  }
   /* Shape notice (a), XML form: the declared record element is nowhere in a
    * body that DOES repeat some other element. A body with no repeated element
    * at all is an empty page, which is the walk ending normally, not drift. */
@@ -3560,6 +4024,18 @@ static int hp_run_ndjson(hp_run_state *st, const char *body) {
             s->id, st->malformed);
   if (!kept && !st->malformed)
     fprintf(stderr, "[hp:%s] ndjson: no record lines in body\n", s->id);
+
+  /* An HTML page reaches hp_run_json below as `[]`, which PARSES — so the JSON
+   * path's own refusal test can never see it, and the row would report an
+   * honest empty. Every line of the page is counted into `malformed` on the
+   * way, which is true and is not the diagnosis a reader needs. */
+  if (!kept && hp_body_is_html(body)) {
+    hp_body_refusal(st, body);
+    hp_unreadable_log(st, "an HTML page, not NDJSON");
+    st->unreadable = 1;
+    free(buf);
+    return st->emitted;
+  }
 
   int out = hp_run_json(st, buf);
   free(buf);
@@ -4219,6 +4695,19 @@ static int hp_run_html(hp_run_state *st, const char *html) {
   }
   html_label_free(&labels);
   if (max && st->emitted >= max) st->truncated = 1;
+  /* An HTML row's body IS a page, so hp_body_is_html cannot discriminate here
+   * and only the refusal's own WORDS can. A listing that matched no anchor is
+   * ordinarily an honest empty (or the `anchors-unlabelled` case below it), so
+   * `unreadable` is set only when a cause actually fired — a wall or a rate
+   * limiter is named, and a quiet listing stays silent. */
+  if (page_hits == 0) {
+    hp_body_refusal(st, html);
+    if (st->unreadable_ratelimit || st->unreadable_botwall ||
+        st->unreadable_maintenance) {
+      hp_unreadable_log(st, "a listing that matched no anchor");
+      st->unreadable = 1;
+    }
+  }
   /* Same stop signal the JSON path publishes: without it the page walk read
    * page 1 and silently dropped every later page (EU_EUIPO_TRADEMARKS and
    * CA_CIPO_TRADEMARKS both declare page_param with mode = HP_HTML), and
@@ -4615,12 +5104,29 @@ static int hp_header_is_conditional(const char *h) {
  * resource does not exist on this server" — a node that does not run the event
  * service at all (CLAUDE.md's own lesson). Keying on the status, or on the row
  * having asked for `nodata=404`, would file that dead service as a healthy
- * empty, which is the dangerous direction. */
+ * empty, which is the dangerous direction.
+ *
+ * AND IT WENT THAT DANGEROUS WAY ANYWAY, because the phrase was looked for in
+ * a WEB PAGE (2026-11-05). `JO47_IT_AUSL_MO` reads an Italian health
+ * authority's `/feed/`, which now answers **HTTP 404 with 604,031 bytes of a
+ * React 404 page** — and that bundle carries the WordPress block editor's
+ * translation table, in which sits the string `"No matching blocks"`. So
+ * `jo_strcasestr(body, "no matching")` matched an i18n key inside a
+ * half-megabyte document, and a dead feed was filed as a healthy empty: rc=0,
+ * no records, no notice, exactly what this function exists to prevent for
+ * koeri. The run line said `bytes=604031` the whole time.
+ *
+ * So the body must not be an HTML DOCUMENT. A service's declared-empty reply
+ * is its own short message — FDSN's is about sixty bytes of text, koeri's is
+ * one sentence — and no FDSN, OGC or OData service answers "nothing matched"
+ * with a web page. That is the narrowest discriminator that covers the
+ * measured cause, and it reuses hp_body_is_html rather than guessing a size
+ * ceiling nobody has measured across services. */
+/* One rule for every walker now (lib/feedlib.h): VJSON, VGEO and pw_walk
+ * rows filed a quiet FDSN window as a fetch failure because only this engine
+ * knew it (audit 2026-11-07). */
 static int hp_status_is_declared_empty(long status, const char *body) {
-  if (status == 204) return 1;                  /* no content, by definition */
-  if (status != 404 || !body) return 0;
-  return jo_strcasestr(body, "no matching") != NULL ||
-         jo_strcasestr(body, "no data available") != NULL;
+  return feed_status_body_is_declared_empty(status, body);
 }
 
 /* A page AFTER the first did not deliver records: it answered a status other
@@ -4695,6 +5201,18 @@ static void hp_cut_reason(long status, int unreadable, char *out, size_t cap) {
              "collection ends exactly on a page boundary", status);
 }
 
+/* See hp_run_key_set() in hpengine.h. Thread-local: the dispatcher runs the
+ * pivot on its own thread, and the key is read once, at the top of hp_run(). */
+static __thread const char *g_run_key_name, *g_run_key_val;
+void hp_run_key_set(const char *name, const char *value) {
+  g_run_key_name = (name && *name && value && *value) ? name : NULL;
+  g_run_key_val  = g_run_key_name ? value : NULL;
+}
+static const char *hp_run_key_for(const char *name) {
+  return (g_run_key_name && name && !strcmp(g_run_key_name, name))
+         ? g_run_key_val : NULL;
+}
+
 static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   const hp_source *s = hp_lookup(ctx->source_id);
   if (!s) return -1;
@@ -4739,7 +5257,10 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   }
   const char *key = NULL;
   if (s->key_env) {
-    key = getenv(s->key_env);
+    /* A workspace's own key first, when the dispatcher handed one down for
+     * this pivot (hp_run_key_set, 2026-11-12), else the environment. */
+    key = hp_run_key_for(s->key_env);
+    if (!key) key = getenv(s->key_env);
     if (!key || !*key) {
       /* NOT a bare `return 0` with a log line. That is the invisible nothing
        * house rule 1 names: fetch_log status='ok' records=0, /api/status green,
@@ -5253,6 +5774,36 @@ dated_restart:;
         if (first_nodata)
           fprintf(stderr, "[hp:%s] the upstream answered HTTP %ld with its own "
                   "no-data wording: an EMPTY result, not a refusal\n", s->id, fst);
+        /* THE WORDS TEST RAN ONLY ON A NON-PARSING 200, AND A WALL DOES NOT
+         * ALWAYS PICK THAT STATUS. hp_body_refusal() reached all five mode
+         * drivers on 2026-11-05, which fixed WHERE it runs and left WHEN:
+         * every caller is a 2xx whose body would not parse. A 403 never got
+         * the test at all, so its remedy came from the status alone — "check
+         * whether the row needs a credential (key_env) or a User-Agent it is
+         * not sending".
+         *
+         * Measured 2026-11-11 against the 738 rows whose fetch-failure record
+         * carried exactly that remedy (docs/refused-403-sample-2026-11-11.tsv):
+         * they sit on 555 hosts, 40 were sampled across the whole of
+         * core/host_agents.def's own agent ladder — the engine agent, the
+         * agent without "collector", a bare JapanOSINT/1.0, the compat prefix
+         * — and **not one host was recovered by any rung**. Of the 27 that
+         * refuse every agent, **22 answer 403 with a CLOUDFLARE CHALLENGE**
+         * (`cf-mitigated: challenge`, `<title>Just a moment...</title>`), one
+         * is a 1005 ASN block and only 4 are a plain server-level 403. So the
+         * remedy the record gave was wrong for 23 of 27, and the row had
+         * already tried the agent it was being told to try.
+         *
+         * So the test runs on a refusing status too. It cannot change an
+         * honest empty: a declared no-data reply is settled above and keeps
+         * its own path, and a body with none of the words sets no flag, which
+         * leaves the status-based arms exactly as they were (hptest 60d). */
+        if (!first_nodata && fst >= 400)
+          hp_body_refusal_at(&st, hr.body, fst);
+        /* A refusal whose body names a CREDENTIAL (OpenAlex's 429 says "no API
+         * key"): a key lifts it and a hostgate gap cannot. */
+        if ((fst == 401 || fst == 403 || fst == 429) && !first_nodata && hr.body)
+          st.refusal_wants_key = hp_body_wants_key(hr.body);
       }
       if (page == 0 && (fst < 0 || fst >= 500 || (fst == 304 && !first_conditional)))
         hard_error = 1;
@@ -5773,6 +6324,11 @@ dated_restart:;
   free(st.pw_next);
   free(st.probe_fps);
   html_seen_free(&st.hseen);
+  if (st.dcache_hits)
+    fprintf(stderr, "[hp:%s] detail cache: %d record(s) merged from %d hop(s) "
+            "already made this run, no request spent\n", s->id, st.dcache_hits,
+            st.dcache_n);
+  cJSON_Delete(st.dcache); st.dcache = NULL;
   if (0) {
 date_step_back:
     /* The first request for a dated row found no data for that day: a
@@ -5963,7 +6519,16 @@ date_step_back:
         cJSON_AddStringToObject(p, "next_run_resumes_at",
                                 "the start — this run completed the cycle");
     }
-    char cutwhy[400] = "";
+    char cutwhy[400] = "", cutfix[600] = "";
+    if (failed_midwalk) {
+      /* The shared describer's remedy for the generic case: hpengine said "a
+       * rate-limited host needs a per-host gap" for a 403, a 5xx and a
+       * transport failure alike, which names the wrong knob for all three.
+       * Its status vocabulary is feedlib's: -1 here is FEED_ST_TRANSPORT. */
+      long fs = failed_unreadable ? FEED_ST_UNPARSED
+              : failed_status < 0 ? FEED_ST_TRANSPORT : failed_status;
+      pw_cut_describe(failed_page, fs, NULL, 0, cutfix, sizeof cutfix);
+    }
     if (failed_midwalk) {
       cJSON_AddNumberToObject(p, "failed_page", failed_page);
       cJSON_AddNumberToObject(p, "failed_page_status", (double)failed_status);
@@ -6024,8 +6589,9 @@ date_step_back:
           "narrow each request (a date window or a filter) so every slice fits "
           "under the cap — see docs/SOURCE_EXHAUSTIVENESS.md"
       : failed_midwalk
-        ? "re-run; a rate-limited host needs a per-host minimum gap "
-          "(core/hostgate.c) — see docs/SOURCE_EXHAUSTIVENESS.md"
+        ? (cutfix[0] ? cutfix
+           : "re-run; a rate-limited host needs a per-host minimum gap "
+             "(core/hostgate.c) — see docs/SOURCE_EXHAUSTIVENESS.md")
       : window_on && pw_more
         ? "narrow window_days on this row: the upstream counted more inside "
           "this one window than a single read could take, and those records "
@@ -6058,6 +6624,13 @@ date_step_back:
          * answer empty. The engine cannot tell the two apart — it stops before
          * asking for the page that would have refused — so the remedy says how
          * to find out in one request instead of asserting the knob works. */
+        /* $JO_PAGE_MAX is the operator's brake and OUTRANKS a row's own
+         * page_max (jo_page_max_for). With it set, "raise page_max" named a
+         * knob that would change nothing (audit 2026-11-07). */
+        : (getenv("JO_PAGE_MAX") && atoi(getenv("JO_PAGE_MAX")) > 0)
+        ? "the ceiling that stopped this walk is $JO_PAGE_MAX, the operator's "
+          "brake, which outranks this row's own page_max: raise or unset it "
+          "first. Only then is the row's page_max the binding ceiling"
         : "raise max_items/page_max on this row (lib/hpengine.h) — but ask the "
           "endpoint FIRST whether it serves past the current ceiling: request "
           "one record just beyond it, and an empty success (zero records, a "
@@ -6133,23 +6706,28 @@ date_step_back:
     cJSON_AddStringToObject(p, "query", vars.raw ? vars.raw : "");
     cJSON_AddStringToObject(p, "url", url ? url : "");
     cJSON_AddNumberToObject(p, "http_status", (double)first_status);
-    cJSON_AddBoolToObject(p, "body_parsed", !st.unreadable);
+    /* OMITTED WHEN NO PARSE WAS ATTEMPTED, which `!st.unreadable` reported as
+     * TRUE. A mode driver only ever sees a 2xx body, so on a 503 the parser
+     * was never called — and the record said `body_parsed: true` about bytes
+     * nobody had read. Found 2026-11-12 on the `*.repo.nii.ac.jp` maintenance
+     * family, where the same record now explains what the body SAYS: a
+     * disclosure stating a thing it did not measure is rule 1's own subject,
+     * and it is worse here than anywhere because this record exists to be
+     * believed. core/sourceapi.c has modelled the third state all along
+     * (`-1 unknown`, served as JSON null) and the engine simply never produced
+     * it; audit_registry_emit.py keys on `is False`, so an absent field
+     * cannot be read as a failed parse. `hptest` 62/62b. */
+    if (first_status >= 200 && first_status < 300)
+      cJSON_AddBoolToObject(p, "body_parsed", !st.unreadable);
     /* D1-bis: "the request failed at the transport level" sent a reader to
      * guess, and of 30 hosts written off that way 24 were one fixable cause.
      * Named only when there IS a TLS verdict, so a connect refusal or a
      * timeout does not acquire a certificate finding it never had. */
     if (first_tls != HTTP_TLS_NONE) {
-      cJSON_AddStringToObject(p, "tls_cause",
-        first_tls == HTTP_TLS_NO_LOCAL_ISSUER   ? "no_local_issuer"
-      : first_tls == HTTP_TLS_EXPIRED           ? "expired"
-      : first_tls == HTTP_TLS_NOT_YET_VALID     ? "not_yet_valid"
-      : first_tls == HTTP_TLS_HOSTNAME_MISMATCH ? "hostname_mismatch"
-      : first_tls == HTTP_TLS_SELF_SIGNED       ? "self_signed"
-      : first_tls == HTTP_TLS_REVOKED           ? "revoked"
-      : first_tls == HTTP_TLS_UNRECOGNIZED_NAME ? "unrecognized_name"
-      : first_tls == HTTP_TLS_HANDSHAKE         ? "handshake"
-                                                : "other");
+      cJSON_AddStringToObject(p, "tls_cause", http_tls_cause_name(first_tls));
       cJSON_AddStringToObject(p, "tls_detail", http_tls_cause_label(first_tls));
+      /* the scheduler's record carried this and hp's did not */
+      cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(first_tls));
     }
     cJSON_AddStringToObject(p, "outcome",
       first_status == 0
@@ -6158,14 +6736,36 @@ date_step_back:
         ? http_tls_cause_label(first_tls)
       : first_status == -1
         ? "the request failed at the transport level"
-      : first_status == 200 && st.unreadable_ratelimit
-        ? "the upstream answered 200 with a RATE-LIMIT page instead of the "
-          "data — a refusal wearing a success status, which no status check "
-          "can see"
-      : first_status == 200 && st.unreadable_botwall
-        ? "the upstream answered 200 with a BOT-WALL interstitial instead of "
-          "the data — a refusal wearing a success status, and one that pacing "
-          "does not reach"
+      : st.unreadable_ipblock
+        ? "the body carries Cloudflare's `error code: 1005` — an ASN-level "
+          "block, so the whole datacenter range is refused before any request "
+          "detail is looked at. Not a challenge: there is nothing to pass"
+      : st.unreadable_challenge
+        ? "the upstream served a BOT-WALL interstitial that is a JavaScript "
+          "CHALLENGE, not the data — which no User-Agent and no pacing "
+          "reaches, whatever status it wears"
+      : st.unreadable_ratelimit
+        ? "the upstream served a RATE-LIMIT page instead of the data — a "
+          "refusal that the status alone does not show (it is often a 200, and "
+          "is read on a 4xx too since 2026-11-11)"
+      : st.unreadable_botwall
+        ? "the upstream served a BOT-WALL interstitial instead of the data — a "
+          "refusal that pacing does not reach. Measured 2026-11-11: 22 of 27 "
+          "hosts that refuse every agent answer 403 with a Cloudflare "
+          "challenge, so this is NOT only a 200-with-a-wall shape"
+      : st.unreadable_maintenance == 2
+        ? "the body states that the SITE IS IN MAINTENANCE — in its text, not "
+          "in a <title>, which is why this needed a second route into the same "
+          "finding (measured 2026-11-12 on 164 `*.repo.nii.ac.jp` rows all "
+          "answering 503 with one 690-byte notice whose whole <head> is a "
+          "<meta>). A site in that state serves ONE page to every path, so "
+          "neither the status nor the path says anything"
+      : st.unreadable_maintenance
+        ? "the body's own <title> says the SITE IS IN MAINTENANCE. A site in "
+          "that state serves ONE page to every path, so neither the status nor "
+          "the path says anything: measured on www.finmac.or.jp, two real "
+          "paths answered 200 and an impossible one answered 404 with the same "
+          "7,249 bytes, byte for byte"
       : first_status == 200
         ? "the upstream answered 200 and the body did not parse in this row's "
           "declared mode — a redirect to an HTML notice does this"
@@ -6177,23 +6777,69 @@ date_step_back:
     cJSON_AddStringToObject(p, "remedy",
       first_tls != HTTP_TLS_NONE
         ? http_tls_cause_remedy(first_tls)
+      /* 429 only: a 401/403 already gets "check the credential (key_env)". */
+      : st.refusal_wants_key && first_status == 429
+        ? "the refusal names a CREDENTIAL: a key lifts this limit and a "
+          "hostgate gap cannot (a shared daily budget is not a per-second "
+          "rate) — declare key_env on the row and set the variable"
       : first_status == 429
         ? "rate limited: give the host a per-host minimum gap in "
           "core/hostgate.c, as crates.io has"
+      : st.unreadable_ipblock
+        ? "NOTHING here reaches this: Cloudflare 1005 blocks the ASN, so no "
+          "agent, no per-host gap and no browser profile changes the answer. "
+          "Record the row as unmeasurable from this network and re-read it "
+          "from another one before treating it as the publisher's state"
+      : st.unreadable_challenge
+        ? "a CHALLENGE wall, so do NOT bisect the User-Agent and do NOT add a "
+          "hostgate gap: it wants JavaScript executed, and 2026-11-05's sweep "
+          "of 555 such hosts recovered almost none by any agent, the browser "
+          "profile included. Look for a route the publisher offers instead (a "
+          "documented API, a bulk file, a mirror); if there is none, record "
+          "the row as unmeasurable from here rather than guessing at an agent"
+      /* A rate-limit body on a 401/403 was detected and then thrown away: the
+       * only readers were gated on a 200, so "API rate limit exceeded" served
+       * as 403 got the credential/agent advice (audit 2026-11-07). */
+      : st.unreadable_ratelimit && first_status != 200
+        ? "rate limited (the body says so, whatever the status): give the host "
+          "a per-host minimum gap in core/hostgate.c. Measure the budget before "
+          "choosing one — a gap set on one reading is a guess"
+      : st.unreadable_botwall
+        ? "a bot wall, so do NOT reach for a hostgate gap or a moved endpoint. "
+          "Bisect the User-Agent as core/host_agents.def's ladder does — but "
+          "read docs/refused-403-sample-2026-11-11.tsv first: over 40 hosts "
+          "and all four rungs, NOT ONE was recovered by an agent change, so "
+          "if the wall is Cloudflare's challenge expect to record the row as "
+          "unmeasurable rather than to find an agent that passes"
       : first_status == 401 || first_status == 403
-        ? "the upstream refused this client: check whether the row needs a "
-          "credential (key_env) or a User-Agent it is not sending"
+        ? "the upstream refused this client with no wall wording in the body, "
+          "which is the minority case (4 of 27 sampled): check whether the row "
+          "needs a credential (key_env) or a User-Agent it is not sending"
       : first_status == 200 && st.unreadable_ratelimit
         ? "rate limited behind a 200: give the host a per-host minimum gap in "
           "core/hostgate.c. Measure the budget before choosing one — a gap "
           "set on one reading is a guess"
+      : st.unreadable_maintenance
+        ? "WAIT AND RE-READ THE ROW. This is the one shape here whose remedy "
+          "is no change at all: do not re-point the URL, do not add a gap, do "
+          "not change the agent. A row re-pointed on this reading is a "
+          "validated row made unvalidated. Read the notice: a publisher often "
+          "prints the window, and it can be a START DATE WITH NO END — "
+          "`*.repo.nii.ac.jp` has been down since 2026-10-28 and was still "
+          "down fifteen days later, which is long enough to look like a "
+          "retirement and is not one. Check the parent site before touching "
+          "the row (www.nii.ac.jp answered 200 throughout)"
       : first_status == 200 && st.unreadable_botwall
         ? "a bot wall, so do NOT reach for a hostgate gap or a moved endpoint: "
           "the wall refuses an automated client at any rate. Bisect the "
-          "User-Agent as core/httpclient.c's UA_OVERRIDE table does — a word "
-          "in the agent is the measured cause on every host in it so far — and "
-          "if no agent clears it, record the row as unmeasurable from here "
-          "rather than guessing at a gap"
+          "User-Agent as core/host_agents.def's table does — a word in the "
+          "agent was the measured cause on the Imperva family (the table's "
+          "HA_COMPAT hosts) — but WHICH wall this is decides whether that can "
+          "work at all: over 40 Cloudflare-challenge hosts and all four rungs "
+          "of that ladder, not one was recovered by an agent change "
+          "(docs/refused-403-sample-2026-11-11.tsv). Read the body's own "
+          "wording first, and if no agent clears it, record the row as "
+          "unmeasurable from here rather than guessing at a gap"
       : first_status == 200
         ? "re-read the body by hand: the endpoint may have moved, started "
           "redirecting to an HTML page, or changed shape"
@@ -6203,10 +6849,25 @@ date_step_back:
     char key[320], title[256];
     snprintf(key, sizeof key, "%.150s|fetch-failure:%.120s", s->id,
              vars.raw ? vars.raw : "");
-    if (first_status == 200 && st.unreadable_botwall)
+    if (st.unreadable_challenge)
       snprintf(title, sizeof title,
-               "%s stored nothing: a bot wall answered 200 instead of the data",
+               "%s stored nothing: a JavaScript challenge answered HTTP %ld — "
+               "not a credential and not an agent", s->id, first_status);
+    else if (st.unreadable_ratelimit && first_status != 200)
+      snprintf(title, sizeof title,
+               "%s stored nothing: rate limited (HTTP %ld)", s->id, first_status);
+    else if (st.unreadable_maintenance)
+      snprintf(title, sizeof title,
+               "%s stored nothing: the site is in maintenance and served one "
+               "page to every path", s->id);
+    else if (st.unreadable_ipblock)
+      snprintf(title, sizeof title,
+               "%s stored nothing: Cloudflare 1005 blocks this network's ASN",
                s->id);
+    else if (st.unreadable_botwall)
+      snprintf(title, sizeof title,
+               "%s stored nothing: a bot wall answered HTTP %ld instead of the "
+               "data", s->id, first_status);
     else if (first_status == 200)
       snprintf(title, sizeof title,
                "%s stored nothing: the body did not parse in its declared mode",
@@ -6357,6 +7018,23 @@ void hp_register(const hp_source *specs, int n, source_def *defs,
               table ? table : "(table)", i, s->id ? s->id : "(no id)",
               !s->id ? "id" : "url");
       continue;
+    }
+    /* A key list is copied into hp_pick_s's 512-byte scratch before it is
+     * split, so a longer one is CUT mid-token and the row keys on whatever
+     * the cut left — no error, no notice. Found 2026-11-23 with a 553-byte
+     * FPDS composite. Said once per row at registration; the row still
+     * registers, because refusing it would be a bigger change than the
+     * finding licenses. */
+    {
+      const char *const kl[] = { s->id_keys, s->title_keys, s->date_keys,
+                                 s->link_keys };
+      static const char *const kn[] = { "id_keys", "title_keys", "date_keys",
+                                        "link_keys" };
+      for (int k = 0; k < 4; k++)
+        if (kl[k] && strlen(kl[k]) >= 512)
+          fprintf(stderr, "[hp] KEY LIST TOO LONG %s '%s': %s is %zu bytes and "
+                  "is cut at 511 — shorten it\n",
+                  table ? table : "(table)", s->id, kn[k], strlen(kl[k]));
     }
     if (g_nspecs >= g_cspecs) {
       int nc = g_cspecs ? g_cspecs * 2 : 2048;
@@ -6513,6 +7191,7 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "array_path", s->array_path);
   hp_desc_str(pa, "title_keys", s->title_keys);
   hp_desc_str(pa, "id_keys", s->id_keys);
+  hp_desc_str(pa, "require_keys", s->require_keys);
   hp_desc_str(pa, "link_keys", s->link_keys);
   hp_desc_str(pa, "link_tmpl", s->link_tmpl);
   hp_desc_str(pa, "date_keys", s->date_keys);
@@ -6574,10 +7253,36 @@ char *hp_describe_json(const char *id) {
    * row as reading 20 pages, full stop, which is the misreading the truncation
    * notice's own title had to be rewritten to avoid. */
   hp_desc_int(pg, "page_resume", s->page_resume);
-  if (s->page_resume)
-    cJSON_AddStringToObject(pg, "page_resume_note",
-      "reads the collection over a cycle: one ceiling's worth per run, "
-      "resuming where the previous run stopped");
+  /* The engine refuses page_resume on four static shapes (hp_run's resume_on
+   * block), and this description used to promise a cycle for every row that
+   * merely DECLARED it — PNCP_BR_ARMY_CONTRACTS and BR_PNCP_CONTRATACOES carry
+   * a {date…} token and JO39_CN_PALACE_MUSEUM_COLLECTION a {page} token, so
+   * the source page said "reads the collection over a cycle" about rows that
+   * re-read the same slice every run (audit 2026-11-07). Same tests, same
+   * order, so the two cannot disagree again without one of them changing. */
+  if (s->page_resume) {
+    const char *why_not =
+        s->window_days > 0
+          ? "window_days owns this row's reading position"
+      : (hp_has_date_token(s->url) || hp_has_date_token(s->post_body))
+          ? "a {date…}/{ago…} token: a stored URL would pin one day forever"
+      : (hp_has_page_token(s->url) || hp_has_page_token(s->post_body))
+          ? "a {page}/{offset} token: the position is not readable from the URL"
+      : (!s->page_param && !s->next_path && !s->page_walk)
+          ? "the row declares no paging"
+          : NULL;
+    cJSON_AddBoolToObject(pg, "page_resume_effective", why_not == NULL);
+    if (why_not) {
+      char note[256];
+      snprintf(note, sizeof note, "declares page_resume but does NOT cycle: %s, "
+               "so each run re-reads the same slice", why_not);
+      cJSON_AddStringToObject(pg, "page_resume_note", note);
+    } else {
+      cJSON_AddStringToObject(pg, "page_resume_note",
+        "reads the collection over a cycle: one ceiling's worth per run, "
+        "resuming where the previous run stopped");
+    }
+  }
   /* The OTHER cycle axis. A source page that showed only page_resume would
    * describe a window row as having no cycle at all, which is the opposite of
    * the truth, and the two are mutually exclusive on one row by design. */

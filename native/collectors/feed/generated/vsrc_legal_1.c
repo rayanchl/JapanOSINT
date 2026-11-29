@@ -130,13 +130,24 @@ VJSON(gov_ca_legisinfo, "gov-ca-legisinfo", "LEGISinfo — Canadian Bills", "LEG
 #include "_vjson_shapes.inc"
 static void fedlex_sparql_prep(cJSON *doc) { vshape_sparql(doc, "results.bindings"); }
 
+/* QUERY REPLACED 2026-11-24. The row shipped its authoring probe,
+ * `SELECT * WHERE {?s ?p ?o} LIMIT 20`, and those twenty triples are the
+ * store's own Virtuoso system triples (virtrdf#QuadMap): it stored database
+ * plumbing as Swiss law every day. The endpoint was asked what it holds
+ * (370,398 jolux:Act among others) and this reads the 500 newest acts, one row
+ * per act (GROUP BY: an act with two German titles came back twice, 475 acts
+ * in 500 rows), with its date and German title, keyed on the act's ELI URI.
+ * Grouped on (?act ?date) and NOT on ?act with MAX(?date): that form came
+ * back with every row dated today and acts from 2000 among "the newest" —
+ * this store does not order by an aggregate alias. Measured: 500 rows, 500
+ * distinct acts, dates descending from the day of the read. */
 VJSON_PREP(gov_ch_fedlex_sparql, "gov-ch-fedlex-sparql", "Fedlex — Swiss Law Linked Data", "Fedlex スイス法令リンクトデータ",
   "legal", "gazette",
-  "https://fedlex.data.admin.ch/sparqlendpoint?query=SELECT%20*%20WHERE%20%7B%3Fs%20%3Fp%20%3Fo%7D%20LIMIT%2020&format=application%2Fsparql-results%2Bjson",
+  "https://fedlex.data.admin.ch/sparqlendpoint?query=PREFIX%20jolux%3A%20%3Chttp%3A%2F%2Fdata.legilux.public.lu%2Fresource%2Fontology%2Fjolux%23%3E%20SELECT%20%3Fact%20%3Fdate%20%28SAMPLE%28%3Ft%29%20AS%20%3Ftitle%29%20WHERE%20%7B%20%3Fact%20a%20jolux%3AAct%20%3B%20jolux%3AdateDocument%20%3Fdate%20%3B%20jolux%3AisRealizedBy%20%3Fe%20.%20%3Fe%20jolux%3Alanguage%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Flanguage%2FDEU%3E%20%3B%20jolux%3Atitle%20%3Ft%20.%20FILTER%28%3Fdate%20%3C%3D%20NOW%28%29%29%20%7D%20GROUP%20BY%20%3Fact%20%3Fdate%20ORDER%20BY%20DESC%28%3Fdate%29%20%3Fact%20LIMIT%20500&format=application%2Fsparql-results%2Bjson",
   "results.bindings",
   "de", "[\"switzerland\",\"legislation\",\"sparql\",\"linkeddata\"]", 86400,
   "SPARQL endpoint over Swiss federal law and the Official Compilation published on Fedlex.",
-  "s+p+o", fedlex_sparql_prep);
+  "act", fedlex_sparql_prep);
 
 VJSON(gov_ch_swissparl_sessions, "gov-ch-swissparl-sessions", "Swiss Parliament — Sessions OData", "スイス連邦議会 会期データ",
   "legal", "parliament",
@@ -192,16 +203,29 @@ VJSON(gov_de_openlegaldata_laws, "gov-de-openlegaldata-laws", "Open Legal Data �
   "de", "[\"germany\",\"legislation\",\"statute\"]", 86400,
   "Structured German federal statutes and individual code sections.");
 
+/* Tweede Kamer / Folketing OData rows: `$orderby=<modified> desc,<key>`
+ * (2026-11-07), copied from the sorted siblings (GewijzigdOp desc on TK
+ * Besluit, opdateringsdato desc on ft.dk Sag/Sagstrin/Dokument) and made a
+ * TOTAL order with the entity key, because many records share one timestamp
+ * (TK Stemming/Document, ft.dk Stemme: identical GewijzigdOp/opdateringsdato
+ * on consecutive rows). Without an order these $top/$skip walks read an
+ * arbitrary slice — TK's default first rows are dated 2008, 2019, 2024 mixed —
+ * of collections up to 1,035,132 (TK Stemming) and 1,840,932 (ft.dk Stemme);
+ * neither server publishes a nextLink for these requests. With it, the
+ * 20-page ceiling is the most recently modified $top x 20, a window. Both
+ * servers read the clause: a bogus $orderby is HTTP 400 ("Could not find a
+ * property named 'Frobnicate'" on TK). Small entity sets (TK Zaal 64,
+ * Fractie 160, Commissie 234; ft.dk Aktørtype 13 …) read whole either way. */
 VJSON(gov_dk_ft_afstemning, "gov-dk-ft-afstemning", "Folketinget — Votes", "デンマーク議会 採決",
   "legal", "parliament",
-  "https://oda.ft.dk/api/Afstemning?$top=50",
+  "https://oda.ft.dk/api/Afstemning?$top=50&$orderby=opdateringsdato%20desc,id",
   "value",
   "da", "[\"denmark\",\"parliament\",\"votes\"]", 3600,
   "Recorded votes in the Danish Folketing with outcome and vote counts.");
 
 VJSON(gov_dk_ft_aktoer, "gov-dk-ft-aktoer", "Folketinget — Actors Registry", "デンマーク議会 関係者登録",
   "legal", "parliament",
-  "https://oda.ft.dk/api/Akt%C3%B8r?$top=50",
+  "https://oda.ft.dk/api/Akt%C3%B8r?$top=50&$orderby=opdateringsdato%20desc,id",
   "value",
   "da", "[\"denmark\",\"parliament\",\"members\",\"pep\"]", 86400,
   "Registry of people and bodies in Danish parliamentary records: MPs, ministries, committees.");
@@ -215,7 +239,7 @@ VJSON(gov_dk_ft_dokument, "gov-dk-ft-dokument", "Folketinget — Documents", "�
 
 VJSON(gov_dk_ft_moede, "gov-dk-ft-moede", "Folketinget — Meetings", "デンマーク議会 会議",
   "legal", "parliament",
-  "https://oda.ft.dk/api/M%C3%B8de?$top=50",
+  "https://oda.ft.dk/api/M%C3%B8de?$top=50&$orderby=opdateringsdato%20desc,id",
   "value",
   "da", "[\"denmark\",\"parliament\",\"meetings\"]", 3600,
   "Danish Folketing sittings and committee meetings with agenda linkage.");

@@ -344,7 +344,7 @@ function CredentialsSection() {
   const auth = useAuth();
   return (
     <Section label="Credentials">
-      <Row label="API keys (BYOK)" hint="Paste a key once; it is encrypted per workspace and injected into every collector run.">
+      <Row label="API keys (BYOK)" hint="Stored encrypted per workspace and used for this workspace's entity pivots. Scheduled collection runs on the platform keys.">
         <Link to="/console/api-keys" className="text-accent hover:underline">Open ›</Link>
       </Row>
       {auth.role === 'owner' && (
@@ -353,7 +353,7 @@ function CredentialsSection() {
         </Row>
       )}
       {auth.isPlatformAdmin && (
-        <Row label="Platform keys" hint="Server-wide defaults every workspace falls back to.">
+        <Row label="Platform keys" hint="The credentials scheduled collectors run with; a workspace key overrides one for that workspace's pivots.">
           <Link to="/console/api-keys?scope=platform" className="text-accent hover:underline">Open ›</Link>
         </Row>
       )}

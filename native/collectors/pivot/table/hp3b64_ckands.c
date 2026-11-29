@@ -426,25 +426,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_A7F11EEC75", .name = "dadosabertos.bndes.gov.br - Treinamentos Realizados",
-    .name_ja = "dadosabertos.bndes.gov.br - Treinamentos Realizados",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=4b507b1c-bf72-4947-8173-319e64c01917&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 4b507b1c-bf72-4947-8173-319e64c01917 "
-      "(Treinamentos Realizados) from dataset Treinamentos Realizados "
-      "on dadosabertos.bndes.gov.br. datastore_search API, offset "
-      "paging, each row is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_1560762A0B", .name = "dadosabertos.poa.br - Itinerário - Ônibus",
     .name_ja = "dadosabertos.poa.br - Itinerário - Ônibus",
     .category = "open-data", .portal = "https://dadosabertos.poa.br",
@@ -706,7 +687,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.ua/api/3/action/datastore_search?resource_id=a203fe11-6235-4a50-b10e-fe9f6a95aba8&limit=100&offset=0",
+    .url = "https://data.gov.ua/api/3/action/datastore_search?resource_id=a203fe11-6235-4a50-b10e-fe9f6a95aba8&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -1263,7 +1244,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7b0ff70c-1d71-4107-8bf4-f71aed96bcde&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7b0ff70c-1d71-4107-8bf4-f71aed96bcde&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -1411,26 +1392,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Nonchemical Pesticide Device List on opendata.hawaii.gov. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_55FCD348FF", .name = "opendata.nhsbsa.net - SCMD_WIP_202204",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202204",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=11e8ff47-884d-4b9f-b2c1-35b3359d7f47&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 11e8ff47-884d-4b9f-b2c1-35b3359d7f47 "
-      "(SCMD_WIP_202204) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_CEAE4E7815", .name = "opendata.muenchen.de - Veranstaltungsdaten ab 2018",
     .name_ja = "opendata.muenchen.de - Veranstaltungsdaten ab 2018",
@@ -2027,26 +1988,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_934279387E", .name = "dadosabertos.bndes.gov.br - Tesouro Nacional",
-    .name_ja = "dadosabertos.bndes.gov.br - Tesouro Nacional",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=f49627cd-4982-4c62-8826-864078c712a6&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource f49627cd-4982-4c62-8826-864078c712a6 "
-      "(Tesouro Nacional) from dataset Aplicação dos recursos "
-      "repassados pelo Tesouro Nacional on dadosabertos.bndes.gov.br. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
-
   { .id = "JO64_CKANDS_986087AF96", .name = "dadosabertos.poa.br - Tabela Horária - Ônibus",
     .name_ja = "dadosabertos.poa.br - Tabela Horária - Ônibus",
     .category = "open-data", .portal = "https://dadosabertos.poa.br",
@@ -2307,7 +2248,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.ua/api/3/action/datastore_search?resource_id=2af4e39b-d6a3-4c1c-a5a8-f25597326f4d&limit=100&offset=0",
+    .url = "https://data.gov.ua/api/3/action/datastore_search?resource_id=2af4e39b-d6a3-4c1c-a5a8-f25597326f4d&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -2868,7 +2809,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=f3131c3e-5701-445d-8898-20a2898dd326&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=f3131c3e-5701-445d-8898-20a2898dd326&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -3019,26 +2960,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Product List on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_86FF81D22A", .name = "opendata.nhsbsa.net - SCMD_WIP_202205",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202205",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=63c6638f-1d1b-4f19-82da-0ffb0092d814&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 63c6638f-1d1b-4f19-82da-0ffb0092d814 "
-      "(SCMD_WIP_202205) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_B7277A13BA", .name = "opendata.muenchen.de - Bibliothekskennzahlen der Münchner "
       "Stadtbibliothek - Besucherzahlen",
@@ -3598,25 +3519,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "ADESAMPA on dados.prefeitura.sp.gov.br. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_56FB001E0B", .name = "dadosabertos.bndes.gov.br - SIC",
-    .name_ja = "dadosabertos.bndes.gov.br - SIC",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=1290cf85-99a8-463c-93cc-bfef472c804e&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 1290cf85-99a8-463c-93cc-bfef472c804e "
-      "(SIC) from dataset SIC on dadosabertos.bndes.gov.br. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
 
   { .id = "JO64_CKANDS_1899CE3F0E", .name = "dadosabertos.poa.br - Frota - Ônibus",
     .name_ja = "dadosabertos.poa.br - Frota - Ônibus",
@@ -4399,7 +4301,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=1fc7ec39-0303-438d-bf4a-0d14fe475113&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=1fc7ec39-0303-438d-bf4a-0d14fe475113&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -4553,26 +4455,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "– October 19, 2026 on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_1443E6C711", .name = "opendata.nhsbsa.net - SCMD_WIP_202206",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202206",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=186284b6-444d-4b2a-bf1e-12d0fea413b3&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 186284b6-444d-4b2a-bf1e-12d0fea413b3 "
-      "(SCMD_WIP_202206) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_A5E3D4C364", .name = "opendata.muenchen.de - Bibliothekskennzahlen der Münchner "
       "Stadtbibliothek - Bestand",
@@ -5152,27 +5034,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "ADESAMPA on dados.prefeitura.sp.gov.br. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_0C2C3BBD29", .name = "dadosabertos.bndes.gov.br - Saldos contábeis de repasses do "
-      "Tesouro Nacional",
-    .name_ja = "dadosabertos.bndes.gov.br - Saldos contábeis de repasses do Tesouro Nacional",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=08177cec-816b-440c-a364-fbe13e8d46f3&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 08177cec-816b-440c-a364-fbe13e8d46f3 "
-      "(Saldos contábeis de repasses do Tesouro Nacional) from dataset "
-      "Saldos contábeis de repasses do Tesouro Nacional on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_00FE8D531C", .name = "dadosabertos.poa.br - Frota - Lotação",
     .name_ja = "dadosabertos.poa.br - Frota - Lotação",
@@ -5931,7 +5792,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7d13339d-f4e5-4772-9925-bdbd15593891&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7d13339d-f4e5-4772-9925-bdbd15593891&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -6085,26 +5946,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "1, 2015 – October 19, 2026 on opendata.hawaii.gov. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_EF6D8247C1", .name = "opendata.nhsbsa.net - SCMD_WIP_202207",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202207",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=bfed8840-ea76-475f-ab4f-0f3cc04e37ff&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource bfed8840-ea76-475f-ab4f-0f3cc04e37ff "
-      "(SCMD_WIP_202207) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_68BAFC35B0", .name = "opendata.muenchen.de - Bibliothekskennzahlen der Münchner "
       "Stadtbibliothek - Entleihungen",
@@ -6683,27 +6524,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "((2019) Fluxo de Caixa - ADESAMPA) from dataset Fluxo de Caixa - "
       "ADESAMPA on dados.prefeitura.sp.gov.br. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_89D2884B0A", .name = "dadosabertos.bndes.gov.br - Fundos de Investimentos - Histórico "
-      "da Carteira",
-    .name_ja = "dadosabertos.bndes.gov.br - Fundos de Investimentos - Histórico da Carteira",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a086290e-6cbd-4947-aa7a-ec4e26314228&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource a086290e-6cbd-4947-aa7a-ec4e26314228 "
-      "(Fundos de Investimentos - Histórico da Carteira) from dataset "
-      "Renda Variável on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, each row is a tabular record with its own "
       "columns." },
 
   { .id = "JO64_CKANDS_A5E12A74C7", .name = "dadosabertos.poa.br - Frota - Táxi",
@@ -7422,7 +7242,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=965090ea-cde3-41ed-b405-7ea33df3d957&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=965090ea-cde3-41ed-b405-7ea33df3d957&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -7574,26 +7394,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Noncandidate Committees From January 1, 2015 – October 19, 2026 "
       "on opendata.hawaii.gov. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_9AFE816ADD", .name = "opendata.nhsbsa.net - SCMD_WIP_202208",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202208",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=ff070317-a9cd-48e1-9c2e-83bf5c10e69a&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource ff070317-a9cd-48e1-9c2e-83bf5c10e69a "
-      "(SCMD_WIP_202208) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_E2BA6B969A", .name = "opendata.muenchen.de - Weihnachtsmärkte München 2026",
     .name_ja = "opendata.muenchen.de - Weihnachtsmärkte München 2026",
@@ -8169,25 +7969,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "ADESAMPA on dados.prefeitura.sp.gov.br. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_DAC9270A23", .name = "dadosabertos.bndes.gov.br - Debêntures - Histórico da Carteira",
-    .name_ja = "dadosabertos.bndes.gov.br - Debêntures - Histórico da Carteira",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8881462b-3e5b-4f44-972a-dadc2318baac&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 8881462b-3e5b-4f44-972a-dadc2318baac "
-      "(Debêntures - Histórico da Carteira) from dataset Renda Variável "
-      "on dadosabertos.bndes.gov.br. datastore_search API, offset "
-      "paging, each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_37C1378800", .name = "dadosabertos.poa.br - Frota Escolar",
     .name_ja = "dadosabertos.poa.br - Frota Escolar",
@@ -8913,7 +8694,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=3b7cbdd7-e57d-423b-80b5-edd572831a52&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=3b7cbdd7-e57d-423b-80b5-edd572831a52&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -9044,26 +8825,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "2015 – October 19, 2026 on opendata.hawaii.gov. datastore_search "
       "API, offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_02332143CF", .name = "opendata.nhsbsa.net - SCMD_WIP_202209",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202209",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=3858ee0d-b342-4963-bf24-044a6d47e6e9&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 3858ee0d-b342-4963-bf24-044a6d47e6e9 "
-      "(SCMD_WIP_202209) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_17084B549C", .name = "opendata.muenchen.de - 15 Minuten Werte 2008",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2008",
@@ -9661,27 +9422,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Programas de Aceleração de Startups on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_062BB5EB14", .name = "dadosabertos.bndes.gov.br - Participações Acionárias - Histórico "
-      "da Carteira",
-    .name_ja = "dadosabertos.bndes.gov.br - Participações Acionárias - Histórico da Carteira",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8fdf87c4-9f60-4dc3-bd53-d9f291d5530c&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 8fdf87c4-9f60-4dc3-bd53-d9f291d5530c "
-      "(Participações Acionárias - Histórico da Carteira) from dataset "
-      "Renda Variável on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_29856C4CD6", .name = "dadosabertos.poa.br - Pontos - Táxi",
     .name_ja = "dadosabertos.poa.br - Pontos - Táxi",
@@ -10413,7 +10153,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=cafd9f6e-7d44-418a-b527-e532216ee605&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=cafd9f6e-7d44-418a-b527-e532216ee605&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -10546,26 +10286,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Campaign Contributions Received By Hawaii State and County "
       "Candidates From January 1, 2015 – October 19, 2026 on "
       "opendata.hawaii.gov. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_1B45F0C091", .name = "opendata.nhsbsa.net - SCMD_WIP_202210",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202210",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=707b9d2f-960d-46ad-aa8d-734e95de33f7&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 707b9d2f-960d-46ad-aa8d-734e95de33f7 "
-      "(SCMD_WIP_202210) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_BE25F4B29C", .name = "opendata.muenchen.de - Tageswerte Wetter 2008",
@@ -11167,25 +10887,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Atendimento Mei on dados.prefeitura.sp.gov.br. datastore_search "
       "API, offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_476F162694", .name = "dadosabertos.bndes.gov.br - Desembolsos via Renda Variável",
-    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos via Renda Variável",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d446ae3e-5ef8-47e4-bfe8-fbb51fbea20d&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource d446ae3e-5ef8-47e4-bfe8-fbb51fbea20d "
-      "(Desembolsos via Renda Variável) from dataset Renda Variável on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_D63F3E7C50", .name = "dadosabertos.poa.br - IPTU 2013",
     .name_ja = "dadosabertos.poa.br - IPTU 2013",
@@ -11929,7 +11630,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7aea96b2-d5c4-45de-9877-3a9375f01da3&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=7aea96b2-d5c4-45de-9877-3a9375f01da3&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -12084,26 +11785,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "October 19, 2026 on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_0A17EFB81A", .name = "opendata.nhsbsa.net - SCMD_WIP_202211",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202211",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=405a251c-b21c-4365-94bf-cc22aef54c37&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 405a251c-b21c-4365-94bf-cc22aef54c37 "
-      "(SCMD_WIP_202211) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_F0494CAE38", .name = "opendata.muenchen.de - 15 Minuten Werte 2009",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2009",
@@ -12681,28 +12362,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource c7ebf3b9-70ba-4c69-beec-e473b20e5af1 "
       "(atendimentos_mei_unidades_maio - 2025.xlsx) from dataset "
       "Atendimento Mei on dados.prefeitura.sp.gov.br. datastore_search "
-      "API, offset paging, each row is a tabular record with its own "
-      "columns." },
-
-  { .id = "JO64_CKANDS_22C45BD1B5", .name = "dadosabertos.bndes.gov.br - Remuneração da Diretoria do Sistema "
-      "BNDES",
-    .name_ja = "dadosabertos.bndes.gov.br - Remuneração da Diretoria do Sistema BNDES",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=c5cd449b-d096-4bd3-9b6e-bf974cae7eef&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource c5cd449b-d096-4bd3-9b6e-bf974cae7eef "
-      "(Remuneração da Diretoria do Sistema BNDES) from dataset "
-      "Remuneração dos administradores e conselheiros das empresas do "
-      "Sistema BNDES on dadosabertos.bndes.gov.br. datastore_search "
       "API, offset paging, each row is a tabular record with its own "
       "columns." },
 
@@ -13408,7 +13067,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=6c2db30b-93af-4ddb-99f6-c90c59ecbb7f&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=6c2db30b-93af-4ddb-99f6-c90c59ecbb7f&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -13543,26 +13202,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "October 19, 2026 on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_B215083A37", .name = "opendata.nhsbsa.net - SCMD_WIP_202212",
-    .name_ja = "opendata.nhsbsa.net - SCMD_WIP_202212",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=6b5d0d41-ab9a-4897-add8-d9b86e0cde26&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 6b5d0d41-ab9a-4897-add8-d9b86e0cde26 "
-      "(SCMD_WIP_202212) from dataset Provisional Secondary Care "
-      "Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_4E6C3E20E0", .name = "opendata.muenchen.de - Tageswerte Wetter 2009",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2009",
@@ -14123,28 +13762,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource bbcd07a9-041d-41e0-a8bc-13b0242e2d5b "
       "(agendamentos_teia_sampacast_abril - 2025.xlsx) from dataset "
       "Agendamentos Espaços de Trabalho on dados.prefeitura.sp.gov.br. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
-
-  { .id = "JO64_CKANDS_419DC33AA2", .name = "dadosabertos.bndes.gov.br - Remuneração dos Conselhos de "
-      "Administração e Fiscal",
-    .name_ja = "dadosabertos.bndes.gov.br - Remuneração dos Conselhos de Administração e Fiscal",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=720aec01-8600-4a08-8b64-9a9f3e367119&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 720aec01-8600-4a08-8b64-9a9f3e367119 "
-      "(Remuneração dos Conselhos de Administração e Fiscal) from "
-      "dataset Remuneração dos administradores e conselheiros das "
-      "empresas do Sistema BNDES on dadosabertos.bndes.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
 
@@ -14833,7 +14450,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=a6c57635-48c4-4a7e-8979-3252ad60aeb8&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=a6c57635-48c4-4a7e-8979-3252ad60aeb8&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -14968,26 +14585,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "October 19, 2026 on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_F0804EDB86", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202301",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202301",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=97a34588-b5b0-4c87-9515-34c2796cd9f0&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 97a34588-b5b0-4c87-9515-34c2796cd9f0 "
-      "(SCMD_PROVISIONAL_202301) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_A330850E06", .name = "opendata.muenchen.de - 15 Minuten Werte 2010",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2010",
@@ -15570,26 +15167,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Agendamentos Espaços de Trabalho on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_66D5297257", .name = "dadosabertos.bndes.gov.br - Recebimento de dividendos BNDESPAR",
-    .name_ja = "dadosabertos.bndes.gov.br - Recebimento de dividendos BNDESPAR",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=461b0852-e6ad-400b-a00e-630fddc65d47&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 461b0852-e6ad-400b-a00e-630fddc65d47 "
-      "(Recebimento de dividendos BNDESPAR) from dataset Recebimento de "
-      "dividendos on dadosabertos.bndes.gov.br. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_A9FBE5B59D", .name = "dadosabertos.poa.br - IPTU 2016",
     .name_ja = "dadosabertos.poa.br - IPTU 2016",
@@ -16313,7 +15890,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=19bdf4c4-dbb1-438f-80a2-34ee472175cd&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=19bdf4c4-dbb1-438f-80a2-34ee472175cd&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -16448,26 +16025,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "October 19, 2026 on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_FC86728FC9", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202302",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202302",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=1baf14b1-7213-4f45-a70a-b8f965265976&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 1baf14b1-7213-4f45-a70a-b8f965265976 "
-      "(SCMD_PROVISIONAL_202302) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_683606C677", .name = "opendata.muenchen.de - Tageswerte Wetter 2010",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2010",
@@ -17053,26 +16610,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Programa Fortalecimento de Cadeias Produtivas on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_DB97CA288D", .name = "dadosabertos.bndes.gov.br - Recebimento de dividendos FINAME",
-    .name_ja = "dadosabertos.bndes.gov.br - Recebimento de dividendos FINAME",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=f12305d1-416e-4dea-a65c-4a1d94706d28&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource f12305d1-416e-4dea-a65c-4a1d94706d28 "
-      "(Recebimento de dividendos FINAME) from dataset Recebimento de "
-      "dividendos on dadosabertos.bndes.gov.br. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_2EF1227B97", .name = "dadosabertos.poa.br - IPTU 2017",
     .name_ja = "dadosabertos.poa.br - IPTU 2017",
@@ -17776,7 +17313,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=f1a9cd7d-5263-41ae-ba51-0183329c72f8&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=f1a9cd7d-5263-41ae-ba51-0183329c72f8&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -17911,26 +17448,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Hawaii Noncandidate Committees From January 1, 2015 – October "
       "19, 2026 on opendata.hawaii.gov. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_FF261624A6", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202303",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202303",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=31830d0c-e0bb-4efe-9916-551fb7a9b70a&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 31830d0c-e0bb-4efe-9916-551fb7a9b70a "
-      "(SCMD_PROVISIONAL_202303) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_D9480AD957", .name = "opendata.muenchen.de - 15 Minuten Werte 2011",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2011",
@@ -18515,25 +18032,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(cadeias_produtivas_atividades_abril - 2025.xlsx) from dataset "
       "Programa Fortalecimento de Cadeias Produtivas on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_E4EC0195D1", .name = "dadosabertos.bndes.gov.br - Publicidade",
-    .name_ja = "dadosabertos.bndes.gov.br - Publicidade",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=3a8cf156-6f20-47eb-863a-5e0446969368&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 3a8cf156-6f20-47eb-863a-5e0446969368 "
-      "(Publicidade) from dataset Publicidade on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_E05EF03CFF", .name = "dadosabertos.poa.br - IPTU 2018",
@@ -19277,7 +18775,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d2534067-6824-461a-a69f-873fc3dbc12d&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d2534067-6824-461a-a69f-873fc3dbc12d&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -19412,26 +18910,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "– October 19, 2026 on opendata.hawaii.gov. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_0AEEF1BE98", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202304",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202304",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=a80422a6-f0fd-40c3-9a1b-93aaba9cdad7&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource a80422a6-f0fd-40c3-9a1b-93aaba9cdad7 "
-      "(SCMD_PROVISIONAL_202304) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_0461829386", .name = "opendata.muenchen.de - Tageswerte Wetter 2011",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2011",
@@ -19997,25 +19475,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(cadeias_produtivas_atividades_maio - 2025.xlsx) from dataset "
       "Programa Fortalecimento de Cadeias Produtivas on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_2C52FD07EB", .name = "dadosabertos.bndes.gov.br - Revista do BNDES",
-    .name_ja = "dadosabertos.bndes.gov.br - Revista do BNDES",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=efaf19c7-0a9a-4fdf-9569-08f0a285e31e&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource efaf19c7-0a9a-4fdf-9569-08f0a285e31e "
-      "(Revista do BNDES) from dataset Publicações do BNDES on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_86E8331C93", .name = "dadosabertos.poa.br - IPTU 2019",
@@ -20746,7 +20205,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=ba32e857-7add-4b11-b5d2-ed3fabf9504d&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=ba32e857-7add-4b11-b5d2-ed3fabf9504d&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -20879,26 +20338,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Hawaii Noncandidate Committees From January 1, 2015 – October "
       "19, 2026 on opendata.hawaii.gov. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_6BA11ABB3B", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202305",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202305",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=cd1740a7-74b5-474b-a3d6-fb8b025f7dcf&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource cd1740a7-74b5-474b-a3d6-fb8b025f7dcf "
-      "(SCMD_PROVISIONAL_202305) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_A332253EDC", .name = "opendata.muenchen.de - 15 Minuten Werte 2012",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2012",
@@ -21482,25 +20921,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "por distrito - 2017 on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_B21B05869D", .name = "dadosabertos.bndes.gov.br - Setorial do BNDES",
-    .name_ja = "dadosabertos.bndes.gov.br - Setorial do BNDES",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=e9754385-135f-46a5-806e-a42eab201a4a&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource e9754385-135f-46a5-806e-a42eab201a4a "
-      "(Setorial do BNDES) from dataset Publicações do BNDES on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_690AD4FD60", .name = "dadosabertos.poa.br - IPTU 2020",
     .name_ja = "dadosabertos.poa.br - IPTU 2020",
@@ -22229,7 +21649,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=e1117805-697d-4adb-bcf8-05aa4885aa92&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=e1117805-697d-4adb-bcf8-05aa4885aa92&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -22363,26 +21783,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(CSV) from dataset Office of Health Care Assurance OHCA "
       "Facilities on opendata.hawaii.gov. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_66F41910DA", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202306",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202306",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=164beafa-018f-408f-a83b-faad6c0524a7&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 164beafa-018f-408f-a83b-faad6c0524a7 "
-      "(SCMD_PROVISIONAL_202306) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_E9D809762C", .name = "opendata.muenchen.de - Tageswerte Wetter 2012",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2012",
@@ -22967,25 +22367,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Denúncias - PROCON Paulistano on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_0270BCC1FC", .name = "dadosabertos.bndes.gov.br - Políticas Operacionais",
-    .name_ja = "dadosabertos.bndes.gov.br - Políticas Operacionais",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=5c422a72-57af-4073-b030-2116a6befc6b&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 5c422a72-57af-4073-b030-2116a6befc6b "
-      "(Políticas Operacionais) from dataset Políticas Operacionais on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_D4F15D90EF", .name = "dadosabertos.poa.br - IPTU 2021",
     .name_ja = "dadosabertos.poa.br - IPTU 2021",
@@ -23712,7 +23093,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=69c671ce-dd67-4374-92e8-ffa4a730a2cb&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=69c671ce-dd67-4374-92e8-ffa4a730a2cb&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -23844,26 +23225,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource 12d9fcce-0d16-493e-9687-ce17134623cd "
       "(CSV) from dataset Police Stations (Statewide) on "
       "opendata.hawaii.gov. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_2512858EC9", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202307",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202307",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=883f610a-d8bc-4c86-83ec-7366da158f19&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 883f610a-d8bc-4c86-83ec-7366da158f19 "
-      "(SCMD_PROVISIONAL_202307) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_D9A739FD92", .name = "opendata.muenchen.de - 15 Minuten Werte 2013",
@@ -24446,25 +23807,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "- PROCON Paulistano on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_27A21FA64F", .name = "dadosabertos.bndes.gov.br - Patrocínios",
-    .name_ja = "dadosabertos.bndes.gov.br - Patrocínios",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=6fbed3ec-0a3f-4cce-b58b-36d70810cc5a&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 6fbed3ec-0a3f-4cce-b58b-36d70810cc5a "
-      "(Patrocínios) from dataset Patrocínios on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_2692A817FB", .name = "dadosabertos.poa.br - IPTU 2022",
     .name_ja = "dadosabertos.poa.br - IPTU 2022",
@@ -25187,7 +24529,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=961a55c4-9fed-428c-9fbd-394248410ac7&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=961a55c4-9fed-428c-9fbd-394248410ac7&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -25301,26 +24643,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(CSV) from dataset Hospitals on opendata.hawaii.gov. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_422D4519A3", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202308",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202308",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=aaba07fa-bec4-436e-8fc6-ca7e756dee42&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource aaba07fa-bec4-436e-8fc6-ca7e756dee42 "
-      "(SCMD_PROVISIONAL_202308) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_6E823E8C90", .name = "opendata.muenchen.de - Tageswerte Wetter 2013",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2013",
@@ -25901,25 +25223,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "- PROCON Paulistano on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_1CECAB9CF6", .name = "dadosabertos.bndes.gov.br - Organograma",
-    .name_ja = "dadosabertos.bndes.gov.br - Organograma",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=c609ce7b-ed0e-4b28-9986-d224a223b722&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource c609ce7b-ed0e-4b28-9986-d224a223b722 "
-      "(Organograma) from dataset Organograma on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_292983E23B", .name = "dadosabertos.poa.br - IPTU 2023",
     .name_ja = "dadosabertos.poa.br - IPTU 2023",
@@ -26668,7 +25971,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=254c36e1-a065-466c-837e-df0f8adc6da1&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=254c36e1-a065-466c-837e-df0f8adc6da1&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -26801,26 +26104,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(CSV) from dataset Ahupuaa on opendata.hawaii.gov. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_A1EF006D55", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202309",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202309",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=9ad945bd-c4ca-42e0-b590-9221cdbc2630&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 9ad945bd-c4ca-42e0-b590-9221cdbc2630 "
-      "(SCMD_PROVISIONAL_202309) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_26A6176230", .name = "opendata.muenchen.de - 15 Minuten Werte 2014",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2014",
@@ -27408,26 +26691,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_98EAA5851E", .name = "dadosabertos.bndes.gov.br - Operações indiretas automáticas",
-    .name_ja = "dadosabertos.bndes.gov.br - Operações indiretas automáticas",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=612faa0b-b6be-4b2c-9317-da5dc2c0b901&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 612faa0b-b6be-4b2c-9317-da5dc2c0b901 "
-      "(Operações indiretas automáticas) from dataset Operações de "
-      "Financiamento on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_A8BCAB537D", .name = "dadosabertos.poa.br - IPTU 2024",
     .name_ja = "dadosabertos.poa.br - IPTU 2024",
@@ -28151,7 +27414,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d0abc519-a6db-4f90-83d8-fbffca813487&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=d0abc519-a6db-4f90-83d8-fbffca813487&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -28245,26 +27508,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(薬局廃止休止一覧2026年度) from dataset 薬局一覧 on "
       "opendata.city.minato.tokyo.jp. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_C516C8F22D", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202310",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202310",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=3ce28089-9a5f-416d-87f1-b991ad3a6a8e&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 3ce28089-9a5f-416d-87f1-b991ad3a6a8e "
-      "(SCMD_PROVISIONAL_202310) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_70CC709692", .name = "opendata.muenchen.de - Tageswerte Wetter 2014",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2014",
@@ -28848,26 +28091,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_337C905971", .name = "dadosabertos.bndes.gov.br - Operações não automáticas",
-    .name_ja = "dadosabertos.bndes.gov.br - Operações não automáticas",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=6f56b78c-510f-44b6-8274-78a5b7e931f4&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 6f56b78c-510f-44b6-8274-78a5b7e931f4 "
-      "(Operações não automáticas) from dataset Operações de "
-      "Financiamento on dadosabertos.bndes.gov.br. datastore_search "
-      "API, offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_C087CD471E", .name = "dadosabertos.poa.br - IPTU 2025",
     .name_ja = "dadosabertos.poa.br - IPTU 2025",
@@ -29592,7 +28815,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=ee2eda4c-fe6b-469a-9708-c70fe9ab315e&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=ee2eda4c-fe6b-469a-9708-c70fe9ab315e&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -29707,26 +28930,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "from dataset Affidavits Filed By Hawaii State and County "
       "Candidates on opendata.hawaii.gov. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_188A1474B6", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202311",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202311",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=22233dc9-307b-4f78-8c5f-1a0fd0d8bae6&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 22233dc9-307b-4f78-8c5f-1a0fd0d8bae6 "
-      "(SCMD_PROVISIONAL_202311) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_3D8B2260C0", .name = "opendata.muenchen.de - 15 Minuten Werte 2015",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2015",
@@ -30312,27 +29515,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Denúncia (2024) - Planilha Geral) from dataset Dados de "
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_880E810016", .name = "dadosabertos.bndes.gov.br - Operações de exportação pós-embarque "
-      "bens",
-    .name_ja = "dadosabertos.bndes.gov.br - Operações de exportação pós-embarque bens",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0cfe4594-44bf-48a8-a79a-686fc2d0db95&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 0cfe4594-44bf-48a8-a79a-686fc2d0db95 "
-      "(Operações de exportação pós-embarque bens) from dataset "
-      "Operações de Exportação pré e pós Embarque on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_74BE44DCED", .name = "dadosabertos.poa.br - IPTU 2026",
@@ -31082,7 +30264,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=8db8641a-d7a5-4e71-98d0-a0fa5a6b08a7&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=8db8641a-d7a5-4e71-98d0-a0fa5a6b08a7&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -31199,26 +30381,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "State and County Candidates on opendata.hawaii.gov. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_E5161CD473", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202312",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202312",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=e23f3262-0cd8-4c50-b28b-469d66fbf677&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource e23f3262-0cd8-4c50-b28b-469d66fbf677 "
-      "(SCMD_PROVISIONAL_202312) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_5CE4B30D18", .name = "opendata.muenchen.de - Tageswerte Wetter 2015",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2015",
@@ -31807,26 +30969,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_77AE91E75E", .name = "dadosabertos.bndes.gov.br - Operações de exportação pré-embarque",
-    .name_ja = "dadosabertos.bndes.gov.br - Operações de exportação pré-embarque",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=81f5d4d7-b5d0-460d-8639-423df942045b&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 81f5d4d7-b5d0-460d-8639-423df942045b "
-      "(Operações de exportação pré-embarque) from dataset Operações de "
-      "Exportação pré e pós Embarque on dadosabertos.bndes.gov.br. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
 
   { .id = "JO64_CKANDS_282E67FFF3", .name = "dadosabertos.poa.br - Vistorias",
     .name_ja = "dadosabertos.poa.br - Vistorias",
@@ -32570,7 +31712,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=0c8faa52-abe8-401e-a02c-718c07df7a0e&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=0c8faa52-abe8-401e-a02c-718c07df7a0e&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -32680,26 +31822,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource 0f225b91-b865-49e5-9eae-b09258295d7e "
       "(CSV) from dataset National Bridge Inventory on "
       "opendata.hawaii.gov. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_AEE5D03088", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202401",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202401",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=062f67bf-eb8e-41e6-84e4-14a3276f1947&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 062f67bf-eb8e-41e6-84e4-14a3276f1947 "
-      "(SCMD_PROVISIONAL_202401) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_990D37DDD1", .name = "opendata.muenchen.de - 15 Minuten Werte 2016",
@@ -33285,27 +32407,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_C61324AC0E", .name = "dadosabertos.bndes.gov.br - Operações de exportação pós-embarque "
-      "- serviços de engenharia",
-    .name_ja = "dadosabertos.bndes.gov.br - Operações de exportação pós-embarque - serviços de engenharia",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d158033b-f6cb-4609-9717-a9cb2ff7ffc5&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource d158033b-f6cb-4609-9717-a9cb2ff7ffc5 "
-      "(Operações de exportação pós-embarque - serviços de engenharia) "
-      "from dataset Operações de Exportação pré e pós Embarque on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_E95540BF81", .name = "dadosabertos.poa.br - Gestor Previdenciário",
     .name_ja = "dadosabertos.poa.br - Gestor Previdenciário",
     .category = "open-data", .portal = "https://dadosabertos.poa.br",
@@ -33382,25 +32483,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Crashes_2019) from dataset California Crash Reporting System "
       "(CCRS) on data.ca.gov. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_5DE53090AF", .name = "data.corkcity.ie - Graveyards",
-    .name_ja = "data.corkcity.ie - Graveyards",
-    .category = "open-data", .portal = "https://data.corkcity.ie",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.corkcity.ie/api/3/action/datastore_search?resource_id=4ee7dbf5-74f8-48a2-98a9-98e7ca2fa69c&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 4ee7dbf5-74f8-48a2-98a9-98e7ca2fa69c "
-      "(Graveyards) from dataset Cork City Graveyards on "
-      "data.corkcity.ie. datastore_search API, offset paging, each row "
-      "is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_979ABF9887", .name = "data.city.fukuyama.hiroshima.jp - 2026年1月新規食品営業許認可施設一覧.xlsx",
     .name_ja = "data.city.fukuyama.hiroshima.jp - 2026年1月新規食品営業許認可施設一覧.xlsx",
@@ -34021,7 +33103,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=5f6443f9-04ef-46fe-b4b9-f4ccfbdfa7cb&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=5f6443f9-04ef-46fe-b4b9-f4ccfbdfa7cb&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -34133,26 +33215,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(薬局廃止休止一覧2025年度) from dataset 薬局一覧 on "
       "opendata.city.minato.tokyo.jp. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_A3EE8292B8", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202402",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202402",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=eca8cd61-6afc-4571-b377-5a9c9a56c1a8&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource eca8cd61-6afc-4571-b377-5a9c9a56c1a8 "
-      "(SCMD_PROVISIONAL_202402) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_A9CDAF990D", .name = "opendata.muenchen.de - Tageswerte Wetter 2016",
     .name_ja = "opendata.muenchen.de - Tageswerte Wetter 2016",
@@ -34720,27 +33782,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_F5F3CA6EE5", .name = "dadosabertos.bndes.gov.br - Resultados do BNDES com operações "
-      "equalizadas",
-    .name_ja = "dadosabertos.bndes.gov.br - Resultados do BNDES com operações equalizadas",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=358f0edc-81c4-43f2-9250-b12d5d883b47&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 358f0edc-81c4-43f2-9250-b12d5d883b47 "
-      "(Resultados do BNDES com operações equalizadas) from dataset "
-      "Operações equalizadas on dadosabertos.bndes.gov.br. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
 
   { .id = "JO64_CKANDS_6B0B80C7F1", .name = "dadosabertos.poa.br - Servidores Ativos",
     .name_ja = "dadosabertos.poa.br - Servidores Ativos",
@@ -35477,7 +34518,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=9760b0ed-3f7a-40d1-8d35-ed8e0e7eed95&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=9760b0ed-3f7a-40d1-8d35-ed8e0e7eed95&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -35608,26 +34649,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(CSV) from dataset Dams on opendata.hawaii.gov. datastore_search "
       "API, offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_0A5CED46D5", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202403",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202403",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=bd34e7b2-67f9-499c-850d-39f64fa96664&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource bd34e7b2-67f9-499c-850d-39f64fa96664 "
-      "(SCMD_PROVISIONAL_202403) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_9A2A815C62", .name = "opendata.muenchen.de - 15 Minuten Werte 2017",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2017",
@@ -36211,27 +35232,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Denúncia (2022) - Planilha Geral) from dataset Dados de "
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_3A6B68EF29", .name = "dadosabertos.bndes.gov.br - Operações com Entes da Administração "
-      "Direta",
-    .name_ja = "dadosabertos.bndes.gov.br - Operações com Entes da Administração Direta",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ea4e5da3-e586-4225-a460-c5aa09e36100&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource ea4e5da3-e586-4225-a460-c5aa09e36100 "
-      "(Operações com Entes da Administração Direta) from dataset "
-      "Operações com Entes da Administração Pública Direta on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_DC22CF2617", .name = "dadosabertos.poa.br - Solicitação de consultas especializadas "
@@ -36953,7 +35953,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=4a9281f6-5e6e-4c64-9fae-ce8db78e8c0b&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=4a9281f6-5e6e-4c64-9fae-ce8db78e8c0b&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -37083,26 +36083,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource 03a17f71-a3b5-4f9f-96e8-1d54aba7a918 "
       "(CSV) from dataset Parcels - Honolulu County (Island of Oahu) on "
       "opendata.hawaii.gov. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_D616738B4C", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202404",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202404",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=b65209e0-27c0-4f28-85cf-063737fccd68&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource b65209e0-27c0-4f28-85cf-063737fccd68 "
-      "(SCMD_PROVISIONAL_202404) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_DBBD1C2923", .name = "opendata.muenchen.de - Tageswerte Wetter 2017",
@@ -37692,25 +36672,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Denúncia (2022) - Planilha Geral) from dataset Dados de "
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_C5002C3230", .name = "dadosabertos.bndes.gov.br - Indicadores",
-    .name_ja = "dadosabertos.bndes.gov.br - Indicadores",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d8ffa944-3251-497e-81cd-4e4dfb16e739&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource d8ffa944-3251-497e-81cd-4e4dfb16e739 "
-      "(Indicadores) from dataset Mobilidade Brasil on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_ABA7A18EFD", .name = "dadosabertos.poa.br - Solicitação de consultas especializadas "
@@ -38439,7 +37400,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=55cfa0a9-58dd-46af-b644-fa68fe3f45cd&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=55cfa0a9-58dd-46af-b644-fa68fe3f45cd&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -38568,26 +37529,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(CSV) from dataset Hawaii Community Development Authority (HCDA) "
       "Districts on opendata.hawaii.gov. datastore_search API, offset "
       "paging, each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_B0B6D9328E", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202405",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202405",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=870576ac-8828-4a9c-bd66-6c251f64a49f&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource 870576ac-8828-4a9c-bd66-6c251f64a49f "
-      "(SCMD_PROVISIONAL_202405) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_EF4026C277", .name = "opendata.muenchen.de - 15 Minuten Werte 2018",
     .name_ja = "opendata.muenchen.de - 15 Minuten Werte 2018",
@@ -39153,25 +38094,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Denúncia (2021) - Planilha Geral) from dataset Dados de "
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_AD4F057A7D", .name = "dadosabertos.bndes.gov.br - Fichas projetos",
-    .name_ja = "dadosabertos.bndes.gov.br - Fichas projetos",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ed69dbee-4eda-4831-9492-d41ea27ba8d9&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource ed69dbee-4eda-4831-9492-d41ea27ba8d9 "
-      "(Fichas projetos) from dataset Mobilidade Brasil on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_82D2C19C10", .name = "dadosabertos.poa.br - Solicitação de consultas especializadas "
@@ -39904,7 +38826,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=0e5974a1-d66d-40f8-85a4-750adc470f26&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=0e5974a1-d66d-40f8-85a4-750adc470f26&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -40032,26 +38954,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource a709a5b9-2a67-488c-aa10-a699259c837b "
       "(wordpress_closed.csv) from dataset Projects Closed on "
       "opendata.hawaii.gov. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_48E61316F9", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202406",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202406",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=a39c844f-8b04-4b06-acbb-8293269e260f&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource a39c844f-8b04-4b06-acbb-8293269e260f "
-      "(SCMD_PROVISIONAL_202406) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_DBF9D5AC67", .name = "opendata.muenchen.de - Tageswerte Wetter 2018",
@@ -40622,25 +39524,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Denúncias - PROCON Paulistano on dados.prefeitura.sp.gov.br. "
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
-
-  { .id = "JO64_CKANDS_D670F4E3AD", .name = "dadosabertos.bndes.gov.br - Indicadores Visão de futuro",
-    .name_ja = "dadosabertos.bndes.gov.br - Indicadores Visão de futuro",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ccd357c0-196c-4e7f-9d80-e782ef2ff7d0&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource ccd357c0-196c-4e7f-9d80-e782ef2ff7d0 "
-      "(Indicadores Visão de futuro) from dataset Mobilidade Brasil on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_A60ED27258", .name = "dadosabertos.poa.br - Solicitação de consultas especializadas "
       "2022",
@@ -41363,7 +40246,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=0c38fbf9-477f-46fc-91ac-eeb1285dff16&limit=100&offset=0",
+    .url = "https://justicehub.in/api/3/action/datastore_search?resource_id=0c38fbf9-477f-46fc-91ac-eeb1285dff16&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
@@ -41491,26 +40374,6 @@ static const hp_source HP3B64_CKANDS[] = {
     .description = "CKAN datastore resource c04fed96-133e-49b1-87d7-52f759db401a "
       "(Projects Awarded (CSV)) from dataset Projects Awarded on "
       "opendata.hawaii.gov. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_DF3D46DB5C", .name = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202407",
-    .name_ja = "opendata.nhsbsa.net - SCMD_PROVISIONAL_202407",
-    .category = "open-data", .portal = "https://opendata.nhsbsa.net",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.nhsbsa.net/api/3/action/datastore_search?resource_id=a8bcace7-602a-4c2c-af12-be49b9763835&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "VMP_PRODUCT_NAME,UNIT_OF_MEASURE_NAME,_id",
-    .description = "CKAN datastore resource a8bcace7-602a-4c2c-af12-be49b9763835 "
-      "(SCMD_PROVISIONAL_202407) from dataset Provisional Secondary "
-      "Care Medicines Data (SCMD) with indicative price on "
-      "opendata.nhsbsa.net. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_4F668A9D0A", .name = "opendata.muenchen.de - 15 Minuten Werte 2019",
@@ -42078,27 +40941,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(Denúncia (2020) - Planilha Geral) from dataset Dados de "
       "Reclamações e Denúncias - PROCON Paulistano on "
       "dados.prefeitura.sp.gov.br. datastore_search API, offset paging, "
-      "each row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_A54EE94DF0", .name = "dadosabertos.bndes.gov.br - Instituições financeiras "
-      "repassadoras de microcrédito",
-    .name_ja = "dadosabertos.bndes.gov.br - Instituições financeiras repassadoras de microcrédito",
-    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=206af6b7-7810-4307-bed6-81d485f076b1&limit=100&offset=0",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 206af6b7-7810-4307-bed6-81d485f076b1 "
-      "(Instituições financeiras repassadoras de microcrédito) from "
-      "dataset Instituições financeiras repassadoras de Microcrédito on "
-      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_9DBF942002", .name = "dadosabertos.poa.br - Solicitação de consultas especializadas "

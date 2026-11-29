@@ -18,15 +18,76 @@
  * that justify them, which the manifest has nowhere to put. Regenerating over
  * it reverts them, so the generator refuses to without --force. See CLAUDE.md,
  * "Batch tooling".
+ *
+ * ── 2026-11-14: 65 of these 82 rows are OCCURRENCE REGISTERS ───────────────
+ * `.occurrence_rows = 1` (lib/hpengine.h) is set on every `crime-incident`
+ * (56) and `precursor-incident` (9) row here, and on NONE of the 17
+ * `crime-statistics` rows. The flag states what the FILE is, so it is applied
+ * by record_type and not by any one run's numbers.
+ *
+ * WHY. These files are the NPA-standard crime open-data layout, in which every
+ * column is CATEGORICAL and no column is an identifier — so the published file
+ * expresses two different offences as the same bytes, and a content hash
+ * cannot tell them apart. That is correct for a CATALOGUE (sec-nga-tod serves
+ * one product 14 times byte for byte and storing it once is real dedupe) and
+ * wrong for a register of events, where collapsing a repeat puts fewer crimes
+ * in the database than the police published. This is the same reversal
+ * hp3b25_jppolice.c records for Gifu and Shizuoka on 2026-10-24; this file was
+ * simply never reached by that pass, and CLAUDE.md carried it as an open LEAD
+ * until the published files were read.
+ *
+ * MEASURED on the published bytes, 2026-11-14, not inferred from the sibling:
+ *   tokyo_2024zitensyatou.csv (JO30_TOKYO_CRIME_BICYCLE_2024), 15 columns,
+ *   28,831 data rows: 28,779 distinct WHOLE rows and 28,683 distinct under
+ *   this row's declared 10-part id_keys. Of the 148 that collide on that key,
+ *   96 DIFFER in a later column (発生場所／被害者の年齢／施錠関係 …) and the
+ *   in-page content-hash guard already keeps them — which is why the registry
+ *   sweep reports 52 and not 148. The remaining 52 are byte-identical, and
+ *   only this flag can keep them. The largest group is THREE bicycles taken
+ *   from one parking area in 羽村市五ノ神３丁目 on 2024-02-24 at 09:00, all
+ *   locked, victim in their 50s: three thefts, and the database held one.
+ *
+ *   zencho.files/R6.csv (JO30_TOKYO_ZENCHO_R6), 11 columns, 5,490 data rows,
+ *   5,470 distinct whole, 20 byte-identical repeats — read separately because
+ *   the precursor files are a different family and the flag must not be set on
+ *   inference. The largest group is THREE 痴漢 reports in 八王子市大塚 on a
+ *   Friday at 20:00 in May 2024, victim a female teenager, on the road,
+ *   suspect on foot: three reported offences stored as one.
+ *
+ * WHY THE 17 STATISTICS ROWS ARE EXCLUDED, and the check that they are: the
+ * CHOME rows read 認知件数 — one row per 市区町丁 carrying COUNTS, keyed on
+ * 市区町丁 alone. An occurrence number there would manufacture rows rather than
+ * preserve them. The `crime-statistics` set and the `CHOME` set were confirmed
+ * to be the same 17 rows, so the record_type test and the file family agree.
+ *
+ * The flag keys a repeat on its occurrence number WITHIN the published file,
+ * which is a fact about that document and not an invented identity, and the
+ * FIRST of a group keeps the uid it already had — so turning it on adds rows
+ * and re-keys none.
  */
 #include "lib/hpengine.h"
 
+/* `.lang = "ja"` (2026-11-07) on the Japanese-language rows below: an unset
+ * lang is stamped "en" by lib/hpengine.c, so `lang=` filters in /api/intel and
+ * semantic search missed them. Set where the host is .jp or the row's name or
+ * description carries kana; English pages (/en/, /english/, *_en collections)
+ * keep the default. */
+/* 2026-11-09: every "crime-incident" row below carries occurrence_rows = 1.
+ * These are incident registers whose columns are all categorical (offence,
+ * method, station, chome, date, HOUR), so two different incidents can be the
+ * same bytes: JO30_TOKYO_CRIME_PARTS_2023 publishes 1,377 rows of which 1,361
+ * are distinct, and the content-hash guard stored 1,361 — 16 crimes the
+ * police published, gone. The flag keys a repeat on its occurrence number in
+ * the file (CLAUDE.md, the Gifu/JCG case), and the first of a group keeps the
+ * uid it already had. It states what the FILE is, so it is on every incident
+ * row, not only the ones a run caught repeating. */
 static const hp_source HP30TOKYO_TOKYOCRIME[] = {
   { .id = "JO30_TOKYO_CRIME_CHOME_R8", .name = "Tokyo Metropolitan Police - offences by chome, type and modus "
       "(cumulative January to August 2026)",
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 8月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.csv",
@@ -55,6 +116,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 7月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.7.csv",
@@ -83,6 +145,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 6月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.6.csv",
@@ -111,6 +174,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 5月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.5.csv",
@@ -138,6 +202,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 4月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.4.csv",
@@ -166,6 +231,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 3月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.3.csv",
@@ -196,6 +262,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 2月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.2.csv",
@@ -224,6 +291,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 1月累計　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R8.1.csv",
@@ -252,6 +320,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 令和7年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R7.csv",
@@ -280,6 +349,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 令和6年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R6.csv",
@@ -308,6 +378,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 令和5年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R5.csv",
@@ -336,6 +407,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 令和4年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R4.csv",
@@ -362,6 +434,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 令和3年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R3.csv",
@@ -388,6 +461,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 令和2年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/R2.csv",
@@ -414,6 +488,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 平成31年(令和元年)　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/H31.csv",
@@ -440,6 +515,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 平成30年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/H30.csv",
@@ -466,6 +542,7 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 区市町村の町丁別、罪種別及び手口別認知件数 平成29年　区市町村の町丁別、罪種別及び手口別認知件数",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html",
     .record_type = "crime-statistics",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"chome\",\"statistics\",\"opendata\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.files/H29.csv",
@@ -491,8 +568,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -511,8 +590,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -531,8 +612,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -553,8 +636,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -575,8 +660,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -596,8 +683,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -616,8 +705,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 平成30年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2018zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -637,8 +728,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -658,8 +751,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -678,8 +773,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -699,8 +796,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -721,8 +820,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -742,8 +843,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -762,8 +865,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和元年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2019zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -783,8 +888,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -803,8 +910,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -823,8 +932,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -845,8 +956,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -867,8 +980,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -887,8 +1002,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -907,8 +1024,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和2年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2020zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -928,8 +1047,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -949,8 +1070,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -969,8 +1092,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -990,8 +1115,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1012,8 +1139,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1032,8 +1161,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1053,8 +1184,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和3年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2021zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1074,8 +1207,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1095,8 +1230,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1115,8 +1252,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1137,8 +1276,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1159,8 +1300,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1179,8 +1322,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1199,8 +1344,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和4年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2022zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1220,8 +1367,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1241,8 +1390,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1261,8 +1412,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1282,8 +1435,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1304,8 +1459,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1324,8 +1481,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1345,8 +1504,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和5年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2023zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1366,8 +1527,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1387,8 +1550,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1407,8 +1572,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1429,8 +1596,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1451,8 +1620,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1472,8 +1643,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1492,8 +1665,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和6年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2024zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1513,8 +1688,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　部品ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"buhinnerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025buhinnerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1534,8 +1711,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　ひったくり",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"hittakuri\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025hittakuri.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1554,8 +1733,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　オートバイ盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"ootobaitou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025ootobaitou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1576,8 +1757,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　車上ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"syazyounerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025syazyounerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1598,8 +1781,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　自動販売機ねらい",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidouhanbaikinerai\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025zidouhanbaikinerai.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1619,8 +1804,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　自動車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zidousyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025zidousyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1640,8 +1827,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 犯罪発生情報 令和7年　自転車盗",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.html",
     .record_type = "crime-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"incident\",\"geocoded\",\"zitensyatou\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/hanzaihasseijyouhou.files/tokyo_2025zitensyatou.csv",
     .charset = "cp932",
     .id_keys = "罪名+手口+管轄警察署（発生地）+管轄交番・駐在所（発生地）+市区町村コード（発生地）+都道府県（発生地）+市区町村（発生地）+町丁目（発生地）+発生年月日（始期）+発生時（始期）",
@@ -1662,8 +1851,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 令和6年　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R6.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1683,8 +1874,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 令和7年　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R7.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1704,8 +1897,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 1月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.1.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1725,8 +1920,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 2月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.2.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1746,8 +1943,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 3月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.3.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1767,8 +1966,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 4月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.4.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1788,8 +1989,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 5月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.5.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1809,8 +2012,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 6月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.6.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",
@@ -1830,8 +2035,10 @@ static const hp_source HP30TOKYO_TOKYOCRIME[] = {
     .name_ja = "警視庁 前兆事案認知情報 7月累計　前兆事案認知情報",
     .category = "police", .portal = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.html",
     .record_type = "precursor-incident",
+    .lang = "ja",
     .tags = "\"japan\",\"tokyo\",\"crime\",\"police\",\"keishicho\",\"fraud\",\"precursor\",\"incident\"",
     .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    .occurrence_rows = 1,   /* a register of EVENTS: see the file header */
     .url = "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/zencho.files/R8.csv",
     .charset = "cp932",
     .id_keys = "事案名+発生年月+発生曜日+発生時+発生区市町村+発生場所+発生場所詳細+被害者性別+被害者年代+被害者学職別+被疑者の交通手段",

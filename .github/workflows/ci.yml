@@ -118,6 +118,24 @@ jobs:
         working-directory: native
         run: make selftest
 
+      # CLAUDE.md documents `make collectors-def-check` as failing while any
+      # registered collector key has no line in core/collectors.def (a key
+      # under grp_unassigned on every page), and no CI step ran it — so the
+      # check that was supposed to catch an unassigned beat caught nothing.
+      - name: Every collector has a group (collectors-def-check)
+        working-directory: native
+        run: make collectors-def-check
+
+      # The measuring tools' own fixtures: each tool's model of the engine
+      # (request headers, wall vocabulary, JSON path, key resolution, page-2
+      # arithmetic, C row reader, struct-field coverage). A tool whose model
+      # has drifted produces verdicts that read like measurements, so the
+      # fixtures are a gate, not a convenience. No network: the probe's
+      # fixtures run against a server on 127.0.0.1.
+      - name: Tool self-tests
+        working-directory: native
+        run: make tools-selftest
+
       - name: Unit tests (dispatcher fan-out)
         working-directory: native
         run: make unit
@@ -154,6 +172,14 @@ jobs:
       - name: RSS/Atom toolkit (a dead feed is not an empty feed)
         working-directory: native
         run: make rsstest
+
+      # The GTFS Realtime protobuf decoder (lib/gtfsrt.c): hand-encoded bytes
+      # only, no network — a negative delay, two translations, unknown fields
+      # skipped, truncation refused at every cut, and an empty body told apart
+      # from a header-only feed (an honest empty).
+      - name: GTFS Realtime decoder
+        working-directory: native
+        run: make gtfsrttest
 
       - name: Lint collector sources
         working-directory: native
@@ -383,15 +409,20 @@ jobs:
   # cancelled at 90 inside test_source_category. The ceiling is 150 so the job
   # reports a result; the real fix is still what those two tests cover.
   #
-  # 2026-11-29: that fix is in. test_source_category and test_service_vec run
-  # on one registration in 8 in a sanitizer tree (tests/unit/run.sh), and the
-  # whole test step measured 20 min 48 s on the first run with it (17 s and
-  # 44 s for the two). test_sourceindexapi is the next largest at about 3 min
-  # and is not sampled. 90 is the old ceiling back, with roughly 3x headroom on
-  # one reading.
+  # AND THAT TEST DOUBLED WITH THE REGISTRY (2026-11-24, run 43830436833 on
+  # PR #75, read from the job's own timestamps as above): the job took 73.0
+  # min, and test_source_category was **34.6 min of it — 2,076 s, from 765 s**
+  # when the registry held 58,055 sources and now 105,208. Every other test
+  # together was 35.1 min (test_service_vec 435 s, test_sourceindexapi 390 s,
+  # the rest under 3 min each). Several runs before that one were cancelled at
+  # the 90-min ceiling, on main as well as on PRs. So the test runs in a job
+  # of its own: each half has the whole ceiling, and the next doubling of the
+  # registry costs that test's job and nothing else. Two JOBS rather than a
+  # matrix so the existing `thread-sanitizer` check keeps its name for any
+  # branch protection that requires it.
   thread-sanitizer:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       DEBIAN_FRONTEND: noninteractive
     steps:
@@ -409,6 +440,30 @@ jobs:
 
       - name: Unit tests under ThreadSanitizer
         working-directory: native
+        env:
+          JO_UNIT_SKIP: '^test_source_category$'
+        run: make tsan-test
+
+  # test_source_category under TSan, split out of the job above (see there).
+  thread-sanitizer-source-category:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
+            mecab-ipadic-utf8 util-linux
+
+      - name: test_source_category under ThreadSanitizer
+        working-directory: native
+        env:
+          JO_UNIT_ONLY: '^test_source_category$'
         run: make tsan-test
 
   # 57 JS files, a tracked lockfile and a vitest block that was configured in
@@ -617,6 +672,14 @@ jobs:
       - name: RSS/Atom toolkit (a dead feed is not an empty feed)
         working-directory: native
         run: make rsstest
+
+      # The GTFS Realtime protobuf decoder (lib/gtfsrt.c): hand-encoded bytes
+      # only, no network — a negative delay, two translations, unknown fields
+      # skipped, truncation refused at every cut, and an empty body told apart
+      # from a header-only feed (an honest empty).
+      - name: GTFS Realtime decoder
+        working-directory: native
+        run: make gtfsrttest
 
       # Deliberately NOT repeated here: lint-sources and audit-sources. Both
       # are pure python3 over the source text with no platform-dependent

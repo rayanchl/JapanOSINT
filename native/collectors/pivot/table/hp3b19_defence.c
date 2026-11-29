@@ -29,6 +29,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=CONTRACTING_AGENCY_NAME%3A%22DEPT+OF+THE+NAVY%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -54,6 +68,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=CONTRACTING_AGENCY_NAME%3A%22DEPT+OF+THE+ARMY%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -78,6 +106,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=CONTRACTING_AGENCY_NAME%3A%22DEPT+OF+THE+AIR+FORCE%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -102,6 +144,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=CONTRACTING_AGENCY_NAME%3A%22DEFENSE+LOGISTICS+AGENCY%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -125,6 +181,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=CONTRACTING_AGENCY_NAME%3A%22DEPT+OF+DEFENSE%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -147,6 +217,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221510%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -170,6 +254,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221520%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -192,6 +290,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221550%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -214,6 +326,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221005%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -236,6 +362,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221410%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     /* An FPDS ATOM entry has no <id>; its <link> is one generic search URL for
      * every entry, and agency+PIID+mod+transaction repeats across delivery
@@ -244,7 +384,6 @@ static const hp_source HP3B19_DEFENCE[] = {
      * different award (100 emitted, 99 stored). The entry's own title (action,
      * order number, vendor, amount) plus its modified timestamp was unique on
      * all 100 entries of the 10-page walk, live 2026-09-15. */
-    .id_keys = "title+modified",
     .interval = 21600,
     .page_param = "start",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
@@ -267,6 +406,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221420%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -289,6 +442,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221810%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -312,6 +479,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%221905%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -334,6 +515,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%225840%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -356,6 +551,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%225865%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -380,6 +589,20 @@ static const hp_source HP3B19_DEFENCE[] = {
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&templateName=1.5.3&q=PRODUCT_OR_SERVICE_CODE%3A%226665%22",
     .array_path = "entry",
+    /* id_keys MEASURED 2026-11-16 over six pages (60 entries) of each of the 16
+       FPDS feeds, 960 entries: 60 distinct of 60 distinct whole entries on every
+       feed, none unresolved. An entry is an AWARD or an IDV, so `,` chooses the
+       contract-id tuple of whichever it is (an award — a part that is absent joins as "", so an
+       award with no referenced IDV still resolves — or an IDV). The spec is
+       kept under hp_pick_s's 512-byte buffer on purpose: a 553-byte spelling
+       was silently cut mid-token. The engine keeps the feed's `ns1:`
+       prefix in every flattened segment and a dotted token is matched
+       EXACTLY, so the prefix is part of the key: the first spelling, without
+       it, matched 0 of 200 records and the engine's own id-keys-unmatched
+       notice said so. The entry <link> is NOT an identity
+       (1 distinct of 60 on three feeds), and dropping the referenced-IDV part
+       collapses AIRFORCE to 3 of 60. Undeclared, the uid was the entry title. */
+    .id_keys = "content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:PIID+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:modNumber+content.ns1:award.ns1:awardID.ns1:awardContractID.ns1:transactionNumber+content.ns1:award.ns1:awardID.ns1:referencedIDVID.ns1:PIID,content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:PIID+content.ns1:IDV.ns1:contractID.ns1:IDVID.ns1:modNumber",
     .date_keys = "modified",
     .interval = 21600,
     .page_param = "start",
@@ -400,9 +623,19 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "defence-budget-line",
     .tags = "\"defence\",\"budget\",\"spending\",\"usa\",\"dod\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.usaspending.gov/api/v2/agency/097/sub_agency/?fiscal_year=2025&limit=100",
+    /* 2026-11-09: fiscal_year was frozen at 2025. {date-9m:%Y} is the most
+     * recent CLOSED US fiscal year (FY ends 30 Sep; FY2027 answered HTTP 400
+     * "outside the range of current submissions" on 2026-11-07), and
+     * date_back steps one year back if the year answers no records. The
+     * records carry no year, so date_field stamps the rendered one into id_keys
+     * — without it each year would overwrite the last year's figures.
+     * Measured that day: FY2026 answers 25 sub-agencies, 25 distinct `name`;
+     * the old key `abbreviation` is EMPTY on 4 of the 25 (21 distinct where
+     * present), which sent those 4 to the fallback list. */
+    .url = "https://api.usaspending.gov/api/v2/agency/097/sub_agency/?fiscal_year={date-9m:%Y}&limit=100",
     .array_path = "results",
-    .id_keys = "abbreviation",
+    .date_back = 1, .date_step = "y", .date_field = "fiscal_year",
+    .id_keys = "name+fiscal_year",
     .interval = 21600,
     .page_param = "page",
     .title_keys = "name",
@@ -420,9 +653,18 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "defence-budget-line",
     .tags = "\"defence\",\"budget\",\"appropriation\",\"usa\",\"dod\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.usaspending.gov/api/v2/agency/097/federal_account/?fiscal_year=2025&limit=100",
+    /* 2026-11-09: fiscal_year was frozen at 2025. {date-9m:%Y} is the most
+     * recent CLOSED US fiscal year (FY ends 30 Sep; FY2027 answered HTTP 400
+     * "outside the range of current submissions" on 2026-11-07), and
+     * date_back steps one year back if the year answers no records. The
+     * records carry no year, so date_field stamps the rendered one into id_keys
+     * — without it each year would overwrite the last year's figures.
+     * Measured that day: FY2026 answers 153 federal accounts over two pages
+     * (100 + 53), 153 distinct `code`. */
+    .url = "https://api.usaspending.gov/api/v2/agency/097/federal_account/?fiscal_year={date-9m:%Y}&limit=100",
     .array_path = "results",
-    .id_keys = "code",
+    .date_back = 1, .date_step = "y", .date_field = "fiscal_year",
+    .id_keys = "code+fiscal_year",
     .interval = 21600,
     .page_param = "page",
     .title_keys = "name",
@@ -441,17 +683,31 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "defence-budget-line",
     .tags = "\"defence\",\"budget\",\"program\",\"usa\",\"dod\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    /* `sort=name&order=asc` because this row cycles. The API names its
-     * allowed set in its own error: `Field 'sort' is outside valid values
+    /* `sort=name&order=asc` because this row cycled (until 2026-11-09, see
+     * below; the sort still makes the three-page walk repeatable). The API
+     * names its allowed set in its own error: `Field 'sort' is outside valid values
      * ['name', 'obligated_amount', 'gross_outlay_amount']` — the money
      * columns move between runs, the name does not. Measured 2026-10-24:
      * accepted, honoured, total unchanged at 209 (three pages, so the
      * cycle is a no-op and the sort is what makes it repeatable). */
-    .url = "https://api.usaspending.gov/api/v2/agency/097/program_activity/?fiscal_year=2025&limit=100&sort=name&order=asc",
+    /* 2026-11-09: fiscal_year was frozen at 2025. {date-9m:%Y} is the most
+     * recent CLOSED US fiscal year (FY ends 30 Sep; FY2027 answered HTTP 400
+     * "outside the range of current submissions" on 2026-11-07), and
+     * date_back steps one year back if the year answers no records. The
+     * records carry no year, so date_field stamps the rendered one into id_keys
+     * — without it each year would overwrite the last year's figures.
+     * This is the row date_back is for: measured that day, FY2026 answers
+     * HTTP 200 with `total: 0` (USDA's agency 012 too), so the run steps to
+     * FY2025, which answers 209 activities over three pages (100 + 100 + 9),
+     * 209 distinct `name`. page_resume is gone: three pages complete inside
+     * the ceiling (the 2026-10-24 note above says the cycle was a no-op), and
+     * the engine refuses page_resume on a row with a date token. */
+    .url = "https://api.usaspending.gov/api/v2/agency/097/program_activity/?fiscal_year={date-9m:%Y}&limit=100&sort=name&order=asc",
     .array_path = "results",
+    .date_back = 1, .date_step = "y", .date_field = "fiscal_year",
+    .id_keys = "name+fiscal_year",
     .interval = 21600,
     .page_param = "page",
-    .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
     .title_keys = "name",
     .description = "Every program activity the Department of Defense obligated "
       "against in the fiscal year, named as it appears in the budget "
@@ -467,8 +723,18 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "defence-budget-line",
     .tags = "\"defence\",\"budget\",\"objectclass\",\"usa\",\"dod\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.usaspending.gov/api/v2/agency/097/object_class/?fiscal_year=2025&limit=100",
+    /* 2026-11-09: fiscal_year was frozen at 2025. {date-9m:%Y} is the most
+     * recent CLOSED US fiscal year (FY ends 30 Sep; FY2027 answered HTTP 400
+     * "outside the range of current submissions" on 2026-11-07), and
+     * date_back steps one year back if the year answers no records. The
+     * records carry no year, so date_field stamps the rendered one into id_keys
+     * — without it each year would overwrite the last year's figures.
+     * Measured that day: FY2026 answers 35 object classes, 35 distinct `name`
+     * (the records carry no code). */
+    .url = "https://api.usaspending.gov/api/v2/agency/097/object_class/?fiscal_year={date-9m:%Y}&limit=100",
     .array_path = "results",
+    .date_back = 1, .date_step = "y", .date_field = "fiscal_year",
+    .id_keys = "name+fiscal_year",
     .interval = 21600,
     .page_param = "page",
     .title_keys = "name",
@@ -487,8 +753,17 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "defence-budget-line",
     .tags = "\"defence\",\"budget\",\"function\",\"usa\",\"dod\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.usaspending.gov/api/v2/agency/097/budget_function/?fiscal_year=2025",
+    /* 2026-11-09: fiscal_year was frozen at 2025. {date-9m:%Y} is the most
+     * recent CLOSED US fiscal year (FY ends 30 Sep; FY2027 answered HTTP 400
+     * "outside the range of current submissions" on 2026-11-07), and
+     * date_back steps one year back if the year answers no records. The
+     * records carry no year, so date_field stamps the rendered one into id_keys
+     * — without it each year would overwrite the last year's figures.
+     * Measured that day: FY2026 answers 6 budget functions, 6 distinct `name`. */
+    .url = "https://api.usaspending.gov/api/v2/agency/097/budget_function/?fiscal_year={date-9m:%Y}",
     .array_path = "results",
+    .date_back = 1, .date_step = "y", .date_field = "fiscal_year",
+    .id_keys = "name+fiscal_year",
     .interval = 21600,
     .title_keys = "name",
     .description = "Department of Defense obligations grouped by budget function and "
@@ -525,8 +800,18 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "defence-budget-line",
     .tags = "\"defence\",\"budget\",\"award\",\"usa\",\"dod\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.usaspending.gov/api/v2/agency/097/obligations_by_award_category/?fiscal_year=2025",
+    /* 2026-11-09: fiscal_year was frozen at 2025. {date-9m:%Y} is the most
+     * recent CLOSED US fiscal year (FY ends 30 Sep; FY2027 answered HTTP 400
+     * "outside the range of current submissions" on 2026-11-07), and
+     * date_back steps one year back if the year answers no records. The
+     * records carry no year, so date_field stamps the rendered one into id_keys
+     * — without it each year would overwrite the last year's figures.
+     * Measured that day: FY2026 answers 6 award categories, 6 distinct
+     * `category`. */
+    .url = "https://api.usaspending.gov/api/v2/agency/097/obligations_by_award_category/?fiscal_year={date-9m:%Y}",
     .array_path = "results",
+    .date_back = 1, .date_step = "y", .date_field = "fiscal_year",
+    .id_keys = "category+fiscal_year",
     .interval = 21600,
     .title_keys = "category",
     .description = "Department of Defense obligations split across the award "
@@ -571,13 +856,28 @@ static const hp_source HP3B19_DEFENCE[] = {
       "appear here as addressable records rather than as a browsable "
       "page" },
 
+  /* The twelve GOV.UK Search organisation rows below walk `start` in steps of
+   * 50 and used to declare no `order`, so their pages were Elasticsearch's
+   * relevance-default order over a live index — a walk with no stable sort,
+   * which skips a record for every one it repeats. They carry the ascending
+   * `order=public_timestamp` UK_GOVUK_MOD_PUBS above already carries, the
+   * offset bound in the URL (`start=0`), and `page_resume = 1` so that a
+   * collection which outgrows its ceiling is read over a cycle instead of an
+   * ascending walk dropping its NEWEST records. Measured 2026-11-07 (DES and
+   * the RPT format): `order=frobnicate` is HTTP 422, so the parameter is
+   * validated; `order=public_timestamp` and `-public_timestamp` answer
+   * different first pages; the search's own total is unchanged by the sort
+   * (594 / 594, 18,867 / 18,867); start=0 and start=50 are disjoint; and a
+   * deep page (start=5000) read twice is identical. Every org's total read the
+   * same day is under its ceiling, so each walk completes and the cycle is a
+   * no-op until it is not. */
   { .id = "UK_GOVUK_DES_PUBS", .name = "GOV.UK Search — Defence Equipment and Support publications",
     .name_ja = "GOV.UK 英国防装備支援庁刊行物",
     .category = "government", .portal = "https://www.gov.uk",
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"procurement\",\"des\",\"publication\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-equipment-and-support&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-equipment-and-support&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -585,6 +885,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -604,7 +905,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"research\",\"dstl\",\"science\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-science-and-technology-laboratory&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-science-and-technology-laboratory&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -612,9 +913,10 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
-    .page_max = 23,   /* 1,137 records at 50 a page, measured 2026-10-12; the 20-page default reached 1,000 */
+    .page_max = 30,   /* 1,137 records at 50 a page, measured 2026-10-12; 1,140 on 2026-11-07 — 23 pages (1,150) left 10 of headroom, and an ascending walk cut short drops the NEWEST */
     .title_keys = "title",
     .description = "Documents published by Dstl, the MOD research agency, as "
       "structured records with title, path, format, organisation and "
@@ -630,7 +932,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"submarine\",\"nuclear\",\"sda\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=submarine-delivery-agency&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=submarine-delivery-agency&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -638,6 +940,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -656,7 +959,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"estate\",\"infrastructure\",\"dio\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-infrastructure-organisation&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-infrastructure-organisation&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -664,6 +967,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -681,7 +985,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"procurement\",\"pricing\",\"ssro\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=single-source-regulations-office&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=single-source-regulations-office&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -689,6 +993,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -707,7 +1012,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"nuclear\",\"warhead\",\"awe\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=atomic-weapons-establishment&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=atomic-weapons-establishment&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -715,6 +1020,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -732,7 +1038,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"nuclear\",\"deterrent\",\"dno\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-nuclear-organisation&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-nuclear-organisation&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -740,6 +1046,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -756,7 +1063,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"innovation\",\"dasa\",\"funding\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-and-security-accelerator&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-and-security-accelerator&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -764,6 +1071,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -781,7 +1089,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "export-control-document",
     .tags = "\"exportcontrol\",\"uk\",\"licensing\",\"dualuse\",\"ecju\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=export-control-joint-unit&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=export-control-joint-unit&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -789,6 +1097,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -808,7 +1117,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "nuclear-regulatory-document",
     .tags = "\"nuclear\",\"uk\",\"regulator\",\"safeguards\",\"onr\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=office-for-nuclear-regulation&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=office-for-nuclear-regulation&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -816,6 +1125,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -833,7 +1143,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"hydrography\",\"maritime\",\"ukho\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=uk-hydrographic-office&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=uk-hydrographic-office&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -841,6 +1151,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -858,7 +1169,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "government-publication",
     .tags = "\"defence\",\"uk\",\"safety\",\"inquiry\",\"dsa\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-safety-authority&count=50",
+    .url = "https://www.gov.uk/api/search.json?filter_organisations=defence-safety-authority&count=50&order=public_timestamp&start=0",
     .array_path = "results",
     .body_keys = "description",
     .date_keys = "public_timestamp",
@@ -866,6 +1177,7 @@ static const hp_source HP3B19_DEFENCE[] = {
     .interval = 21600,
     .link_keys = "link",
     .page_param = "start",
+    .page_resume = 1,   /* ascending: cycle rather than drop the newest if it outgrows the ceiling (note above UK_GOVUK_DES_PUBS) */
     .page_size = 50,
     .page_zero_based = 1,
     .title_keys = "title",
@@ -1331,7 +1643,18 @@ static const hp_source HP3B19_DEFENCE[] = {
     .record_type = "monitoring-station",
     .tags = "\"ctbto\",\"ims\",\"seismic\",\"monitoring\",\"nuclear\",\"channel\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://service.iris.edu/fdsnws/station/1/query?net=IM&level=channel&format=xml&nodata=404",
+    /* MEASURED 2026-11-16. Host: service.iris.edu now 301s to
+       service.earthscope.org, asked directly here. Identity: a Channel element
+       does not carry its Station or Network (they are its PARENTS), so no key
+       this row can declare is a record identity. The same query with
+       format=text returns one pipe-delimited line per channel epoch WITH those
+       codes (985 lines; Network+Station+Location+Channel+StartTime is 985 of
+       985, and 584 without StartTime) but loses the XML-only fields (Sensor
+       and DataLogger descriptions, ClockDrift, CalibrationUnits, Comment), so
+       the XML is kept and the gap stays recorded: re-reading as text is the
+       route if identity comes to matter more than those fields. date_keys
+       CreationDate is a Station field and matches no Channel record. */
+    .url = "https://service.earthscope.org/fdsnws/station/1/query?net=IM&level=channel&format=xml&nodata=404",
     .array_path = "Channel",
     .date_keys = "CreationDate",
     .interval = 86400,
@@ -1347,6 +1670,36 @@ static const hp_source HP3B19_DEFENCE[] = {
       "hydroacoustic one and is required before any recorded waveform "
       "from these stations can be interpreted" },
 
+
+  { .id = "IRIS_IMS_CHANNEL_EPOCHS", .name = "EarthScope IRIS DMC — IM network channel epochs (keyed)",
+    .name_ja = "IRIS IMネットワーク channel エポック一覧",
+    .category = "infrastructure", .portal = "https://service.earthscope.org",
+    .record_type = "monitoring-channel-epoch",
+    .tags = "\"ctbto\",\"ims\",\"seismic\",\"monitoring\",\"nuclear\",\"channel\"",
+    .mode = HP_CSV, .want = HP_ANY, .free_tier = 1,
+    /* The identity-bearing half of a deliberate PAIR with IRIS_IMS_CHANNELS,
+       added 2026-11-24. The XML row's Channel record does not carry its
+       Station or Network (they are parent elements), so it has no key; this
+       text form is one pipe-delimited line per channel epoch WITH the codes:
+       Network|Station|Location|Channel|Lat|Lon|Elev|Depth|Azimuth|Dip|
+       SensorDescription|Scale|ScaleFreq|ScaleUnits|SampleRate|StartTime|
+       EndTime. Measured 2026-11-16: 985 lines, and
+       Network+Station+Location+Channel+StartTime is 985 of 985 (584 without
+       StartTime — a channel is re-opened under the same code). What this form
+       lacks is in the XML row: sensor and datalogger descriptions, clock
+       drift, calibration units, comments. */
+    .url = "https://service.earthscope.org/fdsnws/station/1/query?net=IM&level=channel&format=text&nodata=404",
+    .csv_delim = "pipe", .csv_comment = "#", .csv_no_header = 1,
+    .id_keys = "col0+col1+col2+col3+col15",
+    .title_keys = "col1,col3",
+    .lat_key = "col4", .lon_key = "col5",
+    .date_keys = "col15",
+    .interval = 604800,
+    .description = "One record per channel epoch of the IM (International "
+      "Miscellaneous / CTBTO IMS-affiliated) network, with network, station, "
+      "location and channel codes, coordinates, elevation, depth, azimuth, "
+      "dip, sensor description, scale, sample rate and the epoch's start and "
+      "end. The keyed companion of the XML channel-metadata row." },
   { .id = "IAEA_NDS_GROUND_STATES", .name = "IAEA Nuclear Data Services — ground state properties of all "
       "known nuclides",
     .name_ja = "IAEA核データ 全核種基底状態",
