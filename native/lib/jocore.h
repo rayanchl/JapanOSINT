@@ -311,6 +311,40 @@ static inline int jo_body_is_html(const char *body) {
   return feed_body_is_html(body);
 }
 
+/* OVERPASS REPORTS A FAILED QUERY INSIDE A PARSEABLE HTTP 200.
+ *
+ * Measured 2026-11-29 on maps.mail.ru's Overpass mirror (API 0.7.62.4), the
+ * one mirror that answered from the measuring container. A query forced to
+ * time out (`[timeout:1]` over all of Japan's highways) and one forced out of
+ * memory (`[maxsize:1048576]`) each answer HTTP 200, `application/json`,
+ * about 400 bytes:
+ *
+ *   {"version":0.6,"generator":"Overpass API …","osm3s":{…},"elements":[],
+ *    "remark":"runtime error: Query timed out in \"query\" at line 1 after 2 seconds."}
+ *   … "remark":"runtime error: Query ran out of memory in \"query\" at line 1.
+ *               It would need at least 32 MB of RAM to continue."
+ *
+ * The control, a query that matches nothing, answers the same envelope with
+ * `"elements":[]` and NO `remark` member. So the two were byte-for-byte the
+ * same to every reader in this tree that looked at `elements` alone: a mirror
+ * that timed out mid-query read as an honest empty, rc=0 — rule 1's refusal
+ * wearing a success status, with the publisher's own field for it unread.
+ *
+ * Narrow on purpose: a root-level STRING `remark` that begins "runtime error"
+ * (both measured wordings do). Returns the remark's own text for the log
+ * line, or NULL. It answers whatever `elements` holds: a caller that can ask
+ * another mirror (lib/overpass.c) drops a partial list with it, and a caller
+ * that cannot (lib/hpengine.c, OVERPASS_GLOBAL) asks only when it was handed
+ * no elements, so that what one request did return is kept.
+ * lib/overpass.h exports the same rule as overpass_doc_runtime_error(). */
+static inline const char *jo_overpass_runtime_error(const cJSON *doc) {
+  if (!doc || !cJSON_IsObject(doc)) return NULL;
+  const cJSON *r = cJSON_GetObjectItemCaseSensitive(doc, "remark");
+  if (!r || !cJSON_IsString(r) || !r->valuestring) return NULL;
+  if (strncmp(r->valuestring, "runtime error", 13) != 0) return NULL;
+  return r->valuestring;
+}
+
 /* A MAINTENANCE NOTICE WITH NO <title> AT ALL, on a status that already
  * failed. This is the second route to the same finding as
  * jo_title_says_maintenance above, and it exists because that one could not

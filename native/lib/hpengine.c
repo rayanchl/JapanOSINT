@@ -2939,6 +2939,24 @@ static int hp_run_json(hp_run_state *st, const char *body) {
   }
 
   int arr_n = cJSON_GetArraySize(arr);
+  /* Overpass: a query that timed out or ran out of memory answers HTTP 200
+   * with an EMPTY `elements` and the cause in a root `remark` (measured
+   * 2026-11-29, lib/jocore.h). The error-document check above cannot see it,
+   * because the records array resolved — to nothing. Judged like an error
+   * document that carried no code: an errored run, not a successful empty
+   * one. Only an empty array reaches the test, so a response that handed over
+   * records is never reclassified. */
+  if (arr_n == 0) {
+    const char *rm = jo_overpass_runtime_error(doc);
+    if (rm) {
+      st->upstream_error = 1;
+      st->err_code = -1;
+      fprintf(stderr, "[hp:%s] HTTP 200 carrying an Overpass runtime error: %.200s\n",
+              s->id, rm);
+      cJSON_Delete(doc);
+      return st->emitted;
+    }
+  }
   /* Did the upstream actually move? Checked on the RECORDS, before anything is
    * counted or emitted, exactly as jsonlist_emit_paged() checks a VJSON walk.
    * hp_run's byte-identical test cannot see a server that ignores the cursor

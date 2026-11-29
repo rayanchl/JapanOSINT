@@ -792,6 +792,13 @@ static const hp_source T[] = {
    * answering an over-quota query with HTTP 200 and {"error":{"code":429}}:
    * `results` did not resolve, so the engine fell through to "root IS the
    * record" and filed a finding titled `<record_type> 429`. */
+  /* An Overpass row: `elements` resolves to an EMPTY array both for a query
+   * that matched nothing and for one that timed out — the second carries the
+   * cause in a root `remark` (test 64). */
+  { .id = "T_OVERPASS", .name = "overpass", .url = "https://x.test/op/interpreter?data=x",
+    .array_path = "elements", .title_keys = "tags.name", .id_keys = "id",
+    .record_type = "t-overpass", .interval = 3600, .free_tier = 1, .description = "d" },
+
   { .id = "T_ERRDOC", .name = "declared shape", .url = "https://x.test/ed?q={q}",
     .array_path = "results", .title_keys = "name", .id_keys = "id",
     .record_type = "t-errdoc", .free_tier = 1, .description = "d" },
@@ -6066,6 +6073,54 @@ int main(void) {
     ok(*c1 && *c2 && strcmp(c1, c2) != 0,
        "63d: keyed on :id the unchanged record is re-keyed (the control)");
   }
+
+  /* 64. OVERPASS REPORTS A FAILED QUERY INSIDE A PARSEABLE HTTP 200.
+   *
+   *     The REAL bytes, measured 2026-11-29 on maps.mail.ru's mirror: a query
+   *     forced to time out answers 200 with an empty `elements` and the cause
+   *     in `remark`. `elements` resolves, to nothing, so the error-document
+   *     check never ran and the row read rc=0 — an honest empty for a query
+   *     the mirror never finished. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"generator\":\"Overpass API 0.7.62.4 2390de5a\","
+    "\"osm3s\":{\"timestamp_osm_base\":\"2026-11-29T21:34:43Z\"},\"elements\":[],"
+    "\"remark\":\"runtime error: Query timed out in \\\"query\\\" at line 1 after 2 seconds.\"}");
+  g_ncap = 0;
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == -1 && cap_count("t-overpass", NULL) == 0,
+     "64: an Overpass timeout inside a 200 is an errored run, not an honest empty");
+  /* 64b: the out-of-memory wording, also measured, same prefix. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"elements\":[],\"remark\":\"runtime error: Query ran out of memory "
+    "in \\\"query\\\" at line 1. It would need at least 32 MB of RAM to continue.\"}");
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == -1, "64b: the out-of-memory remark is read the same way");
+  /* 64c control: the SAME envelope with no remark — a query that matched
+   * nothing — stays an honest empty. This is what makes 64 safe. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"generator\":\"Overpass API 0.7.62.4 2390de5a\",\"elements\":[]}");
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == 0 && cap_count("t-overpass", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+     "64c control: an empty result with no remark is still an honest empty");
+  /* 64d control: a remark that is NOT a runtime error is a note, not a failure. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"version\":0.6,\"elements\":[],\"remark\":\"served from a replica 3 minutes behind\"}");
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == 0, "64d control: a remark with other wording does not fail the run");
+  /* 64e control: records beside a runtime-error remark are kept — that shape
+   * is unmeasured, and a guess must not drop data. */
+  fx_reset();
+  fx_add("/op/interpreter", 200,
+    "{\"elements\":[{\"type\":\"node\",\"id\":7,\"tags\":{\"name\":\"A\"}}],"
+    "\"remark\":\"runtime error: Query timed out in \\\"print\\\" at line 1 after 26 seconds.\"}");
+  g_ncap = 0;
+  rc = run_source("T_OVERPASS", NULL);
+  ok(rc == 0 && cap_count("t-overpass", NULL) == 1,
+     "64e control: elements handed over beside a remark are stored");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

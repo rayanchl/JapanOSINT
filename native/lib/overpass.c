@@ -2,6 +2,7 @@
 #include "overpass.h"
 #include "geojson.h"
 #include "../core/httpclient.h"
+#include "jocore.h"        /* jo_overpass_runtime_error: a failed query inside a 200 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -60,9 +61,9 @@ static char *uri_encode(const char *s) {
  * informational. A syntax error is HTTP 400 with an HTML page and never
  * reaches here. Returns the remark text, or NULL when the doc is fine. */
 const char *overpass_doc_runtime_error(const cJSON *doc) {
-  const cJSON *r = doc ? cJSON_GetObjectItemCaseSensitive(doc, "remark") : NULL;
-  if (!r || !cJSON_IsString(r) || !r->valuestring) return NULL;
-  return strncmp(r->valuestring, "runtime error", 13) == 0 ? r->valuestring : NULL;
+  /* ONE rule, in lib/jocore.h, because lib/hpengine.c and OVERPASS_GLOBAL read
+   * Overpass too and are built without this file. */
+  return jo_overpass_runtime_error(doc);
 }
 
 /* POST data=<urlencoded query>; return parsed JSON doc or NULL. A document

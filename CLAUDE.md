@@ -1606,6 +1606,18 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
+**Overpass's `remark` was read by two sessions the same week, and there is
+ONE rule** (merged 2026-12-04): `jo_overpass_runtime_error()` in
+`lib/jocore.h`, which `overpass_doc_runtime_error()` (lib/overpass.h, main's
+spelling) returns. Main fixed `lib/overpass.c` and added the fifth mirror;
+this branch had also found the two other readers that looked at `elements`
+alone — `lib/hpengine.c` (the 18 hpengine rows that read Overpass directly:
+the error-document check could not see it because the array resolved, to
+nothing) and `OVERPASS_GLOBAL` in `geodata_world.c`. A walk with another
+mirror to ask drops a partial list beside the remark (main's rule); a reader
+with one endpoint asks only when it was handed no elements, so what one
+request returned is kept. `hptest` 64–64e, `test_overpass_remark.c` 1–8.
+
 **The registered count was 111,906** (2026-12-01, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): main's 111,604 (below) plus **batch 70's 302
