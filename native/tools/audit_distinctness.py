@@ -76,7 +76,52 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import audit_idkeys as AK          # noqa: E402  the shared mirrors live there
+import hpjson                       # noqa: E402  the engine's JSON model
+import jo_http                      # noqa: E402  the engine's agent and pacing
+
+
+class AK:
+    """The names this tool was written against in tools/audit_idkeys.py, as
+    thin delegations. That file's private mirrors of the engine (its flattener,
+    its `hp_flat_get`, its array picker, its pacing) moved into the shared
+    tools/hpjson.py and tools/jo_http.py on 2026-11-07, and this tool arrived
+    from the other branch still importing them — it died on its first fixture
+    the day the two met (`module 'audit_idkeys' has no attribute 'flat'`).
+    Delegating here keeps ONE model of the engine for every tool (rule 4c)
+    without rewriting this file's dict-shaped arithmetic."""
+    UA = jo_http.DEFAULT_UA
+    ENTITY_TOKEN = re.compile(r'\{(q|qd|qh|qu|date|ago|page|offset|size)')
+
+    @staticmethod
+    def paced(host, gap_s):
+        jo_http.PACER.gap_ms = int(gap_s * 1000)
+        jo_http.PACER.wait('https://%s/' % host)
+
+    @staticmethod
+    def flat(node):
+        """hp_flatten as a dict with lower-cased keys (first occurrence wins)."""
+        out = {}
+        for k, v in hpjson.hp_flatten(node):
+            out.setdefault(k.lower(), v)
+        return out
+
+    @staticmethod
+    def present(name, fields):
+        """hp_flat_get: exact key, else the last dotted segment."""
+        return hpjson.flat_get(list(fields.items()), name) is not hpjson.MISSING
+
+    @staticmethod
+    def pick_array(doc, path):
+        """The record array, or None. A declared path that does not resolve
+        falls back to the densest array of objects, as this tool has always
+        measured it; a document with no array at all is no records here."""
+        recs, how = hpjson.select_records(doc, path or None)
+        if how == 'declared-missing':
+            arr, _p, _c = hpjson.find_densest(doc)
+            return arr, 'fallback'
+        if how == 'root-record':
+            return None, how
+        return recs, how
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NATIVE = os.path.dirname(HERE)

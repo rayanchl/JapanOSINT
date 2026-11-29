@@ -118,7 +118,9 @@ int main(void) {
     strcat(body, "]}");
     cJSON *doc = cJSON_Parse(body);
     assert(doc);
-    ok(declared_total(doc) == 19342, "RecordCount is read as the declared total");
+    /* jo_declared_total (lib/pagewalk.c) is the ONE declared-total reader since
+     * the 2026-11-29 merge; lib/jsonlist.c no longer keeps a list of its own. */
+    ok(jo_declared_total(doc, 100, NULL, 0) == 19342, "RecordCount is read as the declared total");
     int full = 0;
     char *next = jsonlist_next_page(doc,
         "https://api.dhsprogram.com/rest/dhs/data?countryIds=GH&f=json&perpage=100&page=1",
