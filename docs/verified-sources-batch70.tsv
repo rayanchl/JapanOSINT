@@ -1,0 +1,303 @@
+id	verdict	shell_rc	sched_rc	emitted	stored	db_rows	available	secs	declared_rows	page_size	page_brake	note
+JO70_CMSPD_0127_AF37	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_029B_DD7E	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0330_B6E0	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_057A_5BCF	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_069D_826B	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_075A_D487	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0938_3DFA	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0B1A_DA3F	OK	0	0	2000	2001	2000	2000	4.2	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0BA7_2CB0	OK	0	0	2000	2001	2000	2000	9.4	273657	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_0D7D_E988	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0DDF_4325	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0F37_CAB0	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_0F6A_98C3	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_23EW_N7W9	OK	0	0	2400	2401	2400	2400	48.4	7471	200	12	first 12 pages; the row reads the whole table each run
+JO70_CMSPD_2483_F62B	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_252M_ZFP9	OK	0	0	2000	2001	2000	2000	5.0	439960	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_254E_694C	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_27EA_46A8	OK	0	0	2000	2001	2000	2000	5.6	2280232	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_284V_J9FZ	OK	0	0	2000	2001	2000	2000	13.1	13900	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_288B_4BED	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_2CA5_1007	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_2E55_8767	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_2FBD_6172	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_2FPU_CGBB	OK	0	0	56	56	56	56	2.7	56	500	4	complete under the brake
+JO70_CMSPD_32B2_9F88	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_32D8_3235	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_3614_1EEF	OK	0	0	2000	2001	2000	2000	4.7	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_385C_8C97	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_39DA_B8AB	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_3A83_EE2D	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_3F64_129E	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_3XEB_U9WP	OK	0	0	22	22	22	22	1.5	22	500	4	complete under the brake
+JO70_CMSPD_4269_8A74	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_4533_9861	OK	0	0	2000	2001	2000	2000	4.7	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_48NR_HQXX	OK	0	0	2000	2001	2000	2000	5.0	169700	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_4A4E_E0DA	OK	0	0	2000	2001	2000	2000	4.7	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_4E01_B899	OK	0	0	351	351	351	351	1.6	351	500	4	complete under the brake
+JO70_CMSPD_4GKM_5YPV	OK	0	0	784	784	784	784	3.2	784	500	4	complete under the brake
+JO70_CMSPD_4J6D_YZCE	OK	0	0	178	178	178	178	1.4	178	500	4	complete under the brake
+JO70_CMSPD_4JCV_ATW7	OK	0	0	2000	2001	2000	2000	6.3	5786	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_501B_ECD4	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_56D7_4994	OK	0	0	1200	1201	1200	1200	72.4	12239	100	12	first 12 pages; the row reads the whole table each run
+JO70_CMSPD_57E0_2991	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_59MQ_ZHTS	OK	0	0	2000	2001	2000	2000	6.9	7471	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_5D65_6DCF	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_5D9C_1E86	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_5E3A_BEE4	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_5F44_CB84	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_5GV4_JWYV	OK	0	0	33	33	33	33	1.4	33	500	4	complete under the brake
+JO70_CMSPD_5HK7_B79M	OK	0	0	2000	2001	2000	2000	4.1	2974	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_5SQM_2QKU	OK	0	0	27	27	27	27	1.5	27	500	4	complete under the brake
+JO70_CMSPD_5ZDX_NY2X	OK	0	0	27	27	27	27	1.5	27	500	4	complete under the brake
+JO70_CMSPD_632H_ZACA	OK	0	0	2000	2001	2000	2000	5.4	67018	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_6787_A1BF	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_6B8F_5372	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_6JPM_SXKC	OK	0	0	2400	2401	2400	2400	41.2	12409	200	12	first 12 pages; the row reads the whole table each run
+JO70_CMSPD_6PFG_WHMX	OK	0	0	840	840	840	840	3.0	840	500	4	complete under the brake
+JO70_CMSPD_6QXE_IQZ8	OK	0	0	660	660	660	660	3.1	660	500	4	complete under the brake
+JO70_CMSPD_6UYB_WAUB	OK	0	0	2000	2001	2000	2000	4.6	43434	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_730A_FCD0	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_7CV8_V37D	OK	0	0	21	21	21	21	1.5	21	500	4	complete under the brake
+JO70_CMSPD_7D6A_E7A6	OK	0	0	2000	2001	2000	2000	8.3	541422	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_7PEB_I4PI	OK	0	0	49	49	49	49	1.6	49	500	4	complete under the brake
+JO70_CMSPD_7T8X_U3IR	OK	0	0	1222	1222	1222	1222	4.1	1222	500	4	complete under the brake
+JO70_CMSPD_8283_8A65	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_84JM_WIUI	OK	0	0	2000	2001	2000	2000	4.5	4704	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_8634_F6A7	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_86E1_D1D1	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_8753_38D1	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_8C6B_FE40	OK	0	0	2000	2001	2000	2000	4.7	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_8C70_D353	OK	0	0	324	324	324	324	1.7	324	500	4	complete under the brake
+JO70_CMSPD_8C8A_B911	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_914A_7700	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_92BB_DE79	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_94F7_AB53	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_95RG_2USP	OK	0	0	2000	2001	2000	2000	4.4	278274	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_9735_7176	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_97XG_V3WV	OK	0	0	196	196	196	196	1.7	196	500	4	complete under the brake
+JO70_CMSPD_9873_722A	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_98D4_0871	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_993F_4504	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_99UE_W85F	OK	0	0	84	84	84	84	1.8	84	500	4	complete under the brake
+JO70_CMSPD_9B4A_75D5	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_9G7E_BTYT	OK	0	0	84	84	84	84	1.4	84	500	4	complete under the brake
+JO70_CMSPD_9N3S_KDB3	OK	0	0	2000	2001	2000	2000	4.8	18330	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_A0CB_CDAB	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_A174_A962	OK	0	0	2000	2001	2000	2000	8.1	520011	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_A55E_5B88	OK	0	0	1155	1155	1155	1155	4.2	1155	500	4	complete under the brake
+JO70_CMSPD_ADBA_1D45	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_AFCB_07D8	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_APYC_V239	OK	0	0	2000	2001	2000	2000	4.9	2408	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_AVTZ_F2GE	OK	0	0	2000	2001	2000	2000	7.7	2455	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_AXE7_S95E	OK	0	0	54	54	54	54	1.7	54	500	4	complete under the brake
+JO70_CMSPD_AZUM_44IV	OK	0	0	311	311	311	311	1.6	311	500	4	complete under the brake
+JO70_CMSPD_B06F_0828	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_B554_EF7E	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_B599_54C1	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_B9BF_6883	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_BB4C_DCDF	OK	0	0	2000	2001	2000	2000	4.3	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_BCE0_B5DB	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_BD7D_078A	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_BDD5_4A04	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_BS2R_24VH	OK	0	0	1120	1120	1120	1120	5.6	1120	500	4	complete under the brake
+JO70_CMSPD_BY6Q_6TC4	OK	0	0	504	504	504	504	2.6	504	500	4	complete under the brake
+JO70_CMSPD_BZSR_4MY4	OK	0	0	1305	1305	1305	1305	3.6	1305	500	4	complete under the brake
+JO70_CMSPD_C14E_6492	OK	0	0	2000	2001	2000	2000	4.7	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_C382_EAB7	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_C44D_BDE6	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_C713_00E8	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_C8A8_342E	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_CCBB_CBFA	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_CCN4_8VBY	OK	0	0	2000	2001	2000	2000	5.7	12412	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_CD1D_5F84	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_CFA7_E909	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_CLINICAL_DEPRESSION	OK	0	0	2000	2001	2000	2000	4.6	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_COMPLETE_QIP_DATA	OK	0	0	2400	2401	2400	2400	46.5	7558	200	12	first 12 pages; the row reads the whole table each run
+JO70_CMSPD_COVID_19_HCP	OK	0	0	2000	2001	2000	2000	4.3	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_CT36_NRCQ	OK	0	0	2000	2001	2000	2000	6.1	56767	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_D0CE_5CAD	OK	0	0	2000	2001	2000	2000	4.8	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_D150_D141	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_D1C9_D5B4	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_D226_80A4	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_D640_E528	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_D796_7F06	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_DC76_GH7X	OK	0	0	52	52	52	52	2.0	52	500	4	complete under the brake
+JO70_CMSPD_DGCK_SYFZ	OK	0	0	2000	2001	2000	2000	5.6	512209	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_DGMQ_AAT3	OK	0	0	2000	2001	2000	2000	7.5	2455	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_DJEN_97JU	OK	0	0	2000	2001	2000	2000	6.5	249662	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_E1A1_C9B4	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_E2BB_D371	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_E491_A466	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_E84D_D357	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_EA2D_9467	OK	0	0	2000	2001	2000	2000	4.7	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_ECB7_CB46	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_EDA0_92F0	OK	0	0	1100	1100	1100	1100	3.8	1100	500	4	complete under the brake
+JO70_CMSPD_F226_42B7	OK	0	0	2000	2001	2000	2000	4.4	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_F4GA_B9GX	OK	0	0	2000	2001	2000	2000	4.2	4623	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_F90C_2246	OK	0	0	2000	2001	2000	2000	4.6	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_FBFB_4B94	OK	0	0	2000	2001	2000	2000	4.5	42966	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_FCHE	OK	0	0	2000	2001	2000	2000	4.4	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_FP6G_2GSN	OK	0	0	2000	2001	2000	2000	4.8	24258	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_FYKJ_QJEE	OK	0	0	2000	2001	2000	2000	6.4	837102	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_G6VV_U9SR	OK	0	0	2000	2001	2000	2000	5.9	15007	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_GXKI_HRR8	OK	0	0	2000	2001	2000	2000	4.7	142340	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_HANV_RU8H	OK	0	0	56	56	56	56	1.6	56	500	4	complete under the brake
+JO70_CMSPD_HBF_MAP	OK	0	0	2000	2001	2000	2000	4.2	2242	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_HICP_9999	OK	0	0	53	53	53	53	4.3	53	500	4	complete under the brake
+JO70_CMSPD_HYPERCALCEMIA	OK	0	0	2000	2001	2000	2000	4.6	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_IF5V_4X48	OK	0	0	112	112	112	112	1.5	112	500	4	complete under the brake
+JO70_CMSPD_IFJZ_GE4W	OK	0	0	2000	2001	2000	2000	6.6	200387	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_IJH5_NB2V	OK	0	0	2000	2001	2000	2000	6.4	58744	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_ISRN_HQYY	OK	0	0	57	57	57	57	1.5	57	500	4	complete under the brake
+JO70_CMSPD_IY27_WZ37	OK	0	0	1177	1177	1177	1177	4.7	1177	500	4	complete under the brake
+JO70_CMSPD_K2ZE_BQVW	OK	0	0	1008	1008	1008	1008	3.9	1008	500	4	complete under the brake
+JO70_CMSPD_K653_4KA8	OK	0	0	319	319	319	319	1.7	319	500	4	complete under the brake
+JO70_CMSPD_KA5Z_IBE3	OK	0	0	2000	2001	2000	2000	4.4	10998	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_KTV_COMPREHENSIVE	OK	0	0	2000	2001	2000	2000	4.4	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_M5EG_UPU5	OK	0	0	2000	2001	2000	2000	4.7	581387	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_M5JG_JG7I	OK	0	0	55	55	55	55	1.6	55	500	4	complete under the brake
+JO70_CMSPD_MEDREC	OK	0	0	2000	2001	2000	2000	4.4	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_MUWA_IENE	OK	0	0	2000	2001	2000	2000	5.8	52305	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_MXTU_43QS	OK	0	0	2000	2001	2000	2000	4.5	4623	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_N0YB_UTIL	OK	0	0	2000	2001	2000	2000	4.2	634190	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_NASN_K89K	OK	0	0	27	27	27	27	1.7	27	500	4	complete under the brake
+JO70_CMSPD_NHSN_BSI	OK	0	0	2000	2001	2000	2000	4.5	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_NHSN_DE	OK	0	0	2000	2001	2000	2000	4.6	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_NRDB_3FCY	OK	0	0	2000	2001	2000	2000	4.6	17945	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_NRTH_MFG3	OK	0	0	2000	2001	2000	2000	4.1	63646	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_PPPW	OK	0	0	2000	2001	2000	2000	4.6	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_PTDS_R8IM	OK	0	0	2000	2001	2000	2000	4.7	2112	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_PUDB_WETR	OK	0	0	2000	2001	2000	2000	7.1	2455	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_Q9VS_R7WP	OK	0	0	1411	1411	1411	1411	7.9	1411	500	4	complete under the brake
+JO70_CMSPD_QATJ_NMWS	OK	0	0	2000	2001	2000	2000	4.4	4704	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_QIP_ICH_CAHPS	OK	0	0	2000	2001	2000	2000	5.8	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_QMDC_9999	OK	0	0	47	47	47	47	1.8	47	500	4	complete under the brake
+JO70_CMSPD_QOEG_W7CK	OK	0	0	44	44	44	44	1.6	44	500	4	complete under the brake
+JO70_CMSPD_QQW3_T4IE	OK	0	0	20	20	20	20	1.8	20	500	4	complete under the brake
+JO70_CMSPD_R5IX_SFXW	OK	0	0	2000	2001	2000	2000	7.1	418682	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_RRQW_56ER	OK	0	0	2000	2001	2000	2000	4.5	4623	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_RS6N_9QWG	OK	0	0	56	56	56	56	1.4	56	500	4	complete under the brake
+JO70_CMSPD_SHR	OK	0	0	2000	2001	2000	2000	4.3	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_SRR	OK	0	0	2000	2001	2000	2000	4.5	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_STRR	OK	0	0	2000	2001	2000	2000	4.5	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_SU9H_3PVJ	OK	0	0	2000	2001	2000	2000	4.6	2455	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_SVDT_C123	OK	0	0	2000	2001	2000	2000	8.4	148956	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_TAGD_9999	OK	0	0	643	643	643	643	3.5	643	500	4	complete under the brake
+JO70_CMSPD_TBRY_PC2D	OK	0	0	2000	2001	2000	2000	8.7	43931	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_TEE5_IXT5	OK	0	0	55	55	55	55	1.8	55	500	4	complete under the brake
+JO70_CMSPD_TPS	OK	0	0	2000	2001	2000	2000	4.3	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_TQKV_MGXQ	OK	0	0	320	320	320	320	1.6	320	500	4	complete under the brake
+JO70_CMSPD_U625_ZAE7	OK	0	0	23	23	23	23	1.5	23	500	4	complete under the brake
+JO70_CMSPD_UYX4_5S7F	OK	0	0	132	132	132	132	1.5	132	500	4	complete under the brake
+JO70_CMSPD_V9E4_NWHH	OK	0	0	2000	2001	2000	2000	4.8	79430	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_VAT_TOPIC	OK	0	0	2000	2001	2000	2000	4.3	7558	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_VTQA_M4ZN	OK	0	0	25	25	25	25	1.4	25	500	4	complete under the brake
+JO70_CMSPD_WKFW_KTHE	OK	0	0	2000	2001	2000	2000	4.4	9246	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_X663_BWBJ	OK	0	0	840	840	840	840	3.0	840	500	4	complete under the brake
+JO70_CMSPD_XCDC_V8BM	OK	0	0	54	54	54	54	2.8	54	500	4	complete under the brake
+JO70_CMSPD_Y2HD_N93E	OK	0	0	2000	2001	2000	2000	5.8	252468	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_Y9US_9XDF	OK	0	0	32	32	32	32	1.3	32	500	4	complete under the brake
+JO70_CMSPD_YC9T_DGBK	OK	0	0	2000	2001	2000	2000	4.7	6470	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_YIZN_ABXN	OK	0	0	2000	2001	2000	2000	5.0	92460	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_YNJ2_R877	OK	0	0	2000	2001	2000	2000	6.6	95740	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_YPBT_WVDK	OK	0	0	2000	2001	2000	2000	4.8	2455	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_YQ43_I98G	OK	0	0	2000	2001	2000	2000	5.8	3055	500	4	first 4 pages; the row reads the whole table each run
+JO70_CMSPD_YV7E_XC69	OK	0	0	2000	2001	2000	2000	5.0	161313	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_CMSPD_Z8AX_X9J1	OK	0	0	44	44	44	44	1.7	44	500	4	complete under the brake
+JO70_CMSPD_ZEZ1_KA2W	OK	0	0	49	49	49	49	1.7	49	500	4	complete under the brake
+JO70_HCGOV_0EC58CF13C	OK	0	0	2000	2001	2000	2000	2.7	4741	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_0FBAC6C09D	OK	0	0	2000	2001	2000	2000	3.3	148015	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_HCGOV_11FC49D315	OK	0	0	2000	2001	2000	2000	1.9	3817	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_3DDF85BCF7	OK	0	0	2000	2001	2000	2000	3.9	64736	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_477FFB11DB	OK	0	0	2000	2001	2000	2000	2.8	2235761	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_HCGOV_55C47876CF	OK	0	0	2000	2001	2000	2000	3.0	8820	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_570909BA33	OK	0	0	2000	2001	2000	2000	3.5	2115809	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_HCGOV_57B37731CE	OK	0	0	2000	2001	2000	2000	3.1	1457952	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_HCGOV_596F82B3D4	OK	0	0	548	548	548	548	1.4	548	500	4	complete under the brake
+JO70_HCGOV_6DF89BE691	OK	0	0	2000	2001	2000	2000	2.4	5144	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_6Z38_IHX4	OK	0	0	2000	2001	2000	2000	5.8	17420	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_846C68D59B	OK	0	0	2000	2001	2000	2000	4.1	1320286	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_HCGOV_9C1AB46B95	OK	0	0	2400	2401	2400	2400	28.7	20062	200	12	first 12 pages; the row reads the whole table each run
+JO70_HCGOV_CA253298C4	OK	0	0	2400	2401	2400	2400	26.3	22059	200	12	first 12 pages; the row reads the whole table each run
+JO70_HCGOV_D3AFD6C9EF	OK	0	0	484	484	484	484	0.9	484	500	4	complete under the brake
+JO70_HCGOV_DWYQ_REBE	OK	0	0	2000	2001	2000	2000	3.6	17420	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_E4RR_ZK4I	OK	0	0	2000	2001	2000	2000	2.9	111122	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_HCGOV_E8UY_7RNP	OK	0	0	2000	2001	2000	2000	2.7	9877	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_F32356615C	OK	0	0	2000	2001	2000	2000	2.6	7759	500	4	first 4 pages; the row reads the whole table each run
+JO70_HCGOV_WB6U_X2NY	OK	0	0	2000	2001	2000	2000	3.2	1079668	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_021578820F	OK	0	0	2000	2001	2000	2000	3.4	3048	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_0380BBEBAE	OK	0	0	2000	2001	2000	2000	17.7	11558469	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_03AC661DA0	OK	0	0	2000	2001	2000	2000	7.1	4886261	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_04C3355F95	OK	0	0	2000	2001	2000	2000	3.3	4419	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_0B5C97107E	OK	0	0	2000	2001	2000	2000	3.7	3049	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_0D5631F566	OK	0	0	2000	2001	2000	2000	3.8	16758	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_0FF0961F82	OK	0	0	2000	2001	2000	2000	3.5	879575	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_171E369A6F	OK	0	0	2000	2001	2000	2000	6.2	4173682	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_1CF0C6C0C3	OK	0	0	2000	2001	2000	2000	2.6	2960	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_1FD2BE47CB	OK	0	0	2000	2001	2000	2000	3.1	649920	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_217AD1A7B6	OK	0	0	2000	2001	2000	2000	3.0	10323	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_2316055867	OK	0	0	2000	2001	2000	2000	5.6	1697025	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_29C23B6ADD	OK	0	0	2000	2001	2000	2000	6.7	4624813	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_2F15CB8588	OK	0	0	2400	2401	2400	2400	54.7	817215	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_3779238880	OK	0	0	2000	2001	2000	2000	3.7	4148	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_37FBA40422	OK	0	0	2000	2001	2000	2000	3.5	11172	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_4017ACFA0E	OK	0	0	2000	2001	2000	2000	3.7	1189878	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_4E54DD6C30	OK	0	0	2000	2001	2000	2000	18.5	10558933	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_4FBF00943C	OK	0	0	2000	2001	2000	2000	7.0	4456656	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_532DF19147	OK	0	0	2000	2001	2000	2000	4.1	2056307	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_61EFCBEFB0	OK	0	0	2000	2001	2000	2000	2.3	13266	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_63C6FC2317	OK	0	0	2000	2001	2000	2000	5.1	2982131	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_686B765EF4	OK	0	0	2000	2001	2000	2000	3.4	1107603	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_6C8251D438	OK	0	0	2000	2001	2000	2000	5.2	3167440	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_6ED6AE7629	OK	0	0	2000	2001	2000	2000	5.1	1693971	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_713A601619	OK	0	0	2400	2401	2400	2400	59.0	807295	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_72008DAB09	OK	0	0	2000	2001	2000	2000	2.5	6538	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_78AD9C8DD7	OK	0	0	2000	2001	2000	2000	4.4	2017700	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_7C5144D91B	OK	0	0	2000	2001	2000	2000	3.6	16758	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_7C9EBB838F	OK	0	0	2000	2001	2000	2000	5.8	3472276	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_7DFE62542A	OK	0	0	2000	2001	2000	2000	2.3	5844	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_7F3055B673	OK	0	0	2000	2001	2000	2000	2.9	11172	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_7F3BCC656F	OK	0	0	2000	2001	2000	2000	2.3	6558	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_7FAD5B562C	OK	0	0	2000	2001	2000	2000	3.3	16758	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_800AED1B20	OK	0	0	2000	2001	2000	2000	3.9	2646	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_8219FCB3FB	OK	0	0	1522	1523	1522	1522	2.2	1522	500	4	complete under the brake
+JO70_OPENPAY_8798D24520	OK	0	0	2000	2001	2000	2000	2.6	6365	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_8882247390	OK	0	0	2000	2001	2000	2000	3.5	1241266	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_895260F51C	OK	0	0	2000	2001	2000	2000	10.7	7458173	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_8D4D1FA094	OK	0	0	2000	2001	2000	2000	5.0	2647752	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_9AC4F7F8B6	OK	0	0	2000	2001	2000	2000	3.5	4834	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_9C248E7E7C	OK	0	0	2400	2401	2400	2400	54.8	760295	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_A08C4B305C	OK	0	0	2000	2001	2000	2000	13.1	5851438	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_A2714020F5	OK	0	0	2000	2001	2000	2000	2.5	6129	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_A9A0BF486B	OK	0	0	2000	2001	2000	2000	3.5	3555	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_AAADDC12A3	OK	0	0	28	28	28	28	0.8	28	500	4	complete under the brake
+JO70_OPENPAY_AC0BC85C02	OK	0	0	2000	2001	2000	2000	3.3	4426	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_ACC6E57CBA	OK	0	0	2000	2001	2000	2000	7.3	5147385	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_B0C03B8D06	OK	0	0	2000	2001	2000	2000	3.8	4191	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_B34F98FAA3	OK	0	0	2000	2001	2000	2000	7.0	4708254	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_C32FC4AE7A	OK	0	0	2000	2001	2000	2000	3.5	1283678	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_C64C40AF23	OK	0	0	2000	2001	2000	2000	3.8	16758	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_CE1D28DD00	OK	0	0	2400	2401	2400	2400	62.3	894317	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_CEDCD3274E	OK	0	0	2000	2001	2000	2000	2.2	6541	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_D19E5BE25B	OK	0	0	2000	2001	2000	2000	2.2	3064	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_D2D87F39B1	OK	0	0	2000	2001	2000	2000	6.5	4021636	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_D35243BE55	OK	0	0	2000	2001	2000	2000	3.4	978196	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_D5762BED26	OK	0	0	2000	2001	2000	2000	2.9	16041	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_D7E3F3209D	OK	0	0	2000	2001	2000	2000	2.5	6494	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_DF01C2F8DC	OK	0	0	2000	2001	2000	2000	20.0	13322266	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_E0D225FC82	OK	0	0	90	90	90	90	0.9	90	500	4	complete under the brake
+JO70_OPENPAY_E49DEFAC40	OK	0	0	2000	2001	2000	2000	17.0	14217633	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_E67D3C9F45	OK	0	0	2000	2001	2000	2000	7.6	4953301	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_E6B17C6A25	OK	0	0	2000	2001	2000	2000	19.6	15498687	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_E8A6DB6AA5	OK	0	0	2000	2001	2000	2000	3.6	16758	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_EA5EEA390F	OK	0	0	2000	2001	2000	2000	16.6	15231806	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_EC9521BF9D	OK	0	0	2400	2401	2400	2400	56.7	1092474	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_F0D1DE6768	OK	0	0	2400	2401	2400	2400	62.6	931959	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_F240C4379D	OK	0	0	2000	2001	2000	2000	5.5	3566788	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_F2ED17CCF0	OK	0	0	2000	2001	2000	2000	4.3	1701507	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_F83AED3A75	OK	0	0	2000	2001	2000	2000	3.7	16758	500	4	first 4 pages; the row reads the whole table each run
+JO70_OPENPAY_FB0B173414	OK	0	0	2000	2001	2000	2000	22.9	16131856	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_FB3A65AAC9	OK	0	0	2000	2001	2000	2000	19.9	14734121	500	4	first 4 pages; the row reads 200 pages a run over a resumed cycle
+JO70_OPENPAY_FDC3C77301	OK	0	0	2400	2401	2400	2400	54.7	1011616	200	12	first 12 pages; the row reads 200 pages a run over a resumed cycle

@@ -1606,7 +1606,39 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 111,604** (2026-12-01, `make source-count` on the
+**The registered count was 111,906** (2026-12-01, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): main's 111,604 (below) plus **batch 70's 302
+rows**, US federal health
+data read off three DKAN portals' own metastores — the whole CMS Provider Data
+catalogue (208), the whole Open Payments catalogue (74) and the 20 HealthCare.gov
+datasets modified in the last year (`collectors/pivot/table/hp3b70_*.c`,
+`native/collectors/OSINT_SOURCES_BATCH_70_US_CMS_DKAN.md`,
+`tools/dkan_sweep.py`). Every row engine-measured: 302 of 302 OK, 517,890
+emitted and stored under a page brake; 235 read their table whole each run and
+67 cycle. Three things from it:
+
+* **A SWEEP VERDICT OF `OK` ON A PAGED ROW SAYS NOTHING ABOUT COMPLETENESS.**
+  Four rows read `OK` having stopped after one or two pages: `stored ==
+  emitted`, and the truncation notice said `page 2 answered 200, unreadable`.
+  The verdict compares identity, so a walk cut short is green. Read the notice
+  (or `audit_cycle_advance.py`) before believing a braked sweep.
+* **A LARGE PAGE CAN BE CUT SHORT UNDER CONCURRENCY, WITH HTTP 200 — AND THE
+  CUT IS THEN CACHED.** openpaymentsdata.cms.gov ends a 5.7 MB page mid-record
+  with no error: 0 of 24 pages read one at a time, 4 of 24 at two concurrent
+  requests (the engine's per-host default), 3 of 18 at six; 0 of 60 at 2.3 MB
+  or less. The portal's cache then serves the cut copy for up to an hour, so the
+  engine's retries read the same truncated bytes — two cache nodes answered one
+  URL with a 92,730-byte and a 101,606-byte body. The fix is the page size, set
+  from each row's measured bytes per record (13 rows read 200 or 100 a page),
+  not a retry and not a gap. **Size a page by its BYTES when the rows are wide,
+  and re-measure a batch at the concurrency the scheduler will really use.**
+* **The key is the datastore's own serial, asked for by name**: these datasets
+  publish no row id, `rowIds=true` adds `record_number`, and the sort on it is
+  validated (an unknown column is HTTP 400) where an unknown PARAMETER is
+  ignored — so the validation of the value is the evidence the order holds.
+
+**Main's count was 111,604** (2026-12-01, `make source-count` on the
 merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
 0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
 that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
@@ -4766,6 +4798,7 @@ says why.
 | `tools/audit_registry_emit.py` | rule 4 **and** 4b for the whole REGISTRY, manifest or not — `--list-sources` is the source list, so nothing registered can hide. Measures emitted *and* stored, per run, against a fresh copy of a warm template DB. `--scheduled`/`--match`/`--only`/`--ids-file`, `--jobs`, `--timeout`, TSV out, `--resume`. A MAINTENANCE POD is reported `POD` and not run (2026-10-22): a collector whose name begins with `_` writes its own tables and nothing to `intel_items` by design, so the first registry-wide sweep reported eight of them — the embedding backfill, the translator, the camera stills lane, the vector indexers — as EMITS_NOTHING, which is this tool making the very confusion that verdict exists to expose. **`GATED`** is the same correction for a key-gated row (2026-10-23): it stores one `collector-status-notice` naming the env var it needs — rule 1's gated note — and until the database read mirrored the ENGINE's definition of a notice (`collector-%-notice` plus `collector-fetch-failure`, not a copied list of three kinds) the run line counted that row as a notice while this tool counted it as a RECORD, and the verdict was `SINK_MISMATCH`: "a collector emitting under another id, or a bug", about two rows behaving exactly as designed |
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
+| `tools/dkan_sweep.py` | the DKAN method as a tool (batch 70): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in; data.medicaid.gov is probed and not registered |
 | `tools/wp_routes_sweep.py` | the WordPress method as a tool: `sweep` asks each host for its REST root (the homepage's `Link rel="https://api.w.org/"`, else `/wp-json`), its post types and one page of each collection, writing routes.tsv/probe.tsv; `manifest` turns probe.tsv into host-type beats and a rejected TSV. Hosts are normalised (`www.` dropped, one row per REST root) because `funq.jp` and `www.funq.jp` reached the same site and only `batch_exclusions.py` noticed |
 | `./bin/japanosint --host-agents` | the per-host User-Agent table (`core/host_agents.def`) as the engine resolved it: host, agent kind, the agent string, and the extra headers an `HA_BROWSER` host gets. The probe reads the same `.def`, so what it prints is what both send |
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |
