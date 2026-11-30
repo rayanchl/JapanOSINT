@@ -283,7 +283,7 @@ export default function SourcesListPage() {
                     {s.group && <div><Link to={`/console/collectors/${encodeURIComponent(s.group)}`} className="text-[10px] text-osint-muted hover:text-accent" title={s.group}>{s.group_label || s.group}</Link></div>}
                   </td>
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{s.engine} · {s.kind}</td>
-                  <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{fmtInterval(s.interval)}{s.sched?.effectiveInterval && s.sched.effectiveInterval !== s.interval ? ` → ${fmtInterval(s.sched.effectiveInterval)}` : ''}</td>
+                  <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{fmtInterval(s.interval)}{(s.sched?.runInterval ?? s.sched?.effectiveInterval) && (s.sched.runInterval ?? s.sched.effectiveInterval) !== s.interval ? ` → ${fmtInterval(s.sched.runInterval ?? s.sched.effectiveInterval)}` : ''}</td>
                   <td className="px-3 py-2 text-right font-mono text-neon-green">{fmtCount(s.item_count)}{s.notices > 0 && <span className="text-osint-muted" title="engine notices stored"> +{s.notices}n</span>}</td>
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted" title={s.last_fetched || 'never'}>{s.last_fetched ? relativeTime(s.last_fetched) : 'never'}</td>
                   <td className="px-3 py-2">{s.trust?.rated ? <Pill tone={gradeTone(s.trust.grade)}>{s.trust.grade}</Pill> : <span className="text-osint-muted text-[10px]">unrated</span>}</td>

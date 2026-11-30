@@ -31,14 +31,11 @@ struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
 /* Record one request's host (parsed from the effective URL) + outcome. */
 static void log_host(http_client *c, const char *url, long status, int hard) {
   if (!c || !url) return;
-  const char *p = strstr(url, "://");
-  p = p ? p + 3 : url;
-  size_t n = 0;
-  while (p[n] && p[n] != '/' && p[n] != ':' && p[n] != '?' && p[n] != '#') n++;
-  if (n == 0 || n >= 256) return;
+  /* One host parser (hostgate's): a private copy here kept `user:pass@` and
+   * the IPv6 brackets, so a URL-embedded token was logged — and stored in the
+   * fetch-failure record — as the host. */
   char host[256];
-  for (size_t i = 0; i < n; i++) host[i] = (char)tolower((unsigned char)p[i]);
-  host[n] = 0;
+  if (!hostgate_url_host(url, host, sizeof host) || !host[0]) return;
   int ok = (!hard && status >= 200 && status < 400) ? 1 : 0;
   for (int i = 0; i < c->n_hosts; i++) {
     if (strcmp(c->hosts[i].host, host) == 0) {

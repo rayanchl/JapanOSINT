@@ -44,6 +44,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   double gmst = sgp4_gstime(jd_now);
 
   cJSON *features = cJSON_CreateArray();
+  int groups_served = 0;
 
   for (size_t gi = 0; gi < sizeof GROUPS / sizeof GROUPS[0]; gi++) {
     char url[160];
@@ -52,6 +53,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       GROUPS[gi].group);
     char *body = feed_get_text(ctx->http, url, 15000);
     if (!body) continue;
+    groups_served++;
 
     /* parseTleBlock: trimmed non-empty lines, name/l1/l2 triples. */
     char **ln = NULL; int nl = 0, cap = 0;
@@ -115,6 +117,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = geojson_emit_features(sink, "satellite-tracking", features);
   cJSON_Delete(features);
   fprintf(stderr, "[satellite-tracking] emitted %d\n", n);
+  if (!groups_served) {  /* every group refused: a failed fetch, not an empty sky */
+    fprintf(stderr, "[satellite-tracking] no CelesTrak group answered — reporting a failed fetch\n");
+    return -1;
+  }
   return n >= 0 ? 0 : -1;
 }
 

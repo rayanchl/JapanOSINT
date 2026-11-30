@@ -152,11 +152,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       i++;
     }
   }
+  int fetch_failed = !json;  /* no parseable answer: a failed fetch, not an empty result */
   if (json) cJSON_Delete(json);
 
   int n = geojson_emit_features(sink, ctx->source_id, features);
   cJSON_Delete(features);
   fprintf(stderr, "[osm-changesets-jp] emitted %d\n", n);
+  if (fetch_failed) {
+    fprintf(stderr, "[osm-changesets-jp] the upstream gave no parseable answer — reporting a failed fetch\n");
+    return -1;
+  }
   return n >= 0 ? 0 : -1;
 }
 

@@ -130,9 +130,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (http_request(ctx->http, "GET", BUCKET "/lastupdate.txt", NULL, NULL, 0,
                    20000, 1, &ir) != 0 || ir.status != 200 || !ir.body) {
     http_response_free(&ir);
-    cJSON *e = cJSON_CreateArray();
-    int z = geojson_emit_features(sink, "gdelt-events", e);
-    cJSON_Delete(e); return z >= 0 ? 0 : -1;
+    fprintf(stderr, "[gdelt-events] lastupdate.txt was not served — reporting a failed fetch\n");
+    return -1;
   }
   char latest[512] = {0};
   char *lsave = NULL;             /* strtok_r: concurrent workers, see jsonlist.c */
@@ -152,13 +151,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   http_response_free(&ir);
   size_t L = strlen(latest);
   if (L < 15 || strcmp(latest + L - 15, ".export.CSV.zip") != 0) {
-    cJSON *e = cJSON_CreateArray();
-    int z = geojson_emit_features(sink, "gdelt-events", e);
-    cJSON_Delete(e); return z >= 0 ? 0 : -1;
+    fprintf(stderr, "[gdelt-events] lastupdate.txt names no export zip — reporting a failed fetch\n");
+    return -1;
   }
 
   /* priorSliceUrls: latest + walk back i*15min on the 14-digit stamp. */
   cJSON *features = cJSON_CreateArray();
+  int slices_read = 0;
   char *stamp = latest + L - 15 - 14;          /* 14 digits before .export */
   struct tm tm0; memset(&tm0, 0, sizeof tm0);
   int have_t0 = (strptime(stamp, "%Y%m%d%H%M%S", &tm0) != NULL);
@@ -182,6 +181,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     char *csv = zip_first_entry(zip, zl, &cl);
     free(zip);
     if (!csv) continue;
+    slices_read++;
     rows_to_features(csv, features);
     free(csv);
   }
@@ -189,6 +189,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = geojson_emit_features(sink, "gdelt-events", features);
   cJSON_Delete(features);
   fprintf(stderr, "[gdelt-events] emitted %d\n", n);
+  if (!slices_read) {  /* no slice was readable: a failed fetch, not a quiet quarter-hour */
+    fprintf(stderr, "[gdelt-events] no export slice could be read — reporting a failed fetch\n");
+    return -1;
+  }
   return n >= 0 ? 0 : -1;
 }
 

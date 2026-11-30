@@ -12,6 +12,7 @@
  * response is available. */
 #include "lib/jocore.h"
 #include "source.h"
+#include "_credential_notice.inc"
 #include "social_fuse.h"
 #include "core/httpclient.h"
 #include "third_party/cJSON.h"
@@ -78,7 +79,8 @@ static int twitter_run(const source_ctx *ctx, intel_sink *sink) {
   const char *u = handle(ctx->entity);
   if (!u || !*u) return 0;
   const char *tok = jo_getenv("TWITTER_BEARER_TOKEN");
-  if (!tok || !*tok) return 0;
+  if (!tok || !*tok) 
+    return jo_needs_credential(sink, ctx->source_id, "X API", (const char *const[]){"TWITTER_BEARER_TOKEN", NULL}, NULL, NULL);
   char url[320];
   snprintf(url, sizeof url,
     "https://api.twitter.com/2/users/by/username/%s?user.fields=description,public_metrics,created_at,location,verified", u);
@@ -103,7 +105,8 @@ static int facebook_run(const source_ctx *ctx, intel_sink *sink) {
   const char *u = handle(ctx->entity);
   if (!u || !*u) return 0;
   const char *tok = jo_getenv("FACEBOOK_ACCESS_TOKEN");
-  if (!tok || !*tok) return 0;
+  if (!tok || !*tok) 
+    return jo_needs_credential(sink, ctx->source_id, "Facebook Graph API", (const char *const[]){"FACEBOOK_ACCESS_TOKEN", NULL}, NULL, NULL);
   char url[400];
   snprintf(url, sizeof url, "https://graph.facebook.com/v19.0/%s?fields=name,about,link&access_token=%s", u, tok);
   http_response hr = {0};

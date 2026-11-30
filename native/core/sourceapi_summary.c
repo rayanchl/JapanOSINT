@@ -108,7 +108,7 @@ static cJSON *facts_from_detail(db_handle *db, const char *id, const cJSON *det)
     cJSON *titles = cJSON_CreateArray();
     sqlite3_stmt *st;
     if (sqlite3_prepare_v2(db->h,
-          "SELECT title FROM intel_items WHERE source_id=?1 AND title IS NOT NULL "
+          "SELECT title FROM intel_items WHERE source_id=?1 AND tenant_id='legacy' AND title IS NOT NULL "
           "AND (record_type IS NULL OR record_type NOT LIKE 'collector-%') "
           "ORDER BY fetched_at DESC LIMIT ?2", -1, &st, NULL) == SQLITE_OK) {
       sqlite3_bind_text(st, 1, id, -1, SQLITE_TRANSIENT);

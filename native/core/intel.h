@@ -73,6 +73,11 @@ long intel_sink_stored_notices(const intel_sink *k);
  * a failed COMMIT loses its whole batch. One commit per record costs about
  * 2 ms each under a busy scheduler; see docs/source-scheduling-audit. */
 void intel_sink_set_batch(intel_sink *k, int n);
+/* Write whatever the batched sink THIS THREAD is collecting into still holds,
+ * and answer how many records that sink has failed to store so far (0 when
+ * the thread has no batched sink). For code that reads back what the run
+ * wrote, or that must not record progress past records that were lost. */
+long intel_batch_flush_current(void);
 void intel_sink_flush(intel_sink *k);
 long intel_sink_failed(const intel_sink *k);
 

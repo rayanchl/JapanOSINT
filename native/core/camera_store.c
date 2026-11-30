@@ -15,6 +15,7 @@
  * (the read endpoints + enricher are separate plan items, §C/§D.3-12).
  */
 #include "camera_store.h"
+#include "intel.h"
 #include "jo_codec.h"
 #include "../lib/jocore.h"
 #include "../third_party/sqlite3.h"
@@ -136,6 +137,11 @@ int camera_upsert(db_handle *db, intel_sink *sink, cJSON *feature,
   snprintf(master_uid, sizeof master_uid, "%s|%s",
            CAMERA_SOURCE_ID, camera_uid);
 
+  /* The merge below reads this camera's stored row. Under a batched sink a
+   * row this same run emitted a moment ago is not written yet, so a camera
+   * seen twice in one run would be merged against nothing and lose its
+   * first_seen_at and channels. Make the pending rows visible first. */
+  intel_batch_flush_current();
   cJSON *pp = prev_props(db, master_uid);          /* may be NULL */
 
   /* discovery_channels = Array.from(new Set([...prev, channel, ...p.dc]

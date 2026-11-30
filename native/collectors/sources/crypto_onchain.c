@@ -8,6 +8,7 @@
  * Etherscan needs a key → gates on ETHERSCAN_API_KEY, honest-empty without it.
  * Real chain data only. */
 #include "source.h"
+#include "_credential_notice.inc"
 #include "core/httpclient.h"
 #include "third_party/cJSON.h"
 #include <stdio.h>
@@ -61,7 +62,8 @@ static int defi_run(const source_ctx *ctx, intel_sink *sink) {
   const char *addr = ctx->entity;
   if (!is_eth_addr(addr)) return 0;
   const char *key = jo_getenv("ETHERSCAN_API_KEY");
-  if (!key || !*key) return 0;
+  if (!key || !*key)
+    return jo_needs_credential(sink, ctx->source_id, "Etherscan", (const char *const[]){"ETHERSCAN_API_KEY", NULL}, NULL, NULL);
 
   cJSON *bal = etherscan(ctx->http, "balance", addr, "&tag=latest", key);
   const char *wei = bal ? jstr(bal, "result") : NULL;
@@ -93,7 +95,8 @@ static int flow_run(const source_ctx *ctx, intel_sink *sink) {
   const char *addr = ctx->entity;
   if (!is_eth_addr(addr)) return 0;
   const char *key = jo_getenv("ETHERSCAN_API_KEY");
-  if (!key || !*key) return 0;
+  if (!key || !*key)
+    return jo_needs_credential(sink, ctx->source_id, "Etherscan", (const char *const[]){"ETHERSCAN_API_KEY", NULL}, NULL, NULL);
 
   /* Walk pages until Etherscan stops returning transactions, instead of
    * keeping an arbitrary first 15 (docs/SOURCE_EXHAUSTIVENESS.md). The page

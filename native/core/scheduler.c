@@ -484,7 +484,19 @@ static void sched_resume_store(db_handle *db, const char *id, const char *token)
 }
 
 static void sched_resume_out(const source_ctx *ctx, const char *token) {
-  if (ctx) sched_resume_store(ctx->db, ctx->source_id, token);
+  if (!ctx) return;
+  /* The position must not move past records that are not rows yet: the batch
+   * is written first, and if this run has lost any record the position stays
+   * where it was, so the next run re-reads the slice instead of skipping it
+   * until the cycle comes round again. */
+  long lost = intel_batch_flush_current();
+  if (lost > 0) {
+    fprintf(stderr, "[sched] %s reading position NOT advanced: %ld record(s) "
+                    "of this run were not stored\n",
+            ctx->source_id ? ctx->source_id : "?", lost);
+    return;
+  }
+  sched_resume_store(ctx->db, ctx->source_id, token);
 }
 
 int sched_state_save(db_handle *db, const char *id, const sched_state *st,
@@ -968,9 +980,10 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * emit time, so it is moved from the emitted count to the failed one here
    * (as a record: the batch does not say which of its rows were notices). */
   intel_sink_flush(&inner);
-  {
-    long bf = intel_sink_failed(&inner);
-    if (bf > 0) { cs.failed += bf; cs.n = cs.n > bf ? cs.n - bf : 0; }
+  long flushed_failed = intel_sink_failed(&inner);
+  if (flushed_failed > 0) {
+    cs.failed += flushed_failed;
+    cs.n = cs.n > flushed_failed ? cs.n - flushed_failed : 0;
   }
   http_run_body_ceiling_set(prev_ceiling);
   hostgate_set_cancel(NULL);
@@ -1035,6 +1048,12 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * sink_state that free() is about to release. */
   int stored_exact = 1;
   long stored = intel_sink_stored(&inner, &stored_exact);
+  {
+    /* The disclosure above is written by that read's own flush; if it could
+     * not be stored it is a failed record too, not a "collision". */
+    long bf2 = intel_sink_failed(&inner) - flushed_failed;
+    if (bf2 > 0) { cs.failed += bf2; cs.n = cs.n > bf2 ? cs.n - bf2 : 0; }
+  }
   long stored_notices = intel_sink_stored_notices(&inner);
   intel_sink_free(&inner);        /* make() heap-allocates; nothing freed it */
 
@@ -1910,11 +1929,23 @@ void scheduler_loop(db_handle *db) {
          * failing one keeps its band — backoff is not bypassed. */
         if (cadence_is_realtime(d->update_interval_sec) && st.consecutive_failures == 0)
           key -= 8.0;
-        if (q_push(i, key) < 0)
-          continue;                           /* stays due */
         /* Provisional — planned from the state before the run, and corrected
-         * from its outcome by sched_publish. */
+         * from its outcome by sched_publish. It is written BEFORE the push:
+         * a run that finishes in a millisecond (a gated row) used to publish
+         * its outcome first and then have it overwritten by this plan. */
         then = now + (time_t)sched_state_interval(&st, &g_pol, base);
+        pthread_mutex_lock(&g_q.mu);
+        time_t old_due = g_q.due[i], old_next = next[i];
+        g_q.due[i] = now;
+        next[i] = then;
+        pthread_mutex_unlock(&g_q.mu);
+        if (q_push(i, key) < 0) {             /* no room: stays due */
+          pthread_mutex_lock(&g_q.mu);
+          g_q.due[i] = old_due;
+          next[i] = old_next;
+          pthread_mutex_unlock(&g_q.mu);
+        }
+        continue;
       }
       pthread_mutex_lock(&g_q.mu);
       g_q.due[i] = now;

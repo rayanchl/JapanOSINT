@@ -286,7 +286,7 @@ struct SourceDetailView: View {
 
     private func needsEntity(_ d: SourceDetailEnvelope) -> Bool {
         if let flag = d.registry?.is_entity_pivot { return flag }
-        return d.registry?.kind == "pivot"
+        return d.registry?.kind == "pivot" || d.registry?.kind == "scheduled-pivot"
     }
 
     /// POST /api/intel/sources/:id/run. An entity pivot only answers for an

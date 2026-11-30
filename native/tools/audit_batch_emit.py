@@ -84,7 +84,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from manifest import COLS, iter_lines                       # noqa: E402
+from manifest import COLS, iter_lines, opt                  # noqa: E402
 import jo_ulimit                                            # noqa: E402
 
 # Every entity token hp_uses_entity() recognises starts "{q" EXCEPT the raw
@@ -147,11 +147,26 @@ def rows(paths):
     for p in paths:
         for lno, raw, kind, r in iter_lines(p):
             if kind == "row":
-                out.append(r)
+                # Stripped exactly as manifest.load() strips them (rule 4c: two
+                # readers of one manifest read it the same way). iter_lines()
+                # hands back the raw cells, so an id written `FOO ` was run as
+                # "FOO " -- an id the binary does not know, reported
+                # UNREGISTERED and blamed on the batch -- and padding on only
+                # one of url/probe defeats entity_of()'s prefix match.
+                out.append(dict((k, v.strip()) for k, v in r.items()))
             elif kind == "bad":
                 bad.append(("%s:%d" % (os.path.basename(p), lno),
                             raw.count("|") + 1))
     return out, bad
+
+
+# What a pivot whose entity token lives ONLY in its POST body is run with. The
+# manifest's `probe` column is a URL, so it cannot carry the author's entity
+# for such a row; tools/probe_hp_batch.py fills the body's tokens with this
+# same fixed term (its PROBE_ENTITY), and the two gates must ask the same
+# question. Kept as a literal rather than imported: importing the probe pulls
+# in its network stack for one string.
+BODY_PROBE_ENTITY = "tokyo"
 
 
 def entity_of(r):
@@ -159,10 +174,18 @@ def entity_of(r):
 
     The template and the probe differ only where the token was substituted, so
     the common prefix and suffix bracket the entity exactly.
+
+    A POST pivot can carry its token in `post_body` and nowhere in the URL.
+    This used to look at the URL alone, so such a row was run with NO entity,
+    the engine returned at once ("scheduled run but the row needs an entity")
+    and it was reported NEEDS_ENTITY / NO_ENTITY_RECOVERED -- a verdict about a
+    row that was never asked anything. It gets BODY_PROBE_ENTITY now.
     """
     url, probe = r["url"], r["probe"]
     m = TOKEN.search(url)
     if not m:
+        if TOKEN.search(opt(r, "post_body", "") or ""):
+            return BODY_PROBE_ENTITY
         return None
     pre, suf = url[:m.start()], url[m.end():]
     # the suffix may itself contain further tokens; cut at the next one
@@ -296,7 +319,68 @@ def run_one(args):
     return (r["id"], verdict, emitted, avail, ent or "")
 
 
+def self_test():
+    """entity_of() and rows(), no binary and no network. -> 0 ok, 1 broken.
+
+    The two marked NEW were confirmed to fail against the code before them:
+    a body-only pivot got no entity, and rows() returned unstripped cells."""
+    def row(url, probe, opts=""):
+        r = dict((c, "x") for c in COLS)
+        r.update(id="T_ROW", url=url, probe=probe, opts=opts)
+        return r
+    bad = 0
+
+    def check(name, got, want):
+        nonlocal bad
+        ok = got == want
+        bad += 0 if ok else 1
+        sys.stderr.write("%s  %-34s -> %r%s\n" % ("ok  " if ok else "FAIL",
+                         name, got, "" if ok else " (want %r)" % (want,)))
+
+    check("token in the url",
+          entity_of(row("https://h/s?q={q}&n=5", "https://h/s?q=toyota&n=5")),
+          "toyota")
+    check("token only in post_body",                                  # NEW
+          entity_of(row("https://h/api/search", "https://h/api/search",
+                        'interval=0;post_body={"query":"{q}","limit":50}')),
+          BODY_PROBE_ENTITY)
+    check("url token wins over a body token",
+          entity_of(row("https://h/{q}/x", "https://h/sony/x",
+                        'post_body={"k":"{qd}"}')), "sony")
+    check("post_body without a token (control)",
+          entity_of(row("https://h/api/list", "https://h/api/list",
+                        'interval=900;post_body={"limit":100}')), None)
+    check("no token anywhere (control)",
+          entity_of(row("https://h/bulk.csv", "https://h/bulk.csv")), None)
+
+    d = tempfile.mkdtemp(prefix="jo-batch-selftest-")
+    try:
+        p = os.path.join(d, "m.txt")
+        cells = ["x"] * len(COLS)
+        cells[COLS.index("id")] = " T_PAD "
+        cells[COLS.index("url")] = " https://h/s?q={q} "
+        cells[COLS.index("probe")] = " https://h/s?q=nissan "
+        cells[COLS.index("opts")] = " interval=0 "
+        with io.open(p, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# comment\n" + "|".join(cells) + "\n" + "a|b|c\n")
+        got, malformed = rows([p])
+        check("rows(): one row, one malformed", (len(got), len(malformed)),
+              (1, 1))
+        check("rows(): id stripped", got[0]["id"] if got else None,   # NEW
+              "T_PAD")
+        check("rows(): padded url still yields entity",
+              entity_of(got[0]) if got else None, "nissan")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    sys.stderr.write("self-test: %s\n" % ("%d FAILURES" % bad if bad else "ok"))
+    return 1 if bad else 0
+
+
 def main():
+    # Before the parser: the manifest argument is required for a real run and
+    # the self-test needs neither it nor a binary.
+    if "--self-test" in sys.argv[1:]:
+        raise SystemExit(self_test())
     ap = argparse.ArgumentParser()
     ap.add_argument("manifests", nargs="+")
     ap.add_argument("--bin", required=True)

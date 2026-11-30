@@ -240,7 +240,11 @@ function Hist({ values, keyName, shown, total, noun }) {
 export function describeEffective(sch) {
   if (!sch) return NOT_MEASURED;
   const basis = sch.cadenceBasis || null;
-  if (sch.effectiveInterval != null) return `${fmtInterval(sch.effectiveInterval)}${basis ? ` (${basis})` : ''}`;
+  /* runInterval is what the scheduler will space attempts by NOW;
+   * effectiveInterval is what the last run stored and is stale after a policy
+   * or override change (sourceapi.c sched_json). Prefer the first. */
+  const live = sch.runInterval ?? sch.effectiveInterval;
+  if (live != null) return `${fmtInterval(live)}${basis ? ` (${basis})` : ''}`;
   if (basis === 'on demand' || (sch.declaredInterval != null && sch.declaredInterval <= 0)) return 'on demand (entity pivot — never scheduled)';
   const v = basis === 'override' ? sch.overrideInterval
     : basis === 'declared' ? sch.declaredInterval
@@ -367,7 +371,7 @@ export default function SourceDetailPage() {
       actions={<div className="flex gap-2">
         {reg.url && isSafeUrl(reg.url) && <a href={reg.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><LuExternalLink size={12} /> upstream</a>}
         <Link to={`/intel/sources/${encodeURIComponent(reg.id)}`} className="inline-flex items-center text-xs text-osint-muted hover:text-accent">stored items →</Link>
-        <RunControl source={{ id: reg.id, kind: reg.kind }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
+        <RunControl source={{ id: reg.id, kind: reg.kind }} onDone={() => { reloadDetailFresh(); samples.reload({ silent: true }); }} />
       </div>}
     >
       {reg.description && <p className="text-xs text-osint-muted -mt-2">{reg.description}</p>}

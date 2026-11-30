@@ -338,7 +338,8 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
         strcmp(PLATFORMS[i].name, "reddit") == 0 ||
         strcmp(PLATFORMS[i].name, "keybase") == 0) continue;
     if (PLATFORMS[i].requires_auth && PLATFORMS[i].env_key) {
-      if (!getenv(PLATFORMS[i].env_key)) continue;
+      { const char *k = jo_getenv(PLATFORMS[i].env_key);  /* a workspace key counts */
+        if (!k || !*k) continue; }
     }
     emit_profile(sink, username,
                  check_platform_simple(ctx->http, username, &PLATFORMS[i]));

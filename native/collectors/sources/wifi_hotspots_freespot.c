@@ -71,7 +71,7 @@ static int do_pref(const source_ctx *ctx, intel_sink *sink, const char *xmlname)
   char url[512];
   snprintf(url, sizeof url, "%s%s", XML_BASE, xmlname);
   char *xml = feed_get_text(ctx->http, url, 20000);
-  if (!xml) return 0;
+  if (!xml) return -1;   /* not fetched; run() counts these */
 
   char pref[64];
   pref_of(xmlname, pref, sizeof pref);
@@ -194,13 +194,18 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     return 0;                       /* honest empty, not an error */
   }
 
-  int total = 0;
+  int total = 0, fetched = 0;
   for (int i = 0; i < np; i++) {
-    total += do_pref(ctx, sink, prefs[i]);
+    int k = do_pref(ctx, sink, prefs[i]);
+    if (k >= 0) { fetched++; total += k; }
     free(prefs[i]);
   }
   fprintf(stderr, "[wifi-hotspots-freespot] %d prefecture files, emitted %d\n",
           np, total);
+  if (!fetched) {  /* every prefecture file refused */
+    fprintf(stderr, "[wifi-hotspots-freespot] no prefecture file was served — reporting a failed fetch\n");
+    return -1;
+  }
   return 0;
 }
 

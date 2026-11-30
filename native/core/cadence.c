@@ -239,7 +239,9 @@ char *cadence_json(db_handle *db) {
   cJSON_AddNumberToObject(pj, "global_interval_sec", (double)p.global_sec);
   cJSON_AddNumberToObject(pj, "min_interval_sec", (double)p.min_sec);
   cJSON_AddNumberToObject(pj, "max_interval_sec", (double)p.max_sec);
-  cJSON_AddNumberToObject(pj, "realtime_below_sec", (double)CAD_REALTIME_SEC);
+  /* the EXEMPTION boundary (cadence_exempt_reason), not the queue-priority
+   * one: the two are different numbers and this field describes the policy */
+  cJSON_AddNumberToObject(pj, "realtime_below_sec", (double)CAD_REALTIME_BELOW_SEC);
   cJSON_AddStringToObject(pj, "mode", p.global_sec > 0 ? "global" : (p.min_sec > 0 || p.max_sec > 0) ? "clamped" : "declared");
   cJSON_AddItemToObject(o, "policy", pj);
   pthread_mutex_lock(&g_mu);

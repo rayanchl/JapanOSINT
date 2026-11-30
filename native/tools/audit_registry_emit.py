@@ -57,7 +57,15 @@ eight of them as dead sources.
 Exit status: 1 if any selected source came back EMITS_NOTHING, COLLISION,
 SINK_MISMATCH, NO_RUN_LINE, UNREADABLE_DB or UNREGISTERED, or if an --only id
 is not registered; else 0. SLOW and SIZE_CAPPED do not fail the run on their
-own — they are "unmeasured", not "broken", and they are TWO verdicts because
+own — they are "unmeasured", not "broken". FETCH_FAILED does not fail it either,
+deliberately: it is a disclosed state of the UPSTREAM (4,761 of 55,834 rows on
+the 2026-10-25 sweep), not a defect in a row, and an exit that failed on it
+would make every registry sweep red and so say nothing. It is in the tally and
+the TSV. An OK or COLLISION row whose collector returned a NEGATIVE rc after
+emitting records carries `RC_NEGATIVE:` in its note and is listed in the
+summary; it does not change the verdict or the exit, because rc is not a clean
+success bit in this tree (core/scheduler.c, run_status). SLOW and SIZE_CAPPED
+are TWO verdicts because
 there are two kill lines and they want opposite knobs: SLOW is the clock
 (`--timeout`), SIZE_CAPPED is the scratch database passing `--file-limit`
 (SIGXFSZ). Measured on the 2026-11-12 SLOW re-read at 600 s: 54 of 73 were the
@@ -265,6 +273,40 @@ _NOTICE_SQL = ("(record_type LIKE 'collector-%-notice' "
                "OR record_type = 'collector-fetch-failure')")
 
 
+# The two record types that are DISCLOSURES OF A FAILED FETCH and are not
+# `collector-*-notice`, so core/scheduler.c's count_emit() counts each into
+# `records=` (cs.n) like any upstream record:
+#
+#   collector-fetch-failure  lib/hpengine.c and sched_disclose_fetch_failure.
+#                            Excluded from `rows` by _NOTICE_SQL, so it is the
+#                            ONE kind that is in records= and not in `rows` --
+#                            the only thing the COLLISION test may add back.
+#   collector-fetch-error    jo_emit_anchors_ex (collectors/sources/
+#                            _jp_osint.inc), one per URL that gave no 200 body.
+#                            It is NOT excluded from `rows` (so records=, stored=
+#                            and `rows` keep agreeing), which meant a scheduled
+#                            anchor source answered 403 read `records=1 stored=1`
+#                            db=1 and verdict OK. Counted here so verdict_for can
+#                            say FETCH_FAILED when it is ALL the run stored.
+_FF_SQL = "record_type = 'collector-fetch-failure'"
+_FE_SQL = "record_type = 'collector-fetch-error'"
+
+
+def db_disclosures_for(db, sid):
+    """-> (fetch_failure_rows, fetch_error_rows); (0, 0) when unreadable (the
+    unreadable case is already UNREADABLE_DB through db_rows_for)."""
+    try:
+        con = sqlite3.connect("file:%s?mode=ro" % db, uri=True)
+        ff = con.execute("SELECT COUNT(*) FROM intel_items WHERE source_id=? "
+                         "AND %s" % _FF_SQL, (sid,)).fetchone()[0]
+        fe = con.execute("SELECT COUNT(*) FROM intel_items WHERE source_id=? "
+                         "AND %s" % _FE_SQL, (sid,)).fetchone()[0]
+        con.close()
+        return ff, fe
+    except Exception:
+        return 0, 0
+
+
 def db_rows_for(db, sid):
     """-> (real_rows, notice_rows) or (None, None) when the DB is unreadable.
 
@@ -319,6 +361,7 @@ def run_one(a, tmpl, sid, slot):
     secs = round(time.time() - t0, 1)
 
     rows, notices = db_rows_for(db, sid)
+    ff_rows, fe_rows = db_disclosures_for(db, sid)
     # Read the gated reason HERE, while the scratch database still exists: the
     # unlink below is three lines away, and passing the PATH into verdict_for
     # meant opening a file that had already been deleted — which failed
@@ -337,7 +380,7 @@ def run_one(a, tmpl, sid, slot):
                 encoding="utf-8", newline="\n").write(blob[-40000:])
 
     res = verdict_for(sid, blob, rc, rows, secs, timed_out, notices, gated,
-                      failcause)
+                      failcause, ff_rows=ff_rows, fetch_errors=fe_rows)
     with _lock:
         emit_row(a, res)
     return res
@@ -477,8 +520,24 @@ def status_notice_reason(db, sid):
     return ("stored a collector-status-notice saying %r and no records" % st)
 
 
+def rc_note(sched_rc, emitted):
+    """A NEGATIVE RETURN CODE BESIDE RECORDS, made visible. `sched_rc` was
+    parsed, written to its TSV column and read by nothing, so
+    `rc=-1 records=500` came back a bare OK. It stays OK -- core/scheduler.c's
+    run_status() block is explicit that rc is not a clean success bit (three
+    conventions are in circulation) and the records are really stored -- but a
+    collector that emitted and then reported failure usually lost a later
+    page or a later upstream, and that belongs in the note a human reads."""
+    if sched_rc < 0 and emitted > 0:
+        return ("RC_NEGATIVE: the collector returned rc=%d after emitting %d "
+                "record(s) -- a partial run (a later page or upstream failed) "
+                "or a sloppy return code; read the run's stderr"
+                % (sched_rc, emitted))
+    return ""
+
+
 def verdict_for(sid, blob, rc, rows, secs, timed_out, notices=0, gated=None,
-                failcause=None):
+                failcause=None, ff_rows=0, fetch_errors=0):
     sched = None
     for m in SCHED.finditer(blob):
         if m.group(1) == sid:
@@ -612,8 +671,13 @@ def verdict_for(sid, blob, rc, rows, secs, timed_out, notices=0, gated=None,
                 "not parse; the engine stored a collector-fetch-failure "
                 "notice that carried no cause fields (rule 1)")
 
+    # `rows` excludes collector-fetch-failure (see _NOTICE_SQL); the run
+    # line's stored-minus-notices does not, because the engine does not call it
+    # a notice. Same set on both sides, or a row that stored records AND a
+    # fetch-failure disclosure reads as a mismatch by exactly that row.
     note = stored_note
-    if stored_records >= 0 and rows != stored_records and not stored_note:
+    if (stored_records >= 0 and rows + ff_rows != stored_records
+            and not stored_note):
         return (sid, "SINK_MISMATCH", rc, sched_rc, emitted, stored, rows,
                 available, secs,
                 "run line says stored=%d (%d of them notices), the database "
@@ -626,6 +690,22 @@ def verdict_for(sid, blob, rc, rows, secs, timed_out, notices=0, gated=None,
     # source that stored nothing but a collector-fetch-failure still reads as
     # storing nothing. Without that split the notice would have made every
     # refused source look like a one-record success.
+    # THE ANCHOR HELPER'S OWN DISCLOSURE (jo_emit_anchors_ex): a failed fetch
+    # stores one `collector-fetch-error` row per URL, which is neither a
+    # `-notice` nor collector-fetch-failure, so it sits in records=, stored=
+    # AND `rows`. When those rows are EVERYTHING the run left, the source
+    # fetched nothing, and OK would be a dead source read as a healthy one.
+    # Judged after the mismatch test, so the two readings still had to agree.
+    # db_rows is reported as 0: the column means records from the upstream.
+    if fetch_errors > 0 and rows == fetch_errors:
+        return (sid, "FETCH_FAILED", rc, sched_rc, emitted, stored, 0,
+                available, secs,
+                "every row this run stored (%d) is a collector-fetch-error "
+                "disclosure: no URL the collector asked gave an HTTP 200 body, "
+                "and no record came from the upstream (rule 1; the endpoint "
+                "and what is known of the failure are in that row's "
+                "properties)" % fetch_errors)
+
     if emitted <= 0 and rows == 0:
         if NEEDS_ENTITY.search(blob):
             return (sid, "NEEDS_ENTITY", rc, sched_rc, emitted, stored, rows,
@@ -697,39 +777,49 @@ def verdict_for(sid, blob, rc, rows, secs, timed_out, notices=0, gated=None,
         return (sid, "EMITS_NOTHING", rc, sched_rc, emitted, stored, rows,
                 available, secs,
                 (note or "no records reached intel_items") + transfer)
-    # A NOTICE IS NOT A COLLAPSED RECORD, and this comparison counted it as
-    # one. `emitted` is the run line's records=, which includes every engine
-    # notice (rule 1 made that deliberate: a dead source must report records=1
-    # so the run line cannot hide it), while `rows` is the database read, which
-    # excludes them by design. So `rows < emitted` fired on ANY row that filed
-    # a truncation or shape notice, by exactly the notice count, with nothing
-    # lost at all.
+    # WHAT IS ON EACH SIDE, read out of core/scheduler.c rather than assumed:
+    # `emitted` is the run line's records=, which is cs.n, and count_emit()
+    # puts every `collector-*-notice` in cs->notices, NOT cs->n. So records=
+    # ALREADY excludes notices, exactly as the database read does, and the two
+    # compare directly. Measured 2026-11-29 on uk-govuk-search-cma-cases:
+    # `records=200 ... stored=201 notices=1`, the database holding 200
+    # legal-record rows and 1 collector-truncation-notice.
     #
-    # This is the same arithmetic this file already corrected for
-    # collector-fetch-failure (see the _NOTICE_SQL comment: emitted=1 against
-    # db=0 "tallied as a record lost to uid collision"), left in place for a
-    # HEALTHY row whose notice is doing its job. Measured 2026-11-12 on the
-    # SLOW re-read: of the first 9 COLLISION verdicts, **5 had
-    # emitted == stored** — the engine's own distinct-uid count says nothing
-    # collapsed — and were in a defect bucket for having disclosed something.
-    # That is the POD / GATED / WINDOW_EMPTY correction a fourth time: a source
-    # behaving exactly as designed does not belong in a defect bucket, and here
-    # the bucket punished the disclosure rule 2 asks for.
+    # This test read `rows + notices < emitted` from 2026-11-12, on the
+    # belief that records= counted notices. It does not (count_emit has split
+    # them since 2026-10-12), so adding the notices back FORGAVE ONE REAL
+    # COLLISION PER NOTICE: records=5930 stored=5930 notices=1 with 5,929 rows
+    # in the database is one record collapsed -- the scheduler prints
+    # UID-COLLISION for it itself -- and this tool said OK. The two "healthy"
+    # fixtures that pinned the old line were that very shape.
     #
-    # The two readings are still independent, which is the point of reading the
-    # database at all — only the notice rows are taken out of the one that
-    # excludes them.
-    if emitted > 0 and rows + notices < emitted:
+    # The ONE kind that is in records= and not in `rows` is
+    # collector-fetch-failure (deliberately not a `-notice`, so a dead source
+    # reports records=1), and that is all that is added back.
+    if emitted > 0 and rows + ff_rows < emitted:
+        lost = emitted - ff_rows - rows
         return (sid, "COLLISION", rc, sched_rc, emitted, stored, rows,
                 available, secs,
                 "%d of %d emitted records collapsed onto an already-written "
-                "uid (rule 4b; %d engine notice(s) excluded from both sides). "
+                "uid (rule 4b; records= and the database read both exclude "
+                "the %d engine notice(s), and %d fetch-failure disclosure(s) "
+                "are taken out of the emitted side). "
                 "EITHER the declared id is a dimension, not a "
                 "record key (real loss — fix id_keys) OR the upstream genuinely "
                 "repeats identical records (correct dedupe — not a bug). This "
                 "tool cannot tell which: fetch the url and compare distinct id "
                 "values to record count before treating it as a defect"
-                % (emitted - notices - rows, emitted - notices, notices))
+                % (lost, emitted - ff_rows, notices, ff_rows)
+                + ("; " + rc_note(sched_rc, emitted)
+                   if rc_note(sched_rc, emitted) else ""))
+    rn = rc_note(sched_rc, emitted)
+    if rn:
+        note = (note + "; " if note else "") + rn
+    if fetch_errors > 0:
+        note = ((note + "; " if note else "") +
+                "%d of the %d stored rows are collector-fetch-error "
+                "disclosures (a URL that gave no 200 body), not upstream "
+                "records" % (fetch_errors, rows))
     return (sid, "OK", rc, sched_rc, emitted, stored, rows, available, secs,
             note)
 
@@ -755,35 +845,77 @@ def already_done(path):
 
 
 def self_test():
-    """The COLLISION arithmetic and the two kill lines. -> 0 ok, 1 broken.
+    """The COLLISION arithmetic, the two fetch disclosures, a negative rc and
+    the two kill lines. -> 0 ok, 1 broken.
 
-    This exists because the verdict was wrong for as long as the tool has had
-    a database reading, and nothing could have caught it: `emitted` is the run
-    line's records=, which counts every engine notice, while the database read
-    excludes them, so `rows < emitted` fired on any row that DISCLOSED
-    something — by exactly the notice count, with nothing lost. The first two
-    fixtures are real readings from the 2026-11-12 SLOW re-read
-    (dportal-iati-bj and uk-govuk-search-maib-reports), and both were confirmed
-    to come back COLLISION against the old line, the first with a note reading
-    "0 of 5929 emitted records collapsed" — zero offered as its own evidence.
+    The run-line shapes are core/scheduler.c's, read from the code and from a
+    real run (2026-11-29, uk-govuk-search-cma-cases: `records=200 ...
+    stored=201 notices=1`, database 200 records + 1 truncation notice):
+    records= is cs.n and EXCLUDES `collector-*-notice` items, stored= is every
+    distinct uid and INCLUDES them, and collector-fetch-failure /
+    collector-fetch-error are not notices to the engine, so they are in both.
 
-    The last two are the controls that keep the fix from hiding real loss."""
+    The first version of this self-test (2026-11-12) pinned the opposite
+    belief: its two "healthy" fixtures were records=5930 stored=5930 notices=1
+    against 5,929 database rows, which on this run line is ONE RECORD
+    COLLAPSED, and it required OK. Those two are kept below with the verdict
+    the arithmetic gives. Each fixture marked NEW was confirmed to fail
+    against the previous logic (`rows + notices < emitted`, no fetch-error
+    verdict, no rc note)."""
+    # name, rc, records=, stored=, notices=, db rows, db fetch-failure rows,
+    # db fetch-error rows, wanted verdict, substring the note must carry
     cases = [
-        ("healthy row, 1 notice",     5930, 5930, 1, 5929, "OK"),
-        ("healthy row, 3 notices",    1106, 1106, 3, 1103, "OK"),
-        ("real collision + 1 notice", 9845, 9844, 1, 9843, "COLLISION"),
-        ("real collision, no notice", 2000, 1500, 0, 1500, "COLLISION"),
+        ("healthy row, 1 notice",        0, 5929, 5930, 1, 5929, 0, 0,
+         "OK", None),
+        ("healthy (the measured line)",  0, 200,  201,  1, 200,  0, 0,
+         "OK", None),
+        ("1 collapse behind 1 notice",   0, 5930, 5930, 1, 5929, 0, 0,   # NEW
+         "COLLISION", "1 of 5930"),
+        ("3 collapses behind 3 notices", 0, 1106, 1106, 3, 1103, 0, 0,   # NEW
+         "COLLISION", "3 of 1106"),
+        ("real collision + 1 notice",    0, 9845, 9844, 1, 9843, 0, 0,
+         "COLLISION", "2 of 9845"),
+        ("real collision, no notice",    0, 2000, 1500, 0, 1500, 0, 0,
+         "COLLISION", "500 of 2000"),
+        # the one kind that IS in records= and not in db rows: added back
+        ("records + fetch-failure row",  0, 501,  501,  0, 500,  1, 0,   # NEW
+         "OK", None),
+        ("collapse beside a ff row",     0, 501,  500,  0, 499,  1, 0,   # NEW
+         "COLLISION", "1 of 500"),
+        # jo_emit_anchors_ex: a 403 leaves one collector-fetch-error row
+        ("anchor source, fetch-error",   0, 1,    1,    0, 1,    0, 1,   # NEW
+         "FETCH_FAILED", "collector-fetch-error"),
+        ("anchors + 1 failed URL",       0, 40,   40,   0, 40,   0, 1,
+         "OK", "1 of the 40 stored rows"),
+        ("anchors, no failure",          0, 40,   40,   0, 40,   0, 0,
+         "OK", None),
+        # sched_rc used to be parsed and read by nothing
+        ("rc=-1 with records",          -1, 500,  500,  0, 500,  0, 0,   # NEW
+         "OK", "RC_NEGATIVE"),
+        ("rc=-1 with a collision",      -1, 500,  400,  0, 400,  0, 0,   # NEW
+         "COLLISION", "RC_NEGATIVE"),
     ]
     bad = 0
-    for name, em, st, nt, rows, want in cases:
-        blob = ("[sched] T_ROW run rc=0 records=%d 1000ms stored=%d notices=%d "
-                "bytes=900000 requests=20\n" % (em, st, nt))
-        got = verdict_for("T_ROW", blob, 0, rows, 1.0, False, notices=nt)[1]
-        if got != want:
+    for name, src, em, st, nt, rows, ff, fe, want, want_note in cases:
+        blob = ("[sched] T_ROW run rc=%d records=%d 1000ms stored=%d%s "
+                "bytes=900000 requests=20\n"
+                % (src, em, st, " notices=%d" % nt if nt else ""))
+        res = verdict_for("T_ROW", blob, 0, rows, 1.0, False, notices=nt + ff,
+                          ff_rows=ff, fetch_errors=fe)
+        got, gnote = res[1], res[9] or ""
+        ok = got == want and (want_note is None or want_note in gnote)
+        # a control must not carry a note it has no reason to
+        if want == "OK" and want_note is None and gnote:
+            ok = False
+        if not ok:
             bad += 1
-        sys.stderr.write("%s  %-28s e=%-5d s=%-5d n=%-2d rows=%-5d -> %s\n"
-                         % ("ok  " if got == want else "FAIL", name, em, st,
-                            nt, rows, got))
+        sys.stderr.write("%s  %-29s rc=%-2d e=%-5d s=%-5d n=%-2d rows=%-5d "
+                         "ff=%d fe=%d -> %s%s\n"
+                         % ("ok  " if ok else "FAIL", name, src, em, st, nt,
+                            rows, ff, fe, got,
+                            "" if ok else " (want %s%s; note: %s)"
+                            % (want, " +'%s'" % want_note if want_note else "",
+                               gnote[:90])))
     # Which KILL LINE stopped a run, which is a second thing the verdict could
     # not say. Four cases: the file ceiling (a real reading —
     # PACKAGIST_ALL_PACKAGE_NAMES, 210,340 rows in 37.8 s, shell rc -25), and
@@ -869,8 +1001,10 @@ def main():
                     help="run the binary in place instead of a pinned copy "
                          "(only to measure the binary as it changes)")
     ap.add_argument("--self-test", action="store_true",
-                    help="check the COLLISION arithmetic against four "
-                         "fixtures and exit; needs no binary and no network")
+                    help="check the verdict arithmetic (collision, the two "
+                         "fetch disclosures, a negative rc, the kill lines) "
+                         "against fixtures and exit; needs no binary and no "
+                         "network")
     a = ap.parse_args()    # --self-test already handled above
 
     a.bin = os.path.abspath(a.bin)
@@ -1108,6 +1242,13 @@ def main():
               "readings disagree, or the id is unknown: %d" % len(broken))
         for r in broken[:40]:
             print("  %-38s %-14s %s" % (r[0], r[1], r[9]))
+    rcneg = [r for r in res if "RC_NEGATIVE:" in str(r[9])]
+    if rcneg:
+        print("\nreturned a NEGATIVE rc after emitting records (verdict "
+              "unchanged; read the run): %d" % len(rcneg))
+        for r in rcneg[:40]:
+            print("  %-38s %-10s sched_rc=%d emitted=%d"
+                  % (r[0], r[1], r[3], r[4]))
     if missing:
         print("\n%d --only id(s) are not registered and were never run: %s"
               % (len(missing), ", ".join(sorted(missing))))

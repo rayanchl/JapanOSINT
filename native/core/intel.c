@@ -865,6 +865,9 @@ static void item_copy(intel_item *c, const intel_item *it) {
  * the batch still commits; a COMMIT that fails loses the whole batch, and
  * every row of it is counted as failed — nothing is reported stored that is
  * not a row. */
+static pthread_mutex_t g_batch_write_mu = PTHREAD_MUTEX_INITIALIZER;
+#define BATCH_BEGIN_TRIES 10   /* x the connection's busy_timeout */
+
 static void batch_flush(sink_state *st) {
   int n = st->batch_n;
   if (n <= 0) return;
@@ -879,18 +882,54 @@ static void batch_flush(sink_state *st) {
     st->batch_n = 0;
     return;
   }
-  int began = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
-  int committed = 0;
-  if (began) {
-    for (int i = 0; i < n; i++)
-      if (emit_row(st, &st->batch[i], &post[i]) < 0) st->failed++;
-    committed = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) == SQLITE_OK;
+  /* Batched sinks queue on one process-wide mutex instead of each polling
+   * SQLite's busy handler: the handler SLEEPS between tries, so with two
+   * dozen writers the database sat idle while every one of them napped, and a
+   * batch that out-waited busy_timeout was dropped ("database is locked", 11
+   * batches in one 300 s boot at 24 workers, 2026-11-29). A writer outside
+   * this file (the API, a pod) can still hold the lock, so BEGIN is retried:
+   * the batch is in memory and waiting costs nothing but time. */
+  pthread_mutex_lock(&g_batch_write_mu);
+  int began = 0;
+  for (int attempt = 0; attempt < BATCH_BEGIN_TRIES && !began; attempt++) {
+    int brc = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL);
+    if (brc == SQLITE_OK) began = 1;
+    else if (brc != SQLITE_BUSY && brc != SQLITE_LOCKED) break;
   }
-  if (!committed) {
+  int committed = 0, rolled_back = 0;
+  if (began) {
+    for (int i = 0; i < n; i++) {
+      if (emit_row(st, &st->batch[i], &post[i]) < 0) st->failed++;
+      /* SQLITE_FULL / IOERR / NOMEM roll the WHOLE transaction back, not one
+       * statement. Carrying on would write the remaining rows in autocommit
+       * and then count stored rows as failed, so the batch stops here: every
+       * row so far is gone (ok is cleared below) and the rest are not tried. */
+      if (sqlite3_get_autocommit(h)) {
+        fprintf(stderr, "[intel] %s: the batch's transaction was rolled back "
+                        "at row %d of %d (%s)\n",
+                st->source_id, i + 1, n, sqlite3_errmsg(h));
+        for (int j = 0; j <= i; j++)
+          if (post[j].ok) { post[j].ok = 0; st->failed++; }
+        st->failed += n - i - 1;
+        rolled_back = 1;
+        break;
+      }
+    }
+    if (rolled_back) began = 0;
+    else committed = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) == SQLITE_OK;
+  }
+  if (!committed && began) {
     fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
             st->source_id, n, sqlite3_errmsg(h));
-    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-    for (int i = 0; i < n; i++) if (post[i].ok || !began) st->failed++;
+    sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+  } else if (!committed && !rolled_back) {
+    fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
+            st->source_id, n, sqlite3_errmsg(h));
+  }
+  pthread_mutex_unlock(&g_batch_write_mu);
+  if (!committed) {
+    if (!rolled_back)
+      for (int i = 0; i < n; i++) if (post[i].ok || !began) st->failed++;
   } else {
     const char *ten = st->tenant_id[0] ? st->tenant_id : "legacy";
     for (int i = 0; i < n; i++) {
@@ -902,6 +941,7 @@ static void batch_flush(sink_state *st) {
     /* The fingerprints are a second write per row; one transaction for the
      * batch's, for the same reason as the rows'. Losing it loses only the
      * near-duplicate clustering of these rows, never the rows. */
+    pthread_mutex_lock(&g_batch_write_mu);
     int sb = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
     for (int i = 0; i < n; i++)
       if (post[i].ok && post[i].changes && post[i].seg_title)
@@ -909,6 +949,7 @@ static void batch_flush(sink_state *st) {
                                   post[i].seg_title, post[i].seg_body);
     if (sb && sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK)
       sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    pthread_mutex_unlock(&g_batch_write_mu);
   }
   for (int i = 0; i < n; i++) {
     free(post[i].seg_title); free(post[i].seg_body);
@@ -938,6 +979,19 @@ static int emit_raw(struct intel_sink *self, const intel_item *it) {
   return 0;
 }
 
+/* The batched sink this THREAD is running a collector into, so code that is
+ * about to READ what the run wrote (a camera merge reading its master row, the
+ * scheduler storing a reading position) can make the pending rows visible
+ * first without being handed the sink. NULL when the thread's sink does not
+ * batch. */
+static __thread sink_state *t_batched;
+
+long intel_batch_flush_current(void) {
+  if (!t_batched) return 0;
+  batch_flush(t_batched);
+  return t_batched->failed;
+}
+
 void intel_sink_set_batch(intel_sink *k, int n) {
   if (!k || !k->ctx || k->emit != emit) return;
   sink_state *st = k->ctx;
@@ -946,6 +1000,8 @@ void intel_sink_set_batch(intel_sink *k, int n) {
   free(st->batch); st->batch = NULL; st->batch_cap = 0;
   if (n > 1 && (st->batch = calloc((size_t)n, sizeof *st->batch)))
     st->batch_cap = n;
+  if (st->batch_cap) t_batched = st;
+  else if (t_batched == st) t_batched = NULL;
 }
 
 void intel_sink_flush(intel_sink *k) {
@@ -1034,6 +1090,7 @@ void intel_sink_free(intel_sink *k) {
   if (!k || !k->ctx) return;
   sink_state *st = k->ctx;
   if (k->emit == emit) batch_flush(st);   /* never drop what is still waiting */
+  if (t_batched == st) t_batched = NULL;
   free(st->batch);
   /* Before the connection closes: sqlite3_close() refuses (SQLITE_BUSY) a
    * connection that still has prepared statements. */

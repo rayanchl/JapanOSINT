@@ -260,7 +260,11 @@ static void db_seed_sources(db_handle *db) {
   if (sqlite3_prepare_v2(db->h, EXISTS_SQL, -1, &ex, NULL) != SQLITE_OK) {
     sqlite3_finalize(s); return;
   }
-  sqlite3_exec(db->h, "BEGIN", NULL, NULL, NULL);
+  /* A pass that could not write every row must not be stamped as done: the
+   * stamp is what lets later boots skip the pass, so a row lost to a busy
+   * database (a second process holding the write lock) would stay missing
+   * until the registry next changed. */
+  int seed_failed = sqlite3_exec(db->h, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK;
   int added = 0, refreshed = 0;
   for (int i = 0; i < n; i++) {
     const source_def *d = a[i];
@@ -284,11 +288,19 @@ static void db_seed_sources(db_handle *db) {
     if (sqlite3_step(s) == SQLITE_DONE) {
       int ch = sqlite3_changes(db->h);
       if (ch) { if (existed) refreshed++; else added++; }
-    }
+    } else seed_failed = 1;
     sqlite3_reset(s);
     sqlite3_clear_bindings(s);
   }
-  sqlite3_exec(db->h, "COMMIT", NULL, NULL, NULL);
+  if (sqlite3_exec(db->h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK) {
+    seed_failed = 1;
+    if (!sqlite3_get_autocommit(db->h))
+      sqlite3_exec(db->h, "ROLLBACK", NULL, NULL, NULL);
+  }
+  if (seed_failed)
+    fprintf(stderr, "[db] the source seed did not complete (%s); it is not "
+                    "stamped and runs again on the next boot\n",
+            sqlite3_errmsg(db->h));
   sqlite3_finalize(s);
   sqlite3_finalize(ex);
 
@@ -322,6 +334,11 @@ static void db_seed_sources(db_handle *db) {
    * every history-free row, i.e. it would silently empty `sources` on a freshly
    * seeded install. Prune only when we actually know what is live. */
   if (n <= 0) return;
+  /* Nor is a SAMPLED registry (JO_TEST_REGISTRY_STRIDE, a test knob): its
+   * live-id list is missing most sources on purpose, and pruning against it
+   * would delete real rows and their settings from whatever database the
+   * test binary resolved. An incomplete seed is not stamped either. */
+  if (seed_failed || registry_is_sampled()) return;
 
   cJSON *ids = cJSON_CreateArray();
   for (int i = 0; i < n; i++)
