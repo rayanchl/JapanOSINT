@@ -1,10 +1,7 @@
 #include "httpd.h"
-<<<<<<< HEAD
 #include "loopdl.h"
 #include "authcookie.h"
-=======
 #include "../lib/jocore.h"
->>>>>>> origin/main
 #include "auth.h"
 #include "clientip.h"
 #include "intelapi.h"
@@ -88,10 +85,6 @@
 
 static db_handle *g_db;
 
-<<<<<<< HEAD
-=======
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
->>>>>>> origin/main
 
 /* Escape `s` for embedding inside a JSON string literal, truncating only on a
  * COMPLETE escape sequence so the result is always valid JSON.
@@ -185,15 +178,9 @@ static void reply_json(struct mg_connection *c, int code, const char *body) {
  * of (their client is pointed at a workspace it cannot act in), anything else
  * is a server fault. */
 static void reply_tenant_err(struct mg_connection *c, int tr) {
-<<<<<<< HEAD
-  if (tr == -403)
-    reply_json(c, 403, "{\"error\":\"not_a_member\",\"detail\":"
-                       "\"X-Tenant-Id is not one of your workspaces\"}");
-=======
   if (tr == TENANT_NOT_MEMBER)
     reply_json(c, 403, "{\"error\":\"not_a_member\",\"detail\":\"X-Tenant-Id "
                "names a workspace you are not a member of\"}");
->>>>>>> origin/main
   else
     reply_json(c, 500, "{\"error\":\"Tenant resolution failed\"}");
 }
@@ -280,13 +267,8 @@ typedef struct {
   sa_kind kind;
   char id[256];                       /* source id, or collector key          */
   char q[256], collector[128], group[64], category[64], engine[32], skind[32],
-<<<<<<< HEAD
        status[16], health[16], grade[8], sort[16], credkey[96];
-  int has_items, desc, limit, offset, refresh;
-=======
-       status[16], health[16], grade[8], sort[16];
   int has_items, desc, limit, offset, refresh, fresh;
->>>>>>> origin/main
   char key[64];                       /* respcache key                        */
 } sa_arg;
 
@@ -377,11 +359,7 @@ static void sa_serve(struct mg_connection *c, struct mg_http_message *hm, sa_kin
   /* ?refresh=1 forces an LLM regeneration on every call: operators only
    * (API-08). A non-operator's flag is ignored and gets the cached summary. */
   if (!op) a->refresh = 0;
-<<<<<<< HEAD
-  if (sa_cacheable(a)) {
-=======
   if (sa_cacheable(a) && !a->fresh) {
->>>>>>> origin/main
     long age = 0;
     char *hit = respcache_get(a->key, fleet_ttl(), &age);
     if (hit) { fleet_reply_cached(c, hit, age); free(hit); free(a); return; }
@@ -580,17 +558,10 @@ static void run_end(const char *id) {
  * corpus and spends the platform's upstream quota, so a plain signed-in user
  * may not: a platform operator, or the owner/admin of the active workspace.
  * A maintenance pod (collector `_*`) writes the shared database directly and
-<<<<<<< HEAD
  * is operator-only, and the workspace must be a TEAM one: every user owns an
  * auto-provisioned personal workspace in which they are `owner`
  * (tenant_is_personal() tells it from a workspace someone else has joined), so
  * that role cannot be trusted for a platform-level resource. A non-operator is also held to a per-user budget (rl_key; NULL =
-=======
- * is operator-only: every user owns an auto-provisioned personal workspace in
- * which they are `owner`, and `tenants` carries no marker to tell that from a
- * real one, so the workspace role cannot be trusted for a platform-level
- * resource. A non-operator is also held to a per-user budget (rl_key; NULL =
->>>>>>> origin/main
  * the caller charges its own). Returns 0 when allowed, else the HTTP status,
  * with the JSON body in `body`. Safe on a worker thread given its own `db`. */
 static int collector_run_gate(db_handle *db, const auth_user *usr,
@@ -605,11 +576,7 @@ static int collector_run_gate(db_handle *db, const auth_user *usr,
   tenant_ctx rtc;
   int tr = tenant_resolve(db, usr, (xtid && *xtid) ? xtid : NULL, &rtc);
   if (tr == -401) { snprintf(body, cap, "{\"error\":\"Auth required\"}"); return 401; }
-<<<<<<< HEAD
-  if (tr == -403) {
-=======
   if (tr == TENANT_NOT_MEMBER) {
->>>>>>> origin/main
     snprintf(body, cap, "{\"error\":\"not_a_member\",\"detail\":"
              "\"X-Tenant-Id is not one of your workspaces\"}");
     return 403;
@@ -620,7 +587,6 @@ static int collector_run_gate(db_handle *db, const auth_user *usr,
              "collector requires platform operator or workspace owner/admin\"}");
     return 403;
   }
-<<<<<<< HEAD
   /* `owner` of an auto-provisioned personal workspace is every user's role in
    * their own workspace, so it proves nothing here (API-02). Only a TEAM
    * workspace — one a second person has joined — vouches for its admins. */
@@ -630,8 +596,6 @@ static int collector_run_gate(db_handle *db, const auth_user *usr,
              "workspace; a personal workspace does not qualify\"}");
     return 403;
   }
-=======
->>>>>>> origin/main
   if (rl_key) {
     int retry = 0;
     if (!ratelimit_allow(RL_COLLECTOR_RUN, rl_key, 10, 60, &retry)) {
@@ -1944,8 +1908,6 @@ static char *audit_verify_route(db_handle *db, const char *tenant,
   return body;
 }
 
-<<<<<<< HEAD
-=======
 /* Three heavy builders that ran ON the event loop, so one request held every
  * other connection, /api/health included (probed 2026-11-07): GET /api/layers
  * (31 s, an O(n^2) scan since fixed — still a 61,527-row build), GET
@@ -1962,11 +1924,20 @@ static char *layers_list_route(db_handle *db, const char *tenant, const char *id
 static char *sources_list_route(db_handle *db, const char *tenant, const char *id,
                                 const char *qs, int op, int *status) {
   (void)tenant; (void)id; (void)qs; (void)op;
-  char *b = api_sources_list(db);
+  /* Bounded by default (FLEET_PAGE_MAX rows, page{} in-band — rule 2); the
+   * bare full array is a platform operator's, asked for with ?all=1. */
+  char lv[16] = {0}, ov[16] = {0}, av[8] = {0};
+  struct mg_str q = mg_str_n(qs ? qs : "", qs ? strlen(qs) : 0);
+  int hl = mg_http_get_var(&q, "limit", lv, sizeof lv);
+  int ho = mg_http_get_var(&q, "offset", ov, sizeof ov);
+  int all = op && mg_http_get_var(&q, "all", av, sizeof av) > 0 && av[0] == '1';
+  int lim = hl > 0 ? atoi(lv) : 0;
+  if (lim <= 0 || lim > FLEET_PAGE_MAX) lim = FLEET_PAGE_MAX;
+  char *b = all ? api_sources_list(db)
+                : api_sources_list_page(db, lim, ho > 0 ? atoi(ov) : 0);
   *status = b ? 200 : 500;
   return b ? b : strdup("{\"error\":\"Failed to list sources\"}");
 }
->>>>>>> origin/main
 /* GET /api/layers/:id/geojson as a semsearch_route_fn (see sem_spawn). */
 static char *layer_geojson_route(db_handle *db, const char *tenant, const char *id,
                                  const char *qs, int is_operator, int *status) {
@@ -1987,9 +1958,6 @@ static char *layer_geojson_route(db_handle *db, const char *tenant, const char *
 }
 
 /* GET /api/transit* as a semsearch_route_fn: `id` is the path after
-<<<<<<< HEAD
- * /api/transit, `qs` the query. Unported routes answer 501 as before. */
-=======
  * /api/transit, `qs` the query. Off the event loop (API-07).
  *
  * transitapi() reports every failure as a body, never a status:
@@ -2001,17 +1969,10 @@ static char *layer_geojson_route(db_handle *db, const char *tenant, const char *
  * that can BE an error object is parsed: every one transitapi() writes is a
  * few dozen bytes, while a successful timetable or feed body runs to
  * megabytes. */
->>>>>>> origin/main
 static char *transit_route(db_handle *db, const char *tenant, const char *id,
                            const char *qs, int is_operator, int *status) {
   (void)tenant; (void)is_operator;
   char tq[512];
-<<<<<<< HEAD
-  snprintf(tq, sizeof tq, "%s", qs);
-  char *body = transitapi(db, id, tq);
-  if (!body) { *status = 404; return strdup("{\"error\":\"not_found\"}"); }
-  *status = strstr(body, "\"error\":\"not_implemented\"") ? 501 : 200;
-=======
   snprintf(tq, sizeof tq, "%s", qs ? qs : "");
   char *body = transitapi(db, id, tq);
   if (!body) { *status = 404; return strdup("{\"error\":\"not_found\"}"); }
@@ -2029,7 +1990,6 @@ static char *transit_route(db_handle *db, const char *tenant, const char *id,
   }
   cJSON_Delete(ej);
   *status = code;
->>>>>>> origin/main
   return body;
 }
 
@@ -2085,10 +2045,7 @@ static void *upl_thread(void *vp) {
   worker_release();
   return NULL;
 }
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/main
 /* Run `fn` on a worker; always replies (now, or deferred to MG_EV_WAKEUP). */
 static void sem_spawn(struct mg_connection *c, struct mg_http_message *hm,
                       semsearch_route_fn fn, const char *tenant, const char *id,
@@ -2421,15 +2378,6 @@ static int tenant_resolve_hm(struct mg_http_message *hm, const auth_user *usr,
                              tenant_ctx *tc, int lenient) {
   struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
   char xtid[128] = {0};
-<<<<<<< HEAD
-  if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len] = 0; }
-  int tr = tenant_resolve(g_db, usr, xt ? xtid : NULL, tc);
-  if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return -1; }
-  if (tr != 0)    { reply_tenant_err(c, tr); return -1; }
-  return 0;
-}
-
-=======
   if (xt) {
     size_t n = xt->len < sizeof xtid ? xt->len : sizeof xtid - 1;
     memcpy(xtid, xt->buf, n); xtid[n] = 0;
@@ -2456,7 +2404,6 @@ static int tenant_or_reply(struct mg_connection *c, struct mg_http_message *hm,
   return tenant_or_reply_ex(c, hm, usr, tc, 0);
 }
 
->>>>>>> origin/main
 static char *intel_items_run_db(db_handle *qdb, struct mg_http_message *hm,
                                 const char *tenant, int *too_long, int *st) {
   char src[160]={0}, q[256]={0}, qalt[256]={0}, lang[16]={0}, since[40]={0},
@@ -2936,13 +2883,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
   const int pub = rs == ROUTE_OK && rt->gate == RG_PUBLIC;
 
   /* ---- pre-auth ---- */
-<<<<<<< HEAD
   if (pub && eq(u, "/api/health")) {
     char ts[40]; jo_iso_now(ts, sizeof ts);
-=======
-  if (eq(u, "/api/health")) {
-    char ts[40]; jo_iso_now_ms(ts, sizeof ts);
->>>>>>> origin/main
     char body[96];
     snprintf(body, sizeof body, "{\"status\":\"ok\",\"timestamp\":\"%s\"}", ts);
     reply_json(c, 200, body);
@@ -3063,23 +3005,10 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       /* The run is owned by the caller's tenant: results and the stream are
        * scoped to it (searchapi.h). */
       tenant_ctx stc;
-<<<<<<< HEAD
-      { struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
-        char xtid[128] = {0};
-        if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len] = 0; }
-        int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &stc);
-        if (tr != 0) {
-          if (jb) cJSON_Delete(jb);
-          if (tr == -401) reply_json(c, 401, "{\"error\":\"Auth required\"}");
-          else reply_tenant_err(c, tr);
-          return;
-        } }
-=======
       if (tenant_or_reply(c, hm, &usr, &stc) != 0) {
         if (jb) cJSON_Delete(jb);
         return;
       }
->>>>>>> origin/main
       int ast = 200;
       char *body = searchapi_analyze(g_db, stc.tenant_id, stc.user_id,
         (qj && cJSON_IsString(qj)) ? qj->valuestring : NULL,
@@ -3150,13 +3079,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     { char rid[64];
       if (seg(u, "/api/search/results/", "", rid, sizeof rid)) {
         tenant_ctx rtc;
-<<<<<<< HEAD
-        int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &rtc);
-        if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-        if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
         if (tenant_or_reply(c, hm, &usr, &rtc) != 0) return;
->>>>>>> origin/main
         char *body = searchapi_results(g_db, rtc.tenant_id, rid);
         if (!body) { reply_json(c, 404, "{\"error\":\"not_found\"}"); return; }
         reply_json(c, 200, body); free(body); return;
@@ -3308,24 +3231,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
 
     /* GET /api/sources — full source registry/probe rows. */
     if (eq(u, "/api/sources")) {
-<<<<<<< HEAD
-      /* Bounded by default (500 rows, page{} in-band); the bare full array is
-       * an operator's, asked for with ?all=1. */
-      char lv[16] = {0}, ov[16] = {0}, av[8] = {0};
-      int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-      int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
-      int all = mg_http_get_var(&hm->query, "all", av, sizeof av) > 0 && av[0] == '1'
-                && opgate_check(&usr) == 0;
-      int lim = hl > 0 ? atoi(lv) : 0;
-      if (lim <= 0 || lim > FLEET_PAGE_MAX) lim = FLEET_PAGE_MAX;
-      char *body = all ? api_sources_list(g_db)
-                       : api_sources_list_page(g_db, lim, ho > 0 ? atoi(ov) : 0);
-      if (!body) { reply_json(c, 500, "{\"error\":\"Failed to list sources\"}"); return; }
-      reply_json(c, 200, body);
-      free(body);
-=======
-      sem_spawn(c, hm, sources_list_route, "", "", 0);
->>>>>>> origin/main
+      sem_spawn(c, hm, sources_list_route, "", "", opgate_check(&usr) == 0);
       return;
     }
 
@@ -3360,11 +3266,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     if (eq(u, "/api/metrics")) {
       if (hm->method.len != 3 || memcmp(hm->method.buf, "GET", 3) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
-<<<<<<< HEAD
       /* operator: enforced by the route table (metrics) */
-=======
-      if (breach_gate(c, &usr)) return;     /* the operator gate's own replies */
->>>>>>> origin/main
       char *mb = metricsapi_render(g_db);
       if (!mb) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       char hb[CORS_HDR_MAX + 96];
@@ -3399,13 +3301,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       { char nv[128] = {0};
         if (mg_http_get_var(&hm->query, "near", nv, sizeof nv) > 0) {
           tenant_ctx tc;
-<<<<<<< HEAD
-          int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-          if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-          if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
           if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
           /* With q it ranks the radius by similarity to q, which embeds:
            * off-loop (nearapi_items_route; FTS fallback inside). */
           { char nq[8] = {0};
@@ -3427,11 +3323,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (intel_sort_hybrid(c, hm, &usr)) return;
       int qtl = 0, ist = 200;
       tenant_ctx itc;
-<<<<<<< HEAD
-      if (intel_tenant_or_reply(c, hm, &usr, &itc) != 0) return;
-=======
       if (tenant_or_reply(c, hm, &usr, &itc) != 0) return;
->>>>>>> origin/main
       if (intel_sort_is_ranked(hm)) {
         sem_spawn(c, hm, intel_items_route, itc.tenant_id, "", 0);
         return;
@@ -3785,11 +3677,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (intel_sort_hybrid(c, hm, &usr)) return;
       int qtl = 0, ist = 200;
       tenant_ctx itc;
-<<<<<<< HEAD
-      if (intel_tenant_or_reply(c, hm, &usr, &itc) != 0) return;
-=======
       if (tenant_or_reply(c, hm, &usr, &itc) != 0) return;
->>>>>>> origin/main
       if (intel_sort_is_ranked(hm)) {
         sem_spawn(c, hm, intel_items_route, itc.tenant_id, "", 0);
         return;
@@ -3885,11 +3773,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         int gs = collector_run_gate(g_db, &usr, xtid, sched_is_pod(d), rk, gb, sizeof gb);
         if (gs) { reply_json(c, gs, gb); return; }
       }
-<<<<<<< HEAD
-=======
       /* Who ran what, in the chain: a run writes the shared corpus. */
       if (d) audit_write(g_db, "platform", usr.id, "collector.run", p, NULL);
->>>>>>> origin/main
       /* `p` is a URL-DECODED path segment of up to 1023 bytes, so it can carry
        * a literal '"' (from %22) and it can outrun any fixed body buffer. The
        * snprintf pair that used to build these two replies did neither escape
@@ -4637,13 +4522,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
       }
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char rv[8] = {0};
       int refresh = mg_http_get_var(&hm->query, "refresh", rv, sizeof rv) > 0 &&
                     rv[0] == '1';
@@ -4685,19 +4564,10 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (mg_strcmp(hm->method, mg_str("POST")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-      /* Reads tenant intel, so viewer is not enough: the route table
-       * (alerts-preview, RG_ROLE_ANALYST) refuses a viewer with this same
-       * {"error":"forbidden"} before the handler runs. */
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
-      /* Reads tenant intel, so viewer is not enough. */
-      if (strcmp(tc.role, "viewer") == 0) {
-        reply_json(c, 403, "{\"error\":\"forbidden\"}"); return; }
->>>>>>> origin/main
+      /* Reads tenant intel, so viewer is not enough: the route table
+       * (alerts-preview, RG_ROLE_ANALYST) refuses a viewer with the same
+       * {"error":"forbidden"} before the handler runs. */
       char *bdy = NULL;
       if (hm->body.len) { bdy = malloc(hm->body.len + 1);
         /* Unchecked malloc was a NULL-pointer memcpy on every one of these
@@ -4738,13 +4608,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
           reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
         tenant_ctx tc;
-<<<<<<< HEAD
-        int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-        if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-        if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
         if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
         int status = 200;
         char *body = alertdeliveriesapi(g_db, tc.tenant_id, tc.user_id,
                                         evid, &status);
@@ -4754,13 +4618,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
 
     if (eq(u, "/api/alert-events") || starts(u, "/api/alert-events/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       /* One segment after "/api/alert-events/" (18 chars). A trailing
        * "/read" on an event id is stripped — POST :id/read and POST :id are
@@ -4789,13 +4647,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     /* ---- P7 Wave 3b: /api/alerts/\* (tenant-scoped rule CRUD) ---- */
     if (eq(u, "/api/alerts") || starts(u, "/api/alerts/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char aid[128] = {0}, act[32] = {0};
       if (u.len > 12) {                         /* after "/api/alerts/" */
@@ -4845,13 +4697,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
       }
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char kind[32] = {0};
       { size_t kl = u.len - 12;
@@ -4912,13 +4758,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       /* ?q= embeds the query (a semantic timeline): off-loop. */
       { char tq[8] = {0};
         int tqn = mg_http_get_var(&hm->query, "q", tq, sizeof tq);
@@ -4964,13 +4804,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
       }
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char cid[128] = {0};
       { char raw[256] = {0};
         size_t rl = u.len - 11 - 7;      /* between "/api/cases/" and "/report" */
@@ -5014,13 +4848,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     /* ---- Roadmap 14: /api/cases subtree (tenant-scoped analyst workspace) ---- */
     if (eq(u, "/api/cases") || starts(u, "/api/cases/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char cid[128] = {0}, act[32] = {0};
       if (u.len > 11) {                          /* after "/api/cases/" */
@@ -5077,13 +4905,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * through (six params, two free-text) rather than pre-extracting. ---- */
     if (eq(u, "/api/annotations") || starts(u, "/api/annotations/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char aid[160] = {0};
       if (u.len > 17) {                          /* after "/api/annotations/" */
@@ -5253,13 +5075,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * can never geofence on another tenant's area. ---- */
     if (eq(u, "/api/aoi") || starts(u, "/api/aoi/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char aid[160] = {0};
       if (u.len > 9) {                            /* after "/api/aoi/" */
         char rest[256] = {0};
@@ -5294,13 +5110,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * entity predicate, so there is one engine, one delivery path, one inbox. */
     if (eq(u, "/api/watchlists") || starts(u, "/api/watchlists/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char wid[160] = {0};
       if (u.len > 16) {                           /* after "/api/watchlists/" */
         char rest[256] = {0};
@@ -5368,11 +5178,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         if (hf > 0) snprintf(da->fn, sizeof da->fn, "%s", fnv);
         snprintf(da->ct, sizeof da->ct, "%s", ctv);
         pthread_t th;
-<<<<<<< HEAD
         if (worker_spawn(&th, dm_thread, da) == 0) {
-=======
-        if (pthread_create(&th, NULL, dm_thread, da) == 0) {
->>>>>>> origin/main
           pthread_detach(th);
           return;      /* reply deferred to MG_EV_WAKEUP — loop stays free */
         }
@@ -5392,13 +5198,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * silently truncate the file at the first zero byte. ---- */
     if (eq(u, "/api/uploads") || starts(u, "/api/uploads/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char uid2[128] = {0}, act[32] = {0};
       if (u.len > 13) {                          /* after "/api/uploads/" */
@@ -5414,7 +5214,6 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       memcpy(meth, hm->method.buf, ml);
       char qsb[256] = {0};
       if (qs_copy_or_414(c, hm, qsb, sizeof qsb)) { return; }
-<<<<<<< HEAD
       /* Every /api/uploads verb runs off-loop on its own connection (API-07).
        * A part is up to 2 MiB written to disk with an fsync and a rename, then
        * a BEGIN IMMEDIATE that waits on the shared database's busy timeout --
@@ -5446,40 +5245,6 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       worker_release();
       reply_busy(c);
       return;
-=======
-      /* The commit is the heavy step (assemble, sha256, extract, evidence
-       * write): off-loop on its own connection. begin/part/status/abort are
-       * short and stay on the shared handle. */
-      if (!strcmp(meth, "POST") && !strcmp(act, "commit")) {
-        if (!worker_admit()) { reply_busy(c); return; }
-        upl_arg *ua = calloc(1, sizeof *ua);
-        if (ua) ua->body = hm->body.len ? malloc(hm->body.len) : NULL;
-        if (ua && (ua->body || !hm->body.len)) {
-          if (hm->body.len) memcpy(ua->body, hm->body.buf, hm->body.len);
-          ua->len = hm->body.len; ua->mgr = c->mgr; ua->cid = c->id;
-          ua->tc = tc;
-          snprintf(ua->meth, sizeof ua->meth, "%s", meth);
-          snprintf(ua->uid, sizeof ua->uid, "%s", uid2);
-          snprintf(ua->act, sizeof ua->act, "%s", act);
-          snprintf(ua->qs, sizeof ua->qs, "%s", qsb);
-          pthread_t th;
-          if (pthread_create(&th, NULL, upl_thread, ua) == 0) {
-            pthread_detach(th);
-            return;    /* reply deferred to MG_EV_WAKEUP — loop stays free */
-          }
-        }
-        if (ua) { free(ua->body); free(ua); }
-        worker_release();
-        reply_busy(c);
-        return;
-      }
-      int status = 200;
-      char *body = uploadapi(g_db, &tc, meth, uid2, act, qsb,
-                             hm->body.buf, hm->body.len, &status);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
-      if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, status, body); free(body); return;
->>>>>>> origin/main
     }
 
     /* ---- Roadmap 24: /api/breach-monitors — standing breach exposure
@@ -5487,13 +5252,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * echoes a plaintext address back, including audit payloads. ---- */
     if (eq(u, "/api/breach-monitors") || starts(u, "/api/breach-monitors/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char mid[128] = {0}, act[32] = {0};
       if (u.len > 21) {                        /* after "/api/breach-monitors/" */
@@ -5539,13 +5298,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     /* ---- Roadmap 38: /api/saved-searches subtree ---- */
     if (eq(u, "/api/saved-searches") || starts(u, "/api/saved-searches/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char sid[160] = {0}, act[64] = {0};
       if (u.len > 20) {                          /* after "/api/saved-searches/" */
         char rest[256] = {0};
@@ -5582,13 +5335,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * own. Both rules live inside the module. ---- */
     if (eq(u, "/api/search-history")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
       memcpy(meth, hm->method.buf, ml);
@@ -5646,13 +5393,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     /* ---- /api/members[/\*] — member roster + invites (tenant-scoped) ---- */
     if (eq(u, "/api/members") || starts(u, "/api/members/")) {
       tenant_ctx tc;
-<<<<<<< HEAD
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
 
       char seg[128] = {0}, act[128] = {0};
       if (u.len > 13) {                          /* after "/api/members/" */
@@ -5688,25 +5429,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * decision; DIVERGES from Node, which mounts /api/keys with NO
        * requirePlatformOperator). /api/tenant-keys* keeps its existing
        * tenant-resolution guard so tenant admins retain BYOK self-service. */
-<<<<<<< HEAD
       /* (the operator gate for the /api/keys family is the route table's: keys / key) */
-      struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
-      char xtid[128] = {0};
-      if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
-      tenant_ctx tc;
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
-      if (!starts(u,"/api/tenant-keys")) {
-        int oc = opgate_check(&usr);
-        if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-        if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-        if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
-      }
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
->>>>>>> origin/main
       char meth[12] = {0};
       size_t ml = hm->method.len < 11 ? hm->method.len : 11;
       memcpy(meth, hm->method.buf, ml);
@@ -5772,19 +5497,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
 
     /* ---- P7 Wave 3a: tenant-resolved routes (/api/me, /api/audit) ---- */
     if (eq(u, "/api/me") || eq(u, "/api/audit") || eq(u, "/api/audit/verify")) {
-<<<<<<< HEAD
-      struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
-      char xtid[128] = {0};
-      if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len] = 0; }
-      tenant_ctx tc;
-      int tr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &tc);
-      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (tr != 0)    { reply_tenant_err(c, tr); return; }
-=======
       /* GET /api/me resolves LENIENTLY: a stale X-Tenant-Id falls back to
        * the first workspace and the reply names the one used, so a client
        * can recover. /api/audit[/verify] are strict like every other route. */
->>>>>>> origin/main
 
       /* ?scope=platform (2026-11-12): the operator chain — rows written under
        * the reserved "platform" tenant (break-glass, cadence/schedule/threshold
@@ -5866,13 +5581,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     if (eq(u, "/api/entities/stats") || eq(u, "/api/entities/search") ||
         starts(u, "/api/entities/")) {
       tenant_ctx etc;
-<<<<<<< HEAD
-      int etr = tenant_resolve(g_db, &usr, xt ? xtid : NULL, &etc);
-      if (etr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return; }
-      if (etr != 0)    { reply_tenant_err(c, etr); return; }
-=======
       if (tenant_or_reply(c, hm, &usr, &etc) != 0) return;
->>>>>>> origin/main
       /* Breach-derived rows live under a reserved tenant sentinel and are
        * invisible to the ordinary shared-graph predicate; only a platform
        * operator sees them. Evaluated once for the whole subtree. */
@@ -6126,10 +5835,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         int gs = collector_run_gate(g_db, &usr, xtid, 0, rk, gb, sizeof gb);
         if (gs) { reply_json(c, gs, gb); return; }
       }
-<<<<<<< HEAD
-=======
       audit_write(g_db, "platform", usr.id, "collector.run", "camera-discovery", NULL);
->>>>>>> origin/main
       const source_def *ch[CAM_MAX_CHANNELS];
       int nch = cam_channels(ch, CAM_MAX_CHANNELS);
       /* No channels registered is a real fault, not a quiet no-op — the old
@@ -6181,11 +5887,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       g_cam.channels_skipped = 0;
       g_cam.ingested = 0;
       g_cam.current[0] = 0;
-<<<<<<< HEAD
       jo_iso_now(g_cam.started_at, sizeof g_cam.started_at);
-=======
-      jo_iso_now_ms(g_cam.started_at, sizeof g_cam.started_at);
->>>>>>> origin/main
       snprintf(g_cam.run_id, sizeof g_cam.run_id, "cam-%llu",
                (unsigned long long)mg_millis());
       char run_id[40];
