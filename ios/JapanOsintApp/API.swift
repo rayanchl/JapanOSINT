@@ -252,14 +252,10 @@ struct API: Sendable {
     /// row lost its name, status, collector and `requiresKey`, and the Ping
     /// controls vanished after one tap. Re-read the row the server serves.
     func probeSource(_ id: String) async throws -> StatusRow {
-<<<<<<< HEAD
-        try await post("/api/status/\(API.pathEscape(id))/probe")
-=======
         // The probe route answers `{ok, …}`, not a row: read the row after.
         struct Ignored: Decodable {}
         let _: Ignored = try await post("/api/status/\(API.pathEscape(id))/probe")
         return try await statusRow(id)
->>>>>>> origin/main
     }
 
     /// Persist whether the scheduler is allowed to auto-probe a keyed
@@ -270,14 +266,10 @@ struct API: Sendable {
     /// two sides were reconciled.
     func setProbeConsent(_ id: String, allow: Bool) async throws -> StatusRow {
         let body = try JSONSerialization.data(withJSONObject: ["consent": allow])
-<<<<<<< HEAD
-        return try await post("/api/status/\(API.pathEscape(id))/consent", body: body)
-=======
         // `{ok, id, probeConsent}` — not a row; see probeSource.
         struct Ignored: Decodable {}
         let _: Ignored = try await post("/api/status/\(API.pathEscape(id))/consent", body: body)
         return try await statusRow(id)
->>>>>>> origin/main
     }
 
     /// Backfill for the Camera Discovery view. Returns historical discovery
@@ -329,8 +321,6 @@ struct API: Sendable {
         }.value
     }
 
-<<<<<<< HEAD
-=======
     /// GET /api/layers/:layerId/geojson?limit=&offset= — the next page of a
     /// layer's fused FeatureCollection (core/dataapi.c dataapi_layer_fc).
     /// `/api/data/<layerId>` serves the FIRST page of that same builder at its
@@ -356,7 +346,6 @@ struct API: Sendable {
         }.value
     }
 
->>>>>>> origin/main
     // ── Intel (non-spatial sources) ────────────────────────────────────────
     /// Server-side ordering of /api/intel/items. `.relevance` and `.trust`
     /// require `q` (the server answers 400 otherwise), so callers pass them

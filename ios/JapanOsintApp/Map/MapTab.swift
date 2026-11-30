@@ -1066,17 +1066,10 @@ struct MapTab: View {
             }
             stats.record(
                 layerId: id,
-<<<<<<< HEAD
-                total: fc.features.count,
-                bySource: extractBySource(fc.meta?["bySource"]?.value),
-                available: extractInt(fc.meta?["records_available"]?.value),
-                truncated: (fc.meta?["truncated"]?.value as? Bool) == true
-=======
                 total: full.features.count,
                 bySource: extractBySource(full.meta?["bySource"]?.value),
                 available: extractInt(full.meta?["records_available"]?.value),
                 truncated: (full.meta?["truncated"]?.value as? Bool) == true
->>>>>>> origin/main
             )
             // A later page that failed is stated, not swallowed: the layer
             // shows what loaded and the Layers tab reads "N of M".
