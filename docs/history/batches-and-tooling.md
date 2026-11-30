@@ -541,3 +541,117 @@ says why.
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |
 | `tools/gen_hp_batch.py` | manifest → C, one table per beat, `--prefix`/`--batch` so batches never collide — but the batch NUMBER is yours to keep unique: main shipped a batch 32 while a branch was open with its own, both created `docs/verified-sources-batch32.tsv`, and renumbering the branch to 33 after the fact meant touching the manifest, both TSVs, the table, its array name and two batch citations that had landed in `lib/hpengine.h` and `core/hostgate.c`. Rejects duplicate opts, non-integer int opts, and an opt whose value **swallowed the next one** through a stray `\;`. **Its opt table is a THIRD place a new engine field has to be added**, and it is the one that gets forgotten: `page_resume` reached the engine and 533 rows of C without reaching here, so batch 46 — the first batch to need it — had every such row rejected as an unknown opt. `page_walk` had been missed the same way before it. When you add an `hp_source` field, add it to `STR_OPTS`/`INT_OPTS` in the same change |
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 1011a2724,2824) -->
+
+  **AND THE SAME LEVER, ON THE SAME-LOOKING CLASS SIXTEEN DAYS LATER,
+  RECOVERED FOUR ROWS OF 738** (2026-11-05,
+  `docs/http403-agent-sweep-2026-11-05.{md,tsv}`). The complete registry
+  sweep left 738 rows measured at HTTP 403 and the paragraph above named the
+  remedy, so all 555 hosts behind them were walked through the whole ladder.
+  **304 hosts (404 rows) refused ALL FIVE agents**, the browser profile
+  included; **214 (295 rows) answer the ENGINE agent again** — the 403 was
+  nine days stale, and a sample of 20 run through the engine stores records on
+  17, so ~250 rows were recovered by elapsed time and nothing else; 20 only
+  ever answered with an egress-shaped failure and are unmeasured from here;
+  and 17 "recovered" on one reading. **Re-measuring those 17 twice each left
+  6, and the ENGINE then left 4.** Three lessons, each of which cost a wrong
+  change that was nearly made:
+
+  * **Re-ask with the ENGINE agent before writing any entry.** 8 of the 17
+    were the host FLAPPING, not the agent working. Going straight to
+    `HA_COMPAT` would have "recovered" 214 hosts and written 214 permanent
+    table lines that do nothing.
+  * **The probe and the engine disagree, and the engine wins** — this file's
+    own rule, met head-on. `www.rakuten-bank.co.jp` answers 200 to
+    `HA_CONTACT` twice through the sweep's client and **403 to all four agents
+    through `--run`**, because the hosts in that block judge the engine's
+    `Accept`/`Accept-Encoding` headers and not the agent alone. Measure a
+    candidate through `--run` before writing it down.
+  * **A 403 class is not one thing.** 54 of 60 refusing hosts sampled are
+    Cloudflare and 52 serve a JAVASCRIPT CHALLENGE, which no agent and no
+    pacing reaches — so the engine's standing 403 remedy ("a credential or a
+    User-Agent it is not sending") was aiming 404 rows at a knob that cannot
+    move. `lib/hpengine.c` names that shape now, and the marker had to be
+    MEASURED rather than guessed: `cf_chl_opt` is in 45 of 50 walls and 0 of
+    the 6 confirmed agent recoveries, while the obvious
+    `cdn-cgi/challenge-platform` is in 46 of 50 **and 1 of the 6** — Cloudflare
+    injects that script into ordinary error pages, and `www.salemcountynj.gov`
+    serves a plain 1,901-byte 403 carrying it whose feed the agent minus
+    "collector" fetches 200. Keying on it would have told the reader not to try
+    the one thing that works. The engine's OWN existing markers measured **0 of
+    50**, so the wall went unnamed even on the 200 path the detector covered —
+    a second, independent defect. `hptest` 59–59d, 59c being that false
+    positive pinned as a control.
+
+  So: **a remedy that worked on one cohort is a hypothesis about the next
+  one.** Both paragraphs are kept, each with its date and its numbers, because
+  the first is not wrong — it is a measurement of a different population.
+
+  **AND THREE WEEKS LATER THAT REMEDY RECOVERS NOTHING, WHICH IS WHY IT WAS
+  SAMPLED BEFORE 555 HOSTS WERE BISECTED** (2026-11-11,
+  `docs/refused-403-sample-2026-11-11.tsv`). The engine's own fetch-failure
+  remedy still says to check "a User-Agent it is not sending", and 738 rows of
+  the 2026-10-25 sweep carry it. The 731 of them that still exist sit on **555
+  distinct hosts, 503 of them carrying a single row**, so the 2026-10-20 shape
+  — one concentrated population, one agent line, 491 rows back — could not
+  apply, and bisecting 555 hosts to buy one row each 503 times is not a
+  measurement anyone should pay for. 40 hosts were sampled instead (the 10 with the most rows plus 30
+  from the single-row tail) and walked up `core/host_agents.def`'s own ladder:
+  the engine agent, the agent without "collector", a bare `JapanOSINT/1.0`, the
+  `Mozilla/5.0 (compatible; …)` compat prefix. 160 requests.
+
+  **0 of 40 recovered under any rung.** 12 answered 200 to the FIRST rung —
+  their 403 was transient and nothing needed changing — and the 27 that
+  refused all four refused identically on all four. So **no `HA_COMPAT` line
+  was added**, which is the deliverable: the rate, written down, in place of
+  503 bisections.
+
+  The one apparent recovery is why the raw readings are kept per rung.
+  `www.icmatteotti.edu.it` reads `000 200 200 200`, which looks exactly like a
+  rung-1 refusal that an agent lifted — and `000` is a TRANSPORT failure, not a
+  refusal: nothing was refused and no agent fixed anything. It is labelled
+  `TRANSPORT_THEN_200` rather than counted.
+
+  **What the 27 hard refusals are: 22 Cloudflare challenges, 4 plain 403s, 1
+  Cloudflare 1005 IP block** (`cf-mitigated`, the interstitial's own wording,
+  and a 16-byte body for the IP block). A challenge is the bot wall rule 1
+  already names, whose remedy is the agent TABLE and not pacing — and the
+  measurement says the table does not reach these either, because current
+  Cloudflare is not keyed on the agent string at all. That is a finding about
+  the remedy, so **the remedy text is the thing to fix, not the rows.**
+
+  **And the classifier got 27 rows wrong first, from reading the wrong
+  column.** The map of host → URL was built with `$1"\t"$NF`, and the last
+  field of that TSV is the NOTE, not the url — so every curl was handed prose,
+  returned nothing, and fell through to the `PLAIN_403` default with an empty
+  `server`. It was caught because two hosts already confirmed by hand as
+  Cloudflare came back `PLAIN_403`: **a classifier that disagrees with a
+  reading you already took is reporting on its own input.**
+
+  **Then the 738 were re-read through the binary, and 299 simply worked**
+  (`docs/refused-403-recovery-2026-11-11.tsv`): **299 OK storing 16,615
+  records**, 428 still FETCH_FAILED (414 of them 403), 3 EMITS_NOTHING, 1 SLOW
+  — **40.9% of a 403 population was transient**, with no code change at all.
+  Seven of the 738 are not in the file because they no longer exist: they are
+  feed-format twins this branch retired, so a sweep's id list goes stale too.
+  One probe is one reading, at the scale of a whole verdict column, for the
+  third time in this file.
+
+  **Reading what the recovered rows STORE is what paid for the pass.** The top
+  two were clean (2,355 real Japanese association titles; 2,273 corporate
+  news-release titles). The third, `au-asic-registered-auditors` at 2,002, had
+  every one of its 2,000 records titled `registry-record _id` — the
+  `FAA_NNUMBER_REGISTRY` lesson, and it opened the 13-row detail-hop family
+  recorded under rule 2.
+
+<!-- main hunk (diff 2661a4653) -->
+| `make lint-sources` / `feed-format-twin` | two rows reading ONE feed under two format spellings (`?type=rss` beside `&type=atom`, `/feed/` beside `/feed/atom/`). 693 groups / 1,391 rows when it was written, retired to zero, so it is UNBASELINED and any new one fails. It exists apart from `dup-endpoint` because that check could not see this for two independent reasons: it groups host+path+QUERY textually, and it only reports an endpoint shared by 2+ FILES while every group sat inside one file. A publisher that really serves different content under two spellings says so with a `feed-format-twin-ok:` marker |
+
+<!-- main hunk (diff 2668c4660) -->
+| `tools/audit_batch_emit.py` | rule 4 below: runs each MANIFEST row through the real binary and reads back `emitted N of M`. `--timeout S` moves the kill line; a run that hits it is **`SLOW`**, carrying its partial counts — unmeasured, not failed. **`--file-limit MB` is the OTHER kill line** (2026-11-12): it caps a run's writes through `tools/jo_ulimit.py`'s measured block size, a run that hits it is **`SIZE_CAPPED`**, and the verdict is necessary rather than cosmetic — this tool reads no database, so such a kill used to fall through to the FATAL `NO_RUN_LINE` and blame the batch for a limit the tool imposed. Each run gets a scratch DB from a warm template (it used to write the developer's live DB), and it exits non-zero on UNREGISTERED, UNPARSEABLE, NO_RUN_LINE or when nothing was measured |

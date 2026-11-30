@@ -187,3 +187,18 @@ enough that batches 31 and 32 could both stop registering with CI green.
 Re-record them when a batch lands (`make source-floor-record
 registry-floor-record`).
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 2128a4053,4060) -->
+**`JO_UNIT_MATCH=<substring>` runs ONE test** (2026-11-12), for iterating on a
+new fixture: the suite is ~8 minutes natively and ~40 under TSan, and a fixture
+is usually wrong three times before it is right. Nothing in CI reads it, so
+`make unit` unset is still every test — and a filtered run ends with
+`PARTIAL RUN: only tests matching '…'`, because a green partial run printing
+the same last line as a green suite is the shape this file keeps correcting: a
+tool reporting on a set it never opened.
+

@@ -1,4 +1,6 @@
 #include "intelapi.h"
+#include "jo_codec.h"
+#include "../lib/jocore.h"
 #include "source_registry.h"
 #include "../source.h"          /* registry_all/registry_count/registry_get */
 #include "fts.h"
@@ -29,7 +31,7 @@
   "intel_items.language,intel_items.published_at,intel_items.fetched_at," \
   "intel_items.tags,intel_items.properties,intel_items.keywords," \
   "intel_items.lat,intel_items.lon,intel_items.geom_source," \
-  "intel_items.geom_at,intel_items.record_type,intel_items.sub_source_id,"   "intel_items.cluster_id"
+  "intel_items.geom_at,intel_items.record_type,intel_items.sub_source_id,"   "intel_items.cluster_id,intel_items.story_id,intel_items.novelty"
 
 /* JSON.parse(text) → cJSON, or fallback. Node does JSON.parse then the value
  * is re-serialized by JSON.stringify; cJSON parse+print round-trips
@@ -47,54 +49,7 @@ static void add_str_or_null(cJSON *o, const char *k, const char *v) {
 }
 
 
-/* Buffer.from(str,'utf8').toString('base64url') — no padding, +/ → -_ */
-static char *b64url(const char *in) {
-  static const char T[] =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-  size_t len = strlen(in);
-  char *out = malloc(((len + 2) / 3) * 4 + 1);
-  if (!out) return NULL;   /* the sibling copies in aoiapi.c and timelineapi.c already check */
-  size_t o = 0;
-  for (size_t i = 0; i < len; i += 3) {
-    unsigned a = (unsigned char)in[i];
-    unsigned b = i + 1 < len ? (unsigned char)in[i + 1] : 0;
-    unsigned c = i + 2 < len ? (unsigned char)in[i + 2] : 0;
-    unsigned v = (a << 16) | (b << 8) | c;
-    out[o++] = T[(v >> 18) & 63];
-    out[o++] = T[(v >> 12) & 63];
-    if (i + 1 < len) out[o++] = T[(v >> 6) & 63];
-    if (i + 2 < len) out[o++] = T[v & 63];
-  }
-  out[o] = 0;
-  return out;
-}
 
-/* Inverse of b64url() — base64url (no padding) → malloc'd NUL-terminated
- * bytes, or NULL on an invalid char (treated like Node's bad-cursor catch:
- * caller ignores the cursor). Single-threaded httpd loop → static table ok. */
-static char *b64url_decode(const char *in) {
-  static signed char R[256];
-  static int init = 0;
-  if (!init) {
-    for (int i = 0; i < 256; i++) R[i] = -1;
-    const char *T =
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-    for (int i = 0; i < 64; i++) R[(unsigned char)T[i]] = (signed char)i;
-    init = 1;
-  }
-  size_t len = strlen(in);
-  char *out = malloc(len / 4 * 3 + 4);
-  if (!out) return NULL;
-  size_t o = 0; unsigned v = 0; int bits = 0;
-  for (size_t i = 0; i < len; i++) {
-    signed char d = R[(unsigned char)in[i]];
-    if (d < 0) { free(out); return NULL; }
-    v = (v << 6) | (unsigned)d; bits += 6;
-    if (bits >= 8) { bits -= 8; out[o++] = (char)((v >> bits) & 0xFF); }
-  }
-  out[o] = 0;
-  return out;
-}
 
 /* Build the rowToItem(row,{full}) object in EXACT Node key order. The stmt
  * must have stepped to a row selecting ITEM_COLS. Exported (intelapi.h) so
@@ -163,6 +118,15 @@ cJSON *intelapi_row_to_item(sqlite3_stmt *s, int full) {
    * a row that is not in any cluster carries no key rather than a null, so
    * the pre-simhash contract fixtures stay byte-identical. */
   if (c_cl && *c_cl) cJSON_AddStringToObject(out,"cluster_id", c_cl);
+  /* The story this item joined (core/story.h; separate from simhash's
+   * cluster_id) and how novel it was against its nearest neighbours. Both
+   * were computed by the embed hook and returned by no route, so the stories
+   * feature was write-only (audit 2026-11-07); GET /api/stories/:id now has
+   * an id to be called with. Absent until the item has been embedded. */
+  { const char *sid = ctext(s, 20);
+    if (sid && *sid) cJSON_AddStringToObject(out, "story_id", sid);
+    if (sqlite3_column_type(s, 21) != SQLITE_NULL)
+      cJSON_AddNumberToObject(out, "novelty", sqlite3_column_double(s, 21)); }
   cJSON_AddItemToObject(out,"provenance", pv);
   if (full) {
     /* getItem → full:true : body, properties, [keywords] */
@@ -456,7 +420,7 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
   double cur_rank = 0; long cur_off = 0;
   int cursor_given = Q && Q->cursor && *Q->cursor, cursor_used = 0;
   if (cursor_given) {
-    char *dec = b64url_decode(Q->cursor);
+    char *dec = jo_b64url_decode_str(Q->cursor);
     if (dec) {
       curj = cJSON_Parse(dec); free(dec);
       if (curj) {
@@ -587,7 +551,7 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
     const char *p = ctext(s, 8); if (!p) p = ctext(s, 9);
     snprintf(last_pub, sizeof last_pub, "%s", p ? p : "");
     snprintf(last_uid, sizeof last_uid, "%s", uid);
-    last_rank = sqlite3_column_double(s, 20);
+    last_rank = sqlite3_column_double(s, INTELAPI_ITEM_NCOLS);
 
     if (sort != SORT_TRUST && Q && Q->collapse && cl && *cl && CL_SEEN(cl)) {
       collapsed++; continue;
@@ -687,7 +651,7 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
     free(cands);
     if (more) {
       char cj[64]; snprintf(cj, sizeof cj, "{\"o\":%ld}", cur_off + shown);
-      char *enc = b64url(cj);
+      char *enc = jo_b64url_encode_str(cj);
       cJSON_AddStringToObject(page, "next_cursor", enc); free(enc);
     } else cJSON_AddNullToObject(page, "next_cursor");
   } else if (n == fetch_n) {
@@ -701,7 +665,7 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
     cJSON_AddStringToObject(cur, "u", last_uid);
     char *cj = cJSON_PrintUnformatted(cur);
     cJSON_Delete(cur);
-    char *enc = b64url(cj);
+    char *enc = jo_b64url_encode_str(cj);
     cJSON_AddStringToObject(page, "next_cursor", enc);
     free(cj); free(enc);
   } else {
@@ -907,7 +871,7 @@ static char *sources_list_impl(db_handle *db, int limit, int offset, int *total_
 static const char *INTEL_IDS[] = {
   "certstream-jp","bird-makeup-jp","chan-5ch","fofa-jp",
   "github-leaks-jp","grayhat-buckets","greynoise-jp","hatena-bookmark",
-  "houjin-bangou","mercari-trending","misskey-timeline","note-com-trending",
+  "houjin-bangou","misskey-timeline","note-com-trending",
   "urlscan-jp","wayback-jp",
   "edinet-filings","data-go-jp-ckan","egov-laws",
   "geospatial-jp-ckan","kyodo-rss","nhk-world-rss",

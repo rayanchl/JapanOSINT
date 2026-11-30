@@ -17,8 +17,8 @@
  *     struct and failing loudly here. If intelapi ever exports its builder,
  *     delete build_intel_sql() and call it.
  *
- *  2. b64url_decode() is copied from intelapi.c (also static there) so the
- *     export honours the exact same keyset cursor token the items endpoint
+ *  2. The cursor is decoded with jo_b64url_decode_str() (core/jo_codec.h),
+ *     the decoder intelapi.c uses, so the export honours the exact same keyset cursor token the items endpoint
  *     hands out — an export can resume where a page left off.
  *
  * Number formatting for CSV uses SQLite's own text rendering of the stored
@@ -27,6 +27,8 @@
  * output for the same row.
  */
 #include "exportapi.h"
+#include "jo_codec.h"
+#include "../lib/jocore.h"
 #include "intelapi.h"
 #include "audit.h"
 #include "fts.h"
@@ -126,31 +128,6 @@ static void stamp_now(char *buf, size_t n) {          /* filename-safe */
   strftime(buf, n, "%Y%m%dT%H%M%SZ", &g);
 }
 
-/* base64url (no padding) → malloc'd bytes; NULL on an invalid char (bad
- * cursor is ignored, == intelapi.c). Copy of intelapi.c's private decoder. */
-static char *b64url_decode(const char *in) {
-  static signed char R[256];
-  static int init = 0;
-  if (!init) {
-    for (int i = 0; i < 256; i++) R[i] = -1;
-    const char *T =
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-    for (int i = 0; i < 64; i++) R[(unsigned char)T[i]] = (signed char)i;
-    init = 1;
-  }
-  size_t len = strlen(in);
-  char *out = malloc(len / 4 * 3 + 4);
-  if (!out) return NULL;
-  size_t o = 0; unsigned v = 0; int bits = 0;
-  for (size_t i = 0; i < len; i++) {
-    signed char d = R[(unsigned char)in[i]];
-    if (d < 0) { free(out); return NULL; }
-    v = (v << 6) | (unsigned)d; bits += 6;
-    if (bits >= 8) { bits -= 8; out[o++] = (char)((v >> bits) & 0xFF); }
-  }
-  out[o] = 0;
-  return out;
-}
 
 /* Wrap a user term as one quoted FTS5 phrase so it can never be parsed as
  * query syntax (== breach_adapter.c fts_phrase / breach_store.c). */
@@ -381,7 +358,7 @@ static void parse_params(ekind k, const char *qs, const tenant_ctx *t,
     if (p->iq.cursor)        ep_filter(p, "cursor",        p->iq.cursor);
 
     if (p->iq.cursor && *p->iq.cursor) {              /* {"p":..,"u":..} */
-      char *dec = b64url_decode(p->iq.cursor);
+      char *dec = jo_b64url_decode_str(p->iq.cursor);
       if (dec) {
         cJSON *cj = cJSON_Parse(dec);
         free(dec);

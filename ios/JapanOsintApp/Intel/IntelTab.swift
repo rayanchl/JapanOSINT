@@ -161,10 +161,17 @@ struct IntelTab: View {
         ZStack {
             NavigationLink(value: src) { EmptyView() }.opacity(0)
             IntelSourceRow(source: src,
+<<<<<<< HEAD
                            needsEntity: pivotIds.contains(src.id),
                            onRunComplete: {
                 Task { await refreshRow(src.id) }
             })
+=======
+                           onRunComplete: {
+                Task { await refreshRow(src.id) }
+            },
+                           needsEntity: pivotIds.contains(src.id))
+>>>>>>> origin/main
         }
     }
 

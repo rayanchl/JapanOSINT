@@ -1,5 +1,6 @@
 /* core/source_interval.c — see source_interval.h. */
 #include "source_interval.h"
+#include "../lib/jocore.h"
 #include "cadence.h"
 #include "scheduler.h"
 #include "../source.h"
@@ -193,12 +194,15 @@ long source_interval_default(const sched_state *st, const source_def *d) {
    * triage (60 s) and log retention each ran once at boot and then every six
    * hours. A pod keeps the interval it declares. */
   if (sched_is_pod(d)) return d->update_interval_sec;
-  return cadence_apply_row(d->update_interval_sec,
-                           sched_state_base(st, d->update_interval_sec, d->adaptive_interval));
+  /* And since 2026-11-14 a REALTIME row the same way (transport, or declared at
+   * or below the policy's realtime_max_sec - cadence_exempt_reason in
+   * core/cadence.c): live data runs live, at its own base, declared or
+   * measured. cadence_apply_for is the one place that rule is applied. */
+  return cadence_apply_for(d, sched_state_base(st, d->update_interval_sec, d->adaptive_interval));
 }
 
 const char *source_interval_policy_mode(const sched_state *st, const source_def *d) {
-  if (!d || sched_is_pod(d)) return "declared";
+  if (!d || cadence_exempt_reason(d)) return "declared";   /* a pod or realtime row: the policy did nothing */
   return cadence_mode_for_row(d->update_interval_sec,
                               sched_state_base(st, d->update_interval_sec, d->adaptive_interval));
 }
@@ -218,7 +222,8 @@ char *source_interval_json(db_handle *db, const char *id, int can_write) {
    * a row the cache refused (out of range) is not what runs */
   const char *basis = declared <= 0 ? "on demand"
                     : source_interval_for(id) > 0 ? "override"
-                    : (strcmp(mode, "declared") && strcmp(mode, "realtime")) ? "policy"
+                    : cadence_exempt_reason(d) ? cadence_exempt_reason(d)   /* "realtime" | "pod" */
+                    : strcmp(mode, "declared") ? "policy"
                     : measured > 0 ? "measured" : "declared";
   cJSON *o = cJSON_CreateObject();
   cJSON_AddStringToObject(o, "source", id);
@@ -227,7 +232,7 @@ char *source_interval_json(db_handle *db, const char *id, int can_write) {
   if (measured > 0) cJSON_AddNumberToObject(o, "measured_interval_sec", (double)measured);
   else cJSON_AddNullToObject(o, "measured_interval_sec");
   cJSON_AddNumberToObject(o, "policy_interval_sec", (double)policy);
-  cJSON_AddStringToObject(o, "policy", mode);
+  cJSON_AddStringToObject(o, "policy", cadence_exempt_reason(d) ? cadence_exempt_reason(d) : mode);
   if (ov.present) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "interval_sec", (double)ov.interval_sec);

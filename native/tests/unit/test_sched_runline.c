@@ -23,6 +23,7 @@
 #include "core/scheduler.h"
 #include "core/intel.h"
 #include "core/db.h"
+#include "lib/feedlib.h"
 
 #include <assert.h>
 #include <fcntl.h>
@@ -129,6 +130,26 @@ static int run_answered_then_empty(const source_ctx *ctx, intel_sink *sink) {
   return 0;
 }
 
+/* 3i-3k: a collector whose last shared-helper fetch was refused. The JAIRO
+ * body is the measured one (no <title>, the publisher's own "unavaliable");
+ * the 404 is an ordinary refusal with nothing to say. */
+static int run_refused_maintenance(const source_ctx *ctx, intel_sink *sink) {
+  (void)sink;
+  http_client_test_log_host(ctx->http, "https://repo.example/oai", 503);
+  feed_test_set_last(503, "<html><head><meta charset=\"utf-8\"></head><body>"
+    "Repository is temporary unavaliable due to system maintenance.</body></html>");
+  return -1;
+}
+static int run_refused_404(const source_ctx *ctx, intel_sink *sink) {
+  (void)sink;
+  http_client_test_log_host(ctx->http, "https://gone.example/feed", 404);
+  feed_test_set_last(404, "<html><head><title>Not Found</title></head><body>no such page</body></html>");
+  return -1;
+}
+static const source_def D_MAINT = { .id = "UNIT_RL_MAINT", .collector = "unit",
+  .name = "unit", .update_interval_sec = 3600, .run = run_refused_maintenance };
+static const source_def D_R404 = { .id = "UNIT_RL_R404", .collector = "unit",
+  .name = "unit", .update_interval_sec = 3600, .run = run_refused_404 };
 static const source_def D_SILENT = { .id = "UNIT_RL_SILENT", .collector = "unit",
   .name = "unit", .update_interval_sec = 3600, .run = run_silent_fail };
 static const source_def D_EMPTY = { .id = "UNIT_RL_EMPTY", .collector = "unit",
@@ -474,6 +495,45 @@ int main(void) {
     sources_row(&db, D_ANSEMPTY.id, st, sizeof st, &rec, er, sizeof er);
     assert(!strcmp(st, "degraded") && rec == 0 && er[0] == '\0');
   }
+
+  /* 3i. The text fetch path records its status (2026-11-16) and the scheduler
+   * READS it (2026-11-29): a bespoke collector refused with a maintenance
+   * page gets the status and the WAIT remedy instead of "re-point or pace". */
+  add_source_row(&db, D_MAINT.id);
+  l = run_line(&db, &D_MAINT, cap);
+  printf("  %s", l);
+  { char *props = NULL;
+    assert(db_fetch_failures(&db, D_MAINT.id, &props) == 1 && props);
+    assert(strstr(props, "\"last_fetch_http_status\":503") &&
+           "the disclosure dropped the status the fetch helper recorded");
+    assert(strstr(props, "\"maintenance\":true") &&
+           strstr(props, "WAIT AND RE-READ THE ROW") &&
+           "a maintenance body did not get the wait remedy");
+    free(props); }
+  free(l);
+
+  /* 3j. Control: an ordinary 404 names its status and is NOT called
+   * maintenance. */
+  add_source_row(&db, D_R404.id);
+  l = run_line(&db, &D_R404, cap);
+  printf("  %s", l);
+  { char *props = NULL;
+    assert(db_fetch_failures(&db, D_R404.id, &props) == 1 && props);
+    assert(strstr(props, "\"last_fetch_http_status\":404"));
+    assert(!strstr(props, "\"maintenance\"") &&
+           "a plain 404 was reported as maintenance");
+    free(props); }
+  free(l);
+
+  /* 3k. Control: a collector that records NO status gets no status field, and
+   * the 404 of the run before it on this thread does not leak into it. */
+  l = run_line(&db, &D_ANSFAIL, cap);
+  { char *props = NULL;
+    assert(db_fetch_failures(&db, D_ANSFAIL.id, &props) == 1 && props);
+    assert(!strstr(props, "\"last_fetch\":") && !strstr(props, "last_fetch_http_status") &&
+           "a status nobody measured (or the previous run's) was named");
+    free(props); }
+  free(l);
 
   unlink(cap);
   db_close(&db);

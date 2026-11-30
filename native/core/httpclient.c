@@ -20,7 +20,12 @@
 #include <errno.h>
 #include <time.h>
 #include <pthread.h>
+<<<<<<< HEAD
 #include "lib/joenv.h"
+=======
+#include <netdb.h>
+#include <sys/socket.h>
+>>>>>>> origin/main
 
 typedef struct { char *host; int requests; int ok; } host_log;
 
@@ -129,6 +134,22 @@ static size_t max_body_bytes(void) {
  * on_data(), so a row that asks for 192 MB still cannot be fed tens of GB. */
 static __thread size_t g_body_ceiling_once;
 
+/* The same ceiling for a whole collector RUN on this thread, set by the
+ * scheduler and the pivot dispatcher from the source's
+ * `http_body_ceiling_bytes` setting (http_run_body_ceiling_set). Without it
+ * the setting reached only a collector that read ctx->body_ceiling and passed
+ * it to http_request_max() itself — two of 61,527 — while the settings page
+ * offered it, saved it and read it back as enabled for every source (audit
+ * 2026-11-07). hpengine, VJSON, VGEO and every bespoke fetch now inherit it.
+ * Thread-local for the reason above; a per-call ceiling still outranks it. */
+static __thread size_t g_body_ceiling_run;
+
+size_t http_run_body_ceiling_set(size_t max_body) {
+  size_t prev = g_body_ceiling_run;
+  g_body_ceiling_run = max_body;
+  return prev;
+}
+
 /* An operator's EXPLICIT $JO_HTTP_MAX_BODY is a hard cap, and a per-call
  * override is clamped to it rather than silently exceeding it. Without this,
  * an operator who lowers the ceiling to 16 MB to bound a small deployment's
@@ -138,12 +159,13 @@ static __thread size_t g_body_ceiling_once;
  * somebody set on purpose. */
 static size_t body_ceiling(void) {
   size_t base = max_body_bytes();
-  if (!g_body_ceiling_once) return base;
+  size_t want = g_body_ceiling_once ? g_body_ceiling_once : g_body_ceiling_run;
+  if (!want) return base;
   if (g_max_body_explicit) {
-    if (base == 0) return g_body_ceiling_once;  /* 0 = the operator disabled it */
-    return g_body_ceiling_once < base ? g_body_ceiling_once : base;
+    if (base == 0) return want;  /* 0 = the operator disabled it */
+    return want < base ? want : base;
   }
-  return g_body_ceiling_once;
+  return want;
 }
 
 /* Strict mode for ONE request on THIS thread, set by http_request_strict() and
@@ -188,8 +210,81 @@ static size_t on_data(void *ptr, size_t sz, size_t nm, void *ud) {
  * 169.254.169.254 (or a DNS answer that rebinds between our check and curl's
  * own resolve) is caught here rather than being followed. */
 #if LIBCURL_VERSION_NUM >= 0x075000            /* 7.80.0: CURLOPT_PREREQFUNCTION */
+/* The operator's egress proxy, as libcurl itself will use it: the proxy
+ * variables in the process environment. Behind a proxy the connected peer
+ * this callback sees is the PROXY, never the destination — and an egress
+ * proxy commonly listens on loopback. Measured 2026-11-14 in this tree's own
+ * cloud container: HTTPS_PROXY=http://127.0.0.1:<port>, and with private
+ * addresses refused by default every fetch the engine made was aborted here
+ * ("blocked connection to 127.0.0.1") in under a second, while the same run
+ * with JO_HTTP_BLOCK_PRIVATE=0 stored 429 records. So a peer that is EXACTLY
+ * a configured proxy endpoint — address AND port — is the operator's egress,
+ * not a target. Matching the port matters: a collector URL whose name
+ * resolves to the same loopback address on any other port (this server's own
+ * API, a local database) is still refused. What this cannot judge is where
+ * the proxy then connects: the destination's literal is still checked by
+ * hostgate_url_check() before any socket opens, and resolving a name behind a
+ * proxy is the proxy's job (as it was before strict became the default). */
+#define EGRESS_PROXY_MAX 8
+static struct { char ip[64]; int port; } g_egress[EGRESS_PROXY_MAX];
+static int g_egress_n;
+static pthread_once_t g_egress_once = PTHREAD_ONCE_INIT;
+
+static void egress_add(const char *url) {
+  if (!url || !*url) return;
+  const char *h = strstr(url, "://");
+  h = h ? h + 3 : url;
+  const char *at = strchr(h, '@');                 /* user:pass@ */
+  const char *slash = strchr(h, '/');
+  if (at && (!slash || at < slash)) h = at + 1;
+  char host[256]; int port = 1080;                 /* libcurl's proxy default */
+  const char *end = h;
+  if (*h == '[') {                                 /* [v6]:port */
+    const char *rb = strchr(h, ']');
+    if (!rb) return;
+    snprintf(host, sizeof host, "%.*s", (int)(rb - h - 1), h + 1);
+    end = rb + 1;
+  } else {
+    while (*end && *end != ':' && *end != '/') end++;
+    snprintf(host, sizeof host, "%.*s", (int)(end - h), h);
+  }
+  if (*end == ':') port = atoi(end + 1);
+  if (!host[0] || port <= 0 || port > 65535) return;
+  struct addrinfo hints = {0}, *res = NULL;
+  hints.ai_socktype = SOCK_STREAM;
+  if (getaddrinfo(host, NULL, &hints, &res) != 0) return;
+  for (struct addrinfo *ai = res; ai && g_egress_n < EGRESS_PROXY_MAX; ai = ai->ai_next) {
+    char ip[64];
+    if (getnameinfo(ai->ai_addr, ai->ai_addrlen, ip, sizeof ip, NULL, 0,
+                    NI_NUMERICHOST) != 0) continue;
+    int dup = 0;
+    for (int i = 0; i < g_egress_n; i++)
+      if (g_egress[i].port == port && !strcmp(g_egress[i].ip, ip)) dup = 1;
+    if (dup) continue;
+    snprintf(g_egress[g_egress_n].ip, sizeof g_egress[0].ip, "%s", ip);
+    g_egress[g_egress_n++].port = port;
+  }
+  freeaddrinfo(res);
+}
+
+static void egress_init(void) {
+  static const char *const VARS[] = {
+    "https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY",
+    "all_proxy", "ALL_PROXY", NULL };
+  for (int i = 0; VARS[i]; i++) egress_add(getenv(VARS[i]));
+}
+
+static int is_egress_proxy(const char *ip, int port) {
+  pthread_once(&g_egress_once, egress_init);
+  if (!ip) return 0;
+  for (int i = 0; i < g_egress_n; i++)
+    if (g_egress[i].port == port && !strcmp(g_egress[i].ip, ip)) return 1;
+  return 0;
+}
+
 static int on_prereq(void *ud, char *conn_primary_ip, char *conn_local_ip,
                      int conn_primary_port, int conn_local_port) {
+<<<<<<< HEAD
   (void)conn_local_ip; (void)conn_primary_port; (void)conn_local_port;
   /* The FLOOR as configured, not a hardcoded 0: with JO_HTTP_BLOCK_PRIVATE=1
    * the operator asked for RFC1918/loopback to be refused, and a hostname is
@@ -197,6 +292,18 @@ static int on_prereq(void *ud, char *conn_primary_ip, char *conn_local_ip,
    * A non-NULL `ud` is http_request_strict(): the strict ruleset whatever the
    * floor is set to, so a name that rebinds to loopback/RFC1918 after the
    * caller's own check is refused here. */
+=======
+  (void)conn_local_ip; (void)conn_local_port;
+  /* The FLOOR as configured, not a hardcoded 0: strict by default since
+   * 2026-11-12 (RFC1918/loopback refused unless JO_HTTP_BLOCK_PRIVATE=0 or the
+   * call is http_request_service()), and a hostname is only ever caught here
+   * (url_check() sees a name, not an address). The operator's egress proxy is
+   * the one private peer that is not a target (above).
+   * A non-NULL `ud` is http_request_strict(): the strict ruleset whatever the
+   * floor is set to, so a name that rebinds to loopback/RFC1918 after the
+   * caller's own check is refused here. */
+  if (is_egress_proxy(conn_primary_ip, conn_primary_port)) return CURL_PREREQFUNC_OK;
+>>>>>>> origin/main
   int bad = ud ? hostgate_addr_check(conn_primary_ip, 1)
                : hostgate_addr_check_floor(conn_primary_ip);
   if (bad != HG_URL_OK) {
@@ -605,6 +712,24 @@ int http_last_tls_cause(void) { return g_last_tls; }
  * of them and print it in its own fetch-failure notice. The scheduler clears
  * them at the start of every run. */
 void http_reset_last_error(void) { g_last_te = HTTP_TE_NONE; g_last_tls = HTTP_TLS_NONE; }
+<<<<<<< HEAD
+=======
+
+const char *http_tls_cause_name(int cause) {
+  switch (cause) {
+    case HTTP_TLS_NO_LOCAL_ISSUER:   return "no_local_issuer";
+    case HTTP_TLS_EXPIRED:           return "expired";
+    case HTTP_TLS_NOT_YET_VALID:     return "not_yet_valid";
+    case HTTP_TLS_HOSTNAME_MISMATCH: return "hostname_mismatch";
+    case HTTP_TLS_SELF_SIGNED:       return "self_signed";
+    case HTTP_TLS_REVOKED:           return "revoked";
+    case HTTP_TLS_UNRECOGNIZED_NAME: return "unrecognized_name";
+    case HTTP_TLS_HANDSHAKE:         return "handshake";
+    case HTTP_TLS_NONE:              return "none";
+    default:                         return "other";
+  }
+}
+>>>>>>> origin/main
 
 const char *http_tls_cause_label(int cause) {
   switch (cause) {
@@ -685,7 +810,10 @@ const char *http_tls_cause_remedy(int cause) {
              "against tools/jo_tls.py, which lowers OpenSSL's CIPHER SECURITY "
              "LEVEL (verification and hostname checking stay on) and reaches "
              "hosts the default context refuses — yamaguchi-opendata.jp is the "
-             "measured case";
+             "measured case. Behind an egress proxy a handshake reset can be "
+             "the TUNNEL closing, not the host refusing: check the proxy's own "
+             "relay-failure log and re-read from another network before "
+             "changing anything";
     case HTTP_TLS_OTHER:
       return "read the libcurl message on the [http] line above: \"no local "
              "issuer\", \"expired\", \"hostname mismatch\" and \"self-signed\" "
@@ -747,6 +875,91 @@ static int tls_cause_of(CURLcode rc, long verify, const char *msg) {
   return HTTP_TLS_OTHER;
 }
 
+/* OpenAlex, measured 2026-11-16: an unkeyed request "shares one free daily
+ * budget ($0.10) with everyone on your network's IP address" — the API's own
+ * `meta.notice`, with `x-ratelimit-remaining: 3` of 1,000 on the reading that
+ * carried it — and the same notice names the remedy: "add api_key=YOUR_KEY to
+ * your requests". So when the operator has set $OPENALEX_API_KEY, every
+ * request to api.openalex.org carries it; unset, nothing changes at all.
+ *
+ * It is a host rule rather than a `key_env` on each row because key_env GATES
+ * (a row without its key stores a needs-credential notice and fetches
+ * nothing), and these ~170 rows work without one — just on a budget shared
+ * with strangers. An optional key must not turn a working row into a gated
+ * one. Returns a malloc'd URL, or NULL for "send it as written" (other host,
+ * no key, a URL that already carries api_key, or a key with a character that
+ * could not be a key). The host test is exact, so the key never reaches
+ * another server, including a url-override's target.
+ *
+ * $JO_CONTACT_MAILTO rides the same path for api.openalex.org and
+ * api.crossref.org: see the note inside. */
+/* Is `url` exactly https://<host>, followed by a path, a query or nothing? */
+static int url_is_https_host(const char *url, const char *host) {
+  if (strncmp(url, "https://", 8) != 0) return 0;
+  size_t n = strlen(host);
+  if (strncmp(url + 8, host, n) != 0) return 0;
+  char after = url[8 + n];
+  return after == '/' || after == '?' || after == 0;
+}
+
+/* Append `name=value` to `url`'s query, before any fragment. malloc'd. */
+static char *url_add_param(const char *url, const char *name, const char *value) {
+  const char *frag = strchr(url, '#');
+  size_t base = frag ? (size_t)(frag - url) : strlen(url);
+  size_t cap = strlen(url) + strlen(name) + strlen(value) + 4;
+  char *out = malloc(cap);
+  if (!out) return NULL;
+  snprintf(out, cap, "%.*s%c%s=%s%s", (int)base, url,
+           memchr(url, '?', base) ? '&' : '?', name, value, frag ? frag : "");
+  return out;
+}
+
+static int url_has_param(const char *url, const char *name) {
+  char pat[48];
+  snprintf(pat, sizeof pat, "?%s=", name);
+  if (strstr(url, pat)) return 1;
+  pat[0] = '&';
+  return strstr(url, pat) != NULL;
+}
+
+/* A value safe to put in a query string unescaped: a key, or an address. No
+ * `&`, `=`, `#`, `%`, space or control byte can pass, so a variable cannot
+ * smuggle a second parameter onto the request. */
+static int optional_value_ok(const char *v, int allow_at) {
+  if (!v || !*v || strlen(v) > 200) return 0;
+  for (const char *p = v; *p; p++)
+    if (!((*p >= '0' && *p <= '9') || (*p >= 'a' && *p <= 'z') ||
+          (*p >= 'A' && *p <= 'Z') || *p == '-' || *p == '_' || *p == '.' ||
+          (allow_at && (*p == '@' || *p == '+'))))
+      return 0;
+  return 1;
+}
+
+char *http_optional_key_url(const char *url) {
+  if (!url) return NULL;
+  int openalex = url_is_https_host(url, "api.openalex.org");
+  int crossref = url_is_https_host(url, "api.crossref.org");
+  if (!openalex && !crossref) return NULL;
+  char *out = NULL;
+  /* The operator's contact address for the two scholarly APIs that run a
+   * "polite pool" keyed on one. It lived in eleven committed row URLs until
+   * 2026-11-24 — a personal address in the repository, sent by every clone.
+   * It is the DEPLOYMENT's to state now: unset, the requests are anonymous. */
+  const char *mail = getenv("JO_CONTACT_MAILTO");
+  if (optional_value_ok(mail, 1) && strchr(mail, '@') &&
+      !url_has_param(url, "mailto"))
+    out = url_add_param(url, "mailto", mail);
+  if (openalex) {
+    const char *key = getenv("OPENALEX_API_KEY");
+    const char *cur = out ? out : url;
+    if (optional_value_ok(key, 0) && !url_has_param(cur, "api_key")) {
+      char *k = url_add_param(cur, "api_key", key);
+      if (k) { free(out); out = k; }
+    }
+  }
+  return out;
+}
+
 static int do_once(http_client *c, const char *method, const char *url,
                    const char *const *headers, const char *body,
                    size_t body_len, int timeout_ms, http_response *out,
@@ -786,7 +999,12 @@ static int do_once(http_client *c, const char *method, const char *url,
   if (ha >= 0 && HOST_AGENTS[ha].kind == HA_BROWSER)
     for (const char *const *h = BROWSER_EXTRA_HEADERS; *h; ++h) hl = curl_slist_append(hl, *h);
 
-  curl_easy_setopt(e, CURLOPT_URL, url);
+  /* An OPTIONAL per-host query credential, applied only on the wire: `url`
+   * stays keyless for every log line, the evidence hook and the host log, so
+   * the key cannot leak through any of them. See http_optional_key_url(). */
+  char *keyed = http_optional_key_url(url);
+  curl_easy_setopt(e, CURLOPT_URL, keyed ? keyed : url);   /* libcurl copies it */
+  free(keyed);
   curl_easy_setopt(e, CURLOPT_WRITEFUNCTION, on_data);
   curl_easy_setopt(e, CURLOPT_WRITEDATA, &b);
   hdr_state hs = { -1 };
@@ -850,6 +1068,27 @@ static int do_once(http_client *c, const char *method, const char *url,
   int gated = hostgate_acquire(url, timeout_ms > 0 ? timeout_ms : 30000);
   /* A cancelled run makes no request: the gate returned without a slot. */
   CURLcode rc = hostgate_cancelled() ? CURLE_ABORTED_BY_CALLBACK : curl_easy_perform(e);
+<<<<<<< HEAD
+=======
+  /* A server that sends a header HTTP/2 forbids — measured 2026-11-12 on a
+   * French commune's feed (JO47_FR_8CAA…): nghttp2 rejects an `upgrade: h2,h2c`
+   * response header on stream 1, intermittently (0 of 10 paced reads from
+   * curl, yet the engine's run failed on it) — fails the transfer with
+   * CURLE_HTTP2 / CURLE_HTTP2_STREAM although the same request answers 200 over
+   * HTTP/1.1. That is a framing fault in the protocol negotiation, not a
+   * refusal, so the request is made once more on the same handle with
+   * HTTP/1.1 pinned, inside the same host-gate slot. Any other failure is
+   * returned as before; a second HTTP/2 error cannot occur on the retry. */
+  if (rc == CURLE_HTTP2 || rc == CURLE_HTTP2_STREAM) {
+    fprintf(stderr, "[http] %s: %s; retrying once over HTTP/1.1\n", url,
+            ebuf[0] ? ebuf : curl_easy_strerror(rc));
+    free(b.buf); b.buf = NULL; b.len = 0; b.over = 0;
+    hs.retry_after_ms = -1;
+    ebuf[0] = 0;
+    curl_easy_setopt(e, CURLOPT_HTTP_VERSION, (long)CURL_HTTP_VERSION_1_1);
+    rc = curl_easy_perform(e);
+  }
+>>>>>>> origin/main
   if (gated) hostgate_release(url);
   long code = 0;
   curl_easy_getinfo(e, CURLINFO_RESPONSE_CODE, &code);
@@ -1066,7 +1305,17 @@ int http_request(http_client *c, const char *method, const char *url,
     /* Every attempt's body counts, retried ones included: transfer is what
      * the upstream sent us, not what we kept. */
     if (c) { c->bytes_in += (unsigned long long)r.body_len; c->requests++; }   /* NULL client: do_once answered a hard failure */
-    int retryable = hard || (r.status >= 500 && r.status <= 599) || r.status == 429;
+    /* A redirect status with NO target is an incomplete answer, not a
+     * verdict: libcurl follows every 3xx that names a Location (and a loop
+     * is a hard CURLE_TOO_MANY_REDIRECTS), so a 3xx that reaches here — 304
+     * aside — named none. Measured 2026-11-11 on openapi.twse.com.tw: its CDN
+     * answers from cache with 200 JSON and, on a miss its origin refuses,
+     * with a 307 carrying a 947-byte "FOR SECURITY REASONS" page and no
+     * Location; the cached copy is served on 7 of 12 rapid reads. Retrying
+     * it is what a second request is for. */
+    int dangling_3xx = !hard && r.status >= 300 && r.status <= 399 && r.status != 304;
+    int retryable = hard || (r.status >= 500 && r.status <= 599) || r.status == 429 ||
+                    dangling_3xx;
     long ra_wait = hard ? -2 : retry_after_decision(r.status, ra_ms, timeout_ms);
     if (ra_wait != -2) {
       /* Every other fetch to this host honours the server's delay too. */
@@ -1128,6 +1377,7 @@ int http_request_max(http_client *c, const char *method, const char *url,
   return rc;
 }
 
+<<<<<<< HEAD
 /* Standing per-thread ceiling for every request until it is set back — the
  * scheduler wraps one source's whole run in it, so the operator's per-source
  * `http_body_ceiling_bytes` reaches the hpengine and VJSON rows that never
@@ -1137,6 +1387,26 @@ size_t http_body_ceiling_set(size_t max_body) {
   size_t prev = g_body_ceiling_once;
   g_body_ceiling_once = max_body;
   return prev;
+=======
+/* http_request() to an OPERATOR-CONFIGURED SERVICE ENDPOINT — the
+ * LLM/embedding/vision server, the identity provider. Since 2026-11-12 the
+ * floor refuses loopback and private ranges by default (core/hostgate.c,
+ * floor_is_strict), and those servers are normally configured as
+ * http://127.0.0.1:<port>. This is the explicit exemption: the caller states
+ * that the URL came from operator configuration, and the call is judged at the
+ * lenient floor (metadata/link-local still refused, on every redirect hop).
+ * The scope is thread-local and restored on every exit, like the body ceiling
+ * above, so it cannot leak into the next fetch this worker makes. */
+int http_request_service(http_client *c, const char *method, const char *url,
+                         const char *const *headers, const char *body,
+                         size_t body_len, int timeout_ms, int retries,
+                         http_response *out) {
+  int prev = hostgate_service_scope(1);
+  int rc = http_request(c, method, url, headers, body, body_len,
+                        timeout_ms, retries, out);
+  hostgate_service_scope(prev);
+  return rc;
+>>>>>>> origin/main
 }
 
 /* http_request() under the strict ruleset for this one call. See
@@ -1155,10 +1425,44 @@ int http_request_strict(http_client *c, const char *method, const char *url,
   g_strict_follow = prev_f;
   return rc;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 void http_response_free(http_response *r) {
   if (r && r->body) { free(r->body); r->body = NULL; r->body_len = 0; r->status = 0; }
 }
 
 unsigned long long http_client_bytes_in(const http_client *c) { return c ? c->bytes_in : 0; }
 int http_client_request_count(const http_client *c) { return c ? c->requests : 0; }
+
+/* See httpclient.h. Each host of `src` is merged into `dst` the way log_host
+ * records one: requests summed, `ok` if either side ever answered. */
+void http_client_absorb(http_client *dst, const http_client *src) {
+  if (!dst || !src || dst == src) return;
+  dst->bytes_in += src->bytes_in;
+  dst->requests += src->requests;
+  for (int i = 0; i < src->n_hosts; i++) {
+    const host_log *h = &src->hosts[i];
+    int j = 0;
+    for (; j < dst->n_hosts; j++)
+      if (strcmp(dst->hosts[j].host, h->host) == 0) break;
+    if (j < dst->n_hosts) {
+      dst->hosts[j].requests += h->requests;
+      if (h->ok) dst->hosts[j].ok = 1;
+      continue;
+    }
+    if (dst->n_hosts >= dst->cap_hosts) {
+      int nc = dst->cap_hosts ? dst->cap_hosts * 2 : 4;
+      host_log *q = realloc(dst->hosts, (size_t)nc * sizeof *q);
+      if (!q) return;
+      dst->hosts = q; dst->cap_hosts = nc;
+    }
+    char *dup = strdup(h->host);
+    if (!dup) return;
+    dst->hosts[dst->n_hosts].host = dup;
+    dst->hosts[dst->n_hosts].requests = h->requests;
+    dst->hosts[dst->n_hosts].ok = h->ok;
+    dst->n_hosts++;
+  }
+}

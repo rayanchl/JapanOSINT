@@ -131,3 +131,11 @@ item D6 in `docs/OPEN_ITEMS_2026-10-20.md` bounds the 2026-10-21
 AIA/intermediates work the same way. **Two controls, not one: a host known to
 work through the proxy, and the publisher read directly.**
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 684c2396) -->
+row's own header, else `JO_USER_AGENT`. 403 hosts when it was built (420 on 2026-11-07 — read the file, not this number). `./bin/japanosint

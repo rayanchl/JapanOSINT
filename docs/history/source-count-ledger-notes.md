@@ -472,3 +472,466 @@ the number above is that reading rather than an addition — main reached
 57,393/57,394 by its own removals on 2026-10-25 and the 57,536 this line once
 stated was two merges stale, which is exactly why it is measured each time.
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 352c1609,2064) -->
+**The registered count is 110,255** (2026-11-29, `make source-count` on the
+merge with main, the binary's registry agreeing, both floors re-recorded):
+main's 110,168 (its floor files, and this build's reading) plus the 88
+`dadosabertos.bndes.gov.br` rows restored and marked down under rule 1b, less
+one duplicate (`JO63_EUODS_67C6DE3BA3` read a Strasbourg dataset that
+`eur-ods-stras-prenom-nouveaux-nes` already reads from the same export;
+`docs/removed-sources-2026-11-29-duplicate.tsv`). The same pass moved 203 more
+partially-ordered OpenDataSoft rows (20,000 to 300,000 records) onto
+`/exports/json`, each read whole through the engine; 72 others were tried and
+put back on paging because their export is larger than the 64 MB response
+ceiling, and the manifests of every export-converted row now match the C.
+**An export over the body ceiling fails as `rc=-1 bytes=0` in ~20 s and the
+fetch-failure note blames transport or egress; the `[http]` log line
+("response exceeded … byte ceiling") is what names the cause.**
+
+**The registered count was 110,172** (2026-11-29, `make source-count` on the
+merge of main's gap cleanup and its batch 69, the binary's registry agreeing
+with 0 duplicates, 0 dropped and 0 never-runs, both floors re-recorded from
+that build): main's 110,195 less this branch's 23 (its net 21 and the two
+merge-found twins below). The arithmetic and the measurement agree to the row.
+
+**That merge was 152 conflicted files and 346 hunks, the same lesson as the 54
+a week earlier at three times the size**: main had taken one squash of another
+session's month (PR #88), and the two sessions had again repaired the same
+things two ways. What was kept, one mechanism each:
+
+* **The engine's refusal test is main's** (`hp_body_refusal_at`, called by all
+  five mode drivers and on a refusing status; `jo_title_says_maintenance` /
+  `jo_body_says_maintenance`; the Cloudflare 1005 ASN block). This branch's
+  page-1 flags and its body-word maintenance test are gone. Grafted into it
+  from this branch: the CHALLENGE distinction (`hp_body_is_challenge`,
+  `cf_chl_opt`), the Imperva incident marker, and `refusal_wants_key`. **The
+  phrase lists stay in `hp_body_is_ratelimit` / `hp_body_is_botwall`**, because
+  `tools/jo_http.py` reads them out of the C — `make tools-selftest` failed the
+  moment they were inlined, which is that check doing its job.
+* **"Is this body an HTML page" is one function, `feed_body_is_html`
+  (`lib/feedlib.h`)**; `jo_body_is_html` and `hp_body_is_html` delegate to it,
+  because `jocore.h` includes `feedlib.h` and not the reverse. The declared-empty
+  rule shared by every walker (`feed_status_body_is_declared_empty`) carries
+  main's guard that a PAGE is never a no-data reply.
+* **The declared-total list is this branch's single one** (`lib/pagewalk.c`);
+  main's `summary.hits` joined it.
+* **Rows main retired stay retired** (77 hunks: feed-format twins, double
+  feeds, self-hops), whatever this branch had added to them. Where both sides
+  repaired a row the better-measured reading is kept, per row: DHS reads each
+  country whole at `perpage=5000` (this branch); the OpenAlex, d-portal, ESMA
+  and data.gov.au detail hops are removed and the three FMCSA rows key on the
+  publisher's own id rather than Socrata's `:id`, which churns on a dataset
+  replace (main); this branch's sorts and bound first pages are kept on those
+  same rows. Sixteen FPDS rows carried both sides' `id_keys` after the merge and
+  keep main's measured contract-id tuple — **`-Woverride-init` is what said so**,
+  so a merged table is rebuilt from clean before its warnings are believed.
+* 83 credential gates had been converted to `jo_needs_credential` on both
+  sides; the calls are equivalent and this branch's `jo_getenv` reads are kept
+  so a workspace key still arrives.
+
+**Main's own batch 69 landed in that squash**, so the DKAN batch this branch
+had generated as 69 is batch 70 — the eighth renumbering this file records.
+
+**Main's count was 110,195** (2026-11-29, measured on the merge of main's 110,378 with the gap cleanup): 183 rows fewer, rows that
+could not be made to read reliably (list and reasons in
+`docs/removed-sources-2026-11-23-batch68.tsv`). The same pass moved 841
+OpenDataSoft rows that had no total order onto the dataset's `/exports/json` —
+**where a collection fits in one response, a single-request read removes the
+page seam and the key question together** — and added the `page-param-spelling`
+lint.
+
+**Main's count was 110,378** (2026-11-29, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 108,722 plus **batch 69's 1,656 rows**, the Japanese
+WordPress collections batch 57 measured and held back, re-beated by what each
+PUBLISHER says it is (`native/collectors/OSINT_SOURCES_BATCH_69_JPWP_BY_PUBLISHER.md`,
+`tools/classify_staged_hosts.py`). Every row engine-measured: 1,656 of 1,656
+OK, 106,732 emitted / 106,948 stored in a three-page pass. Three things from it:
+
+* **The beat batch 57 called "media" was museums and hospitals.** Read from
+  each homepage's own title: 753 rows on museums and halls, 451 on hospitals
+  and clinics, 129 on libraries, and 29 on actual local media. 382 rows whose
+  host no evidence classifies stay staged rather than guessed.
+* **A collection can pass every gate and hold only "Hello world!".** 24 hosts'
+  `posts` collection is WordPress's default post: it answers, parses and stores
+  one record. `tools/wp_title_scan.py` reads the newest titles of every REST
+  root a manifest names; it also found one injected site
+  (`japan-ukiyoe-museum.com`, slot-machine spam). Its vocabulary list has false
+  positives — a band called SEX MACHINEGUNS — so a hit is read, not acted on.
+* **Uncommitted work is not work.** The first pass of this batch (and three
+  code changes with it) lived only in the working tree and was lost when the
+  session's container was replaced. In a cloud session, commit and push each
+  step when it passes its gates.
+
+The same pass closed four older items. `detail-self-hop` now also sees a hop
+that FILTERS its own collection by a query parameter, excluding RPC-style
+operation parameters (`act=`, `mode=`, `action=`); it was widened only once
+every candidate had a reading — four hops that add nothing are removed (two
+OpenAIRE hops asking with an id from the wrong namespace, CPSC by date, one
+d-portal hop that merged sibling transactions) and 32 that add fields carry a
+`detail-self-hop-ok:` marker with the measurement. The scheduler's
+fetch-failure record now reads what `feed_get_text`/`feed_get_json` recorded
+(`last_fetch`, `last_fetch_http_status`) and gives the WAIT remedy when the
+refused body says maintenance, so all ~1,200 bespoke collectors get it without
+being edited (`test_sched_runline` 3i–3k; the status is reset before each run
+so one run's 503 cannot be attributed to the next). `af-pmg-briefings` and
+`af-pmg-hansard` declare the `id` their uid already resolved to. And one test
+was wrong rather than the code: `test_hostgate`'s parked-waiter case timed the
+waiter from its own start, which fails on a loaded runner; it measures from
+when the penalty lands.
+
+**The registered count was 108,722** (2026-11-25, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded from that build): the merge of main's 109,647 (batches 58 to
+68) with this branch, which had retired 924 rows since the base the two share
+(698 feed-format twins, 209 double feed reads, 17 ignored-filter and duplicate
+rows), less ONE more the merge itself found. `feed-format-twin` — a check this
+branch wrote and main had not yet got — reported `JO68_ASIA_KR_NRC_RE_KR_BB004`
+the moment the trees met: `www.nrc.re.kr` beside `nrc.re.kr`, both rows storing
+the same 129 records from the same 151,451 bytes
+(`docs/removed-sources-2026-11-25-merge-twin.tsv`). **Two branches that each
+pass their own gates can fail the other's on the merge; run every gate on the
+merged tree, not on either parent.** Four bespoke collectors
+(`flightradar_jp`, `odpt_bus`, `phone_scam_hotspots`, `real_estate`) had been
+repaired on both sides; main's later rewrites are kept.
+
+**This branch's count was 109,624** (2026-11-29, `make source-count` on the
+merge of main's batch 68, its Socrata repair and its audit fix pass, both
+floors re-recorded from that build): main's 109,647 less this branch's same net
+21, less **two twins only the MERGE could see**
+(`docs/removed-sources-2026-11-27-twins.tsv`). Batches 64 and 65 on main had
+registered the Cork graveyards and Zagreb councillors CKAN resources that batch
+19 already reads; `dup-endpoint` compares URLs as text, main's curated rows
+carried no sort and this branch — which had added `sort=_id asc` to them on
+2026-11-07 — carried no batch 64, so each tree linted clean and the merged one
+did not. The curated rows are kept. **A resource-id scan then found 21 more
+pairs of the same shape already on main** (one CKAN `resource_id` read by a
+curated row and by a batch 64–66 `ckands` row under a different limit or sort):
+they are NOT removed in the merge, because a different query on one resource
+can be a different read and each wants its own measurement.
+
+**That merge was 54 conflicted files, because two sessions had audited the
+same code the same fortnight and fixed the same defects two ways** — the 403 on
+a foreign `X-Tenant-Id`, the private `iso_now` copies, the CP932 decode, the
+per-run body ceiling, the key overlay's unchecked write, the SUUMO slugs, the
+law.go.kr key, the collector-run gate, the off-loop routes. Each was resolved
+by reading both and keeping ONE mechanism (`tenant_or_reply`,
+`collector_run_gate`, `http_run_body_ceiling_set`, `jo_iso_now_ms`,
+`LAW_GO_KR_OC`), never both side by side: two helpers for one rule is how the
+next fix lands in one of them. Where the designs differed rather than
+duplicated, both are kept and say which is which — the outbound floor is strict
+BY DEFAULT with `http_request_service()` as the operator-endpoint exemption
+(this branch, the owner's decision of 2026-11-12), and `http_request_strict()`
+is main's always-strict call for a webhook or scraped image URL whatever the
+floor is set to. A next link spelt `//host/p` is REFUSED (this branch's rule,
+pinned by `pagewalktest`; main's copy resolved it). **And it was resolved
+TWICE**: the first resolution sat uncommitted while the full suite ran, the
+container was reclaimed while idle, and all 54 files were lost with it. **A
+merge is committed and pushed as soon as it builds** — the suite then runs
+against a commit, not against a working tree nothing else holds.
+
+**Main's count was 109,647** (2026-11-24): 109,801 less 154 Socrata
+rows on seven domains that no longer resolve in public DNS. The same pass found
+that **all 8,282 Socrata rows of batches 66 and 67 failed on page 2**: the URL
+spelt the offset `%24offset` and the row declared `page_param = "$offset"`, so
+the engine appended a second offset instead of replacing the first and Socrata
+answered 400. **`page_param` must be spelt exactly as the URL spells it**, and a
+sweep braked at `JO_PAGE_MAX=2` reads such a row as OK because page 1 stores —
+read the truncation notice, or run `audit_cycle_advance.py`.
+
+**The registered count was 109,801** (2026-11-23, `make source-count`, both
+floors re-recorded): batches 58–67 took it to 105,229, and batch 68 added 5,058
+and removed 486 (`native/collectors/OSINT_SOURCES_BATCH_68_REPAIRS_JPDISASTER_ASIA.md`).
+One lesson from it belongs here: **on an hpengine row with no `id_keys`, the
+TITLE is the identity, so a title-key change is an identity change.** Giving
+4,862 OpenDataSoft rows real titles collapsed records that share one (109 of
+200 stored) until the rows were keyed on a tuple measured unique. Re-run a row
+through the engine after a title pass, exactly as after a URL change.
+
+
+**This branch's count was 105,208** (2026-11-14, `make source-count` on the
+merge of main's batch 67 and its scheduling audit, both floors re-recorded from
+that build): main's 105,229 less this branch's same net 21.
+
+**It was 98,707 earlier that evening** (the merge of main's batch 66): main's
+98,728 less the same net 21.
+
+**It was 93,142 an hour earlier** (`make source-count` on the
+merge of main's batch 65, both floors re-recorded from that build): main's
+93,163 less this branch's net 21 (the 16 below and these five).
+
+**This branch's count was 88,499** (2026-11-14, `make source-count`, both
+floors re-recorded from that build): 88,504 less five rows that read strict
+subsets of another row — three Sejm interpellation rows, a second reading of
+BC's mineral-tenure layer and a twin Europe PMC search pivot, whose
+`resultType=core` moved onto the row kept (the owner's decision,
+`docs/removed-sources-2026-11-14-overlaps.tsv`).
+
+**It was 88,504 earlier that day** (`make source-count` on the
+second merge of main that day, both floors re-recorded from that build): main's
+88,520 after batch 64, less this branch's same net 16. Main moved twice while
+this branch's PR waited, and each time only the two floor files conflicted —
+which is why they are re-measured and never hand-merged.
+
+**It was 85,751 an hour earlier** (measured with `make
+source-count` on the merge of main and both floors re-recorded from that
+build): main's 85,767 — batches 59 to 63, which main's own commits record —
+less this branch's net 16 since the merge base (12 twins and 5 dead rows
+removed on 2026-11-11, then the round below: one fused, one dead, four added).
+The arithmetic and the measurement agree to the row.
+
+**This branch's count was 61,511** (2026-11-14, `make source-count`, both
+floors re-recorded from that build): 61,510 less `gov-no-stortinget-saker`
+(fused into `eur-stortinget-saker`, which now reads the current session and
+cycles through every past one — the owner's decision "they are one source
+after all") and `mercari-trending` (its endpoint 404s while the site answers;
+`docs/removed-sources-2026-11-11-dead.tsv`), plus `gtfs-rt-jp` (the GTFS
+Realtime collector, `lib/gtfsrt.c`) and the two layers New York DEC split its
+remediation register into (`us-ny-dec-remediation-noaction`, `-closed`).
+Round three of the audit: `docs/audit-round2-2026-11-09.md`.
+
+**The registered count was 61,510** (2026-11-11, `make source-count`, both
+floors re-recorded from that build): 61,527 less 12 twin registrations
+(`docs/removed-sources-2026-11-11-twins.tsv` — six UK Parliament endpoints
+read twice, five rows on `chronicdata.cdc.gov`, which is an alias of
+`data.cdc.gov`, and one jishin.go.jp feed) and 5 dead rows
+(`docs/removed-sources-2026-11-11-dead.tsv`), each the owner's decision with
+its evidence recorded. Round two of the audit and what it measured:
+`docs/audit-round2-2026-11-09.md`.
+
+**This branch's count was 60,603** (2026-11-24, before the merge with main, `make source-count`, the
+binary's registry agreeing, both floors re-recorded) — the same number as the
+day before by coincidence: `unpaywall-doi` left (a scheduled row frozen on one
+DOI, the authoring probe of the `UNPAYWALL_DOI` lookup) and
+`IRIS_IMS_CHANNEL_EPOCHS` arrived. What that pass did, each engine-confirmed:
+
+* **A personal address is out of the repository: `$JO_CONTACT_MAILTO`.**
+  Eleven OpenAlex/Crossref URLs carried one as `mailto=` and three Unpaywall
+  URLs as `email=`. `http_optional_key_url()` (`core/httpclient.c`) appends
+  `mailto=` on the wire for `api.openalex.org` and `api.crossref.org` only when
+  the variable is set — never in a logged URL, never twice, never for another
+  host (`test_http_optional_key.c`). Unpaywall REQUIRES an address, so
+  `UNPAYWALL_DOI` is `email={key}` under `key_env = JO_CONTACT_MAILTO` and is
+  gated, saying so, when it is unset. Two collectors announcing
+  `mailto:osint@example.org` — an address nobody reads — no longer do. **A
+  contact address is the deployment's to state, like a key; one committed in a
+  row is sent by every clone.** (`core/host_agents.def`'s SEC entry is the
+  owner's own decision of 2026-10-24 and is unchanged.)
+* **`csv_parse`, `csv_parse_d` and `csv_parse_dc` kept a UTF-8 BOM on the first
+  column's name**, while `csv_parse_x` had stripped it since 2026-09-19 under a
+  comment saying "every caller and every mode sees the same text". 33 call
+  sites, the whole VCSV fleet among them: the Fed enforcement file's first
+  column was stored as `\xEF\xBB\xBF` + `Effective Date`, so a key naming it
+  resolved on no row. One helper for all three (`test_csv.c`). The "other
+  copies" lesson, in the parser that states the rule.
+* **`VCSV_IDKEYS`** (`_vjson_idkeys.inc`) gives a CSV row a key. Two things
+  about the shim that the first attempt got wrong: it REPLACES the uid, so the
+  in-page guard's `|c:` suffix does not survive it and **a shimmed key must
+  reach the ceiling on its own** (a four-column key on the Fed file stored
+  2,858 of 2,900; all nine columns store 2,898, the two short being
+  byte-identical rows); and a header name containing a comma cannot be
+  declared at all, because a key list splits on it — which is why the FSA
+  unregistered-dealer workbook stays unkeyed, with the reason in the row.
+* **Three rows stored the wrong thing with every gate green.**
+  `WD_SEMICONDUCTOR_FABS` asked for a class whose label is "software company";
+  `gov-ch-fedlex-sparql` shipped its probe, `SELECT * {?s ?p ?o} LIMIT 20`,
+  and stored the triple store's own system triples as Swiss law; and
+  `WORLD_NEWS_RSS` dropped 249 of 878 served items at a 40-per-feed bound.
+  Each is fixed against a measurement (55 fabs; the 500 newest `jolux:Act`;
+  979 items from 26 feeds). **A row's NAME is a claim about its query — read
+  one stored title.** And on the Fedlex store, `ORDER BY` an aggregate alias
+  (`MAX(?d) AS ?date`) silently mis-orders: group on the plain variable.
+* **A path-valued detail key keeps its slashes** (`hp_deepen`, `hptest`
+  2a-path): GOV.UK's search returns `link` as `/cma-cases/…` and the hop
+  encoded it to `content%2Fcma-cases%2F…`, a 404 on every record of eight
+  rows. 25 other hops that could never merge anything are removed, each with
+  its reason in the row; `uk-tfl-line-stoppoints` needed `array_path = "."`.
+* `JO32_REG_HOKKAIDO_INDUSTRIAL_WASTE_TRANSPORT` follows its landing page now
+  (`index_url`): the workbook is re-attached under a new path each edition, and
+  the row had answered 404. 5,571 stored.
+* **Still open:** Overpass `remark` — every mirror was unreachable from this
+  container on a second day (2026-11-24), so it is still unmeasured.
+
+**The registered count was 60,603** (2026-11-23, `make source-count`, the
+binary's registry agreeing, both floors re-recorded): 60,619 less sixteen rows,
+every one a second reading of something the tree already reads — fourteen from
+the scheduled-filter sweep (rule 4d), `JPOD_DATAGOJP_INDEX`, and
+`cyb-wa-breaches-pi`, which read the first 2,000 rows of a dataset
+`WA_DATA_BREACH_PERSONAL_INFO` reads whole. Evidence:
+`docs/removed-sources-2026-11-16-ignored-filter.tsv`. The same pass closed the
+fourteen items left open on 2026-11-15; what each came to:
+
+* **Detail hops, measured** (`docs/detail-hop-measured-2026-11-16.tsv`,
+  `docs/detail-hop-unkeyed-2026-11-16.tsv`): one list record against its own
+  hop for the 78 query-filter candidates and the 286 detail rows with no
+  `id_keys`. **84 hops returned no field the list record lacks** and are
+  removed, with the key each uid already resolved to declared first so no uid
+  moves; 33 candidates DO add fields and stay. Five rows took their uid from
+  the merged detail body and four keyed on a title or first scalar (NHTSA
+  manufacturers: 17 distinct of 100); eight are keyed on the measured list-side
+  identifier. Left recorded, not fixed: eight `uk-govuk-search-*` hops that 404
+  because `link` starts with `/` and the engine percent-encodes it, four
+  ProZorro hops asking the tender endpoint for a child id, sixteen NO_KEY rows.
+* **Socrata `:id` on replaced datasets, measured over whole datasets**
+  (`docs/socrata-semantic-keys-2026-11-16.tsv`, 53 of 63 read whole): 33 have a
+  key reaching the distinct-whole-record ceiling, 31 do not. **Eighteen are
+  re-keyed** — publisher identifiers, whole dataset, no row missing a field,
+  each then run whole in the engine. Not applied: keys that reach only by
+  including an amount, a timestamp or most of the record, and anything measured
+  on a 150k sample. **A name that looks like the id is not one, five more
+  times**: FRA `reportkey` 12,052 of 14,210, TX well `api` 118,874 of 149,976,
+  WA breach `id` 1,689 of 7,595.
+* **FPDS (16 feeds)** key on the contract-id tuple, `,` choosing between an
+  award and an IDV: 200 of 200 on all sixteen. **It took three spellings, and
+  both failures were silent in a different way.** The engine keeps the feed's
+  `ns1:` prefix in every flattened segment and matches a dotted token exactly,
+  so the measured spelling matched 0 of 200 — and
+  `tools/audit_distinctness.py` cannot see that, because its XML reader
+  resolves prefixes away (noted in the tool). Then the prefixed spelling was 553
+  bytes and **`hp_pick_s` copies a key list into a 512-byte buffer**, cutting it
+  mid-token with no error. Registration now prints `KEY LIST TOO LONG`; the
+  registry holds none.
+* **Wikidata**: three rows return one row per ITEM now (`GROUP BY ?item`;
+  496, 6,721 and 15,457, each the upstream's own distinct count) where two had
+  been cut by a LIMIT counted in rows. `WD_SEMICONDUCTOR_FABS` is NOT changed
+  and is wrong in a way no count shows: its class `Q1058914` is labelled
+  "software company". The right class is unmeasured.
+* `LOC_BOOKS_LATEST` reads `sb=timestamp_desc` (the default order's first
+  dates were 1976, 1917, 1974); `br-tcu-inabilitados` and
+  `eur-soc-cat-jsgs-5iiu` have keys measured over their whole datasets; Mali
+  and Senegal DHS read whole at `perpage=5000` (21,021 and 38,088).
+* **The text fetch path records its status** (`feed_last_json_status()` after
+  `feed_get_text`, and `feed_last_failed_body()` for a refused body), so a
+  bespoke collector can tell a maintenance 503 from a moved endpoint;
+  `geothermal_springs.c` is the first reader. `$OPENALEX_API_KEY`, when set,
+  is appended on the wire for `api.openalex.org` only.
+  `cleanup_stale_uids.py --delete-misattributed` removes d-portal rows whose
+  own record does not name the source's country; it only reports by default.
+* **Still open, and why**: Overpass `remark` (every mirror timed out from this
+  container on 2026-11-16, so the wording is still unmeasured);
+  `IRIS_IMS_CHANNELS` (a Channel does not carry its Station; `format=text` has
+  the codes and loses the sensor fields — recorded in the row);
+  three datasets with no identity at four fields or fewer; and the VRSS/VCSV
+  rows whose engine takes no key (six PACER feeds whose guid is the docket, two
+  Tokyo facility files, the Fed enforcement CSV).
+
+**The registered count was 60,619** (2026-11-14, `make source-count`, the
+binary's registry agreeing, both floors re-recorded): 60,620 less ONE row, a
+feed on a lapsed official domain. `www.portesessonne.fr` belonged to an
+agglomeration that no longer exists and now serves roller-shutter repair spam
+("Depannage Volet Roulant Corbeil Essonnes", 78 items); the row's own generated
+NAME already ended "- Depannage Volet Roulant", so the takeover predates batch
+47's probe and passed probe and emit with healthy numbers for four weeks.
+Evidence: `docs/removed-sources-2026-11-14-takeover.tsv`. It was found by a
+tool printing one record's fields while looking for something else, which is
+this file's "read what it stores" again — **and the title scan that caught 52
+of these in October looks for gambling and pharma vocabulary, so a takeover
+selling home repairs in the source's own language passes it.**
+
+**The registered count was 60,620** (2026-11-05, `make source-count`; the
+binary's registry agrees at 60,620 with 0 duplicates, 0 dropped and 0
+never-runs, both floors re-recorded from that build): 60,829 less **209 more
+rows that read a feed the tree already read**, found by asking the SAME
+question with the format normalisation widened. Evidence per row:
+`docs/removed-sources-2026-11-05-double-feeds.tsv`. Four shapes:
+
+* **145 feed-path variants** — `rss.xml` beside `atom.xml`, `/feed/` beside
+  `/rss`, `index.rss`;
+* **50 `www`** — `keiwa-c.ac.jp/wp-json/...` beside
+  `www.keiwa-c.ac.jp/wp-json/...`, the `funq.jp` case the WordPress sweep's
+  note already records;
+* **8 WordPress `?feed=rss2`**;
+* **6 BYTE-IDENTICAL URLs.** Four are CKAN pairs (`JO29A_FGT_*_CKAN` beside
+  `JO34_CKANRES_*`) sharing url, `array_path` AND `id_keys`, differing only in
+  `record_type` — measured on Houston, **both store 100 records from 803,495
+  bytes over 2 requests**; the JO34 rows carry `page_resume`, `timeout_ms` and
+  `title_keys`, so they are the keepers and the batch number decided nothing.
+  `JO28_IT_SHIEN_GRANTDECISION` reads its sibling's page with NO `id_keys`, so
+  every uid was a content hash. `CA_MRAS_SEARCH` duplicates
+  `CA_BUSINESS_REGISTRIES`.
+
+**AND THE EXACT-URL SCAN'S OTHER FIVE GROUPS ARE DELIBERATE, which is why the
+whole read is fingerprinted rather than the URL.** Batch 55's seven Austrian
+Parliament GP slices, gBizINFO's six sections of one company record,
+USAspending's awards against subawards, the three cvrapi.dk readings and the
+ECB workbook's SIs/LSIs sheets all share a URL and differ in the POST body,
+the sheet or the record type. Eleven groups share a URL; six are duplicates.
+
+**WHAT THE MEASUREMENT CHANGED, and the reason to take it rather than trust the
+normaliser:** of 208 candidate groups, 195 agreed on a non-zero stored count,
+7 stored zero both ways, and **6 did not agree and are NOT retired** — the
+normaliser had collapsed `/rss.xml` onto `/feed/` for rows whose own names say
+"site page index (sitemap RSS)". `jvcea.or.jp`, `kabu.com` and `sse.or.jp`
+each read a SITEMAP RSS (50 records) beside a news feed (10); `isa.org.jm` is
+9 against 50 and `ithome.com.tw` 10 against 30. Each carries a
+`feed-format-twin-ok:` marker with its reading. **A normalisation is a
+hypothesis about two URLs; only the records settle it.**
+
+BYTES was tried as the discriminator and is the WRONG one here: RSS and Atom
+serialise the same items at different sizes (157,209 against 153,170 for the
+same 20 records), so it rejected 144 of 208 genuine pairs. Stored count plus a
+sampled title comparison is what settles it — nine groups across all four
+shapes read into one database gave **204 rows for 100 distinct titles**.
+
+And one row was deliberately left wrong, because it could not be measured:
+`CA_BUSINESS_REGISTRIES` keys on `Juri_ID,Company_Number`, and a jurisdiction
+id with a COMMA (which CHOOSES) would collapse every company a query returns
+in one jurisdiction. `searchapi.mrasservice.ca` answers a transport failure
+with 0 bytes from this container, twice, so whether `Juri_ID` repeats across
+one answer is **unmeasured from here** and the key is untouched with the
+suspicion written into the row. A collision is a question to measure, not a key
+to rewrite on inference.
+
+**The registered count was 60,829** (2026-11-05, `make source-count`, both
+floors re-recorded from that build, and the binary's own registry agrees at
+60,829 with 0 duplicates, 0 dropped and 0 never-runs): 61,527 less **698 rows
+that read ONE FEED under a second format spelling**.
+
+Joomla serves one feed as `?format=feed&type=rss` and `&type=atom`; WordPress
+serves one as `/feed/`, `/feed/atom/` and `/feed/rss2/`. `core/intel.c` keys
+every row as `uid = "<source_id>|<remote_key>"`, so two rows on one feed do not
+dedupe — every item is stored once per row and the request is spent twice. The
+generator emitted both, noticed the ids collided, appended `_2`, and did not
+conclude it had one source: main's own `2c14ad9 retire 19 twin groups` at
+thirty-five times the scale. **693 groups, 1,391 rows**, every one run through
+the real binary (1,319 OK, 65 FETCH_FAILED, 7 EMITS_NOTHING) — and in **689 of
+the 693 every member stored the identical record count**. Twelve groups read
+into one database held **228 rows for 107 distinct titles**, several from
+byte-identical responses, with the same post's uid differing only by its
+source_id prefix. Per row:
+`docs/removed-sources-2026-11-05-feed-format-twins.tsv`.
+
+Three things from it generalise:
+
+* **The four groups whose members DIFFERED were each re-read, and three were
+  transient.** The fourth is why this is decided per row and not per family: on
+  `mairie-saint-christophe-des-bardes.com` the `type=rss` spelling answers **0
+  bytes, twice**, while `type=atom` stores 20 — so the ATOM row is the keeper
+  there, against the rule that keeps the base id everywhere else (658 groups
+  keep the base, 34 store nothing today and keep one row disclosing).
+  The `ordinefarmacistiviterbo.it` lesson, one family over.
+* **`dup-endpoint` could not see any of this, for two independent reasons**,
+  either alone sufficient: it groups host+path+QUERY textually, so `type=rss`
+  and `type=atom` are two endpoints to it, and it only reports an endpoint
+  shared by 2+ FILES while all 693 groups sit inside ONE file. Its count did
+  not move by one when 698 rows left. `make lint-sources` has
+  **`feed-format-twin`** now, unbaselined because the population is zero — and
+  its zero was CHECKED rather than trusted: against the pre-retirement tree it
+  reports 10 groups in `hp3b44_ukgov.c` alone, and the first version reported 8
+  there because skipping a row that asked for no format dropped the `/feed/` +
+  `/feed/atom/` shape. A row that really serves different content under two
+  spellings says so with a `feed-format-twin-ok:` marker.
+* **The by-catch repaid the 2026-10-22 decision to KEEP the `&amp;`.**
+  `JO47_IT_CPIPI_MS_2` was the one row in the tree genuinely receiving Atom
+  against `array_path = channel.item`, storing nothing. 71 rows look like that
+  shape and **70 are correct by accident**: their `&amp;` sends
+  `amp;type=atom`, which the server ignores, so they really receive RSS.
+  Retiring the twin fixes the one real case.
+
+**The registered count was 61,527** (2026-10-30, `make source-count`, both

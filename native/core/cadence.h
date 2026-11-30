@@ -27,7 +27,7 @@ typedef struct {
   long max_sec;      /* >0: no scheduled row runs less often than this */
   long realtime_max_sec; /* >0: a row DECLARED at or below this is exempt from
                           * global_sec (min/max still clamp it); 0 = no exemption.
-                          * Compiled default 300 (audit ENG-17). */
+                          * Compiled default CAD_DEFAULT_REALTIME_SEC (under an hour). */
 } cadence_policy;
 
 /* Load the policy from the database (creating app_settings if it is missing),
@@ -41,13 +41,56 @@ long cadence_apply(long declared);
 
 /* The same for a row whose pre-policy interval `base` can differ from what it
  * declared (an adaptive row's freshness measurement). The real-time exemption
- * is decided on `declared`; the result is `base` clamped, else the global. */
+ * is decided on `declared`, never on the measurement; the result is `base`
+ * for an exempt row, else `base` clamped, else the global. */
 long cadence_apply_row(long declared, long base);
 
+/* REAL-TIME FEEDS ARE NOT THE POLICY'S (the owner's decisions of 2026-11-14).
+ * ONE rule, ONE knob: a row DECLARED at or below the policy's
+ * `realtime_max_sec` (sched.realtime_max_sec / JO_SCHED_REALTIME_MAX_SEC;
+ * compiled default CAD_DEFAULT_REALTIME_SEC = just under an hour, 0 switches
+ * the exemption off) exists to be current - earthquake early warning (10 s),
+ * JMA tsunami and intensity (60 s), train and aircraft positions (30-120 s) -
+ * and a fleet-wide cadence would turn it into a reading six hours old. It
+ * runs as declared under ANY policy: global, floor or ceiling. To change one
+ * row, set its own interval from its page, which outranks everything. */
+#define CAD_REALTIME_BELOW_SEC 3600L
+#define CAD_DEFAULT_REALTIME_SEC (CAD_REALTIME_BELOW_SEC - 1)
+/* Declared at or below the policy's realtime_max_sec (a bare interval: no
+ * category is known here, so a transport row is seen only through
+ * cadence_exempt_reason). */
+int cadence_is_realtime(long declared);
+
 /* "declared" | "global" | "clamped" | "realtime" for a row declaring `declared`
- * ("realtime" = a global interval is set and this row is exempt from it). */
+ * ("realtime" = the row is exempt from the policy and runs as declared). */
 const char *cadence_mode_for(long declared);
 const char *cadence_mode_for_row(long declared, long base);
+
+/* WHICH rows the policy does not move (2026-11-14, the owner's decision "let
+ * all transport or live-needing sources be real time"). Two kinds run at their
+ * OWN cadence — the declared interval, or the measured one for an adaptive
+ * row — whatever the system-wide policy says:
+ *   "pod"      a maintenance pod (sched_is_pod: the explicit kind, never the
+ *              collector's `_` prefix): it asks no upstream (2026-11-07);
+ *   "realtime" a transport source (category "transport"), or any source
+ *              declaring an interval at or below the policy's realtime_max_sec
+ *              (default just under an hour) — its author
+ *              measured minute-scale data (vehicle positions, webcams, grid
+ *              telemetry, quake and warning feeds), which a six-hour policy
+ *              turns into a stale snapshot.
+ * NULL for every other row. An operator's per-source interval still outranks
+ * both (core/source_interval.h). Measured over the registry when it shipped:
+ * 2,239 transport rows (2,006 of them declare LONGER than six hours — static
+ * timetables, which now run less often, as declared) and 1,024 rows declaring
+ * under an hour; together about +122,000 runs a day on 345,000. */
+struct source_def;
+const char *cadence_exempt_reason(const struct source_def *d);
+
+/* The policy applied to THIS row's base interval (declared, or measured for
+ * an adaptive row): `base` unchanged for an exempt row, cadence_apply(base)
+ * otherwise. Every reader that shows or uses "the interval under policy"
+ * calls this, so a page cannot show a policy figure the scheduler ignores. */
+long cadence_apply_for(const struct source_def *d, long base);
 
 cadence_policy cadence_get(void);
 /* Where the current policy came from: "db" | "env" | "default". */
@@ -66,7 +109,8 @@ int cadence_parse(const char *json, const cadence_policy *base, cadence_policy *
 
 /* The policy, its provenance and what it costs: the registry's scheduled
  * rows, runs/day as declared and runs/day under the policy — per-source
- * intervals honoured and maintenance pods exempt, as the scheduler runs them;
+ * intervals honoured, realtime rows and maintenance pods exempt, as the
+ * scheduler runs them (exempt_rows / exempt_runs_per_day count them);
  * the adaptive measurement and health backoff are per-row state and are not
  * counted. Malloc'd JSON. */
 char *cadence_json(db_handle *db);

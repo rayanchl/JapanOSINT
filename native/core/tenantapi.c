@@ -171,35 +171,40 @@ static __thread int  t_scope;
 static __thread int  t_memo_ok;
 static __thread char t_memo_uid[128];
 static __thread char t_memo_xt[128];
+static __thread int  t_memo_len;      /* strict and lenient answers differ */
 static __thread tenant_ctx t_memo_ctx;
 
 void tenant_resolve_scope_begin(void) { t_scope = 1; t_memo_ok = 0; }
 void tenant_resolve_scope_end(void)   { t_scope = 0; t_memo_ok = 0; }
 
 static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
-                                   const char *x_tenant_id, tenant_ctx *out);
+                                   const char *x_tenant_id, tenant_ctx *out,
+                                   int lenient);
 
-int tenant_resolve(db_handle *db, const auth_user *u,
-                   const char *x_tenant_id, tenant_ctx *out) {
+static int resolve_impl(db_handle *db, const auth_user *u,
+                        const char *x_tenant_id, tenant_ctx *out,
+                        int lenient) {
   if (!u || !u->id[0]) return -401;
   const char *xt = x_tenant_id ? x_tenant_id : "";
-  if (t_scope && t_memo_ok && !strcmp(t_memo_uid, u->id) &&
-      !strcmp(t_memo_xt, xt)) {
+  if (t_scope && t_memo_ok && t_memo_len == lenient &&
+      !strcmp(t_memo_uid, u->id) && !strcmp(t_memo_xt, xt)) {
     *out = t_memo_ctx;
     return 0;
   }
-  int rc = tenant_resolve_uncached(db, u, x_tenant_id, out);
+  int rc = tenant_resolve_uncached(db, u, x_tenant_id, out, lenient);
   if (t_scope && rc == 0 && strlen(xt) < sizeof t_memo_xt) {
     snprintf(t_memo_uid, sizeof t_memo_uid, "%s", u->id);
     snprintf(t_memo_xt, sizeof t_memo_xt, "%s", xt);
     t_memo_ctx = *out;
+    t_memo_len = lenient;
     t_memo_ok = 1;
   }
   return rc;
 }
 
 static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
-                                   const char *x_tenant_id, tenant_ctx *out) {
+                                   const char *x_tenant_id, tenant_ctx *out,
+                                   int lenient) {
   if (!u || !u->id[0]) return -401;
   sqlite3 *h = db->h;
   sqlite3_stmt *st;
@@ -364,11 +369,18 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
     snprintf(first_role, sizeof first_role, "owner");
   }
 
-  /* A tenant id the caller is not a member of is refused rather than silently
-   * answered with their first workspace: a stale or mistyped id would write
-   * cases, alerts, uploads and keys into a workspace the client does not
-   * believe it is in. An ABSENT header keeps the first-workspace fallback. */
-  if (x_tenant_id && *x_tenant_id && !picked_tid[0]) return -403;
+
+  /* An X-Tenant-Id naming a workspace the caller is NOT a member of used to
+   * fall back silently to their FIRST workspace (probed 2026-11-07:
+   * `X-Tenant-Id: platform` answered 200 with the operator's own data, and a
+   * write aimed at another workspace landed in the personal one). A header
+   * the caller cannot use is an error (TENANT_NOT_MEMBER, -403) — except on
+   * the lenient path, which GET /api/me alone takes, so a client holding a
+   * stale id can learn the workspace it actually has and recover.
+   * Provisioning above has already run either way. An ABSENT or empty header
+   * keeps the first-workspace pick. */
+  if (x_tenant_id && *x_tenant_id && !picked_tid[0] && !lenient)
+    return TENANT_NOT_MEMBER;
 
   const char *use_tid  = picked_tid[0]  ? picked_tid  : first_tid;
   const char *use_role = picked_tid[0]  ? picked_role : first_role;
@@ -390,6 +402,16 @@ static int tenant_resolve_uncached(db_handle *db, const auth_user *u,
   sqlite3_finalize(st);
   snprintf(out->role, sizeof out->role, "%s", use_role);
   return 0;
+}
+
+int tenant_resolve(db_handle *db, const auth_user *u,
+                   const char *x_tenant_id, tenant_ctx *out) {
+  return resolve_impl(db, u, x_tenant_id, out, 0);
+}
+
+int tenant_resolve_lenient(db_handle *db, const auth_user *u,
+                           const char *x_tenant_id, tenant_ctx *out) {
+  return resolve_impl(db, u, x_tenant_id, out, 1);
 }
 
 char *tenantapi_me(db_handle *db, const tenant_ctx *t) {
@@ -478,6 +500,22 @@ char *tenantapi_audit_list(db_handle *db, const char *tenant_id,
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
   return js;
+}
+
+/* See tenantapi.h. Pure, so the gate is unit-testable without the router. */
+int tenantapi_audit_chain(const char *scope, int is_operator,
+                          const char *tenant_id, const char **chain) {
+  if (chain) *chain = NULL;
+  if (!scope || !*scope || !strcmp(scope, "workspace")) {
+    if (chain) *chain = tenant_id;
+    return 0;
+  }
+  if (!strcmp(scope, TENANTAPI_PLATFORM_CHAIN)) {
+    if (!is_operator) return 403;
+    if (chain) *chain = TENANTAPI_PLATFORM_CHAIN;
+    return 0;
+  }
+  return 400;
 }
 
 /* ── auditChain.verifyAuditChain ──────────────────────────────────────────

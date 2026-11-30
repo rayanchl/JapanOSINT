@@ -21,6 +21,17 @@
  */
 #include "lib/hpengine.h"
 
+/* `.lang = "ja"` (2026-11-07) on the Japanese-language rows below: an unset
+ * lang is stamped "en" by lib/hpengine.c, so `lang=` filters in /api/intel and
+ * semantic search missed them. Set where the host is .jp or the row's name or
+ * description carries kana; English pages (/en/, /english/, *_en collections)
+ * keep the default. */
+/* Feed cadence (2026-11-07): RSS/Atom rows that still carried the authoring
+ * default `interval = 3600` with no `adaptive_interval` were re-bucketed by
+ * tools/tune_intervals.py's rule from the `newest <date>` each description
+ * records, measured against its own "Fetched" date (<=3 d hourly, <=30 d
+ * 6-hourly, <=1 y daily, else weekly), and given `adaptive_interval = 1` so
+ * core/scheduler.c keeps re-measuring it, as this beat's other rows are. */
 static const hp_source HP3B47_WDGOV[] = {
   { .id = "JO47_WD_Q11926724", .name = "Andorran Financial Authority (central-bank, AD) - AFA",
     .name_ja = "Andorran Financial Authority (central-bank, AD) - AFA",
@@ -60,6 +71,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "2026 08:43:56 +0200. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q11926724_3", .name = "Andorran Financial Authority (central-bank, AD) - AFA",
     .name_ja = "Andorran Financial Authority (central-bank, AD) - AFA",
     .category = "government", .collector = "wdgov_regulators_central_banks", .portal = "https://www.afa.ad/",
@@ -78,6 +90,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 500 items, ATOM feed, newest "
       "2020-08-17T14:08:43+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q11926724_4", .name = "Andorran Financial Authority (central-bank, AD) - Advertències",
     .name_ja = "Andorran Financial Authority (central-bank, AD) - Advertències",
@@ -177,6 +191,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "2026 17:21:26 +0300. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q97041548_2", .name = "World Health Organization - Afghanistan (government-agency, AF) "
       "- WHO EMRO - Home",
     .name_ja = "World Health Organization - Afghanistan (government-agency, AF) - WHO EMRO - Home",
@@ -196,6 +211,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 1247 items, ATOM feed, newest "
       "2026-10-18T14:21:11+03:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q5358329", .name = "Autoriteti i Komunikimeve Elektronike dhe Postare "
       "(government-agency, AL) - AKEP",
@@ -393,6 +410,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "05:39:04 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q109535905_2", .name = "Armenian Automobile Federation (regulatory-agency, AM) - FAA",
     .name_ja = "Armenian Automobile Federation (regulatory-agency, AM) - FAA",
     .category = "government", .collector = "wdgov_regulators_central_banks", .portal = "https://faa.am/",
@@ -411,6 +429,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2025-08-25T05:39:04Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q135095163", .name = "Laboratorio de Investigaciones del Territorio y el Ambiente "
       "(government-agency, AR) - II Festival en Defensa de la Ciencia "
@@ -1127,6 +1147,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "13:25:16 -0300. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q130285595_2", .name = "Q130285595 (legislature, AR) - Concejo Municipal de San Carlos "
       "de Bariloche - Sitio Oficial.",
     .name_ja = "Q130285595 (legislature, AR) - Concejo Municipal de San Carlos de Bariloche - Sitio Oficial.",
@@ -1146,6 +1167,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 12 items, ATOM feed, newest "
       "2026-10-18T08:21:16-03:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q130285630", .name = "Q130285630 (legislature, AR) - RESOLUCIONES CDT 2021",
     .name_ja = "Q130285630 (legislature, AR) - RESOLUCIONES CDT 2021",
@@ -1602,6 +1625,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "03:07:27 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q4650880_2", .name = "ACT Fire and Rescue (government-agency, AU) - ACT Emergency "
       "Services Agency - Working together to care and protect",
     .name_ja = "ACT Fire and Rescue (government-agency, AU) - ACT Emergency Services Agency - Working together to care and protect",
@@ -1621,6 +1645,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, RSS2 feed, newest Fri, 16 Oct 2026 "
       "03:07:27 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q4698993", .name = "Airservices Australia (government-agency, AU) - Airservices",
     .name_ja = "Airservices Australia (government-agency, AU) - Airservices",
@@ -2120,6 +2146,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "08:46:14 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q5974475_2", .name = "ISPR Bangladesh (government-agency, BD) - গণপ্রজাতন্ত্রী "
       "বাংলাদেশ সরকা",
     .name_ja = "ISPR Bangladesh (government-agency, BD) - গণপ্রজাতন্ত্রী বাংলাদেশ সরকা",
@@ -2139,6 +2166,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2026-10-18T08:46:15Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q2927108", .name = "Bruxelles Formation (government-agency, BE) - Bruxelles "
       "Formation",
@@ -2337,6 +2366,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "13:46:00 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q2103415_3", .name = "Flemish advisory council for environment and nature "
       "(government-organization, BE) - Minaraad",
     .name_ja = "Flemish advisory council for environment and nature (government-organization, BE) - Minaraad",
@@ -2356,6 +2386,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 15 items, ATOM feed, newest "
       "2026-07-02T10:01:21+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q2582528", .name = "Assembly of the Flemish Community Commission (legislature, BE) - "
       "raadvgc.be",
@@ -3021,6 +3053,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "19:16:20 -0300. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q30264215_2", .name = "Fundação de Apoio à Pesquisa do Estado da Paraíba "
       "(government-agency, BR) - FAPESQ - Fundação de Apoio à Pesquisa "
       "do Estado da Paraíba",
@@ -3041,6 +3074,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 15 items, ATOM feed, newest "
       "2022-03-31T12:06:05-03:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q30299123", .name = "Secretaria de Desenvolvimento Econômico e Turístico "
       "(government-agency, BR) - Prefeitura de Lorena",
@@ -3222,6 +3257,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "13:32:25 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q116796982_2", .name = "Civil Defense of the State of Rio de Janeiro (government-agency, "
       "BR) - Defesa Civil RJ",
     .name_ja = "Civil Defense of the State of Rio de Janeiro (government-agency, BR) - Defesa Civil RJ",
@@ -3241,6 +3277,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 6 items, ATOM feed, newest "
       "2026-10-18T11:21:38+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q116796991", .name = "Civil Defense of the State of Goiás (government-agency, BR) - "
       "Corpo de Bombeiros Militar do Estado de Goiás",
@@ -3342,6 +3380,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "18:30:24 -0300. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q125200007_2", .name = "Fundação Catarinense de Educação Especial (government-agency, "
       "BR) - FCEE - Início",
     .name_ja = "Fundação Catarinense de Educação Especial (government-agency, BR) - FCEE - Início",
@@ -3361,6 +3400,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T08:21:38-03:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q125416877", .name = "CORECON/SE   REGIONAL OF ECONOMICS COUNCIL OF THE 16TH "
       "REGION-SERGIPE (government-agency, BR) - Conselho Regional de "
@@ -4110,6 +4151,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "18:56:24 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q5354576_2", .name = "Elections BC (government-agency, CA) - Elections BC",
     .name_ja = "Elections BC (government-agency, CA) - Elections BC",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://elections.bc.ca/",
@@ -4128,6 +4170,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2026-10-16T22:53:27Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q6517362", .name = "Legal Aid Ontario (government-agency, CA) - Legal Aid Ontario",
     .name_ja = "Legal Aid Ontario (government-agency, CA) - Legal Aid Ontario",
@@ -4247,6 +4291,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "06:04:31 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q36874937_2", .name = "Nunavut Wildlife Management Board (government-agency, CA) - NWMB "
       "- NWMB",
     .name_ja = "Nunavut Wildlife Management Board (government-agency, CA) - NWMB - NWMB",
@@ -4266,6 +4311,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T11:21:44+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q48754899", .name = "Fonds de recherche du Québec (government-agency, CA) - Appel "
       "Archives - Fonds de recherche du Québec",
@@ -4546,6 +4593,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "12:38:59 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q140045477_2", .name = "Conseil Scientifique National (government-agency, CD) - CSN",
     .name_ja = "Conseil Scientifique National (government-agency, CD) - CSN",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://csnrdc.net/",
@@ -4564,6 +4612,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2026-10-09T12:40:06Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q124030417", .name = "Ministry of Telecommunications and New Information and "
       "Communication Technologies (DRC (ministry, CD) - Secrétariat "
@@ -5375,6 +5425,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "00:00:00 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q16928139_2", .name = "Státní pozemkový úřad (government-agency, CZ) - Státní pozemkový "
       "úřad České republiky",
     .name_ja = "Státní pozemkový úřad (government-agency, CZ) - Státní pozemkový úřad České republiky",
@@ -5394,6 +5445,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2026-10-16T00:00:00+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q41567483", .name = "Městské lesy Doksy (government-agency, CZ) - Městské lesy Doksy, "
       "s. r. o.",
@@ -5473,6 +5526,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:45:14 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q12055720_2", .name = "Q12055720 (government-agency, CZ) - Digitální a informační "
       "agentura - Úvodní strana",
     .name_ja = "Q12055720 (government-agency, CZ) - Digitální a informační agentura - Úvodní strana",
@@ -5492,6 +5546,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 4 items, ATOM feed, newest "
       "2026-10-18T13:22:15+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q24639794", .name = "Q24639794 (government-agency, CZ) - NAÚ",
     .name_ja = "Q24639794 (government-agency, CZ) - NAÚ",
@@ -5512,6 +5568,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "07:56:26 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q24639794_2", .name = "Q24639794 (government-agency, CZ) - NAÚ",
     .name_ja = "Q24639794 (government-agency, CZ) - NAÚ",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://nauvs.cz/",
@@ -5530,6 +5587,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 1 items, ATOM feed, newest "
       "2026-10-18T11:22:16+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q45898143", .name = "Q45898143 (government-agency, CZ) - Ministerstvo zdravotnictví",
     .name_ja = "Q45898143 (government-agency, CZ) - Ministerstvo zdravotnictví",
@@ -5908,6 +5967,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:55:13 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q50038478_2", .name = "Feuerwehr Brühl (government-agency, DE) - Startseite",
     .name_ja = "Feuerwehr Brühl (government-agency, DE) - Startseite",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://feuerwehr-bruehl.de/",
@@ -5926,6 +5986,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T13:22:19+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q136663821", .name = "Kompetenzzentrum Wasser Hessen (government-agency, DE) - "
       "Kompetenzzentrum Wasser Hessen",
@@ -5967,6 +6029,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:31:34 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q15794007_2", .name = "Chemical and veterinary research office "
       "Münsterland-Emscher-Lippe (government-agency, DE) - Startseite",
     .name_ja = "Chemical and veterinary research office Münsterland-Emscher-Lippe (government-agency, DE) - Startseite",
@@ -5986,6 +6049,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 9 items, ATOM feed, newest "
       "2026-10-18T13:22:19+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q15809603", .name = "Firefighting in Kiel (government-agency, DE) - "
       "Stadtfeuerwehrverband Kiel",
@@ -6407,6 +6472,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "2014 07:05:13 +0000. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q191207_2", .name = "Q191207 (government-agency, DE) - BayZiel - Aktuelles Programm - "
       "BayZiel",
     .name_ja = "Q191207 (government-agency, DE) - BayZiel - Aktuelles Programm - BayZiel",
@@ -6426,6 +6492,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 107 items, ATOM feed, newest "
       "2026-10-18T11:22:21+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q27967430", .name = "Q27967430 (government-agency, DE) - Stadt Gräfenberg",
     .name_ja = "Q27967430 (government-agency, DE) - Stadt Gräfenberg",
@@ -6504,6 +6572,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "13:35:39 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q130245325_2", .name = "Q130245325 (government-agency, DE) - Startseite",
     .name_ja = "Q130245325 (government-agency, DE) - Startseite",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://laendernotarkasse.de/",
@@ -6522,6 +6591,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 1 items, ATOM feed, newest "
       "2026-10-18T13:22:25+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q131195546", .name = "Q131195546 (government-agency, DE) - Aktuelle Themen des "
       "Deutschen Bundestages",
@@ -9010,6 +9081,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "14:55:10 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q30297190_2", .name = "NIHR Nottingham Digestive Diseases Biomedical Research Unit "
       "(government-agency, GB) - Gastrointestinal & Liver - Nottingham "
       "Biomedical Research Centre",
@@ -9030,6 +9102,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 1 items, ATOM feed, newest "
       "2026-10-18T11:22:40+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q30297191", .name = "NIHR Oxford Musculoskeletal Biomedical Research Unit "
       "(government-agency, GB) - NIHR Biomedical Research Centre: "
@@ -9991,6 +10065,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:06:43 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q113486777_2", .name = "Athens Municipality Agency for Culture, Athletics and Youth "
       "(government-agency, GR) - ΟΠΑΝΔΑ - ΟΡΓΑΝΙΣΜΟΣ ΠΟΛΙΤΙΣΜΟΥ "
       "ΑΘΛΗΤΙΣΜΟΥ Κ",
@@ -10011,6 +10086,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 9 items, ATOM feed, newest "
       "2026-10-18T11:22:48+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q141553165", .name = "National Exams Organization (government-agency, GR) - Αρχική",
     .name_ja = "National Exams Organization (government-agency, GR) - Αρχική",
@@ -10031,6 +10108,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "16:03:37 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q141553165_2", .name = "National Exams Organization (government-agency, GR) - Αρχική",
     .name_ja = "National Exams Organization (government-agency, GR) - Αρχική",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://eoe.minedu.gov.gr/",
@@ -10049,6 +10127,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 4 items, ATOM feed, newest "
       "2026-10-18T11:22:49+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q1546397", .name = "Greek National Council for Radio and Television "
       "(government-agency, GR) - Εθνικό Συμβούλιο Ραδιοτηλεόρασης",
@@ -10568,6 +10648,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "14:32:44 +0700. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q140907511_2", .name = "Badan Perencanaan Pembangunan, Riset, dan Inovasi Daerah Kota "
       "Magelang (government-agency, ID) - Bapperida Kota Magelang",
     .name_ja = "Badan Perencanaan Pembangunan, Riset, dan Inovasi Daerah Kota Magelang (government-agency, ID) - Bapperida Kota Magelang",
@@ -10587,6 +10668,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 8 items, ATOM feed, newest "
       "2026-10-18T18:22:51+07:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q140907986", .name = "Badan Riset dan Inovasi Daerah Provinsi Sulawesi Tengah "
       "(government-agency, ID) - ASN Brida Sulteng Ikuti Sosialisasi "
@@ -11621,6 +11704,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "16:43:00 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q43895470_3", .name = "Agenzia Sanitaria e Sociale Regionale (government-agency, IT) - "
       "Assr",
     .name_ja = "Agenzia Sanitaria e Sociale Regionale (government-agency, IT) - Assr",
@@ -11640,6 +11724,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 15 items, ATOM feed, newest "
       "2026-10-13T13:09:46+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q108436146", .name = "archaeological park of Colosseum (government-agency, IT) - Parco "
       "archeologico del Colosseo",
@@ -11719,6 +11805,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "08:40:00 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q3958117_3", .name = "Emilia-Romagna Health Service (government-agency, IT) - Salute",
     .name_ja = "Emilia-Romagna Health Service (government-agency, IT) - Salute",
     .category = "government", .collector = "wdgov_health_education", .portal = "https://salute.regione.emilia-romagna.it/",
@@ -11737,6 +11824,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 15 items, ATOM feed, newest "
       "2026-10-16T10:46:28+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q18751939", .name = "Civic Museums of Brescia (government-agency, IT) - Fondazione "
       "Brescia Musei",
@@ -12485,6 +12574,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Fuchu City Hospital Organization (government-agency, JP) - 地方独立行政法人 府中市病院機構",
     .category = "government", .collector = "wdgov_health_education", .portal = "https://fuchuhp.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://fuchuhp.jp/feed/atom",
@@ -12500,6 +12590,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "2025-09-01T01:00:32Z. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q137943560_2", .name = "Fuchu City Hospital Organization (government-agency, JP) - "
       "地方独立行政法人 府中市病院機構",
     .name_ja = "Fuchu City Hospital Organization (government-agency, JP) - 地方独立行政法人 府中市病院機構",
@@ -12519,11 +12610,14 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 5 items, RSS2 feed, newest Mon, 01 Sep 2025 "
       "01:00:32 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q11507232", .name = "Japan Sport Association (government-agency, JP) - 日本スポーツ協会",
     .name_ja = "Japan Sport Association (government-agency, JP) - 日本スポーツ協会",
     .category = "government", .collector = "wdgov_health_education", .portal = "https://www.japan-sports.or.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.japan-sports.or.jp/rss.aspx?moduleid=457&portalid=0",
@@ -12544,6 +12638,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Okayama Prefectural Lifelong Learning Center (government-agency, JP) - 岡山県生涯学習センターホームページ お知らせ",
     .category = "government", .collector = "wdgov_local_regional", .portal = "https://www.pal.pref.okayama.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.pal.pref.okayama.jp/feed/rss.ashx?sitekb=01&servcls=NEWS",
@@ -12564,6 +12659,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Okayama Prefectural Lifelong Learning Center (government-agency, JP) - ぱるネット新着学習情報",
     .category = "government", .collector = "wdgov_local_regional", .portal = "https://www.pal.pref.okayama.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.pal.pref.okayama.jp/feed/rssstudy.ashx",
@@ -12584,6 +12680,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Japan Community Healthcare Organization (government-agency, JP) - 独立行政法人 地域医療機能推進機構独立行政法人 地域医療",
     .category = "government", .collector = "wdgov_agencies", .portal = "http://www.jcho.go.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "http://www.jcho.go.jp/feed/",
@@ -12604,6 +12701,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Toyama Prefectural Education Center (government-agency, JP) - 富山県総合教育センター",
     .category = "government", .collector = "wdgov_health_education", .portal = "https://www.center.tym.ed.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.center.tym.ed.jp/feed",
@@ -12624,6 +12722,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Shimane Prefectural Institute of Public Health and Environmental Sciences (government-agency, JP) - 島根県 RSS (新着情報（すべて表示）)",
     .category = "government", .collector = "wdgov_universities_research", .portal = "https://www1.pref.shimane.lg.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www1.pref.shimane.lg.jp/top_news.rdf",
@@ -12644,6 +12743,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Council of Local Authorities for International Relations (government-agency, JP) - CLAIR 一般財団法人自治体国際化協会",
     .category = "government", .collector = "wdgov_local_regional", .portal = "https://www.clair.or.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.clair.or.jp/index.xml",
@@ -12664,6 +12764,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .name_ja = "Japan Expressway Holding and Debt Repayment Agency (government-organization, JP) - 新着情報RSS",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://www.jehdra.go.jp/",
     .record_type = "government-notice",
+    .lang = "ja",
     .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
     .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.jehdra.go.jp/rss/news.rss",
@@ -13561,6 +13662,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "08:00:00 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q78188560_2", .name = "Q78188560 (government-agency, LU) - Accueil",
     .name_ja = "Q78188560 (government-agency, LU) - Accueil",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://geologie.lu/",
@@ -13579,6 +13681,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 7 items, ATOM feed, newest "
       "2026-10-18T13:23:17+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q136341210", .name = "Q136341210 (government-organization, LU) - CDM Luxembourg – "
       "Centre pour le développement moteur",
@@ -14703,6 +14807,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "18:46:53 -0600. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q901361_2", .name = "Instituto Nacional de Antropología e Historia "
       "(government-agency, MX) - Bienvenidos al INAH",
     .name_ja = "Instituto Nacional de Antropología e Historia (government-agency, MX) - Bienvenidos al INAH",
@@ -14722,6 +14827,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T05:23:27-06:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q5779292", .name = "Comisión de Derechos Humanos de la Ciudad de México "
       "(government-agency, MX) - Comisión de Derechos Humanos de la "
@@ -15204,6 +15311,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "15:44:27 +0800. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q141195227_2", .name = "Institut Penyelidikan Pembangunan Belia Malaysia "
       "(government-agency, MY) - Institut Penyelidikan Pembangunan "
       "Belia Malaysia - Institut Penyelidikan Pembang",
@@ -15224,6 +15332,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T19:23:30+08:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q63923285", .name = "Malaysia Department of Insolvency (government-agency, MY) - "
       "Portal Rasmi Jabatan Insolvensi Malaysia",
@@ -16393,6 +16503,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:37:59 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q120204663_2", .name = "High Court of the Federal Capital Territory (court, NG) - FCT "
       "High Court",
     .name_ja = "High Court of the Federal Capital Territory (court, NG) - FCT High Court",
@@ -16412,6 +16523,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 18 items, ATOM feed, newest "
       "2026-09-28T10:38:00Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q25044025", .name = "Pharmacy Council of Nigeria (regulatory-agency, NG) - Pharmacy "
       "Council of Nigeria",
@@ -17459,6 +17572,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "01:04:50 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q7185199_2", .name = "Philippine Rice Research Institute (government-agency, PH) - "
       "DA-PhilRice",
     .name_ja = "Philippine Rice Research Institute (government-agency, PH) - DA-PhilRice",
@@ -17478,6 +17592,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2026-10-16T01:56:52Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q13565023", .name = "Civil Service Commission (government-agency, PH) - Civil Service "
       "Commission - The Official Website of the Philippines Civil "
@@ -17500,6 +17616,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "17:00:52 +0800. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q13565023_2", .name = "Civil Service Commission (government-agency, PH) - Civil Service "
       "Commission - The Official Website of the Philippines Civil "
       "Service",
@@ -17520,6 +17637,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 5 items, ATOM feed, newest "
       "2026-10-18T19:23:33+08:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q17081517", .name = "National Council on Disability Affairs (government-agency, PH) - "
       "National Council on Disability Affairs",
@@ -17601,6 +17720,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "00:03:06 +0800. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q31810157_2", .name = "Food and Nutrition Research Institute (government-agency, PH) - "
       "News and Announcement",
     .name_ja = "Food and Nutrition Research Institute (government-agency, PH) - News and Announcement",
@@ -17620,6 +17740,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 4 items, ATOM feed, newest "
       "2026-10-18T19:24:09+08:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q31810163", .name = "Agricultural Credit Policy Council (government-agency, PH) - "
       "ACPC",
@@ -18466,6 +18588,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "12:24:47 +0200. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q113654054_2", .name = "Q113654054 (government-agency, PL) - Strona Główna - Zakład "
       "Zieleni Miejskiej - Katowice",
     .name_ja = "Q113654054 (government-agency, PL) - Strona Główna - Zakład Zieleni Miejskiej - Katowice",
@@ -18485,6 +18608,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T13:24:02+02:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q7986274", .name = "West Pomeranian Regional Assembly (legislature, PL) - Strona "
       "główna",
@@ -18506,6 +18631,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "08:22:47 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q7986274_2", .name = "West Pomeranian Regional Assembly (legislature, PL) - Strona "
       "główna",
     .name_ja = "West Pomeranian Regional Assembly (legislature, PL) - Strona główna",
@@ -18525,6 +18651,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 4 items, ATOM feed, newest "
       "2026-10-18T11:24:02+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q11835771", .name = "Opole Regional Assembly (legislature, PL) - Samorząd Województwa "
       "Opolskiego",
@@ -19205,6 +19333,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:42:36 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q86360599_2", .name = "DGERT (government-agency, PT) - DGERT",
     .name_ja = "DGERT (government-agency, PT) - DGERT",
     .category = "government", .collector = "wdgov_agencies", .portal = "http://www.dgert.gov.pt/",
@@ -19223,6 +19352,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, RSS2 feed, newest Wed, 14 Oct 2026 "
       "10:42:36 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q9630323", .name = "Arquivo Distrital de Aveiro (government-organization, PT) - "
       "Arquivo Distrital de Aveiro",
@@ -19405,6 +19536,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "A feed the organisation itself declares or links on its site "
       "root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q18537588_2", .name = "Romanian Financial Supervisory Authority (government-agency, RO) "
       "- Autoritatea de Supraveghere Financiară",
     .name_ja = "Romanian Financial Supervisory Authority (government-agency, RO) - Autoritatea de Supraveghere Financiară",
@@ -19424,6 +19556,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 16 items, RSS2 feed, newest (no date field). "
       "A feed the organisation itself declares or links on its site "
       "root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q18537592", .name = "National Authority for Regulating Community Services Public "
       "Utilities (government-agency, RO) - A.N.R.S.C",
@@ -19643,6 +19777,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:57:41 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q12738900_2", .name = "RADEF (government-agency, RO) - Romania Film",
     .name_ja = "RADEF (government-agency, RO) - Romania Film",
     .category = "government", .collector = "wdgov_agencies", .portal = "https://www.romaniafilm.ro/",
@@ -19661,6 +19796,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2025-06-13T11:25:16Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q30291124", .name = "Institutul Naţional de Cercetare-Dezvoltare in Construcţii "
       "Urbanism şi Dezvoltare Teritorială Durabilă (government-agency, "
@@ -19724,6 +19861,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "11:00:14 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q61085113_2", .name = "National Agency of Equal Opportunities for Women and Men "
       "(government-agency, RO) - Agenția Națională pentru Egalitatea de "
       "Șanse Între Femei și Bărbați",
@@ -19744,6 +19882,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 10 items, ATOM feed, newest "
       "2026-10-16T11:09:18Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q124526172", .name = "Institutul Naţional de Cercetare-Dezvoltare pentru Securitate "
       "Minieră şi Protecţie Antiexplozivă - INSEMEX (government-agency, "
@@ -21701,6 +21841,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "19:51:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q18534597_2", .name = "Q18534597 (regulatory-agency, SK) - Úrad pre dohľad nad "
       "zdravotnou starostlivosťou",
     .name_ja = "Q18534597 (regulatory-agency, SK) - Úrad pre dohľad nad zdravotnou starostlivosťou",
@@ -21720,6 +21861,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 7 items, RSS2 feed, newest Sat, 10 Oct 2026 "
       "19:51:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q30285491", .name = "Ministry of Health of Senegal (government-agency, SN) - "
       "MINISTÈRE DE LA SANTÉ ET DE L'ACTION SOCIALE",
@@ -21782,6 +21925,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "21:15:17 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q107621852_2", .name = "Agence sénégalaise de la reforestation et de la Grande muraille "
       "verte (government-agency, SN) - Agence Panafricaine de la Grande "
       "Muraille Verte",
@@ -21802,6 +21946,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T11:24:24+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q140843647", .name = "Ministry of Family, Social Action and Solidarity (ministry, SN) "
       "- MIFASS – Sénégal",
@@ -21901,6 +22047,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "15:42:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q139497581", .name = "Ministry of Armed Forces of Senegal (ministry, SN) - Ministère "
       "des forces armées",
     .name_ja = "Ministry of Armed Forces of Senegal (ministry, SN) - Ministère des forces armées",
@@ -21920,6 +22067,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 2 items, RSS2 feed, newest Tue, 07 Apr 2020 "
       "05:21:26 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q140067386", .name = "Ministry of Water and Sanitation of Senegal (ministry, SN) - "
       "Ministère de l'Hydraulique et de l'Assainissement du Sénégal",
@@ -22661,6 +22810,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "16:52:24 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q137103754_2", .name = "Q137103754 (government-agency, TJ) - Агентии назорат дар соҳаи "
       "маориф ва илми на",
     .name_ja = "Q137103754 (government-agency, TJ) - Агентии назорат дар соҳаи маориф ва илми на",
@@ -22680,6 +22830,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 2 items, ATOM feed, newest "
       "2026-10-18T11:24:33+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q4314981", .name = "National Bank of Tajikistan (central-bank, TJ) - Қурби асъор",
     .name_ja = "National Bank of Tajikistan (central-bank, TJ) - Қурби асъор",
@@ -22878,6 +23030,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "07:59:16 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q29514145_2", .name = "National Handicrafts Office (government-organization, TN) - "
       "الديوان الوطني للصناعات التقليدية",
     .name_ja = "National Handicrafts Office (government-organization, TN) - الديوان الوطني للصناعات التقليدية",
@@ -22897,6 +23050,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 3 items, ATOM feed, newest "
       "2026-10-18T11:24:35+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q374071", .name = "Turkish Historical Society (government-agency, TR) - Türk Tarih "
       "Kurumu",
@@ -24350,6 +24505,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "13:14:22 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q12081137_2", .name = "Basin Agency of Water Resources of Southern Buh River "
       "(government-organization, UA) - Офіційний сайт Басейнового "
       "управління водн",
@@ -24370,6 +24526,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 15 items, ATOM feed, newest "
       "2026-10-18T11:24:50+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q12100330", .name = "State Migration Service of Ukraine (government-organization, UA) "
       "- Новини ДМС України (RSS-feed)",
@@ -24430,6 +24588,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "13:55:37 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q4413761_2", .name = "Selydove City Council (legislature, UA) - Селидівська міська "
       "рада",
     .name_ja = "Selydove City Council (legislature, UA) - Селидівська міська рада",
@@ -24449,6 +24608,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 14 items, ATOM feed, newest "
       "2026-10-18T11:24:52+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q12123294", .name = "Mykolayivska Miskya rrada (legislature, UA) - Миколаївська "
       "міська радa",
@@ -25290,6 +25451,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "15:14:00 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q6462132_2", .name = "South Jersey Transportation Authority (government-agency, US) - "
       "sjtabeta",
     .name_ja = "South Jersey Transportation Authority (government-agency, US) - sjtabeta",
@@ -25309,6 +25471,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 4 items, ATOM feed, newest "
       "2026-07-09T15:14:00Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q6682074", .name = "Los Angeles County Department of Medical Examiner "
       "(government-agency, US) - County of Los Angeles Medical Examiner",
@@ -25932,6 +26096,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "22:51:36 -0500. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q140351166_2", .name = "Mobile Housing Board (government-agency, US) - Home",
     .name_ja = "Mobile Housing Board (government-agency, US) - Home",
     .category = "government", .collector = "wdgov_economy_infrastructure", .portal = "https://mobilehousing.org/",
@@ -25950,6 +26115,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 7 items, ATOM feed, newest "
       "2026-10-18T06:25:00-05:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q140351944", .name = "Defense and Veterans Brain Injury Center (government-agency, US) "
       "- Health.mil Articles RSS Feed",
@@ -28097,6 +28264,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "18:20:48 -0400. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q140876031_2", .name = "Egyptian Cultural and Educational Bureau (government-agency, US) "
       "- Egyptian Cultural and Educational Bureau - Washington DC - "
       "Egyptian Cultural and",
@@ -28117,6 +28285,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 9 items, ATOM feed, newest "
       "2026-10-18T07:25:11-04:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q140876139", .name = "Oregon Potato Commission (government-agency, US) - Oregon Potato "
       "Commission v1",
@@ -29376,6 +29546,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:49:43 -0400. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q105267358_2", .name = "National Emergency Management Organisation of St. Vincent and "
       "the Grenadines (government-agency, VC) - Home",
     .name_ja = "National Emergency Management Organisation of St. Vincent and the Grenadines (government-agency, VC) - Home",
@@ -29395,6 +29566,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 4 items, ATOM feed, newest "
       "2026-10-18T07:25:18-04:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q120983426", .name = "Saint Vincent and the Grenadines Bureau of Standards "
       "(government-agency, VC) - Bureau of Standards",
@@ -29416,6 +29589,7 @@ static const hp_source HP3B47_WDGOV[] = {
       "18:11:24 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO47_WD_Q120983426_2", .name = "Saint Vincent and the Grenadines Bureau of Standards "
       "(government-agency, VC) - Bureau of Standards",
     .name_ja = "Saint Vincent and the Grenadines Bureau of Standards (government-agency, VC) - Bureau of Standards",
@@ -29435,6 +29609,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .description = "Fetched 2026-10-18: 2 items, ATOM feed, newest "
       "2026-10-18T11:25:18+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO47_WD_Q940077", .name = "National Commission of Telecommunications (government-agency, "
       "VE) - CONATEL",
@@ -31031,6 +31207,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
     .interval = 3600,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",
@@ -31050,7 +31227,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
-    .interval = 3600,
+    .interval = 86400,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",
@@ -31068,7 +31246,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
-    .interval = 3600,
+    .interval = 21600,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",
@@ -31088,6 +31267,7 @@ static const hp_source HP3B47_WDGOV[] = {
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
     .interval = 3600,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",
@@ -31106,7 +31286,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
-    .interval = 3600,
+    .interval = 86400,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",
@@ -31125,7 +31306,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
-    .interval = 3600,
+    .interval = 86400,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",
@@ -31144,7 +31326,8 @@ static const hp_source HP3B47_WDGOV[] = {
     .array_path = "channel.item",
     .date_keys = "pubDate,dc:date",
     .id_keys = "guid,link",
-    .interval = 3600,
+    .interval = 604800,
+    .adaptive_interval = 1,
     .link_keys = "link",
     .timeout_ms = 30000,
     .title_keys = "title",

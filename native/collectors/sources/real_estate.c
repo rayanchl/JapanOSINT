@@ -4,7 +4,7 @@
  * yields 0 rows JS falls back to SEED; we emit 0 (correctness-neutral).
  *
  * For slug in [13 slugs], page 1..5:
- *   GET https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=<slug>&page=<p>
+ *   GET https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=<region>&bs=040&ta=<JIS pref code>&page=<p>
  *   items = html.split(/cassetteitem"/).slice(1); break page if 0; per block:
  *     title = /cassetteitem_content-title[^>]*>([^<]+)</
  *     addr  = /cassetteitem_detail-col1[^>]*>([^<]+)</

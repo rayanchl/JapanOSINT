@@ -19,7 +19,7 @@ static const hp_source T[] = {
     .description = "Rulings on administrative appeals against government decisions: id, 재결청 (adjudicating body, e.g. 국민권익위원회), 처분청 (the agency whose decision was challenged), 사건번호, 사건명 describing the contested disposition, 의결일자, 처분일자 and 행정심판재결례일련번호. The detail service returns 청구취지 and full reasoning. Citizen-vs-agency disputes that never reach a court.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
     .record_type = "legal-record", .tags = "\"kr\",\"legal\",\"batch17\",\"detail-hop\",\"deep-record\"", .lang = "ko",
     .url = "https://www.law.go.kr/DRF/lawSearch.do?OC={key}&target=decc&type=JSON&query=%ED%9A%8C%EC%82%AC",
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",   /* 2026-11-11, owner's decision: OC=test is refused ("register your server IP"); OC is the account id open.law.go.kr issues for a registered IP */
     .array_path = "decc.decc",
     .detail_url = "https://www.law.go.kr/DRF/lawService.do?OC={key}&target=decc&ID={v}&type=JSON", .detail_key = "행정심판재결례일련번호",
     .page_walk = 1,
@@ -31,7 +31,7 @@ static const hp_source T[] = {
     .description = "Korean statutes with both Korean and ENGLISH names: id, 법령ID, 법령일련번호 (MST), 법령명한글, 법령명영문 (e.g. FAIR TRANSACTIONS IN FRANCHISE BUSINESS ACT), 법령구분명, 소관부처명 (competent ministry), 공포번호, 공포일자, 시행일자 and a detail link. Keyless — OC={key} is the documented public demo id and it works.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
     .record_type = "legal-record", .tags = "\"kr\",\"legal\",\"batch17\",\"detail-hop\",\"deep-record\"", .lang = "ko",
     .url = "https://www.law.go.kr/DRF/lawSearch.do?OC={key}&target=elaw&type=JSON&query=fair",
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",   /* 2026-11-11, owner's decision: OC=test is refused ("register your server IP"); OC is the account id open.law.go.kr issues for a registered IP */
     .array_path = "lawsearch.law",
     .detail_url = "https://www.law.go.kr/DRF/lawService.do?OC={key}&target=elaw&MST={v}&type=JSON", .detail_key = "법령일련번호",
     .page_walk = 1,
@@ -43,7 +43,7 @@ static const hp_source T[] = {
     .description = "Binding legal interpretations issued by the Ministry of Government Legislation: id, 안건명 (the question asked), 안건번호, 회신기관명 and code (who answered), 질의기관명 and code (which agency asked), 회신일자 and 법령해석례일련번호. The detail service returns the full 이유 reasoning. Shows which agency was uncertain about which rule.  Second hop: the record behind each list hit is fetched from the row's detail endpoint and merged in under detail.*, so the row returns the record and not just the search result. Records past the per-run detail budget ($JO_HP_DETAIL_MAX) are stamped _detail_pending rather than shipped as though nothing was behind them.",
     .record_type = "legal-record", .tags = "\"kr\",\"legal\",\"batch17\",\"detail-hop\",\"deep-record\"", .lang = "ko",
     .url = "https://www.law.go.kr/DRF/lawSearch.do?OC={key}&target=expc&type=JSON&query=%ED%9A%8C%EC%82%AC",
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",   /* 2026-11-11, owner's decision: OC=test is refused ("register your server IP"); OC is the account id open.law.go.kr issues for a registered IP */
     .array_path = "expc.expc",
     .detail_url = "https://www.law.go.kr/DRF/lawService.do?OC={key}&target=expc&ID={v}&type=JSON", .detail_key = "법령해석례일련번호",
     .page_walk = 1,
@@ -58,42 +58,26 @@ static const hp_source T[] = {
     .array_path = "ordinsearch.law",
     .detail_url = "https://www.law.go.kr/DRF/lawService.do?OC={key}&target=ordin&MST={v}&type=JSON", .detail_key = "자치법규일련번호",
     .page_walk = 1,
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",
     .interval = 43200, .free_tier = 1 },
 
   /* kr-treaties moved here from vsrc17_kr_legal_1.c (a VJSON row has no
    * credential gate). 2026-11-14: law.go.kr answers OC=test with a 215-byte
    * HTTP-200 "사용자 정보 검증에 실패" body — the OC must be a registered user id
    * with the caller's IP registered — so the row stored nothing at rc=0. It is
-   * key-gated now ($KR_LAW_GO_KR_OC) and reports GATED. Identity and array are
+   * key-gated now ($LAW_GO_KR_OC) and reports GATED. Identity and array are
    * unchanged from the VJSON row (default keys, trtysearch.trty). */
   { .id = "kr-treaties",
     .name = "Korea — treaty register search",
     .name_ja = "Korea — treaty register search",
     .collector = "kr_legal", .category = "legal",
-    .description = "Treaties Korea is party to: id, 조약명 (naming the counterparty state), 서명일자, 조약번호, 조약구분코드 (bilateral/multilateral) and 관보게제일자 (official gazette publication date). Bilateral instruments behind Korean trade and investment relationships. Requires a law.go.kr OPEN API user id (OC) in $KR_LAW_GO_KR_OC with the server IP registered.",
+    .description = "Treaties Korea is party to: id, 조약명 (naming the counterparty state), 서명일자, 조약번호, 조약구분코드 (bilateral/multilateral) and 관보게제일자 (official gazette publication date). Bilateral instruments behind Korean trade and investment relationships. Requires a law.go.kr OPEN API user id (OC) in $LAW_GO_KR_OC with the server IP registered.",
     .record_type = "legal-record", .tags = "\"kr\",\"legal\",\"batch17\",\"high-penetrancy\"", .lang = "ko",
     .url = "https://www.law.go.kr/DRF/lawSearch.do?OC={key}&target=trty&type=JSON&query=%ED%86%B5%EC%83%81",
     .array_path = "trtysearch.trty",
     .page_walk = 1,
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",
     .interval = 43200, .free_tier = 1 },
-
-  /* gov-kr-law-search moved here from vsrc_legal_2.c (2026-11-16, SRC-02 other copies):
-   * a VJSON row has no credential gate, and law.go.kr answers OC=test with a 215-byte
-   * HTTP-200 "사용자 정보 검증에 실패" body. Key-gated now ($KR_LAW_GO_KR_OC) and reports
-   * GATED without it. Identity, array and url are the VJSON row's (default keys). */
-  { .id = "gov-kr-law-search",
-    .name = "Korea Law Information — Statute Search",
-    .name_ja = "韓国法令情報 法令検索",
-    .collector = "legal", .category = "parliament",
-    .description = "Korean national statute search API returning law names, ministries and effective dates.",
-    .record_type = "legal-record", .tags = "\"korea\",\"legislation\",\"statute\",\"asia\"", .lang = "ko",
-    .url = "https://www.law.go.kr/DRF/lawSearch.do?OC={key}&target=law&type=JSON&display=20",
-    .array_path = "lawsearch.law",
-    .page_walk = 1,
-    .key_env = "KR_LAW_GO_KR_OC",
-    .interval = 86400, .free_tier = 1 },
 
 };
 HP_REGISTER_TABLE(T)

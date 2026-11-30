@@ -394,3 +394,53 @@ Opt-in because it doubles the request count for pivot rows. Run it at least once
 per batch, and treat `FILTER_IGNORED` as fatal — the row must be dropped or
 re-pointed at a parameter the upstream actually honours.
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 3038c5030,5032) -->
+**`SIZE_CAPPED`** (hit `--file-limit`; also unmeasured, and raising `--timeout`
+cannot move it — the two kill lines want opposite knobs, see rule 1's note on
+the 2026-11-12 SLOW re-read), `NEEDS_ENTITY`, `SINK_MISMATCH`.
+
+<!-- main hunk (diff 3069a5064,5101) -->
+**SCHEDULED ROWS HAVE THE SAME CHECK NOW: `tools/audit_scheduled_filter.py`**
+(2026-11-16, `docs/scheduled-filter-2026-11-16.tsv`). `--check-filter` only
+asks rows with an entity token; a filter VALUE frozen into a scheduled URL was
+checked by nothing, which is how eleven d-portal rows stored one global slice
+under eleven country names. The tool groups scheduled rows whose URLs differ in
+ONE query parameter (family of 3+), and asks one member for its real value, a
+sibling's and an impossible one. 2,224 families; 407 measured in ~1,460
+requests: **393 honoured, 8 ignored (38 rows), 78 unmeasured.** It does not
+cover path-slug families, bespoke collectors, VRSS/VCSV or POST rows, and says
+so as rows (`NOT_RUN`), not as silence. Three shapes it found:
+
+* **A REDIRECT THAT DROPS THE QUERY STRING.** `www.data.go.jp` 301s to
+  `data.e-gov.go.jp` with a `Location` that carries the path and nothing after
+  it. Fourteen `eas-datagojp-topic-*` rows therefore each stored the same first
+  10 of 18,829 datasets under their own topic (200 / 66,140 bytes / 10 records
+  for `AED`, `バス` and an impossible word). Asked of the target host they read
+  967 to 2,000 each. **And a note in the tree had blamed the API**:
+  `JPOD_DATAGOJP_INDEX`'s description said `package_search` "ignores rows,
+  start and every filter alike", and the per-organisation and free-text forms
+  were "rejected outright" on that reading. The API was fine; the hop ate the
+  parameters. That row is removed — through the redirect it was the read
+  `JP25_JPNATGOV_EGOV_CKAN_LIST` already makes, hidden from `dup-endpoint` by
+  the host name. **When every parameter is ignored, look at the redirect chain
+  before concluding anything about the endpoint.**
+* **The `&amp;` population again, in a batch the October pass predates.** Six
+  municipal feed families sent a literal `&amp;type=` / `&amp;dirId=`, so every
+  value drew the default feed. Eight rows are decoded (each its own feed, 1 to
+  123 records, engine-measured); twelve are removed because their decoded URL
+  is ALREADY registered by batch 43 — batch 57 had re-found the same feeds and
+  the `&amp;` was the only thing keeping `dup-endpoint` from saying so.
+* Three ArchDaily "editions" redirect to one global feed; two removed.
+
+Two things the tool cost. Its first impossible value, `zzqq9`, returned 100
+records on about twenty CKAN searches (the search splits at the digit), so an
+ambiguous result is retried once with a letters-only value. And "same count,
+bytes within 1%" flagged 16 pairs of FULL pages holding different records as
+identical; the verdict needs matching record hashes now. Both are fixtures.
+

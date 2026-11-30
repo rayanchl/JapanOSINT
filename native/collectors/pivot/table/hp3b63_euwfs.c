@@ -94,21 +94,22 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=50: page 0 50 features / 8.4 MB / 10 s, page 1 50 features / 23.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_6715C5F57C", .name = "service.pdok.nl — Buurten [wijkenbuurten:buurten]",
     .name_ja = "service.pdok.nl — Buurten [wijkenbuurten:buurten]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://service.pdok.nl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"nl\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://service.pdok.nl/cbs/wijkenbuurten/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=wijkenbuurten%3Abuurten&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://service.pdok.nl/cbs/wijkenbuurten/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=wijkenbuurten%3Abuurten&outputFormat=application%2Fjson&count=50&startIndex=0",
+    .page_size = 50,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'wijkenbuurten:buurten' ('Buurten') from "
       "the Netherlands national/regional geoportal service.pdok.nl. "
@@ -187,6 +188,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
       "Each feature carries its geometry and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 396 of 396 features in one page, properties.KN distinct on all 396 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_7DD66E5ECB", .name = "www.wfs.nrw.de — DVG1 Kreisangehörige Kommunen und kreisfreie "
       "Städte [dvg:nw_dvg1_gem]",
     .name_ja = "www.wfs.nrw.de — DVG1 Kreisangehörige Kommunen und kreisfreie Städte [dvg:nw_dvg1_gem]",
@@ -194,12 +196,12 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_gem&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_gem&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg1_gem' ('DVG1 Kreisangehörige "
       "Kommunen und kreisfreie Städte') from the Germany "
       "national/regional geoportal www.wfs.nrw.de. GetFeature as "
@@ -234,21 +236,22 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=50: page 0 50 features / 10.6 MB / 12 s, page 1 50 features / 21.7 MB, ids disjoint. */
   { .id = "JO63_EUWFS_C8F18034F3", .name = "service.pdok.nl — Wijken [wijkenbuurten:wijken]",
     .name_ja = "service.pdok.nl — Wijken [wijkenbuurten:wijken]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://service.pdok.nl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"nl\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://service.pdok.nl/cbs/wijkenbuurten/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=wijkenbuurten%3Awijken&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://service.pdok.nl/cbs/wijkenbuurten/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=wijkenbuurten%3Awijken&outputFormat=application%2Fjson&count=50&startIndex=0",
+    .page_size = 50,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'wijkenbuurten:wijken' ('Wijken') from the "
       "Netherlands national/regional geoportal service.pdok.nl. "
@@ -302,6 +305,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 53 of 53 features in one page, properties.KN distinct on all 53 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_3C5BFE23A5", .name = "www.wfs.nrw.de — DVG1 Kreise und kreisfreie Städte "
       "[dvg:nw_dvg1_krs]",
     .name_ja = "www.wfs.nrw.de — DVG1 Kreise und kreisfreie Städte [dvg:nw_dvg1_krs]",
@@ -309,12 +313,12 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_krs&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_krs&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg1_krs' ('DVG1 Kreise und "
       "kreisfreie Städte') from the Germany national/regional geoportal "
       "www.wfs.nrw.de. GetFeature as GeoJSON, the layer's numberMatched "
@@ -324,21 +328,22 @@ static const hp_source HP3B63_EUWFS[] = {
       "key, so this row reads one page (count=1000) and discloses the "
       "remainder rather than paging." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=50: page 0 50 features / 10.6 MB / 12 s, page 1 50 features / 24.9 MB, ids disjoint. */
   { .id = "JO63_EUWFS_5B33FF8EDC", .name = "service.pdok.nl — Gemeenten [wijkenbuurten:gemeenten]",
     .name_ja = "service.pdok.nl — Gemeenten [wijkenbuurten:gemeenten]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://service.pdok.nl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"nl\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://service.pdok.nl/cbs/wijkenbuurten/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=wijkenbuurten%3Agemeenten&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://service.pdok.nl/cbs/wijkenbuurten/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=wijkenbuurten%3Agemeenten&outputFormat=application%2Fjson&count=50&startIndex=0",
+    .page_size = 50,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'wijkenbuurten:gemeenten' ('Gemeenten') "
       "from the Netherlands national/regional geoportal "
@@ -393,18 +398,19 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 5 of 5 features in one page, properties.KN distinct on all 5 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_EFC8D39E5A", .name = "www.wfs.nrw.de — DVG1 Regierungsbezirke [dvg:nw_dvg1_rbz]",
     .name_ja = "www.wfs.nrw.de — DVG1 Regierungsbezirke [dvg:nw_dvg1_rbz]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://www.wfs.nrw.de",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_rbz&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_rbz&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg1_rbz' ('DVG1 "
       "Regierungsbezirke') from the Germany national/regional geoportal "
       "www.wfs.nrw.de. GetFeature as GeoJSON, the layer's numberMatched "
@@ -457,18 +463,19 @@ static const hp_source HP3B63_EUWFS[] = {
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
       "Each feature carries its geometry and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 1 of 1 features in one page, properties.KN distinct on all 1 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_9B4B346B9B", .name = "www.wfs.nrw.de — DVG1 Landesgrenze NRW [dvg:nw_dvg1_bld]",
     .name_ja = "www.wfs.nrw.de — DVG1 Landesgrenze NRW [dvg:nw_dvg1_bld]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://www.wfs.nrw.de",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_bld&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg1_bld&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg1_bld' ('DVG1 Landesgrenze NRW') "
       "from the Germany national/regional geoportal www.wfs.nrw.de. "
       "GetFeature as GeoJSON, the layer's numberMatched was 1 on "
@@ -547,6 +554,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 396 of 396 features in one page, properties.KN distinct on all 396 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_67E8378D0C", .name = "www.wfs.nrw.de — DVG2 Kreisangehörige Kommunen und kreisfreie "
       "Städte [dvg:nw_dvg2_gem]",
     .name_ja = "www.wfs.nrw.de — DVG2 Kreisangehörige Kommunen und kreisfreie Städte [dvg:nw_dvg2_gem]",
@@ -554,12 +562,12 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_gem&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_gem&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg2_gem' ('DVG2 Kreisangehörige "
       "Kommunen und kreisfreie Städte') from the Germany "
       "national/regional geoportal www.wfs.nrw.de. GetFeature as "
@@ -640,6 +648,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 53 of 53 features in one page, properties.KN distinct on all 53 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_F1314ABEBA", .name = "www.wfs.nrw.de — DVG2 Kreise und kreisfreie Städte "
       "[dvg:nw_dvg2_krs]",
     .name_ja = "www.wfs.nrw.de — DVG2 Kreise und kreisfreie Städte [dvg:nw_dvg2_krs]",
@@ -647,12 +656,12 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_krs&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_krs&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg2_krs' ('DVG2 Kreise und "
       "kreisfreie Städte') from the Germany national/regional geoportal "
       "www.wfs.nrw.de. GetFeature as GeoJSON, the layer's numberMatched "
@@ -711,18 +720,19 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 5 of 5 features in one page, properties.KN distinct on all 5 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_6A4296C9F7", .name = "www.wfs.nrw.de — DVG2 Regierungsbezirke [dvg:nw_dvg2_rbz]",
     .name_ja = "www.wfs.nrw.de — DVG2 Regierungsbezirke [dvg:nw_dvg2_rbz]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://www.wfs.nrw.de",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_rbz&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_rbz&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg2_rbz' ('DVG2 "
       "Regierungsbezirke') from the Germany national/regional geoportal "
       "www.wfs.nrw.de. GetFeature as GeoJSON, the layer's numberMatched "
@@ -874,18 +884,19 @@ static const hp_source HP3B63_EUWFS[] = {
       "GetCapabilities. Each feature carries its geometry and "
       "attributes." },
 
+  /* 2026-11-16: the OGC proxy answers 400 InvalidParameterValue to outputFormat=application/json; GetCapabilities lists 'application/json; subtype=geojson' for this type. Measured with it: 1 of 1 features in one page, properties.KN distinct on all 1 (a feature carries no top-level id here, so id_keys=id matched nothing). */
   { .id = "JO63_EUWFS_67C00F89DB", .name = "www.wfs.nrw.de — DVG2 Landesgrenze NRW [dvg:nw_dvg2_bld]",
     .name_ja = "www.wfs.nrw.de — DVG2 Landesgrenze NRW [dvg:nw_dvg2_bld]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://www.wfs.nrw.de",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"de\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_bld&outputFormat=application%2Fjson&count=1000",
+    .url = "https://www.wfs.nrw.de/geobasis/wfs_nw_dvg?service=WFS&version=2.0.0&request=GetFeature&typenames=dvg%3Anw_dvg2_bld&outputFormat=application%2Fjson%3B%20subtype%3Dgeojson&count=1000",
+    .id_keys = "properties.KN",
+    .title_keys = "properties.GN,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'dvg:nw_dvg2_bld' ('DVG2 Landesgrenze NRW') "
       "from the Germany national/regional geoportal www.wfs.nrw.de. "
       "GetFeature as GeoJSON, the layer's numberMatched was 1 on "
@@ -1165,6 +1176,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 11.9 MB / 14 s, page 1 100 features / 16.1 MB, ids disjoint. */
   { .id = "JO63_EUWFS_BFBE690BCC", .name = "service.pdok.nl — gemeente_niet_gegeneraliseerd "
       "[gebiedsindelingen:gemeente_niet_gegeneraliseerd]",
     .name_ja = "service.pdok.nl — gemeente_niet_gegeneraliseerd [gebiedsindelingen:gemeente_niet_gegeneraliseerd]",
@@ -1172,15 +1184,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"nl\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://service.pdok.nl/cbs/gebiedsindelingen/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=gebiedsindelingen%3Agemeente_niet_gegeneraliseerd&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://service.pdok.nl/cbs/gebiedsindelingen/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typenames=gebiedsindelingen%3Agemeente_niet_gegeneraliseerd&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'gebiedsindelingen:gemeente_niet_gegeneraliseerd' "
@@ -1433,27 +1445,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 100 members / 0.2 MB / 2 s, ms:SYS_UUID+ms:SYS_VERSIO distinct on all of them; the layer's numberMatched is 100, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_343FA08C37", .name = "mapy.geoportal.gov.pl — W12_Przystan_morska "
       "[ms:W12_Przystan_morska]",
     .name_ja = "mapy.geoportal.gov.pl — W12_Przystan_morska [ms:W12_Przystan_morska]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW12_Przystan_morska&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW12_Przystan_morska&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID+ms:SYS_VERSIO",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W12_Przystan_morska' "
       "('W12_Przystan_morska') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 100 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_229F1AA7D9", .name = "service.pdok.nl — jeugdregio_gegeneraliseerd "
       "[gebiedsindelingen:jeugdregio_gegeneraliseerd]",
@@ -1526,26 +1542,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 40 members / 0.3 MB / 3 s, ms:PORT_ID distinct on all of them; the layer's numberMatched is 40, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_698D772761", .name = "mapy.geoportal.gov.pl — W11_Port_morski [ms:W11_Port_morski]",
     .name_ja = "mapy.geoportal.gov.pl — W11_Port_morski [ms:W11_Port_morski]",
     .category = "geospatial", .collector = "eu_gis_transport", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW11_Port_morski&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW11_Port_morski&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:PORT_ID",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:PORT_ID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
-    .description = "WFS 2.0 feature type 'ms:W11_Port_morski' ('W11_Port_morski') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 40 on 2026-11-14. Enumerated from the server's "
-      "own GetCapabilities. Each feature carries its geometry and "
-      "attributes. NOTE: GeoServer refuses startIndex without a primary "
-      "key, so this row reads one page (count=1000) and discloses the "
-      "remainder rather than paging." },
+    .description = "WFS 2.0 feature type 'ms:W11_Port_morski' ('W11_Port_morski') from"
+      " the Poland national/regional geoportal mapy.geoportal.gov.pl. "
+      "GetFeature as GML 3.2, the layer's numberMatched was 40 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_FDC5B2E08A", .name = "geo.stat.fi — AVI-alueet 2013 (1:1 000 000) "
       "[tilastointialueet:avi1000k_2013]",
@@ -1665,25 +1685,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 10 members / 0.1 MB / 2 s, ms:SYS_UUID+ms:SYS_VERSIO distinct on all of them; the layer's numberMatched is 10, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_1F93962241", .name = "mapy.geoportal.gov.pl — W10_Reda [ms:W10_Reda]",
     .name_ja = "mapy.geoportal.gov.pl — W10_Reda [ms:W10_Reda]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW10_Reda&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW10_Reda&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID+ms:SYS_VERSIO",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W10_Reda' ('W10_Reda') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 10 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 10 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_21E2DBCA0F", .name = "geo.stat.fi — AVI-alueet 2013 (1:4 500 000) "
       "[tilastointialueet:avi4500k_2013]",
@@ -1831,27 +1856,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "GetCapabilities. Each feature carries its geometry and "
       "attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 151 members / 0.7 MB / 4 s, ms:SYS_UUID distinct on all of them; the layer's numberMatched is 151, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_5C2B40858A", .name = "mapy.geoportal.gov.pl — W09_Pas_techniczny "
       "[ms:W09_Pas_techniczny]",
     .name_ja = "mapy.geoportal.gov.pl — W09_Pas_techniczny [ms:W09_Pas_techniczny]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW09_Pas_techniczny&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW09_Pas_techniczny&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W09_Pas_techniczny' "
-      "('W09_Pas_techniczny') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
-      "layer's numberMatched was 151 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "('W09_Pas_techniczny') from the Poland national/regional geoportal"
+      " mapy.geoportal.gov.pl. GetFeature as GML 3.2, the layer's "
+      "numberMatched was 151 on 2026-11-14. Enumerated from the server's "
+      "own GetCapabilities. Each feature carries its geometry and "
+      "attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_D1358AD78D", .name = "si.icnf.pt — Reserva da Biosfera do POEM [POEM:biosfera_poem]",
     .name_ja = "si.icnf.pt — Reserva da Biosfera do POEM [POEM:biosfera_poem]",
@@ -1971,26 +2000,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 65 members / 0.5 MB / 4 s, ms:SYS_UUID distinct on all of them; the layer's numberMatched is 65, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_CF56D32F41", .name = "mapy.geoportal.gov.pl — W08_Pas_ochronny [ms:W08_Pas_ochronny]",
     .name_ja = "mapy.geoportal.gov.pl — W08_Pas_ochronny [ms:W08_Pas_ochronny]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW08_Pas_ochronny&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW08_Pas_ochronny&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W08_Pas_ochronny' ('W08_Pas_ochronny') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 65 on 2026-11-14. Enumerated from the server's "
-      "own GetCapabilities. Each feature carries its geometry and "
-      "attributes. NOTE: GeoServer refuses startIndex without a primary "
-      "key, so this row reads one page (count=1000) and discloses the "
-      "remainder rather than paging." },
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 65 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_4F7E046089", .name = "geo.stat.fi — AVI-alueet 2014 (1:4 500 000) "
       "[tilastointialueet:avi4500k_2014]",
@@ -2141,27 +2174,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 456 members / 2.5 MB / 5 s, ms:FID distinct on all of them; the layer's numberMatched is 456, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_62EE37558C", .name = "mapy.geoportal.gov.pl — W07_Pas_nadbrzezny "
       "[ms:W07_Pas_nadbrzezny]",
     .name_ja = "mapy.geoportal.gov.pl — W07_Pas_nadbrzezny [ms:W07_Pas_nadbrzezny]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW07_Pas_nadbrzezny&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW07_Pas_nadbrzezny&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:FID",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:FID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W07_Pas_nadbrzezny' "
-      "('W07_Pas_nadbrzezny') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
-      "layer's numberMatched was 456 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "('W07_Pas_nadbrzezny') from the Poland national/regional geoportal"
+      " mapy.geoportal.gov.pl. GetFeature as GML 3.2, the layer's "
+      "numberMatched was 456 on 2026-11-14. Enumerated from the server's "
+      "own GetCapabilities. Each feature carries its geometry and "
+      "attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_B04E2A03FC", .name = "service.pdok.nl — landbouwgroep_gegeneraliseerd "
       "[gebiedsindelingen:landbouwgroep_gegeneraliseerd]",
@@ -2283,27 +2320,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 649 members / 2.1 MB / 5 s, ms:SYS_UUID distinct on all of them; the layer's numberMatched is 649, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_70EB33A814", .name = "mapy.geoportal.gov.pl — W06_Morskie_linie_brzegowe "
       "[ms:W06_Morskie_linie_brzegowe]",
     .name_ja = "mapy.geoportal.gov.pl — W06_Morskie_linie_brzegowe [ms:W06_Morskie_linie_brzegowe]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW06_Morskie_linie_brzegowe&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW06_Morskie_linie_brzegowe&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W06_Morskie_linie_brzegowe' "
       "('W06_Morskie_linie_brzegowe') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 649 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_40FB90919E", .name = "geo.stat.fi — AVI-alueet 2015 (1:4 500 000) "
       "[tilastointialueet:avi4500k_2015]",
@@ -2400,27 +2441,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 1 members / 0.1 MB / 3 s, ms:SYS_UUID distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_B1A014A31E", .name = "mapy.geoportal.gov.pl — W05_Strefa_przylegla "
       "[ms:W05_Strefa_przylegla]",
     .name_ja = "mapy.geoportal.gov.pl — W05_Strefa_przylegla [ms:W05_Strefa_przylegla]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW05_Strefa_przylegla&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW05_Strefa_przylegla&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W05_Strefa_przylegla' "
       "('W05_Strefa_przylegla') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 1 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_220CCB3ACD", .name = "data.geopf.fr — ADMINEXPRESS COG 2020 Chef-lieu entité rattachée "
       "[ADMINEXPRESS-COG.2020:chef_lieu_entite_rattachee]",
@@ -2540,27 +2585,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "key, so this row reads one page (count=1000) and discloses the "
       "remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=250: page 0 1 members / 0.0 MB / 2 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_250C9A5151", .name = "mapy.geoportal.gov.pl — W04_Wylaczna_strefa_ekonomiczna "
       "[ms:W04_Wylaczna_strefa_ekonomiczna]",
     .name_ja = "mapy.geoportal.gov.pl — W04_Wylaczna_strefa_ekonomiczna [ms:W04_Wylaczna_strefa_ekonomiczna]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW04_Wylaczna_strefa_ekonomiczna&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW04_Wylaczna_strefa_ekonomiczna&count=250&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 250,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W04_Wylaczna_strefa_ekonomiczna' "
       "('W04_Wylaczna_strefa_ekonomiczna') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 1 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "GML 3.2, the layer's numberMatched was 1 on 2026-11-14. Enumerated"
+      " from the server's own GetCapabilities. Each feature carries its "
+      "geometry and attributes. Paged by startIndex at a per-layer count "
+      "(row rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_D594BA8909", .name = "service.pdok.nl — Wegvakken [nwbwegen:wegvakken]",
     .name_ja = "service.pdok.nl — Wegvakken [nwbwegen:wegvakken]",
@@ -2681,27 +2730,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "own GetCapabilities. Each feature carries its geometry and "
       "attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 1 members / 1.2 MB / 5 s, ms:FID distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_790F2F46AD", .name = "mapy.geoportal.gov.pl — W03_Morskie_wody_wewnetrzne "
       "[ms:W03_Morskie_wody_wewnetrzne]",
     .name_ja = "mapy.geoportal.gov.pl — W03_Morskie_wody_wewnetrzne [ms:W03_Morskie_wody_wewnetrzne]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW03_Morskie_wody_wewnetrzne&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW03_Morskie_wody_wewnetrzne&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:FID",
+    .title_keys = "ms:SHORT_NAME,ms:FID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W03_Morskie_wody_wewnetrzne' "
-      "('W03_Morskie_wody_wewnetrzne') from the Poland "
-      "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 1 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "('W03_Morskie_wody_wewnetrzne') from the Poland national/regional "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
+      "layer's numberMatched was 1 on 2026-11-14. Enumerated from the "
+      "server's own GetCapabilities. Each feature carries its geometry "
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_E544A7D105", .name = "geoservizi.regione.liguria.it — (Pi 3) AREE A PERICOLOSITA' "
       "MOLTO ELEVATA [M2423:L9146]",
@@ -2870,27 +2923,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=250: page 0 1 members / 0.0 MB / 4 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_9B96A10A99", .name = "mapy.geoportal.gov.pl — W02_Morze_terytorialne_RP "
       "[ms:W02_Morze_terytorialne_RP]",
     .name_ja = "mapy.geoportal.gov.pl — W02_Morze_terytorialne_RP [ms:W02_Morze_terytorialne_RP]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW02_Morze_terytorialne_RP&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW02_Morze_terytorialne_RP&count=250&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 250,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:W02_Morze_terytorialne_RP' "
       "('W02_Morze_terytorialne_RP') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 1 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_ABB7D49D16", .name = "geoservizi.regione.liguria.it — (Pi 3*) AREE 'EE' PAI E "
       "'STORICAMENTE INONDATE' NON INDAGATE [M2423:L9150]",
@@ -2987,6 +3044,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
       "Each feature carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=1000: page 0 1 members / 0.0 MB / 2 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_D667609820", .name = "mapy.geoportal.gov.pl — "
       "W01_Linia_podstawowa_morza_terytorialnego "
       "[ms:W01_Linia_podstawowa_morza_terytorialnego]",
@@ -2994,23 +3052,27 @@ static const hp_source HP3B63_EUWFS[] = {
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW01_Linia_podstawowa_morza_terytorialnego&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AW01_Linia_podstawowa_morza_terytorialnego&count=1000&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 1000,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ms:W01_Linia_podstawowa_morza_terytorialnego' "
       "('W01_Linia_podstawowa_morza_terytorialnego') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 1 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "GML 3.2, the layer's numberMatched was 1 on 2026-11-14. Enumerated"
+      " from the server's own GetCapabilities. Each feature carries its "
+      "geometry and attributes. Paged by startIndex at a per-layer count "
+      "(row rewritten 2026-11-23; stored through the engine that day)." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 4.4 MB / 3 s, page 1 10 features / 4.5 MB, ids disjoint; numberMatched 332 needs 34 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_D9004C66B6", .name = "data.geopf.fr — ADMINEXPRESS COG 2021 Arrondissement "
       "[ADMINEXPRESS-COG.2021:arrondissement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2021 Arrondissement [ADMINEXPRESS-COG.2021:arrondissement]",
@@ -3018,15 +3080,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Aarrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Aarrondissement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 37,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2021:arrondissement' "
       "('ADMINEXPRESS COG 2021 Arrondissement') from the France "
@@ -3158,28 +3221,33 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=5: page 0 5 members / 7.2 MB / 14 s, ms:MIASTO distinct on all of them; startIndex=5 answers 3 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_CA68BDAE64", .name = "mapy.geoportal.gov.pl — U11_Urzad_zeglugi_srodladowej "
       "[ms:U11_Urzad_zeglugi_srodladowej]",
     .name_ja = "mapy.geoportal.gov.pl — U11_Urzad_zeglugi_srodladowej [ms:U11_Urzad_zeglugi_srodladowej]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU11_Urzad_zeglugi_srodladowej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU11_Urzad_zeglugi_srodladowej&count=5&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:MIASTO",
+    .title_keys = "ms:MIASTO",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 5,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U11_Urzad_zeglugi_srodladowej' "
       "('U11_Urzad_zeglugi_srodladowej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 8 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "GML 3.2, the layer's numberMatched was 8 on 2026-11-14. Enumerated"
+      " from the server's own GetCapabilities. Each feature carries its "
+      "geometry and attributes. Paged by startIndex at a per-layer count "
+      "(row rewritten 2026-11-23; stored through the engine that day)." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=250: page 0 250 features / 26.7 MB / 7 s, page 1 250 features / 27.4 MB, ids disjoint. */
   { .id = "JO63_EUWFS_054A01334D", .name = "data.geopf.fr — ADMINEXPRESS COG 2021 Canton "
       "[ADMINEXPRESS-COG.2021:canton]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2021 Canton [ADMINEXPRESS-COG.2021:canton]",
@@ -3187,15 +3255,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Acanton&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Acanton&outputFormat=application%2Fjson&count=250&startIndex=0",
+    .page_size = 250,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2021:canton' "
       "('ADMINEXPRESS COG 2021 Canton') from the France "
@@ -3275,26 +3343,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 4 members / 1.2 MB / 5 s, ms:SYS_UUID+ms:SYS_VERSIO distinct on all of them; the layer's numberMatched is 4, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_C7DE9F843D", .name = "mapy.geoportal.gov.pl — U10_Urzad_morski [ms:U10_Urzad_morski]",
     .name_ja = "mapy.geoportal.gov.pl — U10_Urzad_morski [ms:U10_Urzad_morski]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU10_Urzad_morski&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU10_Urzad_morski&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:SYS_UUID+ms:SYS_VERSIO",
+    .title_keys = "ms:FULL_NAME,ms:SHORT_NAME,ms:SYS_UUID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U10_Urzad_morski' ('U10_Urzad_morski') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 4 on 2026-11-14. Enumerated from the server's "
-      "own GetCapabilities. Each feature carries its geometry and "
-      "attributes. NOTE: GeoServer refuses startIndex without a primary "
-      "key, so this row reads one page (count=1000) and discloses the "
-      "remainder rather than paging." },
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 4 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_B85F24D9B1", .name = "data.geopf.fr — ADMINEXPRESS COG 2021 Chef-lieu Arrondissement "
       "municipal "
@@ -3492,6 +3564,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=5: page 0 5 members / 8.2 MB / 13 s, ms:RZGW_KOD distinct on all of them; startIndex=5 answers 5 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_FF07360A2F", .name = "mapy.geoportal.gov.pl — "
       "U09_Regionalny_zarzad_gospodarki_wodnej_PGWWP "
       "[ms:U09_Regionalny_zarzad_gospodarki_wodnej_PGWWP]",
@@ -3499,23 +3572,26 @@ static const hp_source HP3B63_EUWFS[] = {
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU09_Regionalny_zarzad_gospodarki_wodnej_PGWWP&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU09_Regionalny_zarzad_gospodarki_wodnej_PGWWP&count=5&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:RZGW_KOD",
+    .title_keys = "ms:RZGW,ms:RZGW_KOD",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 5,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ms:U09_Regionalny_zarzad_gospodarki_wodnej_PGWWP' "
-      "('U09_Regionalny_zarzad_gospodarki_wodnej_PGWWP') from the "
-      "Poland national/regional geoportal mapy.geoportal.gov.pl. "
-      "GetFeature as GeoJSON, the layer's numberMatched was 11 on "
-      "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "('U09_Regionalny_zarzad_gospodarki_wodnej_PGWWP') from the Poland "
+      "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
+      "GML 3.2, the layer's numberMatched was 11 on 2026-11-14. "
+      "Enumerated from the server's own GetCapabilities. Each feature "
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_77E829564D", .name = "data.geopf.fr — ADMINEXPRESS COG 2021 Chef-lieu commune "
       "[ADMINEXPRESS-COG.2021:chef_lieu_commune]",
@@ -3828,27 +3904,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 25 members / 11.1 MB / 16 s, ms:ZZ_MIASTO distinct on all of them; startIndex=25 answers 25 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_C0FD068714", .name = "mapy.geoportal.gov.pl — U08_Zarzad_zlewni_PGWWP "
       "[ms:U08_Zarzad_zlewni_PGWWP]",
     .name_ja = "mapy.geoportal.gov.pl — U08_Zarzad_zlewni_PGWWP [ms:U08_Zarzad_zlewni_PGWWP]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU08_Zarzad_zlewni_PGWWP&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU08_Zarzad_zlewni_PGWWP&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:ZZ_MIASTO",
+    .title_keys = "ms:RZGW,ms:ZZ_MIASTO",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U08_Zarzad_zlewni_PGWWP' "
       "('U08_Zarzad_zlewni_PGWWP') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 50 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_07FF5B4B29", .name = "geoservizi.regione.liguria.it — (ZLS) Retroporto di La Spezia - "
       "Comune Santo Stefano di Magra [M2744:L10845]",
@@ -3945,6 +4025,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 9.7 MB / 4 s, page 1 10 features / 7.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_109F90EC58", .name = "data.geopf.fr — ADMINEXPRESS COG 2021 Département "
       "[ADMINEXPRESS-COG.2021:departement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2021 Département [ADMINEXPRESS-COG.2021:departement]",
@@ -3952,15 +4033,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Adepartement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Adepartement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2021:departement' "
       "('ADMINEXPRESS COG 2021 Département') from the France "
@@ -4039,6 +4120,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 16.2 MB / 5 s, page 1 100 features / 15.6 MB, ids disjoint. */
   { .id = "JO63_EUWFS_98E2EF97A3", .name = "data.geopf.fr — ADMINEXPRESS COG 2021 EPCI "
       "[ADMINEXPRESS-COG.2021:epci]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2021 EPCI [ADMINEXPRESS-COG.2021:epci]",
@@ -4046,15 +4128,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Aepci&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2021%3Aepci&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2021:epci' ('ADMINEXPRESS "
       "COG 2021 EPCI') from the France national/regional geoportal "
@@ -4109,6 +4191,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.4 MB / 11 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 7 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_5546525826", .name = "mapy.geoportal.gov.pl — "
       "U07_Regionalna_dyrekcja_lasow_panstwowych "
       "[ms:U07_Regionalna_dyrekcja_lasow_panstwowych]",
@@ -4116,22 +4199,26 @@ static const hp_source HP3B63_EUWFS[] = {
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU07_Regionalna_dyrekcja_lasow_panstwowych&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU07_Regionalna_dyrekcja_lasow_panstwowych&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ms:U07_Regionalna_dyrekcja_lasow_panstwowych' "
       "('U07_Regionalna_dyrekcja_lasow_panstwowych') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 17 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 17 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_43569FC90A", .name = "service.pdok.nl — toeristengebied_gegeneraliseerd "
       "[gebiedsindelingen:toeristengebied_gegeneraliseerd]",
@@ -4275,6 +4362,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 4.4 MB / 4 s, page 1 10 features / 4.5 MB, ids disjoint; numberMatched 332 needs 34 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_2C2010CF59", .name = "data.geopf.fr — ADMINEXPRESS COG 2022 Arrondissement "
       "[ADMINEXPRESS-COG.2022:arrondissement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2022 Arrondissement [ADMINEXPRESS-COG.2022:arrondissement]",
@@ -4282,15 +4370,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Aarrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Aarrondissement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 37,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2022:arrondissement' "
       "('ADMINEXPRESS COG 2022 Arrondissement') from the France "
@@ -4512,6 +4601,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=250: page 0 250 features / 26.7 MB / 6 s, page 1 250 features / 27.5 MB, ids disjoint. */
   { .id = "JO63_EUWFS_260906F832", .name = "data.geopf.fr — ADMINEXPRESS COG 2022 Canton "
       "[ADMINEXPRESS-COG.2022:canton]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2022 Canton [ADMINEXPRESS-COG.2022:canton]",
@@ -4519,15 +4609,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Acanton&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Acanton&outputFormat=application%2Fjson&count=250&startIndex=0",
+    .page_size = 250,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2022:canton' "
       "('ADMINEXPRESS COG 2022 Canton') from the France "
@@ -4635,26 +4725,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 100 members / 11.9 MB / 16 s, ms:IIP_IDENTY distinct on all of them; startIndex=100 answers 100 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_22502A329D", .name = "mapy.geoportal.gov.pl — U06_Nadlesnictwo [ms:U06_Nadlesnictwo]",
     .name_ja = "mapy.geoportal.gov.pl — U06_Nadlesnictwo [ms:U06_Nadlesnictwo]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU06_Nadlesnictwo&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU06_Nadlesnictwo&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U06_Nadlesnictwo' ('U06_Nadlesnictwo') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 429 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 429 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_CA985B9EB1", .name = "geoservizi.regione.liguria.it — 0 - 2 [ADSL] [M2704:L10610]",
     .name_ja = "geoservizi.regione.liguria.it — 0 - 2 [ADSL] [M2704:L10610]",
@@ -4846,27 +4940,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.4 MB / 15 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 6 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_22DA9A8B16", .name = "mapy.geoportal.gov.pl — U05_Izba_administracji_skarbowej "
       "[ms:U05_Izba_administracji_skarbowej]",
     .name_ja = "mapy.geoportal.gov.pl — U05_Izba_administracji_skarbowej [ms:U05_Izba_administracji_skarbowej]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU05_Izba_administracji_skarbowej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU05_Izba_administracji_skarbowej&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U05_Izba_administracji_skarbowej' "
       "('U05_Izba_administracji_skarbowej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 16 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 16 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_49CE284340", .name = "geo.stat.fi — AVI-alueet 2025 (1:1 000 000) "
       "[tilastointialueet:avi1000k_2025]",
@@ -4892,6 +4991,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 11.5 MB / 4 s, page 1 10 features / 6.2 MB, ids disjoint. */
   { .id = "JO63_EUWFS_B59F35B313", .name = "data.geopf.fr — ADMINEXPRESS COG 2022 Collectivité territoriale "
       "[ADMINEXPRESS-COG.2022:collectivite_territoriale]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2022 Collectivité territoriale [ADMINEXPRESS-COG.2022:collectivite_territoriale]",
@@ -4899,15 +4999,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ADMINEXPRESS-COG.2022:collectivite_territoriale' ('ADMINEXPRESS "
@@ -5130,27 +5230,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "without a primary key, so this row reads one page (count=1000) "
       "and discloses the remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.3 MB / 15 s, ms:REGON distinct on all of them; startIndex=10 answers 6 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_4566704F06", .name = "mapy.geoportal.gov.pl — U04_Urzad_celno-skarbowy "
       "[ms:U04_Urzad_celno-skarbowy]",
     .name_ja = "mapy.geoportal.gov.pl — U04_Urzad_celno-skarbowy [ms:U04_Urzad_celno-skarbowy]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU04_Urzad_celno-skarbowy&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU04_Urzad_celno-skarbowy&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:REGON",
+    .title_keys = "ms:NAZWA,ms:REGON",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U04_Urzad_celno-skarbowy' "
       "('U04_Urzad_celno-skarbowy') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 16 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_B1C251CB8B", .name = "data.geopf.fr — ADMINEXPRESS COG 2022 Commune associée ou "
       "déléguée [ADMINEXPRESS-COG.2022:commune_associee_ou_deleguee]",
@@ -5271,6 +5375,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 9.7 MB / 4 s, page 1 10 features / 7.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_5B8458D57B", .name = "data.geopf.fr — ADMINEXPRESS COG 2022 Département "
       "[ADMINEXPRESS-COG.2022:departement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2022 Département [ADMINEXPRESS-COG.2022:departement]",
@@ -5278,15 +5383,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Adepartement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Adepartement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2022:departement' "
       "('ADMINEXPRESS COG 2022 Département') from the France "
@@ -5344,27 +5449,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 6.4 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 10 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_6540AD6963", .name = "mapy.geoportal.gov.pl — U03_Wyspecjalizowany_urzad_skarbowy "
       "[ms:U03_Wyspecjalizowany_urzad_skarbowy]",
     .name_ja = "mapy.geoportal.gov.pl — U03_Wyspecjalizowany_urzad_skarbowy [ms:U03_Wyspecjalizowany_urzad_skarbowy]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU03_Wyspecjalizowany_urzad_skarbowy&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU03_Wyspecjalizowany_urzad_skarbowy&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U03_Wyspecjalizowany_urzad_skarbowy' "
       "('U03_Wyspecjalizowany_urzad_skarbowy') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 20 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 20 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_529A7D43E6", .name = "geoservizi.regione.liguria.it — 100 - 150 [FTTC-200] "
       "[M2704:L10622]",
@@ -5390,6 +5500,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=25: page 0 25 features / 6.2 MB / 3 s, page 1 25 features / 2.7 MB, ids disjoint; numberMatched 1266 needs 51 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_EE758AA101", .name = "data.geopf.fr — ADMINEXPRESS COG 2022 EPCI "
       "[ADMINEXPRESS-COG.2022:epci]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2022 EPCI [ADMINEXPRESS-COG.2022:epci]",
@@ -5397,15 +5508,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Aepci&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2022%3Aepci&outputFormat=application%2Fjson&count=25&startIndex=0",
+    .page_size = 25,
+    .timeout_ms = 120000,
+    .page_max = 54,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2022:epci' ('ADMINEXPRESS "
       "COG 2022 EPCI') from the France national/regional geoportal "
@@ -5610,6 +5722,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
       "Each feature carries its geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 4.4 MB / 3 s, page 1 10 features / 4.5 MB, ids disjoint; numberMatched 333 needs 34 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_011A725CBF", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 Arrondissement "
       "[ADMINEXPRESS-COG.2023:arrondissement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2023 Arrondissement [ADMINEXPRESS-COG.2023:arrondissement]",
@@ -5617,15 +5730,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Aarrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Aarrondissement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 37,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2023:arrondissement' "
       "('ADMINEXPRESS COG 2023 Arrondissement') from the France "
@@ -5754,6 +5868,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=250: page 0 250 features / 30.0 MB / 8 s, page 1 250 features / 31.6 MB, ids disjoint. */
   { .id = "JO63_EUWFS_321441C9D1", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 Canton "
       "[ADMINEXPRESS-COG.2023:canton]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2023 Canton [ADMINEXPRESS-COG.2023:canton]",
@@ -5761,15 +5876,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Acanton&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Acanton&outputFormat=application%2Fjson&count=250&startIndex=0",
+    .page_size = 250,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2023:canton' "
       "('ADMINEXPRESS COG 2023 Canton') from the France "
@@ -5778,27 +5893,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 25 members / 6.0 MB / 12 s, ms:IIP_IDENTY distinct on all of them; startIndex=25 answers 25 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_1216ED6E1F", .name = "mapy.geoportal.gov.pl — U02_Urzad_skarbowy "
       "[ms:U02_Urzad_skarbowy]",
     .name_ja = "mapy.geoportal.gov.pl — U02_Urzad_skarbowy [ms:U02_Urzad_skarbowy]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU02_Urzad_skarbowy&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU02_Urzad_skarbowy&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U02_Urzad_skarbowy' "
-      "('U02_Urzad_skarbowy') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
-      "layer's numberMatched was 379 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "('U02_Urzad_skarbowy') from the Poland national/regional geoportal"
+      " mapy.geoportal.gov.pl. GetFeature as GML 3.2, the layer's "
+      "numberMatched was 379 on 2026-11-14. Enumerated from the server's "
+      "own GetCapabilities. Each feature carries its geometry and "
+      "attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_A54207D0CD", .name = "geoservizi.regione.liguria.it — 132 - Discariche [M1921:L6332]",
     .name_ja = "geoservizi.regione.liguria.it — 132 - Discariche [M1921:L6332]",
@@ -6016,27 +6135,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 25 members / 14.7 MB / 26 s, ms:IIP_IDENTY distinct on all of them; startIndex=25 answers 4 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_EFBFE0377D", .name = "mapy.geoportal.gov.pl — U01_Archiwum_panstwowe "
       "[ms:U01_Archiwum_panstwowe]",
     .name_ja = "mapy.geoportal.gov.pl — U01_Archiwum_panstwowe [ms:U01_Archiwum_panstwowe]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU01_Archiwum_panstwowe&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AU01_Archiwum_panstwowe&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:U01_Archiwum_panstwowe' "
       "('U01_Archiwum_panstwowe') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 29 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_4E3ADF690C", .name = "geoservizi.regione.liguria.it — 1332 - Suoli rimaneggiati e "
       "artefatti [M1921:L6330]",
@@ -6134,6 +6257,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 11.2 MB / 4 s, page 1 10 features / 6.6 MB, ids disjoint. */
   { .id = "JO63_EUWFS_6F4D384695", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 Collectivité territoriale "
       "[ADMINEXPRESS-COG.2023:collectivite_territoriale]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2023 Collectivité territoriale [ADMINEXPRESS-COG.2023:collectivite_territoriale]",
@@ -6141,15 +6265,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ADMINEXPRESS-COG.2023:collectivite_territoriale' ('ADMINEXPRESS "
@@ -6343,6 +6467,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "primary key, so this row reads one page (count=1000) and "
       "discloses the remainder rather than paging." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 9.6 MB / 4 s, page 1 10 features / 7.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_9FF6DD5AB0", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 Département "
       "[ADMINEXPRESS-COG.2023:departement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2023 Département [ADMINEXPRESS-COG.2023:departement]",
@@ -6350,15 +6475,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Adepartement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Adepartement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2023:departement' "
       "('ADMINEXPRESS COG 2023 Département') from the France "
@@ -6415,6 +6540,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 15.5 MB / 5 s, page 1 100 features / 17.3 MB, ids disjoint. */
   { .id = "JO63_EUWFS_327D9C006C", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 EPCI "
       "[ADMINEXPRESS-COG.2023:epci]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2023 EPCI [ADMINEXPRESS-COG.2023:epci]",
@@ -6422,15 +6548,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Aepci&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2023%3Aepci&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2023:epci' ('ADMINEXPRESS "
       "COG 2023 EPCI') from the France national/regional geoportal "
@@ -6580,6 +6706,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 4.4 MB / 3 s, page 1 10 features / 4.4 MB, ids disjoint; numberMatched 333 needs 34 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_B2A321E98F", .name = "data.geopf.fr — ADMINEXPRESS COG 2024 Arrondissement "
       "[ADMINEXPRESS-COG.2024:arrondissement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2024 Arrondissement [ADMINEXPRESS-COG.2024:arrondissement]",
@@ -6587,15 +6714,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Aarrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Aarrondissement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 37,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2024:arrondissement' "
       "('ADMINEXPRESS COG 2024 Arrondissement') from the France "
@@ -6747,6 +6875,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=250: page 0 250 features / 30.0 MB / 7 s, page 1 250 features / 31.6 MB, ids disjoint. */
   { .id = "JO63_EUWFS_34FC0BA6F8", .name = "data.geopf.fr — ADMINEXPRESS COG 2024 Canton "
       "[ADMINEXPRESS-COG.2024:canton]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2024 Canton [ADMINEXPRESS-COG.2024:canton]",
@@ -6754,15 +6883,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Acanton&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Acanton&outputFormat=application%2Fjson&count=250&startIndex=0",
+    .page_size = 250,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2024:canton' "
       "('ADMINEXPRESS COG 2024 Canton') from the France "
@@ -6842,6 +6971,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 100 members / 7.3 MB / 14 s, ms:IIP_IDENTY distinct on all of them; startIndex=100 answers 100 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_F913E365C7", .name = "mapy.geoportal.gov.pl — "
       "K13_Obszar_dzialania_szefa_obrony_cywilnej_gminy "
       "[ms:K13_Obszar_dzialania_szefa_obrony_cywilnej_gminy]",
@@ -6849,23 +6979,26 @@ static const hp_source HP3B63_EUWFS[] = {
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK13_Obszar_dzialania_szefa_obrony_cywilnej_gminy&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK13_Obszar_dzialania_szefa_obrony_cywilnej_gminy&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ms:K13_Obszar_dzialania_szefa_obrony_cywilnej_gminy' "
       "('K13_Obszar_dzialania_szefa_obrony_cywilnej_gminy') from the "
       "Poland national/regional geoportal mapy.geoportal.gov.pl. "
-      "GetFeature as GeoJSON, the layer's numberMatched was 2477 on "
-      "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "GetFeature as GML 3.2, the layer's numberMatched was 2477 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_26A8CB2F94", .name = "data.geopf.fr — ADMINEXPRESS COG 2024 Chef-lieu Commune associée "
       "ou déléguée "
@@ -7011,6 +7144,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 11.1 MB / 4 s, page 1 10 features / 6.6 MB, ids disjoint. */
   { .id = "JO63_EUWFS_51F197375B", .name = "data.geopf.fr — ADMINEXPRESS COG 2024 Collectivité territoriale "
       "[ADMINEXPRESS-COG.2024:collectivite_territoriale]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2024 Collectivité territoriale [ADMINEXPRESS-COG.2024:collectivite_territoriale]",
@@ -7018,15 +7152,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ADMINEXPRESS-COG.2024:collectivite_territoriale' ('ADMINEXPRESS "
@@ -7176,6 +7310,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=50: page 0 50 members / 10.8 MB / 19 s, ms:IIP_IDENTY distinct on all of them; startIndex=50 answers 50 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_085E4D858F", .name = "mapy.geoportal.gov.pl — "
       "K12_Obszar_dzialania_szefa_obrony_cywilnej_powiatu "
       "[ms:K12_Obszar_dzialania_szefa_obrony_cywilnej_powiatu]",
@@ -7183,23 +7318,26 @@ static const hp_source HP3B63_EUWFS[] = {
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK12_Obszar_dzialania_szefa_obrony_cywilnej_powiatu&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK12_Obszar_dzialania_szefa_obrony_cywilnej_powiatu&count=50&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 50,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ms:K12_Obszar_dzialania_szefa_obrony_cywilnej_powiatu' "
       "('K12_Obszar_dzialania_szefa_obrony_cywilnej_powiatu') from the "
       "Poland national/regional geoportal mapy.geoportal.gov.pl. "
-      "GetFeature as GeoJSON, the layer's numberMatched was 380 on "
-      "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "GetFeature as GML 3.2, the layer's numberMatched was 380 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_41AD781BB7", .name = "geoservizi.regione.liguria.it — 2 - 10 [FTTC-100] [M2704:L10612]",
     .name_ja = "geoservizi.regione.liguria.it — 2 - 10 [FTTC-100] [M2704:L10612]",
@@ -7294,6 +7432,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "primary key, so this row reads one page (count=1000) and "
       "discloses the remainder rather than paging." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 9.6 MB / 4 s, page 1 10 features / 7.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_5BD2296B50", .name = "data.geopf.fr — ADMINEXPRESS COG 2024 Département "
       "[ADMINEXPRESS-COG.2024:departement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2024 Département [ADMINEXPRESS-COG.2024:departement]",
@@ -7301,15 +7440,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Adepartement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Adepartement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2024:departement' "
       "('ADMINEXPRESS COG 2024 Département') from the France "
@@ -7365,6 +7504,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.7 MB / 15 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 6 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_0CB5DAD632", .name = "mapy.geoportal.gov.pl — "
       "K11_Obszar_dzialania_szefa_obrony_cywilnej_wojewodztwa "
       "[ms:K11_Obszar_dzialania_szefa_obrony_cywilnej_wojewodztwa]",
@@ -7372,24 +7512,28 @@ static const hp_source HP3B63_EUWFS[] = {
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK11_Obszar_dzialania_szefa_obrony_cywilnej_wojewodztwa&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK11_Obszar_dzialania_szefa_obrony_cywilnej_wojewodztwa&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ms:K11_Obszar_dzialania_szefa_obrony_cywilnej_wojewodztwa' "
       "('K11_Obszar_dzialania_szefa_obrony_cywilnej_wojewodztwa') from "
       "the Poland national/regional geoportal mapy.geoportal.gov.pl. "
-      "GetFeature as GeoJSON, the layer's numberMatched was 16 on "
-      "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "GetFeature as GML 3.2, the layer's numberMatched was 16 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 15.2 MB / 5 s, page 1 100 features / 17.2 MB, ids disjoint. */
   { .id = "JO63_EUWFS_327656C3B7", .name = "data.geopf.fr — ADMINEXPRESS COG 2024 EPCI "
       "[ADMINEXPRESS-COG.2024:epci]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2024 EPCI [ADMINEXPRESS-COG.2024:epci]",
@@ -7397,15 +7541,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Aepci&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2024%3Aepci&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2024:epci' ('ADMINEXPRESS "
       "COG 2024 EPCI') from the France national/regional geoportal "
@@ -7507,27 +7651,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 2 members / 0.8 MB / 4 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 2, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_F90EC462FB", .name = "mapy.geoportal.gov.pl — K10_Dywizjon_strazy_granicznej "
       "[ms:K10_Dywizjon_strazy_granicznej]",
     .name_ja = "mapy.geoportal.gov.pl — K10_Dywizjon_strazy_granicznej [ms:K10_Dywizjon_strazy_granicznej]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK10_Dywizjon_strazy_granicznej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK10_Dywizjon_strazy_granicznej&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K10_Dywizjon_strazy_granicznej' "
       "('K10_Dywizjon_strazy_granicznej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 2 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "GML 3.2, the layer's numberMatched was 2 on 2026-11-14. Enumerated"
+      " from the server's own GetCapabilities. Each feature carries its "
+      "geometry and attributes. Paged by startIndex at a per-layer count "
+      "(row rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_D5D02AA5DD", .name = "geoservizi.regione.liguria.it — 200 - 300 [FTTC-200] "
       "[M2704:L10624]",
@@ -7577,6 +7725,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 7.0 MB / 4 s, page 1 10 features / 4.5 MB, ids disjoint; numberMatched 333 needs 34 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_FBE1DB35A5", .name = "data.geopf.fr — ADMINEXPRESS COG 2025 Arrondissement "
       "[ADMINEXPRESS-COG.2025:arrondissement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2025 Arrondissement [ADMINEXPRESS-COG.2025:arrondissement]",
@@ -7584,15 +7733,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Aarrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Aarrondissement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 37,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2025:arrondissement' "
       "('ADMINEXPRESS COG 2025 Arrondissement') from the France "
@@ -7744,6 +7894,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 13.3 MB / 5 s, page 1 100 features / 12.5 MB, ids disjoint; numberMatched 2056 needs 21 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_B5D00F7FE5", .name = "data.geopf.fr — ADMINEXPRESS COG 2025 Canton "
       "[ADMINEXPRESS-COG.2025:canton]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2025 Canton [ADMINEXPRESS-COG.2025:canton]",
@@ -7751,15 +7902,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Acanton&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Acanton&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
+    .page_max = 24,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2025:canton' "
       "('ADMINEXPRESS COG 2025 Canton') from the France "
@@ -7768,48 +7920,52 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 94 members / 26.9 MB / 44 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 94, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_E1BAFE398C", .name = "mapy.geoportal.gov.pl — K09_Placowka_strazy_granicznej "
       "[ms:K09_Placowka_strazy_granicznej]",
     .name_ja = "mapy.geoportal.gov.pl — K09_Placowka_strazy_granicznej [ms:K09_Placowka_strazy_granicznej]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK09_Placowka_strazy_granicznej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK09_Placowka_strazy_granicznej&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K09_Placowka_strazy_granicznej' "
       "('K09_Placowka_strazy_granicznej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 94 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 94 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
+  /* 2026-11-16: count=1000 exceeded the 64 MB body ceiling. This GeoServer type has no primary key: the feature id is generated per REQUEST (the same record came back as fid-...-315c and then fid-...-3156), so id_keys=id re-keyed every record on every run; properties.id is the record's own number (500 distinct of 500). startIndex is refused bare (400) and honoured with sortBy=id: offsets 0 and 3 answer ids 62-64 and 65-67, offset 0 re-read answers 62-64 again. count=500 measured 35.8 MB, so 250; numberMatched 7,229 needs 29 pages. */
   { .id = "JO63_EUWFS_3E5310E218", .name = "si.icnf.pt — cont_aquaticas [snimar:cont_aquaticas]",
     .name_ja = "si.icnf.pt — cont_aquaticas [snimar:cont_aquaticas]",
     .category = "geospatial", .collector = "eu_gis_environment_hazards", .portal = "https://si.icnf.pt",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pt\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=snimar%3Acont_aquaticas&outputFormat=application%2Fjson&count=1000",
+    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=snimar%3Acont_aquaticas&outputFormat=application%2Fjson&count=250&startIndex=0&sortBy=id",
+    .id_keys = "properties.id",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 250,
+    .page_zero_based = 1,
+    .page_max = 32,
+    .timeout_ms = 120000,
     .array_path = "features",
-    .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
-    .description = "WFS 2.0 feature type 'snimar:cont_aquaticas' ('cont_aquaticas') "
-      "from the Portugal national/regional geoportal si.icnf.pt. "
-      "GetFeature as GeoJSON, the layer's numberMatched was 7229 on "
-      "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+    .title_keys = "properties.local,properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
+    .description = "WFS 2.0 feature type 'snimar:cont_aquaticas' ('cont_aquaticas') from the Portugal national/regional geoportal si.icnf.pt. GetFeature as GeoJSON, the layer's numberMatched was 7229 on 2026-11-14. Enumerated from the server's own GetCapabilities. Each feature carries its geometry and attributes. Paged by startIndex under sortBy=id (measured 2026-11-16)." },
 
   { .id = "JO63_EUWFS_9FF8A4BF36", .name = "geoservizi.regione.liguria.it — 2013 - Distribuzione degli "
       "incidenti [M2590:L10110]",
@@ -7980,27 +8136,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "reads one page (count=1000) and discloses the remainder rather "
       "than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=5: page 0 5 members / 6.7 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=5 answers 4 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_7B7AABDED0", .name = "mapy.geoportal.gov.pl — K08_Oddzial_strazy_granicznej "
       "[ms:K08_Oddzial_strazy_granicznej]",
     .name_ja = "mapy.geoportal.gov.pl — K08_Oddzial_strazy_granicznej [ms:K08_Oddzial_strazy_granicznej]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK08_Oddzial_strazy_granicznej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK08_Oddzial_strazy_granicznej&count=5&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 5,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K08_Oddzial_strazy_granicznej' "
       "('K08_Oddzial_strazy_granicznej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 9 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "GML 3.2, the layer's numberMatched was 9 on 2026-11-14. Enumerated"
+      " from the server's own GetCapabilities. Each feature carries its "
+      "geometry and attributes. Paged by startIndex at a per-layer count "
+      "(row rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_78707F5A29", .name = "geo.stat.fi — Hyvinvointialueet (1:1 000 000) "
       "[tilastointialueet:hyvinvointialue1000k]",
@@ -8293,27 +8453,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 25 members / 6.3 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=25 answers 25 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_72CF828D03", .name = "mapy.geoportal.gov.pl — K07_Komenda_powiatowa_strazy_pozarnej "
       "[ms:K07_Komenda_powiatowa_strazy_pozarnej]",
     .name_ja = "mapy.geoportal.gov.pl — K07_Komenda_powiatowa_strazy_pozarnej [ms:K07_Komenda_powiatowa_strazy_pozarnej]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK07_Komenda_powiatowa_strazy_pozarnej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK07_Komenda_powiatowa_strazy_pozarnej&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K07_Komenda_powiatowa_strazy_pozarnej' "
       "('K07_Komenda_powiatowa_strazy_pozarnej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 337 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 337 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_AF08344F6F", .name = "si.icnf.pt — corredores_ecologicos [BDG:corredores_ecologicos]",
     .name_ja = "si.icnf.pt — corredores_ecologicos [BDG:corredores_ecologicos]",
@@ -8412,27 +8577,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=5: page 0 5 members / 3.2 MB / 8 s, ms:IIP_IDENTY distinct on all of them; startIndex=5 answers 5 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_81F52C4849", .name = "mapy.geoportal.gov.pl — K06_Komenda_wojewodzka_strazy_pozarnej "
       "[ms:K06_Komenda_wojewodzka_strazy_pozarnej]",
     .name_ja = "mapy.geoportal.gov.pl — K06_Komenda_wojewodzka_strazy_pozarnej [ms:K06_Komenda_wojewodzka_strazy_pozarnej]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK06_Komenda_wojewodzka_strazy_pozarnej&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK06_Komenda_wojewodzka_strazy_pozarnej&count=5&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 5,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K06_Komenda_wojewodzka_strazy_pozarnej' "
       "('K06_Komenda_wojewodzka_strazy_pozarnej') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 16 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 16 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_153FB8AE1F", .name = "si.icnf.pt — dados_aquariport [BDG:dados_aquariport]",
     .name_ja = "si.icnf.pt — dados_aquariport [BDG:dados_aquariport]",
@@ -8649,6 +8819,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=5: page 0 5 features / 5.7 MB / 3 s, page 1 5 features / 13.1 MB, ids disjoint; numberMatched 103 needs 21 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_72BDA8E45E", .name = "data.geopf.fr — ADMINEXPRESS COG 2025 Collectivité territoriale "
       "[ADMINEXPRESS-COG.2025:collectivite_territoriale]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2025 Collectivité territoriale [ADMINEXPRESS-COG.2025:collectivite_territoriale]",
@@ -8656,15 +8827,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=5&startIndex=0",
+    .page_size = 5,
+    .timeout_ms = 120000,
+    .page_max = 24,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ADMINEXPRESS-COG.2025:collectivite_territoriale' ('ADMINEXPRESS "
@@ -8817,27 +8989,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
       "Each feature carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 100 members / 11.7 MB / 21 s, ms:JPT_ID distinct on all of them; startIndex=100 answers 100 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_87EE2B9669", .name = "mapy.geoportal.gov.pl — K05_Komisariat_policji "
       "[ms:K05_Komisariat_policji]",
     .name_ja = "mapy.geoportal.gov.pl — K05_Komisariat_policji [ms:K05_Komisariat_policji]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK05_Komisariat_policji&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK05_Komisariat_policji&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:JPT_ID",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:JPT_ID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K05_Komisariat_policji' "
       "('K05_Komisariat_policji') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 607 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_C578C9BCF8", .name = "geo.stat.fi — Kunnat (1:1 000 000) "
       "[tilastointialueet:kunta1000k]",
@@ -8887,6 +9063,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 9.4 MB / 4 s, page 1 10 features / 7.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_E8E17958CB", .name = "data.geopf.fr — ADMINEXPRESS COG 2025 Département "
       "[ADMINEXPRESS-COG.2025:departement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2025 Département [ADMINEXPRESS-COG.2025:departement]",
@@ -8894,15 +9071,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Adepartement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Adepartement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2025:departement' "
       "('ADMINEXPRESS COG 2025 Département') from the France "
@@ -8956,28 +9133,33 @@ static const hp_source HP3B63_EUWFS[] = {
       "key, so this row reads one page (count=1000) and discloses the "
       "remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=250: page 0 7 members / 0.3 MB / 3 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 7, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_A811508443", .name = "mapy.geoportal.gov.pl — K04_Komenda_rejonowa_policji "
       "[ms:K04_Komenda_rejonowa_policji]",
     .name_ja = "mapy.geoportal.gov.pl — K04_Komenda_rejonowa_policji [ms:K04_Komenda_rejonowa_policji]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK04_Komenda_rejonowa_policji&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK04_Komenda_rejonowa_policji&count=250&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 250,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K04_Komenda_rejonowa_policji' "
-      "('K04_Komenda_rejonowa_policji') from the Poland "
-      "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 7 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "('K04_Komenda_rejonowa_policji') from the Poland national/regional"
+      " geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
+      "layer's numberMatched was 7 on 2026-11-14. Enumerated from the "
+      "server's own GetCapabilities. Each feature carries its geometry "
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 15.1 MB / 5 s, page 1 100 features / 19.7 MB, ids disjoint. */
   { .id = "JO63_EUWFS_44CF56D105", .name = "data.geopf.fr — ADMINEXPRESS COG 2025 EPCI "
       "[ADMINEXPRESS-COG.2025:epci]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2025 EPCI [ADMINEXPRESS-COG.2025:epci]",
@@ -8985,15 +9167,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Aepci&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Aepci&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2025:epci' ('ADMINEXPRESS "
       "COG 2025 EPCI') from the France national/regional geoportal "
@@ -9026,6 +9208,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=1: page 0 1 features / 1.1 MB / 3 s, page 1 1 features / 28.3 MB, ids disjoint; numberMatched 18 needs 18 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_0DAE57E887", .name = "data.geopf.fr — ADMINEXPRESS COG 2025 Région "
       "[ADMINEXPRESS-COG.2025:region]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2025 Région [ADMINEXPRESS-COG.2025:region]",
@@ -9033,15 +9216,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Aregion&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2025%3Aregion&outputFormat=application%2Fjson&count=1&startIndex=0",
+    .page_size = 1,
+    .timeout_ms = 120000,
+    .page_max = 21,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2025:region' "
       "('ADMINEXPRESS COG 2025 Région') from the France "
@@ -9050,27 +9234,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "Enumerated from the server's own GetCapabilities. Each feature "
       "carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 1 members / 0.5 MB / 3 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_6A7D6C6093", .name = "mapy.geoportal.gov.pl — K03_Komenda_stoleczna_policji "
       "[ms:K03_Komenda_stoleczna_policji]",
     .name_ja = "mapy.geoportal.gov.pl — K03_Komenda_stoleczna_policji [ms:K03_Komenda_stoleczna_policji]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK03_Komenda_stoleczna_policji&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK03_Komenda_stoleczna_policji&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K03_Komenda_stoleczna_policji' "
       "('K03_Komenda_stoleczna_policji') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 1 on 2026-11-14. "
-      "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "GML 3.2, the layer's numberMatched was 1 on 2026-11-14. Enumerated"
+      " from the server's own GetCapabilities. Each feature carries its "
+      "geometry and attributes. Paged by startIndex at a per-layer count "
+      "(row rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_6CA89E57D7", .name = "geoservizi.regione.liguria.it — 2013 - Incidenti con feriti "
       "[M2741:L10824]",
@@ -9140,6 +9328,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 6.3 MB / 3 s, page 1 10 features / 3.5 MB, ids disjoint; numberMatched 333 needs 34 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_9AC38A194D", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Arrondissement , édition "
       "2026-01-01 [ADMINEXPRESS-COG.2026:arrondissement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2026 Arrondissement , édition 2026-01-01 [ADMINEXPRESS-COG.2026:arrondissement]",
@@ -9147,15 +9336,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aarrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aarrondissement&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 37,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2026:arrondissement' "
       "('ADMINEXPRESS COG 2026 Arrondissement , édition 2026-01-01') "
@@ -9282,6 +9472,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "startIndex without a primary key, so this row reads one page "
       "(count=1000) and discloses the remainder rather than paging." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 3.5 MB / 3 s, page 1 10 features / 1.2 MB, ids disjoint; numberMatched 2056 needs 206 pages, page_max leaves headroom (capped at 200, the cycle reads the rest). */
   { .id = "JO63_EUWFS_67A4BD0D1D", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Canton , édition "
       "2026-01-01 [ADMINEXPRESS-COG.2026:canton]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2026 Canton , édition 2026-01-01 [ADMINEXPRESS-COG.2026:canton]",
@@ -9289,15 +9480,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Acanton&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Acanton&outputFormat=application%2Fjson&count=10&startIndex=0",
+    .page_size = 10,
+    .timeout_ms = 120000,
+    .page_max = 200,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2026:canton' "
       "('ADMINEXPRESS COG 2026 Canton , édition 2026-01-01') from the "
@@ -9476,27 +9668,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "GetCapabilities. Each feature carries its geometry and "
       "attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 25 members / 6.1 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=25 answers 25 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_3419A396FA", .name = "mapy.geoportal.gov.pl — K02_Komenda_powiatowa_policji "
       "[ms:K02_Komenda_powiatowa_policji]",
     .name_ja = "mapy.geoportal.gov.pl — K02_Komenda_powiatowa_policji [ms:K02_Komenda_powiatowa_policji]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK02_Komenda_powiatowa_policji&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK02_Komenda_powiatowa_policji&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K02_Komenda_powiatowa_policji' "
       "('K02_Komenda_powiatowa_policji') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 336 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 336 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_5299C49293", .name = "geo.stat.fi — Kunnat 2016 (1:1 000 000) "
       "[tilastointialueet:kunta1000k_2016]",
@@ -9667,27 +9864,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.4 MB / 15 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 6 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_A84F14253C", .name = "mapy.geoportal.gov.pl — K01_Komenda_wojewodzka_policji "
       "[ms:K01_Komenda_wojewodzka_policji]",
     .name_ja = "mapy.geoportal.gov.pl — K01_Komenda_wojewodzka_policji [ms:K01_Komenda_wojewodzka_policji]",
     .category = "geospatial", .collector = "eu_gis_safety_emergency", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK01_Komenda_wojewodzka_policji&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AK01_Komenda_wojewodzka_policji&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:K01_Komenda_wojewodzka_policji' "
       "('K01_Komenda_wojewodzka_policji') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 16 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 16 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_56B5DB985F", .name = "geo.stat.fi — Kunnat 2017 (1:4 500 000) "
       "[tilastointialueet:kunta4500k_2017]",
@@ -9906,6 +10108,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=5: page 0 5 features / 9.4 MB / 4 s, page 1 5 features / 2.9 MB, ids disjoint; numberMatched 103 needs 21 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_087A60829D", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Collectivité territoriale "
       ", édition 2026-01-01 "
       "[ADMINEXPRESS-COG.2026:collectivite_territoriale]",
@@ -9914,15 +10117,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Acollectivite_territoriale&outputFormat=application%2Fjson&count=5&startIndex=0",
+    .page_size = 5,
+    .timeout_ms = 120000,
+    .page_max = 24,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'ADMINEXPRESS-COG.2026:collectivite_territoriale' ('ADMINEXPRESS "
@@ -10027,27 +10231,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=25: page 0 25 members / 6.5 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=25 answers 25 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_319995EEF2", .name = "mapy.geoportal.gov.pl — P03_Prokuratura_rejonowa "
       "[ms:P03_Prokuratura_rejonowa]",
     .name_ja = "mapy.geoportal.gov.pl — P03_Prokuratura_rejonowa [ms:P03_Prokuratura_rejonowa]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AP03_Prokuratura_rejonowa&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AP03_Prokuratura_rejonowa&count=25&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 25,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:P03_Prokuratura_rejonowa' "
       "('P03_Prokuratura_rejonowa') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 358 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_C85058B4F5", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Commune associée ou "
       "déléguée , édition 2026-01-01 "
@@ -10100,6 +10308,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=5: page 0 5 features / 9.2 MB / 4 s, page 1 5 features / 10.7 MB, ids disjoint; numberMatched 101 needs 21 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_FF0E2181F3", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Département , édition "
       "2026-01-01 [ADMINEXPRESS-COG.2026:departement]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2026 Département , édition 2026-01-01 [ADMINEXPRESS-COG.2026:departement]",
@@ -10107,15 +10316,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Adepartement&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Adepartement&outputFormat=application%2Fjson&count=5&startIndex=0",
+    .page_size = 5,
+    .timeout_ms = 120000,
+    .page_max = 24,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2026:departement' "
       "('ADMINEXPRESS COG 2026 Département , édition 2026-01-01') from "
@@ -10171,6 +10381,7 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=100: page 0 100 features / 15.1 MB / 5 s, page 1 100 features / 19.7 MB, ids disjoint. */
   { .id = "JO63_EUWFS_1666F20899", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 EPCI , édition 2026-01-01 "
       "[ADMINEXPRESS-COG.2026:epci]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2026 EPCI , édition 2026-01-01 [ADMINEXPRESS-COG.2026:epci]",
@@ -10178,15 +10389,15 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aepci&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aepci&outputFormat=application%2Fjson&count=100&startIndex=0",
+    .page_size = 100,
+    .timeout_ms = 120000,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2026:epci' ('ADMINEXPRESS "
       "COG 2026 EPCI , édition 2026-01-01') from the France "
@@ -10243,28 +10454,33 @@ static const hp_source HP3B63_EUWFS[] = {
       "from the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 5.6 MB / 12 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 10 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_ABCECFC1DB", .name = "mapy.geoportal.gov.pl — P02_Prokuratura_okregowa "
       "[ms:P02_Prokuratura_okregowa]",
     .name_ja = "mapy.geoportal.gov.pl — P02_Prokuratura_okregowa [ms:P02_Prokuratura_okregowa]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AP02_Prokuratura_okregowa&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AP02_Prokuratura_okregowa&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:P02_Prokuratura_okregowa' "
       "('P02_Prokuratura_okregowa') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 46 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
+  /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=1: page 0 1 features / 13.5 MB / 4 s, page 1 1 features / 3.0 MB, ids disjoint; numberMatched 18 needs 18 pages, page_max leaves headroom. */
   { .id = "JO63_EUWFS_1AA9A8EA1D", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Région , édition "
       "2026-01-01 [ADMINEXPRESS-COG.2026:region]",
     .name_ja = "data.geopf.fr — ADMINEXPRESS COG 2026 Région , édition 2026-01-01 [ADMINEXPRESS-COG.2026:region]",
@@ -10272,15 +10488,16 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aregion&outputFormat=application%2Fjson&count=1000&startIndex=0",
+    .url = "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aregion&outputFormat=application%2Fjson&count=1&startIndex=0",
+    .page_size = 1,
+    .timeout_ms = 120000,
+    .page_max = 21,
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ADMINEXPRESS-COG.2026:region' "
       "('ADMINEXPRESS COG 2026 Région , édition 2026-01-01') from the "
@@ -10410,27 +10627,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 10.0 MB / 19 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 1 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_952709FC36", .name = "mapy.geoportal.gov.pl — P01_Prokuratura_regionalna "
       "[ms:P01_Prokuratura_regionalna]",
     .name_ja = "mapy.geoportal.gov.pl — P01_Prokuratura_regionalna [ms:P01_Prokuratura_regionalna]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AP01_Prokuratura_regionalna&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AP01_Prokuratura_regionalna&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:P01_Prokuratura_regionalna' "
       "('P01_Prokuratura_regionalna') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 11 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_19B19E5EB3", .name = "geoservizi.regione.liguria.it — 2014 - Incidenti con biciclette "
       "coinvolte [M2240:L8215]",
@@ -10600,27 +10821,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.4 MB / 14 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 6 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_EC1F58CE0C", .name = "mapy.geoportal.gov.pl — S04_Wojewodzki_sad_administracyjny "
       "[ms:S04_Wojewodzki_sad_administracyjny]",
     .name_ja = "mapy.geoportal.gov.pl — S04_Wojewodzki_sad_administracyjny [ms:S04_Wojewodzki_sad_administracyjny]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS04_Wojewodzki_sad_administracyjny&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS04_Wojewodzki_sad_administracyjny&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:S04_Wojewodzki_sad_administracyjny' "
       "('S04_Wojewodzki_sad_administracyjny') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 16 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 16 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_D2A0E73B46", .name = "geoservizi.regione.liguria.it — 2014 - Incidenti con deceduti "
       "[M2240:L8212]",
@@ -11082,26 +11308,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "without a primary key, so this row reads one page (count=1000) "
       "and discloses the remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=50: page 0 50 members / 11.8 MB / 22 s, ms:IIP_IDENTY distinct on all of them; startIndex=50 answers 50 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_25825639CF", .name = "mapy.geoportal.gov.pl — S03_Sad_rejonowy [ms:S03_Sad_rejonowy]",
     .name_ja = "mapy.geoportal.gov.pl — S03_Sad_rejonowy [ms:S03_Sad_rejonowy]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS03_Sad_rejonowy&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS03_Sad_rejonowy&count=50&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 50,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:S03_Sad_rejonowy' ('S03_Sad_rejonowy') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 318 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 318 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_15DECC2D71", .name = "si.icnf.pt — fgc_pmdfci2g_faro [PMDFCI:fgc_pmdfci2g_faro]",
     .name_ja = "si.icnf.pt — fgc_pmdfci2g_faro [PMDFCI:fgc_pmdfci2g_faro]",
@@ -11316,26 +11546,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 5.8 MB / 12 s, ms:JPT_ID distinct on all of them; startIndex=10 answers 10 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_D19F3382AA", .name = "mapy.geoportal.gov.pl — S02_Sad_okregowy [ms:S02_Sad_okregowy]",
     .name_ja = "mapy.geoportal.gov.pl — S02_Sad_okregowy [ms:S02_Sad_okregowy]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS02_Sad_okregowy&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS02_Sad_okregowy&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:JPT_ID",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:JPT_ID",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:S02_Sad_okregowy' ('S02_Sad_okregowy') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 47 on 2026-11-14. Enumerated from the server's "
-      "own GetCapabilities. Each feature carries its geometry and "
-      "attributes. NOTE: GeoServer refuses startIndex without a primary "
-      "key, so this row reads one page (count=1000) and discloses the "
-      "remainder rather than paging." },
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 47 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_E7049E9366", .name = "geo.stat.fi — Kunnat 2026 (1:4 500 000) "
       "[tilastointialueet:kunta4500k_2026]",
@@ -11431,27 +11665,31 @@ static const hp_source HP3B63_EUWFS[] = {
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
       "Each feature carries its geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 9.8 MB / 18 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 1 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_03A8BA007F", .name = "mapy.geoportal.gov.pl — S01_Sad_apelacyjny "
       "[ms:S01_Sad_apelacyjny]",
     .name_ja = "mapy.geoportal.gov.pl — S01_Sad_apelacyjny [ms:S01_Sad_apelacyjny]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS01_Sad_apelacyjny&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AS01_Sad_apelacyjny&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:S01_Sad_apelacyjny' "
-      "('S01_Sad_apelacyjny') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
-      "layer's numberMatched was 11 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "('S01_Sad_apelacyjny') from the Poland national/regional geoportal"
+      " mapy.geoportal.gov.pl. GetFeature as GML 3.2, the layer's "
+      "numberMatched was 11 on 2026-11-14. Enumerated from the server's "
+      "own GetCapabilities. Each feature carries its geometry and "
+      "attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
   { .id = "JO63_EUWFS_DFC451FB77", .name = "geo.stat.fi — Maakunnat (1:4 500 000) "
       "[tilastointialueet:maakunta4500k]",
@@ -13174,27 +13412,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "server's own GetCapabilities. Each feature carries its geometry "
       "and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=500: page 0 500 members / 9.2 MB / 14 s, ms:REJ distinct on all of them; startIndex=500 answers 500 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_FD6C94F68F", .name = "mapy.geoportal.gov.pl — R01_Granice_rejonow_statystycznych "
       "[ms:R01_Granice_rejonow_statystycznych]",
     .name_ja = "mapy.geoportal.gov.pl — R01_Granice_rejonow_statystycznych [ms:R01_Granice_rejonow_statystycznych]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AR01_Granice_rejonow_statystycznych&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AR01_Granice_rejonow_statystycznych&count=500&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:REJ",
+    .title_keys = "ms:REJ",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 500,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:R01_Granice_rejonow_statystycznych' "
       "('R01_Granice_rejonow_statystycznych') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 35577 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 35577 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_B22ED9B0B3", .name = "si.icnf.pt — prof [BDG:prof]",
     .name_ja = "si.icnf.pt — prof [BDG:prof]",
@@ -13520,27 +13763,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "the server's own GetCapabilities. Each feature carries its "
       "geometry and attributes." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=500: page 0 500 members / 6.0 MB / 12 s, ms:IIP_IDENTY distinct on all of them; startIndex=500 answers 500 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_745D11429A", .name = "mapy.geoportal.gov.pl — A06_Granice_obrebow_ewidencyjnych "
       "[ms:A06_Granice_obrebow_ewidencyjnych]",
     .name_ja = "mapy.geoportal.gov.pl — A06_Granice_obrebow_ewidencyjnych [ms:A06_Granice_obrebow_ewidencyjnych]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA06_Granice_obrebow_ewidencyjnych&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA06_Granice_obrebow_ewidencyjnych&count=500&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 500,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:A06_Granice_obrebow_ewidencyjnych' "
       "('A06_Granice_obrebow_ewidencyjnych') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 54267 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 54267 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_0211B04E82", .name = "si.icnf.pt — pt_art12_aves_distribuicao "
       "[snimar:pt_art12_aves_distribuicao]",
@@ -13673,27 +13921,32 @@ static const hp_source HP3B63_EUWFS[] = {
       "without a primary key, so this row reads one page (count=1000) "
       "and discloses the remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 100 members / 6.1 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=100 answers 100 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_4F2D5AB02C", .name = "mapy.geoportal.gov.pl — A05_Granice_jednostek_ewidencyjnych "
       "[ms:A05_Granice_jednostek_ewidencyjnych]",
     .name_ja = "mapy.geoportal.gov.pl — A05_Granice_jednostek_ewidencyjnych [ms:A05_Granice_jednostek_ewidencyjnych]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA05_Granice_jednostek_ewidencyjnych&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA05_Granice_jednostek_ewidencyjnych&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:A05_Granice_jednostek_ewidencyjnych' "
       "('A05_Granice_jednostek_ewidencyjnych') from the Poland "
       "national/regional geoportal mapy.geoportal.gov.pl. GetFeature as "
-      "GeoJSON, the layer's numberMatched was 3227 on 2026-11-14. "
+      "GML 3.2, the layer's numberMatched was 3227 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. Paged by startIndex at a "
+      "per-layer count (row rewritten 2026-11-23; stored through the "
+      "engine that day)." },
 
   { .id = "JO63_EUWFS_7B2C7E657E", .name = "si.icnf.pt — pt_art17_habitats_distribuicao "
       "[BDG:pt_art17_habitats_distribuicao]",
@@ -13741,26 +13994,30 @@ static const hp_source HP3B63_EUWFS[] = {
       "without a primary key, so this row reads one page (count=1000) "
       "and discloses the remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=250: page 0 250 members / 7.4 MB / 14 s, ms:IIP_IDENTY distinct on all of them; startIndex=250 answers 250 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_315FECC89D", .name = "mapy.geoportal.gov.pl — A04_Granice_miast [ms:A04_Granice_miast]",
     .name_ja = "mapy.geoportal.gov.pl — A04_Granice_miast [ms:A04_Granice_miast]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA04_Granice_miast&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA04_Granice_miast&count=250&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 250,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
-    .description = "WFS 2.0 feature type 'ms:A04_Granice_miast' "
-      "('A04_Granice_miast') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
-      "layer's numberMatched was 1050 on 2026-11-14. Enumerated from "
-      "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+    .description = "WFS 2.0 feature type 'ms:A04_Granice_miast' ('A04_Granice_miast') "
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 1050 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
   { .id = "JO63_EUWFS_6E7C5BD80B", .name = "si.icnf.pt — pt_art17_habitats_range "
       "[snimar:pt_art17_habitats_range]",
@@ -13872,92 +14129,108 @@ static const hp_source HP3B63_EUWFS[] = {
       "startIndex without a primary key, so this row reads one page "
       "(count=1000) and discloses the remainder rather than paging." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=100: page 0 100 members / 6.8 MB / 14 s, ms:IIP_IDENTY distinct on all of them; startIndex=100 answers 100 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_E71B5AB900", .name = "mapy.geoportal.gov.pl — A03_Granice_gmin [ms:A03_Granice_gmin]",
     .name_ja = "mapy.geoportal.gov.pl — A03_Granice_gmin [ms:A03_Granice_gmin]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA03_Granice_gmin&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA03_Granice_gmin&count=100&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 100,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:A03_Granice_gmin' ('A03_Granice_gmin') "
-      "from the Poland national/regional geoportal "
-      "mapy.geoportal.gov.pl. GetFeature as GeoJSON, the layer's "
-      "numberMatched was 2479 on 2026-11-14. Enumerated from the "
-      "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "from the Poland national/regional geoportal mapy.geoportal.gov.pl."
+      " GetFeature as GML 3.2, the layer's numberMatched was 2479 on "
+      "2026-11-14. Enumerated from the server's own GetCapabilities. Each"
+      " feature carries its geometry and attributes. Paged by startIndex "
+      "at a per-layer count (row rewritten 2026-11-23; stored through the"
+      " engine that day)." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=50: page 0 50 members / 10.5 MB / 19 s, ms:IIP_IDENTY distinct on all of them; startIndex=50 answers 50 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_969FA4BA90", .name = "mapy.geoportal.gov.pl — A02_Granice_powiatow "
       "[ms:A02_Granice_powiatow]",
     .name_ja = "mapy.geoportal.gov.pl — A02_Granice_powiatow [ms:A02_Granice_powiatow]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA02_Granice_powiatow&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA02_Granice_powiatow&count=50&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 50,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:A02_Granice_powiatow' "
       "('A02_Granice_powiatow') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 380 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=10: page 0 10 members / 7.3 MB / 15 s, ms:IIP_IDENTY distinct on all of them; startIndex=10 answers 6 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_F221892145", .name = "mapy.geoportal.gov.pl — A01_Granice_wojewodztw "
       "[ms:A01_Granice_wojewodztw]",
     .name_ja = "mapy.geoportal.gov.pl — A01_Granice_wojewodztw [ms:A01_Granice_wojewodztw]",
     .category = "geospatial", .collector = "eu_gis_boundaries", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA01_Granice_wojewodztw&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA01_Granice_wojewodztw&count=10&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 10,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:A01_Granice_wojewodztw' "
       "('A01_Granice_wojewodztw') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 16 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 
+  /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=5: page 0 1 members / 2.0 MB / 6 s, ms:IIP_IDENTY distinct on all of them; the layer's numberMatched is 1, one page. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_06B702C5B2", .name = "mapy.geoportal.gov.pl — A00_Granice_panstwa "
       "[ms:A00_Granice_panstwa]",
     .name_ja = "mapy.geoportal.gov.pl — A00_Granice_panstwa [ms:A00_Granice_panstwa]",
     .category = "geospatial", .collector = "eu_gis_other", .portal = "https://mapy.geoportal.gov.pl",
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pl\",\"government\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA00_Granice_panstwa&outputFormat=application%2Fjson&count=1000",
-    .array_path = "features",
-    .id_keys = "id",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?service=WFS&version=2.0.0&request=GetFeature&typenames=ms%3AA00_Granice_panstwa&count=5&startIndex=0",
+    .array_path = "wfs:member",
+    .id_keys = "ms:IIP_IDENTY",
+    .title_keys = "ms:JPT_NAZWA_,ms:JPT_NAZWA1,ms:IIP_IDENTY",
+    .page_param = "startIndex",
+    .page_resume = 1,
+    .page_size = 5,
+    .page_zero_based = 1,
+    .timeout_ms = 120000,
     .interval = 604800,
-    .timeout_ms = 45000,
-    .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
     .description = "WFS 2.0 feature type 'ms:A00_Granice_panstwa' "
       "('A00_Granice_panstwa') from the Poland national/regional "
-      "geoportal mapy.geoportal.gov.pl. GetFeature as GeoJSON, the "
+      "geoportal mapy.geoportal.gov.pl. GetFeature as GML 3.2, the "
       "layer's numberMatched was 1 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. Paged by startIndex at a per-layer count (row "
+      "rewritten 2026-11-23; stored through the engine that day)." },
 };
 
 HP_REGISTER_TABLE(HP3B63_EUWFS)

@@ -684,3 +684,89 @@ container, which is written down rather than filed as a verdict.
 that reshapes each page before emit, and a declarative row cannot hold code.
 VRSS and VGEO stay out too — hpengine has no RSS or FeatureCollection mode.
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 2077a3923,4001) -->
+**AND THE LINT COULD NOT SEE A SELF-HOP THAT SELECTS THE RECORD BY A QUERY
+PARAMETER, WHICH IS 13 MORE ROWS** (2026-11-11). `detail-self-hop` matches on
+identical query strings and a difference in the last PATH segment, which is
+the shape it was written for and is one of two. The other selects the record
+with a FILTER: 13 rows read `data.gov.au`'s CKAN
+`datastore_search?resource_id=R&limit=100` and declare
+`detail_url = …?resource_id=R&filters={"_id":{v}}` — same host, same path, the
+record picked out of the SAME resource by the row id already in hand. The
+mechanism settles it without a sweep (CKAN's `filters` selects rows of the
+resource being read), and it was measured anyway on three of them: the list
+and detail representations are identical field for field.
+
+It was found by applying this file's own rule — **when a fix lets a refused
+row through, read what it STORES** — to the 403 recovery pass under rule 1
+above, and the finding was not the one being looked for.
+
+* The cost is a request per record. `au-asic-registered-auditors`'s own notice
+  said `deepened 400 of 2000 records (1600 pending)`, so 420 requests a run of
+  which 400 re-fetched records it held; it is 20 now. And the 1,600
+  `_detail_pending` stamps said there was more behind each record when there
+  was not — a FABRICATED disclosure, which is rule 1's subject wearing rule
+  2's clothes, and precisely the "notice that fires when nothing was lost"
+  this file says teaches a reader to ignore notices.
+* **IT ALSO DECIDED THE RECORD'S IDENTITY, which is why this is not merely
+  wasted traffic.** None of the 13 declared `id_keys`, so hpengine fell to
+  `ID_FALLBACK`, whose `"id"` entry resolves through `hp_flat_get`'s
+  last-dotted-segment match — and the merged detail envelope carries
+  `detail.result.fields.0.id`, whose VALUE is the string `"_id"`. So all 400
+  deepened records were keyed AND titled `"_id"`, a constant, and only the
+  in-page content-hash guard kept their uids apart. **A detail body is merged
+  under `detail.*` and then competes in the fallback lists on equal terms, so
+  a detail response's SCHEMA BLOCK can supply a record's identity.**
+* The other 1,600 records of the same run were titled `REGISTER_NAME` —
+  "Registered Auditors", also a constant — because `hp_first_scalar()` skips
+  `_`-prefixed keys as the engine's own annotations, so **CKAN's `_id` was
+  invisible to the last-resort fallback too.** Two conventions, the datastore's
+  row id and the engine's annotation marker, colliding on one character.
+* Each row now declares `id_keys = "_id"` and a `title_keys` naming the
+  register's own name column. Measured, all 13 serially: 2,000 of 2,000 on the
+  ten that reach the page ceiling, and three COMPLETE — banned organisations
+  15 of 15 in ONE request, liquidators 661, the government organisations
+  register 1,381 — every uid distinct, zero records titled `_id`, and real
+  names stored ("ABBOTT, BILL", "Australian Centre for Disease Control").
+* **The register's own number would be more stable and is NOT used**, written
+  down rather than guessed at: a re-upload renumbers `_id`, but no register
+  number here is known to be unique per ROW, and the data says the doubt is
+  real — 2,000 financial-adviser rows carry **946 distinct names** (one row per
+  adviser x role x licence) and 2,000 SMSF-auditor rows carry **249**. Keying
+  on `ADV_NUMBER` would have collapsed them. `_id` is no worse than the content
+  hash it replaces on stability and strictly better on correctness.
+* The `"detail-hop"` and `"deep-record"` TAGS went too. A tag is user-visible
+  and searchable, so one claiming a hop that no longer exists is the same
+  staleness this file keeps correcting in comments and remedies.
+
+**The remaining 78 of those 91 rows are candidates, not a family** — the same
+correction the 15 byte-identical parish feeds forced. 35 are d-portal `/q`
+reads and 16 are `data.gov.ie`'s platform API, where the detail query may well
+select something the list does not carry; each needs one request. And the
+identity hazard is bounded by a bigger number than 13: **604 rows declare a
+`detail_url` and 300 of them declare no `id_keys`** (617 and 313 before this
+change), so any of those 300 whose detail body carries a key whose last dotted
+segment is one of `ID_FALLBACK`'s names is keyed on whatever that envelope
+happens to hold. Both counts are recorded here rather than acted on, because a
+count is where this work starts and never where it ends — and the scan that
+produces them costs no requests, since it imports `tools/lint_sources.py`'s own
+row parser and reads only the C.
+
+**`detail-self-hop` was deliberately NOT widened to the query-filter shape**,
+and the reason is the one `feed-format-twin` and `gated-without-notice` record
+from the other side: both of those ship UNBASELINED because their population
+is zero, so any new finding is a regression. Widening the predicate here would
+report 78 rows that nobody has measured, and the only ways to make the build
+pass would be to baseline them — a number nobody reads — or to stamp 78
+`detail-self-hop-ok` markers, which asserts a judgement that has not been
+made. A gate must not put a row whose status is unknown in a defect bucket;
+that is the same correction `POD`, `GATED` and `WINDOW_EMPTY` each forced. The
+13 that WERE measured are fixed, and the check can be widened the day the
+other 78 have a reading each.
+

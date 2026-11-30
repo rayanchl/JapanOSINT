@@ -167,3 +167,25 @@ hard-coded `*` on every reply — a cross-origin deployment of the web client
 (`VITE_API_HOST`) must now set the variable. Local dev goes through the Vite
 proxy and needs nothing.
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 4588a6621,6635) -->
+  **The tool for that human work is `tools/threshold_label.py`** (2026-11-16,
+  the owner's decision: a labelling page, not a guessed value). `candidates`
+  draws pairs for the seven pair-judgeable keys from a REAL, populated
+  database (questions from `search_run_owners`/`search_history`, records,
+  entities, semantic alert rules, and source cards from
+  `--dump-source-cards`); with `--embed-url` they are spread over the whole
+  score range so the verdicts land around the boundary, without it
+  word-overlap pairs are mixed with random ones. A pool the database does not
+  have yields NO pairs and says so — a never-searched database offers no
+  question-based pairs rather than invented questions. `serve` is a page on
+  127.0.0.1 that shows one pair at a time, hides the score so it cannot anchor
+  the verdict, and appends `{"key","a","b","same","note"}` lines to the labels
+  file `measure_thresholds.py --labels` reads; a resumed session skips what is
+  already labelled. Its `--self-test` is in `make tools-selftest`.
+

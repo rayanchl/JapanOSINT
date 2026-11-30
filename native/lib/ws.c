@@ -1,5 +1,6 @@
 /* lib/ws.c — see header. libcurl CONNECT_ONLY=2 WebSocket client. */
 #include "ws.h"
+#include "joclock.h"
 #include "core/hostgate.h"      /* hostgate_url_check / acquire: the SSRF floor and pacing */
 #include "core/httpclient.h"    /* http_easy_harden, http_ua_override: the one transport policy */
 #include <curl/curl.h>
@@ -83,11 +84,6 @@ static int ws_http_form(const char *url, char *out, size_t cap) {
   return snprintf(out, cap, "%s%s", scheme, rest) < (int)cap ? 0 : -1;
 }
 
-static long now_ms(void) {
-  struct timeval tv; gettimeofday(&tv, NULL);
-  return (long)tv.tv_sec * 1000 + tv.tv_usec / 1000;
-}
-
 int ws_collect(const char *url, const char *const *headers,
                 int window_ms, int max_msgs, ws_on_msg cb, void *ud) {
   if (!url || !cb) return -1;
@@ -142,14 +138,14 @@ int ws_collect(const char *url, const char *const *headers,
   curl_socket_t sock = CURL_SOCKET_BAD;
   curl_easy_getinfo(c, CURLINFO_ACTIVESOCKET, &sock);
 
-  long deadline = now_ms() + window_ms;
+  long deadline = jo_wall_ms() + window_ms;
   int delivered = 0;
   ws_asm as;
   ws_asm_init(&as, ws_max_msg());
   char buf[16384];
 
   while (delivered < (max_msgs > 0 ? max_msgs : 0x7fffffff)) {
-    long remain = deadline - now_ms();
+    long remain = deadline - jo_wall_ms();
     if (remain <= 0) break;
 
     size_t got = 0;

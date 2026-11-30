@@ -2,9 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams, Link, useParams } from 'react-router-dom';
 import RunControl from '../sources/RunControl.jsx';
 import { useApi } from '../../hooks/useApi.js';
+import { errorMessage } from '../../api/client.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
 import { useRecordSearch } from '../../api/searchHistory.js';
-import { Page, Card, Pill, Button, Input, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, KV, cx } from '../ui/kit.jsx';
+import { downloadExport } from '../../hooks/useCases.js';
+import { Page, Card, Pill, Button, Input, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, KV, cx, toast } from '../ui/kit.jsx';
 import IntelItemRow from './IntelItemRow.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
@@ -49,6 +51,23 @@ export default function IntelSourceItemsPage() {
   });
   const { items, error, loading, loadingMore, hasMore, loadMore, reload, total, totalGte, meta } = feed;
 
+  /* GET /api/export/intel (or /breach for a breach source, which the server
+   * gates on the platform operator and requires ?source= for) with the SAME
+   * filters as the list on screen; the export walks every matching row up to
+   * the plan's row cap and says in the file when it stopped. No UI reached
+   * the export routes other than the case list until 2026-11-07. */
+  const [exporting, setExporting] = useState(false);
+  const exportItems = async (format) => {
+    setExporting(true);
+    try {
+      const kind = source?.category === 'breach' ? 'breach' : 'intel';
+      const query = { source: id, q: qApplied || undefined, since: sinceAt, record_type: rt.trim() || undefined, has_geom: geo ? 'yes' : undefined };
+      if (kind === 'intel' && qApplied && sort === 'relevance') query.sort = 'relevance';
+      await downloadExport(kind, query, format);
+      toast('Export downloaded', { tone: 'accent' });
+    } catch (e) { toast(`Export refused — ${errorMessage(e)}`, { tone: 'danger', ttl: 6000 }); }
+    finally { setExporting(false); }
+  };
   const isBreach = source?.category === 'breach';
 
   return (
@@ -65,7 +84,7 @@ export default function IntelSourceItemsPage() {
             ['geocoded', source.geocoded], ['awaiting geo', source.awaiting_geo || null],
             ['last fetched', source.last_fetched ? `${fmtAbs(source.last_fetched)} (${relativeTime(source.last_fetched)})` : 'never'],
             ['latest record', source.last_published ? fmtAbs(source.last_published) : null],
-            ['category', source.category], ['ttl', source.ttl_ms ? `${Math.round(source.ttl_ms / 60000)} min` : null],
+            ['category', source.category],
             ['upstream', source.url && isSafeUrl(source.url) ? <a href={source.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{source.url}</a> : source.url],
           ]} />
           {isBreach && <div className="mt-2 text-[11px] text-accent">Breach corpus: reading records requires the platform-operator role; the server answers 403 otherwise.</div>}
@@ -78,8 +97,10 @@ export default function IntelSourceItemsPage() {
         <Segmented value={since} onChange={setSince} options={SINCE_PRESETS} />
         <Input className="w-[140px]" aria-label="Record type filter" placeholder="record_type" value={rt} onChange={(e) => setRt(e.target.value)} />
         <Toggle on={geo} onChange={setGeo} label="geolocated" />
-        {qApplied && <Segmented value={sort} onChange={setSort} options={[{ value: 'newest', label: 'newest' }, { value: 'relevance', label: 'relevance' }, { value: 'trust', label: 'trust' }]} />}
+        {qApplied && <Segmented value={sort} onChange={setSort} options={[{ value: 'newest', label: 'newest' }, { value: 'relevance', label: 'relevance' }, { value: 'trust', label: 'trust' }, { value: 'hybrid', label: 'hybrid' }]} />}
         <Segmented value={view} onChange={setView} options={[{ value: 'original', label: '原文' }, { value: 'translated', label: 'EN' }, { value: 'both', label: 'both' }]} />
+        <Button size="sm" busy={exporting} onClick={() => exportItems('csv')} title="Export every item matching these filters (GET /api/export)">Export CSV</Button>
+        <Button size="sm" busy={exporting} onClick={() => exportItems('json')}>JSON</Button>
       </form>
 
       {loading && items.length === 0 && <LoadingState />}
@@ -88,6 +109,9 @@ export default function IntelSourceItemsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <BoundNote shown={items.length} total={total ?? (totalGte == null && !hasMore ? items.length : null)} atLeast={totalGte} more={hasMore} noun="items" />
           {meta?.q_applied === false && <Pill tone="danger">query NOT applied by the server</Pill>}
+          {/* sort=hybrid (semsearchapi.c): BM25 and the vector KNN fused; its
+            * total is the fused top-k of each arm, which the server says. */}
+          {sort === 'hybrid' && meta?.hybrid && <span className="font-mono text-[10px] text-accent" title={meta.hybrid.note}>hybrid: fused top-k of full-text and vector arms{meta.hybrid.bounded ? ' (bounded — raise k to widen)' : ''}{meta.hybrid.vector_arm_error ? ' · vector arm failed, full-text only' : ''}</span>}
           {meta?.filters && <span className="font-mono text-[10px] text-osint-muted truncate max-w-full" title={JSON.stringify(meta.filters)}>filters echoed by server</span>}
         </div>
       )}

@@ -167,12 +167,6 @@ $(BIN): $(OBJS) $(OBJLIST)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) -o $@ $(LDLIBS)
 	@echo "built $@"
 
-# Offline self-test of the Python audit tools (OPS-13): fake binary, no network.
-tools-selftest:
-	python3 -W error -m py_compile tools/*.py
-	python3 tools/test_audit_tools.py
-	python3 tools/audit_test_coverage.py --self-test
-
 # OPS-07: every core/*.c and lib/*.c module is included or called by a test, or
 # is listed with a reason in tools/test-coverage-allow.txt. Offline.
 test-coverage-list:
@@ -263,6 +257,17 @@ pagewalktest:
 	./bin/pagewalk_test
 	python3 tests/paging_core_single.py
 
+# Offline test for the GTFS Realtime protobuf decoder (lib/gtfsrt.c). Every
+# fixture is hand-encoded bytes: a negative int32 delay (a ten-byte varint),
+# an alert with two translations, unknown fields of every wire type skipped,
+# truncation rejected at every cut, and a zero-byte body refused as "not a
+# feed" while a bare FeedHeader is an honest empty. No network.
+.PHONY: gtfsrttest
+gtfsrttest:
+	@mkdir -p bin
+	$(CC) $(CFLAGS) -o bin/gtfsrt_test tests/gtfsrt_test.c lib/gtfsrt.c -lm
+	./bin/gtfsrt_test
+
 # Offline round-trip for the JWT public-key path (core/auth.c). Generates real
 # RSA-2048 and P-256 keys, publishes them as JWKs, signs real JWTs and runs the
 # real jwk_to_pkey/verify_asym — because the failure mode of a wrong public key
@@ -272,7 +277,7 @@ pagewalktest:
 authtest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/auth_jwk_test tests/auth_jwk_test.c \
-	  third_party/cJSON.c $(LDLIBS)
+	  core/jo_codec.c third_party/cJSON.c $(LDLIBS)
 	./bin/auth_jwk_test
 
 # Unit/contract tests. Each test #includes the .c it exercises so it can reach
@@ -452,6 +457,27 @@ collectors-def-check: $(BIN)
 	python3 tools/gen_collectors_def.py .run/census-check.tsv > /dev/null && \
 	echo "collectors-def-check: every registered collector has a def line"
 
+# The measuring tools' own fixtures, offline. Each pins the tool's model of
+# the engine against fixtures the previous model got wrong (see each tool's
+# self_test). measure_thresholds and cleanup_stale_uids run from
+# tests/unit/run.sh already; the rest had a self-test nothing ran, or none.
+TOOLS_SELFTEST := ctable jo_http hpjson gen_hp_batch audit_idkeys \
+                  diagnose_emit_keys audit_page_two audit_batch_reachable \
+                  probe_hp_batch measure_thresholds threshold_label
+# Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit
+# tests run offline, and the test-coverage audit checks itself.
+tools-selftest:
+	@fail=0; \
+	python3 -W error -m py_compile tools/*.py || { echo "tools-selftest: py_compile FAILED"; fail=1; }; \
+	python3 tools/test_audit_tools.py || { echo "tools-selftest: test_audit_tools FAILED"; fail=1; }; \
+	python3 tools/audit_test_coverage.py --self-test || { echo "tools-selftest: audit_test_coverage FAILED"; fail=1; }; \
+	for t in $(TOOLS_SELFTEST); do \
+	  python3 tools/$$t.py --self-test || { echo "tools-selftest: $$t FAILED"; fail=1; }; \
+	done; \
+	python3 tests/audit_source_exhaustiveness.py --selftest-only || { echo "tools-selftest: audit_source_exhaustiveness FAILED"; fail=1; }; \
+	python3 tools/audit_url_limits.py --self-test || { echo "tools-selftest: audit_url_limits FAILED"; fail=1; }; \
+	exit $$fail
+
 # Every manifest gate in one command, in the order they are meant to run:
 # duplicate ids/endpoints against the tree, paging declared where the endpoint
 # pages, reachability (rule 3), then the live probe. The probe's pass list is
@@ -533,9 +559,9 @@ registry-floor: $(BIN)
 	   echo "$$ovf row(s) DROPPED at registration — a table cap is eating sources"; exit 1; \
 	 fi; \
 	 if [ "$$dead" -ne 0 ]; then \
-	   echo "$$dead row(s) NEVER RUN — interval 0 under a collector that is not"; \
-	   echo "  \"osint\" and not an internal \"_\" lane, so neither the scheduler"; \
-	   echo "  nor is_entity_pivot() reaches them (house rule 3)"; exit 1; \
+	   echo "$$dead row(s) NEVER RUN — interval 0 and not an entity pivot by"; \
+	   echo "  registry_is_entity_pivot() (no {q…} token, no filter_query), so"; \
+	   echo "  neither the scheduler nor the dispatcher reaches them (house rule 3)"; exit 1; \
 	 fi; \
 	 if [ "$$kmm" -ne 0 ]; then \
 	   echo "$$kmm row(s) KIND-MISMATCH — a collector starting with \"_\" must declare"; \

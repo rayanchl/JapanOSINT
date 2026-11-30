@@ -180,3 +180,11 @@ of prose glued to it. `gen_hp_batch.py` now rejects that shape by name.
 
 Engine subtleties worth knowing before writing a row:
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 3222c5254) -->
+* **OVERTURNED — kept as the record of a removal that did not stand** (see the browser-profile paragraph under rule 1: `FAA_REGISTRY` and `US_FAA_AIRCRAFT_REGISTRY` are registered again, on an `HA_BROWSER` line). **`registry.faa.gov` is gone, and the measurement is why.** Three rows read

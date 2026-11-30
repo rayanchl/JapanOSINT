@@ -123,3 +123,71 @@ Every source's pages show `declaredInterval`, `policyInterval` and `policy`
 `tests/unit/test_cadence.c` pins the rules, the persistence and the refusals.
 
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 2514,2516c4446,4506) -->
+scheduled rows main held by the time this merged). **The default is 40 since
+2026-11-16** (the owner's decision, "Fixed default of 40"; ceiling 128). Two
+sessions measured the pool that week and agree on what bounds it: one on the
+full registry over 180 s boots (8 / 24 / 48 workers: 1.38 / 2.09 / 2.50 runs/s,
+no refused write at any of them; the 6 h policy needs ~4.5, which no setting
+reached from the measuring container) — a reading that alone suggested 24 and
+shipped on main as 24 for nine days — and one against a single database for
+240 s a setting (8 / 32 / 40 workers: 250 / 483 / 479 runs, no lock error). 40
+is the owner's choice knowing both. The dispatcher also walks the registry on a
+stride (`sched_walk_index`) so one host's rows do not fill the queue together,
+and a wall-clock step shifts the whole plan (`sched_clock_step`); and the
+policy held the 22 real-time feeds (`wolfx-eew` 10 s, `jma-tsunami` 60 s) at
+six hours until the two rules below ended it.
+
+**TWO REALTIME RULES, ONE INSIDE THE OTHER, AND THEY DO DIFFERENT JOBS** (both
+the owner's decisions of 2026-11-14, taken in two sessions and merged on
+2026-11-29). *Which rows the cadence policy does not govern* is the wider one,
+this branch's: a transport source, or any source declaring under an hour
+(`cadence_exempt_reason()`, the paragraph after next). *Which rows get the
+front of the queue under a backlog* is the narrower one, main's: a row
+declaring under 300 s (`CAD_REALTIME_SEC`, `cadence_is_realtime()`), because
+64 reserved slots can serve 22 feeds and cannot serve 3,149. Every row of the
+narrow class is in the wide one, so no row is exempt by one rule and held by
+the other.
+
+**A REAL-TIME FEED GETS THE FRONT OF THE QUEUE** (`CAD_REALTIME_SEC` in
+`core/cadence.h`): a row that DECLARES an interval under 300 s runs as
+declared under any policy — global, floor or ceiling — because an earthquake
+early warning read every six hours is not a slower feed, it is a useless one.
+To slow one down, set its own interval from its page. Two things in the
+dispatcher make the interval real under a backlog, which is the normal state
+at 96,472 scheduled rows: the last `SCHED_RT_RESERVE` (64) slots of the queue
+are theirs alone, and a healthy real-time row's key sits below every priority
+band — a failing one keeps its band, so backoff is not bypassed. Measured on a
+live boot at 8 workers with the queue pinned full and 17,187 rows deferred:
+`wolfx-eew` ran 21 times in 240 s, the 60 s feeds 4 times, `odpt-train`
+(30 s) 8 times. Run one by one the same day, 16 of the 22 store records;
+`odpt-train` needs its ODPT key and says so, and `certstream-jp`, `odpt-bus`,
+`flightradar-jp`, `airplanes-live-mil` and `nerv-feed` returned nothing or
+were refused from the measuring container — one reading each, nothing changed
+on it.
+
+**Realtime rows run outside the policy** (2026-11-14, the owner's decision:
+"let all transport or live-needing sources be real time"). A transport source
+(category `transport`) or any source declaring an interval under an hour runs
+at its OWN cadence — declared, or measured for an adaptive row — the same way
+a `_` maintenance pod always has. One rule, `cadence_exempt_reason()` in
+`core/cadence.c`, applied in ONE place — `source_interval_default()`, through
+`cadence_apply_for()` — which `sched_row_interval()`, `sched_next_due()` and
+every source page already read (`policy`/`cadenceBasis` say `realtime` or
+`pod`); the cost estimate counts the same rows as `exempt_rows`. The two
+sessions met on this in a merge: main exempted pods inside that function, this
+branch exempted pods and realtime rows beside it, and the merge keeps main's
+one composition with the wider rule in it. An operator's per-source interval still outranks it. Why
+the boundary is an hour, measured: 1,024 rows declare under an hour and only
+ONE of them between 30 and 60 minutes, while 2,006 of the 2,239 transport rows
+declare LONGER than six hours (static timetables), so for those "real time"
+means as declared and they run less often than the policy would make them. The
+cost: about +122,000 runs a day on ~345,000. It is what makes the departures
+board's GTFS-RT delays live, since the board ignores a delay older than 30
+minutes. `test_sched_backoff.c` pins both halves and the 3,599 / 3,600 s edge.

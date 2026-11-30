@@ -51,7 +51,7 @@ static void urlenc(const char *s, char *o, size_t n) {
 
 static cJSON *run_fetch(const char *key, const source_ctx *ctx, void *ud) {
   (void)ud;
-  const char *q = getenv("NETLAS_QUERY");
+  const char *q = jo_getenv("NETLAS_QUERY");
   if (!q || !*q) q = "geo.country:\"Japan\"";
   long size = jo_env_long_strict("NETLAS_LIMIT", 100, 1, LONG_MAX);
   char enc[512];

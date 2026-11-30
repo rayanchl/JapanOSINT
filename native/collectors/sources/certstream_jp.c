@@ -24,7 +24,7 @@
 #define WS_URL "wss://certstream.calidog.io/"
 #define MAX_EVENTS 500
 
-typedef struct { cJSON *events; } cs_ud;
+typedef struct { cJSON *events; int msgs; } cs_ud;   /* msgs: every message received, .jp or not */
 
 static const char *so(cJSON *o, const char *k) {
   cJSON *v = o ? cJSON_GetObjectItem(o, k) : NULL;
@@ -34,6 +34,7 @@ static const char *so(cJSON *o, const char *k) {
 static int on_msg(const char *data, size_t len, void *udp) {
   (void)len;
   cs_ud *u = (cs_ud *)udp;
+  u->msgs++;
   cJSON *msg = cJSON_Parse(data);
   if (!msg) return 0;
   const char *mt = so(msg, "message_type");
@@ -90,14 +91,26 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int window = jo_env_int_strict("CERTSTREAM_WINDOW_MS", 10000, 1, INT_MAX);
   const char *hdrs[] = { "User-Agent: JapanOSINT/1.0", NULL };
 
-  cs_ud u = { cJSON_CreateArray() };
+  cs_ud u = { cJSON_CreateArray(), 0 };
   int got = ws_collect(WS_URL, hdrs, window, MAX_EVENTS, on_msg, &u);
-  if (got <= 0 && ws_last_oversize_dropped() == 0) {
-    /* Rule 1: no handshake, or an open socket that sent nothing for the
-     * whole window, is a failed fetch - not an empty source. */
-    fprintf(stderr, "[certstream-jp] %s\n", got < 0
-            ? "websocket connect/handshake failed (no data obtained)"
-            : "websocket opened but delivered no message in the window");
+
+  /* A stream that could not be opened, or that delivered NOTHING, is a failed
+   * run and not a quiet minute (2026-11-16). ws_collect() returns -1 when the
+   * handshake fails - including when the linked libcurl has no ws/wss
+   * protocol at all - and the handshake can succeed while the stream stays
+   * silent (certstream.calidog.io answered 101 and then sent ZERO frames in
+   * 25 s). Certstream relays every CT log entry world-wide plus heartbeats,
+   * so zero MESSAGES of any kind in the window is the relay not sending,
+   * never "no .jp certificate this minute"; that honest empty is msgs > 0
+   * with no .jp match, and still returns 0. A frame dropped as oversize was
+   * still received (ws_last_oversize_dropped), so it is not silence either.
+   * Returning -1 lets the scheduler file the collector-fetch-failure. */
+  if ((got < 0 || (got == 0 && u.msgs == 0)) && ws_last_oversize_dropped() == 0) {
+    fprintf(stderr, "[certstream-jp] %s (window %d ms, messages %d)\n",
+            got < 0 ? "websocket could not be opened (handshake failed, or "
+                      "this libcurl has no ws/wss support)"
+                    : "stream opened but delivered no message at all",
+            window, u.msgs);
     cJSON_Delete(u.events);
     return -1;
   }

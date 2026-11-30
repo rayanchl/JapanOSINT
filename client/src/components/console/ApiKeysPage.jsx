@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { LuKey, LuKeyRound, LuLock, LuRefreshCw } from 'react-icons/lu';
-import { api, ApiError, isForbidden } from '../../api/client.js';
+import { api, ApiError, isForbidden, errorMessage } from '../../api/client.js';
+import { probeSource, setProbeConsent, mergeStatusRow, probeSummary } from '../../api/probe.js';
 import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
@@ -104,8 +105,16 @@ export default function ApiKeysPage() {
     <Page
       title={scope === 'platform' ? 'Platform keys' : 'API keys'}
       subtitle={scope === 'platform'
-        ? 'Server-wide default credentials every workspace falls back to. Platform operators only.'
-        : 'Bring your own keys. Each value is encrypted per workspace and injected into collectors at run time.'}
+        /* Stated as it is (2026-11-12): a workspace key is used for THIS
+         * workspace's on-demand pivots (an entity lookup run from its searches),
+         * resolved before the platform key, and scrubbed from what the run
+         * stores (core/osint_dispatch.c, core/keysapi.c). Scheduled collection
+         * into the shared corpus still uses the platform keys, and so do the
+         * hand-written collectors that read their key outside the declarative
+         * engine. Until 2026-11-12 nothing read workspace keys at all, which is
+         * what this line used to say. */
+        ? 'The credentials collectors actually use (the server process environment, plus any overlay set here). Platform operators only.'
+        : "Workspace keys are stored encrypted and used for this workspace's on-demand pivots (entity lookups run from its searches), before the platform key. Scheduled collection still uses the platform keys (Platform keys / PUT /api/keys)."}
       actions={(
         <>
           {auth.isPlatformAdmin && (
@@ -204,6 +213,7 @@ export default function ApiKeysPage() {
 /* ------------------------------------------------------------------------ */
 
 function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClose, onUpdated }) {
+  const auth = useAuth();
   const navigate = useNavigate();
   const [working, setWorking] = useState(row);
   const [revealed, setRevealed] = useState(null);
@@ -222,6 +232,7 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
   if (workingOf !== row) { setWorkingOf(row); setWorking(row); setRevealed(null); setNewValue(''); setError(null); setSaved(false); }
 
   if (!row || !working) return null;
+  const canReveal = auth?.isPlatformAdmin === true && (scope === 'platform' || Boolean(auth?.canManageWorkspace));
   const base = scope === 'platform' ? '/api/keys' : '/api/tenant-keys';
   const usedBy = statusRows.filter((s) => (s.envVars || []).some((v) => v.name === row.name));
   const roleFor = (s) => (s.envVars || []).find((v) => v.name === row.name)?.role;
@@ -267,15 +278,26 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
           <Row label="Role">{working.role}</Row>
           <Row label="Status"><span className={working.set ? 'text-neon-green' : 'text-accent'}>{working.set ? 'Set' : 'Unset'}</span></Row>
           <Row label="Source"><span className={working.byok ? 'text-accent' : ''}>{sourceLabel}</span></Row>
-          {scope === 'workspace' && <div className="text-[11px] text-osint-muted pt-2">Your key is encrypted per workspace. When unset, collectors fall back to the platform default automatically.</div>}
+          {scope === 'workspace' && <div className="text-[11px] text-osint-muted pt-2">Your key is stored encrypted for this workspace and used for this workspace's on-demand pivots, in place of the platform key; it is redacted from everything those runs store. Scheduled collection uses the platform keys, and a source whose collector is hand-written (not a declarative row) still reads the platform key.</div>}
         </Section>
 
         <Section label="Current value">
           {revealed === null ? (
             <div className="space-y-1.5">
-              <Button variant="primary" busy={busy} onClick={reveal}>Reveal value</Button>
+              {/* GET /api/tenant-keys/:name returns the decrypted key and the
+                * server requires a PLATFORM OPERATOR for it (httpd.c, the
+                * tenant-keys block) on top of keysapi.c's owner/admin check.
+                * The button was offered to everyone with "Owner or admin role
+                * required", so a workspace owner clicked it and got 403
+                * (2026-11-07). /api/keys (platform scope) is operator-only
+                * already. */}
+              {canReveal
+                ? <Button variant="primary" busy={busy} onClick={reveal}>Reveal value</Button>
+                : <div className="text-xs text-osint-muted italic">Hidden.</div>}
               <div className="text-[11px] text-osint-muted">
-                {scope === 'workspace' ? "Reveals your workspace's own key only (never the platform key). Owner or admin role required." : 'Reveals the overlay value; the .env-baked value is never returned.'}
+                {scope === 'workspace'
+                  ? "Reveals this workspace's own stored key only (never the platform key). Requires a platform operator who is also an owner or admin of this workspace; every reveal is audited."
+                  : 'Reveals the overlay value; the .env-baked value is never returned. Platform operators only.'}
               </div>
             </div>
           ) : revealed === '' ? (
@@ -364,36 +386,17 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
         onConfirm={() => { setConfirmClear(false); write(''); }}
         title="Clear this key?"
         confirmLabel="Clear"
-        message={scope === 'workspace' ? "Removes your workspace's key. Collectors fall back to the platform default if one exists." : 'Removes the overlay value. The server falls back to the .env-baked value if any.'}
+        message={scope === 'workspace' ? "Removes your workspace's stored key. Collectors are unaffected: they use the platform keys, not workspace keys." : 'Removes the overlay value. The server falls back to the .env-baked value if any.'}
       />
     </Sheet>
   );
 }
 
 /** Probe / consent controls for a keyed source (iOS `ProbeActionsView`).
- *  POST /api/status/:id/probe · POST /api/status/:id/consent {consent} — both operator-gated. */
-/**
- * Fold a probe / consent response into the /api/status row it belongs to.
- * Those responses are PARTIAL (probe: probe* fields + reachable/error;
- * consent: {ok,id,probeConsent}); replacing the row with one dropped
- * requiresKey/envVars/name, and the keyed-source lists — which filter on
- * requiresKey — then lost the row entirely.
- */
-export function mergeStatusRow(rows, updated) {
-  if (!Array.isArray(rows) || !updated?.id) return rows;
-  const { ok: _ok, ...patch } = updated;
-  return rows.map((s) => (s.id === updated.id ? { ...s, ...patch } : s));
-}
-
-/** Toast text for a probe response: the server sends `reachable` + `error`
- *  and an HTTP status, never a `status` field. */
-export function probeSummary(r) {
-  if (!r || typeof r !== 'object') return 'Probe: no response body';
-  const code = r.probeResponseStatus != null ? `HTTP ${r.probeResponseStatus}` : null;
-  if (r.reachable === true) return `Probe: reachable${code ? ` (${code})` : ''}`;
-  if (r.reachable === false) return `Probe: unreachable — ${r.error || code || 'no response'}`;
-  return `Probe finished${code ? ` (${code})` : ''}`;
-}
+ *  POST /api/status/:id/probe · POST /api/status/:id/consent {consent} — both
+ *  operator-gated. The calls and the row merge live in api/probe.js, the one
+ *  copy SourcesPanel uses too; re-exported here for existing importers. */
+export { mergeStatusRow, probeSummary };
 
 /** A search row (health.credentials_required) in the shape the key sheet reads. */
 export function gatedAsStatusRow(r) {
@@ -427,9 +430,7 @@ export function ProbeActions({ row, onUpdate }) {
   const run = async (kind) => {
     setBusy(kind); setError(null);
     try {
-      const r = kind === 'probe'
-        ? await api.post(`/api/status/${encodeURIComponent(row.id)}/probe`)
-        : await api.post(`/api/status/${encodeURIComponent(row.id)}/consent`, { consent: !row.probeConsent });
+      const r = kind === 'probe' ? await probeSource(row.id) : await setProbeConsent(row.id, !row.probeConsent);
       if (r && r.id) onUpdate?.(r);
       if (kind === 'probe') toast(probeSummary(r), { tone: r?.reachable === false ? 'danger' : 'accent', ttl: 5000 });
       else toast(r?.probeConsent ? 'Auto-probe allowed' : 'Auto-probe disabled');
@@ -441,7 +442,7 @@ export function ProbeActions({ row, onUpdate }) {
       <Button size="sm" busy={busy === 'probe'} onClick={() => run('probe')}>Probe now</Button>
       <Button size="sm" busy={busy === 'consent'} onClick={() => run('consent')}>{row.probeConsent ? 'Disallow auto-probe' : 'Allow auto-probe'}</Button>
       {row.missingVars?.length > 0 && <span className="text-[10px] text-accent font-mono">missing: {row.missingVars.join(', ')}</span>}
-      {error && <span className="text-[10px] text-neon-red font-mono">{error.message}</span>}
+      {error && <span className="text-[10px] text-neon-red font-mono">{errorMessage(error)}</span>}
     </div>
   );
 }

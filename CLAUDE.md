@@ -11,6 +11,7 @@ That number is dated; `make source-count` and `native/tools/registry-floor.txt`
 measure after every merge and re-record both floors (`make source-floor-record
 registry-floor-record`), never add arithmetic. Ledger: `docs/SOURCE_COUNT_LEDGER.md`,
 history `docs/history/source-count-ledger-notes.md`.
+Re-measure after the 2026-11-29 merge with main: main's own reading was 110,168 to 110,255 depending on the pass (ledger notes), this tree's 105,228 predates the merge. Do not add the two.
 
 ## 1. Never fabricate data
 
@@ -25,7 +26,29 @@ emitted as findings, or seeded values standing in for a failed fetch.
 - An anchor calendar whose labels are all under 3 chars files `anchors-unlabelled`; never lower the label minimum.
 - A nested record (every field an object) stores nothing in VJSON; use hpengine dotted `id_keys`/`title_keys` (`EGOV_LAW_LIST_ALL`). `,` chooses so one row can key on both wrapped and flat shapes.
 
-History: `docs/history/rule1-fetch-failure-disclosure.md`.
+- A site in MAINTENANCE serves one page to every path; its remedy is WAIT, not a gap, agent or re-point. Read the body's own `<title>` (`jo_title_says_maintenance`, `lib/jocore.h`), never the whole body; `jo_body_says_maintenance` (an HTML document, statement phrases) is read ONLY on a status that already failed (JAIRO 503 has no title). Never decide a row's fate on a reading taken while its publisher is down.
+- One refusal test for all five mode drivers: `hp_body_refusal_at`. A phrase test needs to know the body's kind (`jo_body_is_html`, one function `feed_body_is_html`): a declared-empty reply is never an HTML document. Cloudflare challenge marker is `cf_chl_opt`, measured; `cdn-cgi/challenge-platform` is not (it sits in ordinary error pages). `body_parsed` is omitted when the status was not 2xx.
+- A fusion collector (`lib/unified.c`) returns -1 only on TOTAL upstream failure; partial stays silent. A gated upstream counts as served.
+- A credential gate must call `jo_needs_credential` (one `collector-needs-credential` row, rc 0); `make lint-sources` `gated-without-notice` is unbaselined. Name the env var from the gate's own condition, not a log line.
+- `return n >= 0 ? 0 : -1` is a defect only where zero cannot be honest; "honest empty, never -1" is a claim about the upstream and can be false. A bespoke collector's reasoned empty goes stale once the disclosure machinery exists.
+- Re-read a row before acting on a note about it (a third of every verdict column was transient). Identical byte counts across unrelated hosts group candidates; they do not make a family, and across rows meant to differ by a filter they mean the filter is ignored.
+- A 403 remedy: ask the ENGINE agent again first (40.9% of one 403 column was transient), then bisect; measure a candidate through `--run` before writing an `HA_COMPAT` line. Most remaining 403s are Cloudflare challenges no agent reaches.
+- The text fetch path records its status (`feed_last_json_status()`, `feed_last_failed_body()`) so a bespoke collector can tell a maintenance 503 from a moved endpoint. An export over the body ceiling fails as `rc=-1 bytes=0`; the `[http]` line names the cause.
+- Overpass reports errors in a 200's `remark` field, read nowhere: unmeasured, needs one mirror caught mid-timeout.
+- A taken-over domain passes probe and emit; scan item titles, then read hits. Removals still go in `docs/removed-sources-<date>-<why>.tsv`.
+
+History: `docs/history/rule1-fetch-failure-disclosure.md`, `docs/history/rule1b-down-sources.md`.
+
+## 1b. A source that stops working is kept and marked down
+
+Owner's decision 2026-11-29: a source found by a real probe on a publisher's own endpoint is NOT removed when it stops answering.
+
+- It stays registered and is marked down at run time (fetch-failure record, `sources.status` offline, quarantine after 12 failures with a weekly re-probe: `JO_SCHED_QUARANTINE_AFTER`, `JO_SCHED_QUARANTINE_PROBE_SEC`) and in `docs/down-sources.tsv` (date, last reading, reason, what brings it back; delete the line when it stores again).
+- Never put "down" in a row's name, tags or description.
+- Still removed (wrong or duplicate data): a second reading of something another row reads, a taken-over domain, an ignored filter (rule 4d), a row that only stored navigation/placeholder content. Evidence in `docs/removed-sources-<date>-<why>.tsv`.
+- This supersedes "removed rather than left registered and failing"; earlier removals are not restored wholesale. Rows main retired as twins/self-hops stay retired.
+
+History: `docs/history/rule1b-down-sources.md`.
 
 ## 2. Never discard data — a source that is called must be used exhaustively
 
@@ -42,6 +65,12 @@ Use everything a call returns: every record, field, page, and the detail endpoin
 - A declared page size is not evidence the server honours it. Offset/page walks over live data need a stable sort on the row's own id and the offset bound in the first URL; a small collision there is a skip until measured otherwise.
 - A ceiling can be the upstream's, served as an empty 200 (Japan Search `from+size<=2000`) or 408/400; probe one record past the ceiling before raising `page_max`.
 
+- `detail-self-hop` also sees a hop that FILTERS its own collection by a query parameter (RPC-style `act=`/`mode=` excluded); a hop that adds nothing is removed, one that adds fields carries `detail-self-hop-ok:` with the measurement. A detail body is merged under `detail.*` and competes in the id fallback lists: declare `id_keys`/`title_keys` on every detail row.
+- An export that fits one response (ODS `/exports/json`, ENA `limit=0`) beats paging: no seam, no key question. Over the 64 MB ceiling it fails; keep paging there.
+- `page_param` must be spelled exactly as the URL spells it (`%24offset` vs `$offset` appends a second offset); `make lint-sources` `page-param-spelling`. A sweep braked at `JO_PAGE_MAX=2` reads such a row OK; read the truncation notice or run `audit_cycle_advance.py`.
+- A pager the walk does not know reads ONE page of a long collection (DHS `perpage`/`page`, declared total `RecordCount`); add to `PAGERS` and both declared-total lists together. A key list over 512 bytes is cut by `hp_pick_s` (registration prints `KEY LIST TOO LONG`). A path-valued detail key keeps its slashes.
+- Detail budget is a count OR a clock (`JO_HP_DETAIL_SEC`); size `page_max` so the clock does not leave `_detail_pending` on a cycling row.
+
 History: `docs/history/rule2-exhaustiveness-and-paging.md`.
 
 ## 3. A registered source must actually be reachable
@@ -50,6 +79,8 @@ History: `docs/history/rule2-exhaustiveness-and-paging.md`.
 
 - Converting a scheduled row to a pivot needs `interval = 0` plus a `{q` token; no collector relabel. `registry_is_entity_pivot()` in `native/registry.c` is the one rule (dispatcher and `service_vec` share it).
 - `make registry-floor` fails on `NEVER-RUNS` and `KIND-MISMATCH` rows. What a source IS is the explicit `.kind` (`SOURCE_KIND_FEED|PIVOT|POD|PROBE`, read only via `source_def_kind_of()`); never test the collector's `_` prefix for behaviour (pods and `PORT_SCANNER` declare POD/PROBE; a `_` collector must match).
+- CONFLICT(main vs branch): main documents the `_` prefix as the convention exempting pods from `NEVER-RUNS` and the cadence policy; this branch's `.kind` rule stands.
+- `registry.c` prints `NEVER-RUNS` through `source_never_runs()`; it is not a collector-label test (the `osint` label is gone).
 - Check: `python3 native/tools/audit_batch_reachable.py docs/candidate-sources-batch*.txt`.
 - `osint_lookup()` resolves a unique case-fold match; an ambiguous fold is refused. Dispatch resolves a misspelling to the nearest entity pivot only.
 - Every source self-registers (`REGISTER_SOURCE` or `HP_REGISTER_TABLE`); there is no separate "service" type. A row with no `.url` is rejected at registration (named on stderr); `index_url` rows still need one.
@@ -66,6 +97,8 @@ Probe PASS says an endpoint answers; it does not say the engine turns records in
 - Gate and engine disagree: reproduce the tool's exact invocation; check the build's exit before trusting a measurement.
 - `audit_registry_emit.py` pins a copy of the binary at startup so a concurrent `make` cannot break it (`--no-pin` opts out).
 
+- Verdicts: `SIZE_CAPPED` (hit `--file-limit`; raising `--timeout` cannot move it) is unmeasured like `SLOW`. `ulimit -f` counts blocks that differ by shell: `tools/jo_ulimit.py` measures it; `--workdir /dev/shm` costs `--jobs x --file-limit` of RAM.
+
 ### 4b. Emitting is not storing either
 
 `records=N` counts `emit()` calls; the sink upserts on `remote_key`, so colliding keys report a healthy N and store one row.
@@ -78,6 +111,12 @@ Probe PASS says an endpoint answers; it does not say the engine turns records in
 - VJSON precedence list (`id`, `uid`, `guid`, ...) finding nothing keys on the first scalar; use `VJSON_KEYED` / `VJSON_IDKEYS` (`_vjson_idkeys.inc`, same `+` semantics). Delete the `VJSON(...)` block you replace.
 - A collision that is really a skip is the worst shape: an unordered offset walk serves one record twice and skips another with no trace.
 - UID-COLLISION of exactly one page size on a `page_walk` row is the walk's page-1 probe; bind `&page=1`, do not widen `id_keys`. An inclusive cursor repeats one record per boundary; same advice.
+- A COLLISION verdict is a ranking, never a budget of loss, and most of a list is stale: the verdict counted a disclosure as a lost record (`emitted` includes notices), the sweep predates a fix, or the in-page guard already kept differing records. Re-measure first; check the tree before calling a row open; a re-read pair separates a key defect (same number twice) from drift (moves), over weeks only with care.
+- The discriminator is the EMIT BATCH, not the request: a guard spans one array; a row's request count says nothing until you know how many times it emits.
+- No-key fallback is a DIMENSION: VJSON keys `hash(title,link,date)`, hpengine the record's first scalar, only VGEO hashes the whole feature. `tools/audit_distinctness.py` (`--try-key`) compares a candidate with the ceiling AND the row's current loss; a key resolving on no record is `KEY_UNMATCHED`, never healthy. Apply a key only after the ENGINE has run the whole collection on it; two pages can be too few.
+- Socrata `:id` is minted when a row is created and churns on a wholesale replace (`tools/socrata_id_churn.py`); prefer a measured publisher key. `awc-obstacles`-style seam inflation is invisible to counts; the run line prints the guard's flagged count.
+- `occurrence_rows=1` is declared on every register of events in a file (65 Tokyo crime/precursor rows) and NOT on count tables (`crime-statistics`). A hand-picked "do not probe" tiny-loss class hid 19 one-page rows: a one-page read is `ONE_PAGE_ONLY`, not a measurement.
+- A name/title key change is an identity change when a row has no `id_keys` (title is the identity): re-run through the engine after a title pass.
 - Parsing: check one record's `properties` the first time a non-comma CSV ships; the record count says nothing about fields.
 
 ### 4c. Two tools reading one manifest must read it the same way
@@ -92,6 +131,7 @@ Probe PASS says an endpoint answers; it does not say the engine turns records in
 - An entity pivot whose API ignores its filter returns an unrelated collection with HTTP 200. Run `python3 native/tools/probe_hp_batch.py docs/candidate-sources-batch<N>.*.txt --check-filter` once per batch; `FILTER_IGNORED` is fatal (drop or re-point).
 - A Socrata `/api/catalog/v1` needs `domains=` and `search_context=`; an FDSN node runs only some services (ask `/fdsnws/<service>/1/version`).
 - Send a control parameter (`frobnicate=7`, `sort=notacolumn`) before believing a sort or filter works. A 400 tells you a shape was rejected, only an unknown field inside a well-typed value tells you the order is honoured. An unrecognised parameter can FILTER (Gazette `sort-by`); compare the upstream total before and after.
+- Scheduled rows are pivots frozen at authoring time: `tools/audit_scheduled_filter.py` asks one member of a URL family for a value that cannot exist. A redirect that drops the query string (data.go.jp to data.e-gov.go.jp) ignores every filter: read the redirect chain before blaming the API. A Socrata domain catalogue is not scoped to its domain (`domains=`, `search_context=`).
 - Read the body on a 200: error pages, PHP warnings, `code=500` envelopes and maintenance pages arrive as successes.
 
 History: `docs/history/rule4-emit-store-identity.md`, `docs/history/manifest-parser-and-tls.md`.
@@ -118,6 +158,9 @@ History: `docs/history/rule4-emit-store-identity.md`, `docs/history/manifest-par
 - Declare `title_keys`/`id_keys` for anything not named `name`/`title`/`id`; a generated row's keys are guesses until measured (`tools/audit_idkeys.py`).
 - ArcGIS: `orderByFields=<objectIdField> ASC` (read layer metadata). WFS needs `sortBy` for `startIndex`.
 - `filter_query=1` filters locally: wrong when the server already filters on `{q}`. A record's `body` is text, never JSON. Detail hops carry the row's headers. Use `lib/seenset.c` and `jo_strcasestr`/`jo_memmem` (`lib/jocore.h`), never glibc's. Later-page failures are disclosed (`failed_page*`) except after a short page.
+- `JO_UNIT_MATCH=<substring>` runs ONE unit test (`JO_UNIT_SKIP=<regex>` the inverse; the run ends `PARTIAL RUN`). `tests/unit/run.sh` seeds one template DB; `db_open` fingerprints the seed.
+- `lib/mlit_ksj.h`-style shared helpers and fusions must disclose; `hp_body_refusal_at` and `jo_*maintenance` live in `lib/jocore.h`: a bespoke collector calls them, never a copy. A personal contact address stays out of rows: `JO_CONTACT_MAILTO` (`http_optional_key_url()`).
+- Every outbound fetch refuses private addresses by default (`JO_HTTP_BLOCK_PRIVATE=0` restores the floor); operator endpoints use `http_request_service()`, a webhook or scraped image URL `http_request_strict()`; the egress proxy peer is allowed on address AND port. Client IP behind a proxy is `req_client_ip()` with `JO_TRUSTED_PROXIES`; a new per-IP limit never reads `c->rem`.
 - Adding an `hp_source` field: add it to `STR_OPTS`/`INT_OPTS` in `native/tools/gen_hp_batch.py` in the same change (third place that gets forgotten).
 
 History: `docs/history/engine-row-authoring-history.md`, `docs/history/batches-and-tooling.md`.
@@ -132,6 +175,10 @@ History: `docs/history/engine-row-authoring-history.md`, `docs/history/batches-a
 - A new beat's group goes in `native/tools/gen_collectors_def.py` (OVERRIDES/KEYWORDS/CATEGORY_GROUP), never hand-edited in `core/collectors.def`; `make collectors-def` then rebuild.
 - Every UA/contact decision lives in `core/host_agents.def` (one line per host: `HA_NOCOLLECTOR`, `HA_CONTACT`, `HA_RCORP`, `HA_COMPAT`, `HA_BROWSER`, `HA_SEC`); `./bin/japanosint --host-agents` prints it; the probe reads the same file. Admit a browser profile only after bisecting; no URL in a header (lint reads it as an endpoint).
 - **SEC contact is a credential, `SEC_CONTACT`** (or `$SEC_CONTACT_UA` full string, which wins): `HA_SEC` is a template filled by `http_contact_ua()`; set via `PUT /api/keys/SEC_CONTACT` (an `@` address, no CR/LF). Unset, no request goes to an SEC host: `http_request()` refuses with `http_credential_refusal()` and a `collector-status-notice` (`GATED`). No personal address belongs in the tree.
+- CONFLICT(main vs branch): main keeps the owner's address in the `HA_SEC` line of `core/host_agents.def` and lets `$SEC_CONTACT_UA` replace it; this branch's credential rule above stands. Main's measured fact stays: SEC refuses an agent with no `@` address, enforced per path.
+- Two branches that each pass their gates can fail the other's on merge (twins, `-Woverride-init`): run every gate on the merged TREE and rebuild a merged table from clean. Commit and push a merge or a pass as soon as it builds and passes; uncommitted work is lost with the container.
+- Main's batch 69 (Japanese WordPress by publisher) took the number; ours renumbers to 70. A WordPress collection can hold only "Hello world!": `tools/wp_title_scan.py`, a hit is read, not acted on. Classify a beat by what the publisher says it is (`tools/classify_staged_hosts.py`).
+- A similarity cut-off needs labelled pairs: `tools/threshold_label.py` is the labelling page; do not guess a value.
 - macOS CI job cancelled at 15 min by the runner while the other five jobs are green and the change was macOS-green on a previous head: merge and say so in one comment; never an empty commit to re-trigger.
 - "CI is red" is a question (`total_count: 0` jobs means the workflow file is invalid); "just flaky" is a question too (an intermittent assertion means the invariant is intermittently false; instrument the quantity). Do not widen slack.
 - `make unit` links one `ld -r` object, never an `ar` archive (constructors dropped, empty registry); build one-off tests via `tests/unit/run.sh`, not bare `find obj`. CRLF checkout breaks scripts: `git ls-files -z '*.sh' '*.py' | xargs -0 sed -i 's/\r$//'`. Set `JO_DB` to a scratch file for gates. `db_open` stamps a seed fingerprint; `JO_DB_RESEED=1` forces the full pass.
@@ -184,6 +231,9 @@ Every source declares `update_interval_sec`; one operator policy (`core/cadence.
 - `sched_row_interval()` is the one composition: per-source override (`core/source_interval.{c,h}`, `/api/sources/:id/interval`, settings key `interval_sec`) > `cadence_apply(sched_state_base(...))` (measured freshness inside, policy outside). Entity pivots (interval 0) are never touched.
 - Rows with `adaptive_interval=1` are re-bucketed from the newest `published_at` after a run that worked; a refused fetch changes nothing.
 - `sched_next_due()` is the one next-due function; `./bin/japanosint --schedule` prints it. Maintenance pods (kind POD) are exempt from the policy. A row the queue has no room for stays due. Real-time feeds (`wolfx-eew`, `jma-tsunami`) are held at the policy until given their own interval.
+- CONFLICT(main vs branch): main (2026-11-14, owner) exempts real-time rows from the policy: `cadence_exempt_reason()` exempts category `transport` and any declared interval under 3600 s, and `CAD_REALTIME_SEC` (300 s) rows get `SCHED_RT_RESERVE` (64) queue slots. The line above is this branch's; reconcile against the merged `core/cadence.c`.
+- CONFLICT(main vs branch): main's `JO_SCHED_WORKERS` default is 40 (ceiling 128, owner 2026-11-16; shipped as 24 before); this branch's is 96 (clamp 1-256, measured 2026-11-29). The branch value stands above.
+- Main's other scheduler rules: `sched_walk_index` strides the registry so one host's rows do not fill the queue; `sched_clock_step` shifts the plan on a wall-clock step; a restart does not refetch rows less than one interval old.
 
 History: `docs/history/cadence-and-scheduling.md`.
 
@@ -200,6 +250,8 @@ History: `docs/history/cadence-and-scheduling.md`.
 - Tenancy: OSINT records are one shared corpus (tenant `legacy`); what a workspace authors is readable by its members, edits stay with the author, nothing crosses workspaces; case VIEWERs read only. Search history records committed searches only, never per keystroke.
 - Infra audit guarantees (SSRF/hostgate, `core/netjail.c`, bounded LLM lanes, hash-chained audit log): `docs/history/infra-audit.md`.
 - CORS is an explicit allow-list: `JO_CORS_ORIGINS`; unset sends no CORS header.
+- CONFLICT(main vs branch): main says collectors read credentials only through `jo_getenv()`/`jo_env()` with a thread-local resolver (`jo_env_resolver_set`, `lib/joenv.c`, workspace keys, lazy private tenant + `ws:` uid); this branch's one reader is `lib/joenv` `jo_env_*`. Keep one API when the two joenv.c files are reconciled; a direct `getenv` of a credential is a workspace key that never arrives.
+- Source pages: `/api/sources/:id/detail` carries `sched`; main's `fetch_log.bytes_fetched` and ` bytes=N requests=M` run line, `--list-sources`, `--collector-census` and `make collectors-def` stay.
 
 History: `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
 

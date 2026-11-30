@@ -25,7 +25,7 @@
 #include "_verified_macros.inc"
 #include "lib/jocore.h"
 #include <time.h>
-#include "lib/joenv.h"
+#include "lib/pagewalk.h"   /* jo_page_max_for */
 
 static inline void ncbi_pause(void) {
   struct timespec ts = { 0, 350000000L };
@@ -60,7 +60,9 @@ static inline int ncbi_esummary_walk(const source_ctx *c, intel_sink *s,
   long retmax = jsonlist_query_int(esearch, "retmax");
   if (retmax <= 0) retmax = 20;                       /* esearch's own default */
   int page_max = 20;   /* exhaustive-ok: JO_PAGE_MAX runaway ceiling (pagewalk's default), remainder disclosed as a truncation notice */
-  page_max = jo_env_int_strict("JO_PAGE_MAX", page_max, 1, INT_MAX);
+  /* jo_page_max_for, not a hand re-read of $JO_PAGE_MAX (2026-11-07): one
+   * function decides the ceiling for every walk in the tree. */
+  page_max = jo_page_max_for(page_max);
 
   size_t cap = strlen(esearch) + 40;
   char *url = malloc(cap);

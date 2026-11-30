@@ -57,7 +57,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
   int year = gt.tm_year + 1900;
 
-  const char *token = getenv("GITHUB_TOKEN");
+  const char *token = jo_getenv("GITHUB_TOKEN");
   const char *hdrs[5];
   int hi = 0;
   hdrs[hi++] = "accept: application/vnd.github+json";

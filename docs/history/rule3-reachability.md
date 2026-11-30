@@ -93,3 +93,13 @@ Two things now hold it:
   of 2. An AMBIGUOUS fold is refused rather than guessed, because `RELIEFWEB`
   (an osint pivot) and `reliefweb` (a scheduled feed) are two different sources.
 
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 2607,2608c4597,4599) -->
+  interval 0 that `registry_is_entity_pivot()` does not accept — the rule
+  is `source_never_runs()` now, not the collector label this bullet first
+  described (the `osint` label was removed in round 5) — beside the DUPLICATE and OVERFLOW reports it already makes for the same

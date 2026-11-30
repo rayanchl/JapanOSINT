@@ -1,4 +1,6 @@
 #include "entityapi.h"
+#include "jo_page.h"
+#include "../lib/jocore.h"
 #include "entitystore.h"          /* ES_BREACH_TENANT + the scope migration */
 #include "fts.h"
 #include "entity_vec.h"           /* the hybrid search's vector arm */
@@ -170,10 +172,6 @@ static long count1_ts(sqlite3 *h, const char *sql, const char *tenant,
   }
   sqlite3_finalize(s);
   return n;
-}
-
-char *entityapi_stats(db_handle *db, const char *tenant) {
-  return entityapi_stats_scoped(db, tenant, 0);
 }
 
 char *entityapi_stats_scoped(db_handle *db, const char *tenant,
@@ -782,11 +780,6 @@ static cJSON *exposure_summary(db_handle *db, const char *entity_id) {
 
 /* GET /api/entities/:type/:id/breaches — the breaches this entity appears in.
  * NULL if the entity is missing or the type does not match (caller → 404). */
-char *entityapi_breaches(db_handle *db, const char *type, const char *id,
-                         int limit, int offset, const char *tenant) {
-  return entityapi_breaches_scoped(db, type, id, limit, offset, tenant, 0);
-}
-
 char *entityapi_breaches_scoped(db_handle *db, const char *type, const char *id,
                                 int limit, int offset, const char *tenant,
                                 int is_operator) {
@@ -894,11 +887,6 @@ char *entityapi_breaches_scoped(db_handle *db, const char *type, const char *id,
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
   return js;
-}
-
-char *entityapi_get(db_handle *db, const char *type, const char *id,
-                    const char *tenant) {
-  return entityapi_get_scoped(db, type, id, tenant, 0);
 }
 
 char *entityapi_get_scoped(db_handle *db, const char *type, const char *id,
@@ -1011,13 +999,6 @@ static long entity_degree(db_handle *db, const char *eid) {
   }
   sqlite3_finalize(s);
   return n;
-}
-
-char *entityapi_graph(db_handle *db, const char *type, const char *id, int depth,
-                      const char *rel_types, int exclude_hubs, int max_nodes,
-                      const char *tenant) {
-  return entityapi_graph_scoped(db, type, id, depth, rel_types, exclude_hubs,
-                                max_nodes, tenant, 0);
 }
 
 char *entityapi_graph_scoped(db_handle *db, const char *type, const char *id,
@@ -1219,11 +1200,6 @@ char *entityapi_graph_scoped(db_handle *db, const char *type, const char *id,
   #undef PUSH
 }
 
-char *entityapi_mentions(db_handle *db, const char *type, const char *id,
-                         int limit, int offset, const char *tenant) {
-  return entityapi_mentions_scoped(db, type, id, limit, offset, tenant, 0);
-}
-
 char *entityapi_mentions_scoped(db_handle *db, const char *type, const char *id,
                                 int limit, int offset, const char *tenant,
                                 int is_operator) {
@@ -1375,7 +1351,7 @@ static char *merges_body(db_handle *db, const char *id, const char *tenant,
 
   /* Visible total first, so the bounded view can say how many of how many it
    * is showing (house rule 2) instead of ending at an unexplained page edge. */
-  long total = 0;
+  long total = -1;          /* -1 = the count failed: "total": null, not 0 */
   {
     char csql[512];
     snprintf(csql, sizeof csql, "SELECT COUNT(*)%s", WHERE_VIS);
@@ -1429,12 +1405,8 @@ static char *merges_body(db_handle *db, const char *id, const char *tenant,
   int shown = cJSON_GetArraySize(arr);
   cJSON *root = cJSON_CreateObject();
   cJSON_AddItemToObject(root, "merges", arr);
-  cJSON *meta = cJSON_CreateObject();
-  cJSON_AddNumberToObject(meta, "returned", shown);
-  cJSON_AddNumberToObject(meta, "total", (double)total);
-  cJSON_AddNumberToObject(meta, "limit", limit);
-  cJSON_AddNumberToObject(meta, "offset", offset);
-  cJSON_AddBoolToObject(meta, "has_more", offset + shown < total);
+  cJSON *meta = jo_page_fields(cJSON_CreateObject(), limit, offset, shown, total,
+                               total >= 0 && offset + shown < total, "returned");
   cJSON_AddItemToObject(root, "meta", meta);
   cJSON *scope = cJSON_CreateObject();
   cJSON_AddBoolToObject(scope, "breach_counterparts_included", is_operator ? 1 : 0);
@@ -1444,11 +1416,6 @@ static char *merges_body(db_handle *db, const char *id, const char *tenant,
   char *js = cJSON_PrintUnformatted(root);
   cJSON_Delete(root);
   return js;
-}
-
-char *entityapi_merges(db_handle *db, const char *type, const char *id,
-                       int limit, int offset, const char *tenant) {
-  return entityapi_merges_scoped(db, type, id, limit, offset, tenant, 0);
 }
 
 char *entityapi_merges_scoped(db_handle *db, const char *type, const char *id,

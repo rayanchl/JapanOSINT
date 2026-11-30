@@ -57,3 +57,95 @@ The concurrency gate (`tools/ci_concurrency_gate.sh`) keeps three `/api/status`
 LOOPS running for `LOAD_SEC` (12 s) rather than three single requests: a build
 now takes ~0.25 s, which left the old gate passing or failing on timing. CI
 runs it with a 0.5 s health limit.
+
+
+## Added on main, 2026-11-14 to 2026-11-29
+
+<!-- Appended verbatim at the 2026-11-29 merge of origin/main: what main added or changed after the fork point 152a492b. Base-file positions in each marker. -->
+
+<!-- main hunk (diff 4682a6730,6782) -->
+  **Every outbound fetch refuses private addresses BY DEFAULT** (2026-11-12,
+  the owner's decision "block by default"): loopback, RFC1918, CGNAT,
+  unique-local, link-local and metadata, on the URL, every redirect and the
+  resolved address. `JO_HTTP_BLOCK_PRIVATE=0` restores the old floor (metadata
+  and link-local only). The operator's own service endpoints — the LLM,
+  embedding and vision servers, the IdP's JWKS — are exempt by an explicit
+  per-call flag, `http_request_service()`, never by a host list (a list built
+  from those URLs would also admit a collector URL naming the same
+  `127.0.0.1:8080`). A unit test talking to a 127.0.0.1 stub sets
+  `JO_HTTP_BLOCK_PRIVATE=0` before its first request; `test_llm_queue` does not,
+  on purpose, so it proves the exemption end to end. **The operator's egress
+  proxy is not a target either** (2026-11-14): behind a forward proxy the peer
+  libcurl connects to is the PROXY, and this tree's own cloud container runs
+  one on `127.0.0.1` — the first strict build refused every fetch the engine
+  made, in under a second, while `JO_HTTP_BLOCK_PRIVATE=0` stored 429 records
+  for the same run. A peer that is exactly an endpoint named in the proxy
+  variables libcurl reads (`https_proxy`, `http_proxy`, `all_proxy`) is
+  allowed, matched on address AND port, so another port on the same loopback
+  address is still refused (`test_http_egress_proxy.c`). **A security default
+  must be measured through the real egress before it ships**: every unit test
+  passed, because no unit test runs behind a proxy.
+* **Workspace keys are used for that workspace's pivots** (2026-11-12, the
+  owner's decision): a pivot dispatched for a workspace
+  (`osint_dispatch_tenant()`) resolves the hp row's `key_env` from that
+  workspace's saved key (`keysapi_tenant_secret()`) before the environment, and
+  a scrub sink redacts the key from every record the run emits or stores —
+  `core/intel.c` only redacts environment values. Scheduled runs keep the
+  environment. **The records such a run fetches are that workspace's**
+  (2026-11-14, the owner's decision): stored under its tenant and a
+  workspace-qualified uid (`<source>|ws:<tenant>|<key>`), because the upsert
+  never rewrites `tenant_id` — under the plain uid a record the shared corpus
+  already held would stay shared. A run with no workspace key stores in the
+  shared corpus as before. `test_tenant_pivot_key.c` pins it end to end.
+  **Hand-written collectors see workspace keys too** (2026-11-16): a
+  collector names its credential only when it reads it, so the dispatcher
+  installs a thread-local resolver for the run (`jo_env_resolver_set`,
+  `lib/joenv.c`) and decides privacy and scrubbing LAZILY — from the first emit
+  after a workspace key was handed out, the rows are the workspace's (tenant +
+  `ws:` uid) and every value handed out is redacted. **So a collector reads a
+  credential through `jo_getenv()` or `jo_env()`, never `getenv()`** — 177
+  such reads across 123 collector files and `lib/threatintel.c` were moved
+  when this landed, because a direct `getenv` is a workspace key that silently
+  never arrives. Only a known-credential name resolves
+  (`keysapi_tenant_secret` checks the list on READ, not only on save), so a
+  stray `tenant_secrets` row named `JO_HTTP_BLOCK_PRIVATE` cannot reach a
+  collector's configuration; both halves are pinned, and each fails the test
+  when removed.
+* **The platform audit chain is readable**: `GET /api/audit[/verify]?scope=platform`
+  reads the rows written under the reserved `platform` tenant (break-glass,
+  cadence/threshold edits, collector runs, raw evidence reads), for a platform
+  operator only (`opgate_check`, the `/api/admin/thresholds` gate) and 403
+  otherwise; an unknown scope is a 400, never the workspace's chain
+  (`tenantapi_audit_chain()`, `test_audit_chain.c`).
+
+<!-- main hunk (diff 4691c6791,6803) -->
+* **Scheduler**: `JO_SCHED_WORKERS` defaults to **40** (ceiling 128; was 8 and
+  32, the owner's decision of 2026-11-16) — the fleet needs ~38 busy workers to
+  hold the 6 h policy (~529,000 runs a day at a 6.2 s mean run), and the old
+  ceiling SILENTLY clamped a request for 40 to 32 (`busy=32/32`); every
+  scheduler knob now says on stderr when its value is clamped. Measured
+  against one database, 240 s each, boot ramp off: 8 workers 250 runs (median
+  run 1.8 s), 32 483 (3.8 s), 40 479 (5.2 s); no `EMIT-FAILED` and no
+  "database is locked" at any of them, so SQLite is not the limit. **In this
+  container throughput plateaus at ~2 runs/s between 32 and 40** — extra
+  workers only lengthened each run, which is this container's egress, not the
+  database — so whether 40 delivers the ~6 runs/s the 6 h lap needs is a
+  property of the deployment's network and is unmeasured from here. Read the
+  heartbeat's `deferred=N` on the real host before raising it further. A boot ramp (`JO_SCHED_RAMP_SEC`, 900 s) instead of a stampede,
+
+<!-- main hunk (diff 4706a6819,6833) -->
+
+**The client address behind a reverse proxy is `JO_TRUSTED_PROXIES`**
+(2026-11-24, `core/clientip.{c,h}`): every per-IP limit and audit row used the
+socket's peer, which behind nginx is the proxy for every request — one shared
+break-glass and isochrone bucket. `X-Forwarded-For` is believed ONLY from a
+peer in that list (addresses or CIDR blocks), read from the RIGHT so an
+address the client wrote itself is never taken; unset, the peer is the client
+as before. `httpd.c`'s `req_client_ip()` is the one reader — **a new per-IP
+limit calls it, never `mg_print_ip` on `c->rem`**. `test_clientip.c`.
+
+**`test_source_category` has a TSan job of its own** (2026-11-24): it grew
+from 765 s to 2,076 s under the sanitiser as the registry went from 58,055 to
+105,208, half of a 73-minute job, and runs near the 90-minute ceiling had been
+cancelled. `tests/unit/run.sh` takes `JO_UNIT_SKIP=<regex>` beside
+`JO_UNIT_ONLY` for the split.

@@ -386,7 +386,11 @@ struct SourceDetailView: View {
         let s = d.schedule
         let policyText: String = {
             guard let p = s?.policyInterval else { return "—" }
+<<<<<<< HEAD
             return SourceFormat.interval(p) + " (" + SourceFormat.policy(s?.policy ?? "policy") + ")"
+=======
+            return SourceFormat.interval(p) + " (" + (s?.policy ?? "policy") + ")"
+>>>>>>> origin/main
         }()
         let nextDueText: String = {
             guard let due = s?.next_due else { return "—" }
@@ -547,9 +551,12 @@ struct SourceDetailView: View {
                 if let hi = c.policy?.max_interval_sec, hi > 0 {
                     kv("Ceiling", SourceFormat.interval(Double(hi)))
                 }
+<<<<<<< HEAD
                 if let rt = c.policy?.realtime_max_sec, rt > 0 {
                     kv("Real-time limit", SourceFormat.interval(Double(rt)))
                 }
+=======
+>>>>>>> origin/main
                 if let e = c.estimate {
                     kv("Runs a day, declared", SourceFormat.count(e.runs_per_day_declared))
                     kv("Runs a day, policy", SourceFormat.count(e.runs_per_day_effective))

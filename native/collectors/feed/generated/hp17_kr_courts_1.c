@@ -22,7 +22,7 @@ static const hp_source T[] = {
     .array_path = "detcsearch.detc",
     .detail_url = "https://www.law.go.kr/DRF/lawService.do?OC={key}&target=detc&ID={v}&type=JSON", .detail_key = "헌재결정례일련번호",
     .page_walk = 1,
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",
     .interval = 86400, .free_tier = 1 },
 
   { .id = "kr-supreme-court-precedents",
@@ -34,7 +34,7 @@ static const hp_source T[] = {
     .array_path = "precsearch.prec",
     .detail_url = "https://www.law.go.kr/DRF/lawService.do?OC={key}&target=prec&ID={v}&type=JSON", .detail_key = "판례일련번호",
     .page_walk = 1,
-    .key_env = "KR_LAW_GO_KR_OC",
+    .key_env = "LAW_GO_KR_OC",
     .interval = 86400, .free_tier = 1 },
 
 };

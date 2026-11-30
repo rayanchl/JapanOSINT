@@ -21,6 +21,13 @@ decided it, failures, last run and seconds until next due.
 > the same 6.2 s mean run, 90,907 sources every 6 h need **27 workers or
 > more**, and the default 8 lap the fleet in about 20 h.
 
+> **Follow-up, same day: the real-time feeds are now outside the policy.** A
+> source declaring an interval under 300 s runs as declared under any policy
+> (`CAD_REALTIME_SEC`, `core/cadence.h`), with 64 queue slots reserved for
+> such rows and first place in the queue. Live boot at 8 workers under a full
+> backlog: `wolfx-eew` (10 s) ran 21 times in 240 s, the 60 s feeds 4 times.
+> Section 2's "22 real-time feeds" paragraph describes the state before this.
+
 ## 1. The registry, by how it is reached
 
 | kind | sources | how it runs |
@@ -181,3 +188,79 @@ Timing code outside the scheduler:
   stay parked up to 300 s in the host gate.
 * About 25 private copies of `iso_now` and 9 of "monotonic ms" exist across
   `core/`; consolidating them is mechanical and was left out of this change.
+
+## Follow-up, 2026-11-16
+
+Measured on 180 s boots of the full registry (96,472 scheduled rows), a fresh
+database each time, from one container. One reading per setting.
+
+| workers | runs | runs/s | refused writes |
+| --- | --- | --- | --- |
+| 8 | 248 | 1.38 | 0 |
+| 24 | 376 | 2.09 | 0 |
+| 48 | 450 | 2.50 | 0 |
+
+* **The default is 24 workers** (`SCHED_WORKERS_DEFAULT`; `JO_SCHED_WORKERS`
+  moves it, 1..128). No write was refused at any level, so SQLite contention is
+  not the bound. The 6 h policy needs about 4.5 runs/s at this registry size and
+  no setting reached it from the measuring container; the heartbeat's
+  `deferred=N` shows the backlog.
+* **The dispatcher walks the registry on a stride** (`sched_walk_stride`,
+  `sched_walk_index`) instead of in registration order. Rows of one table share
+  a host, so the in-order walk filled the queue with one host and the workers
+  waited on its gate: host-gate waits went from 168 to 16 in the same window.
+* **A wall-clock step no longer moves the plan** (`sched_clock_step`): a jump of
+  more than 5 s between the wall clock and the boot clock shifts every due time,
+  hold and last-run stamp by the same amount.
+* **The other audit session's branch is merged here**
+  (`claude/peaceful-ritchie-i7e0hj`): cancel-aware host-gate waits, one
+  `jo_iso_now`, and its `docs/audit-2026-11-14/` notes. Nine private
+  millisecond-clock helpers in `core/` are still separate copies.
+* **The six real-time sources that stored nothing**, one run each:
+  `odpt-bus` now files the credential notice (`rc=0 stored=1 notices=1`);
+  `flightradar-jp` is re-pointed at `data-cloud.flightradar24.com` (796 / 796);
+  `certstream-jp` returns -1 and discloses when the websocket fails (this
+  container's libcurl 8.5.0 has no `wss`, so the relay itself is unmeasured);
+  `odpt-train` needs its ODPT key; `airplanes-live-mil` answers 403 to every
+  agent tried; `nerv-feed`'s host `unii-api.nerv.app` does not resolve. The last
+  two are unchanged and are the owner's decision.
+
+## Throughput: what bounds it (2026-11-27)
+
+Measured on 300 s scheduler boots at 24 workers, fresh database, full registry,
+one container. One reading per configuration.
+
+* **The bound is storing records, not fetching them.** All 24 workers were busy
+  while only 5 to 10 were inside a network request. Stack samples of a live run
+  (six snapshots) showed one thread inside SQLite and the rest waiting to write.
+* **The fleet stores about 470 records a second in total** (141,654 in 300 s),
+  while one source run alone on an empty database stores 9,642 in 6.4 s, about
+  1,500 a second. A source that returns 9,651 records in one request held a
+  worker for 165 s. Runs of 2,000 records or more were 32 of 468 runs and 44% of
+  all worker time.
+* **Two fixes were tried and neither is in the tree.** Queueing writers on a
+  mutex instead of SQLite's busy-wait: 375 records/s (no gain). One shared
+  writer connection for every worker: 539 against 472 (about 14%, one reading
+  each, not enough to justify the change).
+* **Batched writes are the fix** (2026-11-29, `intel_sink_set_batch`,
+  `JO_INGEST_BATCH`, default 64; 0 or 1 restores one transaction per record).
+  Same 300 s run at 24 workers, one reading each:
+
+  | | runs/s | records stored/s | workers inside a request |
+  | --- | --- | --- | --- |
+  | one transaction per record | 1.59 | 472 | 5 to 10 of 24 |
+  | 64 records per transaction | 2.69 | 1,589 | 19 of 24 |
+
+  No write was refused in either run. One source alone went from 6.4 s to 3.6 s
+  for 9,500 records. A third quick prototype (one warm shared connection, lock
+  held only around the writes) had stayed at about 500 records/s, which is what
+  pointed at the commit itself.
+* **What batching changes:** a record is copied and written with its batch, so
+  `emit()` answers 0 and a refused record is counted afterwards
+  (`intel_sink_failed`); a COMMIT that fails loses its whole batch, up to 64
+  records, where it used to lose one; a record can wait up to two seconds, or
+  until the run ends, before it is a row. Nothing holds a database lock while
+  records wait. Only scheduled and manual collector runs use it; every other
+  sink still commits per record.
+* **More workers will not reach the 6-hour policy on their own**, because the
+  extra workers queue behind the same writer.

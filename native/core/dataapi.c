@@ -60,6 +60,7 @@
  *    this generic endpoint. The general collector path is ported.
  */
 #include "dataapi.h"
+#include "../lib/jocore.h"
 #include "collcache.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
 #include "../source.h"
@@ -75,6 +76,14 @@
 /* ── collectorCache.js constants (verbatim) ─────────────────────────────── */
 #define DEFAULT_TTL_MS (15LL * 60 * 1000)        /* 15 min */
 
+/* The collector_cache get/set/clampTtl port lives in core/collcache.c
+ * (collcache_get / collcache_set) and is shared with sweepapi.c and
+ * scheduler.c. This file used to carry a byte-identical private copy — same
+ * SQL, same [1min,24h] clamp with the same 15-min default, same
+ * `age <= ttl_ms` freshness test — which has been removed in favour of the
+ * shared one. Behaviour is unchanged. */
+
+/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* getTtlMs(key): collector_ttls row else DEFAULT_TTL_MS. The table is
  * created/seeded by the Node side (collectorCache.js / database.js); we read

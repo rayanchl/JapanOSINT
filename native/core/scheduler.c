@@ -13,6 +13,8 @@
 #include "hostgate.h"
 #include "source_trust.h"
 #include "source_settings.h"
+#include "../lib/feedlib.h"
+#include "../lib/jocore.h"
 #include "../third_party/sqlite3.h"
 #include "../third_party/cJSON.h"
 #include "_credential_notice.inc"  /* jo_needs_credential: the gated notice */
@@ -98,6 +100,11 @@ static const char *run_status(int rc, long records, int hosts, int hosts_ok,
   return "error";
 }
 
+const char *sched_run_status(int rc, long records, int hosts, int hosts_ok,
+                             const char **why) {
+  return run_status(rc, records, hosts, hosts_ok, why);
+}
+
 /* fetch_log.stored — house rule 4b's number, kept next to records_fetched so
  * the two can be compared over history rather than only in the run a human
  * happened to be watching. The column is added by db.c's ensure_column()
@@ -128,6 +135,13 @@ static void fetch_log_set_bytes(db_handle *db, long flid, unsigned long long byt
   sqlite3_bind_int64(s, 2, flid);
   sqlite3_step(s);
   sqlite3_finalize(s);
+}
+void sched_fetch_log_set_bytes(db_handle *db, long flid, unsigned long long bytes) {
+  fetch_log_set_bytes(db, flid, bytes);
+}
+static void fetch_log_set_stored(db_handle *db, long flid, long stored, int exact);
+void sched_fetch_log_set_stored(db_handle *db, long flid, long stored, int exact) {
+  fetch_log_set_stored(db, flid, stored, exact);
 }
 static void fetch_log_set_stored(db_handle *db, long flid, long stored,
                                  int exact) {
@@ -173,6 +187,23 @@ static void fetch_log_set_stored(db_handle *db, long flid, long stored,
  * is the default (atol used to read "abc" as 0, which for
  * JO_SCHED_DEADLINE_SEC silently switched the watchdog off); a number is
  * clamped into [lo, hi]. */
+<<<<<<< HEAD
+=======
+static long env_long(const char *name, long dflt, long lo, long hi) {
+  const char *v = getenv(name);
+  if (!v || !*v) return dflt;
+  char *end = NULL;
+  long x = strtol(v, &end, 10);
+  if (end == v) return dflt;
+  long c = x < lo ? lo : (x > hi ? hi : x);
+  /* Say so: JO_SCHED_WORKERS=40 under a ceiling of 32 used to run 32 with
+   * nothing anywhere saying the operator's value was not what ran. */
+  if (c != x)
+    fprintf(stderr, "[sched] %s=%ld is outside %ld..%ld — using %ld\n",
+            name, x, lo, hi, c);
+  return c;
+}
+>>>>>>> origin/main
 
 void sched_policy_load(sched_policy *p) {
   p->backoff_cap_sec      = jo_env_long("JO_SCHED_BACKOFF_CAP_SEC", 86400, 1, LONG_MAX / 4);
@@ -276,7 +307,9 @@ long sched_state_base(const sched_state *st, long declared, int adaptive) {
  * (2026-10-20, when they met in a merge): the row's own measurement inside,
  * the operator's system-wide policy outside.
  *
- *   sched_row_interval = cadence_apply( sched_state_base(st, declared, adaptive) )
+ *   sched_row_interval = override, else source_interval_default(st, d)
+ *                      = cadence_apply_for( d, sched_state_base(st, declared, adaptive) )
+ *   (a pod or a realtime row is exempt: cadence_exempt_reason, core/cadence.c)
  *
  * So a feed whose items say "hourly" runs hourly under no policy, six-hourly
  * under an operator floor of six hours, and at the global cadence when one is
@@ -300,7 +333,7 @@ long sched_row_interval(const sched_state *st, const source_def *d) {
     long ov = source_interval_for(d->id);
     if (ov > 0) return ov;
   }
-  return source_interval_default(st, d);   /* the policy over the row's base; a pod is exempt */
+  return source_interval_default(st, d);   /* the policy over the row's base; a pod or realtime row is exempt */
 }
 
 long sched_next_delay(const sched_state *st, const sched_policy *p,
@@ -564,6 +597,15 @@ static void sched_state_record(db_handle *db, const source_def *d,
  * (the run line's second number), falling back to emits when the sink could
  * not count. last_success moves only on a successful run. */
 static void sources_row_record(db_handle *db, const char *id, const char *status,
+                               long records, long duration_ms, const char *why);
+/* The pivot path's copy of the sources-row update (core/osint_dispatch.c):
+ * without it every entity pivot that ever ran read "pending (never ran)" and
+ * records_count 0 on the Sources page and in /api/status (audit 2026-11-07). */
+void sched_sources_row_record(db_handle *db, const char *id, const char *status,
+                              long records, long duration_ms, const char *why) {
+  sources_row_record(db, id, status, records, duration_ms, why);
+}
+static void sources_row_record(db_handle *db, const char *id, const char *status,
                                long records, long duration_ms, const char *why) {
   int ok = status && !strcmp(status, "ok");
   const char *st = !ok ? "offline" : (records > 0 ? "online" : "degraded");
@@ -713,18 +755,40 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
   {
     int tls = http_last_tls_cause();
     if (tls != HTTP_TLS_NONE) {
-      cJSON_AddStringToObject(p, "tls_cause",
-        tls == HTTP_TLS_NO_LOCAL_ISSUER   ? "no_local_issuer"
-      : tls == HTTP_TLS_EXPIRED           ? "expired"
-      : tls == HTTP_TLS_NOT_YET_VALID     ? "not_yet_valid"
-      : tls == HTTP_TLS_HOSTNAME_MISMATCH ? "hostname_mismatch"
-      : tls == HTTP_TLS_SELF_SIGNED       ? "self_signed"
-      : tls == HTTP_TLS_REVOKED           ? "revoked"
-      : tls == HTTP_TLS_UNRECOGNIZED_NAME ? "unrecognized_name"
-      : tls == HTTP_TLS_HANDSHAKE         ? "handshake"
-                                          : "other");
+      cJSON_AddStringToObject(p, "tls_cause", http_tls_cause_name(tls));
       cJSON_AddStringToObject(p, "tls_detail", http_tls_cause_label(tls));
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(tls));
+    }
+  }
+  /* The text and JSON fetch helpers record what they met (lib/feedlib.h), so
+   * for a collector that fetches through them the status IS measured, and a
+   * refused body can say the one thing whose remedy is to wait. Two limits,
+   * both stated in the record: it is the LAST such fetch on this thread, which
+   * for a collector making several requests is not necessarily the one that
+   * mattered, and a collector that calls http_request() itself records
+   * nothing here — then the field is absent, never guessed. */
+  long fst = feed_last_json_status();
+  if (fst != FEED_ST_UNKNOWN) {
+    char fdesc[96];
+    int maint = 0;
+    feed_status_describe(fst, fdesc, sizeof fdesc);
+    cJSON_AddStringToObject(p, "last_fetch", fdesc);
+    if (fst > 0) cJSON_AddNumberToObject(p, "last_fetch_http_status", (double)fst);
+    cJSON_AddStringToObject(p, "last_fetch_scope",
+      "the last fetch this run made through the shared fetch helpers — one "
+      "request, not a summary of the run");
+    const char *fb = feed_last_failed_body();
+    if (fb && jo_title_says_maintenance(fb)) maint = 1;
+    else if (fb && (fst < 200 || fst >= 300) && jo_body_says_maintenance(fb)) maint = 2;
+    if (maint) {
+      cJSON_AddBoolToObject(p, "maintenance", 1);
+      cJSON_AddStringToObject(p, "maintenance_basis",
+        maint == 1 ? "the refused body's own <title> says the site is in maintenance"
+                   : "the refused body (an HTML page with no such title) states the service is in maintenance");
+      cJSON_AddStringToObject(p, "maintenance_remedy",
+        "WAIT AND RE-READ THE ROW: do not re-point the URL, add a gap or "
+        "change the agent on this reading. A window can be a start date with "
+        "no end; the publisher's parent site answering is the check");
     }
   }
   cJSON_AddStringToObject(p, "run_status_reason", why ? why : "");
@@ -733,10 +797,11 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
     "NOTHING was stored for this run. This record exists so that a refused "
     "fetch cannot be mistaken for a source that ran and found nothing — the "
     "two are identical in the data without it. It is filed by the SCHEDULER, "
-    "for a collector that files no disclosure of its own, so it carries no "
-    "HTTP status: this collector never reported one, and naming a status "
-    "nobody measured would make this notice the fabrication it exists to "
-    "prevent.");
+    "for a collector that files no disclosure of its own. It names an HTTP "
+    "status ONLY in `last_fetch`, and only when the collector fetched through "
+    "the shared helpers that record one; where that field is absent no status "
+    "was measured, and naming one would make this notice the fabrication it "
+    "exists to prevent.");
   cJSON_AddStringToObject(p, "remedy",
     hosts == 0
       ? "no request was attempted, so this is not an upstream problem: run the "
@@ -752,7 +817,11 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
         "should return 0, and returning non-zero is what put this record here"
       : "run the source directly (`--run <id>`) and read its stderr for the "
         "status the collector saw. Then: a 401/403 wants a credential or the "
-        "per-host agent table in core/host_agents.def; a 429 wants a per-host "
+        "per-host agent table in core/host_agents.def — but read that row's "
+        "BODY before spending requests on the ladder, because over 40 "
+        "Cloudflare-challenge hosts not one of the four rungs recovered "
+        "anything (docs/refused-403-sample-2026-11-11.tsv), and 299 of 738 "
+        "refused rows simply answered on a re-read; a 429 wants a per-host "
         "gap in core/hostgate.c, measured rather than guessed; a transport "
         "error may be OURS rather than the upstream's — in a container behind "
         "an egress proxy a peer reset can be the tunnel closing, so check "
@@ -797,9 +866,50 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
           rc, hosts_ok, hosts, bytes);
 }
 
+/* The disclosure for a run made OUTSIDE the worker pool (core/osint_dispatch.c,
+ * the entity-pivot path), with the transport evidence read off its own client.
+ * Same two triggers as the scheduled path below: the health verdict is not
+ * "ok", or the collector returned non-zero — and either way only when the run
+ * left nothing behind. */
+void sched_disclose_if_silent(intel_sink *sink, const source_def *d,
+                              const char *entity, int rc, long n_emit,
+                              long n_notices, http_client *http) {
+  if (!sink || !d || n_emit != 0 || n_notices != 0) return;
+  int hosts = http ? http_client_host_count(http) : 0, hosts_ok = 0;
+  char hosts_failed[256]; hosts_failed[0] = '\0';
+  for (int i = 0; i < hosts; i++) {
+    int ok = 0;
+    const char *h = http_client_host_at(http, i, NULL, &ok);
+    if (h && ok) { hosts_ok++; continue; }
+    if (!h) continue;
+    size_t have = strlen(hosts_failed), need = strlen(h) + (have ? 2 : 0);
+    if (have + need < sizeof hosts_failed - 1) {
+      if (have) strcat(hosts_failed, ", ");
+      strcat(hosts_failed, h);
+    }
+  }
+  const char *why = NULL;
+  const char *st = run_status(rc, n_emit, hosts, hosts_ok, &why);
+  if (strcmp(st, "ok") != 0 || rc < 0)
+    sched_disclose_fetch_failure(sink, d, entity, rc, hosts, hosts_ok,
+                                 hosts_failed,
+                                 http ? http_client_bytes_in(http) : 0,
+                                 http ? http_client_request_count(http) : 0, why);
+}
+
+size_t sched_body_ceiling_for(db_handle *db, const char *source_id) {
+  if (!db || !source_id) return 0;
+  return (size_t)source_settings_int(db, source_id, SRCSET_BODY_CEILING, 0);
+}
+
 int scheduler_run_source(db_handle *db, const source_def *d,
                          const char *entity) {
   intel_sink inner = intel_sink_make(db, d->id, "legacy");
+  /* Records are written JO_INGEST_BATCH to a transaction (64; 0 or 1 = one
+   * each, as before). Measured 2026-11-27: with one commit per record the
+   * whole fleet stored about 470 records a second and the workers queued
+   * behind the writer. */
+  intel_sink_set_batch(&inner, (int)env_long("JO_INGEST_BATCH", 64, 0, 4096));
   count_sink cs = { .inner = &inner, .n = 0, .notices = 0, .failed = 0 };
   intel_sink sink = { .ctx = &cs, .emit = count_emit };
   /* ctx->cancel used to point at a local nobody else could reach, so every
@@ -847,16 +957,38 @@ int scheduler_run_source(db_handle *db, const source_def *d,
   /* Same thread-local pattern for content-change detection (roadmap 26): the
    * httpclient hook needs a db_handle and source_id it cannot otherwise see. */
   content_change_scope_begin(db, d->id);
+<<<<<<< HEAD
   http_credential_refusal_reset();      /* sticky per thread: this run's only */
+=======
+>>>>>>> origin/main
   hostgate_set_cancel(cancel);
   /* The operator's per-source ceiling applies to EVERY engine's requests, not
    * only to the collectors that read ctx.body_ceiling: hpengine and VJSON rows
    * never do, so the setting was a no-op for them. Restored on return — a
    * worker thread outlives the run, and a leaked ceiling would widen the next
    * source's fetch. An explicit $JO_HTTP_MAX_BODY still clamps it. */
+<<<<<<< HEAD
   size_t prev_ceiling = http_body_ceiling_set(ctx.body_ceiling);
   int rc = d->run(&ctx, &sink);
   http_body_ceiling_set(prev_ceiling);
+=======
+  size_t prev_ceiling = http_run_body_ceiling_set(ctx.body_ceiling);
+  /* What the collector's last feedlib fetch met is read back by
+   * sched_disclose_fetch_failure; clear it so a status from the PREVIOUS run
+   * on this worker thread cannot be attributed to this one. */
+  feed_last_json_status_reset();
+  int rc = d->run(&ctx, &sink);
+  /* Everything still waiting in the batch is written NOW, before anything
+   * below reads a count. A row a batch could not store was answered 0 at
+   * emit time, so it is moved from the emitted count to the failed one here
+   * (as a record: the batch does not say which of its rows were notices). */
+  intel_sink_flush(&inner);
+  {
+    long bf = intel_sink_failed(&inner);
+    if (bf > 0) { cs.failed += bf; cs.n = cs.n > bf ? cs.n - bf : 0; }
+  }
+  http_run_body_ceiling_set(prev_ceiling);
+>>>>>>> origin/main
   hostgate_set_cancel(NULL);
   content_change_scope_end();
   evidence_scope_end();
@@ -934,7 +1066,10 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * source that was being refused with a success status, so the one counter
    * meant to show "empty for 200 runs" read 0 for exactly those sources. */
   long collector_records = cs.n;
+<<<<<<< HEAD
   int disclosed = 0;
+=======
+>>>>>>> origin/main
   if (real_collector && cs.n == 0 && cs.notices == 0 &&
       (strcmp(run_st, "ok") != 0 || rc < 0)) {
     sched_disclose_fetch_failure(&sink, d, entity, rc, hosts, hosts_ok,
@@ -1036,6 +1171,7 @@ int scheduler_run_source(db_handle *db, const source_def *d,
     anomaly_detect(db, d->id, flid, status, (int)cs.n, duration_ms);
     fetch_log_set_stored(db, flid, stored, stored_exact);
     fetch_log_set_bytes(db, flid, bytes_in);
+<<<<<<< HEAD
     /* The run's DATA records: the disclosure above is subtracted, so a
      * disclosed refusal reads 'degraded' (ok, stored nothing) with its reason
      * in the status column - never 'online' - and counts toward
@@ -1047,6 +1183,10 @@ int scheduler_run_source(db_handle *db, const source_def *d,
                        why ? why : (disclosed ? disc_why : NULL));
     /* the empties streak is fed what the COLLECTOR emitted (collector_records), not the
      * scheduler's own disclosure */
+=======
+    sources_row_record(db, d->id, status, stored >= 0 ? stored_data : cs.n,
+                       duration_ms, why);
+>>>>>>> origin/main
     if (!entity) sched_state_record(db, d, status, collector_records);
   }
   return rc;
@@ -1138,6 +1278,17 @@ static int sched_row_benched(db_handle *db, const char *id) {
  * already true — it is the reason this port is a pool and not a rewrite.  */
 
 #define SCHED_QCAP 2048
+/* Measured 2026-11-16 on 180 s boots of the full registry (96,472 scheduled
+ * rows), fresh database each: 8 workers 1.38 runs/s, 24 workers 2.09, 48
+ * workers 2.50 — and not one refused write (EMIT-FAILED 0, attach failures 0)
+ * at any of them, so SQLite contention is not what bounds the pool. The
+ * return past 24 is small and was not monotonic across readings, so 24 is the
+ * default; JO_SCHED_WORKERS moves it (1..128). The 6 h policy needs ~4.5
+ * runs/s at this registry size, which no setting reached from the measuring
+ * container: the heartbeat's deferred=N is how to see the backlog. */
+/* (the default itself is the literal in env_long("JO_SCHED_WORKERS", …),
+ * written there so tools/gen_env_doc.py can read it) */
+#define SCHED_RT_RESERVE 64        /* queue slots only a real-time row may take */
 
 enum { LANE_COLLECT = 0, LANE_MAINT = 1, LANE_N = 2 };
 
@@ -1806,6 +1957,65 @@ void scheduler_running_summary(char *buf, size_t cap, const char *exclude_id) {
  * one instant). ramp <= 0 disables the compression; stag <= 0 disables the
  * ramp altogether. Politeness per upstream is hostgate's job, which is what
  * makes a tighter ramp safe. */
+/* ── the wall clock can step; the plan must not ────────────────────────────
+ *
+ * Every due time here is a wall-clock time_t, because the health state it is
+ * planned from (backoff_until, last_probe, last run) is persisted as one. So
+ * an NTP correction or an operator setting the date used to move the whole
+ * plan: a step BACK of N seconds froze the fleet for N seconds, and a step
+ * FORWARD made every source due at once and tripped the watchdog on every
+ * running one.
+ *
+ * The dispatcher compares the wall clock's progress with a clock that cannot
+ * be set (CLOCK_BOOTTIME where there is one — it counts a suspended machine's
+ * sleep, so a laptop that slept eight hours is correctly eight hours overdue —
+ * else CLOCK_MONOTONIC). A difference of SCHED_CLOCK_STEP_MIN or more is a
+ * step, and every time in the plan is shifted by it, so what was due in ten
+ * minutes is still due in ten minutes. Smaller differences are slew and tick
+ * rounding, and are left alone. */
+#define SCHED_CLOCK_STEP_MIN 5
+
+long sched_clock_step(time_t wall_prev, time_t wall_now,
+                      long long steady_prev, long long steady_now) {
+  long long d = ((long long)wall_now - (long long)wall_prev) - (steady_now - steady_prev);
+  return (d >= SCHED_CLOCK_STEP_MIN || d <= -SCHED_CLOCK_STEP_MIN) ? (long)d : 0;
+}
+
+/* ── walk order ───────────────────────────────────────────────────────────
+ *
+ * The registry is in LINK order, so neighbours are one table's rows — which
+ * are very often one upstream's: 122 consecutive rows on one open-data host,
+ * 68 Google News editions. Walking it 0,1,2… fills the queue with whole
+ * clusters, and since hostgate serves one request per host per gap, most of
+ * the pool then stands in line for the same few hosts. Measured on a 180 s
+ * boot, 48 workers: 2 requests in flight, median run 4.1 s against 1.2 s at 8.
+ *
+ * sched_walk_index(k) visits every source exactly once in a stride that is
+ * coprime with the registry size, so consecutive picks are thousands of rows
+ * apart and a queue's worth of rows is a queue's worth of hosts. */
+int sched_walk_stride(int n) {
+  if (n < 3) return 1;
+  int s = n / 3 > 7919 ? 7919 : n / 3 + 1;
+  for (;; s++) {
+    int a = n, b = s;
+    while (b) { int t = a % b; a = b; b = t; }
+    if (a == 1) return s;
+  }
+}
+
+int sched_walk_index(int k, int n, int stride) {
+  return n > 0 ? (int)(((long long)k * stride) % n) : 0;
+}
+
+static long long sched_steady_sec(void) {
+  struct timespec ts;
+#ifdef CLOCK_BOOTTIME
+  if (clock_gettime(CLOCK_BOOTTIME, &ts) == 0) return (long long)ts.tv_sec;
+#endif
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (long long)ts.tv_sec;
+}
+
 long sched_boot_offset(int k, int m, int workers, long stag, long ramp,
                        long interval) {
   if (stag <= 0 || k <= 0 || m <= 1) return 0;
@@ -1977,6 +2187,7 @@ void scheduler_loop(db_handle *db) {
    * was the only variable: 1 worker → 5 runs (a single 55.8 s `5g-coverage`
    * consumed the whole window and the fleet never got past "a"); 8 → 63 runs;
    * 16 → 97 runs. The work is network-bound, not CPU-bound, so the ceiling is
+<<<<<<< HEAD
    * upstream politeness (hostgate) and sqlite write contention, not cores. 8
    * is the conservative default for a first deploy; raise it once the
    * heartbeat below shows a standing backlog. 1 = the old serial behaviour. */
@@ -1997,6 +2208,26 @@ void scheduler_loop(db_handle *db) {
    * first worker count that keeps the 6 h policy. Workers spend their time
    * waiting on upstreams, not on a core, so the count is not tied to cores. */
   int workers = (int)jo_env_long("JO_SCHED_WORKERS", 96, 1, 256);
+=======
+   * upstream politeness (hostgate) and sqlite write contention, not cores.
+   * 1 = the old serial behaviour.
+   *
+   * 40 since 2026-11-16 (the owner's decision, "Fixed default of 40"); main
+   * shipped 24 on its own measurement of the same week (the comment dated
+   * 2026-11-16 above) and the merge keeps the owner's number with main's
+   * ceiling of 128. The fleet, not a guess, sets it: the scheduled rows make
+   * ~529,000 runs a day under the 6 h policy, and at the measured 6.2 s mean
+   * run that is ~38 workers kept busy — at 8 a lap took ~18-24 h, so "every
+   * six hours" was not what ran. The old ceiling of 32 SILENTLY clamped a
+   * request for 40 to 32 (heartbeat busy=32/32), the knob's value not being
+   * what ran. Write contention was measured before the change, 240 s per
+   * setting against one database: 8 → 250 runs (median 1.8 s), 32 → 483
+   * (3.8 s), 40 → 479 (5.2 s); no EMIT-FAILED and no "database is locked" at
+   * any of them. The plateau between 32 and 40 was the measuring container's
+   * egress, not SQLite, so on a deployment the ceiling is its network: read
+   * the heartbeat's deferred=N there before raising this further. */
+  int workers = (int)env_long("JO_SCHED_WORKERS", 40, 1, 128);
+>>>>>>> origin/main
   /* The pods are few, mostly short, and must never wait on the fleet. Two, so
    * one long LLM-bound pod (repair, enrichment) cannot hold the WAL
    * checkpoint or retention behind it. */
@@ -2038,7 +2269,9 @@ void scheduler_loop(db_handle *db) {
   /* Pass 2: place them. */
   int k[LANE_N] = {0};
   long last[LANE_N] = {0};
-  for (int i = 0; i < n; i++) {
+  int stride = sched_walk_stride(n);
+  for (int w = 0; w < n; w++) {
+    int i = sched_walk_index(w, n, stride);       /* spread hosts along the ramp too */
     const source_def *d = g_all[i];
     if (d->update_interval_sec <= 0 || (skip && skip[i])) continue;
     if (hold && hold[i] > now0) continue;
@@ -2074,12 +2307,36 @@ void scheduler_loop(db_handle *db) {
                   "worker(s)\n", n, workers, mworkers);
 
   unsigned long tick = 0;
+<<<<<<< HEAD
   int deferred = 0;
+=======
+  time_t wall_prev = time(NULL);
+  long long steady_prev = sched_steady_sec();
+  int cursor = 0, deferred = 0;
+>>>>>>> origin/main
   unsigned cad_gen = cadence_generation();
   unsigned ovr_gen = source_interval_generation();
   for (;;) {
     if (atomic_load(&g_shutdown)) { sleep(1); continue; }
     time_t now = time(NULL);
+    long long steady = sched_steady_sec();
+    long step = sched_clock_step(wall_prev, now, steady_prev, steady);
+    wall_prev = now; steady_prev = steady;
+    if (step) {
+      pthread_mutex_lock(&g_q.mu);
+      for (int i = 0; i < n; i++) {
+        if (next[i])          next[i]          += step;
+        if (g_q.due[i])       g_q.due[i]       += step;
+        if (g_q.started[i])   g_q.started[i]   += step;
+        if (g_q.warned[i])    g_q.warned[i]    += step;
+        if (g_state[i].backoff_until) g_state[i].backoff_until += step;
+        if (g_state[i].last_probe)    g_state[i].last_probe    += step;
+        if (g_state[i].last_run)      g_state[i].last_run      += step;
+      }
+      pthread_mutex_unlock(&g_q.mu);
+      fprintf(stderr, "[sched] the wall clock stepped %+lds; the plan moved with it "
+                      "(no source was made due or held back by the step)\n", step);
+    }
     /* The cadence policy changed (PUT /api/sources/cadence), or a per-source
      * interval was set or cleared (PUT/DELETE /api/sources/:id/interval): a
      * row whose next due time is further away than its NEW spacing is pulled
@@ -2094,7 +2351,79 @@ void scheduler_loop(db_handle *db) {
       long pulled = sched_replan(now);
       fprintf(stderr, "[sched] cadence changed (policy or a per-source interval): %ld row(s) re-planned\n", pulled);
     }
+<<<<<<< HEAD
     deferred = sched_tick(db, now, cand);
+=======
+    /* Pick this tick's due rows, never more than the lanes have room for. A
+     * row that does not fit STAYS DUE: it used to lose the whole cycle, and
+     * since the boot ramp makes ~92 rows a second due against a queue of
+     * 2,048, most of an 83,000-row fleet lost it — then came due together
+     * again one interval later and lost the next one, the same rows each
+     * time because the walk is in registry order. The walk now starts where
+     * the last tick ran out of room, so a standing backlog is served round
+     * robin, and a deferred row's overdue ratio (which the priority reads)
+     * finally grows. On-demand sources (interval <= 0) are the pipeline's. */
+    int nc = 0, first_deferred = -1;
+    deferred = 0;
+    pthread_mutex_lock(&g_q.mu);
+    int room[LANE_N];
+    for (int ln = 0; ln < LANE_N; ln++) room[ln] = SCHED_QCAP - g_q.lane[ln].count;
+    for (int k = 0; k < n; k++) {
+      int pos = cursor + k < n ? cursor + k : cursor + k - n;
+      int i = sched_walk_index(pos, n, stride);
+      const source_def *d = g_all[i];
+      if (d->update_interval_sec <= 0 || now < next[i]) continue;
+      if (g_q.running[i]) {
+        /* Still queued, in flight or claimed: that run is this cycle's
+         * refresh. Look again one spacing on; its outcome re-plans it. */
+        next[i] = now + (time_t)sched_next_delay(&g_state[i], &g_pol, d);
+        continue;
+      }
+      int ln = lane_of(d);
+      /* The last SCHED_RT_RESERVE slots of a lane are for real-time rows
+       * (cadence.h): under a standing backlog the queue is always full, and
+       * a 10 s feed waiting its round-robin turn behind 90,000 rows would be
+       * hours late whatever its interval says. */
+      int need = cadence_is_realtime(d->update_interval_sec) ? 0 : SCHED_RT_RESERVE;
+      if (room[ln] <= need) { deferred++; if (first_deferred < 0) first_deferred = pos; continue; }
+      room[ln]--;
+      cand[nc++] = i;
+    }
+    pthread_mutex_unlock(&g_q.mu);
+    if (first_deferred >= 0) cursor = first_deferred;
+    for (int c = 0; c < nc; c++) {
+      int i = cand[c];
+      const source_def *d = g_all[i];
+      pthread_mutex_lock(&g_q.mu);
+      sched_state st = g_state[i];
+      time_t was_due = next[i];
+      pthread_mutex_unlock(&g_q.mu);
+      /* The row's cadence under every mechanism (sched_row_interval): backoff
+       * doubles from it and the overdue ratio is measured against it. */
+      long base = sched_row_interval(&st, d);
+      time_t then;
+      if (sched_row_benched(db, d->id)) {
+        then = now + (time_t)base;            /* search_only or benched: look again */
+      } else {
+        double overdue = (double)(now - was_due) / (double)(base > 0 ? base : 1);
+        double key = sched_priority(&st, source_trust_score(db, d->id), overdue);
+        /* ...and a healthy real-time row leaves the queue first too: its
+         * key sits below every band (sched_priority's lowest is -4). A
+         * failing one keeps its band — backoff is not bypassed. */
+        if (cadence_is_realtime(d->update_interval_sec) && st.consecutive_failures == 0)
+          key -= 8.0;
+        if (q_push(i, key) < 0)
+          continue;                           /* stays due */
+        /* Provisional — planned from the state before the run, and corrected
+         * from its outcome by sched_publish. */
+        then = now + (time_t)sched_state_interval(&st, &g_pol, base);
+      }
+      pthread_mutex_lock(&g_q.mu);
+      g_q.due[i] = now;
+      next[i] = then;
+      pthread_mutex_unlock(&g_q.mu);
+    }
+>>>>>>> origin/main
     watchdog_scan();
     /* Once a minute: how much of the pool is busy, how deep the backlog is,
      * and how often the host gate had to make a worker wait. Without this the

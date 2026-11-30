@@ -1558,6 +1558,7 @@ static const hp_source HP3B44_USGOV[] = {
       "17:06:41 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_BETHELPARKPA_GOV_2", .name = "Municipality of Bethel Park (City, Bethel Park, PA) - "
       "bethel-park",
     .name_ja = "Municipality of Bethel Park (City, Bethel Park, PA) - bethel-park",
@@ -1577,6 +1578,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 23 items, ATOM feed, newest "
       "2026-10-14T17:06:41Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_BETHELTWPLEBANON_GOV", .name = "Bethel Township (City, Fredericksburg, PA) - Bethel Township",
     .name_ja = "Bethel Township (City, Fredericksburg, PA) - Bethel Township",
@@ -2086,6 +2089,7 @@ static const hp_source HP3B44_USGOV[] = {
       "16:45:55 -0400. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_BREWSTERVILLAGE_NY_GOV_2", .name = "Brewster of Village (City, Brewster, NY) - Village of Brewster",
     .name_ja = "Brewster of Village (City, Brewster, NY) - Village of Brewster",
     .category = "government", .collector = "usgov_cities", .portal = "https://brewstervillage-ny.gov/",
@@ -2104,6 +2108,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 31 items, ATOM feed, newest "
       "2026-10-17T14:15:33-04:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_BRIDGEVIEW_IL_GOV", .name = "Village of Bridgeview (City, Bridgeview, IL) - Village of "
       "Bridgeview Illinois",
@@ -2593,6 +2599,7 @@ static const hp_source HP3B44_USGOV[] = {
       "14:37:24 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CAMDENAIRPORTAR_GOV_2", .name = "Camden Municipal Airport (City, Camden, AR) - camden-airport",
     .name_ja = "Camden Municipal Airport (City, Camden, AR) - camden-airport",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.camdenairportar.gov/",
@@ -2611,6 +2618,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2026-04-06T14:37:24Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CAMDENNJ_GOV", .name = "City of Camden (City, Camden, NJ) - The City of Camden",
     .name_ja = "City of Camden (City, Camden, NJ) - The City of Camden",
@@ -3364,6 +3373,7 @@ static const hp_source HP3B44_USGOV[] = {
       "18:51:11 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CITYOFBULLSHOALS_GOV_2", .name = "City of Bull Shoals (City, Bull Shoals, AR) - CITY OF BULL "
       "SHOALS NEWS & UPDATES",
     .name_ja = "City of Bull Shoals (City, Bull Shoals, AR) - CITY OF BULL SHOALS NEWS & UPDATES",
@@ -3383,6 +3393,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 18 items, ATOM feed, newest "
       "2026-09-22T18:51:11Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CITYOFCASA_GOV", .name = "City of Casa (City, Casa, AR) - City of Casa",
     .name_ja = "City of Casa (City, Casa, AR) - City of Casa",
@@ -3480,6 +3492,7 @@ static const hp_source HP3B44_USGOV[] = {
       "15:03:26 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CITYOFCONCORDGA_GOV_2", .name = "City of Concord (City, Concord, GA) - city-of-concord",
     .name_ja = "City of Concord (City, Concord, GA) - city-of-concord",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.cityofconcordga.gov/",
@@ -3498,6 +3511,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2026-08-17T15:03:26Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
 
 
@@ -3579,6 +3594,7 @@ static const hp_source HP3B44_USGOV[] = {
       "2026 13:57:42 GMT. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CITYOFEUCLID_GOV_2", .name = "City Of Euclid (City, Euclid, OH) - City of Euclid News and "
       "Events",
     .name_ja = "City Of Euclid (City, Euclid, OH) - City of Euclid News and Events",
@@ -3598,6 +3614,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 403 items, ATOM feed, newest "
       "2026-10-09T13:57:42Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CITYOFFARGO_ND_GOV", .name = "City of Fargo (City, Fargo, ND) - City News Room",
     .name_ja = "City of Fargo (City, Fargo, ND) - City News Room",
@@ -3676,6 +3694,7 @@ static const hp_source HP3B44_USGOV[] = {
       "12:28:59 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CITYOFFORISTELLMO_GOV_2", .name = "City of Foristell (City, Foristell, MO) - city-of-foristell",
     .name_ja = "City of Foristell (City, Foristell, MO) - city-of-foristell",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.cityofforistell.org/",
@@ -3694,6 +3713,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 3 items, ATOM feed, newest "
       "2026-09-30T12:28:59Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CITYOFFULTONNY_GOV", .name = "City of Fulton (City, Fulton, NY) - The City of Fulton",
     .name_ja = "City of Fulton (City, Fulton, NY) - The City of Fulton",
@@ -3886,6 +3907,7 @@ static const hp_source HP3B44_USGOV[] = {
       "15:16:35 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CITYOFHORNELL_GOV_2", .name = "The City of Hornell (City, Hornell, NY) - tch-2023",
     .name_ja = "The City of Hornell (City, Hornell, NY) - tch-2023",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.cityofhornell.gov/",
@@ -3904,6 +3926,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2024-06-05T15:16:35Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CITYOFHORSESHOEBENDAR_GOV", .name = "City of Horseshoe Bend (City, Horseshoe Bend, AR) - City of "
       "Horseshoe Bend Arkansas",
@@ -5419,6 +5443,7 @@ static const hp_source HP3B44_USGOV[] = {
       "19:56:09 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_DELAWARETOWNSHIPPA_GOV_2", .name = "Delaware Township (City, Dingmans Ferry, PA) - Home",
     .name_ja = "Delaware Township (City, Dingmans Ferry, PA) - Home",
     .category = "government", .collector = "usgov_cities", .portal = "https://delawaretownshippa.gov/",
@@ -5437,6 +5462,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2026-10-17T18:15:48+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_DELAWARETOWNSHIPPA_GOV_3", .name = "Delaware Township (City, Dingmans Ferry, PA) - Rss (2)",
     .name_ja = "Delaware Township (City, Dingmans Ferry, PA) - Rss (2)",
@@ -5652,6 +5679,7 @@ static const hp_source HP3B44_USGOV[] = {
       "20:50:58 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_DIGGINSMO_GOV_2", .name = "Village of Diggins (City, Diggins, MO) - Message from the "
       "Chairman",
     .name_ja = "Village of Diggins (City, Diggins, MO) - Message from the Chairman",
@@ -5671,6 +5699,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 3 items, ATOM feed, newest "
       "2025-07-30T20:50:58Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_DIVERNONIL_GOV", .name = "Village of Divernon (City, Divernon, IL) - Divernon, Illinois",
     .name_ja = "Village of Divernon (City, Divernon, IL) - Divernon, Illinois",
@@ -6504,6 +6534,7 @@ static const hp_source HP3B44_USGOV[] = {
       "19:56:45 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_FARMINGTON_MO_GOV_2", .name = "City of Farmington (City, Farmington, MO) - "
       "farmington-dupe-for-fix8-b77ln03mo-v1",
     .name_ja = "City of Farmington (City, Farmington, MO) - farmington-dupe-for-fix8-b77ln03mo-v1",
@@ -6523,6 +6554,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 35 items, ATOM feed, newest "
       "2026-09-25T19:56:45Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_FILERTWPMI_GOV", .name = "Filer Township (City, Manistee, MI) - Filer Township",
     .name_ja = "Filer Township (City, Manistee, MI) - Filer Township",
@@ -6662,6 +6695,7 @@ static const hp_source HP3B44_USGOV[] = {
       "13:17:18 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_FORTRECOVERYOHIO_GOV_2", .name = "Village of Fort Recovery (City, Fort Recovery, OH) - "
       "fort-recovery",
     .name_ja = "Village of Fort Recovery (City, Fort Recovery, OH) - fort-recovery",
@@ -6681,6 +6715,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 9 items, ATOM feed, newest "
       "2023-06-29T13:17:18Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_FORTWRIGHTKY_GOV", .name = "City of Fort Wright (City, Fort Wright, KY) - City of Fort "
       "Wright, KY",
@@ -8703,6 +8739,7 @@ static const hp_source HP3B44_USGOV[] = {
       "09:40:37 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_HILLSBOROVA_GOV_2", .name = "Town of Hillsboro (City, Hillsboro, VA) - News from Hillsboro, "
       "Virginia",
     .name_ja = "Town of Hillsboro (City, Hillsboro, VA) - News from Hillsboro, Virginia",
@@ -8722,6 +8759,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 12 items, ATOM feed, newest "
       "2024-03-28T09:40:37Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_HINTONTOWNSHIP_GOV", .name = "Hinton Township (City, Lakeview, MI) - Hinton, Township "
       "(Mecosta, MI)",
@@ -8801,6 +8840,7 @@ static const hp_source HP3B44_USGOV[] = {
       "00:00:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_HOLLANDVT_GOV_2", .name = "Town of Holland (City, Holland, VT) - Holland, VT",
     .name_ja = "Town of Holland (City, Holland, VT) - Holland, VT",
     .category = "government", .collector = "usgov_cities", .portal = "https://hollandvt.gov/",
@@ -8819,6 +8859,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2026-10-16T17:14:18+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_HOLLYSPRINGSMS_GOV", .name = "City Of Holly Springs  (City, Holly Springs, MS) - City of Holly "
       "Springs",
@@ -10219,6 +10261,7 @@ static const hp_source HP3B44_USGOV[] = {
       "07:19:32 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_LAGRANGEKY_GOV_2", .name = "City of La Grange Kentucky (City, La Grange, KY) - lacity",
     .name_ja = "City of La Grange Kentucky (City, La Grange, KY) - lacity",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.lagrangeky.gov/",
@@ -10237,6 +10280,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2019-04-22T07:19:32Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_LAGRANGENY_GOV", .name = "Town of LaGrange (City, Lagrangeville, NY) - Town of LaGrange",
     .name_ja = "Town of LaGrange (City, Lagrangeville, NY) - Town of LaGrange",
@@ -10802,6 +10847,7 @@ static const hp_source HP3B44_USGOV[] = {
       "19:35:17 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_LINCOLNIL_GOV_2", .name = "City of Lincoln (City, Lincoln, IL) - blank-site69a1fcec",
     .name_ja = "City of Lincoln (City, Lincoln, IL) - blank-site69a1fcec",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.lincolnil.gov/",
@@ -10820,6 +10866,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 6 items, ATOM feed, newest "
       "2024-11-20T19:35:17Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_LINDEN_NJ_GOV", .name = "TeliApp Corporation (City, Linden, NJ) - City of Linden",
     .name_ja = "TeliApp Corporation (City, Linden, NJ) - City of Linden",
@@ -11131,6 +11179,7 @@ static const hp_source HP3B44_USGOV[] = {
       "15:02:07 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_LOUISVILLENY_GOV_2", .name = "Town of Louisville (City, MASSENA, NY) - town-of-louisville",
     .name_ja = "Town of Louisville (City, MASSENA, NY) - town-of-louisville",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.louisvilleny.gov/",
@@ -11149,6 +11198,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2019-09-16T15:02:07Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_LOVINGNM_GOV", .name = "The Village of Loving (City, Loving, NM) - Village of Loving",
     .name_ja = "The Village of Loving (City, Loving, NM) - Village of Loving",
@@ -13922,6 +13973,7 @@ static const hp_source HP3B44_USGOV[] = {
       "07:19:32 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_PALMYRAMO_GOV_2", .name = "City of Palmyra (City, Palmyra, MO) - palmyra-city",
     .name_ja = "City of Palmyra (City, Palmyra, MO) - palmyra-city",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.palmyramo.gov/",
@@ -13940,6 +13992,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2019-04-22T07:19:32Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_PALOUSEWA_GOV", .name = "City of Palouse (City, Palouse, WA) - City of Palouse",
     .name_ja = "City of Palouse (City, Palouse, WA) - City of Palouse",
@@ -14464,6 +14518,7 @@ static const hp_source HP3B44_USGOV[] = {
       "19:40:28 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_PINELEVELAL_GOV_2", .name = "Town of Pine Level, Alabama (City, Prattville, AL) - Town of "
       "Pine Level News",
     .name_ja = "Town of Pine Level, Alabama (City, Prattville, AL) - Town of Pine Level News",
@@ -14483,6 +14538,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 38 items, ATOM feed, newest "
       "2026-07-06T19:40:28Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_PINEPLAINS_NY_GOV", .name = "Town of Pine Plains (City, Pine Plains, NY) - Town of Pine "
       "Plains",
@@ -14777,6 +14834,7 @@ static const hp_source HP3B44_USGOV[] = {
       "16:32:02 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_POCONOPA_GOV_2", .name = "Pocono Township (City, Tannersville, PA) - Pocono Township",
     .name_ja = "Pocono Township (City, Tannersville, PA) - Pocono Township",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.poconopa.gov/",
@@ -14795,6 +14853,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 10 items, ATOM feed, newest "
       "2026-10-08T16:32:02Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_POKAGONTOWNSHIPMI_GOV", .name = "Pokagon Township (City, Dowagiac, MI) - Pokagon Township",
     .name_ja = "Pokagon Township (City, Dowagiac, MI) - Pokagon Township",
@@ -15013,6 +15073,7 @@ static const hp_source HP3B44_USGOV[] = {
       "17:31:47 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_POTSDAMMUSEUMNY_GOV_2", .name = "Potsdam Public Museum (City, Potsdam, NY) - Potsdam Public "
       "Museum",
     .name_ja = "Potsdam Public Museum (City, Potsdam, NY) - Potsdam Public Museum",
@@ -15032,6 +15093,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 22 items, ATOM feed, newest "
       "2022-12-29T17:31:47Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_POULSBO_GOV", .name = "City of Poulsbo (City, Poulsbo, WA) - City of Poulsbo",
     .name_ja = "City of Poulsbo (City, Poulsbo, WA) - City of Poulsbo",
@@ -15129,6 +15192,7 @@ static const hp_source HP3B44_USGOV[] = {
       "14:53:24 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_PROVISOTOWNSHIP_GOV_2", .name = "Proviso Township (City, Hillside, IL) - provisotownship",
     .name_ja = "Proviso Township (City, Hillside, IL) - provisotownship",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.provisotownship.gov/",
@@ -15147,6 +15211,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2019-03-12T14:53:24Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_PURVIS_MS_GOV", .name = "City of Purvis (City, Purvis, MS) - City of Purvis, Mississippi",
     .name_ja = "City of Purvis (City, Purvis, MS) - City of Purvis, Mississippi",
@@ -15750,6 +15816,7 @@ static const hp_source HP3B44_USGOV[] = {
       "16:17:20 -0500. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_RUSSELLVILLEKY_GOV_2", .name = "City of Russellville, Kentucky (City, Russellville, KY) - Home",
     .name_ja = "City of Russellville, Kentucky (City, Russellville, KY) - Home",
     .category = "government", .collector = "usgov_cities", .portal = "https://russellvilleky.gov/",
@@ -15768,6 +15835,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 6 items, ATOM feed, newest "
       "2026-10-17T13:16:36-05:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_SALEMTOWNSHIPACMI_GOV", .name = "Salem Township in Allegan County (City, Burnips, MI) - Salem "
       "Township (Allegan, MI)",
@@ -17367,6 +17436,7 @@ static const hp_source HP3B44_USGOV[] = {
       "14:06:25 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_SUGARGROVEIL_GOV_2", .name = "Village of Sugar Grove (City, Sugar Grove, IL) - "
       "sugar-grove-active",
     .name_ja = "Village of Sugar Grove (City, Sugar Grove, IL) - sugar-grove-active",
@@ -17386,6 +17456,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 45 items, ATOM feed, newest "
       "2026-10-13T14:06:25Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_SUMMERFIELDTWPCLAREMI_GOV", .name = "Summerfield Township (City, Harrison, MI) - Summerfield, "
       "Township (Clare, MI)",
@@ -17858,6 +17930,7 @@ static const hp_source HP3B44_USGOV[] = {
       "2022-02-23T20:08:05Z. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_TIOGATX_GOV_2", .name = "City of Tioga (City, Tioga, TX) - City of Tioga",
     .name_ja = "City of Tioga (City, Tioga, TX) - City of Tioga",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.tiogatx.gov/",
@@ -17876,6 +17949,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, RSS2 feed, newest Wed, 23 Feb 2022 "
       "20:08:05 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_TOBYHANNATOWNSHIPPA_GOV", .name = "Tobyhanna Township (City, Pocono Pines, PA) - Tobyhanna Township",
     .name_ja = "Tobyhanna Township (City, Pocono Pines, PA) - Tobyhanna Township",
@@ -18129,6 +18204,7 @@ static const hp_source HP3B44_USGOV[] = {
       "10:44:12 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_TOWNOFATHENSNY_GOV_2", .name = "Town of Athens New York (City, Athens, NY) - Town of Athens, NY "
       "- Official Municipal Website",
     .name_ja = "Town of Athens New York (City, Athens, NY) - Town of Athens, NY - Official Municipal Website",
@@ -18148,6 +18224,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 5 items, ATOM feed, newest "
       "2026-10-17T18:16:48+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_TOWNOFBAILEYTONAL_GOV", .name = "Town of Baileyton (City, Baileyton, AL) - Town of Baileyton",
     .name_ja = "Town of Baileyton (City, Baileyton, AL) - Town of Baileyton",
@@ -18321,6 +18399,7 @@ static const hp_source HP3B44_USGOV[] = {
       "07:19:32 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_TOWNOFBURKEVILLE_GOV_2", .name = "Burkeville (City, Burkeville, VA) - town-of-burkeville",
     .name_ja = "Burkeville (City, Burkeville, VA) - town-of-burkeville",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.townofburkeville.gov/",
@@ -18339,6 +18418,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2019-04-22T07:19:32Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_TOWNOFBURNSNY_GOV", .name = "Town of Burns (City, Canaseraga, NY) - Town of Burns",
     .name_ja = "Town of Burns (City, Canaseraga, NY) - Town of Burns",
@@ -19748,6 +19829,7 @@ static const hp_source HP3B44_USGOV[] = {
       "02:51:34 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_TOWNOFRICHLANDNY_GOV_2", .name = "TOWN OF RICHLAND (City, PULASKI, NY) - Home",
     .name_ja = "TOWN OF RICHLAND (City, PULASKI, NY) - Home",
     .category = "government", .collector = "usgov_cities", .portal = "https://townofrichlandny.gov/",
@@ -19766,6 +19848,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2026-10-17T18:16:55+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_TOWNOFRICHMOND_WALWORTHWI_GOV", .name = "Town of Richmond (City, Whitewater, WI) - Town of Richmond",
     .name_ja = "Town of Richmond (City, Whitewater, WI) - Town of Richmond",
@@ -20388,6 +20472,7 @@ static const hp_source HP3B44_USGOV[] = {
       "16:47:34 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_TRINIDADTEXAS_GOV_2", .name = "City of Trinidad (City, Trinidad, TX) - trinidad",
     .name_ja = "City of Trinidad (City, Trinidad, TX) - trinidad",
     .category = "government", .collector = "usgov_cities", .portal = "https://www.trinidadtexas.gov/",
@@ -20406,6 +20491,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2025-11-25T16:47:34Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_TROYAL_GOV", .name = "City of Troy (City, Troy, AL) - Home Page News",
     .name_ja = "City of Troy (City, Troy, AL) - Home Page News",
@@ -21404,6 +21491,7 @@ static const hp_source HP3B44_USGOV[] = {
       "07:58:06 -0700. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_VILLAGEOFMONTGOMERYNY_GOV_2", .name = "Village of Montgomery (City, Montgomery, NY) - Village of "
       "Montgomery",
     .name_ja = "Village of Montgomery (City, Montgomery, NY) - Village of Montgomery",
@@ -21423,6 +21511,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 9 items, ATOM feed, newest "
       "2026-10-17T11:17:02-07:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_VILLAGEOFMONTICELLONY_GOV", .name = "Village of Monticello (City, Monticello, NY) - Village of "
       "Monticello, NY",
@@ -23557,6 +23647,7 @@ static const hp_source HP3B44_USGOV[] = {
       "16:51:37 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_COTTERAR_GOV_2", .name = "City of Cotter (City - Election, COTTER, AR) - Mayor's News – "
       "The City of Cotter",
     .name_ja = "City of Cotter (City - Election, COTTER, AR) - Mayor's News – The City of Cotter",
@@ -23576,6 +23667,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 77 items, ATOM feed, newest "
       "2026-10-12T16:51:37Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CROSWELLMI_GOV", .name = "City of Croswell (City - Election, Croswell, MI) - Croswell, "
       "City (Sanilac, MI)",
@@ -24727,6 +24820,7 @@ static const hp_source HP3B44_USGOV[] = {
       "14:22:45 -0600. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_ADAMSCOUNTYNE_GOV_2", .name = "Adams County Nebraska (County, Hastings, NE) - Home",
     .name_ja = "Adams County Nebraska (County, Hastings, NE) - Home",
     .category = "government", .collector = "usgov_counties", .portal = "https://adamscountyne.gov/",
@@ -24745,6 +24839,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2026-10-17T13:17:21-05:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_ADAMSCOUNTYOH_GOV", .name = "Adams County Commissioners (County, West Union, OH) - Adams "
       "County Government",
@@ -25020,6 +25116,7 @@ static const hp_source HP3B44_USGOV[] = {
       "20:50:31 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_BCILTRANSIT_GOV_2", .name = "County of Boone (County, Belvidere, IL) - Rider Alerts",
     .name_ja = "County of Boone (County, Belvidere, IL) - Rider Alerts",
     .category = "government", .collector = "usgov_counties", .portal = "https://www.bciltransit.gov/",
@@ -25038,6 +25135,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2019-04-02T20:50:31Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_BEAVERHEADCOUNTYMT_GOV", .name = "Beaverhead County (County, Dillon, MT) - Beaverhead County",
     .name_ja = "Beaverhead County (County, Dillon, MT) - Beaverhead County",
@@ -25583,6 +25682,7 @@ static const hp_source HP3B44_USGOV[] = {
       "21:57:39 -0500. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CEDARCOUNTYMO_GOV_2", .name = "Cedar County, Missouri (County, Stockton, MO) - Home - Cedar "
       "County Missouri",
     .name_ja = "Cedar County, Missouri (County, Stockton, MO) - Home - Cedar County Missouri",
@@ -25602,6 +25702,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 2 items, ATOM feed, newest "
       "2026-10-17T13:17:25-05:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CEDARCOUNTYNE_GOV", .name = "Cedar County (County, Hartington, NE) - Cedar County",
     .name_ja = "Cedar County (County, Hartington, NE) - Cedar County",
@@ -25642,6 +25744,7 @@ static const hp_source HP3B44_USGOV[] = {
       "08:00:00 -0500. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CHEROKEECOUNTYKS_GOV_2", .name = "Cherokee County (County, Columbus, KS) - Cherokee County, Kansas "
       "- Home",
     .name_ja = "Cherokee County (County, Columbus, KS) - Cherokee County, Kansas - Home",
@@ -25661,6 +25764,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2026-10-17T13:17:25-05:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CHERRYCOUNTYNE_GOV", .name = "Cherry County (County, Valentine, NE) - Cherry County",
     .name_ja = "Cherry County (County, Valentine, NE) - Cherry County",
@@ -26231,6 +26336,7 @@ static const hp_source HP3B44_USGOV[] = {
       "15:50:12 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_DCSOKY_GOV_2", .name = "Daviess County Sheriffs Office (County, Owensboro, KY) - "
       "daviess-county-sheriffs-office",
     .name_ja = "Daviess County Sheriffs Office (County, Owensboro, KY) - daviess-county-sheriffs-office",
@@ -26250,6 +26356,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 6 items, ATOM feed, newest "
       "2023-08-21T15:50:12Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_DECATURCOUNTYGA_GOV", .name = "Decatur County Board of Commissioners (County, Bainbridge, GA) - "
       "Decatur County GA",
@@ -27095,6 +27203,7 @@ static const hp_source HP3B44_USGOV[] = {
       "14:00:07 -0500. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_HILLSDALECOUNTY_GOV_2", .name = "Hillsdale County (County, Hillsdale, MI) - Welcome to Hillsdale "
       "County, Michigan",
     .name_ja = "Hillsdale County (County, Hillsdale, MI) - Welcome to Hillsdale County, Michigan",
@@ -27114,6 +27223,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2026-10-17T14:17:32-04:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_HILLSTAXFL_GOV", .name = "Hillsborough County Tax Collector (County, Tampa, FL) - "
       "Hillsborough County Tax Collector",
@@ -27470,6 +27581,7 @@ static const hp_source HP3B44_USGOV[] = {
       "11:38:31 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_KIMBALLCOUNTYNE_GOV_2", .name = "Kimball County (County, Kimball, NE) - kimball_1",
     .name_ja = "Kimball County (County, Kimball, NE) - kimball_1",
     .category = "government", .collector = "usgov_counties", .portal = "https://www.kimballcountyne.gov/",
@@ -27488,6 +27600,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2019-07-01T11:38:31Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_KNOXCOUNTYNE_GOV", .name = "Knox County (County, Center, NE) - Knox County",
     .name_ja = "Knox County (County, Center, NE) - Knox County",
@@ -28437,6 +28551,7 @@ static const hp_source HP3B44_USGOV[] = {
       "14:01:37 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_OLDHAMCOUNTYKY_GOV_2", .name = "Oldham County Fiscal Court (County, La Grange, KY) - Oldham "
       "County News",
     .name_ja = "Oldham County Fiscal Court (County, La Grange, KY) - Oldham County News",
@@ -28456,6 +28571,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 7 items, ATOM feed, newest "
       "2026-10-08T14:01:37Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_OPCDLA_GOV", .name = "Orleans Parish Communication District (County, New Orleans, LA) "
       "- Orleans Parish Communication District",
@@ -31082,6 +31199,7 @@ static const hp_source HP3B44_USGOV[] = {
       "17:57:32 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_VOTENASSAUFL_GOV_2", .name = "Nassau County Supervisor of Elections (County - Election, Yulee, "
       "FL) - vote-nassau",
     .name_ja = "Nassau County Supervisor of Elections (County - Election, Yulee, FL) - vote-nassau",
@@ -31101,6 +31219,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2026-10-15T17:57:32Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_ARC_GOV", .name = "Appalachian Regional Commission (Federal - Executive, "
       "Washington, DC) - Appalachian Regional Commission",
@@ -32745,6 +32865,7 @@ static const hp_source HP3B44_USGOV[] = {
       "12:54:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_DSAC_GOV_3", .name = "Department of Justice / U.S. Department of Justice, BI, Domestic "
       "Security Alliance Council (DSAC) (Federal - Executive, Potomac, "
       "MD) - DSAC",
@@ -32765,6 +32886,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 12 items, ATOM feed, newest "
       "2023-08-01T16:44:33+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_IPRCENTER_GOV", .name = "Department of Justice / U.S Immigration and Customs Enforcement "
       "(Federal - Executive, Washington, DC) - IPRCenter",
@@ -32806,6 +32929,7 @@ static const hp_source HP3B44_USGOV[] = {
       "12:52:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_IPRCENTER_GOV_3", .name = "Department of Justice / U.S Immigration and Customs Enforcement "
       "(Federal - Executive, Washington, DC) - IPRCenter",
     .name_ja = "Department of Justice / U.S Immigration and Customs Enforcement (Federal - Executive, Washington, DC) - IPRCenter",
@@ -32825,6 +32949,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 15 items, ATOM feed, newest "
       "2025-10-07T15:31:08+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_RCFL_GOV", .name = "Department of Justice / RCFL (Federal - Executive, McLean, VA) - "
       "RCFL",
@@ -32866,6 +32992,7 @@ static const hp_source HP3B44_USGOV[] = {
       "11:57:00 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_RCFL_GOV_3", .name = "Department of Justice / RCFL (Federal - Executive, McLean, VA) - "
       "RCFL",
     .name_ja = "Department of Justice / RCFL (Federal - Executive, McLean, VA) - RCFL",
@@ -32885,6 +33012,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 15 items, ATOM feed, newest "
       "2018-05-16T13:13:26+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_BOEM_GOV", .name = "Department of the Interior / Minerals Management Service "
       "(Federal - Executive, Herndon, VA) - Bureau of Ocean Energy "
@@ -35391,6 +35520,7 @@ static const hp_source HP3B44_USGOV[] = {
       "18:35:29 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_HCESD13TX_GOV_2", .name = "Harris County Emergency Services District #13 (Special district, "
       "Cypress, TX) - Harris County ESD 13",
     .name_ja = "Harris County Emergency Services District #13 (Special district, Cypress, TX) - Harris County ESD 13",
@@ -35410,6 +35540,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 8 items, ATOM feed, newest "
       "2023-10-09T18:35:29Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_HESPERIAPARKS_GOV", .name = "Hesperia Recreation & Parks District (Special district, "
       "Hesperia, CA) - Hesperia Parks & Recreation",
@@ -35752,6 +35884,7 @@ static const hp_source HP3B44_USGOV[] = {
       "21:02:25 GMT. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_LLANOCOESD5TX_GOV_2", .name = "Llano County Emergency Services District #5 (Special district, "
       "Sunrise Beach Village, TX) - Llano County ESD 5",
     .name_ja = "Llano County Emergency Services District #5 (Special district, Sunrise Beach Village, TX) - Llano County ESD 5",
@@ -35771,6 +35904,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 52 items, ATOM feed, newest "
       "2026-08-19T21:02:25Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_LONEPEAKFIRE_GOV", .name = "Lone Peak Fire District (Special district, Highland, UT) - Lone "
       "Peak Fire District",
@@ -36355,6 +36490,7 @@ static const hp_source HP3B44_USGOV[] = {
       "16:24:58 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_PORTOFEDMONDS_GOV_2", .name = "Port of Edmonds (Special district, Edmonds, WA) - Port Of "
       "Edmonds",
     .name_ja = "Port of Edmonds (Special district, Edmonds, WA) - Port Of Edmonds",
@@ -36374,6 +36510,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 10 items, RSS2 feed, newest Fri, 24 Apr 2026 "
       "16:24:58 +0000. A feed the organisation itself declares or links "
       "on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_REAGANMTD_GOV", .name = "Reagan Mass Transit District (Special district, Dixon, IL) - "
       "Reagan Mass Transit District",
@@ -37677,6 +37815,7 @@ static const hp_source HP3B44_USGOV[] = {
       "2026 17:20:00 -0600. A feed the organisation itself declares or "
       "links on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_CODOT_GOV_3", .name = "Colorado Department of Transportation (State or territory, "
       "Denver, CO) - Site",
     .name_ja = "Colorado Department of Transportation (State or territory, Denver, CO) - Site",
@@ -37696,6 +37835,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 500 items, ATOM feed, newest "
       "2019-12-20T17:38:50-06:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_COEMERGENCY_GOV", .name = "State of Colorado OIT (State or territory, Denver, CO) - "
       "Colorado Emergency Management",
@@ -39793,6 +39934,7 @@ static const hp_source HP3B44_USGOV[] = {
       "10:25:18 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_COLUSA_NSN_GOV_2", .name = "Colusa Indian Community Council (Tribal, Colusa, CA) - Colusa "
       "Indian Community Council",
     .name_ja = "Colusa Indian Community Council (Tribal, Colusa, CA) - Colusa Indian Community Council",
@@ -39812,6 +39954,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 1 items, ATOM feed, newest "
       "2013-05-24T10:25:18Z. A feed the organisation itself declares or "
       "links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_CSKT_GOV", .name = "Confederated Salish and Kootenai Tribes (Tribal, Pablo, MT) - "
       "Confederated Salish & Kootenai Tribes",
@@ -40290,6 +40434,7 @@ static const hp_source HP3B44_USGOV[] = {
       "08:12:53 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
+<<<<<<< HEAD
   { .id = "JO44_US_PECHANGA_NSN_GOV_2", .name = "Pechanga Tribal Government (Tribal, Temecula, CA) - Pechanga "
       "Tribal Government",
     .name_ja = "Pechanga Tribal Government (Tribal, Temecula, CA) - Pechanga Tribal Government",
@@ -40309,6 +40454,8 @@ static const hp_source HP3B44_USGOV[] = {
     .description = "Fetched 2026-10-17: 4 items, ATOM feed, newest "
       "2026-10-17T18:18:31+00:00. A feed the organisation itself "
       "declares or links on its site root." },
+=======
+>>>>>>> origin/main
 
   { .id = "JO44_US_PINOLEVILLE_NSN_GOV", .name = "Pinoleville Pomo Nation (Tribal, Ukiah, CA) - Pinoleville Pomo "
       "Nation",

@@ -383,7 +383,11 @@ private struct IntroPowerStep: View {
     var body: some View {
         Group {
             Text("Japan, fully mapped").font(.largeTitle.bold())
+<<<<<<< HEAD
             Text("Open-source intelligence from the sources your server has registered, fused onto one tactical map. Once you are signed in, the Sources tab shows exactly how many there are and which are working.")
+=======
+            Text("Live OSINT from hundreds of collectors and tens of thousands of sources — flights, ships, trains, cameras, cyber threats and more — fused onto one tactical map that updates in real time.")
+>>>>>>> origin/main
                 .foregroundStyle(theme.textMuted)
 
             AnimatedMapMock()
@@ -640,6 +644,7 @@ private struct IntroLayersStep: View {
         "twitter-geo", "vending-machines", "tabelog-restaurants", "bluesky-jetstream-jp",
     ]
 
+<<<<<<< HEAD
     /// Only layers the server actually lists (`GET /api/layers`): a decorative
     /// id the server does not return is never shown. Empty until the list loads.
     private var showcase: [String] {
@@ -647,6 +652,8 @@ private struct IntroLayersStep: View {
         return candidates.filter { have.contains($0) }
     }
 
+=======
+>>>>>>> origin/main
     /// The server's own layer count (`GET /api/layers`), not a number baked
     /// into the copy; a generic word until the list has loaded.
     private var layerCountText: String {

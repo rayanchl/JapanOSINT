@@ -1,5 +1,6 @@
 /* core/service_vec.c — see service_vec.h for why this exists. */
 #include "service_vec.h"
+#include "../lib/jocore.h"
 #include "embed_pod.h"
 #include "llm.h"
 #include "source_card.h"

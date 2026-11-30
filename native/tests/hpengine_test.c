@@ -180,6 +180,22 @@ const char *http_tls_cause_label(int cause) {
 const char *http_tls_cause_remedy(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-REMEDY";
 }
+/* The slug is a fixed vocabulary the records are queried on, so the stub keeps
+ * the real one's values (test_http_tls_cause.c pins the real function). */
+const char *http_tls_cause_name(int cause) {
+  switch (cause) {
+    case HTTP_TLS_NO_LOCAL_ISSUER:   return "no_local_issuer";
+    case HTTP_TLS_EXPIRED:           return "expired";
+    case HTTP_TLS_NOT_YET_VALID:     return "not_yet_valid";
+    case HTTP_TLS_HOSTNAME_MISMATCH: return "hostname_mismatch";
+    case HTTP_TLS_SELF_SIGNED:       return "self_signed";
+    case HTTP_TLS_REVOKED:           return "revoked";
+    case HTTP_TLS_UNRECOGNIZED_NAME: return "unrecognized_name";
+    case HTTP_TLS_HANDSHAKE:         return "handshake";
+    case HTTP_TLS_NONE:              return "none";
+    default:                         return "other";
+  }
+}
 /* lib/jsonlist.c is linked for jsonlist_next_page(), the paging decision the
  * page_walk rows share with every VJSON collector (and lib/pagewalk.c because
  * jsonlist.c calls into it). The operator URL override and the feed key hash
@@ -293,6 +309,12 @@ static const hp_source T[] = {
   { .id = "T_DEEP", .name = "json list + detail", .url = "https://x.test/list?q={q}",
     .array_path = "items", .title_keys = "name", .id_keys = "num",
     .detail_url = "https://x.test/detail/{v}", .detail_key = "num", .detail_max = 2,
+    .record_type = "t-deep", .free_tier = 1, .description = "d" },
+
+  { .id = "T_DEEP_PATH", .name = "detail value is a site-relative path",
+    .url = "https://x.test/plist?q={q}", .array_path = "items",
+    .title_keys = "name", .id_keys = "link",
+    .detail_url = "https://x.test/api/content{v}", .detail_key = "link",
     .record_type = "t-deep", .free_tier = 1, .description = "d" },
 
   { .id = "T_AUTO", .name = "auto array discovery", .url = "https://x.test/auto?q={q}",
@@ -1047,6 +1069,14 @@ static const hp_source T[] = {
     .array_path = "items", .title_keys = "name", .id_keys = "num",
     .detail_url = "https://x.test/hd/{v}", .detail_key = "num",
     .interval = 3600, .record_type = "t-deephdr", .free_tier = 1, .description = "d" },
+  /* require_keys (37g): a placeholder row with only the table date filled. */
+  { .id = "T_REQKEYS", .name = "require_keys", .url = "https://x.test/rq",
+    .array_path = ".", .require_keys = "code", .id_keys = "code", .title_keys = "name",
+    .interval = 3600, .record_type = "t-reqkeys", .free_tier = 1, .description = "d" },
+  /* A detail hop on a row that declares NO id_keys (37f). */
+  { .id = "T_DEEP_NOID", .name = "detail hop, no id_keys", .url = "https://x.test/hn",
+    .array_path = "items", .detail_url = "https://x.test/hnd/{v}", .detail_key = "num",
+    .interval = 3600, .record_type = "t-deepnoid", .free_tier = 1, .description = "d" },
   /* A CSV row whose detail hop is keyed on a column. */
   { .id = "T_CSV_DEEP", .name = "csv with a detail hop", .url = "https://x.test/cd.csv",
     .mode = HP_CSV, .title_keys = "name", .id_keys = "id",
@@ -1322,6 +1352,20 @@ int main(void) {
   ok(strstr(g_cap[0].props, "\"detail.person.name\":\"Nils\"") != NULL, "detail hop merged (1)");
   ok(strstr(g_cap[1].props, "\"detail.role\":\"ceo\"") != NULL, "detail hop merged (2)");
   ok(g_ncalls == 3, "one list call + one detail call per record");
+
+  /* 2a-path. A detail value that is a site-relative path keeps its slashes
+   * (GOV.UK's `link`); each segment is still encoded. Fails against the old
+   * line, which asked for /api/content%2Fcma-cases%2Fa%20b and merged nothing.
+   * The control is every other detail test here: a value with no leading
+   * slash is encoded whole, as before. */
+  fx_reset();
+  fx_add("/plist", 200, "{\"items\":[{\"name\":\"A\",\"link\":\"/cma-cases/a b\"}]}");
+  fx_add("/api/content/cma-cases/a%20b", 200, "{\"role\":\"case\"}");
+  rc = run_source("T_DEEP_PATH", "acme");
+  ok(rc == 0 && g_ncap == 1 && g_ncalls == 2 &&
+     strstr(g_cap[0].props, "\"detail.role\":\"case\"") != NULL &&
+     !strstr(g_cap[0].props, "_detail_error"),
+     "2a-path: a path-valued detail key keeps its slashes");
 
   /* 2b. the detail hop is sent with the row's own headers. It used to be sent
    * with none, so a row that authenticates by header got 401/403 on every hop
@@ -3527,6 +3571,59 @@ int main(void) {
      strstr(g_cap[1].props, "detail body is not JSON") != NULL,
      "37c: JSON merges; an HTML detail body is stamped, not passed off as empty");
 
+  /* 37e. Two leading UTF-8 BOMs (a theme and a plugin each emitting one):
+   * cJSON skips one, so the body read as non-JSON every run. */
+  fx_reset();
+  fx_add("/hl", 200, "\xEF\xBB\xBF\xEF\xBB\xBF{\"items\":[{\"name\":\"P\",\"num\":\"9\"}]}");
+  fx_add("/hd/", 200, "{\"role\":\"registered\"}");
+  setenv("HP_TEST_DKEY", "s3cret", 1);
+  rc = run_source("T_DEEP_HDR", "");
+  unsetenv("HP_TEST_DKEY");
+  ok(rc == 0 && g_ncap == 1,
+     "37e: a body behind two BOMs parses and its record is emitted");
+
+  /* 37f. Identity comes from the LIST record, before the hop. The detail
+   * carries an `id` the list record lacks; hp_flat_get's last-segment match
+   * used to key the record on detail.id when the hop ran and on its title when
+   * the budget ran out — two uids for one record across runs. */
+  fx_reset();
+  fx_add("/hnd/", 200, "{\"id\":\"D1\",\"role\":\"registered\"}");
+  fx_add("/hn", 200, "{\"items\":[{\"name\":\"P\",\"num\":\"9\"}]}");
+  rc = run_source("T_DEEP_NOID", "");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_cap[0].props, "\"detail.id\":\"D1\"") &&
+     !strstr(g_cap[0].key, "D1") && strstr(g_cap[0].key, "|P"),
+     "37f: a deepened record keeps the uid its list record gives it, not detail.id");
+
+  /* 37g. require_keys: TWSE serves one all-blank row (only its table date
+   * filled) while a quarter is unpublished — a placeholder, not a record. */
+  fx_reset();
+  fx_add("/rq", 200, "[{\"date\":\"1151112\",\"code\":\"\",\"name\":\"\"},"
+                     "{\"date\":\"1151112\",\"code\":\"2330\",\"name\":\"TSMC\"}]");
+  rc = run_source("T_REQKEYS", "");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_cap[0].key, "2330"),
+     "37g: a row missing a require_keys field is a placeholder, not stored");
+  fx_reset();
+  fx_add("/rq", 200, "[{\"date\":\"1151112\",\"code\":\"\"}]");
+  rc = run_source("T_REQKEYS", "");
+  ok(rc == 0 && g_ncap == 0, "37g: a file holding only the placeholder stores nothing and is not an error");
+
+  /* 37d. Records that point at the SAME detail record share one hop: the
+   * second merges the first's fields from this run's cache and spends no
+   * request and no budget (DHS: thousands of data points per indicator). */
+  fx_reset();
+  fx_add("/cdd/r2", 200, "{\"owner\":\"Bo\"}");
+  fx_add("/cdd/r1", 200, "{\"owner\":\"Al\"}");
+  fx_add("/cd.csv", 200, "id,name\nr1,one\nr1,again\nr2,two\n");
+  rc = run_source("T_CSV_DEEP", "");
+  ok(rc == 0 && cap_count("t-csvdeep", NULL) == 3 && g_ncalls == 3,
+     "37d: two records naming one detail make ONE hop between them (1 list + 2 hops)");
+  ok(g_ncap == 3 && strstr(g_cap[0].props, "\"detail.owner\":\"Al\"") &&
+     strstr(g_cap[1].props, "\"detail.owner\":\"Al\"") &&
+     strstr(g_cap[1].props, "\"detail_url\"") &&
+     strstr(g_cap[2].props, "\"detail.owner\":\"Bo\"") &&
+     !strstr(g_cap[1].props, "_detail_pending"),
+     "37d: the cached record carries the same merged fields, nothing stamped pending");
+
   /* 38. The TIME budget: 3 records, 600 ms per request, a 1 s clock armed at
    * the first hop. Hops 1 and 2 start inside it, the third does not. */
   setenv("JO_HP_DETAIL_SEC", "1", 1);
@@ -4292,6 +4389,57 @@ int main(void) {
      "42c: a count-shaped field inside a record is not read as the "
      "collection's total");
 
+  /* 42d-42g. THE TOTALS AN ELEMENT SEARCH FOR `<name>` COULD NOT REACH
+   *      (audit 2026-11-07): a namespace-prefixed element (SRU's
+   *      `<srw:numberOfRecords>`), an attribute after the records (OAI-PMH's
+   *      `completeListSize`), and an attribute on the root (WFS 2.0's
+   *      `numberMatched`) — plus the WFS 1.1 attribute that must NOT be read,
+   *      because `numberOfFeatures` is the size of THIS response. */
+  fx_reset();
+  fx_add("/kkj?Count=2", 200,
+         "<srw:searchRetrieveResponse xmlns:srw=\"s\"><srw:numberOfRecords>812"
+         "</srw:numberOfRecords><srw:records>"
+         "<SearchResult><Key>k1</Key><ProjectName>one</ProjectName></SearchResult>"
+         "<SearchResult><Key>k2</Key><ProjectName>two</ProjectName></SearchResult>"
+         "</srw:records></srw:searchRetrieveResponse>");
+  rc = run_source("T_XML_TOTAL", NULL);
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("collector-truncation-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "\"records_available\":812") != NULL,
+       "42d: a namespace-prefixed SRU total is read"); }
+  fx_reset();
+  fx_add("/kkj?Count=2", 200,
+         "<OAI-PMH><ListRecords>"
+         "<SearchResult><Key>k1</Key><ProjectName>one</ProjectName></SearchResult>"
+         "<SearchResult><Key>k2</Key><ProjectName>two</ProjectName></SearchResult>"
+         "<resumptionToken completeListSize=\"62484\" cursor=\"0\">t</resumptionToken>"
+         "</ListRecords></OAI-PMH>");
+  rc = run_source("T_XML_TOTAL", NULL);
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("collector-truncation-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "\"records_available\":62484") != NULL,
+       "42e: OAI-PMH's completeListSize, after the records, is read"); }
+  fx_reset();
+  fx_add("/kkj?Count=2", 200,
+         "<wfs:FeatureCollection numberMatched=\"5000\" numberReturned=\"2\">"
+         "<SearchResult><Key>k1</Key><ProjectName>one</ProjectName></SearchResult>"
+         "<SearchResult><Key>k2</Key><ProjectName>two</ProjectName></SearchResult>"
+         "</wfs:FeatureCollection>");
+  rc = run_source("T_XML_TOTAL", NULL);
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("collector-truncation-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "\"records_available\":5000") != NULL,
+       "42f: a WFS 2.0 numberMatched attribute is read"); }
+  fx_reset();
+  fx_add("/kkj?Count=2", 200,
+         "<wfs:FeatureCollection numberOfFeatures=\"9999\">"
+         "<SearchResult><Key>k1</Key><ProjectName>one</ProjectName></SearchResult>"
+         "<SearchResult><Key>k2</Key><ProjectName>two</ProjectName></SearchResult>"
+         "</wfs:FeatureCollection>");
+  rc = run_source("T_XML_TOTAL", NULL);
+  ok(rc == 0 && cap_count("collector-truncation-notice", NULL) == 0,
+     "42g: WFS 1.1's numberOfFeatures (this response's size) is NOT a total");
+
   /* 43. A REPEAT AFTER A SHORT PAGE IS NOT EVIDENCE OF AN IGNORED PARAMETER.
    *     Two identical bodies fit two readings — the parameter was ignored, or
    *     the collection ended where the short page said it did — and nothing in
@@ -4389,6 +4537,148 @@ int main(void) {
   ok(rc == 0 && cap_count("collector-shape-notice", NULL) == 0,
      "57d: a page that emitted anything files no unlabelled-anchor notice");
 
+  /* ── 59. A BOT WALL SERVED AS HTTP 403 ──────────────────────────────────
+   *
+   * The wall vocabulary ran only where a 200 failed to parse, so a 403 whose
+   * body is a JS challenge was reported as "the upstream refused this client"
+   * with the remedy "check whether the row needs a credential (key_env) or a
+   * User-Agent it is not sending". Measured 2026-11-05 across the 738 rows the
+   * complete registry sweep read as HTTP 403: of their 555 hosts, the agent
+   * ladder recovered almost none, and 54 of 60 refusing hosts sampled were
+   * Cloudflare, 52 of them this challenge. So the old remedy named a knob that
+   * cannot move — the mistake this engine has now made four times (Archive-It,
+   * the Imperva wall, FDSN's nodata=404, and here).
+   *
+   * The fixture body is the real one's distinguishing content: the challenge
+   * script path and its options variable. */
+  fx_reset();
+  fx_add("/us?per_page=100", 403,
+         "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment..."
+         "</title></head><body><div id=\"challenge-error-title\"></div>"
+         "<script src=\"/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1\">"
+         "</script><script>window._cf_chl_opt={cvId:\"3\"};</script>"
+         "</body></html>");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL &&
+       strstr(nt->props, "CHALLENGE wall") != NULL &&
+       strstr(nt->props, "do NOT bisect the User-Agent") != NULL &&
+       strstr(nt->props, "a User-Agent it is not sending") == NULL &&
+       strstr(nt->props, "\"http_status\":403") != NULL,
+       "59: a bot wall served as 403 is named as one, and the remedy no longer "
+       "sends the reader to bisect an agent that cannot work");
+    (void)rc; }
+
+  /* 59b. THE CONTROL, and the one that keeps the old behaviour honest: an
+   *      ordinary 403 with nothing wall-shaped in it must STILL get the
+   *      credential/agent remedy, because for those hosts it is the right one
+   *      — 491 rows were recovered that way on 2026-10-20. */
+  fx_reset();
+  fx_add("/us?per_page=100", 403, "{\"error\":\"forbidden: api key required\"}");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "a User-Agent it is not sending") != NULL &&
+       strstr(nt->props, "CHALLENGE wall") == NULL &&
+       strstr(nt->props, "BOT-WALL") == NULL,
+       "59b: a plain 403 keeps the credential/agent remedy — the wall test must "
+       "not swallow the case the agent ladder really fixes");
+    (void)rc; }
+
+  /* 59c. THE FALSE POSITIVE THAT NARROWED THE DETECTOR, and the control that
+   *      matters most here. Cloudflare injects its challenge SCRIPT into
+   *      ordinary error pages as well, so `cdn-cgi/challenge-platform` is not
+   *      a challenge marker: measured 2026-11-05 it is in 46 of 50 hosts that
+   *      refused every agent AND in 1 of the 6 an agent recovered.
+   *      www.salemcountynj.gov is that one — a plain 1,901-byte "403
+   *      Forbidden" carrying the tag, whose feed the agent minus the word
+   *      "collector" fetches 200 twice over. Keying on it would have told the
+   *      reader not to try the one thing that works, so this body must keep
+   *      the credential/agent remedy. */
+  fx_reset();
+  fx_add("/us?per_page=100", 403,
+         "<!DOCTYPE html><html style=\"height:100%\"><head><title> 403 Forbidden"
+         "</title></head><body><script src=\"/cdn-cgi/challenge-platform/h/b/"
+         "scripts/jsd/main.js\"></script></body></html>");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "CHALLENGE wall") == NULL &&
+       strstr(nt->props, "a User-Agent it is not sending") != NULL,
+       "59c: an ordinary Cloudflare 403 that merely carries the injected "
+       "challenge script is NOT called a challenge — the agent ladder fixes it");
+    (void)rc; }
+
+  /* 59d. The STALE-VOCABULARY half, a second defect in its own right: the
+   *      markers this engine already carried measured 0 of 50 on those hosts,
+   *      so the wall went unnamed even on the 200 path it did cover. */
+  fx_reset();
+  fx_add("/us?per_page=100", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body><script>window._cf_chl_opt={cvId:\"3\"};</script></body></html>");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL &&
+       strstr(nt->props, "the endpoint may have moved") == NULL,
+       "59d: the current-generation challenge marker is detected on a "
+       "non-parsing 200 too, not just the previous generation's");
+    (void)rc; }
+
+  /* 59e. THE SAME CHALLENGE AT 200 GETS THE SAME REMEDY AS AT 403. The
+   *      remedy used to depend on the STATUS: at 403 "do NOT bisect the
+   *      User-Agent", at 200 "bisect the User-Agent" — for one Cloudflare
+   *      body, which no agent reaches either way (audit 2026-11-07). */
+  fx_reset();
+  fx_add("/us?per_page=100", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body><script>window._cf_chl_opt={cvId:\"3\"};</script></body></html>");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "do NOT bisect the User-Agent") != NULL &&
+       strstr(nt->props, "Bisect the User-Agent") == NULL,
+       "59e: a challenge served as 200 gets the no-agent remedy, as at 403");
+    (void)rc; }
+
+  /* 59f. A RATE-LIMIT BODY ON A 403 was detected and then thrown away: both
+   *      readers of the flag were gated on a 200, so "API rate limit exceeded"
+   *      got "check the credential or the User-Agent". */
+  fx_reset();
+  fx_add("/us?per_page=100", 403, "{\"message\":\"API rate limit exceeded\"}");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "rate limited") != NULL &&
+       strstr(nt->props, "a User-Agent it is not sending") == NULL,
+       "59f: a 403 whose body says rate limit is named as a rate limit");
+    (void)rc; }
+
+  /* 59g. A WALL IN A MODE THAT NEVER CONSULTED THE VOCABULARY. Only the JSON
+   *      driver asked whether a 200 body was a wall, so an XML row served a
+   *      bot wall emitted nothing, filed nothing and returned rc=0 — the
+   *      invisible nothing rule 1 is about. */
+  fx_reset();
+  fx_add("/x?q=", 200,
+         "<!DOCTYPE html><html><head><noscript><title>Pardon Our Interruption"
+         "</title></noscript></head><body>bot</body></html>");
+  rc = run_source("T_XML", "x");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL,
+       "59g: an XML row served a 200 bot wall files a fetch-failure naming it");
+    (void)rc; }
+
+  /* 59h. ITS CONTROL: an XML row whose 200 body is an honest empty document
+   *      still files nothing. */
+  fx_reset();
+  fx_add("/x?q=", 200, "<?xml version=\"1.0\"?><list></list>");
+  rc = run_source("T_XML", "x");
+  ok(cap_count("collector-fetch-failure", NULL) == 0,
+     "59h: an empty XML document is not promoted to a wall");
+  (void)rc;
+
   /* 44. A RATE-LIMIT PAGE SERVED AS HTTP 200 is a refusal wearing a success
    *     status, and no status check can see it. Archive-It does exactly that
    *     — `<title>Rate limit reached</title>` with a 200 — so the
@@ -4442,7 +4732,8 @@ int main(void) {
   { const cap *nt = NULL;
     ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
        strstr(nt->props, "BOT-WALL interstitial") != NULL &&
-       strstr(nt->props, "UA_OVERRIDE") != NULL &&
+       strstr(nt->props, "core/host_agents.def") != NULL &&
+       strstr(nt->props, "UA_OVERRIDE") == NULL &&   /* the table moved 2026-10-21 */
        strstr(nt->props, "the endpoint may have moved") == NULL &&
        strstr(nt->props, "RATE-LIMIT") == NULL,
        "45: a bot wall served as 200 is named as one, and the remedy is the "
@@ -4607,6 +4898,37 @@ int main(void) {
   ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
      "46c: a 204 with no body is an honest empty, not a refused fetch");
 
+  /* 46e. AND THE PHRASE MUST BE THE BODY'S OWN MESSAGE, NOT A STRING BURIED IN
+   *      A WEB PAGE — 46b's dangerous direction, reached anyway (2026-11-05).
+   *      `JO47_IT_AUSL_MO` reads an Italian health authority's `/feed/`, which
+   *      answers HTTP 404 with 604,031 bytes of a React 404 page whose bundle
+   *      carries the WordPress block editor's translation table — and in it the
+   *      string "No matching blocks". So a dead feed was filed as a healthy
+   *      empty: rc=0, no records, no notice, with `bytes=604031` on the run
+   *      line the whole time. A service's declared-empty reply is its own short
+   *      message; none answers with a page. */
+  fx_reset();
+  fx_add("/us?per_page=100", 404,
+         "<!DOCTYPE html><html lang=\"it\"><head><title>Pagina non trovata"
+         "</title><script>var t={\"No matching blocks\":\"Nessun blocco "
+         "corrispondente\"};</script></head><body>404</body></html>");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "the upstream refused the request") != NULL,
+       "46e: a 404 HTML page that merely contains 'no matching' is a refusal, "
+       "not the upstream's own no-data answer");
+    (void)rc; }
+
+  /* 46f. THE CONTROL for 46e: the real FDSN wording is plain text and must
+   *      still read as an honest empty. Narrowing 46e by excluding HTML is only
+   *      safe if it leaves this case exactly as 46 found it. */
+  fx_reset();
+  fx_add("/us?per_page=100", 404, "Error 404: Not Found\n\nno data available\n");
+  rc = run_source("T_URLSIZE", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+     "46f: a plain-text 404 saying 'no data available' is still an honest empty");
+
   /* 46d. A WINDOW ROW MUST ADVANCE over a declared empty. The window was read
    *      and held nothing; not advancing would re-read that one empty window
    *      for ever and never reach the records beyond it — the exact opposite of
@@ -4704,7 +5026,8 @@ int main(void) {
     ok(pw_odata_v2_count(a) == 46144 && pw_odata_v2_count(b) == -1 &&
        pw_odata_v2_count(c) == -1 && pw_odata_v2_count(d) == 7 &&
        pw_odata_v2_count(e) == -1 && pw_odata_v2_count(f) == -1 &&
-       jsonlist_declared_total(a) == 46144 && jsonlist_declared_total(b) == -1,
+       jo_declared_total(a, JO_TOTAL_TRUST_BARE_COUNT, NULL, 0) == 46144 &&
+       jo_declared_total(b, JO_TOTAL_TRUST_BARE_COUNT, NULL, 0) == -1,
        "58c: digits only; a number is kept, a sign, a letter or an empty string is not");
     cJSON_Delete(a); cJSON_Delete(b); cJSON_Delete(c);
     cJSON_Delete(d); cJSON_Delete(e); cJSON_Delete(f); }
@@ -5284,6 +5607,470 @@ int main(void) {
   ok(rc == 0 && cap_count("t-nextnum", NULL) == 3 && g_ncalls == 3,
      "39: a numeric next_path cursor walks on (after=2, after=3) instead of stopping at page 1");
 
+  /* ── 58. A REFUSAL SERVED AS 200 REACHES EVERY MODE DRIVER, not just JSON ──
+   *
+   * Tests 44 and 45 pin the rate-limit page and the bot wall — both through
+   * T_URLSIZE, an HP_JSON row, because the discriminators lived inside
+   * hp_run_json and nowhere else. So the fixes this file records as done on
+   * 2026-10-06 and 2026-10-20 each went into ONE of five mode drivers, and an
+   * HP_XML row handed a challenge page found no records, filed at most an
+   * `array-path-missing` notice whose remedy says RE-POINT THE PATH, and
+   * returned 0: the third reader sent hunting a move that never happened.
+   *
+   * Measured 2026-11-03 on the largest remaining family of the 2026-10-25
+   * sweep — 15 UK parish-council `/feed` rows, every one HP_XML with
+   * `array_path = "channel.item"`, whose bodies were byte-identical at 33,245
+   * bytes across 15 unrelated domains. Probed: Cloudflare's
+   * `<title>Just a moment...</title>`, which is also why that phrase is in the
+   * word list now — the two spellings the list already carried are its older
+   * interstitial, so even a JSON row behind current Cloudflare got the wrong
+   * remedy. T_XML_DOTTED is deliberately the same shape as those rows. */
+  fx_reset();
+  fx_add("/rss.xml", 200,
+         "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment..."
+         "</title></head><body><div id=\"cf-wrapper\"><div>Enable JavaScript "
+         "and cookies to continue</div></div></body></html>");
+  rc = run_source("T_XML_DOTTED", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL &&
+       strstr(nt->props, "core/host_agents.def") != NULL &&
+       strstr(nt->props, "the endpoint may have moved") == NULL,
+       "58: an XML row served a bot wall as 200 discloses the wall, with the "
+       "User-Agent as the remedy rather than a re-point");
+    ok(cap_count("collector-shape-notice", NULL) == 0,
+       "58b: and it does NOT file array-path-missing — there is no path to "
+       "re-point when the endpoint stopped serving XML");
+    (void)rc; }
+
+  /* 58c. THE CONTROL that keeps it narrow. A real feed holding zero items is
+   *      an honest empty and must stay silent: the finding there is the
+   *      upstream's, which is the same line lib/rss_atom.c draws for
+   *      news24-za (424 bytes of valid RSS, today's lastBuildDate, no items). */
+  fx_reset();
+  fx_add("/rss.xml", 200,
+         "<?xml version=\"1.0\"?><rss version=\"2.0\"><channel>"
+         "<title>Parish notices</title><lastBuildDate>Mon, 03 Nov 2026 09:00:00 "
+         "GMT</lastBuildDate></channel></rss>");
+  rc = run_source("T_XML_DOTTED", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
+     g_ncap == 0,
+     "58c: a well-formed feed with zero items is an honest empty — no records "
+     "and no disclosure");
+
+  /* 58d. And the XML path's OWN schema-drift notice is unchanged: a body that
+   *      really is XML and really repeats some other element is drift, and
+   *      array-path-missing is the right answer there. The additive
+   *      guarantee — this is the case 58b must not have swallowed. */
+  fx_reset();
+  fx_add("/rss.xml", 200,
+         "<?xml version=\"1.0\"?><feed><notice><t>a</t></notice>"
+         "<notice><t>b</t></notice></feed>");
+  rc = run_source("T_XML_DOTTED", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-shape-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "notice") != NULL &&
+       cap_count("collector-fetch-failure", NULL) == 0,
+       "58d: a declared element absent from a body that IS XML is still "
+       "reported as drift, not as a refusal");
+    (void)rc; }
+
+  /* 58e. CSV, where the stakes are highest: an HTML page PARSES as CSV — every
+   *      line becomes one unqueryable cell — so the parse cannot refuse it and
+   *      the row reports records it does not have. That is the `csv_delim`
+   *      lesson (one field per line, a correct record count on every run) with
+   *      a web page in place of a wrong delimiter. */
+  fx_reset();
+  fx_add("/d.csv", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body>Checking your browser before you continue.</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_DELIM_COMMA", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL,
+       "58e: a CSV row served an HTML page discloses it instead of storing "
+       "the page's lines as records");
+    /* The disclosure is the only record: the page's lines are NOT stored. */
+    ok(g_ncap == 1, "58e-bis: and nothing but the disclosure reaches the sink");
+    (void)rc; }
+
+  /* 58f. The CSV control: a real CSV whose CELLS carry markup is not an HTML
+   *      document, and the test must not read one as the other — which is why
+   *      hp_body_is_html wants a doctype or an <html> root and reads only the
+   *      leading bytes. A register of web pages is an ordinary thing to
+   *      publish. */
+  fx_reset();
+  fx_add("/d.csv", 200,
+         "ward,method\nOgaki,\"<html>bicycle</html>\"\n");
+  g_ncap = 0;
+  rc = run_source("T_DELIM_COMMA", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 &&
+     g_ncap == 1 && strstr(g_cap[0].props, "\"ward\":\"Ogaki\"") != NULL,
+     "58f: a CSV whose cells contain markup still stores its records");
+
+  /* 58g. HTML mode, where hp_body_is_html cannot discriminate because the data
+   *      IS a page — so only the refusal's own WORDS can, and `unreadable` is
+   *      set only when one of them fires. A listing that simply matched no
+   *      anchor stays an honest empty (the T_HTML_CAL calendar of test 57 is
+   *      the row, and 57's own fixture is the control for that half). */
+  fx_reset();
+  fx_add("/cal.html", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body>Enable JavaScript and cookies to continue</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_HTML_CAL", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL &&
+       strstr(nt->props, "core/host_agents.def") != NULL,
+       "58g: an HTML row whose page is a wall discloses the wall rather than "
+       "reading it as a listing with nothing on it");
+    (void)rc; }
+
+  /* ── 59. A SITE IN MAINTENANCE SERVES ONE PAGE TO EVERY PATH ────────────
+   *
+   * Measured 2026-11-07 on www.finmac.or.jp: `/news/` answers HTTP 200,
+   * `/tokei-siryo/index_03/` answers 200, and a path that cannot exist answers
+   * 404 — all three the same 7,249 bytes, md5 d5b3d549,
+   * `<title>メンテナンス中｜FINMAC</title>`. Two registered rows sat on those
+   * paths reading `rc=0 records=0` with no notice at all, and the identical
+   * byte count was the only hint that it was one host-level cause rather than
+   * two row bugs.
+   *
+   * Its remedy is the opposite of every other shape in hp_body_refusal: WAIT.
+   * A reader told "the endpoint may have moved" re-points a row whose
+   * publisher is back the next morning, which turns a validated row into an
+   * unvalidated one — so the three flags stay three flags.
+   *
+   * 59c is the control that makes the whole thing safe, and it is the reason
+   * the test reads the <title> and not the body: "maintenance" is ordinary
+   * data in this tree (road maintenance, aircraft maintenance, maintenance of
+   * a register), so a substring test over a body would read a works register
+   * as a refusal — the mistake 45b already blocks for "access denied". */
+
+  /* 59. The measured case, in Japanese, on an HTML row. */
+  fx_reset();
+  fx_add("/cal.html", 200,
+         "<!DOCTYPE html><html><head>"
+         "<title>\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83\x8a\xe3\x83\xb3"
+         "\xe3\x82\xb9\xe4\xb8\xad\xef\xbd\x9c" "FINMAC</title></head>"
+         "<body><p>ただいまメンテナンス中です</p></body></html>");
+  g_ncap = 0;
+  rc = run_source("T_HTML_CAL", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "SITE IS IN MAINTENANCE") != NULL &&
+       strstr(nt->props, "WAIT AND RE-READ THE ROW") != NULL,
+       "59: a maintenance page served as 200 is disclosed, with 'wait' as the "
+       "remedy rather than 're-point'");
+    (void)rc; }
+
+  /* 59b. The English spelling, and on a JSON row — the flag is shared by all
+   *      five mode drivers through hp_body_refusal, so a JSON endpoint behind
+   *      a maintenance page gets the same reading. */
+  fx_reset();
+  fx_add("/s?q=", 200,
+         "<!doctype html><html><head><title>Site Maintenance</title></head>"
+         "<body>We will be back shortly.</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "SITE IS IN MAINTENANCE") != NULL,
+       "59b: the same reading on a JSON row — the test is shared, not per mode");
+    (void)rc; }
+
+  /* 59c. THE CONTROL. A page whose DATA is about maintenance, with a
+   *      data-shaped title. It must stay silent: this is a listing, and
+   *      reading it as a refusal would discard real records. */
+  fx_reset();
+  fx_add("/cal.html", 200,
+         "<!DOCTYPE html><html><head>"
+         "<title>Road maintenance notices 2026</title></head><body>"
+         "<p>Scheduled maintenance of the bridge deck is under maintenance "
+         "review this quarter.</p>"
+         "<a href=\"/ev/2026/0101\">Bridge deck maintenance closure</a>"
+         "</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_HTML_CAL", NULL);
+  ok(cap_count("collector-fetch-failure", NULL) == 0,
+     "59c: a page ABOUT maintenance with a data-shaped title is not a refusal");
+
+  /* 59d. The second half of the control: a body with no <title> at all cannot
+   *      make a statement about itself, so it stays silent too. */
+  fx_reset();
+  fx_add("/cal.html", 200,
+         "<!DOCTYPE html><html><body>maintenance mode</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_HTML_CAL", NULL);
+  ok(cap_count("collector-fetch-failure", NULL) == 0,
+     "59d: the phrase outside a <title> is data, not a self-description");
+
+  /* 59e. Precedence: a maintenance page that ALSO says "rate limit" is read as
+   *      the rate limit, because that remedy (a measured per-host gap) is
+   *      actionable while "wait" is not. The order in hp_body_refusal is the
+   *      assertion. */
+  fx_reset();
+  fx_add("/s?q=", 200,
+         "<!doctype html><html><head><title>Under Maintenance</title></head>"
+         "<body>rate limit exceeded</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "RATE-LIMIT") != NULL &&
+       strstr(nt->props, "SITE IS IN MAINTENANCE") == NULL,
+       "59e: rate limit wins over maintenance — the actionable remedy first");
+    (void)rc; }
+
+  /* ── 60. A WALL DOES NOT ALWAYS PICK A 200 ──────────────────────────────
+   *
+   * hp_body_refusal() reached all five mode drivers on 2026-11-05, which fixed
+   * WHERE it runs and left WHEN: every caller was a 2xx whose body would not
+   * parse, so a 403 never got the test and its remedy came from the status
+   * alone — "check whether the row needs a credential (key_env) or a
+   * User-Agent it is not sending".
+   *
+   * Measured 2026-11-11 on the 738 rows carrying exactly that remedy
+   * (docs/refused-403-sample-2026-11-11.tsv): 555 hosts, 40 sampled across all
+   * four rungs of core/host_agents.def's ladder, and NOT ONE host recovered by
+   * any rung. Of the 27 refusing every agent, 22 answer 403 with a Cloudflare
+   * challenge, 1 with a 1005 ASN block, and only 4 with a plain server 403 —
+   * so the advice was wrong for 23 of 27, and told the row to try the agent it
+   * had already tried.
+   *
+   * 60d is the control that bounds the change: a plain 403 with no wall
+   * wording keeps the credential/agent remedy, because for those 4 of 27 it is
+   * the right advice. */
+
+  /* 60. A Cloudflare challenge served as 403 is named as the wall it is. */
+  fx_reset();
+  fx_add("/s?q=", 403,
+         "<!doctype html><html><head><title>Just a moment...</title></head>"
+         "<body>Enable JavaScript and cookies to continue</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL") != NULL &&
+       strstr(nt->props, "credential (key_env)") == NULL,
+       "60: a 403 carrying a bot wall is reported as a wall, not as a missing "
+       "credential");
+    (void)rc; }
+
+  /* 60b. Cloudflare 1005 is an ASN block, named apart because nothing reaches
+   *      it — measured on machi.to: 403 with a 17-byte body. */
+  fx_reset();
+  fx_add("/s?q=", 403, "error code: 1005");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "1005") != NULL &&
+       strstr(nt->props, "unmeasurable from this network") != NULL,
+       "60b: Cloudflare 1005 is named as an ASN block whose remedy is to "
+       "record it, not to hunt an agent");
+    (void)rc; }
+
+  /* 60c. The same on an HTML row, so this is the shared test and not a
+   *      per-mode one. */
+  fx_reset();
+  fx_add("/cal.html", 403,
+         "<!doctype html><html><head><title>Just a moment...</title></head>"
+         "<body>cf-browser-verification</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_HTML_CAL", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL") != NULL,
+       "60c: the refusing-status test is shared by the mode drivers");
+    (void)rc; }
+
+  /* 60d. THE CONTROL. A plain server 403 with no wall wording keeps the
+   *      credential/agent remedy — right for the 4 of 27 that are genuinely
+   *      a server-level deny, and the thing this change must not break. */
+  fx_reset();
+  fx_add("/s?q=", 403,
+         "<html><head><title>403 Forbidden</title></head><body>"
+         "<h1>403 Forbidden</h1><hr>nginx</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "credential (key_env)") != NULL &&
+       strstr(nt->props, "BOT-WALL") == NULL,
+       "60d: a plain 403 keeps the credential/agent remedy — the change is "
+       "bounded to bodies that carry a wall's own words");
+    (void)rc; }
+
+  /* 60e. THE SECOND CONTROL, and the one that keeps rule 1 safe: a 404 whose
+   *      body is a service's own no-data wording is still an HONEST EMPTY and
+   *      files nothing, even though 404 is now a status the words test sees. */
+  fx_reset();
+  fx_add("/s?q=", 404, "No data available for the requested window\n");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  ok(cap_count("collector-fetch-failure", NULL) == 0,
+     "60e: a declared-empty 404 stays an honest empty and files nothing");
+
+  /* ── 61. A MAINTENANCE NOTICE WITH NO <title> AT ALL ────────────────────
+   *
+   * 59 reads the body's own <title> and 59d pins that the phrase outside one
+   * is data. That is right for a 200 — and it could not see the largest
+   * instance of this shape in the tree.
+   *
+   * Measured 2026-11-12: 164 of the 463 rows the 2026-10-25 sweep read SLOW
+   * are JAIRO Cloud / WEKO3 institutional repositories on 164 distinct
+   * `*.repo.nii.ac.jp` subdomains (226 such rows are registered), and all 164
+   * answer **HTTP 503 with the same 690 bytes**, md5 1c018096, whose entire
+   * <head> is one `<meta charset>`:
+   *
+   *   現在システムメンテナンスのためリポジトリをご利用いただけません。
+   *   停止期間： 2026年10月28日 (15:00-)
+   *   Repository is temporary unavaliable due to system maintenance.
+   *
+   * So the publisher names the cause in two languages with a start date and no
+   * end, and the engine's 5xx remedy said "re-run; if the status persists the
+   * endpoint has moved or retired". Fifteen days on, a reader following it
+   * re-points or retires 226 live rows.
+   *
+   * WHY THE BODY MAY BE READ HERE. 59's narrowness exists because reading a
+   * 200's body would reclassify a HEALTHY row — a works register — as a
+   * refusal. On a status that already failed there is no such move: the row
+   * failed either way and only the remedy changes, between two answers that
+   * both begin "re-run". 61c and 61d are the controls that hold that line, and
+   * 61d is the one that matters: the 200 case is unchanged, so 59d still
+   * passes beside this.
+   *
+   * 61 and 61b were confirmed to fail against the old code (no notice text
+   * mentioning maintenance; the remedy read "moved or retired"). */
+
+  /* 61. The measured case: a titleless 503 maintenance notice, on a JSON row
+   *     whose endpoint sits behind the platform. */
+  fx_reset();
+  fx_add("/s?q=", 503,
+         "<!DOCTYPE html>\n<head>\n"
+         "<meta http-equiv=\"content-type\" charset=\"utf-8\">\n</head>\n<body>\n"
+         "\xe7\x8f\xbe\xe5\x9c\xa8\xe3\x82\xb7\xe3\x82\xb9\xe3\x83\x86\xe3\x83"
+         "\xa0\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83\x8a\xe3\x83\xb3\xe3"
+         "\x82\xb9\xe3\x81\xae\xe3\x81\x9f\xe3\x82\x81<br>\n"
+         "Repository is temporary unavaliable due to system maintenance.<br>\n"
+         "</body>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "SITE IS IN MAINTENANCE") != NULL &&
+       strstr(nt->props, "WAIT AND RE-READ THE ROW") != NULL &&
+       strstr(nt->props, "moved or retired") == NULL,
+       "61: a titleless maintenance notice on a 503 gets the WAIT remedy, not "
+       "\"moved or retired\"");
+    (void)rc; }
+
+  /* 61b. The record must not claim evidence it does not have. 59's text says
+   *      "the body's own <title> says"; this body has no title, so the cause
+   *      must say so instead — a disclosure that invents its own evidence is
+   *      the defect rule 1 exists to prevent. */
+  fx_reset();
+  fx_add("/s?q=", 503,
+         "<!doctype html><html><body>Scheduled maintenance until further "
+         "notice.</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "not \\nin a <title>") == NULL &&
+       strstr(nt->props, "in its text") != NULL,
+       "61b: the cause says the statement was in the text, not in a <title>");
+    (void)rc; }
+
+  /* 61c. CONTROL. The body must be an HTML DOCUMENT. A 503 carrying a DATA
+   *      payload that happens to mention system maintenance is not a notice
+   *      about itself — the 58f lesson, which caught the first version of the
+   *      markup test reading a CSV cell containing <html> as a page. */
+  fx_reset();
+  fx_add("/s?q=", 503,
+         "{\"error\":\"backend down\",\"note\":\"system maintenance window "
+         "for the bridge deck register\"}");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "SITE IS IN MAINTENANCE") == NULL,
+       "61c: a 503 whose body is a DATA payload is not read as a notice about "
+       "itself");
+    (void)rc; }
+
+  /* 61d. THE CONTROL THAT BOUNDS THE CHANGE, and the reason 59's narrowness
+   *      survives: on a 200 the body is still not read for this. The very
+   *      body of 61b, served as a 200, must stay silent exactly as 59d does,
+   *      because there the row has NOT failed and reading it as a refusal
+   *      would discard a works register's real records. */
+  fx_reset();
+  fx_add("/cal.html", 200,
+         "<!doctype html><html><body>Scheduled maintenance until further "
+         "notice.<a href=\"/ev/2026/0101\">Bridge deck closure notice</a>"
+         "</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_HTML_CAL", NULL);
+  ok(cap_count("collector-fetch-failure", NULL) == 0,
+     "61d: on a 200 the body is still not read for maintenance — 59d's line "
+     "holds");
+
+  /* 61e. CONTROL. A plain 503 with no maintenance wording keeps the remedy it
+   *      had, so the change adds a reading and replaces none. */
+  fx_reset();
+  fx_add("/s?q=", 503, "<!doctype html><html><body>Service "
+                       "Unavailable</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "SITE IS IN MAINTENANCE") == NULL &&
+       strstr(nt->props, "moved or retired") != NULL,
+       "61e: a plain 503 keeps \"re-run; may have moved or retired\"");
+    (void)rc; }
+
+  /* ── 62. A DISCLOSURE MUST NOT REPORT A PARSE NOBODY ATTEMPTED ──────────
+   *
+   * `body_parsed` was `!st.unreadable`, and `unreadable` is only ever set by a
+   * mode driver — which only sees a 2xx body. So every refused fetch said
+   * `body_parsed: true` about bytes no parser had been handed. Found
+   * 2026-11-12 on the `*.repo.nii.ac.jp` family, where the same record now
+   * quotes what the body SAYS, which makes the contradiction visible.
+   *
+   * core/sourceapi.c has carried the third state since it was written
+   * (`-1 unknown`, served as JSON null), so omitting the field is what that
+   * layer already expects, and audit_registry_emit.py keys on `is False` and
+   * cannot read an absent field as a failed parse. */
+
+  /* 62. A 503: the parser never ran, so the field is absent rather than true. */
+  fx_reset();
+  fx_add("/s?q=", 503, "<!doctype html><html><body>Service "
+                       "Unavailable</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "\"body_parsed\"") == NULL,
+       "62: a refused fetch reports no body_parsed at all — the parser was "
+       "never called");
+    (void)rc; }
+
+  /* 62b. THE CONTROL. A 200 whose body does not parse still reports
+   *      `body_parsed: false`, which is a real measurement and the thing 3662
+   *      above already pins. The change removes a claim; it adds none. */
+  fx_reset();
+  fx_add("/s?q=", 200, "this is not JSON");
+  g_ncap = 0;
+  rc = run_source("T_JSON", "Acme AS 912345678");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "\"body_parsed\":false") != NULL,
+       "62b: a 200 that did not parse still says so — only the unmeasured "
+       "case is dropped");
+    (void)rc; }
 
   /* LIB-03a. A next link naming ANOTHER host is followed, but without the
    * row's Authorization header. */

@@ -4,6 +4,21 @@
 #include "../source.h"
 #include <time.h>
 int  scheduler_run_source(db_handle *db, const source_def *d, const char *entity);
+
+/* The scheduler's run bookkeeping, shared with the one other path that runs a
+ * source: core/osint_dispatch.c's entity pivots. Each was a hand copy there
+ * (or missing) until 2026-11-07. */
+#include "httpclient.h"
+const char *sched_run_status(int rc, long records, int hosts, int hosts_ok,
+                             const char **why);
+void sched_disclose_if_silent(intel_sink *sink, const source_def *d,
+                              const char *entity, int rc, long n_emit,
+                              long n_notices, http_client *http);
+void sched_fetch_log_set_bytes(db_handle *db, long flid, unsigned long long bytes);
+void sched_fetch_log_set_stored(db_handle *db, long flid, long stored, int exact);
+void sched_sources_row_record(db_handle *db, const char *id, const char *status,
+                              long records, long duration_ms, const char *why);
+size_t sched_body_ceiling_for(db_handle *db, const char *source_id);
 void scheduler_loop(db_handle *db);
 /* Run scheduler_loop on a detached background thread so httpd_serve both
  * serves and refreshes collectors (parity with Node's in-process scheduler).
@@ -32,6 +47,19 @@ void scheduler_release(const char *id);
  * pod calling this from inside its own run() does not name itself.
  * Diagnostic only — see scheduler.c for why the wal-checkpoint pod needs it. */
 void scheduler_running_summary(char *buf, size_t cap, const char *exclude_id);
+
+/* The dispatcher's walk over the registry: position k -> source index, a
+ * permutation of 0..n-1 whose consecutive members are far apart, so a queue
+ * of rows is a queue of different hosts rather than one table's cluster. */
+int sched_walk_stride(int n);
+int sched_walk_index(int k, int n, int stride);
+
+/* Seconds the wall clock moved that a steady clock did not, between two
+ * readings of each — 0 when the difference is slew or rounding (under 5 s).
+ * The dispatcher shifts its whole plan by a non-zero answer, so setting the
+ * date neither freezes the fleet nor makes every source due at once. */
+long sched_clock_step(time_t wall_prev, time_t wall_now,
+                      long long steady_prev, long long steady_now);
 
 /* First-run offset (seconds after boot) of the k-th of m scheduled sources in
  * one lane — see the boot ramp note in scheduler.c. Pure, for tests. */

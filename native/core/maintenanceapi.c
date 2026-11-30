@@ -1,4 +1,6 @@
 #include "maintenanceapi.h"
+#include "jo_page.h"
+#include "../lib/jocore.h"
 #include "url_override.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -125,6 +127,10 @@ static void row_source_repair(cJSON *r, sqlite3_stmt *s){
   col_text(r,"action",s,3); col_text(r,"patch",s,4); col_text(r,"gate",s,5);
   col_text(r,"model",s,6); col_text(r,"pr_url",s,7);
   col_text(r,"triage_class",s,8); col_text(r,"created_at",s,9);
+  /* source_id: every other repair list carries it, and the iOS RepairRow
+   * requires it — without it each row failed to decode and the per-source
+   * pipeline read "no repairs" whatever the table held. */
+  col_text(r,"source_id",s,10);
 }
 
 /* A repair bucket inside the window: one predicate, used by both statements. */
@@ -188,8 +194,8 @@ static const mlist ML_SOURCE_LISTS[] = {
     "ORDER BY created_at DESC,id DESC LIMIT ?2 OFFSET ?3", row_anomaly },
   { "repairs", MLB_SOURCE, 30,
     "SELECT COUNT(*) FROM collector_repair WHERE source_id=?1",
-    "SELECT id,anomaly_id,status,action,patch,gate,model,pr_url,triage_class,created_at "
-    "FROM collector_repair WHERE source_id=?1 "
+    "SELECT id,anomaly_id,status,action,patch,gate,model,pr_url,triage_class,created_at,"
+    "source_id FROM collector_repair WHERE source_id=?1 "
     "ORDER BY created_at DESC,id DESC LIMIT ?2 OFFSET ?3", row_source_repair },
 };
 
@@ -239,15 +245,8 @@ static cJSON *ml_page(sqlite3 *h, const mlist *L, const char *arg,
   sqlite3_finalize(s);
   if (total>=0 && (long long)offset+count<total) more=1;
 
-  cJSON *pg=cJSON_CreateObject();
-  if (limit>0) cJSON_AddNumberToObject(pg,"limit",limit);
-  else         cJSON_AddNullToObject(pg,"limit");          /* every row */
-  cJSON_AddNumberToObject(pg,"offset",offset);
-  cJSON_AddNumberToObject(pg,"count",count);
-  if (total>=0) cJSON_AddNumberToObject(pg,"total",(double)total);
-  else          cJSON_AddNullToObject(pg,"total");
-  cJSON_AddBoolToObject(pg,"has_more",more);
-  *page_out=pg;
+  /* limit 0 = every row, which the block spells "limit": null. */
+  *page_out=jo_page_new(limit>0 ? limit : -1, offset, count, total, more);
   return arr;
 }
 

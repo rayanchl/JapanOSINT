@@ -1,5 +1,6 @@
 /* core/cadence.c — see cadence.h. */
 #include "cadence.h"
+#include "../lib/jocore.h"
 #include "scheduler.h"         /* sched_is_pod: pods are exempt from the policy */
 #include "source_interval.h"   /* a per-source interval outranks the policy */
 #include "../source.h"
@@ -25,11 +26,10 @@
  * Sources page, which stores a policy and so wins over this default. */
 #define CAD_DEFAULT_GLOBAL_SEC 21600L
 /* A scheduled row whose DECLARED interval is at or below this is a real-time
- * feed (wolfx-eew 10 s, jma-tsunami 60 s, odpt-train 30 s, ...) and the GLOBAL
- * interval does not apply to it: under the compiled global 6 h those 22 rows
- * ran every six hours. 0 disables the exemption. A min/max clamp and a
- * per-source override still apply (audit ENG-17). */
-#define CAD_DEFAULT_REALTIME_SEC 300L
+ * feed (wolfx-eew 10 s, jma-tsunami 60 s, odpt-train 30 s, ...) and the policy
+ * does not apply to it. 0 disables the exemption. A per-source override still
+ * outranks it. */
+/* CAD_DEFAULT_REALTIME_SEC lives in cadence.h: just under an hour (owner, 2026-11-14). */
 
 static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
 static cadence_policy  g_pol;                 /* zeros = declared */
@@ -139,11 +139,13 @@ static int is_realtime(const cadence_policy *p, long declared) {
 
 /* `base` is the interval the row would run at before the policy (its declared
  * value, or the adaptive measurement); `declared` is what it was authored
- * with. A global interval replaces base unless the row is real-time; the
- * min/max clamps apply to every row, real-time included. */
+ * with. A real-time row runs as it is: outside the policy altogether, global,
+ * floor and ceiling (the owner's decision of 2026-11-14). Any other row: a
+ * global interval replaces base, else the min/max clamps apply. */
 static long apply_row(const cadence_policy *p, long declared, long base) {
   if (base <= 0) return base;
-  if (p->global_sec > 0 && !is_realtime(p, declared)) return p->global_sec;
+  if (is_realtime(p, declared)) return base;
+  if (p->global_sec > 0) return p->global_sec;
   long v = base;
   if (p->min_sec > 0 && v < p->min_sec) v = p->min_sec;
   if (p->max_sec > 0 && v > p->max_sec) v = p->max_sec;
@@ -155,6 +157,27 @@ long cadence_apply(long declared) {
   cadence_policy p = cadence_get();
   return apply(&p, declared);
 }
+int cadence_is_realtime(long declared) {
+  cadence_policy p = cadence_get();
+  return is_realtime(&p, declared);
+}
+
+/* ONE rule for which rows the policy does not move: a maintenance pod (the
+ * explicit kind, never the collector's `_` prefix), a transport source, or a
+ * row declaring at or below the policy's realtime_max_sec. */
+const char *cadence_exempt_reason(const struct source_def *d) {
+  if (!d || d->update_interval_sec <= 0) return NULL;
+  if (sched_is_pod(d)) return "pod";
+  if (d->category && !strcmp(d->category, "transport")) return "realtime";
+  if (cadence_is_realtime(d->update_interval_sec)) return "realtime";
+  return NULL;
+}
+
+long cadence_apply_for(const struct source_def *d, long base) {
+  if (base <= 0) return base;
+  return cadence_exempt_reason(d) ? base : cadence_apply_row(d ? d->update_interval_sec : base, base);
+}
+
 long cadence_apply_row(long declared, long base) {
   cadence_policy p = cadence_get();
   return apply_row(&p, declared, base);
@@ -162,7 +185,8 @@ long cadence_apply_row(long declared, long base) {
 
 static const char *mode_row(const cadence_policy *p, long declared, long base) {
   if (base <= 0) return "declared";
-  if (p->global_sec > 0) return is_realtime(p, declared) ? "realtime" : "global";
+  if (is_realtime(p, declared)) return "realtime";
+  if (p->global_sec > 0) return "global";
   return apply_row(p, declared, base) != base ? "clamped" : "declared";
 }
 const char *cadence_mode_for(long declared) {
@@ -256,6 +280,7 @@ char *cadence_json(db_handle *db) {
   cJSON_AddNumberToObject(pj, "min_interval_sec", (double)p.min_sec);
   cJSON_AddNumberToObject(pj, "max_interval_sec", (double)p.max_sec);
   cJSON_AddNumberToObject(pj, "realtime_max_sec", (double)p.realtime_max_sec);
+  cJSON_AddNumberToObject(pj, "realtime_below_sec", (double)(p.realtime_max_sec + 1));
   cJSON_AddStringToObject(pj, "mode", p.global_sec > 0 ? "global" : (p.min_sec > 0 || p.max_sec > 0) ? "clamped" : "declared");
   cJSON_AddItemToObject(o, "policy", pj);
   pthread_mutex_lock(&g_mu);
@@ -265,15 +290,20 @@ char *cadence_json(db_handle *db) {
   pthread_mutex_unlock(&g_mu);
   /* what it costs, measured over the registry */
   const source_def **a = registry_all(); int n = registry_count();
-  long rows = 0, rt_rows = 0; double decl = 0, eff = 0; long fastest = 0, slowest = 0;
+  long rows = 0, rt_rows = 0, exempt_rows = 0; double decl = 0, eff = 0, exempt_rpd = 0;
+  long fastest = 0, slowest = 0;
   for (int i = 0; i < n; i++) {
     long d = a[i]->update_interval_sec;
     if (d <= 0) continue;
     /* as sched_row_interval composes it, minus the one input that needs a
-     * per-row DB read (the adaptive measurement) */
+     * per-row DB read (the adaptive measurement): a per-source interval, else
+     * the exemption the scheduler applies (cadence_exempt_reason: a pod or a
+     * realtime row runs as declared), else the policy */
     long ov = source_interval_for(a[i]->id);
-    long e = ov > 0 ? ov : sched_is_pod(a[i]) ? d : apply(&p, d);
-    if (ov <= 0 && !sched_is_pod(a[i]) && p.global_sec > 0 && is_realtime(&p, d)) rt_rows++;
+    int ex = ov <= 0 && cadence_exempt_reason(a[i]) != NULL;
+    long e = ov > 0 ? ov : ex ? d : apply(&p, d);
+    if (ex) { exempt_rows++; exempt_rpd += 86400.0 / (double)d; }
+    if (ov <= 0 && !sched_is_pod(a[i]) && is_realtime(&p, d)) rt_rows++;
     rows++; decl += 86400.0 / (double)d; eff += 86400.0 / (double)e;
     if (!fastest || e < fastest) fastest = e;
     if (e > slowest) slowest = e;
@@ -285,7 +315,9 @@ char *cadence_json(db_handle *db) {
   cJSON_AddNumberToObject(est, "runs_per_day_effective", (double)(long)(eff + 0.5));
   cJSON_AddNumberToObject(est, "fastest_effective_sec", (double)fastest);
   cJSON_AddNumberToObject(est, "slowest_effective_sec", (double)slowest);
-  cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), real-time rows (declared at or below realtime_max_sec: exempt from the global interval, as declared) and maintenance pods (exempt: as declared); pivots excluded; adaptive re-measurement, backoff and quarantine not counted");
+  cJSON_AddNumberToObject(est, "exempt_rows", (double)exempt_rows);
+  cJSON_AddNumberToObject(est, "exempt_runs_per_day", (double)(long)(exempt_rpd + 0.5));
+  cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), real-time rows (a transport source, or declared at or below realtime_max_sec: outside the policy, as declared) and maintenance pods (exempt: as declared); pivots excluded; adaptive re-measurement, backoff and quarantine not counted");
   cJSON_AddItemToObject(o, "estimate", est);
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);

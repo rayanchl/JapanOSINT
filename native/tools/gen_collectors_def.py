@@ -552,6 +552,18 @@ LABELS_AUDIT = {
     "hp3b57_jpedu": "Japan — universities & colleges: WordPress and site feeds (batch 57)",
     "hp3b57_jpheal": "Japan — hospitals & clinics: WordPress and site feeds (batch 57)",
     "hp3b57_jpcult": "Japan — museums, galleries & cultural facilities (batch 57)",
+<<<<<<< HEAD
+=======
+    "hp3b69_jpculture": "Japan — museums, galleries, aquariums & halls, WordPress collections (batch 69)",
+    "hp3b69_jplib": "Japan — public libraries, WordPress collections (batch 69)",
+    "hp3b69_jpheal": "Japan — hospitals, clinics & care providers, WordPress collections (batch 69)",
+    "hp3b69_jpgov": "Japan — towns & villages, WordPress collections (batch 69)",
+    "hp3b69_jpacad": "Japan — universities & research institutes, WordPress collections (batch 69)",
+    "hp3b69_jpschool": "Japan — schools & boards of education, WordPress collections (batch 69)",
+    "hp3b69_jptourism": "Japan — tourism associations & visitor sites, WordPress collections (batch 69)",
+    "hp3b69_jpcorp": "Japan — companies (airports, makers, regional firms), WordPress collections (batch 69)",
+    "hp3b69_jpmedia": "Japan — community radio & local media, WordPress collections (batch 69)",
+>>>>>>> origin/main
     "hp3b57_jpsci": "Japan — research institutes & university laboratories (batch 57)",
     "hp3b23_jpopendata": "Japan — G-Spatial Information Center CKAN, by organisation (batch 23)",
     "hp3b23_jplocal": "Japan — prefectural open-data catalogues (CKAN) (batch 23)",
@@ -740,6 +752,7 @@ LABELS_AUDIT = {
 }
 LABELS.update({k: (v, None, None) for k, v in LABELS_AUDIT.items() if k not in LABELS})
 
+<<<<<<< HEAD
 # ---------------------------------------------------------------------------
 # 2026-11-16 row-level classification (tools/split_beats_by_theme.py).
 #
@@ -832,6 +845,8 @@ for _k, (_l, _j, _d, _g) in BODY_COLLECTORS.items():
     OVERRIDES[_k] = _g
     LABELS[_k] = (_l, _j, _d)
 
+=======
+>>>>>>> origin/main
 COUNTRY = {
     "ae": "UAE", "ar": "Argentina", "au": "Australia", "be": "Belgium", "bf": "Burkina Faso", "bh": "Bahrain",
     "bj": "Benin", "bn": "Brunei", "bo": "Bolivia", "br": "Brazil", "bt": "Bhutan", "bw": "Botswana",

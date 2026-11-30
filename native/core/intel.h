@@ -25,6 +25,7 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
 int intel_sink_rebind(const intel_sink *base, const char *source_id,
                       intel_sink *out);
 
+<<<<<<< HEAD
 /* BATCHED WRITES (core/intel.c, the block above emit()). A sink made here
  * groups its records into one transaction per JO_SINK_BATCH records (200) or
  * JO_SINK_BATCH_MS (500) of the oldest record's age, whichever comes first; the
@@ -48,6 +49,14 @@ long intel_sink_failed(const intel_sink *k);
  * later emit came). A caller that counts emit() failures adds this after
  * reading intel_sink_stored(), which is what flushes. -1 for a foreign sink. */
 long intel_sink_failed_pending(const intel_sink *k);
+=======
+/* intel_sink_rebind(), but the rows are written under `tenant_id` instead of
+ * the base sink's tenant. For a pivot run with a WORKSPACE's own key
+ * (core/osint_dispatch.c): its records are that workspace's, not the shared
+ * corpus's (the owner's decision of 2026-11-14). Same return contract. */
+int intel_sink_rebind_tenant(const intel_sink *base, const char *source_id,
+                             const char *tenant_id, intel_sink *out);
+>>>>>>> origin/main
 
 /* Releases the state intel_sink_make() allocated. There was no such call
  * until the scheduler became a worker pool: every make() heap-allocates a
@@ -80,6 +89,18 @@ long intel_sink_stored(const intel_sink *k, int *exact);
  * 2 of them colliding, read stored=2000=records. Compare records against
  * stored MINUS this. Same -1 contract as intel_sink_stored(). */
 long intel_sink_stored_notices(const intel_sink *k);
+
+/* BATCHED WRITES, opt-in per sink. With n > 1 emit() copies the record and
+ * returns 0; records are written n to a transaction, when the batch fills,
+ * when the oldest has waited two seconds (checked on the next emit), and
+ * always before intel_sink_stored*(), intel_sink_flush() and
+ * intel_sink_free(). A record a batch could not store is counted in
+ * intel_sink_failed() instead of being reported by emit()'s return value, and
+ * a failed COMMIT loses its whole batch. One commit per record costs about
+ * 2 ms each under a busy scheduler; see docs/source-scheduling-audit. */
+void intel_sink_set_batch(intel_sink *k, int n);
+void intel_sink_flush(intel_sink *k);
+long intel_sink_failed(const intel_sink *k);
 
 /* 1 if `it` is a `collector-*-notice` record — collector-truncation-notice,
  * collector-shape-notice, collector-status-notice (which carries
@@ -116,5 +137,9 @@ int intel_item_is_notice(const intel_item *it);
  * per-row repair, not a bulk one. `keywords` is reset exactly as the ingest
  * path resets it (translate.c's rowid watermark is what restores it). */
 int intel_fts_remirror(db_handle *db, const char *uid);
+
+/* Forget the cached set of credential values the sink redacts from every
+ * stored record (see emit() in intel.c); for tests. */
+void intel_secrets_reset(void);
 
 #endif

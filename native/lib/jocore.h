@@ -37,6 +37,7 @@
 #include <strings.h>        /* strncasecmp — POSIX puts it here, not string.h */
 #include <time.h>
 #include <sys/time.h>
+#include "joclock.h"
 
 /* ---------------------------------------------------------------- cJSON get */
 
@@ -247,6 +248,131 @@ static inline char *jo_strcasestr(const char *hay, const char *needle) {
   return NULL;
 }
 
+/* DOES THIS BODY'S OWN <title> SAY THE SITE IS IN MAINTENANCE?
+ *
+ * A site in maintenance mode serves ONE page to every path, so neither the
+ * status nor the path tells a caller anything. Measured 2026-11-07 on two
+ * unrelated Japanese publishers within the same hour:
+ *
+ *   www.finmac.or.jp  /news/ -> 200, /tokei-siryo/index_03/ -> 200, and a path
+ *                     that cannot exist -> 404, all three the same 7,249 bytes
+ *                     (md5 d5b3d549), <title>メンテナンス中｜FINMAC</title>
+ *   gbank.gsj.jp      the geothermal KML -> 200 with 160 bytes of
+ *                     <title>メンテナンス中</title>
+ *
+ * Four registered rows between them read `rc=0 records=0` with nothing stored
+ * and nothing said. THE REMEDY IS THE OPPOSITE OF EVERY OTHER REFUSAL SHAPE IN
+ * THIS TREE: wait and re-read the row. A reader told "the endpoint may have
+ * moved" re-points a row whose publisher is back the next morning, and that
+ * turns a validated row into an unvalidated one.
+ *
+ * WHY THE TITLE AND NOT THE BODY. "Maintenance" is ordinary data here — road
+ * maintenance, aircraft maintenance, maintenance of a register — so a
+ * substring test over a whole body would read a works register as a refusal,
+ * which is the mistake rule 1's `hptest` 45b already blocks for "access
+ * denied". A page whose TITLE says it is under maintenance is making the
+ * statement ABOUT ITSELF. `hptest` 59-59e, with 59c the control.
+ *
+ * It lives HERE rather than in lib/hpengine.c because the second sighting was
+ * a bespoke collector, which no engine test can reach — this file's own
+ * recurring lesson, met again within the hour of writing the engine copy. */
+static inline int jo_title_says_maintenance(const char *body) {
+  if (!body) return 0;
+  const char *t = jo_strcasestr(body, "<title");
+  if (!t) return 0;
+  const char *gt = strchr(t, '>');
+  if (!gt) return 0;
+  const char *end = jo_strcasestr(gt, "</title");
+  if (!end || end <= gt) return 0;
+  size_t n = (size_t)(end - gt - 1);
+  if (n >= 512) n = 511;                        /* a title, not a document */
+  char title[512];
+  memcpy(title, gt + 1, n);
+  title[n] = 0;
+  return jo_strcasestr(title, "\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83"
+                              "\x8a\xe3\x83\xb3\xe3\x82\xb9\xe4\xb8\xad") ||
+         jo_strcasestr(title, "under maintenance") ||
+         jo_strcasestr(title, "maintenance mode") ||
+         jo_strcasestr(title, "site maintenance") ||
+         jo_strcasestr(title, "scheduled maintenance") ||
+         jo_strcasestr(title, "temporarily unavailable");
+}
+
+/* IS THIS BODY AN HTML DOCUMENT? Markup at the START of the body, never
+ * anywhere in it: `hptest` 58f caught the first version of this reading a CSV
+ * cell that contained `<html>` as a page. One definition, because three
+ * separate phrase tests depend on knowing what kind of body they are reading —
+ * rule 1's "a phrase test is a test of the body's OWN words, so it needs to
+ * know what kind of body it is reading". lib/hpengine.c's hp_body_is_html
+ * delegates here. */
+#define JO_HTML_SNIFF FEED_HTML_SNIFF
+/* The body lives in lib/feedlib.h (feed_body_is_html) since the 2026-11-29
+ * merge, so the walkers that cannot include this header share it. */
+static inline int jo_body_is_html(const char *body) {
+  return feed_body_is_html(body);
+}
+
+/* A MAINTENANCE NOTICE WITH NO <title> AT ALL, on a status that already
+ * failed. This is the second route to the same finding as
+ * jo_title_says_maintenance above, and it exists because that one could not
+ * see the largest instance of it in the tree.
+ *
+ * Measured 2026-11-12. 164 of the 463 rows the 2026-10-25 registry sweep read
+ * SLOW are JAIRO Cloud / WEKO3 institutional repositories on 164 distinct
+ * `*.repo.nii.ac.jp` subdomains (226 such rows are registered), and every one
+ * answers **HTTP 503 with the same 690 bytes**, md5 1c018096, whose whole
+ * <head> is one `<meta charset>`:
+ *
+ *   平素より本リポジトリをご利用いただき…
+ *   現在システムメンテナンスのためリポジトリをご利用いただけません。
+ *   停止期間： 2026年10月28日 (15:00-)
+ *   Repository is temporary unavaliable due to system maintenance.
+ *
+ * So the publisher states the cause, in two languages, with a start date and
+ * no end — and the engine's remedy for a 5xx read "re-run; if the status
+ * persists the endpoint has moved or retired". It has persisted for fifteen
+ * days. A reader following that remedy re-points or retires 226 live rows
+ * whose publisher has posted a return notice: rule 1's recurring mistake, the
+ * fifth sighting, and the one with the most rows behind it.
+ *
+ * The CONTROL is what makes it a host-level finding rather than a row bug, and
+ * it is the same control FINMAC needed: the OAI endpoint, the site root AND a
+ * path that cannot exist all answer 503 with that identical body, while
+ * www.nii.ac.jp answers 200. One page to every path.
+ *
+ * WHY THIS MAY READ THE BODY WHERE THE TITLE TEST MAY NOT. The title test's
+ * own comment gives the reason it is narrow: "maintenance" is ordinary data
+ * here — road maintenance, aircraft maintenance, maintenance of a register —
+ * and a substring test over a 200's body would read a works register as a
+ * refusal, reclassifying a HEALTHY row. That risk does not exist here, because
+ * the caller only asks on a status that already failed: nothing moves from
+ * success to failure, and the only thing that changes is WHICH remedy a failed
+ * row carries. Both candidate remedies begin "re-run"; the question is whether
+ * the second half says "it may have moved" or "wait".
+ *
+ * Two conditions still hold it narrow. The body must be an HTML DOCUMENT, so a
+ * data payload mentioning maintenance is not read as a notice about itself.
+ * And the phrases are STATEMENTS about the service, never the bare word —
+ * which is also why the measured body needed the two it actually carries: its
+ * English sentence reads "temporary unavaliable", the publisher's own
+ * misspelling, so "temporarily unavailable" does not match it at all. No size
+ * ceiling is used: rule 1 declined to guess one across services and that holds
+ * here. `hptest` 61-61e. */
+static inline int jo_body_says_maintenance(const char *body) {
+  if (!body || !jo_body_is_html(body)) return 0;
+  return jo_strcasestr(body, "\xe3\x82\xb7\xe3\x82\xb9\xe3\x83\x86\xe3\x83"
+                             "\xa0\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3"
+                             "\x83\x8a\xe3\x83\xb3\xe3\x82\xb9") ||
+         jo_strcasestr(body, "\xe3\x83\xa1\xe3\x83\xb3\xe3\x83\x86\xe3\x83"
+                             "\x8a\xe3\x83\xb3\xe3\x82\xb9\xe4\xb8\xad") ||
+         jo_strcasestr(body, "due to system maintenance") ||
+         jo_strcasestr(body, "due to maintenance") ||
+         jo_strcasestr(body, "under maintenance") ||
+         jo_strcasestr(body, "maintenance mode") ||
+         jo_strcasestr(body, "scheduled maintenance") ||
+         jo_strcasestr(body, "system maintenance");
+}
+
 /* memmem(), portably — the same story as jo_strcasestr: glibc declares it
  * only under _GNU_SOURCE. Byte search of `needle` (nl bytes) in `hay` (hl
  * bytes); an empty needle matches at `hay`. */
@@ -391,21 +517,42 @@ static inline void jo_abs_url(const char *href, const char *base,
 
 /* -------------------------------------------------------------------- time */
 
-/* "now" as ISO-8601 UTC with milliseconds — the shape core/intel.c stores. */
-static inline void jo_iso_now(char *o, size_t n) {
+/* ISO-8601 UTC timestamps: ONE implementation for the two shapes the tree
+ * stores (2026-11-07: core/ held 24 private iso_now/now_iso copies).
+ *
+ *   ms  >= 0   "YYYY-MM-DDTHH:MM:SS.mmmZ"   (Node's toISOString; 24 chars)
+ *   ms  <  0   "YYYY-MM-DDTHH:MM:SSZ"       (20 chars)
+ *
+ * The two shapes are NOT interchangeable: a stored timestamp's spelling is
+ * part of the data, and the two sort differently as strings ('.' < 'Z'), so
+ * each caller keeps the shape it always wrote. The %0Nd widths are minimums,
+ * not caps: to -Wformat-truncation `tm_year + 1900` is a plain int worth up
+ * to 11 characters, so the fixed stamp "may be truncated"; the modulos are
+ * identity for every value gmtime_r can return and make the length provable.
+ * On a gmtime_r failure (impossible in practice) it writes "" rather than a
+ * plausible time. */
+static inline void jo_iso_fmt(time_t sec, int ms, char *o, size_t n) {
+  struct tm tm;
+  if (!o || !n) return;
+  if (!gmtime_r(&sec, &tm)) { o[0] = 0; return; }
+  if (ms >= 0)
+    snprintf(o, n, "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ",
+             (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
+             (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
+             (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u,
+             (unsigned)ms % 1000u);
+  else
+    snprintf(o, n, "%04u-%02u-%02uT%02u:%02u:%02uZ",
+             (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
+             (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
+             (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u);
+}
+
+/* "now", milliseconds — the shape core/intel.c stores in fetched_at. */
+static inline void jo_iso_now_ms(char *o, size_t n) {
   struct timeval tv;
   gettimeofday(&tv, NULL);
-  struct tm tm;
-  gmtime_r(&tv.tv_sec, &tm);
-  /* Every field is reduced to its printed width so the compiler can see the
-   * 24 characters fit: with a strftime'd base and a bare %03d, every caller
-   * with a small buffer drew -Wformat-truncation, which is why fifteen files
-   * in core/ each carried a private copy of this function until 2026-11-14. */
-  snprintf(o, n, "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ",
-           (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
-           (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
-           (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u,
-           (unsigned)(tv.tv_usec / 1000) % 1000u);
+  jo_iso_fmt(tv.tv_sec, (int)(tv.tv_usec / 1000), o, n);
 }
 
 /* ---- the other formats core/ wrote with private copies (ARC-05) ----------
@@ -438,14 +585,16 @@ static inline void jo_iso_now_s(char *o, size_t n)   { jo_fmt_utc_(o, n, 'T', "Z
 static inline void jo_iso_now_ms0(char *o, size_t n) { jo_fmt_utc_(o, n, 'T', ".000Z"); }
 static inline void jo_sql_now(char *o, size_t n)     { jo_fmt_utc_(o, n, ' ', ""); }
 
-/* CLOCK_MONOTONIC in milliseconds: the clock for deadlines, windows and ages
- * that a wall-clock step (NTP, container resume) must not move. Nine private
- * copies in core/ became this. (hostgate.c keeps its own: it adds a test skew.) */
-static inline long long jo_mono_ms(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (long long)ts.tv_sec * 1000LL + ts.tv_nsec / 1000000LL;
+/* jo_mono_ms() / jo_wall_ms() live in joclock.h (included above) — the one
+ * clock header; do not redefine them here. */
+
+/* "now", whole seconds. */
+static inline void jo_iso_now_sec(char *o, size_t n) {
+  jo_iso_fmt(time(NULL), -1, o, n);
 }
+
+/* The original name, kept for the collectors that call it: same shape. */
+static inline void jo_iso_now(char *o, size_t n) { jo_iso_now_ms(o, n); }
 
 /* `days` before now as a bare ISO date (UTC) — the `from=` half of every
  * windowed API query. On the (impossible in practice) gmtime failure it writes
@@ -523,7 +672,7 @@ static inline void jo_uri_encode_buf(const char *in, char *out, size_t cap) {
 /* Non-empty env var value, or NULL. Key-gated sources use this to return an
  * honest empty instead of firing a credential-less request. */
 static inline const char *jo_env(const char *name) {
-  const char *v = getenv(name);
+  const char *v = jo_getenv(name);   /* a workspace's key first (source.h) */
   return (v && *v) ? v : NULL;
 }
 
@@ -560,12 +709,57 @@ static inline int jo_is_utf8(const char *s, size_t n) {
  * clean screen. A sanctions source that reports CLEAR because the download did
  * not finish is worse than one that fails loudly, so a caller fetching a whole
  * register asks for the time it needs. */
+/* The HTTP status of the last jo_get / jo_get_t / jo_get_st on this thread
+ * (2026-11-07). jo_get() returns NULL for EVERY non-200 and used to keep no
+ * status, so a collector could not tell "the upstream said no such record"
+ * (404 / 204) from "the upstream refused or broke" (429, 5xx, a transport
+ * error) — and 169 comments in collectors/sources call the NULL an "honest
+ * empty" whatever caused it, which is rule 1's invisible nothing: a refused
+ * fetch reading exactly like a source that ran and found nothing.
+ *
+ * 0 means no response at all (a transport failure: DNS, TLS, reset, timeout).
+ * The slot is per thread (collectors run on worker threads) and, because this
+ * header is static inline, per translation unit — which is all a caller
+ * needs, since it reads the status of a fetch it made itself a line earlier. */
+static inline long *jo__last_status_slot(void) {
+  static __thread long st;
+  return &st;
+}
+static inline long jo_last_status(void) { return *jo__last_status_slot(); }
+
+/* The return code a collector should give for a NULL jo_get body, from the
+ * status that produced it: 0 (an honest empty) ONLY for 204, or for 404 when
+ * the caller says this API uses 404 to mean "no such entity" — an entity in
+ * the URL PATH (`/package/<name>`, `/rdap/domain/<d>`). Everything else —
+ * 429, 5xx, 401/403, a 404 on a QUERY endpoint (which means the endpoint
+ * moved), or no response at all — is -1, so the scheduler and the dispatcher
+ * record a failure and file the fetch-failure disclosure instead of "no_data".
+ * A remedy must not name a knob that cannot move: this deliberately does not
+ * guess at 400/422, which some APIs use for "bad query" and others for
+ * "nothing found"; those stay failures until an API is measured. */
+static inline int jo_fail_rc(long status, int not_found_is_empty) {
+  if (status == 204) return 0;
+  if (status == 404 && not_found_is_empty) return 0;
+  return -1;
+}
+
+/* Fold one helper's return into a run total: a count adds, a -1 is COUNTED as
+ * a failure rather than subtracted (a helper that now returns -1 on a refused
+ * fetch must not make `n += helper()` under-report the records the others
+ * emitted). A run ends `return (failed && n == 0) ? -1 : 0;` — failed only
+ * when something failed AND nothing was emitted. */
+static inline void jo_acc(int r, int *n, int *failed) {
+  if (r > 0) *n += r;
+  else if (r < 0) (*failed)++;
+}
+
 static inline char *jo_get_t(const source_ctx *ctx, const char *url,
                              const char *const *headers, const char *tag,
                              int timeout_ms) {
   http_response hr = {0};
   int rc = http_request(ctx->http, "GET", url, headers, NULL, 0,
                         timeout_ms > 0 ? timeout_ms : 20000, 1, &hr);
+  *jo__last_status_slot() = (rc != 0) ? 0 : hr.status;
   if (rc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[%s] http status=%ld\n", tag, hr.status);
     http_response_free(&hr);
@@ -587,6 +781,35 @@ static inline char *jo_get(const source_ctx *ctx, const char *url,
   return jo_get_t(ctx, url, headers, tag, 20000);
 }
 
+/* jo_get with the status handed back explicitly (0 = no response). Same body
+ * contract as jo_get; jo_get's own signature is unchanged on purpose — 130
+ * callers. */
+static inline char *jo_get_st(const source_ctx *ctx, const char *url,
+                              const char *const *headers, const char *tag,
+                              long *status) {
+  char *b = jo_get_t(ctx, url, headers, tag, 20000);
+  if (status) *status = jo_last_status();
+  return b;
+}
+
+
+/* ------------------------------------------------ record-shape helpers ---- */
+
+/* Copy every top-level member of the JSON object `json` into `p` where `p`
+ * does not already carry that key (2026-11-07). Many hand-written pivots built
+ * the record's fields into a JSON BODY and left `properties` as
+ * {"service":…,"success":true}, so nothing that reads properties — filters,
+ * the map, the analysis prompt — could see a single field. Additive: an
+ * existing property is never overwritten. */
+static inline void jo_props_absorb(cJSON *p, const char *json) {
+  if (!p || !json) return;
+  cJSON *d = cJSON_Parse(json);
+  if (!cJSON_IsObject(d)) { cJSON_Delete(d); return; }
+  for (cJSON *c = d->child; c; c = c->next)
+    if (c->string && !cJSON_GetObjectItem(p, c->string))
+      cJSON_AddItemToObject(p, c->string, cJSON_Duplicate(c, 1));
+  cJSON_Delete(d);
+}
 
 /* ------------------------------------------- exhaustive-use disclosure (R7) */
 

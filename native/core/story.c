@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "lib/joenv.h"
+#include "../lib/joenv.h"
 #include "../lib/jocore.h"
 
 /* Pending rows drained per hook call, at most (each costs two KNNs). */
@@ -34,7 +34,8 @@ void story_migrate(db_handle *db) {
     NULL, NULL, NULL);
 }
 
-void story_id_for(const char *seed_uid, char *out, size_t cap) {
+/* The story id for a seed uid ("st-" + 16 hex). out >= 20 bytes. */
+static void story_id_for(const char *seed_uid, char *out, size_t cap) {
   snprintf(out, cap, "st-%016llx", vecindex_hash(seed_uid ? seed_uid : ""));
 }
 

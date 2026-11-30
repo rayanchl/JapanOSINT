@@ -93,7 +93,52 @@ def cadence_for(r):
     return DEFAULT_CADENCE
 
 
+def self_test():
+    """A filter_query row has no entity token and no interval and IS reachable
+    (hp_run's third reach term); the old check called it "never runs"."""
+    import tempfile
+    fields = dict.fromkeys(COLS, "x")
+    lines = []
+    for sid, url, opts in (("FQ", "https://e.example/sdn.csv", "filter_query=1"),
+                           ("PIV", "https://e.example/?q={q}", ""),
+                           ("DEAD", "https://e.example/static.csv", ""),
+                           ("FQ0", "https://e.example/b.csv", "filter_query=0")):
+        f = dict(fields, id=sid, url=url, opts=opts)
+        lines.append("|".join(f[c] for c in COLS))
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+        fh.write("\n".join(lines) + "\n")
+        path = fh.name
+    import contextlib
+    import io as _io
+    buf = _io.StringIO()
+    old = sys.argv
+    try:
+        sys.argv = ["x", "--quiet", path]
+        with contextlib.redirect_stdout(buf):
+            rc = main()
+        sys.argv = ["x", path]
+        buf2 = _io.StringIO()
+        with contextlib.redirect_stdout(buf2):
+            main()
+    finally:
+        sys.argv = old
+        os.unlink(path)
+    out = buf2.getvalue()
+    want_dead = {"DEAD", "FQ0"}
+    got_dead = {sid for sid in ("FQ", "PIV", "DEAD", "FQ0")
+                if re.search(r"\s%s\s+static URL" % sid, out)}
+    ok = got_dead == want_dead and rc == 1 and "2 of 4 rows can never run" in buf.getvalue()
+    if not ok:
+        print("audit_batch_reachable SELF-TEST FAIL  never-runs=%s want %s"
+              % (sorted(got_dead), sorted(want_dead)))
+    return ok
+
+
 def main():
+    if "--self-test" in sys.argv[1:]:
+        ok = self_test()
+        print("audit_batch_reachable fixtures: %s" % ("all pass" if ok else "FAILED"))
+        return 0 if ok else 2
     ap = argparse.ArgumentParser()
     ap.add_argument("manifests", nargs="+")
     ap.add_argument("--fix", action="store_true",
@@ -129,8 +174,17 @@ def main():
                          dups[0]))
                 out.append(raw)
                 continue
+            # hp_run's reach test is `hp_uses_entity(url) ||
+            # hp_uses_entity(post_body) || s->filter_query`
+            # (lib/hpengine.c): a bulk file filtered by the entity LOCALLY
+            # (filter_query=1, OFAC's sdn.csv) is a pivot with no token in its
+            # URL. Without the third term this reported those rows "never
+            # runs", and --fix would have bolted an interval onto a row that is
+            # an entity lookup (registry_is_entity_pivot() counts it too).
+            fq = (o.get("filter_query") or "").strip()
             pivotable = bool(ENTITY_TOKEN.search(r["url"]) or
-                             ENTITY_TOKEN.search(o.get("post_body", "")))
+                             ENTITY_TOKEN.search(o.get("post_body", "")) or
+                             (fq.lstrip("-").isdigit() and int(fq) != 0))
             interval = o.get("interval")
             scheduled = interval is not None and interval.isdigit() and int(interval) > 0
             if pivotable or scheduled:

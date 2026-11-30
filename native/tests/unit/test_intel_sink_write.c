@@ -164,7 +164,9 @@ int main(void) {
     char *te = text1("SELECT title_en FROM intel_items WHERE uid=?1", U);
     assert(te && strcmp(te, "Osaka observation point") == 0);
     free(te);
-    assert(text1("SELECT translated_at FROM intel_items WHERE uid=?1", U));
+    char *ta = text1("SELECT translated_at FROM intel_items WHERE uid=?1", U);
+    assert(ta);
+    free(ta);
   }
   printf("  changed text clears the translation, unchanged keeps it: ok\n");
 
@@ -247,11 +249,60 @@ int main(void) {
          "a full write, stored counted: ok\n");
 
   /* ── 8: statements are finalized with the sink ─────────────────────── */
+  /* ── batched writes (intel_sink_set_batch) ─────────────────────────── */
+  {
+    intel_sink b = intel_sink_make(&db, "t-batch", NULL);
+    intel_sink_set_batch(&b, 8);
+    char key[32], title[64];
+    for (int i = 0; i < 20; i++) {
+      snprintf(key, sizeof key, "b%d", i);
+      snprintf(title, sizeof title, "batched record number %d", i);
+      assert(put(&b, key, title, "body text") == 0);   /* answered at flush */
+    }
+    /* two full batches are rows; the last four are still waiting */
+    assert(int1("SELECT count(*) FROM intel_items WHERE source_id='t-batch' "
+                "AND ?1 IS NOT NULL", "x") == 16);
+    /* the same key again inside the waiting batch collapses, as it always did */
+    assert(put(&b, "b19", "batched record number 19", "body text") == 0);
+    int ex = 0;
+    assert(intel_sink_stored(&b, &ex) == 20 && ex == 1);   /* flushes first */
+    assert(int1("SELECT count(*) FROM intel_items WHERE source_id='t-batch' "
+                "AND ?1 IS NOT NULL", "x") == 20);
+    assert(intel_sink_failed(&b) == 0);
+    /* searchable and fingerprinted like a row written one at a time */
+    assert(int1("SELECT count(*) FROM intel_items_fts_uid_map WHERE uid LIKE "
+                "'t-batch|%' AND ?1 IS NOT NULL", "x") == 20);
+    /* a record with no key is refused at flush and counted, not lost in silence */
+    intel_item bad = {0}; bad.title = "no key";
+    assert(b.emit(&b, &bad) == 0);
+    intel_sink_flush(&b);
+    assert(intel_sink_failed(&b) == 1);
+    /* free() writes whatever is still waiting */
+    assert(put(&b, "tail", "written by free", "body") == 0);
+    intel_sink_free(&b);
+    assert(int1("SELECT count(*) FROM intel_items WHERE uid=?1", "t-batch|tail") == 1);
+    /* an unchanged re-fetch through a batch writes nothing new and counts all */
+    b = intel_sink_make(&db, "t-batch", NULL);
+    intel_sink_set_batch(&b, 8);
+    for (int i = 0; i < 20; i++) {
+      snprintf(key, sizeof key, "b%d", i);
+      snprintf(title, sizeof title, "batched record number %d", i);
+      put(&b, key, title, "body text");
+    }
+    assert(intel_sink_stored(&b, NULL) == 20 && intel_sink_failed(&b) == 0);
+    intel_sink_free(&b);
+    assert(int1("SELECT count(*) FROM intel_items WHERE source_id='t-batch' "
+                "AND ?1 IS NOT NULL", "x") == 21);
+    printf("  batched writes: rows land per batch, stored() and free() flush, "
+           "a refused row is counted: ok\n");
+  }
+
   free(fetched0); free(fetched1); free(fetched2); free(seen1);
   assert(sqlite3_close(db.h) == SQLITE_OK && "no statement left open by a sink");
   db.h = NULL;
   printf("  sink frees its cached statements; connection closes cleanly: ok\n");
 
   printf("\nall passed\n");
+
   return 0;
 }
