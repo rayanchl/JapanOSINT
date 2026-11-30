@@ -232,89 +232,8 @@ static char *hp_host_of(const char *s) { return pw_host_of(s); }
 
 
 
-/* Same host, case-insensitively. Two NULLs are NOT the same host: an
- * unparseable URL is never "safe to send credentials to". */
-static int hp_same_host(const char *a, const char *b) {
-  char *ha = hp_host_of(a), *hb = hp_host_of(b);
-  int same = ha && hb && strcasecmp(ha, hb) == 0;
-  free(ha); free(hb);
-  return same;
-}
 
-/* Resolve `ref` against the page it was published on (RFC 3986, enough of it).
- * An absolute http(s) URL passes through; "//host/p", "/p", "?q" and a
- * relative path are resolved. A next link of "/api?page=2" used to be handed
- * to the HTTP client as written, which fails, and the walk then ended as a
- * "failed page" with the data behind it unread. NULL when `ref` is not a URL
- * reference at all (the caller then keeps what it had). */
-static char *hp_resolve_url(const char *base, const char *ref) {
-  if (!ref || !*ref) return NULL;
-  if (!strncasecmp(ref, "http://", 7) || !strncasecmp(ref, "https://", 8))
-    return strdup(ref);
-  if (!base) return NULL;
-  const char *sch = strstr(base, "://");
-  if (!sch) return NULL;
-  size_t schlen = (size_t)(sch - base) + 3;               /* "https://" */
-  const char *auth_end = base + schlen;
-  while (*auth_end && *auth_end != '/' && *auth_end != '?' && *auth_end != '#') auth_end++;
-  size_t cap = strlen(base) + strlen(ref) + 8;
-  char *out = malloc(cap);
-  if (!out) return NULL;
-  if (ref[0] == '/' && ref[1] == '/') {                   /* protocol-relative */
-    snprintf(out, cap, "%.*s%s", (int)(sch - base) + 1, base, ref);
-    return out;
-  }
-  if (ref[0] == '/') {                                    /* same origin */
-    snprintf(out, cap, "%.*s%s", (int)(auth_end - base), base, ref);
-    return out;
-  }
-  if (ref[0] == '?') {                                    /* same path, new query */
-    const char *q = auth_end;
-    while (*q && *q != '?' && *q != '#') q++;
-    snprintf(out, cap, "%.*s%s", (int)(q - base), base, ref);
-    return out;
-  }
-  if (ref[0] == '#') { free(out); return NULL; }
-  {                                                       /* "scheme:" of something we do not speak */
-    size_t k = 0;
-    while (ref[k] && (isalnum((unsigned char)ref[k]) || ref[k] == '+' || ref[k] == '-' || ref[k] == '.')) k++;
-    if (ref[k] == ':' && k > 0) { free(out); return NULL; }
-  }
-  {                                                       /* relative path */
-    const char *pe = auth_end;
-    while (*pe && *pe != '?' && *pe != '#') pe++;
-    const char *ls = pe;                                  /* last '/' of the path */
-    while (ls > auth_end && ls[-1] != '/') ls--;
-    size_t dirlen = (size_t)(ls - base);                  /* through the '/' */
-    if (ls == auth_end) {                                 /* path-less base */
-      snprintf(out, cap, "%.*s/%s", (int)(auth_end - base), base, ref);
-    } else snprintf(out, cap, "%.*s%s", (int)dirlen, base, ref);
-    /* collapse "./" and "../" in the path part */
-    char *path = out + (auth_end - base);
-    char *w = path, *r = path;
-    while (*r && *r != '?' && *r != '#') {
-      if (!strncmp(r, "/./", 3)) { r += 2; continue; }
-      if (!strncmp(r, "/../", 4)) {
-        r += 3;
-        if (w > path) { w--; while (w > path && *w != '/') w--; }
-        continue;
-      }
-      *w++ = *r++;
-    }
-    memmove(w, r, strlen(r) + 1);
-  }
-  return out;
-}
 
-/* Remove a secret (raw or percent-encoded) from a URL, in place. Used when an
- * upstream-supplied URL points at another host: our key is the ROW's, not that
- * host's, and must not travel with the request. */
-static void hp_strip_secret(char *url, const char *secret) {
-  if (!url || !secret || !*secret) return;
-  size_t sl = strlen(secret);
-  char *at;
-  while ((at = strstr(url, secret))) memmove(at, at + sl, strlen(at + sl) + 1);
-}
 
 static char *hp_user_of(const char *s) {
   const char *at = s ? strchr(s, '@') : NULL;
