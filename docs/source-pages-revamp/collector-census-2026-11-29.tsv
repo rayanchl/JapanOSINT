@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 110524 sources)
+# collector census - ./bin/japanosint --collector-census (registry 110255 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -398,14 +398,14 @@ hp3b61_cn	28	government:28
 hp3b61_jp	761	geospatial:370;safety:204;infrastructure:109
 hp3b61_us	3908	infrastructure:1358;geospatial:829;safety:816
 hp3b62_eu	4535	geospatial:2936;infrastructure:910;transport:337
-hp3b63_euods	1855	open-data:1855
+hp3b63_euods	1854	open-data:1854
 hp3b63_euwfs	591	geospatial:591
-hp3b64_ckands	2051	open-data:2051
+hp3b64_ckands	2080	open-data:2080
 hp3b64_derest	851	geospatial:851
 hp3b64_ods	2412	open-data:2412
-hp3b65_ckands	1934	open-data:1934
+hp3b65_ckands	1963	open-data:1963
 hp3b65_ods	2529	open-data:2529
-hp3b66_ckands	1784	open-data:1784
+hp3b66_ckands	1814	open-data:1814
 hp3b66_ods	28	open-data:28
 hp3b66_socrata	3627	open-data:3627
 hp3b67_ckands	1244	open-data:1244
@@ -422,26 +422,8 @@ hp3b69_jpgov	80	government:80
 hp3b69_jpheal	451	health:451
 hp3b69_jplib	129	library:129
 hp3b69_jpmedia	29	media:29
-hp3b69_jpprefedu	20	education:20
-hp3b69_jpprefgov	36	government:36
-hp3b69_jpprefhealth	1	health:1
-hp3b69_jpprefinfra	11	infrastructure:11
-hp3b69_jpprefopendata	1	open-data:1
-hp3b69_jpprefpolice	23	police:23
-hp3b69_jppreftransport	19	transport:19
 hp3b69_jpschool	9	education:9
 hp3b69_jptourism	74	tourism:74
-hp3b69_wwacadfeeds	7	research:7
-hp3b69_wwcivicfeeds	6	government:6
-hp3b69_wwecofeeds	4	economy:4
-hp3b69_wwenvfeeds	15	environment:15
-hp3b69_wwforumfeeds	25	social:25
-hp3b69_wwgovfeeds	10	government:10
-hp3b69_wwgovwp	58	government:58
-hp3b69_wwhealthfeeds	1	health:1
-hp3b69_wwixpfeeds	13	telecom:13
-hp3b69_wwtechfeeds	7	cyber:7
-hp3b69_wwvulnfeeds	99	cyber:99
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8

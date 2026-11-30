@@ -33866,6 +33866,599 @@ static const hp_source HP3B66_CKANDS[] = {
       "(hltfacp_referral in Datastore via GeoServer) on "
       "data.opendevelopmentcambodia.net. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_48C08A5F50", .name = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos "
+      "MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ec112e5a-e6ed-4630-9de4-1826070675f6&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ec112e5a-e6ed-4630-9de4-1826070675f6 "
+      "(Por porte de empresa - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_19B967E8C0", .name = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - "
+      "Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a5892c1f-d8ac-4b4f-8d09-ed4dc74f4d25&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a5892c1f-d8ac-4b4f-8d09-ed4dc74f4d25 "
+      "(Por porte de empresa PF e PJ - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_097F390BFF", .name = "dadosabertos.bndes.gov.br - Por UF - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por UF - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8705f6c0-5c33-4fce-99c6-c364991232e0&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 8705f6c0-5c33-4fce-99c6-c364991232e0 "
+      "(Por UF - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_C5E6707C3A", .name = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=1252d785-f4fe-43f7-abb6-2987d1e1db4d&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 1252d785-f4fe-43f7-abb6-2987d1e1db4d "
+      "(Por setor CNAE - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_26B440EC49", .name = "dadosabertos.bndes.gov.br - Por subsetor CNAE agrupado - "
+      "Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por subsetor CNAE agrupado - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=b3cfc7e7-faa7-4b45-80ef-ccdcb7633225&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource b3cfc7e7-faa7-4b45-80ef-ccdcb7633225 "
+      "(Por subsetor CNAE agrupado - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_BE78C719D3", .name = "dadosabertos.bndes.gov.br - Por setor BNDES - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por setor BNDES - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a64e8d8d-b2cb-4d43-8185-be9703314218&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a64e8d8d-b2cb-4d43-8185-be9703314218 "
+      "(Por setor BNDES - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_C17F37F580", .name = "dadosabertos.bndes.gov.br - Por subsetor BNDES - Desembolsos "
+      "MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por subsetor BNDES - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=286f5c31-47e2-4f3d-8100-a577e90e30f8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 286f5c31-47e2-4f3d-8100-a577e90e30f8 "
+      "(Por subsetor BNDES - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_828BDC8028", .name = "dadosabertos.bndes.gov.br - Por instituição financeira "
+      "credenciada - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por instituição financeira credenciada - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=560c3c9c-5442-4c1e-8f08-be57b3610e97&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 560c3c9c-5442-4c1e-8f08-be57b3610e97 "
+      "(Por instituição financeira credenciada - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_238DA5ECC6", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação do "
+      "produto EXIM - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação do produto EXIM - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=59f65cc8-cb35-4e82-9489-efb972f52824&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 59f65cc8-cb35-4e82-9489-efb972f52824 "
+      "(Por financiamento exportação do produto EXIM - Desembolsos "
+      "MPME) on dadosabertos.bndes.gov.br. datastore_search API, offset "
+      "paging, deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_6235EC7FC3", .name = "dadosabertos.bndes.gov.br - Por porte de empresa (em dólar) - "
+      "Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa (em dólar) - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=846bac4f-5e39-40e6-b8cd-64c5fefde4c1&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 846bac4f-5e39-40e6-b8cd-64c5fefde4c1 "
+      "(Por porte de empresa (em dólar) - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_D959DB1526", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e "
+      "produto (em dólar) - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e produto (em dólar) - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=05585dde-548f-4dc1-835f-3a42234f6347&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 05585dde-548f-4dc1-835f-3a42234f6347 "
+      "(Por forma de apoio (diretas) e produto (em dólar) - Desembolsos "
+      "MPME) on dadosabertos.bndes.gov.br. datastore_search API, offset "
+      "paging, deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_014E539DD6", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e "
+      "produto (em dólar) - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e produto (em dólar) - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=08724e67-3686-43cd-852d-f3b16987abcc&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 08724e67-3686-43cd-852d-f3b16987abcc "
+      "(Por forma de apoio (indiretas) e produto (em dólar) - "
+      "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_84CF14C735", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação do "
+      "produto EXIM (em dólar) - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação do produto EXIM (em dólar) - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=339360e4-8755-4a76-946e-b3c2069099fa&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 339360e4-8755-4a76-946e-b3c2069099fa "
+      "(Por financiamento exportação do produto EXIM (em dólar) - "
+      "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_CE55E449ED", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação por "
+      "setor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação por setor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=779b336e-2ee9-4515-881c-17107bd925b5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 779b336e-2ee9-4515-881c-17107bd925b5 "
+      "(Por financiamento exportação por setor CNAE do produto EXIM (em "
+      "dólar) - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_D278BDD250", .name = "dadosabertos.bndes.gov.br - Por financiamento exportação por "
+      "subsetor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por financiamento exportação por subsetor CNAE do produto EXIM (em dólar) - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=391e8f85-76da-405e-b203-8808a57c9713&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 391e8f85-76da-405e-b203-8808a57c9713 "
+      "(Por financiamento exportação por subsetor CNAE do produto EXIM "
+      "(em dólar) - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_06B5E44922", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
+      "forma de apoio (diretas) e produto - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por forma de apoio (diretas) e produto - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=521b9df4-c0de-459d-9314-8fb62b57d453&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 521b9df4-c0de-459d-9314-8fb62b57d453 "
+      "(Por quantidade de operações por forma de apoio (diretas) e "
+      "produto - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_138D8A8356", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
+      "forma de apoio (indiretas) e produto - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por forma de apoio (indiretas) e produto - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0a64542b-46e6-4c4b-b32e-5fedad44caed&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0a64542b-46e6-4c4b-b32e-5fedad44caed "
+      "(Por quantidade de operações por forma de apoio (indiretas) e "
+      "produto - Desembolsos MPME) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_C6F2EE20C6", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
+      "porte - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por porte - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a7b375cc-9a7a-420a-9143-d911cbf1e7b8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a7b375cc-9a7a-420a-9143-d911cbf1e7b8 "
+      "(Por quantidade de operações por porte - Desembolsos MPME) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_D257B92455", .name = "dadosabertos.bndes.gov.br - Por quantidade de operações por "
+      "instituição financeira - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por quantidade de operações por instituição financeira - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=1e196e7e-b046-40ce-8898-824c3c807dc7&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 1e196e7e-b046-40ce-8898-824c3c807dc7 "
+      "(Por quantidade de operações por instituição financeira - "
+      "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_DE49CD568E", .name = "dadosabertos.bndes.gov.br - Desembolsos Mensais",
+    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos Mensais",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=179950b8-b504-4cc7-b0db-9c9eed99e9ba&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 179950b8-b504-4cc7-b0db-9c9eed99e9ba "
+      "(Desembolsos Mensais) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_D23ED7B46F", .name = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .name_ja = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=94ca01fe-7554-49a2-9200-e9625a304b88&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 94ca01fe-7554-49a2-9200-e9625a304b88 "
+      "(Mapeamento de BNDES para CNAE) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_16C1A68353", .name = "dadosabertos.bndes.gov.br - Desembolsos FINAME Mensal",
+    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos FINAME Mensal",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8871a48f-e4b0-470f-80ea-9cee901b0dc3&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 8871a48f-e4b0-470f-80ea-9cee901b0dc3 "
+      "(Desembolsos FINAME Mensal) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_FA79D47CA2", .name = "dadosabertos.bndes.gov.br - Desembolsos FINAME Anual",
+    .name_ja = "dadosabertos.bndes.gov.br - Desembolsos FINAME Anual",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=655881d5-752f-4962-9f45-34bac1c49b7a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 655881d5-752f-4962-9f45-34bac1c49b7a "
+      "(Desembolsos FINAME Anual) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_90379B0763", .name = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .name_ja = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=25b2a60a-fe4d-4361-85e9-3e2ca015e586&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 25b2a60a-fe4d-4361-85e9-3e2ca015e586 "
+      "(Mapeamento de BNDES para CNAE) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_91DDC01D50", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e "
+      "produto - Desembolsos",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e produto - Desembolsos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=e02b946c-823c-4bb8-976f-45e6b0eb09e5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource e02b946c-823c-4bb8-976f-45e6b0eb09e5 "
+      "(Por forma de apoio (diretas) e produto - Desembolsos) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_D04AD5EDEC", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e "
+      "produto - Desembolsos",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e produto - Desembolsos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=38499374-b4b0-4422-a846-c11f3f6e3d24&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 38499374-b4b0-4422-a846-c11f3f6e3d24 "
+      "(Por forma de apoio (indiretas) e produto - Desembolsos) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_2AE85A7AE4", .name = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos",
+    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa - Desembolsos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=849cf14d-2dde-442d-9c67-3293b1833960&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 849cf14d-2dde-442d-9c67-3293b1833960 "
+      "(Por porte de empresa - Desembolsos) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_5C8C1171E6", .name = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - "
+      "Desembolsos",
+    .name_ja = "dadosabertos.bndes.gov.br - Por porte de empresa PF e PJ - Desembolsos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=97de8ebd-c6fc-4566-ac36-75c82179f1c9&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 97de8ebd-c6fc-4566-ac36-75c82179f1c9 "
+      "(Por porte de empresa PF e PJ - Desembolsos) on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deepest pass (to 400/portal)." },
+
+  { .id = "JO66_CKANDS_5A893C451F", .name = "dadosabertos.bndes.gov.br - Por UF - Desembolsos",
+    .name_ja = "dadosabertos.bndes.gov.br - Por UF - Desembolsos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=51094971-4f4f-4c43-9912-3b2f1c9c60ed&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 51094971-4f4f-4c43-9912-3b2f1c9c60ed "
+      "(Por UF - Desembolsos) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
+
+  { .id = "JO66_CKANDS_3660FA1CAE", .name = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos",
+    .name_ja = "dadosabertos.bndes.gov.br - Por setor CNAE - Desembolsos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=811a2f38-7ed8-4b79-91f4-c237c2317992&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 811a2f38-7ed8-4b79-91f4-c237c2317992 "
+      "(Por setor CNAE - Desembolsos) on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deepest pass (to "
+      "400/portal)." },
 };
 
 HP_REGISTER_TABLE(HP3B66_CKANDS)
