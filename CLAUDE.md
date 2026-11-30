@@ -3230,12 +3230,13 @@ navigation or placeholder content. Those go in a
 `docs/removed-sources-<date>-<why>.tsv` as before.
 
 This replaces the earlier practice ("removed rather than left registered and
-failing every run"). Removals made before this date are not restored
-wholesale; their evidence files say which were unreachable rather than wrong,
-and those can be restored from history when someone asks. The first rows kept
-under this rule are the 88 on `dadosabertos.bndes.gov.br`, removed on
-2026-11-23 as unreadable from the measuring container and restored on
-2026-11-29.
+failing every run"). The first rows kept under this rule are the 88 on
+`dadosabertos.bndes.gov.br`, and on 2026-11-30 the 648 other batch-68 removals
+that were unreachable rather than wrong came back the same way (forbidden
+datastores, hosts without DNS, withdrawn resources, moved portals), each
+restored from history exactly as it was validated. Left removed from that
+file: 85 BigQuery-backed datastores that answer but cannot be paged stably,
+and two duplicates. Older removal files have not been re-read under this rule.
 
 ## 2. Never discard data — a source that is called must be used exhaustively
 
@@ -4321,6 +4322,17 @@ underneath them that older notes in this file predate:
   that enforces the gate, so the page states who may change a thing instead of
   offering a form and then refusing it with 403. Reads are plain-auth; writes
   are operator-gated and audited (`source.setting.put`).
+
+  **THERE IS NO DEFAULT RESPONSE CEILING since 2026-11-30** (the owner's
+  decision). The 64 MB default described below refused every dataset whose
+  complete answer is one large export. `core/httpclient.c` still counts the
+  decompressed stream, so `$JO_HTTP_MAX_BODY` bounds a deployment, this
+  per-source key bounds one source (it is a LIMIT now, off by default), and a
+  caller's own `http_request_max()` value still applies. What is given up: with
+  nothing set, one upstream can make one worker hold as much as it sends. A
+  transfer a ceiling aborts sets `body_ceiling_hit` on the fetch-failure
+  record, so the note no longer blames the network. The history below is the
+  record of the old default.
 
   The one key it ships with is **`http_body_ceiling_bytes`**, which raises
   `core/httpclient.c`'s 64 MB response ceiling for ONE source. That ceiling is

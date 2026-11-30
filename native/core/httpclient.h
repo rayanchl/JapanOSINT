@@ -73,7 +73,7 @@ int http_request(http_client *c, const char *method, const char *url,
                   int timeout_ms, int retries, http_response *out);
 
 /* The same, with a response-body ceiling for THIS CALL ONLY (0 = the default
- * 64 MB / $JO_HTTP_MAX_BODY). For the few rows whose complete answer is one
+ * none since 2026-11-30, was 64 MB; $JO_HTTP_MAX_BODY sets one). For the few rows whose complete answer is one
  * large file and whose records cannot go through lib/jsonstream.c — that
  * streamer fixes the row shape (no id key, no date key, no geometry), so a row
  * needing those buffers the body instead and says so. The ceiling is

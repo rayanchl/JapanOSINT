@@ -105,7 +105,7 @@ typedef struct source_ctx {
    * its own definition, and `source_ctx` here compiles as an unknown type. */
   void (*resume_out)(const struct source_ctx *ctx, const char *token);
   /* ── THE RESPONSE-BODY CEILING THIS SOURCE MAY USE, in bytes, or 0 for the
-   * process default in core/httpclient.c (64 MB, $JO_HTTP_MAX_BODY).
+   * process default in core/httpclient.c (no ceiling since 2026-11-30 unless $JO_HTTP_MAX_BODY sets one).
    *
    * An operator sets it per source in the Sources settings tab; the scheduler
    * resolves it through core/source_settings.c and puts the number here. It
