@@ -1025,6 +1025,22 @@ SIGXFSZ, median 108.7 s against a ~200 s kill line). Rule 1's note on the
   is precisely what the engine stored. That took the list worth reading from
   419 rows to the handful that make more than one request.
 
+* **CORRECTION, 2026-11-30: THE BULLET BELOW HAS THE RUN LINE BACKWARDS, and
+  the "fix" it records hid collisions.** `records=` is `cs.n`, and `count_emit`
+  (`core/scheduler.c`) has sent every `collector-*-notice` to `cs->notices`
+  since 2026-10-12 — so `records=` EXCLUDES notices and only `stored=` includes
+  them. Measured: `uk-govuk-search-cma-cases` at `JO_PAGE_MAX=2` prints
+  `records=200 stored=201 notices=1` with 200 real rows in the database. The
+  test `rows + notices < emitted` therefore forgave one real collapsed record
+  per notice, and two of that change's own "healthy" fixtures were collisions.
+  The only disclosure counted into `records=` is `collector-fetch-failure`, so
+  the test is `rows + fetch_failure_rows < emitted` now, with 13 fixtures (9
+  fail against the old logic). The five rows the bullet calls false positives
+  had `emitted == stored` with a notice among the stored uids, i.e. one record
+  each really had collapsed. The column split that follows it (42 rows
+  "purely for having filed a notice") is unreliable for the same reason and
+  has NOT been recomputed.
+
 * **AND SOME OF THAT COLUMN WAS NEVER A COLLISION: THE VERDICT COUNTED A
   DISCLOSURE AS A LOST RECORD** (2026-11-12, `tools/audit_registry_emit.py
   --self-test`). `emitted` is the run line's `records=`, which counts every

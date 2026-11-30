@@ -1302,6 +1302,7 @@ typedef struct {
    * honest empty) can be applied to it unchanged. */
   int   upstream_error;
   long  err_code;
+  char  err_msg[208];   /* the document's own message, for the fetch-failure record */
   /* The response was HTTP 200 but its body could not be read in the row's
    * declared mode at all (a JSON row handed an HTML error or challenge page).
    * On page 1 that is the honest empty it always was; on a LATER page it is a
@@ -2836,6 +2837,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
     if (hp_json_error_doc(doc, emsg, sizeof emsg, &ecode)) {
       st->upstream_error = 1;
       st->err_code = ecode;
+      snprintf(st->err_msg, sizeof st->err_msg, "%s", emsg);
       fprintf(stderr, "[hp:%s] HTTP 200 carrying an error document: code=%ld %s\n",
               s->id, ecode, emsg);
       cJSON_Delete(doc);
@@ -5669,6 +5671,11 @@ dated_restart:;
    * asked, 200 = served, -1 = transport failure, otherwise the status. */
   long first_status = 0;
   int  first_nodata = 0;   /* page 1 was served and declared itself EMPTY */
+  /* Page 1 arrived with HTTP 200 and was NOT the data: its body could not be
+   * read in the row's mode, it was an error DOCUMENT (hp_json_error_doc), or
+   * it was a ZIP whose first entry would not open. `first_status` is 200 for
+   * all three, so nothing that keys on the status alone can see them. */
+  int  first_unreadable = 0, first_errdoc = 0, first_zip_bad = 0;
   /* WHICH TLS failure, if page 1 failed at the transport level (open item
    * D1-bis). Captured here rather than read at notice time because
    * http_last_tls_cause() is the LAST attempt on this thread, and a detail hop
@@ -6003,11 +6010,19 @@ dated_restart:;
                         "inflated (unsupported compression or malformed)\n", s->id);
       }
     }
-    char *utf8 = s->mode == HP_XLSX ? NULL
+    /* A ZIP whose first entry would not open is a body we could not read. The
+     * raw `PK..` bytes used to go on to the mode driver as text, where a CSV
+     * row parsed archive bytes and a JSON row filed a shape notice about a
+     * document that was never a document. */
+    int zip_bad = zip_body && !unz;
+    char *utf8 = s->mode == HP_XLSX || zip_bad ? NULL
                : hp_body_to_utf8(s, page_url, rawb, rawlen);
     const char *pbody = utf8 ? utf8 : rawb;
     char *xcsv = NULL;
-    switch (s->mode) {
+    if (zip_bad) {
+      st.unreadable = 1;
+      if (page == 0) first_zip_bad = 1;
+    } else switch (s->mode) {
       case HP_HTML: out = hp_run_html(&st, pbody); break;
       case HP_CSV:  out = hp_run_csv(&st, pbody);  break;
       case HP_XML:  out = hp_run_xml(&st, pbody);  break;
@@ -6093,7 +6108,11 @@ dated_restart:;
     http_response_free(&hr);
     /* Page 1's size, for the repeated-page diagnosis. Captured after the parse
      * because only the parse knows how many records the page held. */
-    if (page == 0) { first_page_records = st.page_records; first_status = 200; }
+    if (page == 0) {
+      first_page_records = st.page_records; first_status = 200;
+      first_unreadable = st.unreadable;
+      first_errdoc = st.upstream_error;
+    }
     prev_page_records = st.page_records;
 
     /* The records guard in hp_run_json found this page repeating the last
@@ -6275,7 +6294,12 @@ dated_restart:;
      * matched" status never advances, so the row re-reads that empty window
      * for ever and never reaches the records on the other side of it — the
      * exact opposite of the refusal case this clause exists for. */
-    int served = (first_status == 200 || first_nodata) && !hard_error;
+    /* ...and a 200 is SERVED only when page 1 was the data. `first_status` is
+     * 200 after any parse attempt, so a wall, a rate-limit or maintenance page
+     * and an HTTP-200 error document all read as served, the window advanced,
+     * and its records were never asked for again. */
+    int served = (first_status == 200 || first_nodata) && !hard_error &&
+                 !first_unreadable && !first_errdoc;
     long next = served ? win_at + s->window_days : win_at;
     /* The STORED position is clamped to today, not to this run's tail. The
      * tail moves a day every day, so a stored tail is behind it by the next
@@ -6365,6 +6389,7 @@ date_step_back:
     out = 0; hard_error = 0; failed_midwalk = 0; failed_status = 0;
     failed_unreadable = 0; failed_page = 0; free(failed_url); failed_url = NULL;
     pw_stuck = 0; pw_repeat = 0;
+    first_unreadable = 0; first_errdoc = 0; first_zip_bad = 0;
     tmpl_step = s->page_size > 0 ? s->page_size : 0;
     goto dated_restart;
   }
@@ -6700,12 +6725,24 @@ date_step_back:
    * notice making exactly the confusion it exists to prevent. Such a run is
    * the honest empty rule 1 asks for — rc=0, no records, and the bytes and
    * request count on the run line showing it went and looked. */
-  if (out == 0 && (first_status != 200 || st.unreadable) && !first_nodata) {
+  /* An HTTP-200 error DOCUMENT on page 1 is a refusal too (`first_errdoc`):
+   * ArcGIS answers a bad query 200 {"error":{"code":400,...}}, which parses,
+   * so `unreadable` is not set and the run read rc=0 records=0 with no record
+   * of why. The return code keeps the transport rule (a 4xx-class code is
+   * rc 0, exactly as an HTTP 404 is); what was missing is this record. */
+  if (out == 0 && (first_status != 200 || st.unreadable || first_errdoc) &&
+      !first_nodata) {
     cJSON *p = cJSON_CreateObject();
     cJSON_AddStringToObject(p, "source_id", s->id);
     cJSON_AddStringToObject(p, "query", vars.raw ? vars.raw : "");
     cJSON_AddStringToObject(p, "url", url ? url : "");
     cJSON_AddNumberToObject(p, "http_status", (double)first_status);
+    if (first_errdoc) {
+      /* What the BODY said, kept apart from http_status: the status was 200. */
+      if (st.err_code >= 0)
+        cJSON_AddNumberToObject(p, "body_error_code", (double)st.err_code);
+      cJSON_AddStringToObject(p, "body_error_message", st.err_msg);
+    }
     /* OMITTED WHEN NO PARSE WAS ATTEMPTED, which `!st.unreadable` reported as
      * TRUE. A mode driver only ever sees a 2xx body, so on a 503 the parser
      * was never called — and the record said `body_parsed: true` about bytes
@@ -6766,6 +6803,13 @@ date_step_back:
           "the path says anything: measured on www.finmac.or.jp, two real "
           "paths answered 200 and an impossible one answered 404 with the same "
           "7,249 bytes, byte for byte"
+      : first_errdoc
+        ? "the upstream answered HTTP 200 and the body was an error document, "
+          "not data — its own code and message are body_error_code and "
+          "body_error_message"
+      : first_zip_bad
+        ? "the upstream answered 200 with a ZIP archive whose first file entry "
+          "could not be read (unsupported compression, or malformed)"
       : first_status == 200
         ? "the upstream answered 200 and the body did not parse in this row's "
           "declared mode — a redirect to an HTML notice does this"
@@ -6840,6 +6884,14 @@ date_step_back:
           "(docs/refused-403-sample-2026-11-11.tsv). Read the body's own "
           "wording first, and if no agent clears it, record the row as "
           "unmeasurable from here rather than guessing at a gap"
+      : first_errdoc
+        ? "read body_error_message: the upstream is saying what it refused "
+          "(a query parameter, a quota, a stopped service). Send the row's URL "
+          "by hand and correct what the message names"
+      : first_zip_bad
+        ? "list the archive by hand: the row reads its FIRST file entry, so an "
+          "archive re-packed with another compression method or member order "
+          "needs the row re-pointed"
       : first_status == 200
         ? "re-read the body by hand: the endpoint may have moved, started "
           "redirecting to an HTML page, or changed shape"
@@ -6868,6 +6920,10 @@ date_step_back:
       snprintf(title, sizeof title,
                "%s stored nothing: a bot wall answered HTTP %ld instead of the "
                "data", s->id, first_status);
+    else if (first_errdoc)
+      snprintf(title, sizeof title,
+               "%s stored nothing: HTTP 200 carried an error document (code %ld)",
+               s->id, st.err_code);
     else if (first_status == 200)
       snprintf(title, sizeof title,
                "%s stored nothing: the body did not parse in its declared mode",

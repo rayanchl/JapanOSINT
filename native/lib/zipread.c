@@ -327,16 +327,38 @@ char *zip_first_entry(const char *buf, size_t len, size_t *out_len) {
   if (out_len) *out_len = 0;
   if (!buf || len < 30) return NULL;
   const unsigned char *b = (const unsigned char *)buf;
-  if (rd32(b) != 0x04034b50UL) return NULL;          /* "PK\3\4" */
-
-  unsigned method = rd16(b + 8);
-  unsigned long comp   = rd32(b + 18);
-  unsigned long uncomp = rd32(b + 22);
-  unsigned nlen = rd16(b + 26), elen = rd16(b + 28);
-  size_t doff = 30 + (size_t)nlen + (size_t)elen;
-  if (doff > len) return NULL;
-  size_t avail = len - doff;
-  if (comp == 0 && avail) comp = avail;              /* tolerate 0 (stored) */
+  size_t off = 0;
+  unsigned method;
+  unsigned long comp, uncomp;
+  size_t doff, avail;
+  for (;;) {
+    if (len - off < 30 || rd32(b + off) != 0x04034b50UL) return NULL;   /* "PK\3\4" */
+    unsigned flags = rd16(b + off + 6);
+    method = rd16(b + off + 8);
+    comp   = rd32(b + off + 18);
+    uncomp = rd32(b + off + 22);
+    unsigned nlen = rd16(b + off + 26), elen = rd16(b + off + 28);
+    doff = off + 30 + (size_t)nlen + (size_t)elen;
+    if (doff > len) return NULL;
+    avail = len - doff;
+    /* A DIRECTORY entry (name ends in '/'), or an empty stored member, holds
+     * no data: the first FILE is behind it. A zip made from a folder starts
+     * with one, and "tolerate 0" below used to turn it into the whole rest of
+     * the archive — local headers, deflated bytes and central directory,
+     * returned as the first entry's text. zip_read_member() already refuses
+     * that reading on the central-directory path. Bit 3 (sizes in a trailing
+     * descriptor) is the one case where 0 does not mean empty. */
+    int is_dir = nlen > 0 && b[off + 30 + nlen - 1] == '/';
+    int empty_stored = method == 0 && comp == 0 && uncomp == 0 && !(flags & 8);
+    if ((is_dir || empty_stored) && avail >= 30 &&
+        rd32(b + doff) == 0x04034b50UL) { off = doff; continue; }
+    if (is_dir) return NULL;                         /* directories only: no file */
+    break;
+  }
+  /* 0 is tolerated for a DEFLATED entry only (a streamed archive writes its
+   * sizes after the data, and inflate finds the stream's own end). A stored
+   * entry declaring 0 is empty, never "everything after it". */
+  if (comp == 0 && avail && method != 0) comp = avail;
   if (comp > avail) comp = avail;
   const unsigned char *data = b + doff;
 

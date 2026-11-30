@@ -581,6 +581,30 @@ int geojson_emit_paged(intel_sink *sink, const char *source_id,
     }
     cJSON *features = cJSON_IsArray(doc) ? doc : cJSON_GetObjectItem(doc, "features");
     int got = cJSON_IsArray(features) ? cJSON_GetArraySize(features) : 0;
+    /* HTTP 200 carrying an ArcGIS error document — {"error":{"code":500,
+     * "message":"Could not find service"}} — parses, has no `features`, and
+     * used to end the walk as an honest empty: rc 0, nothing emitted, nothing
+     * said. Page 1 only, and only when there is NO features array and `error`
+     * is an OBJECT, so `"features":[]` and an `"error":null` beside real
+     * features are untouched. -1 hands it to the scheduler's fetch-failure
+     * disclosure, as a failed first fetch above does. */
+    if (pages == 0 && !cJSON_IsArray(features) && cJSON_IsObject(doc)) {
+      cJSON *err = cJSON_GetObjectItem(doc, "error");
+      if (cJSON_IsObject(err)) {
+        cJSON *ec = cJSON_GetObjectItem(err, "code");
+        cJSON *em = cJSON_GetObjectItem(err, "message");
+        char code[32] = "none";
+        if (cJSON_IsNumber(ec)) snprintf(code, sizeof code, "%ld", (long)ec->valuedouble);
+        else if (cJSON_IsString(ec) && ec->valuestring) snprintf(code, sizeof code, "%.30s", ec->valuestring);
+        fprintf(stderr, "[%s] HTTP 200 carrying an error document, not features: "
+                        "code=%s %.200s — a failed fetch, not an empty layer\n",
+                source_id, code,
+                cJSON_IsString(em) && em->valuestring ? em->valuestring : "(no message)");
+        cJSON_Delete(doc);
+        free(page_url);
+        return -1;
+      }
+    }
     if (available < 0) available = jo_declared_total(doc, got, NULL, 0);
 
     unsigned long long fp = gj_page_fp(features);

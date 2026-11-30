@@ -2217,13 +2217,17 @@ int main(void) {
   fx_reset();
   fx_add("/ed?q=", 200, "{\"error\":{\"code\":429,\"message\":\"quota exceeded\"}}");
   rc = run_source("T_ERRDOC", "x");
-  ok(g_ncap == 0, "an HTTP-200 error document stores nothing");
+  /* (Until 2026-11-30 these four asserted g_ncap == 0: no finding AND no
+   * disclosure, which is the silent empty test 63 is about. The one record
+   * now captured is the collector-fetch-failure.) */
+  ok(cap_count("t-errdoc", NULL) == 0 && g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1,
+     "an HTTP-200 error document stores no finding, and one fetch-failure record");
   ok(rc == 0, "a 4xx/429-class error code is an honest empty, like an HTTP 404");
 
   fx_reset();
   fx_add("/ed?q=", 200, "{\"error\":{\"code\":500,\"message\":\"boom\"}}");
   rc = run_source("T_ERRDOC", "x");
-  ok(rc == -1 && g_ncap == 0, "a 5xx-class error document errors like an HTTP 500");
+  ok(rc == -1 && g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1, "a 5xx-class error document errors like an HTTP 500");
 
   /* No code at all: unclassifiable, so it is reported as an error rather than
    * as a successful empty run — "found nothing" and "was never checked" must
@@ -2231,7 +2235,7 @@ int main(void) {
   fx_reset();
   fx_add("/ed?q=", 200, "{\"error\":\"rate limited\"}");
   rc = run_source("T_ERRDOC", "x");
-  ok(rc == -1 && g_ncap == 0, "an error document with no code is an errored run, not an empty one");
+  ok(rc == -1 && g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1, "an error document with no code is an errored run, not an empty one");
 
   /* The same envelope reaching a row that declares NO array_path — the
    * root-record fallback is exactly the path that fabricated the record.
@@ -2246,7 +2250,7 @@ int main(void) {
     "{\"error\":{\"code\":400,\"message\":\"Cannot perform query. Invalid query "
     "parameters.\",\"details\":[\"'Invalid field: BOGUS_FIELD' parameter is invalid\"]}}");
   rc = run_source("T_AUTO", "x");
-  ok(g_ncap == 0, "the root-record fallback no longer files an error envelope as a finding");
+  ok(g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1, "the root-record fallback no longer files an error envelope as a finding");
 
   /* A declared array_path that does not resolve: the response is not the shape
    * the row expects, and guessing at it is what produced the garbage record. */
@@ -5999,6 +6003,113 @@ int main(void) {
   ok(rc == 0 && cap_count("t-bigid", NULL) == 4 &&
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
+
+
+  /* ── 63. AN HTTP-200 ERROR DOCUMENT IS A REFUSAL, AND IT WAS A SILENT ONE.
+   *
+   * Test 13 made the engine store nothing for {"error":{"code":400,...}}
+   * served with HTTP 200 — and nothing is all it did: the body PARSES, so
+   * `unreadable` was not set, the status was 200, and the fetch-failure
+   * record's condition was false. rc=0 records=0 and no notice: byte for byte
+   * a source that ran and found nothing. The record names the document's own
+   * code and message as what the BODY said, apart from the HTTP status. */
+  fx_reset();
+  fx_add("/ed?q=", 200,
+         "{\"error\":{\"code\":400,\"message\":\"Invalid query parameters\"}}");
+  rc = run_source("T_ERRDOC", "x");
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("t-errdoc", NULL) == 0 &&
+       cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "\"http_status\":200") != NULL &&
+       strstr(nt->props, "\"body_error_code\":400") != NULL &&
+       strstr(nt->props, "\"body_error_message\":\"Invalid query parameters\"") != NULL,
+       "63: an HTTP-200 error document on page 1 files one fetch-failure record "
+       "naming the body's own code and message beside http_status 200"); }
+  /* 63b. The control: a served, parsed, EMPTY result stays silent. */
+  fx_reset();
+  fx_add("/ed?q=", 200, "{\"results\":[]}");
+  rc = run_source("T_ERRDOC", "x");
+  ok(rc == 0 && g_ncap == 0,
+     "63b: an honest empty result array still files nothing at all");
+  /* 63c. And a run that got records is untouched by an `error` member. */
+  fx_reset();
+  fx_add("/ed?q=", 200,
+         "{\"error\":{\"code\":400,\"message\":\"partial\"},"
+         "\"results\":[{\"name\":\"Widget\",\"id\":\"1\"}]}");
+  rc = run_source("T_ERRDOC", "x");
+  ok(rc == 0 && cap_count("t-errdoc", NULL) == 1 &&
+     cap_count("collector-fetch-failure", NULL) == 0,
+     "63c: an envelope carrying records AND an error member keeps its records "
+     "and files no fetch-failure");
+
+  /* ── 64. A WINDOW THAT WAS NOT SERVED DOES NOT ADVANCE, WHATEVER ITS STATUS.
+   *
+   * 41b-iv pins this for an HTTP 500. `served` keyed on first_status == 200,
+   * which is what the status is after ANY HTTP-200 parse attempt — so a wall
+   * page or an error document served as 200 advanced the window, and a window
+   * walk never goes back: those dates' records were never requested again. */
+  fx_reset();
+  fx_add("/wz?from=", 200,
+         "<html><head><title>Rate limit reached</title></head>"
+         "<body>Too many requests</body></html>");
+  rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
+  ok(g_res_set && strcmp(g_res_out, "w=2020-03-04") == 0,
+     "64: a window answered 200 with an unreadable page is re-read, not skipped");
+  fx_reset();
+  fx_add("/wz?from=", 200,
+         "{\"error\":{\"code\":400,\"message\":\"Invalid query parameters\"}}");
+  rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
+  ok(g_res_set && strcmp(g_res_out, "w=2020-03-04") == 0,
+     "64b: a window answered 200 with an error document is re-read, not skipped");
+  /* 64c. The control is 41b-ii's, repeated beside these: an empty window that
+   *      WAS served still advances, or the cycle stalls on a quiet week. */
+  fx_reset();
+  fx_add("/wz?from=", 200, "{\"items\":[]}");
+  rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
+  ok(rc == 0 && g_res_set && strcmp(g_res_out, "w=2020-03-11") == 0,
+     "64c: a served empty window still advances");
+
+  /* ── 65. THE FIRST ENTRY OF A ZIP MADE FROM A FOLDER IS THE FOLDER.
+   *
+   * zip_first_entry() read a stored entry declaring 0 bytes as "the rest of
+   * the archive", so a leading directory entry came back as the following
+   * local headers, data and central directory, handed to the CSV parser as
+   * the file. zip_read_member() had the fix on the central-directory path. */
+  {
+    static const char csv[] = "id,name\n1,alpha\n2,gamma\n";
+    const char *nm[2] = { "data/", "data/a.csv" };
+    const char *dt[2] = { "", csv };
+    size_t ln[2] = { 0, sizeof csv - 1 };
+    size_t zl = 0;
+    char *z = mk_zip(nm, dt, ln, 2, &zl);
+    fx_reset();
+    fx_add_bin("/z.zip", 200, z, zl);
+    rc = run_source("T_ZIPCSV", "");
+    const cap *r = NULL;
+    ok(rc == 0 && cap_count("t-zip", &r) == 2 && r && !strcmp(r->title, "alpha"),
+       "65: a ZIP whose first entry is a directory reads the first FILE (2 records)");
+    free(z);
+
+    /* 65b. A first entry that cannot be opened (a compression method this
+     *      reader does not have) is a FAILED FETCH. The raw PK bytes used to
+     *      go to the mode driver as text: rc=0, no records, no notice. */
+    const char *n1[1] = { "a.csv" };
+    const char *d1[1] = { csv };
+    size_t l1[1] = { sizeof csv - 1 };
+    z = mk_zip(n1, d1, l1, 1, &zl);
+    z[8] = 99;                                  /* method: not stored, not deflate */
+    fx_reset();
+    fx_add_bin("/z.zip", 200, z, zl);
+    rc = run_source("T_ZIPCSV", "");
+    const cap *nt = NULL;
+    ok(cap_count("t-zip", NULL) == 0 && g_ncap == 1 &&
+       cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "\"body_parsed\":false") != NULL &&
+       strstr(nt->props, "ZIP archive whose first file entry") != NULL,
+       "65b: a ZIP whose first entry will not open files one fetch-failure "
+       "record instead of parsing archive bytes");
+    free(z);
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
