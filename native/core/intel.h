@@ -25,7 +25,6 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
 int intel_sink_rebind(const intel_sink *base, const char *source_id,
                       intel_sink *out);
 
-<<<<<<< HEAD
 /* BATCHED WRITES (core/intel.c, the block above emit()). A sink made here
  * groups its records into one transaction per JO_SINK_BATCH records (200) or
  * JO_SINK_BATCH_MS (500) of the oldest record's age, whichever comes first; the
@@ -49,14 +48,12 @@ long intel_sink_failed(const intel_sink *k);
  * later emit came). A caller that counts emit() failures adds this after
  * reading intel_sink_stored(), which is what flushes. -1 for a foreign sink. */
 long intel_sink_failed_pending(const intel_sink *k);
-=======
 /* intel_sink_rebind(), but the rows are written under `tenant_id` instead of
  * the base sink's tenant. For a pivot run with a WORKSPACE's own key
  * (core/osint_dispatch.c): its records are that workspace's, not the shared
  * corpus's (the owner's decision of 2026-11-14). Same return contract. */
 int intel_sink_rebind_tenant(const intel_sink *base, const char *source_id,
                              const char *tenant_id, intel_sink *out);
->>>>>>> origin/main
 
 /* Releases the state intel_sink_make() allocated. There was no such call
  * until the scheduler became a worker pool: every make() heap-allocates a

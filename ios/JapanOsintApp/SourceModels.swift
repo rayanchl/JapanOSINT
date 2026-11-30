@@ -43,7 +43,6 @@ struct SourceFacets: Decodable, Hashable {
     let healths: SourceFacetSet?
 }
 
-<<<<<<< HEAD
 /// `meta.credential` of a `?key=<NAME>` search: how many sources need that
 /// credential, whatever the page shows (same figure as `page.total`).
 struct SourceCredentialMeta: Decodable, Hashable {
@@ -56,10 +55,6 @@ struct SourceCredentialMeta: Decodable, Hashable {
 struct SourceSearchMeta: Decodable, Hashable {
     let facets: SourceFacets?
     let credential: SourceCredentialMeta?
-=======
-struct SourceSearchMeta: Decodable, Hashable {
-    let facets: SourceFacets?
->>>>>>> origin/main
     let registry_total: Int?
     let snapshot_at: String?
 }
@@ -264,11 +259,8 @@ struct SourceDetailRegistry: Decodable, Hashable {
     let type: String?
     let engine: String?
     let kind: String?
-<<<<<<< HEAD
     /// The DECLARED source kind: feed | pivot | pod | probe (source.h).
     let sourceKind: String?
-=======
->>>>>>> origin/main
     let interval: Double?
     let url: String?
     let host: String?
@@ -457,19 +449,13 @@ struct CadencePolicy: Decodable, Hashable {
     let global_interval_sec: Int?
     let min_interval_sec: Int?
     let max_interval_sec: Int?
-<<<<<<< HEAD
     let realtime_max_sec: Int?
-=======
->>>>>>> origin/main
     let mode: String?
 }
 
 struct CadenceEstimate: Decodable, Hashable {
     let scheduled_rows: Int?
-<<<<<<< HEAD
     let realtime_exempt_rows: Int?
-=======
->>>>>>> origin/main
     let runs_per_day_declared: Int?
     let runs_per_day_effective: Int?
     let fastest_effective_sec: Int?
@@ -487,7 +473,6 @@ struct CadenceEnvelope: Decodable {
 // ── Formatting helpers shared by the source screens ────────────────────────
 
 enum SourceFormat {
-<<<<<<< HEAD
     /// The scheduler's cadence policy for a row (`schedule.policy`). "realtime"
     /// is a row declared at or below `sched.realtime_max_sec`: a global
     /// interval does not apply to it.
@@ -501,8 +486,6 @@ enum SourceFormat {
         }
     }
 
-=======
->>>>>>> origin/main
     /// "every 6 h" / "every 90 s" / "on demand".
     static func interval(_ seconds: Double?) -> String {
         guard let s = seconds, s > 0 else { return "on demand" }

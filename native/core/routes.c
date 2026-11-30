@@ -48,6 +48,7 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/search/suggest",      RG_AUTH,   RR_WORKER, 0, "search-suggest"),
   R(RM_ANY,  "/api/search/runs",         RG_TENANT, RR_LOOP,   0, "search-runs"),
   R(RM_ANY,  "/api/search/results/:id",  RG_TENANT, RR_LOOP,   0, "search-result"),
+  R(RM_ANY,  "/api/reports/template",    RG_TENANT, RR_LOOP,   0, "reports-template"),   /* main, merged 2026-11-30: members read; owner/admin is checked inside the PUT */
 
   /* ---- sources / collectors (registry pages) -------------------------- */
   /* GET reads the policy; PUT/POST sets it for the whole deployment. */
@@ -67,8 +68,8 @@ static const route_row ROUTES[] = {
      "source-settings-put", "{\"error\":\"operator_required\"}"),
   R(RM_GET,  "/api/sources/:id/settings", RG_AUTH,     RR_LOOP, RF_STRICT,
      "source-settings-get"),
-  R(RM_ANY,  "/api/sources",             RG_AUTH,   RR_LOOP,   0, "sources-list"),
-  R(RM_ANY,  "/api/layers",              RG_AUTH,   RR_LOOP,   0, "layers"),
+  R(RM_ANY,  "/api/sources",             RG_AUTH,   RR_WORKER, 0, "sources-list"),
+  R(RM_ANY,  "/api/layers",              RG_AUTH,   RR_WORKER, 0, "layers"),
   R(RM_ANY,  "/api/status",              RG_AUTH,   RR_WORKER, 0, "status"),
   R(RM_GET,  "/api/metrics",             RG_OPERATOR, RR_LOOP, RF_STRICT, "metrics"),
   R(RM_ANY,  "/api/intel/sources",       RG_AUTH,   RR_WORKER, 0, "intel-sources"),
@@ -109,6 +110,12 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/admin/ffmpeg/capabilities",    RG_OPERATOR, RR_LOOP,   0, "admin-ffmpeg-capabilities"),
   R(RM_ANY,  "/api/admin/thresholds",             RG_OPERATOR, RR_LOOP,   0, "admin-thresholds"),
   R(RM_ANY,  "/api/admin/thresholds/:key",        RG_OPERATOR, RR_LOOP,   0, "admin-threshold"),
+  /* main's handlers (merged 2026-11-30); the gate is declared here, as for every route */
+  R(RM_ANY,  "/api/admin/collector-ttls",         RG_OPERATOR, RR_LOOP,   0, "admin-collector-ttls"),
+  R(RM_ANY,  "/api/admin/collector-ttls/:key",    RG_OPERATOR, RR_LOOP,   0, "admin-collector-ttl"),
+  R(RM_ANY,  "/api/admin/station-merges",         RG_OPERATOR, RR_LOOP,   0, "admin-station-merges"),
+  R(RM_ANY,  "/api/admin/station-merges/:id/approve", RG_OPERATOR, RR_LOOP, 0, "admin-station-merge-approve"),
+  R(RM_ANY,  "/api/admin/station-merges/:id/reject",  RG_OPERATOR, RR_LOOP, 0, "admin-station-merge-reject"),
   R(RM_ANY,  "/api/admin/restart",                RG_OPERATOR, RR_LOOP,   0, "admin-restart"),
   R(RM_ANY,  "/api/admin/maintenance",            RG_OPERATOR, RR_LOOP,   0, "admin-maintenance"),
   R(RM_ANY,  "/api/admin/maintenance/lists/:name", RG_OPERATOR, RR_LOOP,  0, "admin-maintenance-list"),
