@@ -43,27 +43,6 @@ static void aw_join_add(aw_join *j, const char *s) {
   j->n++;
 }
 
-/* Author-list joiner with NO cap (LIB-20). The arXiv, PubMed and OpenLibrary
- * emitters kept the first 20 authors in a 1,024-byte buffer and dropped the
- * rest in silence (rule 2); a consortium paper lists hundreds. The list grows
- * to what the upstream sent, and `authors_total` in the record states how many
- * there were. */
-typedef struct { char *p; size_t len, cap; int n; } aw_join;
-static void aw_join_add(aw_join *j, const char *s) {
-  if (!s || !*s) return;
-  size_t need = j->len + strlen(s) + 3;
-  if (need > j->cap) {
-    size_t nc = need * 2 + 256;
-    char *t = (char *)realloc(j->p, nc);
-    if (!t) return;
-    j->p = t; j->cap = nc;
-  }
-  if (j->n) { memcpy(j->p + j->len, ", ", 2); j->len += 2; }
-  memcpy(j->p + j->len, s, strlen(s) + 1);
-  j->len += strlen(s);
-  j->n++;
-}
-
 /* ---- Crossref ----------------------------------------------------------- */
 /* Crossref work title/author arrays are arrays-of-strings / arrays-of-objects. */
 static char *aw_crossref_first_str(const cJSON *arr) {
