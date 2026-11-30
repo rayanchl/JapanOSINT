@@ -176,7 +176,7 @@ export function AuditTab() {
         {verify.error && <ErrorNotice error={verify.error} title="Verification could not run" />}
         {v && (
           <KV className="mt-2" pairs={[
-            ['result', <Pill tone={v.ok ? 'success' : 'danger'}>{v.ok ? 'chain intact' : 'chain BROKEN'}</Pill>],
+            ['result', <Pill key="v" tone={v.ok ? 'success' : 'danger'}>{v.ok ? 'chain intact' : 'chain BROKEN'}</Pill>],
             ['rows verified', v.count],
             v.brokenAt != null && ['broken at chain_seq', v.brokenAt],
             v.reason && ['reason', v.reason],

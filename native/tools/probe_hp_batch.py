@@ -72,83 +72,6 @@ DEFAULT_UA = jo_http.DEFAULT_UA
 HOST_AGENTS = jo_http.HOST_AGENTS
 import hpjson                      # noqa: E402  (THE engine JSON path model)
 
-<<<<<<< HEAD
-    This prober's whole promise is that a row is never verified under different
-    request conditions than the ones its collector will actually use — and it
-    was breaking that promise on the single most consequential header. It sent
-    `Mozilla/5.0 (compatible; JapanOSINT-research/1.0; …)` while every hp row at
-    runtime sends JO_USER_AGENT, so 1,623 of batch 19's 1,810 rows (the ones not
-    declaring a header of their own) were proven against a string they will
-    never send. Measured, the difference decides the response rarely — 13 of 14
-    HTTP-error rows answered identically to both — but "rarely" is not "never",
-    and IXF_TORIX answers 200 to one and 403 to the other.
-
-    Parsed from the header rather than copied, so the two cannot drift apart
-    again. A row that genuinely needs a different UA declares header1, which the
-    engine then honours — that is the supported way to ask for one.
-    """
-    path = os.path.join(NATIVE, "core", "httpclient.h")
-    try:
-        src = open(path, encoding="utf-8").read()
-    except OSError:
-        return None
-    m = re.search(r"#define\s+JO_USER_AGENT\s*((?:\\\s*\n|.)*)", src)
-    if not m:
-        return None
-    parts = re.findall(r'"([^"]*)"', m.group(1))
-    return "".join(parts) or None
-
-
-DEFAULT_UA = _engine_user_agent() or \
-    "JapanOSINT/1.0 (+https://github.com/RCorp/OSINTsaas; feed collector; contact via repo issues)"
-
-
-def _sec_contact_ua(template):
-    """-> the SEC User-Agent, or None when no valid contact is configured."""
-    full = os.environ.get("SEC_CONTACT_UA", "").strip()
-    val = full or os.environ.get("SEC_CONTACT", "").strip()
-    if not val or len(val) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in val):
-        return None
-    if not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z0-9-]+", val):
-        return None
-    if not full and not re.search(r"[ \t()/]", val):
-        return template.replace("%CONTACT%", val)
-    return val
-
-
-def _host_agents():
-    """core/host_agents.def — the engine's per-host User-Agent table — as
-    {host: (agent, extra_headers)}, parsed from the same file the C includes so
-    the probe sends what the engine sends. A listed host's agent replaces any
-    User-Agent the row declares, exactly as http_request() does."""
-    try:
-        src = open(os.path.join(NATIVE, "core", "host_agents.def"), encoding="utf-8").read()
-        cli = open(os.path.join(NATIVE, "core", "httpclient.c"), encoding="utf-8").read()
-    except OSError:
-        return {}
-    src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
-    kinds = dict(re.findall(r'HOST_AGENT_KIND\(\s*(\w+)\s*,\s*"([^"]*)"\s*\)', src))
-    m = re.search(r"BROWSER_EXTRA_HEADERS\[\]\s*=\s*\{(.*?)NULL", cli, re.S)
-    extra = {}
-    for h in re.findall(r'"([^"]+)"', m.group(1) if m else ""):
-        k, _, v = h.partition(":")
-        extra[k.strip()] = v.strip()
-    # HA_SEC's agent is built from the deployment's contact, a credential
-    # (SEC_CONTACT; $SEC_CONTACT_UA replaces the whole string), exactly as
-    # host_agent_ua()/http_contact_ua() in httpclient.c resolve it. Unset or
-    # invalid -> None: the engine sends NO request to these hosts, and neither
-    # does the probe (fetch() raises "needs SEC_CONTACT").
-    if "HA_SEC" in kinds:
-        kinds["HA_SEC"] = _sec_contact_ua(kinds["HA_SEC"])
-    out = {}
-    for host, kind in re.findall(r'HOST_AGENT\(\s*"([^"]+)"\s*,\s*(\w+)\s*\)', src):
-        out[host.lower()] = (kinds[kind], extra if kind == "HA_BROWSER" else {})
-    return out
-
-
-HOST_AGENTS = _host_agents()
-=======
->>>>>>> origin/main
 
 # verify_feeds caps a body at 8 MB on the reasoning that "a feed that big is not
 # a feed". That was true of the RSS-shaped sources it was written for, but this
@@ -366,67 +289,6 @@ def fetch(url, extra, timeout=None, body=None, mode=None):
     table, and the row's timeout and POST body. Paced per host. Raises
     urllib.error.HTTPError on >= 400 like urlopen.
 
-<<<<<<< HEAD
-
-def _throttled(host, status, retry_after):
-    """A 429 (or any Retry-After) is the host saying the gap is too small."""
-    if not host:
-        return
-    try:
-        ra = float(retry_after) if retry_after else 0.0
-    except ValueError:
-        ra = 0.0
-    with _host_lock:
-        g = _host_gap.get(host, HOST_GAP_MS / 1000.0)
-        g = max(g * 2, ra, 1.0)
-        _host_gap[host] = min(g, 60.0)
-        import time
-        _host_next[host] = time.monotonic() + _host_gap[host]
-    sys.stderr.write("  [pace] %s answered %s; gap now %.1fs\n" % (host, status, _host_gap[host]))
-
-
-def fetch(url, extra, timeout=None, body=None):
-    """Same shape as verify_feeds.fetch, plus this row's declared headers and
-    timeout, and its POST body when it declares one. Paced per host."""
-    host = _pace(url)
-    headers = {
-        "User-Agent": DEFAULT_UA,
-        "Accept": "*/*",
-        "Accept-Encoding": "gzip",
-    }
-    headers.update(extra)
-    ha = HOST_AGENTS.get((urllib.parse.urlsplit(url).hostname or "").lower())
-    if ha:
-        for k in [k for k in headers if k.lower() == "user-agent"]:
-            del headers[k]
-        if ha[0] is None:
-            raise RuntimeError("needs SEC_CONTACT: no request is sent to SEC "
-                               "without a configured contact address")
-        headers["User-Agent"] = ha[0]
-        headers.update(ha[1])
-    data = body.encode("utf-8") if body is not None else None
-    req = urllib.request.Request(VF.encode_url(url), headers=headers, data=data,
-                                 method="POST" if data is not None else "GET")
-    # Main's 429/Retry-After handling and this branch's shared TLS context are
-    # both needed here: the default context refuses handshakes the engine
-    # completes, and THIS is the gate that decides whether a row ships.
-    try:
-        resp_cm = urllib.request.urlopen(req, timeout=timeout or VF.TIMEOUT,
-                                         context=jo_tls.context())
-    except urllib.error.HTTPError as e:
-        if e.code == 429 or e.headers.get("Retry-After"):
-            _throttled(host, e.code, e.headers.get("Retry-After"))
-        raise
-    with resp_cm as resp:
-        raw = resp.read(MAXBYTES + 1)
-        if resp.headers.get("Content-Encoding") == "gzip":
-            import gzip
-            try:
-                raw = gzip.decompress(raw)
-            except Exception:
-                pass
-        return resp.status, resp.headers.get("Content-Type", ""), raw
-=======
     Main's 429/Retry-After handling and the shared TLS context are both
     needed: the default context refuses handshakes the engine completes, and
     THIS is the gate that decides whether a row ships."""
@@ -434,7 +296,6 @@ def fetch(url, extra, timeout=None, body=None):
     st, ct, raw, _h = jo_http.request(url, extra, timeout or VF.TIMEOUT, body,
                                       MAXBYTES, mode=mode)
     return st, ct, raw
->>>>>>> origin/main
 
 
 def count_xml(text):

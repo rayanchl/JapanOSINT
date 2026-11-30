@@ -20,12 +20,9 @@
 #include <errno.h>
 #include <time.h>
 #include <pthread.h>
-<<<<<<< HEAD
 #include "lib/joenv.h"
-=======
 #include <netdb.h>
 #include <sys/socket.h>
->>>>>>> origin/main
 
 typedef struct { char *host; int requests; int ok; } host_log;
 
@@ -284,15 +281,6 @@ static int is_egress_proxy(const char *ip, int port) {
 
 static int on_prereq(void *ud, char *conn_primary_ip, char *conn_local_ip,
                      int conn_primary_port, int conn_local_port) {
-<<<<<<< HEAD
-  (void)conn_local_ip; (void)conn_primary_port; (void)conn_local_port;
-  /* The FLOOR as configured, not a hardcoded 0: with JO_HTTP_BLOCK_PRIVATE=1
-   * the operator asked for RFC1918/loopback to be refused, and a hostname is
-   * only ever caught here (url_check() sees a name, not an address).
-   * A non-NULL `ud` is http_request_strict(): the strict ruleset whatever the
-   * floor is set to, so a name that rebinds to loopback/RFC1918 after the
-   * caller's own check is refused here. */
-=======
   (void)conn_local_ip; (void)conn_local_port;
   /* The FLOOR as configured, not a hardcoded 0: strict by default since
    * 2026-11-12 (RFC1918/loopback refused unless JO_HTTP_BLOCK_PRIVATE=0 or the
@@ -303,7 +291,6 @@ static int on_prereq(void *ud, char *conn_primary_ip, char *conn_local_ip,
    * floor is set to, so a name that rebinds to loopback/RFC1918 after the
    * caller's own check is refused here. */
   if (is_egress_proxy(conn_primary_ip, conn_primary_port)) return CURL_PREREQFUNC_OK;
->>>>>>> origin/main
   int bad = ud ? hostgate_addr_check(conn_primary_ip, 1)
                : hostgate_addr_check_floor(conn_primary_ip);
   if (bad != HG_URL_OK) {
@@ -712,8 +699,6 @@ int http_last_tls_cause(void) { return g_last_tls; }
  * of them and print it in its own fetch-failure notice. The scheduler clears
  * them at the start of every run. */
 void http_reset_last_error(void) { g_last_te = HTTP_TE_NONE; g_last_tls = HTTP_TLS_NONE; }
-<<<<<<< HEAD
-=======
 
 const char *http_tls_cause_name(int cause) {
   switch (cause) {
@@ -729,7 +714,6 @@ const char *http_tls_cause_name(int cause) {
     default:                         return "other";
   }
 }
->>>>>>> origin/main
 
 const char *http_tls_cause_label(int cause) {
   switch (cause) {
@@ -1068,8 +1052,6 @@ static int do_once(http_client *c, const char *method, const char *url,
   int gated = hostgate_acquire(url, timeout_ms > 0 ? timeout_ms : 30000);
   /* A cancelled run makes no request: the gate returned without a slot. */
   CURLcode rc = hostgate_cancelled() ? CURLE_ABORTED_BY_CALLBACK : curl_easy_perform(e);
-<<<<<<< HEAD
-=======
   /* A server that sends a header HTTP/2 forbids — measured 2026-11-12 on a
    * French commune's feed (JO47_FR_8CAA…): nghttp2 rejects an `upgrade: h2,h2c`
    * response header on stream 1, intermittently (0 of 10 paced reads from
@@ -1088,7 +1070,6 @@ static int do_once(http_client *c, const char *method, const char *url,
     curl_easy_setopt(e, CURLOPT_HTTP_VERSION, (long)CURL_HTTP_VERSION_1_1);
     rc = curl_easy_perform(e);
   }
->>>>>>> origin/main
   if (gated) hostgate_release(url);
   long code = 0;
   curl_easy_getinfo(e, CURLINFO_RESPONSE_CODE, &code);
@@ -1377,17 +1358,6 @@ int http_request_max(http_client *c, const char *method, const char *url,
   return rc;
 }
 
-<<<<<<< HEAD
-/* Standing per-thread ceiling for every request until it is set back — the
- * scheduler wraps one source's whole run in it, so the operator's per-source
- * `http_body_ceiling_bytes` reaches the hpengine and VJSON rows that never
- * read ctx->body_ceiling. Same variable, same clamp by an explicit
- * $JO_HTTP_MAX_BODY as http_request_max(). Returns the previous value. */
-size_t http_body_ceiling_set(size_t max_body) {
-  size_t prev = g_body_ceiling_once;
-  g_body_ceiling_once = max_body;
-  return prev;
-=======
 /* http_request() to an OPERATOR-CONFIGURED SERVICE ENDPOINT — the
  * LLM/embedding/vision server, the identity provider. Since 2026-11-12 the
  * floor refuses loopback and private ranges by default (core/hostgate.c,
@@ -1406,7 +1376,6 @@ int http_request_service(http_client *c, const char *method, const char *url,
                         timeout_ms, retries, out);
   hostgate_service_scope(prev);
   return rc;
->>>>>>> origin/main
 }
 
 /* http_request() under the strict ruleset for this one call. See
@@ -1425,10 +1394,6 @@ int http_request_strict(http_client *c, const char *method, const char *url,
   g_strict_follow = prev_f;
   return rc;
 }
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/main
 void http_response_free(http_response *r) {
   if (r && r->body) { free(r->body); r->body = NULL; r->body_len = 0; r->status = 0; }
 }

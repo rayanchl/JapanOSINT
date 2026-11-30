@@ -122,7 +122,6 @@ cJSON *pw_fetch_json(const source_ctx *c, const char *url, void *ud) {
 
 /* ── (c) fingerprints: did the upstream move? ────────────────────────────── */
 
-<<<<<<< HEAD
 unsigned long long pw_fnv_str(unsigned long long h, const char *s) {
   for (const unsigned char *p = (const unsigned char *)s; p && *p; p++)
     h = (h ^ *p) * 1099511628211ULL;
@@ -239,275 +238,6 @@ int pw_fps_has(const unsigned long long *fps, int n, const cJSON *rec) {
     else                 hi = mid - 1;
   }
   return 0;
-=======
-/* Dotted lookup that tolerates a missing level, with the literal-key fallback
- * for a key that itself contains a dot (`@odata.nextLink`, `odata.count`):
- * tried only AFTER the split fails, so a path that resolves by splitting
- * resolves to the same node. lib/jsonlist.c's dotted() is the original; this
- * is the copy the shared readers below use, CASE-INSENSITIVE as that one is
- * (cJSON_GetObjectItem), because the VJSON fleet — the larger population —
- * has always been read that way. */
-static const cJSON *pw_dotted(const cJSON *doc, const char *path) {
-  if (!doc || !path || !*path) return NULL;
-  char buf[128];
-  snprintf(buf, sizeof buf, "%s", path);
-  const cJSON *cur = doc;
-  char *save = NULL;
-  for (char *tok = strtok_r(buf, ".", &save); tok && cur;
-       tok = strtok_r(NULL, ".", &save))
-    cur = cJSON_GetObjectItem(cur, tok);
-  if (!cur && strchr(path, '.')) cur = cJSON_GetObjectItem(doc, path);
-  return cur;
-}
-
-/* See pagewalk.h. Moved here from lib/jsonlist.c's resolve_link (2026-11-07)
- * so the three walkers resolve a link the same way. */
-char *jo_resolve_link(const char *base, const char *href) {
-  if (!href || !href[0]) return NULL;
-  size_t hl = strlen(href);
-  if (hl > 4000) return NULL;            /* not a URL anyone meant */
-  if (!strncasecmp(href, "http://", 7) || !strncasecmp(href, "https://", 8))
-    return strdup(href);
-  if (!base || (strncasecmp(base, "http://", 7) && strncasecmp(base, "https://", 8)))
-    return NULL;
-  size_t cap = strlen(base) + hl + 2;
-  char *out = malloc(cap);
-  if (!out) return NULL;
-  if (href[0] == '?') {                       /* same path, new query */
-    const char *q = strchr(base, '?');
-    const char *f = strchr(base, '#');
-    if (!q || (f && f < q)) q = f;
-    size_t head = q ? (size_t)(q - base) : strlen(base);
-    memcpy(out, base, head);
-    snprintf(out + head, cap - head, "%s", href);
-    return out;
-  }
-  if (href[0] == '/' && href[1] != '/') {     /* same origin, new path */
-    const char *p = strstr(base, "://");
-    const char *e = p ? p + 3 : base;
-    while (*e && *e != '/' && *e != '?' && *e != '#') e++;
-    size_t head = (size_t)(e - base);
-    memcpy(out, base, head);
-    snprintf(out + head, cap - head, "%s", href);
-    return out;
-  }
-  free(out);
-  return NULL;
-}
-
-/* THE ONE NEXT-LINK READER (2026-11-07). There were three, and an audit that
- * read every copy found each blind where another could see:
- *
- *   lib/pagewalk.c   pw_next_link   absolute links only — so `nextRecordsUrl`
- *                                   (Salesforce, ALWAYS a path: "/services/…")
- *                                   sat in its list matching nothing, and a
- *                                   relative `next` stopped the walk; lacked
- *                                   `links.next_url`, `nextUrl`,
- *                                   `pagination.next_page` and friends
- *   lib/jsonlist.c   next_link      lacked `nextLink`, `next_page_url`,
- *                                   `nextRecordsUrl`, `{links,paging,
- *                                   pagination}.nextLink`
- *   lib/geojson.c    gj_next_link   only `links[rel=next]`, and handed a
- *                                   relative href to the fetch UNRESOLVED
- *
- * So the union, resolved one way. Relative resolution is limited to the two
- * spellings RFC 3986 makes unambiguous and that actually occur — "?query"
- * (bio.tools answers `"next": "?page=2&format=json"`) and "/absolute-path" —
- * which take nothing from the API but the origin and path we already asked.
- * Anything else (a bare cursor token, another scheme, "//host") is not a URL
- * and is refused rather than glued onto the base and hoped for. A link that is
- * present but null/false/empty means "last page" in every dialect here.
- * Ordered most- to least-specific; the ARRAY form is selected by rel, never by
- * position, because a server is free to put "self" first. */
-char *jo_next_link(const cJSON *doc, const char *base) {
-  if (!cJSON_IsObject(doc)) return NULL;
-  static const char *const KEYS[] = {
-    "links.next", "next", "next_url", "nextUrl", "nextPageUrl",
-    "meta.next", "paging.next", "@odata.nextLink", "next_page",
-    "meta.pagination.next", "pagination.next", "pagination.next_page",
-    "meta.pagination.next_page", "links.next_url",
-    /* OCHA FTS (api.hpc.tools) puts it at meta.nextLink: ocha-fts-flow-2026
-     * stopped after its first 200 of 20,161 flows (measured 2026-09-15). */
-    "meta.nextLink",
-    /* pagewalk's spellings jsonlist lacked. */
-    "nextLink", "next_page_url", "nextRecordsUrl",
-    "links.nextLink", "paging.nextLink", "pagination.nextLink",
-    /* USAspending's envelope (2026-11-08). */
-    "page_metadata.next", NULL };
-  for (int i = 0; KEYS[i]; i++) {
-    const cJSON *v = pw_dotted(doc, KEYS[i]);
-    if (cJSON_IsString(v) && v->valuestring && v->valuestring[0]) {
-      char *u = jo_resolve_link(base, v->valuestring);
-      if (u) return u;
-    }
-    /* CKAN and some JSON:API servers nest it as {next: {href: "..."}}. */
-    if (cJSON_IsObject(v)) {
-      const cJSON *h = cJSON_GetObjectItem(v, "href");
-      if (cJSON_IsString(h) && h->valuestring) {
-        char *u = jo_resolve_link(base, h->valuestring);
-        if (u) return u;
-      }
-    }
-  }
-  /* The ARRAY form: {"links":[{"rel":"self",…},{"rel":"next","href":…}]}, which
-   * Oracle ORDS, HAL and OGC API servers publish. br-tcu-inabilitados (ORDS)
-   * stopped at its first 25 records of 766 without it (measured 2026-09-14). */
-  const cJSON *arr = cJSON_GetObjectItem(doc, "links");
-  if (cJSON_IsArray(arr)) {
-    const cJSON *l;
-    cJSON_ArrayForEach(l, arr) {
-      const cJSON *rel  = cJSON_GetObjectItem(l, "rel");
-      const cJSON *href = cJSON_GetObjectItem(l, "href");
-      if (cJSON_IsString(rel) && rel->valuestring &&
-          strcasecmp(rel->valuestring, "next") == 0 &&
-          cJSON_IsString(href) && href->valuestring) {
-        char *u = jo_resolve_link(base, href->valuestring);
-        if (u) return u;
-      }
-    }
-  }
-  return NULL;
-}
-
-/* OData v2's `d.__count` (see pagewalk.h). The rest of the declared-total
- * rule is jo_declared_total() below. */
-long pw_odata_v2_count(const cJSON *doc) {
-  if (!cJSON_IsObject(doc)) return -1;
-  const cJSON *d = cJSON_GetObjectItemCaseSensitive(doc, "d");
-  const cJSON *c = cJSON_IsObject(d) ? cJSON_GetObjectItemCaseSensitive(d, "__count") : NULL;
-  if (cJSON_IsNumber(c)) return c->valuedouble >= 0 ? (long)c->valuedouble : -1;
-  if (!cJSON_IsString(c) || !c->valuestring || !c->valuestring[0]) return -1;
-  long v = 0;
-  for (const char *p = c->valuestring; *p; p++) {
-    if (*p < '0' || *p > '9') return -1;   /* the whole string, or nothing */
-    if (v > (LONG_MAX - 9) / 10) return -1;
-    v = v * 10 + (*p - '0');
-  }
-  return v;
-}
-
-/* A number that can be a record count: a non-negative INTEGER. A fractional
- * value under a key spelled `total` is a sum of money or a measurement, never
- * how many records exist, so it is not read as one (strictly narrower than
- * what any of the three old lists accepted). */
-static int pw_is_count(const cJSON *v) {
-  return cJSON_IsNumber(v) && v->valuedouble >= 0 &&
-         v->valuedouble < 9.0e15 && v->valuedouble == (double)(long long)v->valuedouble;
-}
-
-/* THE ONE DECLARED-TOTAL READER (2026-11-07). See pagewalk.h for the contract.
- *
- * There were three lists — lib/jsonlist.c `declared_total`, this file's
- * `pw_total_available` and lib/geojson.c `gj_declared_total` — and an audit
- * that read all three found them disagreeing in both directions: this file
- * lacked `odata.count`, `totalItems`, `nhits`, `response.numFound`,
- * `totalHits`, `payload.totalHits`, `hits.total`, `meta.pagination.total`,
- * `pagination.total`, `total_results`, `totalResultCount` and `meta.count`;
- * jsonlist lacked `totalRecords`, `total_rows` and `totalFeatures`; geojson
- * knew four spellings. A row's notice could therefore say "the upstream
- * declares no total" in one engine about a body another engine read the
- * number out of — the shape this tree has repaired three times already.
- *
- * MATCHING IS CASE-INSENSITIVE, as jsonlist's and geojson's always were
- * (cJSON_GetObjectItem); this file used to match case-sensitively, so for the
- * pw_walk population the change is strictly additive (`resultcount` and
- * `resultCount`, both of which this tree has met, are now one entry).
- *
- * BARE ROOT `count` IS THE ONE DELIBERATE DECISION. It is the commonest
- * spelling of "records in THIS page" as well as of "the whole match set", and
- * the lists disagreed: this file excluded it, jsonlist read it fourth, geojson
- * read it last. Reading a page-size `count` as the total is the DANGEROUS
- * direction — a cut-short walk then looks complete, and jsonlist's last-resort
- * continuation (`available > total`) never fires. Reading a real total as
- * "unknown" only loses a number from a notice. The tree's own evidence that
- * `count` is sometimes the total: Django REST Framework's envelope
- * (Spaceflight News `count` 36,457 beside 100, IFRC GO, InterPro — the
- * comments in collectors/sources/soc_news_media.c and geoeo_ifrc_go.c claim
- * lib/pagewalk.c "discloses against count", which was FALSE until today,
- * because this file never read it) and the Austrian Parliament's filter API
- * (hp3b55_atparl.c). So the rule is the one that separates the two meanings
- * without guessing: a bare `count` is a total only when it EXCEEDS the records
- * this page holds — a count of the page's own records can never be larger
- * than the page. Equal is ambiguous and reads as unknown, which changes no
- * walk: every trigger that reads the total compares `available > fetched`, and
- * an equal total cannot satisfy it. It is checked LAST, after every
- * unambiguous spelling. `result.count` and `meta.count` are nested, name the
- * whole set in every family that publishes them, and are unaffected. */
-long jo_declared_total(const cJSON *doc, long page_records,
-                       char *basis, size_t cap) {
-  if (basis && cap) basis[0] = 0;
-  if (!cJSON_IsObject(doc)) return -1;
-  static const char *const KEYS[] = {
-    /* jsonlist's order first: the VJSON fleet is the largest population, and
-     * a body carrying two of these with different values keeps its winner. */
-    "total_count", "totalCount", "total", "meta.count",
-    "numberMatched", "totalResults", "result.count", "meta.total",
-    "totalElements", "recordsTotal",
-    /* ROR `number_of_results`, Solr `numFound`/`response.numFound`, ODS
-     * `nhits`, CORDIS `payload.totalHits`. */
-    "number_of_results", "numFound", "response.numFound", "nhits",
-    "totalHits", "payload.totalHits", "totalResultCount", "total_results",
-    "resultCount", "hits.total", "meta.pagination.total", "pagination.total",
-    /* Cabo Verde's statistics office: `totalItems: 2425` beside 50 items. */
-    "totalItems",
-    /* OData v4/v3: single keys containing a dot (pw_dotted's fallback).
-     * LegCo Hong Kong answers `odata.count: 551619` beside 200 rows. */
-    "@odata.count", "odata.count",
-    /* The Linked Data API's envelope (lda.data.parliament.uk), 2026-10-23. */
-    "result.totalResults",
-    /* Japan Search `jps-cross`: `hit: 5409` beside a 500-record page.
-     * Singular, so it does not share bare `count`'s ambiguity. */
-    "hit",
-    /* This file's spellings jsonlist lacked: `totalRecords`, `total_rows`
-     * (CouchDB), `totalFeatures` (GeoServer GeoJSON). */
-    "totalRecords", "total_rows", "totalFeatures",
-    /* geojson's: `matchedCount`. */
-    "matchedCount",
-    /* Measured 2026-11-08 on rows that disclosed "no total" with one in the
-     * body: Socrata's catalogue `resultSetSize`, the UK EDM API's
-     * `PagingInfo.Total`, USAspending's `page_metadata.total` /
-     * `page_metadata.count` (176 beside 176 records; nested, so not bare
-     * `count`'s ambiguity), and the Kokkai search API's `numberOfRecords`
-     * (SRU's own name for the match set; hpengine's XML list already reads
-     * it). */
-    "resultSetSize", "PagingInfo.Total", "page_metadata.total",
-    "page_metadata.count", "numberOfRecords",
-    /* The DHS Program API: `RecordCount: 20391` beside `RecordsReturned`
-     * (this page) and `TotalPages` (2026-11-09). */
-    "RecordCount",
-    /* NASA's PDS registry search answers `summary: {hits: 92789260, ...}`
-     * beside the page's records (measured 2026-11-07,
-     * pds.nasa.gov/api/search/1/products, which 307s to pds.mcp.nasa.gov).
-     * The DOTTED path is what makes this safe where bare `hits` is not:
-     * namespaced under `summary` it cannot be the "records in this page"
-     * spelling. */
-    "summary.hits",
-    NULL };
-  for (int i = 0; KEYS[i]; i++) {
-    const cJSON *v = pw_dotted(doc, KEYS[i]);
-    if (pw_is_count(v)) {
-      if (basis && cap) snprintf(basis, cap, "%s", KEYS[i]);
-      return (long)v->valuedouble;
-    }
-  }
-  /* OData v2 verbose: `d.__count`, a string (measured 2026-10-25 on the NZ
-   * Charities Register: "46144" beside 5,000 rows). */
-  long od = pw_odata_v2_count(doc);
-  if (od >= 0) {
-    if (basis && cap) snprintf(basis, cap, "d.__count");
-    return od;
-  }
-  const cJSON *c = cJSON_GetObjectItem(doc, "count");
-  if (pw_is_count(c)) {
-    long v = (long)c->valuedouble;
-    if (page_records == JO_TOTAL_TRUST_BARE_COUNT ||
-        (page_records >= 0 && v > page_records)) {
-      if (basis && cap) snprintf(basis, cap, "count");
-      return v;
-    }
-  }
-  return -1;
->>>>>>> origin/main
 }
 
 /* ── URL parameter surgery ────────────────────────────────────────────────
@@ -664,56 +394,154 @@ long pw_odata_v2_count(const cJSON *doc) {
  *
  * Each row names the API family that publishes it, because a wrong `total`
  * turns a disclosure into a false claim. */
-typedef struct { const char *key; unsigned flags; } pw_total_key;
-static const pw_total_key PW_TOTAL_KEYS[] = {
-  { "total_count", 0 }, { "totalCount", 0 }, { "total", 0 },
-  /* `count` is "records in THIS page" as often as it is the whole set. */
-  { "count", PW_TOT_COUNT }, { "meta.count", PW_TOT_COUNT },
-  { "numberMatched", 0 },                       /* OGC API — Features, WFS    */
-  { "totalResults", 0 },
-  { "result.count", 0 },                        /* CKAN, data.europa.eu       */
-  { "meta.total", 0 },
-  { "totalElements", 0 },                       /* Spring Data Page           */
-  { "recordsTotal", 0 },                        /* DataTables                 */
-  /* The families whose totals the walk was blind to. ROR answers
-   * `number_of_results: 108000` next to 20 items, Solr `response.numFound`,
-   * OpenDataSoft `nhits`, CORDIS `payload.totalHits`; each of those is the
-   * upstream telling us, in its own words, how much it is holding back. */
-  { "number_of_results", 0 }, { "numFound", 0 }, { "response.numFound", 0 },
-  { "nhits", 0 }, { "totalHits", 0 }, { "payload.totalHits", 0 },
-  { "totalResultCount", 0 }, { "total_results", 0 }, { "resultCount", 0 },
-  { "hits.total", 0 }, { "meta.pagination.total", 0 }, { "pagination.total", 0 },
-  /* Cabo Verde's statistics office answers `totalItems: 2425` beside 50
-   * items, with a `currentPage` it echoes back as 0 whatever you send. */
-  { "totalItems", 0 },
-  /* OData's own spelling, v4 and v3: single keys whose name contains a dot,
-   * which is why pw_dotted() tries the literal. LegCo Hong Kong answers
-   * `odata.count: 551619` beside 200 rows. */
-  { "@odata.count", 0 }, { "odata.count", 0 },
-  /* The Linked Data API's envelope, one level down: every
-   * lda.data.parliament.uk row read "the upstream declares no total" while
-   * the number sat beside the items it was holding back (71,323 Commons oral
-   * questions against the 10,000 a run reaches). Measured 2026-10-23. */
-  { "result.totalResults", 0 },
-  /* Japan Search's `jps-cross` item API: `hit: 5409` beside a 500-record page.
-   * Singular, so it does not share bare `count`'s ambiguity. */
-  { "hit", 0 },
-  /* Absorbed from the declared-size walk's own list, and from geojson's. */
-  { "totalRecords", 0 }, { "total_rows", 0 }, { "totalFeatures", 0 },
-  { "matchedCount", 0 },
-  { NULL, 0 }
-};
+/* ONE list, ONE reader: jo_declared_total() below (main's reader, with the
+ * `basis` string and the page-records rule for a bare `count`). Every key the
+ * pre-merge pw_declared_total list carried is in it (checked key by key:
+ * total_count totalCount total numberMatched totalResults result.count
+ * meta.total totalElements recordsTotal number_of_results numFound
+ * response.numFound nhits totalHits payload.totalHits totalResultCount
+ * total_results resultCount hits.total meta.pagination.total pagination.total
+ * totalItems @odata.count odata.count result.totalResults hit totalRecords
+ * total_rows totalFeatures matchedCount), plus the later spellings
+ * (resultSetSize PagingInfo.Total page_metadata.* numberOfRecords RecordCount
+ * summary.hits). `count` / `meta.count` stay opt-in through PW_TOT_COUNT: a
+ * caller that passes it (jsonlist, geojson, hpengine) trusts a bare root
+ * `count` (the DRF envelope); pw_walk does not and applies main's rule — a
+ * bare `count` is a total only when it exceeds the records the page holds. */
+/* A number that can be a record count: a non-negative INTEGER. A fractional
+ * value under a key spelled `total` is a sum of money or a measurement, never
+ * how many records exist, so it is not read as one (strictly narrower than
+ * what any of the three old lists accepted). */
+static int pw_is_count(const cJSON *v) {
+  return cJSON_IsNumber(v) && v->valuedouble >= 0 &&
+         v->valuedouble < 9.0e15 && v->valuedouble == (double)(long long)v->valuedouble;
+}
+
+/* THE ONE DECLARED-TOTAL READER (2026-11-07). See pagewalk.h for the contract.
+ *
+ * There were three lists — lib/jsonlist.c `declared_total`, this file's
+ * `pw_total_available` and lib/geojson.c `gj_declared_total` — and an audit
+ * that read all three found them disagreeing in both directions: this file
+ * lacked `odata.count`, `totalItems`, `nhits`, `response.numFound`,
+ * `totalHits`, `payload.totalHits`, `hits.total`, `meta.pagination.total`,
+ * `pagination.total`, `total_results`, `totalResultCount` and `meta.count`;
+ * jsonlist lacked `totalRecords`, `total_rows` and `totalFeatures`; geojson
+ * knew four spellings. A row's notice could therefore say "the upstream
+ * declares no total" in one engine about a body another engine read the
+ * number out of — the shape this tree has repaired three times already.
+ *
+ * MATCHING IS CASE-INSENSITIVE, as jsonlist's and geojson's always were
+ * (cJSON_GetObjectItem); this file used to match case-sensitively, so for the
+ * pw_walk population the change is strictly additive (`resultcount` and
+ * `resultCount`, both of which this tree has met, are now one entry).
+ *
+ * BARE ROOT `count` IS THE ONE DELIBERATE DECISION. It is the commonest
+ * spelling of "records in THIS page" as well as of "the whole match set", and
+ * the lists disagreed: this file excluded it, jsonlist read it fourth, geojson
+ * read it last. Reading a page-size `count` as the total is the DANGEROUS
+ * direction — a cut-short walk then looks complete, and jsonlist's last-resort
+ * continuation (`available > total`) never fires. Reading a real total as
+ * "unknown" only loses a number from a notice. The tree's own evidence that
+ * `count` is sometimes the total: Django REST Framework's envelope
+ * (Spaceflight News `count` 36,457 beside 100, IFRC GO, InterPro — the
+ * comments in collectors/sources/soc_news_media.c and geoeo_ifrc_go.c claim
+ * lib/pagewalk.c "discloses against count", which was FALSE until today,
+ * because this file never read it) and the Austrian Parliament's filter API
+ * (hp3b55_atparl.c). So the rule is the one that separates the two meanings
+ * without guessing: a bare `count` is a total only when it EXCEEDS the records
+ * this page holds — a count of the page's own records can never be larger
+ * than the page. Equal is ambiguous and reads as unknown, which changes no
+ * walk: every trigger that reads the total compares `available > fetched`, and
+ * an equal total cannot satisfy it. It is checked LAST, after every
+ * unambiguous spelling. `result.count` and `meta.count` are nested, name the
+ * whole set in every family that publishes them, and are unaffected. */
+long jo_declared_total(const cJSON *doc, long page_records,
+                       char *basis, size_t cap) {
+  if (basis && cap) basis[0] = 0;
+  if (!cJSON_IsObject(doc)) return -1;
+  static const char *const KEYS[] = {
+    /* jsonlist's order first: the VJSON fleet is the largest population, and
+     * a body carrying two of these with different values keeps its winner. */
+    "total_count", "totalCount", "total", "meta.count",
+    "numberMatched", "totalResults", "result.count", "meta.total",
+    "totalElements", "recordsTotal",
+    /* ROR `number_of_results`, Solr `numFound`/`response.numFound`, ODS
+     * `nhits`, CORDIS `payload.totalHits`. */
+    "number_of_results", "numFound", "response.numFound", "nhits",
+    "totalHits", "payload.totalHits", "totalResultCount", "total_results",
+    "resultCount", "hits.total", "meta.pagination.total", "pagination.total",
+    /* Cabo Verde's statistics office: `totalItems: 2425` beside 50 items. */
+    "totalItems",
+    /* OData v4/v3: single keys containing a dot (pw_dotted's fallback).
+     * LegCo Hong Kong answers `odata.count: 551619` beside 200 rows. */
+    "@odata.count", "odata.count",
+    /* The Linked Data API's envelope (lda.data.parliament.uk), 2026-10-23. */
+    "result.totalResults",
+    /* Japan Search `jps-cross`: `hit: 5409` beside a 500-record page.
+     * Singular, so it does not share bare `count`'s ambiguity. */
+    "hit",
+    /* This file's spellings jsonlist lacked: `totalRecords`, `total_rows`
+     * (CouchDB), `totalFeatures` (GeoServer GeoJSON). */
+    "totalRecords", "total_rows", "totalFeatures",
+    /* geojson's: `matchedCount`. */
+    "matchedCount",
+    /* Measured 2026-11-08 on rows that disclosed "no total" with one in the
+     * body: Socrata's catalogue `resultSetSize`, the UK EDM API's
+     * `PagingInfo.Total`, USAspending's `page_metadata.total` /
+     * `page_metadata.count` (176 beside 176 records; nested, so not bare
+     * `count`'s ambiguity), and the Kokkai search API's `numberOfRecords`
+     * (SRU's own name for the match set; hpengine's XML list already reads
+     * it). */
+    "resultSetSize", "PagingInfo.Total", "page_metadata.total",
+    "page_metadata.count", "numberOfRecords",
+    /* The DHS Program API: `RecordCount: 20391` beside `RecordsReturned`
+     * (this page) and `TotalPages` (2026-11-09). */
+    "RecordCount",
+    /* NASA's PDS registry search answers `summary: {hits: 92789260, ...}`
+     * beside the page's records (measured 2026-11-07,
+     * pds.nasa.gov/api/search/1/products, which 307s to pds.mcp.nasa.gov).
+     * The DOTTED path is what makes this safe where bare `hits` is not:
+     * namespaced under `summary` it cannot be the "records in this page"
+     * spelling. */
+    "summary.hits",
+    NULL };
+  for (int i = 0; KEYS[i]; i++) {
+    const cJSON *v = pw_dotted(doc, KEYS[i]);
+    if (pw_is_count(v)) {
+      if (basis && cap) snprintf(basis, cap, "%s", KEYS[i]);
+      return (long)v->valuedouble;
+    }
+  }
+  /* OData v2 verbose: `d.__count`, a string (measured 2026-10-25 on the NZ
+   * Charities Register: "46144" beside 5,000 rows). */
+  long od = pw_odata_v2_count(doc);
+  if (od >= 0) {
+    if (basis && cap) snprintf(basis, cap, "d.__count");
+    return od;
+  }
+  const cJSON *c = cJSON_GetObjectItem(doc, "count");
+  if (pw_is_count(c)) {
+    long v = (long)c->valuedouble;
+    if (page_records == JO_TOTAL_TRUST_BARE_COUNT ||
+        (page_records >= 0 && v > page_records)) {
+      if (basis && cap) snprintf(basis, cap, "count");
+      return v;
+    }
+  }
+  return -1;
+}
+
 
 long pw_declared_total(const cJSON *doc, unsigned flags) {
-  if (!cJSON_IsObject(doc) && !cJSON_IsArray(doc)) return -1;
-  for (int i = 0; PW_TOTAL_KEYS[i].key; i++) {
-    if ((PW_TOTAL_KEYS[i].flags & PW_TOT_COUNT) && !(flags & PW_TOT_COUNT)) continue;
-    const cJSON *v = pw_dotted(doc, PW_TOTAL_KEYS[i].key);
-    if (v && cJSON_IsNumber(v) && v->valuedouble >= 0) return (long)v->valuedouble;
-  }
-  /* OData v2 verbose writes its total as a STRING, `d.__count: "46144"`, so no
-   * row above can match it. */
-  return pw_odata_v2_count(doc);
+  return jo_declared_total(doc, (flags & PW_TOT_COUNT) ? JO_TOTAL_TRUST_BARE_COUNT : -1L,
+                           NULL, 0);
+}
+
+/* main's names for the shared walkers' primitives, served by this module's one
+ * implementation (pw_next_link, pw_resolve_url) so there is a single rule. */
+char *jo_next_link(const cJSON *doc, const char *base) { return pw_next_link(doc, base); }
+char *jo_resolve_link(const char *base, const char *href) {
+  return pw_resolve_url(base, href, 0);
 }
 
 /* The same idea over an XML ENVELOPE. hp_run_json has read a declared total
@@ -1357,7 +1185,142 @@ static char *pw_advance_declared(const char *url, long page_size) {
   return NULL;
 }
 
-<<<<<<< HEAD
+/* ── what a stop means, in words a reader can act on ───────────────────────
+ * Both describers are exported (pagewalk.h) because the same sentence used to
+ * be written three times — here, in lib/jsonlist.c and in lib/geojson.c — and
+ * every copy said "a host that refuses or rate-limits later pages needs a
+ * per-host minimum gap (core/hostgate.c)" WHATEVER the failing page answered.
+ * lib/hpengine.c had already learned (hp_cut_reason and its remedy chain)
+ * that a 400 after a full page is the signature of a deep-paging cap — GLEIF
+ * refuses `page[number]=51` with HTTP 400, 50 pages x 200 = 10,000 records —
+ * whose remedy is to NARROW each request, and that a gap cannot move it. A
+ * remedy that names a knob which cannot move is worse than none (CLAUDE.md),
+ * so the three walkers now take the status-specific sentence from here. Found
+ * 2026-11-07 by an audit that read every copy. */
+void pw_cut_describe(int failed_page, long status, char *reason, size_t rcap,
+                     char *remedy, size_t mcap) {
+  char pg[32], fdesc[96];
+  if (failed_page > 0) snprintf(pg, sizeof pg, "page %d", failed_page);
+  else                 snprintf(pg, sizeof pg, "a later page");
+  feed_status_describe(status, fdesc, sizeof fdesc);
+  const char *why = "", *fix = "";
+  int deep = 0;
+  if (status == FEED_ST_TRANSPORT) {
+    why = "— the exchange never completed — so the walk stopped before the "
+          "upstream ran out";
+    fix = "re-run: one transport failure is one reading, and in a proxied "
+          "container a reset or an empty reply can be this side's own egress. "
+          "A host that fails the same page on every run needs a per-host "
+          "minimum gap (core/hostgate.c), measured before it is set";
+  } else if (status == FEED_ST_UNPARSED) {
+    why = ", so its records were never delivered — a 2xx that does not parse is "
+          "usually an error, rate-limit or challenge page served as a success";
+    fix = "read that page's BODY, not its status: a rate-limit page wants a "
+          "per-host gap (core/hostgate.c) set on a measured budget, a bot wall "
+          "wants core/host_agents.def, and a moved endpoint wants re-pointing";
+  } else if (status == 204 || status == FEED_ST_DECLARED_EMPTY) {
+    why = "— the upstream's own \"nothing matched\" — after a page that gave "
+          "evidence of more, so the collection most likely ends exactly on a "
+          "page boundary";
+    fix = "none needed if records_used equals the upstream's own total; "
+          "otherwise check whether it caps how deep it pages";
+  } else if (status == 304) {
+    why = "Not Modified to a request that carried no conditional header (a "
+          "cache or proxy answering for a page it never fetched); a 304 has no "
+          "body, so the walk stopped before the upstream ran out";
+    fix = "re-run; no conditional header is sent on a later page, so a 304 "
+          "that persists is a cache or proxy in front of the upstream "
+          "answering for it";
+  } else if (status >= 300 && status < 400) {
+    why = "— a redirect that could not be followed (a loop, or no Location) — "
+          "so the walk stopped before the upstream ran out";
+    fix = "fetch that page's URL by hand and re-point the row at where the "
+          "redirect really goes";
+  } else if (status == 429) {
+    why = "(rate limited), so the walk stopped before the upstream ran out";
+    fix = "a per-host minimum gap in core/hostgate.c — measure the host's "
+          "budget first (how many requests a burst gets, and whether a pause "
+          "clears it), because a gap set on one reading is a guess";
+  } else if (status == 401 || status == 403 || status == 407) {
+    why = "— a refusal — so the walk stopped before the upstream ran out";
+    fix = "re-run once: a refusal that appears only deep in a walk can be a "
+          "rate limit. If it persists, check whether the row needs a "
+          "credential (key_env) or the host refuses this client's agent "
+          "(core/host_agents.def)";
+  } else if (status == 408 || status >= 500) {
+    why = "— a server error — so the walk stopped before the upstream ran out";
+    fix = "re-run; a server error on one page is one reading. If the same page "
+          "fails on every run the upstream cannot serve it; if it follows a "
+          "burst, a per-host minimum gap (core/hostgate.c) may clear it";
+  } else if (status >= 400) {
+    deep = 1;
+    fix = "check whether the upstream caps how deep it pages (GLEIF refuses "
+          "page[number]=51 with HTTP 400 — 10,000 records); if it does, "
+          "narrow each request (a date window or a filter) so every slice "
+          "fits under the cap — no gap or ceiling reaches the rest. See "
+          "docs/SOURCE_EXHAUSTIVENESS.md";
+  } else {
+    why = ", so the walk stopped before the upstream ran out";
+    fix = "re-run — the fetch recorded no status, so nothing more specific "
+          "can be said about this stop";
+  }
+  if (reason && rcap) {
+    if (deep)
+      snprintf(reason, rcap, "%s answered %s although the upstream had given "
+               "evidence of more (a full previous page, its own total, or a "
+               "next link): either a deep-paging limit refused the rest, or "
+               "the collection ends exactly on a page boundary", pg, fdesc);
+    else
+      snprintf(reason, rcap, "%s answered %s%s%s", pg, fdesc,
+               why[0] == ',' ? "" : " ", why);
+  }
+  if (remedy && mcap) snprintf(remedy, mcap, "%s", fix);
+}
+
+/* Is $JO_PAGE_MAX set to a value jo_page_max() honours? (0 and garbage are
+ * ignored there, so naming the variable for them would send the reader to a
+ * knob that did nothing.) */
+static int pw_env_ceiling_set(const char *name) {
+  const char *e = name ? getenv(name) : NULL;
+  return e && *e && atoi(e) > 0;
+}
+
+/* Which ceiling stopped a walk, named — see pagewalk.h. */
+void jo_page_ceiling_describe(int page_max, int declared, const char *legacy_env,
+                              char *reason, size_t rcap,
+                              char *remedy, size_t mcap) {
+  const int op = pw_env_ceiling_set("JO_PAGE_MAX");
+  const int legacy = !op && declared <= 0 && pw_env_ceiling_set(legacy_env);
+  const char *who = op       ? "JO_PAGE_MAX"
+                  : declared > 0 ? "this source's own measured ceiling"
+                  : legacy   ? legacy_env
+                             : "the tree's default";
+  if (reason && rcap)
+    snprintf(reason, rcap, "the page ceiling (%d page%s, %s) stopped the walk "
+             "while the upstream still had pages", page_max,
+             page_max == 1 ? "" : "s", who);
+  if (!remedy || !mcap) return;
+  if (op)
+    snprintf(remedy, mcap, "raise $JO_PAGE_MAX: an operator set it, and it "
+             "overrides every other ceiling in the tree (jo_page_max_for, "
+             "lib/pagewalk.c) — see docs/SOURCE_EXHAUSTIVENESS.md");
+  else if (declared > 0)
+    snprintf(remedy, mcap, "re-measure the upstream's total and raise the "
+             "ceiling this source declares (pw_walk_max / page_max), leaving "
+             "headroom; over ~200 pages read the collection over a cycle "
+             "instead. $JO_PAGE_MAX overrides it either way — see "
+             "docs/SOURCE_EXHAUSTIVENESS.md");
+  else if (legacy)
+    snprintf(remedy, mcap, "raise $JO_PAGE_MAX (the older $%s set this one, "
+             "and $JO_PAGE_MAX wins when both are set), or give this source a "
+             "measured ceiling of its own — see docs/SOURCE_EXHAUSTIVENESS.md",
+             legacy_env);
+  else
+    snprintf(remedy, mcap, "raise $JO_PAGE_MAX (default %d pages), or give "
+             "this source a measured ceiling of its own — see "
+             "docs/SOURCE_EXHAUSTIVENESS.md", JO_PAGE_MAX_DEFAULT);
+}
+
 /* ── (e) a later page that failed: end of data, or a walk cut short? ──────
  * `status` is what the failing request answered, or -1 for a transport
  * failure, or 200 for a response that could not be read. Does that mean the
@@ -1495,178 +1458,6 @@ void pw_notice_emit(intel_sink *sink, pw_notice *n) {
     cJSON_AddStringToObject(p, "records_available", "unknown — upstream declared no total");
   } else {
     cJSON_AddNullToObject(p, "records_available");
-=======
-/* ── what a stop means, in words a reader can act on ───────────────────────
- * Both describers are exported (pagewalk.h) because the same sentence used to
- * be written three times — here, in lib/jsonlist.c and in lib/geojson.c — and
- * every copy said "a host that refuses or rate-limits later pages needs a
- * per-host minimum gap (core/hostgate.c)" WHATEVER the failing page answered.
- * lib/hpengine.c had already learned (hp_cut_reason and its remedy chain)
- * that a 400 after a full page is the signature of a deep-paging cap — GLEIF
- * refuses `page[number]=51` with HTTP 400, 50 pages x 200 = 10,000 records —
- * whose remedy is to NARROW each request, and that a gap cannot move it. A
- * remedy that names a knob which cannot move is worse than none (CLAUDE.md),
- * so the three walkers now take the status-specific sentence from here. Found
- * 2026-11-07 by an audit that read every copy. */
-void pw_cut_describe(int failed_page, long status, char *reason, size_t rcap,
-                     char *remedy, size_t mcap) {
-  char pg[32], fdesc[96];
-  if (failed_page > 0) snprintf(pg, sizeof pg, "page %d", failed_page);
-  else                 snprintf(pg, sizeof pg, "a later page");
-  feed_status_describe(status, fdesc, sizeof fdesc);
-  const char *why = "", *fix = "";
-  int deep = 0;
-  if (status == FEED_ST_TRANSPORT) {
-    why = "— the exchange never completed — so the walk stopped before the "
-          "upstream ran out";
-    fix = "re-run: one transport failure is one reading, and in a proxied "
-          "container a reset or an empty reply can be this side's own egress. "
-          "A host that fails the same page on every run needs a per-host "
-          "minimum gap (core/hostgate.c), measured before it is set";
-  } else if (status == FEED_ST_UNPARSED) {
-    why = ", so its records were never delivered — a 2xx that does not parse is "
-          "usually an error, rate-limit or challenge page served as a success";
-    fix = "read that page's BODY, not its status: a rate-limit page wants a "
-          "per-host gap (core/hostgate.c) set on a measured budget, a bot wall "
-          "wants core/host_agents.def, and a moved endpoint wants re-pointing";
-  } else if (status == 204 || status == FEED_ST_DECLARED_EMPTY) {
-    why = "— the upstream's own \"nothing matched\" — after a page that gave "
-          "evidence of more, so the collection most likely ends exactly on a "
-          "page boundary";
-    fix = "none needed if records_used equals the upstream's own total; "
-          "otherwise check whether it caps how deep it pages";
-  } else if (status == 304) {
-    why = "Not Modified to a request that carried no conditional header (a "
-          "cache or proxy answering for a page it never fetched); a 304 has no "
-          "body, so the walk stopped before the upstream ran out";
-    fix = "re-run; no conditional header is sent on a later page, so a 304 "
-          "that persists is a cache or proxy in front of the upstream "
-          "answering for it";
-  } else if (status >= 300 && status < 400) {
-    why = "— a redirect that could not be followed (a loop, or no Location) — "
-          "so the walk stopped before the upstream ran out";
-    fix = "fetch that page's URL by hand and re-point the row at where the "
-          "redirect really goes";
-  } else if (status == 429) {
-    why = "(rate limited), so the walk stopped before the upstream ran out";
-    fix = "a per-host minimum gap in core/hostgate.c — measure the host's "
-          "budget first (how many requests a burst gets, and whether a pause "
-          "clears it), because a gap set on one reading is a guess";
-  } else if (status == 401 || status == 403 || status == 407) {
-    why = "— a refusal — so the walk stopped before the upstream ran out";
-    fix = "re-run once: a refusal that appears only deep in a walk can be a "
-          "rate limit. If it persists, check whether the row needs a "
-          "credential (key_env) or the host refuses this client's agent "
-          "(core/host_agents.def)";
-  } else if (status == 408 || status >= 500) {
-    why = "— a server error — so the walk stopped before the upstream ran out";
-    fix = "re-run; a server error on one page is one reading. If the same page "
-          "fails on every run the upstream cannot serve it; if it follows a "
-          "burst, a per-host minimum gap (core/hostgate.c) may clear it";
-  } else if (status >= 400) {
-    deep = 1;
-    fix = "check whether the upstream caps how deep it pages (GLEIF refuses "
-          "page[number]=51 with HTTP 400 — 10,000 records); if it does, "
-          "narrow each request (a date window or a filter) so every slice "
-          "fits under the cap — no gap or ceiling reaches the rest. See "
-          "docs/SOURCE_EXHAUSTIVENESS.md";
-  } else {
-    why = ", so the walk stopped before the upstream ran out";
-    fix = "re-run — the fetch recorded no status, so nothing more specific "
-          "can be said about this stop";
-  }
-  if (reason && rcap) {
-    if (deep)
-      snprintf(reason, rcap, "%s answered %s although the upstream had given "
-               "evidence of more (a full previous page, its own total, or a "
-               "next link): either a deep-paging limit refused the rest, or "
-               "the collection ends exactly on a page boundary", pg, fdesc);
-    else
-      snprintf(reason, rcap, "%s answered %s%s%s", pg, fdesc,
-               why[0] == ',' ? "" : " ", why);
-  }
-  if (remedy && mcap) snprintf(remedy, mcap, "%s", fix);
-}
-
-/* Is $JO_PAGE_MAX set to a value jo_page_max() honours? (0 and garbage are
- * ignored there, so naming the variable for them would send the reader to a
- * knob that did nothing.) */
-static int pw_env_ceiling_set(const char *name) {
-  const char *e = name ? getenv(name) : NULL;
-  return e && *e && atoi(e) > 0;
-}
-
-/* Which ceiling stopped a walk, named — see pagewalk.h. */
-void jo_page_ceiling_describe(int page_max, int declared, const char *legacy_env,
-                              char *reason, size_t rcap,
-                              char *remedy, size_t mcap) {
-  const int op = pw_env_ceiling_set("JO_PAGE_MAX");
-  const int legacy = !op && declared <= 0 && pw_env_ceiling_set(legacy_env);
-  const char *who = op       ? "JO_PAGE_MAX"
-                  : declared > 0 ? "this source's own measured ceiling"
-                  : legacy   ? legacy_env
-                             : "the tree's default";
-  if (reason && rcap)
-    snprintf(reason, rcap, "the page ceiling (%d page%s, %s) stopped the walk "
-             "while the upstream still had pages", page_max,
-             page_max == 1 ? "" : "s", who);
-  if (!remedy || !mcap) return;
-  if (op)
-    snprintf(remedy, mcap, "raise $JO_PAGE_MAX: an operator set it, and it "
-             "overrides every other ceiling in the tree (jo_page_max_for, "
-             "lib/pagewalk.c) — see docs/SOURCE_EXHAUSTIVENESS.md");
-  else if (declared > 0)
-    snprintf(remedy, mcap, "re-measure the upstream's total and raise the "
-             "ceiling this source declares (pw_walk_max / page_max), leaving "
-             "headroom; over ~200 pages read the collection over a cycle "
-             "instead. $JO_PAGE_MAX overrides it either way — see "
-             "docs/SOURCE_EXHAUSTIVENESS.md");
-  else if (legacy)
-    snprintf(remedy, mcap, "raise $JO_PAGE_MAX (the older $%s set this one, "
-             "and $JO_PAGE_MAX wins when both are set), or give this source a "
-             "measured ceiling of its own — see docs/SOURCE_EXHAUSTIVENESS.md",
-             legacy_env);
-  else
-    snprintf(remedy, mcap, "raise $JO_PAGE_MAX (default %d pages), or give "
-             "this source a measured ceiling of its own — see "
-             "docs/SOURCE_EXHAUSTIVENESS.md", JO_PAGE_MAX_DEFAULT);
-}
-
-/* ── the disclosure ─────────────────────────────────────────────────────────
- * The record itself is built by jo_truncation_notice_ex() (lib/jocore.h), which
- * is the single builder for `collector-truncation-notice` across the tree — one
- * record_type, one uid convention, one tag set, one `records_available == -1 ->
- * null` rule. This function only supplies the three facts that are peculiar to
- * a page walk and that the six-property base cannot carry.
- *
- * `query` is deliberately NULL: the uid must stay one row per SOURCE, as it was
- * when this module hand-rolled the record, rather than one row per url — a walk
- * whose offset advances would otherwise leave a new notice behind on every page
- * boundary. The url is published as a property instead, where it belongs. */
-static void pw_notice(intel_sink *s, const char *id, const char *url,
-                      long used, long available, int pages, long dropped,
-                      const char *reason, const char *remedy,
-                      int failed_page, long failed_status, const char *failed_url,
-                      const char *resume_at) {
-  cJSON *extra = cJSON_CreateObject();
-  if (extra) {
-    cJSON_AddStringToObject(extra, "url", url ? url : "");
-    cJSON_AddNumberToObject(extra, "pages_read", pages);
-    /* Records the pages held that the emitter could not turn into rows. Always
-     * present so a consumer never has to infer it from a missing key. */
-    cJSON_AddNumberToObject(extra, "records_dropped", (double)dropped);
-    /* The page that did not deliver, when one did not: which one, what it
-     * answered (feed_last_json_status's vocabulary) and where it was asked. */
-    if (failed_page > 0) {
-      cJSON_AddNumberToObject(extra, "failed_page", failed_page);
-      cJSON_AddNumberToObject(extra, "failed_page_status", (double)failed_status);
-      cJSON_AddStringToObject(extra, "failed_page_url", failed_url ? failed_url : "");
-    }
-    /* A cycling walk (pw_walk_max_resume) says where the next run continues,
-     * as hpengine's page_resume notice does. */
-    if (resume_at)
-      cJSON_AddStringToObject(extra, "next_run_resumes_at", resume_at);
->>>>>>> origin/main
   }
   if (n->fetched >= 0)  cJSON_AddNumberToObject(p, "records_fetched", (double)n->fetched);
   if (n->pages_read >= 0) cJSON_AddNumberToObject(p, "pages_read", n->pages_read);
@@ -2194,17 +1985,10 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
     total   += emitted;
     dropped += last_seen - emitted;
 
-<<<<<<< HEAD
-    long t = pw_declared_total(doc, 0);
-    if (t >= 0) available = t;
-
-    next = pw_next_link(doc, NULL);
-=======
     long t = jo_declared_total(doc, last_seen, NULL, 0);
     if (t >= 0) available = t;
 
     next = jo_next_link(doc, cur);
->>>>>>> origin/main
     cJSON_Delete(doc);
 
     /* A server that hands back a link to the page we just fetched is a real
@@ -2254,17 +2038,6 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
    *   - the upstream counted more than we emitted;
    *   - or the last page came back exactly full and nothing in the response or
    *     the URL let us ask for the rest, which is the 2,592-source case. */
-<<<<<<< HEAD
-  int more_known    = (available >= 0 && available > total);
-  char failwhy[320] = "";
-  /* Name the ceiling that actually bit — see pw_ceiling_name(). */
-  char ceilwhy[200];
-  snprintf(ceilwhy, sizeof ceilwhy,
-           "the page ceiling (%d page%s, %s) stopped the walk", page_max,
-           page_max == 1 ? "" : "s", pw_ceiling_name(NULL, page_max_declared));
-  if (failed_page > 0)
-    pw_failed_page_reason(failed_page, failed_status, failwhy, sizeof failwhy);
-=======
   /* Not on a RESUMED walk: `total` is then this run's slice of the cycle and
    * the upstream's total is the whole collection, so a cycle that reached its
    * end would read "the upstream reports more records than were collected"
@@ -2283,7 +2056,6 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
   if (failed_page > 0)
     pw_cut_describe(failed_page, failed_status, failwhy, sizeof failwhy,
                     failfix, sizeof failfix);
->>>>>>> origin/main
   if (failed_page > 0 || stopped_at_ceiling || stopped_on_repeat ||
       stopped_on_same_body || more_known || full_last || dropped > 0) {
     const char *reason =
@@ -2328,7 +2100,6 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
                          : "give this source an explicit record path or a title field "
                            "mapping — see docs/SOURCE_EXHAUSTIVENESS.md";
     /* records_used is what was EMITTED; records_seen is what the pages held.
-<<<<<<< HEAD
      * When those differ the gap is the discard, and it is stated as data.
      * `query` is deliberately NULL: the uid must stay one row per SOURCE, as it
      * was when this module hand-rolled the record, rather than one row per
@@ -2351,18 +2122,6 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
     n.remedy = remedy;
     n.key_style = PW_KEY_SCOPED;
     pw_notice_emit(s, &n);
-=======
-     * When those differ the gap is the discard, and it is stated as data. */
-    pw_notice(s, id, url, total, available, pages, dropped, reason, remedy,
-              failed_page, failed_status, failed_url,
-              resume_on ? (resume_tok ? resume_tok
-                           : failed_page > 0 ? "the start — the position was NOT "
-                             "advanced because a page failed, so this source "
-                             "re-reads the same slice until its paging is fixed"
-                           : "the start — the walk ended here (the reason "
-                             "above says how), so the next run starts over")
-                        : NULL);
->>>>>>> origin/main
     fprintf(stderr, "[%s] emitted %ld across %d page(s) — TRUNCATED (%s)\n",
             id, total, pages, reason);
   } else {

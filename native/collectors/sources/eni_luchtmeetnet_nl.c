@@ -41,6 +41,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "lib/pagewalk.h"   /* jo_page_max_for */
+#include "lib/joenv.h"
 
 #define SRC "luchtmeetnet-nl"
 #define MAXST 128

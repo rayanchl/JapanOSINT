@@ -4,7 +4,6 @@ import SaveStarButton from '../saved/SaveStarButton.jsx';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
 import { LayerIcon } from '../../utils/layerIcons';
 import apiUrl from '../../utils/apiUrl.js';
-import { api, errorMessage, rejectBodyError } from '../../api/client.js';
 import { LAYER_DEFINITIONS } from '../../hooks/useMapLayers';
 import StationPopup from './popups/StationPopup.jsx';
 import VehiclePopup from './popups/VehiclePopup.jsx';

@@ -20,10 +20,7 @@
 #include "scheduler.h"
 #include "../lib/hpengine.h"
 #include "layertab.h"
-<<<<<<< HEAD
 #include "credtab.h"
-=======
->>>>>>> origin/main
 #include "../lib/jocore.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -35,16 +32,11 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <time.h>
-<<<<<<< HEAD
 #include "lib/joenv.h"
-
-=======
 #include "../lib/joclock.h"
 
 /* ── small helpers ──────────────────────────────────────────────────────── */
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
->>>>>>> origin/main
 static void iso_epoch(long long t, char *buf, size_t n) {
   time_t tt = (time_t)t; struct tm tm; gmtime_r(&tt, &tm);
   strftime(buf, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
@@ -386,13 +378,8 @@ static void snap_load(db_handle *db, snapshot *s) {
   }
   s->trust = source_trust_load(db, &s->ntrust);
   if (s->trust) qsort(s->trust, (size_t)s->ntrust, sizeof *s->trust, id_cmp_trust);
-<<<<<<< HEAD
-  s->built_ms = now_ms();
-  jo_iso_now(s->built_at, sizeof s->built_at);
-=======
   s->built_ms = jo_wall_ms();
-  jo_iso_now_ms(s->built_at, sizeof s->built_at);
->>>>>>> origin/main
+  jo_iso_now(s->built_at, sizeof s->built_at);
 }
 
 /* Hands back a private COPY-BY-REFERENCE of the current snapshot under the
@@ -523,12 +510,7 @@ static cJSON *sched_json(const sched_t *r, const source_def *d, long long now) {
   if (ov > 0) cJSON_AddNumberToObject(o, "overrideInterval", (double)ov);
   else cJSON_AddNullToObject(o, "overrideInterval");
   cJSON_AddStringToObject(o, "cadenceBasis", declared <= 0 ? "on demand" : ov > 0 ? "override"
-<<<<<<< HEAD
                           : (strcmp(mode, "declared") && strcmp(mode, "realtime")) ? "policy"
-=======
-                          : exempt ? exempt
-                          : strcmp(mode, "declared") ? "policy"
->>>>>>> origin/main
                           : (adaptive && r && r->freshness > 0) ? "measured" : "declared");
   long run = sched_next_delay(&sst, &pol, d);
   if (run > 0) cJSON_AddNumberToObject(o, "runInterval", (double)run);
@@ -819,11 +801,7 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   cJSON_AddItemToObject(fa, "healths", facet_json(&f_health, 8, 0));
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddItemToObject(meta, "facets", fa);   /* inside meta: the {data,page,meta} envelope every list shares */
-<<<<<<< HEAD
   char ts[40]; jo_iso_now(ts, sizeof ts);
-=======
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
->>>>>>> origin/main
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
   cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
@@ -1043,11 +1021,7 @@ char *sourceapi_collectors_q(db_handle *db, const char *fq) {
   cJSON_AddItemToObject(o, "data", data);
   cJSON_AddItemToObject(o, "groups", groups);
   cJSON *meta = cJSON_CreateObject();
-<<<<<<< HEAD
   char ts[40]; jo_iso_now(ts, sizeof ts);
-=======
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
->>>>>>> origin/main
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
   cJSON_AddNumberToObject(meta, "total", shown);
@@ -1722,11 +1696,7 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   cJSON_AddItemToObject(o, "provenance", prov_json(id));
 
   cJSON *meta = cJSON_CreateObject();
-<<<<<<< HEAD
   char ts[40]; jo_iso_now(ts, sizeof ts);
-=======
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
->>>>>>> origin/main
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "run", "/api/intel/sources/{id}/run");
   cJSON_AddStringToObject(meta, "items", "/api/intel/items?source={id}");

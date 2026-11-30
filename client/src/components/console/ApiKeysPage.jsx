@@ -278,7 +278,7 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
           <Row label="Role">{working.role}</Row>
           <Row label="Status"><span className={working.set ? 'text-neon-green' : 'text-accent'}>{working.set ? 'Set' : 'Unset'}</span></Row>
           <Row label="Source"><span className={working.byok ? 'text-accent' : ''}>{sourceLabel}</span></Row>
-          {scope === 'workspace' && <div className="text-[11px] text-osint-muted pt-2">Your key is stored encrypted for this workspace and used for this workspace's on-demand pivots, in place of the platform key; it is redacted from everything those runs store. Scheduled collection uses the platform keys, and a source whose collector is hand-written (not a declarative row) still reads the platform key.</div>}
+          {scope === 'workspace' && <div className="text-[11px] text-osint-muted pt-2">Your key is stored encrypted for this workspace and used for this workspace&apos;s on-demand pivots, in place of the platform key; it is redacted from everything those runs store. Scheduled collection uses the platform keys, and a source whose collector is hand-written (not a declarative row) still reads the platform key.</div>}
         </Section>
 
         <Section label="Current value">

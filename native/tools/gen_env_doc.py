@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
 """Generate docs/ENVIRONMENT.md: every environment variable the native tree reads.
 
-<<<<<<< HEAD
-Scans native/{core,lib,collectors,main.c,registry.c} for getenv("NAME"), the
+Scans native/{core,lib,collectors,main.c,registry.c} for getenv("NAME"),
+jo_getenv("NAME") (a credential a workspace key can supply, lib/joenv.c), the
 ONE typed reader lib/joenv.h (jo_env_ll/long/int/double[_strict], jo_env_bool,
-jo_env_str: "NAME", default, min, max) and the few surviving domain wrappers
-(env_days) / jo_env. A default is reported only when the call site spells a
+jo_env_str: "NAME", default, min, max), the few surviving domain wrappers
+(env_days) / jo_env, and the older helper forms env_int/env_long/env_ll/
+env_double/env_pos/env_nonempty/env_truthy/env_str/sanc_env_int ("NAME",
+default) that a merged tree may still carry (default only, no range). A default is reported only when the call site spells a
 literal; the accepted range is reported from the reader's min/max when the call
 site spells them (a name or an expression of capitals, e.g. INT_MAX). It is a
-=======
-Scans native/{core,lib,collectors,main.c,registry.c} for getenv("NAME"), jo_getenv("NAME") (a
-credential a workspace key can supply, lib/joenv.c) and the
-helper forms env_int/env_long/env_ll/env_double/env_days/env_pos/env_nonempty/
-env_truthy/env_str/jo_env/sanc_env_int ("NAME", default). A default is reported
-only when the call site spells a literal; otherwise the cell says "-". It is a
->>>>>>> origin/main
 static scan, so a name built at runtime (snprintf into a buffer, then getenv) is
 NOT seen — the page says so.
 
@@ -29,9 +24,9 @@ OUT = os.path.join(os.path.dirname(NATIVE), "docs", "ENVIRONMENT.md")
 ROOTS = ["core", "lib", "collectors", "main.c", "registry.c"]
 EXTS = (".c", ".h", ".inc")
 
-<<<<<<< HEAD
 READER = r"jo_env_(?:ll|long|int|double)(?:_strict)?|jo_env_bool|jo_env_str"
-HELPERS = r"(?:getenv|jo_env|env_days|" + READER + r")"
+HELPERS = (r"(?:getenv|jo_getenv|jo_env|env_days|env_int|env_long|env_ll|env_double|env_pos|"
+           r"env_nonempty|env_truthy|env_str|sanc_env_int|" + READER + r")")
 CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"')
 NUM = re.compile(r'^\(?-?\d[\d.]*[uUlLfF]*\)?$|^"[^"]*"$|^(?:true|false)$')
 # A page-ceiling knob handed to lib/pagewalk.c as a string (pw_page_ceiling /
@@ -63,11 +58,6 @@ def call_args(text, i):
             cur += ch
         i += 1
     return out
-=======
-HELPERS = r"(?:getenv|jo_getenv|jo_env|env_int|env_long|env_ll|env_double|env_days|env_pos|env_nonempty|env_truthy|env_str|sanc_env_int)"
-CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"\s*(?:,\s*([^,)]*(?:\([^)]*\))?[^,)]*))?')
-NUM = re.compile(r'^\(?-?\d[\d.]*[uUlLfF]*\)?$|^"[^"]*"$|^(?:true|false)$')
->>>>>>> origin/main
 
 
 def files():
@@ -84,10 +74,7 @@ def files():
 def scan():
     where = collections.defaultdict(set)
     defaults = collections.defaultdict(set)
-<<<<<<< HEAD
     ranges = collections.defaultdict(set)
-=======
->>>>>>> origin/main
     for path in sorted(set(files())):
         rel = os.path.relpath(path, NATIVE).replace(os.sep, "/")
         try:
@@ -95,10 +82,9 @@ def scan():
         except OSError:
             continue
         for m in CALL.finditer(text):
-<<<<<<< HEAD
             fn, name = m.group(1), m.group(2)
             where[name].add(rel)
-            if fn in ("getenv", "jo_env"):
+            if fn in ("getenv", "jo_getenv", "jo_env"):
                 continue
             args = call_args(text, m.end())          # args after the NAME literal
             if args and args[0] == "":                # `"NAME", d` -> ["", " d", ...]
@@ -118,18 +104,6 @@ def scan():
 
 
 def render(where, defaults, ranges):
-=======
-            fn, name, dflt = m.group(1), m.group(2), m.group(3)
-            where[name].add(rel)
-            if fn not in ("getenv", "jo_getenv", "jo_env") and dflt is not None:
-                d = dflt.strip()
-                if NUM.match(d):
-                    defaults[name].add(d)
-    return where, defaults
-
-
-def render(where, defaults):
->>>>>>> origin/main
     def fmt_files(fs):
         fs = sorted(fs)
         # Collectors are numerous; collapse a long list rather than print 400 paths.
@@ -143,8 +117,7 @@ def render(where, defaults):
         "(or the script) to refresh. -->",
         "",
         "Every variable the native tree reads, found by a static scan of `core/`, `lib/`, "
-<<<<<<< HEAD
-        "`collectors/`, `main.c` and `registry.c` for `getenv(\"NAME\")` and "
+        "`collectors/`, `main.c` and `registry.c` for `getenv(\"NAME\")`, `jo_getenv` (a credential a workspace key can supply) and "
         "the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, "
         "their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`. **Default** is shown only where "
         "the call site spells a literal (a blank means the default is computed, handled by the caller, or "
@@ -162,34 +135,13 @@ def render(where, defaults):
         d = ", ".join("`%s`" % x for x in sorted(defaults.get(name, ())))
         r = ", ".join("`%s`" % x for x in sorted(ranges.get(name, ())))
         out.append("| `%s` | %s | %s | %s |" % (name, d or "", r, fmt_files(where[name])))
-=======
-        "`collectors/`, `main.c` and `registry.c` for `getenv(\"NAME\")` and the "
-        "`env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/"
-        "`env_str`/`jo_env`/`sanc_env_int` helpers. **Default** is shown only where the call site "
-        "spells a literal (a blank means the default is computed, handled by the caller, or the "
-        "variable is optional). Names assembled at runtime are not seen by a text scan.",
-        "",
-        "%d variables. A first-boot subset, with example values, is in `.env.example`." % len(where),
-        "",
-        "| Variable | Default | Read in |",
-        "| --- | --- | --- |",
-    ]
-    for name in sorted(where):
-        d = ", ".join("`%s`" % x for x in sorted(defaults.get(name, ())))
-        out.append("| `%s` | %s | %s |" % (name, d or "", fmt_files(where[name])))
->>>>>>> origin/main
     out.append("")
     return "\n".join(out)
 
 
 def main():
-<<<<<<< HEAD
     where, defaults, ranges = scan()
     text = render(where, defaults, ranges)
-=======
-    where, defaults = scan()
-    text = render(where, defaults)
->>>>>>> origin/main
     if "--check" in sys.argv:
         cur = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else None
         if cur != text:

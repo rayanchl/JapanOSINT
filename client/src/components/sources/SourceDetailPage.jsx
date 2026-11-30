@@ -320,10 +320,6 @@ export default function SourceDetailPage() {
   const isOperator = Boolean(auth?.isPlatformAdmin);
   const [allRuns, setAllRuns] = useState(false);
   const [regen, setRegen] = useState(false);
-  /* POST /api/intel/sources/:id/run is allowed to a platform operator or the
-   * active workspace's owner/admin (httpd.c, the /run route); everyone else
-   * gets 403. The button was shown to every reader (2026-11-07). */
-  const canRun = auth?.isPlatformAdmin === true || Boolean(auth?.canManageWorkspace);
   /* After a write, re-read the detail past the server's 10 s snapshot cache:
    * `fresh=1` asks it to skip the cache, and a server that does not know the
    * parameter ignores it. */

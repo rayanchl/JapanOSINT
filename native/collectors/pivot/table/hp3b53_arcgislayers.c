@@ -4085,13 +4085,8 @@ static const hp_source HP3B53_ARCGISLAYERS[] = {
       "directory advertises the rest." },
 
   { .id = "JO53_AGS_GISSERVICES_BOAT_LAUNCH", .name = "gisservices.dec.ny.gov — Boat Launch (ArcGIS "
-<<<<<<< HEAD
-      "dec_backcountry_features layer 3)",
-    .category = "transport", .collector = "world_gis_transport", .portal = "https://gisservices.dec.ny.gov",
-=======
       "dil_water_activities layer 5)",
-    .category = "transport", .portal = "https://gisservices.dec.ny.gov",
->>>>>>> origin/main
+    .category = "transport", .collector = "world_gis_transport", .portal = "https://gisservices.dec.ny.gov",
     .record_type = "gis-feature",
     .tags = "\"arcgis\",\"gis\",\"feature-layer\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

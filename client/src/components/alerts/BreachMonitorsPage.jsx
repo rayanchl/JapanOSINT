@@ -1,5 +1,4 @@
-import React, { useCallback, useState } from 'react';
-import useLoadOnChange from '../../hooks/useLoadOnChange.js';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LuRefreshCw, LuShieldPlus, LuTrash2, LuShieldCheck, LuShieldAlert, LuLock } from 'react-icons/lu';
 import { api, errorMessage, ApiError } from '../../api/client.js';
