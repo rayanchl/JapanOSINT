@@ -98002,6 +98002,4230 @@ static const hp_source HP3B67_SOCRATA[] = {
       "keyed on :id. From a complete scroll of the api.us.socrata.com "
       "federated catalogue (43,369 datasets, 285 domains), selected "
       "most-viewed first, round-robin across domains." },
+  { .id = "JO67_SOCRATA_04E2D1F8E5", .name = "opendata.fcgov.com - 2024 Fort Collins City Employee Base Pay",
+    .name_ja = "opendata.fcgov.com - 2024 Fort Collins City Employee Base Pay",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/rgxe-nfe5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rgxe-nfe5 (2024 Fort Collins City Employee Base "
+      "Pay) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_06A732A565", .name = "opendata.fcgov.com - Fort Collins Floodwarning Stream Gage Stage "
+      "& Flow Data",
+    .name_ja = "opendata.fcgov.com - Fort Collins Floodwarning Stream Gage Stage & Flow Data",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/f5as-vvbj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset f5as-vvbj (Fort Collins Floodwarning Stream Gage "
+      "Stage & Flow Data) on opendata.fcgov.com. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_08580E0760", .name = "opendata.fcgov.com - City of Fort Collins Wastewater",
+    .name_ja = "opendata.fcgov.com - City of Fort Collins Wastewater",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/dn37-qz6d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dn37-qz6d (City of Fort Collins Wastewater) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0B00869D79", .name = "opendata.fcgov.com - Fort Collins UCR Crime Totals",
+    .name_ja = "opendata.fcgov.com - Fort Collins UCR Crime Totals",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/c2i2-fbh4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset c2i2-fbh4 (Fort Collins UCR Crime Totals) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0B52F30812", .name = "opendata.fcgov.com - Fort Collins Homeless/Transient Police "
+      "Contacts",
+    .name_ja = "opendata.fcgov.com - Fort Collins Homeless/Transient Police Contacts",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/htfg-p5ej.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset htfg-p5ej (Fort Collins Homeless/Transient "
+      "Police Contacts) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_17BC134C67", .name = "opendata.fcgov.com - Daily Fort Collins OpenData Portal "
+      "Analytics",
+    .name_ja = "opendata.fcgov.com - Daily Fort Collins OpenData Portal Analytics",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/nud3-h3q5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset nud3-h3q5 (Daily Fort Collins OpenData Portal "
+      "Analytics) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_1F2747516F", .name = "opendata.fcgov.com - Fort Collins Alexa Abbreviations",
+    .name_ja = "opendata.fcgov.com - Fort Collins Alexa Abbreviations",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/cemb-9ttp.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset cemb-9ttp (Fort Collins Alexa Abbreviations) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_214FBA7DFD", .name = "opendata.fcgov.com - Fort Collins OpenBook Funds",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenBook Funds",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/369w-9876.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 369w-9876 (Fort Collins OpenBook Funds) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_34C215DEF7", .name = "opendata.fcgov.com - 2023 Fort Collins City Employee Base Pay",
+    .name_ja = "opendata.fcgov.com - 2023 Fort Collins City Employee Base Pay",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/yney-zfys.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset yney-zfys (2023 Fort Collins City Employee Base "
+      "Pay) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_36F19042BF", .name = "opendata.fcgov.com - Fort Collins Shelter Service Data",
+    .name_ja = "opendata.fcgov.com - Fort Collins Shelter Service Data",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/u8nn-nj59.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset u8nn-nj59 (Fort Collins Shelter Service Data) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_3788B544D5", .name = "opendata.fcgov.com - Support Fort Collins Business during "
+      "COVID-19 Product Options search data",
+    .name_ja = "opendata.fcgov.com - Support Fort Collins Business during COVID-19 Product Options search data",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/b6e9-22f8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset b6e9-22f8 (Support Fort Collins Business during "
+      "COVID-19 Product Options search data) on opendata.fcgov.com. "
+      "SODA /resource records, $offset paging, keyed on :id. From a "
+      "complete scroll of the api.us.socrata.com federated catalogue "
+      "(43,369 datasets, 285 domains), selected most-viewed first, "
+      "round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_40D774B302", .name = "opendata.fcgov.com - Fort Collins OpenBook Vendors",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenBook Vendors",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/6eq5-g3gk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 6eq5-g3gk (Fort Collins OpenBook Vendors) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_40FFF7E1E7", .name = "opendata.fcgov.com - Fort Collins OpenBook Departments",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenBook Departments",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/mf2v-ctau.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset mf2v-ctau (Fort Collins OpenBook Departments) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_44585BB0B5", .name = "opendata.fcgov.com - Daily Fort Collins OpenBook Analytics",
+    .name_ja = "opendata.fcgov.com - Daily Fort Collins OpenBook Analytics",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/y7nd-j6up.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset y7nd-j6up (Daily Fort Collins OpenBook "
+      "Analytics) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_4B009ACFBD", .name = "opendata.fcgov.com - Fort Collins West Nile Mosquito Traps",
+    .name_ja = "opendata.fcgov.com - Fort Collins West Nile Mosquito Traps",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/us38-2gbe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset us38-2gbe (Fort Collins West Nile Mosquito "
+      "Traps) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_50AF3DF345", .name = "opendata.fcgov.com - 2020 Fort Collins City Employee Base Pay",
+    .name_ja = "opendata.fcgov.com - 2020 Fort Collins City Employee Base Pay",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/nit5-kfur.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset nit5-kfur (2020 Fort Collins City Employee Base "
+      "Pay) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_5C5CBA67C4", .name = "opendata.fcgov.com - City of Fort Collins Water Quality",
+    .name_ja = "opendata.fcgov.com - City of Fort Collins Water Quality",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/8n27-taq6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 8n27-taq6 (City of Fort Collins Water Quality) "
+      "on opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_606A6C1905", .name = "opendata.fcgov.com - 2016 Fort Collins City Employee Earnings",
+    .name_ja = "opendata.fcgov.com - 2016 Fort Collins City Employee Earnings",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/xd7s-sc5s.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset xd7s-sc5s (2016 Fort Collins City Employee "
+      "Earnings) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_66D6287AE7", .name = "opendata.fcgov.com - Fort Collins City Facilities Utility Use",
+    .name_ja = "opendata.fcgov.com - Fort Collins City Facilities Utility Use",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/igj4-de4p.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset igj4-de4p (Fort Collins City Facilities Utility "
+      "Use) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_753EB9F1BB", .name = "opendata.fcgov.com - 2010 Fort Collins City Employee Earnings",
+    .name_ja = "opendata.fcgov.com - 2010 Fort Collins City Employee Earnings",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/su29-rxw3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset su29-rxw3 (2010 Fort Collins City Employee "
+      "Earnings) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_782E761378", .name = "opendata.fcgov.com - Fort Collins Water Rate History (no use "
+      "reduction)",
+    .name_ja = "opendata.fcgov.com - Fort Collins Water Rate History (no use reduction)",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/jyyq-ub9w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset jyyq-ub9w (Fort Collins Water Rate History (no "
+      "use reduction)) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7F9410ECDC", .name = "opendata.fcgov.com - 2017 Fort Collins City Employee Earnings",
+    .name_ja = "opendata.fcgov.com - 2017 Fort Collins City Employee Earnings",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ix3f-8s6j.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ix3f-8s6j (2017 Fort Collins City Employee "
+      "Earnings) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7FA76C6D6F", .name = "opendata.fcgov.com - City of Fort Collins Water Demand",
+    .name_ja = "opendata.fcgov.com - City of Fort Collins Water Demand",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ia5t-gxxe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ia5t-gxxe (City of Fort Collins Water Demand) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_804F874A50", .name = "opendata.fcgov.com - Weekly Fort Collins OpenData Portal "
+      "Analytics",
+    .name_ja = "opendata.fcgov.com - Weekly Fort Collins OpenData Portal Analytics",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/it47-5a8q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset it47-5a8q (Weekly Fort Collins OpenData Portal "
+      "Analytics) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_857B086465", .name = "opendata.fcgov.com - 2018 Fort Collins City Employee Earnings",
+    .name_ja = "opendata.fcgov.com - 2018 Fort Collins City Employee Earnings",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/q73q-23qk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset q73q-23qk (2018 Fort Collins City Employee "
+      "Earnings) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8B51035945", .name = "opendata.fcgov.com - Support Fort Collins Business during "
+      "COVID-19",
+    .name_ja = "opendata.fcgov.com - Support Fort Collins Business during COVID-19",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/my5h-qknb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset my5h-qknb (Support Fort Collins Business during "
+      "COVID-19) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8E5CBD689D", .name = "opendata.fcgov.com - 2021 Fort Collins City Employee Base Pay",
+    .name_ja = "opendata.fcgov.com - 2021 Fort Collins City Employee Base Pay",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/8k7k-3hwc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 8k7k-3hwc (2021 Fort Collins City Employee Base "
+      "Pay) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_97AE4BC93B", .name = "opendata.fcgov.com - Fort Collins Published Asset Inventory",
+    .name_ja = "opendata.fcgov.com - Fort Collins Published Asset Inventory",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/hjfc-8qj5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset hjfc-8qj5 (Fort Collins Published Asset "
+      "Inventory) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_9B6BA2FD54", .name = "opendata.fcgov.com - Access Fort Collins Data",
+    .name_ja = "opendata.fcgov.com - Access Fort Collins Data",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ckbp-tcy4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ckbp-tcy4 (Access Fort Collins Data) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_9DE86743FF", .name = "opendata.fcgov.com - 2019 Fort Collins City Employee Earnings",
+    .name_ja = "opendata.fcgov.com - 2019 Fort Collins City Employee Earnings",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/fbnn-74xe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset fbnn-74xe (2019 Fort Collins City Employee "
+      "Earnings) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_A1F212E32E", .name = "opendata.fcgov.com - Fort Collins Solar Installations",
+    .name_ja = "opendata.fcgov.com - Fort Collins Solar Installations",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/3ku5-x4k9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 3ku5-x4k9 (Fort Collins Solar Installations) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_A250E96062", .name = "opendata.fcgov.com - 2014 Fort Collins City Employee Earnings",
+    .name_ja = "opendata.fcgov.com - 2014 Fort Collins City Employee Earnings",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/qdtu-ajia.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset qdtu-ajia (2014 Fort Collins City Employee "
+      "Earnings) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_A2D9CFB60A", .name = "opendata.fcgov.com - Fort Collins OpenBook Service Areas",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenBook Service Areas",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ruch-kajf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ruch-kajf (Fort Collins OpenBook Service Areas) "
+      "on opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_A661F29C4B", .name = "opendata.fcgov.com - City of Fort Collins Building IDs",
+    .name_ja = "opendata.fcgov.com - City of Fort Collins Building IDs",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ytk2-zimb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ytk2-zimb (City of Fort Collins Building IDs) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_B550F62095", .name = "opendata.fcgov.com - Fort Collins OpenBook Expense Type",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenBook Expense Type",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ujzg-88b3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ujzg-88b3 (Fort Collins OpenBook Expense Type) "
+      "on opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_B644A1C1EF", .name = "opendata.fcgov.com - Fort Collins Floodwarning Rain Gage Data",
+    .name_ja = "opendata.fcgov.com - Fort Collins Floodwarning Rain Gage Data",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/g87z-rviz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset g87z-rviz (Fort Collins Floodwarning Rain Gage "
+      "Data) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_B7CB6EE7F2", .name = "opendata.fcgov.com - Fort Collins Public Incident Log",
+    .name_ja = "opendata.fcgov.com - Fort Collins Public Incident Log",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ht5q-h5ms.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ht5q-h5ms (Fort Collins Public Incident Log) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_C0F9A02320", .name = "opendata.fcgov.com - 2022 Fort Collins City Employee Base Pay",
+    .name_ja = "opendata.fcgov.com - 2022 Fort Collins City Employee Base Pay",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/dap4-c2ia.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dap4-c2ia (2022 Fort Collins City Employee Base "
+      "Pay) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C16EF495F7", .name = "opendata.fcgov.com - Fort Collins Council Expenses",
+    .name_ja = "opendata.fcgov.com - Fort Collins Council Expenses",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/x5rb-imrq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset x5rb-imrq (Fort Collins Council Expenses) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_D32CEDF1AD", .name = "opendata.fcgov.com - Fort Collins OpenData Asset Timeline - "
+      "Datatypes",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenData Asset Timeline - Datatypes",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/m2p7-i4pg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset m2p7-i4pg (Fort Collins OpenData Asset Timeline "
+      "- Datatypes) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D4D34904DD", .name = "opendata.fcgov.com - Fort Collins Water Rate History (with use "
+      "reduction)",
+    .name_ja = "opendata.fcgov.com - Fort Collins Water Rate History (with use reduction)",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/ccfx-fb99.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ccfx-fb99 (Fort Collins Water Rate History (with "
+      "use reduction)) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D816F20FB9", .name = "opendata.fcgov.com - Fort Collins Quarterly Employment and Wages",
+    .name_ja = "opendata.fcgov.com - Fort Collins Quarterly Employment and Wages",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/x56t-7p4g.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset x56t-7p4g (Fort Collins Quarterly Employment and "
+      "Wages) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_DA11F2A794", .name = "opendata.fcgov.com - Weekly Fort Collins OpenBook Analytics",
+    .name_ja = "opendata.fcgov.com - Weekly Fort Collins OpenBook Analytics",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/b86c-q8r9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset b86c-q8r9 (Weekly Fort Collins OpenBook "
+      "Analytics) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_E8A85AC308", .name = "opendata.fcgov.com - Support Fort Collins Business during "
+      "COVID-19 Availability search data",
+    .name_ja = "opendata.fcgov.com - Support Fort Collins Business during COVID-19 Availability search data",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/s7qn-e795.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset s7qn-e795 (Support Fort Collins Business during "
+      "COVID-19 Availability search data) on opendata.fcgov.com. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_EB93130F80", .name = "opendata.fcgov.com - Fort Collins OpenData Asset Timeline - "
+      "Categories",
+    .name_ja = "opendata.fcgov.com - Fort Collins OpenData Asset Timeline - Categories",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/g95p-dtf8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset g95p-dtf8 (Fort Collins OpenData Asset Timeline "
+      "- Categories) on opendata.fcgov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_EDBD32D2D1", .name = "opendata.fcgov.com - 2025 Fort Collins City Employee Base Pay",
+    .name_ja = "opendata.fcgov.com - 2025 Fort Collins City Employee Base Pay",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/3ahc-jpuf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 3ahc-jpuf (2025 Fort Collins City Employee Base "
+      "Pay) on opendata.fcgov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_F0188F8F02", .name = "opendata.fcgov.com - Current Building Permits",
+    .name_ja = "opendata.fcgov.com - Current Building Permits",
+    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://opendata.fcgov.com/resource/fvgz-viez.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset fvgz-viez (Current Building Permits) on "
+      "opendata.fcgov.com. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_DEE943A07B", .name = "performance.cityofdavenportiowa.com - City of Davenport Payroll",
+    .name_ja = "performance.cityofdavenportiowa.com - City of Davenport Payroll",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/bpfa-8zxt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset bpfa-8zxt (City of Davenport Payroll) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3D894E0E51", .name = "data.miamigov.com - City of Miami Service Requests (Beta)",
+    .name_ja = "data.miamigov.com - City of Miami Service Requests (Beta)",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/6q9s-asrs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 6q9s-asrs (City of Miami Service Requests "
+      "(Beta)) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_39471C453C", .name = "performance.cityofrc.us - Fire Incidents Count Full",
+    .name_ja = "performance.cityofrc.us - Fire Incidents Count Full",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/gznk-kkf7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset gznk-kkf7 (Fire Incidents Count Full) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_79A7EDB7B8", .name = "performance.providenceri.gov - Bicycle Infrastructure",
+    .name_ja = "performance.providenceri.gov - Bicycle Infrastructure",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/g8jx-p4xc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset g8jx-p4xc (Bicycle Infrastructure) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_F715DF8151", .name = "data.urbanaillinois.us - Police Incidents from 1988 - Feb 2023",
+    .name_ja = "data.urbanaillinois.us - Police Incidents from 1988 - Feb 2023",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/uj4k-8xe8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset uj4k-8xe8 (Police Incidents from 1988 - Feb "
+      "2023) on data.urbanaillinois.us. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_0232C201C6", .name = "priv-data.ojp.usdoj.gov - Body Worn Camera Resources",
+    .name_ja = "priv-data.ojp.usdoj.gov - Body Worn Camera Resources",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/ak2j-ub9q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ak2j-ub9q (Body Worn Camera Resources) on "
+      "priv-data.ojp.usdoj.gov. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_882316C4EB", .name = "data.nhitc.org - NJ Race percent data by CT",
+    .name_ja = "data.nhitc.org - NJ Race percent data by CT",
+    .category = "open-data", .portal = "https://data.nhitc.org/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.nhitc.org/resource/e2xe-m4i3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset e2xe-m4i3 (NJ Race percent data by CT) on "
+      "data.nhitc.org. SODA /resource records, $offset paging, keyed on "
+      ":id. From a complete scroll of the api.us.socrata.com federated "
+      "catalogue (43,369 datasets, 285 domains), selected most-viewed "
+      "first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_10B2A64D8A", .name = "performance.cityofdavenportiowa.com - Pothole Response Time",
+    .name_ja = "performance.cityofdavenportiowa.com - Pothole Response Time",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/88q2-4vnj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 88q2-4vnj (Pothole Response Time) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_92F45779AD", .name = "data.miamigov.com - Building Tree Permits from 2014 to Present",
+    .name_ja = "data.miamigov.com - Building Tree Permits from 2014 to Present",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/kyut-b7du.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset kyut-b7du (Building Tree Permits from 2014 to "
+      "Present) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_10B9D487A6", .name = "performance.cityofrc.us - PD Crime Reports With Call Codes",
+    .name_ja = "performance.cityofrc.us - PD Crime Reports With Call Codes",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/cnpb-8s3c.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset cnpb-8s3c (PD Crime Reports With Call Codes) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_B4FFCC9A38", .name = "performance.providenceri.gov - High Priority Actions Rollup",
+    .name_ja = "performance.providenceri.gov - High Priority Actions Rollup",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/g492-sje2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset g492-sje2 (High Priority Actions Rollup) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_0FD5C60750", .name = "data.urbanaillinois.us - Urbana Police Arrests from 1988 - Feb "
+      "2023",
+    .name_ja = "data.urbanaillinois.us - Urbana Police Arrests from 1988 - Feb 2023",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/afbd-8beq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset afbd-8beq (Urbana Police Arrests from 1988 - Feb "
+      "2023) on data.urbanaillinois.us. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_0F64F6E6A3", .name = "priv-data.ojp.usdoj.gov - PSRAC Tool Selector",
+    .name_ja = "priv-data.ojp.usdoj.gov - PSRAC Tool Selector",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/e882-m97r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset e882-m97r (PSRAC Tool Selector) on "
+      "priv-data.ojp.usdoj.gov. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0A28907076", .name = "data.nhitc.org - US Census 2020 County and Tract Gazetteer",
+    .name_ja = "data.nhitc.org - US Census 2020 County and Tract Gazetteer",
+    .category = "open-data", .portal = "https://data.nhitc.org/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.nhitc.org/resource/5jjj-apxn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 5jjj-apxn (US Census 2020 County and Tract "
+      "Gazetteer) on data.nhitc.org. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_93DB7CBF4E", .name = "performance.cityofdavenportiowa.com - Number of Fire Department "
+      "Calls for Service",
+    .name_ja = "performance.cityofdavenportiowa.com - Number of Fire Department Calls for Service",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/mynq-nwg5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset mynq-nwg5 (Number of Fire Department Calls for "
+      "Service) on performance.cityofdavenportiowa.com. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_18EBA61152", .name = "data.miamigov.com - Building Permits Issued By City Of Miami "
+      "From 2014 To Present",
+    .name_ja = "data.miamigov.com - Building Permits Issued By City Of Miami From 2014 To Present",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/7ey5-m434.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 7ey5-m434 (Building Permits Issued By City Of "
+      "Miami From 2014 To Present) on data.miamigov.com. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_4A7CBFB909", .name = "performance.cityofrc.us - PD Traffic Incidents Total History",
+    .name_ja = "performance.cityofrc.us - PD Traffic Incidents Total History",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/vd8t-gew9.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset vd8t-gew9 (PD Traffic Incidents Total History) "
+      "on performance.cityofrc.us. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_466CDC031E", .name = "performance.providenceri.gov - Solar Installed Capacity",
+    .name_ja = "performance.providenceri.gov - Solar Installed Capacity",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/jhtn-2xcv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset jhtn-2xcv (Solar Installed Capacity) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C85F0FA0B2", .name = "data.urbanaillinois.us - Community Development Permits Issued",
+    .name_ja = "data.urbanaillinois.us - Community Development Permits Issued",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/9rzq-mqbh.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 9rzq-mqbh (Community Development Permits Issued) "
+      "on data.urbanaillinois.us. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_E2581E9523", .name = "priv-data.ojp.usdoj.gov - PSRAC Validation Resources",
+    .name_ja = "priv-data.ojp.usdoj.gov - PSRAC Validation Resources",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/7syt-ki9g.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 7syt-ki9g (PSRAC Validation Resources) on "
+      "priv-data.ojp.usdoj.gov. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_E15E9EE5BC", .name = "performance.cityofdavenportiowa.com - Number of Construction "
+      "Permits",
+    .name_ja = "performance.cityofdavenportiowa.com - Number of Construction Permits",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/9cns-rzvq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 9cns-rzvq (Number of Construction Permits) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_1D9C16F279", .name = "data.miamigov.com - Resident Satisfaction Survey Results 2017",
+    .name_ja = "data.miamigov.com - Resident Satisfaction Survey Results 2017",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/buav-hqt3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset buav-hqt3 (Resident Satisfaction Survey Results "
+      "2017) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_2B988115D9", .name = "performance.cityofrc.us - CSD_Playhouse",
+    .name_ja = "performance.cityofrc.us - CSD_Playhouse",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/6ad2-q4p2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 6ad2-q4p2 (CSD_Playhouse) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0B478EF23E", .name = "performance.providenceri.gov - Community Gardens And Urban Farm "
+      "Count",
+    .name_ja = "performance.providenceri.gov - Community Gardens And Urban Farm Count",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/86my-yccg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 86my-yccg (Community Gardens And Urban Farm "
+      "Count) on performance.providenceri.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7229808583", .name = "data.urbanaillinois.us - Rental Inspection Grades Listing",
+    .name_ja = "data.urbanaillinois.us - Rental Inspection Grades Listing",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/tn7v-fm2b.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tn7v-fm2b (Rental Inspection Grades Listing) on "
+      "data.urbanaillinois.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0CCB7F3E73", .name = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Training "
+      "Dataset",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Training Dataset",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/8tjc-3ibv.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 8tjc-3ibv (NIJ's Recidivism Challenge Training "
+      "Dataset) on priv-data.ojp.usdoj.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C459692E5C", .name = "performance.cityofdavenportiowa.com - Monthly Rape Crimes",
+    .name_ja = "performance.cityofdavenportiowa.com - Monthly Rape Crimes",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/de42-rudk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset de42-rudk (Monthly Rape Crimes) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_330E816B02", .name = "data.miamigov.com - Miami FL- Revenues - Revenues",
+    .name_ja = "data.miamigov.com - Miami FL- Revenues - Revenues",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/ub3m-qgg5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ub3m-qgg5 (Miami FL- Revenues - Revenues) on "
+      "data.miamigov.com. SODA /resource records, $offset paging, keyed "
+      "on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_B0AF2CDEDC", .name = "performance.cityofrc.us - ACAC_Animal_Licenses",
+    .name_ja = "performance.cityofrc.us - ACAC_Animal_Licenses",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/csg5-5s49.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset csg5-5s49 (ACAC_Animal_Licenses) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_A47E8556D8", .name = "performance.providenceri.gov - Certified Green Buildings",
+    .name_ja = "performance.providenceri.gov - Certified Green Buildings",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/xgng-f8m8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset xgng-f8m8 (Certified Green Buildings) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C3C34E9227", .name = "data.urbanaillinois.us - Urbana Police Traffic Stops - Offense "
+      "Level (2012 - Feb 2023)",
+    .name_ja = "data.urbanaillinois.us - Urbana Police Traffic Stops - Offense Level (2012 - Feb 2023)",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/r5ht-r5ja.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset r5ht-r5ja (Urbana Police Traffic Stops - Offense "
+      "Level (2012 - Feb 2023)) on data.urbanaillinois.us. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_A52F69A161", .name = "priv-data.ojp.usdoj.gov - US Attorney Districts Shapefile "
+      "simplified",
+    .name_ja = "priv-data.ojp.usdoj.gov - US Attorney Districts Shapefile simplified",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/vigs-nsnz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset vigs-nsnz (US Attorney Districts Shapefile "
+      "simplified) on priv-data.ojp.usdoj.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_98407362BD", .name = "performance.cityofdavenportiowa.com - Housing and Infrastructure "
+      "Projects w/ Federal Funds",
+    .name_ja = "performance.cityofdavenportiowa.com - Housing and Infrastructure Projects w/ Federal Funds",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/i8k8-ukme.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset i8k8-ukme (Housing and Infrastructure Projects "
+      "w/ Federal Funds) on performance.cityofdavenportiowa.com. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_D36769B383", .name = "data.miamigov.com - Resident Satisfaction Survey Results 2018",
+    .name_ja = "data.miamigov.com - Resident Satisfaction Survey Results 2018",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/usdv-safk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset usdv-safk (Resident Satisfaction Survey Results "
+      "2018) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_55D3DD84AB", .name = "performance.cityofrc.us - ACAC_Animal_Outcomes",
+    .name_ja = "performance.cityofrc.us - ACAC_Animal_Outcomes",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/3zhc-t25i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 3zhc-t25i (ACAC_Animal_Outcomes) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_668B2086A6", .name = "performance.providenceri.gov - Forestry Dataset",
+    .name_ja = "performance.providenceri.gov - Forestry Dataset",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/v2y4-wnhs.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset v2y4-wnhs (Forestry Dataset) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_AA9AA442EB", .name = "data.urbanaillinois.us - City Budget and Spending (last 3 years)",
+    .name_ja = "data.urbanaillinois.us - City Budget and Spending (last 3 years)",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/mxvg-i4jj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset mxvg-i4jj (City Budget and Spending (last 3 "
+      "years)) on data.urbanaillinois.us. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_6EA2A1848A", .name = "priv-data.ojp.usdoj.gov - US Attorney Districts Shapefile",
+    .name_ja = "priv-data.ojp.usdoj.gov - US Attorney Districts Shapefile",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/5fdt-n5ne.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 5fdt-n5ne (US Attorney Districts Shapefile) on "
+      "priv-data.ojp.usdoj.gov. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_879609EED8", .name = "performance.cityofdavenportiowa.com - Monthly Burglary Crimes",
+    .name_ja = "performance.cityofdavenportiowa.com - Monthly Burglary Crimes",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/wsh8-ca4b.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset wsh8-ca4b (Monthly Burglary Crimes) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_F562164EF6", .name = "data.miamigov.com - Miami FL- Expenditures - Expenditures",
+    .name_ja = "data.miamigov.com - Miami FL- Expenditures - Expenditures",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/27a5-g8c5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 27a5-g8c5 (Miami FL- Expenditures - "
+      "Expenditures) on data.miamigov.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_9DF4ABDE1E", .name = "performance.cityofrc.us - Fire Inspections",
+    .name_ja = "performance.cityofrc.us - Fire Inspections",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/4s2j-netw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4s2j-netw (Fire Inspections) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_73C15FA4BC", .name = "performance.providenceri.gov - Water Consumption Per Capita Per "
+      "Day",
+    .name_ja = "performance.providenceri.gov - Water Consumption Per Capita Per Day",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/x38j-putb.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset x38j-putb (Water Consumption Per Capita Per Day) "
+      "on performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D2DD9B9F81", .name = "data.urbanaillinois.us - Nuisance Complaints",
+    .name_ja = "data.urbanaillinois.us - Nuisance Complaints",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/tsn9-95m3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tsn9-95m3 (Nuisance Complaints) on "
+      "data.urbanaillinois.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0C369AFF00", .name = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Test "
+      "Dataset2",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Test Dataset2",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/pkdv-cwks.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset pkdv-cwks (NIJ's Recidivism Challenge Test "
+      "Dataset2) on priv-data.ojp.usdoj.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D970C49190", .name = "performance.cityofdavenportiowa.com - Monthly Robbery Crimes",
+    .name_ja = "performance.cityofdavenportiowa.com - Monthly Robbery Crimes",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/hdnn-fgbn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset hdnn-fgbn (Monthly Robbery Crimes) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C194667712", .name = "data.miamigov.com - City of Miami Active Positions",
+    .name_ja = "data.miamigov.com - City of Miami Active Positions",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/2ygh-fubg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 2ygh-fubg (City of Miami Active Positions) on "
+      "data.miamigov.com. SODA /resource records, $offset paging, keyed "
+      "on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_26CC0E2FE0", .name = "performance.cityofrc.us - Library Program Attendance Detailed",
+    .name_ja = "performance.cityofrc.us - Library Program Attendance Detailed",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/9rks-fpfa.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 9rks-fpfa (Library Program Attendance Detailed) "
+      "on performance.cityofrc.us. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_1A137D44F6", .name = "performance.providenceri.gov - COMMUTING",
+    .name_ja = "performance.providenceri.gov - COMMUTING",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/4qi6-yv68.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4qi6-yv68 (COMMUTING) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_838F73808C", .name = "data.urbanaillinois.us - IDOT Pedestrian Stop - Person level "
+      "(2016 - Feb 2023)",
+    .name_ja = "data.urbanaillinois.us - IDOT Pedestrian Stop - Person level (2016 - Feb 2023)",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/7sb6-4m5x.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 7sb6-4m5x (IDOT Pedestrian Stop - Person level "
+      "(2016 - Feb 2023)) on data.urbanaillinois.us. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_2A2BD2BB75", .name = "priv-data.ojp.usdoj.gov - Census Congressional Districts "
+      "Shapefile 2020 (20M)",
+    .name_ja = "priv-data.ojp.usdoj.gov - Census Congressional Districts Shapefile 2020 (20M)",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/sz6i-wjcm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset sz6i-wjcm (Census Congressional Districts "
+      "Shapefile 2020 (20M)) on priv-data.ojp.usdoj.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D1B671B114", .name = "performance.cityofdavenportiowa.com - Total Monthly Part I "
+      "Crimes",
+    .name_ja = "performance.cityofdavenportiowa.com - Total Monthly Part I Crimes",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/5ymi-cat5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 5ymi-cat5 (Total Monthly Part I Crimes) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_33C75D069C", .name = "data.miamigov.com - Resident Satisfaction Survey Results 2016",
+    .name_ja = "data.miamigov.com - Resident Satisfaction Survey Results 2016",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/j8cs-tust.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset j8cs-tust (Resident Satisfaction Survey Results "
+      "2016) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C04A527163", .name = "performance.cityofrc.us - 2015 Fire Inspection Data",
+    .name_ja = "performance.cityofrc.us - 2015 Fire Inspection Data",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/5e3r-2x3r.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 5e3r-2x3r (2015 Fire Inspection Data) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_9FA7262F11", .name = "performance.providenceri.gov - category_tiles",
+    .name_ja = "performance.providenceri.gov - category_tiles",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/s2zg-2hnm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset s2zg-2hnm (category_tiles) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_67578FF61D", .name = "data.urbanaillinois.us - Urbana: Open Expenditures - Payment "
+      "Details",
+    .name_ja = "data.urbanaillinois.us - Urbana: Open Expenditures - Payment Details",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/uxyi-367i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset uxyi-367i (Urbana: Open Expenditures - Payment "
+      "Details) on data.urbanaillinois.us. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_CD83AADCA9", .name = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - "
+      "Violent Incidents",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - Violent Incidents",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/ywib-k8rj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ywib-k8rj (NIBRS National Estimates Archive - "
+      "Violent Incidents) on priv-data.ojp.usdoj.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_EDCFA0443A", .name = "performance.cityofdavenportiowa.com - Investigated Nuisance "
+      "Calls",
+    .name_ja = "performance.cityofdavenportiowa.com - Investigated Nuisance Calls",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/h8mt-f4sz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset h8mt-f4sz (Investigated Nuisance Calls) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3DB3E30DA7", .name = "data.miamigov.com - Test",
+    .name_ja = "data.miamigov.com - Test",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/73uv-qcbw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 73uv-qcbw (Test) on data.miamigov.com. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_E9DA3B1C36", .name = "performance.cityofrc.us - Fire Community Outreach Data",
+    .name_ja = "performance.cityofrc.us - Fire Community Outreach Data",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/r7eg-iuqf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset r7eg-iuqf (Fire Community Outreach Data) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_5C7523212C", .name = "performance.providenceri.gov - Alternative Transportation",
+    .name_ja = "performance.providenceri.gov - Alternative Transportation",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/bbke-nhrk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset bbke-nhrk (Alternative Transportation) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D89A6466A9", .name = "data.urbanaillinois.us - Rental Inspection Grades History",
+    .name_ja = "data.urbanaillinois.us - Rental Inspection Grades History",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/ydun-zxac.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ydun-zxac (Rental Inspection Grades History) on "
+      "data.urbanaillinois.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_E6D254F224", .name = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Test "
+      "Dataset3",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Test Dataset3",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/c8pf-ybds.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset c8pf-ybds (NIJ's Recidivism Challenge Test "
+      "Dataset3) on priv-data.ojp.usdoj.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D5187E03A3", .name = "performance.cityofdavenportiowa.com - QCCVB Economic Impact of "
+      "Tourism",
+    .name_ja = "performance.cityofdavenportiowa.com - QCCVB Economic Impact of Tourism",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/ww5x-fjmk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ww5x-fjmk (QCCVB Economic Impact of Tourism) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_A3BBCAF471", .name = "data.miamigov.com - Resident Satisfaction Survey Results 2015",
+    .name_ja = "data.miamigov.com - Resident Satisfaction Survey Results 2015",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/det7-x8ha.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset det7-x8ha (Resident Satisfaction Survey Results "
+      "2015) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D42D2AB187", .name = "performance.cityofrc.us - PD Crime Stats Response Time",
+    .name_ja = "performance.cityofrc.us - PD Crime Stats Response Time",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/jptt-i8pe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset jptt-i8pe (PD Crime Stats Response Time) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_77D67AE090", .name = "performance.providenceri.gov - Monthly Streetlight Electricity "
+      "Usage",
+    .name_ja = "performance.providenceri.gov - Monthly Streetlight Electricity Usage",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/sw6f-wzuw.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset sw6f-wzuw (Monthly Streetlight Electricity "
+      "Usage) on performance.providenceri.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_AA505778AC", .name = "data.urbanaillinois.us - City Website Analytics",
+    .name_ja = "data.urbanaillinois.us - City Website Analytics",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/uftn-sst4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset uftn-sst4 (City Website Analytics) on "
+      "data.urbanaillinois.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_23101E9DC9", .name = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Full "
+      "Dataset",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIJ's Recidivism Challenge Full Dataset",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/ynf5-u8nk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ynf5-u8nk (NIJ's Recidivism Challenge Full "
+      "Dataset) on priv-data.ojp.usdoj.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_227D6B35F3", .name = "performance.cityofdavenportiowa.com - DCSD Schools with Licensed "
+      "Afterschool Programming",
+    .name_ja = "performance.cityofdavenportiowa.com - DCSD Schools with Licensed Afterschool Programming",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/rqy9-nkgn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rqy9-nkgn (DCSD Schools with Licensed "
+      "Afterschool Programming) on performance.cityofdavenportiowa.com. "
+      "SODA /resource records, $offset paging, keyed on :id. From a "
+      "complete scroll of the api.us.socrata.com federated catalogue "
+      "(43,369 datasets, 285 domains), selected most-viewed first, "
+      "round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_C24AFDC4A2", .name = "data.miamigov.com - Resident Satisfaction Survey Results 2014",
+    .name_ja = "data.miamigov.com - Resident Satisfaction Survey Results 2014",
+    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.miamigov.com/resource/p9in-2tim.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset p9in-2tim (Resident Satisfaction Survey Results "
+      "2014) on data.miamigov.com. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_B9BC287590", .name = "performance.cityofrc.us - PD Crime Stats Response Time with "
+      "Decimals",
+    .name_ja = "performance.cityofrc.us - PD Crime Stats Response Time with Decimals",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/9e7c-ctig.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 9e7c-ctig (PD Crime Stats Response Time with "
+      "Decimals) on performance.cityofrc.us. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_F2E6906D23", .name = "performance.providenceri.gov - Commercial and Industrial Energy "
+      "Use",
+    .name_ja = "performance.providenceri.gov - Commercial and Industrial Energy Use",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/xjq4-et6k.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset xjq4-et6k (Commercial and Industrial Energy Use) "
+      "on performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_B6F01DA3F0", .name = "data.urbanaillinois.us - Urbana Police Traffic Stops (without "
+      "Offenses) from 2012 - Feb 2023",
+    .name_ja = "data.urbanaillinois.us - Urbana Police Traffic Stops (without Offenses) from 2012 - Feb 2023",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/ivbm-urzu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ivbm-urzu (Urbana Police Traffic Stops (without "
+      "Offenses) from 2012 - Feb 2023) on data.urbanaillinois.us. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_87DE018F40", .name = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - "
+      "Property Incidents",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - Property Incidents",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/bnq2-2hau.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset bnq2-2hau (NIBRS National Estimates Archive - "
+      "Property Incidents) on priv-data.ojp.usdoj.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_9A95D6FBC0", .name = "performance.cityofdavenportiowa.com - Police Community "
+      "Engagement",
+    .name_ja = "performance.cityofdavenportiowa.com - Police Community Engagement",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/sjt9-8kuy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset sjt9-8kuy (Police Community Engagement) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_E94C6E9B7E", .name = "performance.cityofrc.us - Fire Code Enforcement",
+    .name_ja = "performance.cityofrc.us - Fire Code Enforcement",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/63ym-r745.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 63ym-r745 (Fire Code Enforcement) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_3784134CCE", .name = "performance.providenceri.gov - Cast Iron Water Main Replacement",
+    .name_ja = "performance.providenceri.gov - Cast Iron Water Main Replacement",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/4qdh-wzvi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4qdh-wzvi (Cast Iron Water Main Replacement) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C0267FD8C2", .name = "data.urbanaillinois.us - Failure to Comply Citations",
+    .name_ja = "data.urbanaillinois.us - Failure to Comply Citations",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/4hcj-ubyi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4hcj-ubyi (Failure to Comply Citations) on "
+      "data.urbanaillinois.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_F2A7BDB1D3", .name = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - "
+      "Victimization Rates",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - Victimization Rates",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/fqq2-tcgy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset fqq2-tcgy (NIBRS National Estimates Archive - "
+      "Victimization Rates) on priv-data.ojp.usdoj.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3C0C25DED2", .name = "performance.cityofdavenportiowa.com - Monthly Vehicle Theft "
+      "Crimes",
+    .name_ja = "performance.cityofdavenportiowa.com - Monthly Vehicle Theft Crimes",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/tu7j-hja7.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tu7j-hja7 (Monthly Vehicle Theft Crimes) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_6D576CD38E", .name = "performance.cityofrc.us - CSD Volunteer Data",
+    .name_ja = "performance.cityofrc.us - CSD Volunteer Data",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/ejq3-u4pz.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ejq3-u4pz (CSD Volunteer Data) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_C34A4C52A8", .name = "performance.providenceri.gov - City Vehicle Emissions FY14-FY17",
+    .name_ja = "performance.providenceri.gov - City Vehicle Emissions FY14-FY17",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/rpsu-458t.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rpsu-458t (City Vehicle Emissions FY14-FY17) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_5B3C3309FA", .name = "data.urbanaillinois.us - Zoning",
+    .name_ja = "data.urbanaillinois.us - Zoning",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/6pnd-bcc8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 6pnd-bcc8 (Zoning) on data.urbanaillinois.us. "
+      "SODA /resource records, $offset paging, keyed on :id. From a "
+      "complete scroll of the api.us.socrata.com federated catalogue "
+      "(43,369 datasets, 285 domains), selected most-viewed first, "
+      "round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_F0324FF1E9", .name = "priv-data.ojp.usdoj.gov - Census Congressional District Shape "
+      "file 2021",
+    .name_ja = "priv-data.ojp.usdoj.gov - Census Congressional District Shape file 2021",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/jdvc-fysk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset jdvc-fysk (Census Congressional District Shape "
+      "file 2021) on priv-data.ojp.usdoj.gov. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_DEC0C1B2D6", .name = "performance.cityofdavenportiowa.com - Payroll_2018",
+    .name_ja = "performance.cityofdavenportiowa.com - Payroll_2018",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/28y9-w79q.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 28y9-w79q (Payroll_2018) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8A67611AD8", .name = "performance.cityofrc.us - Fire HOCPR Participants",
+    .name_ja = "performance.cityofrc.us - Fire HOCPR Participants",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/dvy6-jrhe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dvy6-jrhe (Fire HOCPR Participants) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_C6379628FD", .name = "performance.providenceri.gov - Compost Bins Sold (Annual)",
+    .name_ja = "performance.providenceri.gov - Compost Bins Sold (Annual)",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/f2n3-3deq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset f2n3-3deq (Compost Bins Sold (Annual)) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_9C541567DA", .name = "data.urbanaillinois.us - RentalInspectionZones",
+    .name_ja = "data.urbanaillinois.us - RentalInspectionZones",
+    .category = "open-data", .portal = "https://data.urbanaillinois.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.urbanaillinois.us/resource/ndmb-6znd.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ndmb-6znd (RentalInspectionZones) on "
+      "data.urbanaillinois.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_415522D1F3", .name = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - "
+      "Violent Offenses",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - Violent Offenses",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/cqmi-ycfq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset cqmi-ycfq (NIBRS National Estimates Archive - "
+      "Violent Offenses) on priv-data.ojp.usdoj.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_CBAC6CDFB2", .name = "performance.cityofdavenportiowa.com - Fire Dispatched Incidents",
+    .name_ja = "performance.cityofdavenportiowa.com - Fire Dispatched Incidents",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/cpb2-62bc.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset cpb2-62bc (Fire Dispatched Incidents) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D088C500FA", .name = "performance.cityofrc.us - Library_CheckedOut",
+    .name_ja = "performance.cityofrc.us - Library_CheckedOut",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/vy9d-t9m3.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset vy9d-t9m3 (Library_CheckedOut) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_70AE604889", .name = "performance.providenceri.gov - Trees",
+    .name_ja = "performance.providenceri.gov - Trees",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/ds89-m76u.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ds89-m76u (Trees) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_FE1EF7241A", .name = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - "
+      "Victimization Counts and Percentages",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - Victimization Counts and Percentages",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/tzxx-ctu6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tzxx-ctu6 (NIBRS National Estimates Archive - "
+      "Victimization Counts and Percentages) on "
+      "priv-data.ojp.usdoj.gov. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_F721BFA5CB", .name = "performance.cityofdavenportiowa.com - Resolved Snow Complaints",
+    .name_ja = "performance.cityofdavenportiowa.com - Resolved Snow Complaints",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/qchj-5ckx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset qchj-5ckx (Resolved Snow Complaints) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7A1B90EDD8", .name = "performance.cityofrc.us - PD Total Crime Summary 2014-2017",
+    .name_ja = "performance.cityofrc.us - PD Total Crime Summary 2014-2017",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/aze3-np3v.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset aze3-np3v (PD Total Crime Summary 2014-2017) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_0BDB776725", .name = "performance.providenceri.gov - wallpaper_banner",
+    .name_ja = "performance.providenceri.gov - wallpaper_banner",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/ad29-kpji.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ad29-kpji (wallpaper_banner) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_358FAC95B0", .name = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - "
+      "Property Offenses",
+    .name_ja = "priv-data.ojp.usdoj.gov - NIBRS National Estimates Archive - Property Offenses",
+    .category = "open-data", .portal = "https://priv-data.ojp.usdoj.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://priv-data.ojp.usdoj.gov/resource/4rg2-6x7i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4rg2-6x7i (NIBRS National Estimates Archive - "
+      "Property Offenses) on priv-data.ojp.usdoj.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_6CDBDD25BB", .name = "performance.cityofdavenportiowa.com - Vibrant Region",
+    .name_ja = "performance.cityofdavenportiowa.com - Vibrant Region",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/tr95-nw48.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tr95-nw48 (Vibrant Region) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_DE607FAA9A", .name = "performance.cityofrc.us - PD Crime Stats Response Time",
+    .name_ja = "performance.cityofrc.us - PD Crime Stats Response Time",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/efay-aqis.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset efay-aqis (PD Crime Stats Response Time) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_BC41B7DC84", .name = "performance.providenceri.gov - FY19 Roads Requests Report",
+    .name_ja = "performance.providenceri.gov - FY19 Roads Requests Report",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/mwqr-v2uf.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset mwqr-v2uf (FY19 Roads Requests Report) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D0F0AF886C", .name = "performance.cityofdavenportiowa.com - Police Total Calls for "
+      "Service",
+    .name_ja = "performance.cityofdavenportiowa.com - Police Total Calls for Service",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/rs3n-u3ea.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rs3n-u3ea (Police Total Calls for Service) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3B8F09BDEA", .name = "performance.cityofrc.us - Police Department Service Calls and "
+      "Response Times",
+    .name_ja = "performance.cityofrc.us - Police Department Service Calls and Response Times",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/9fh6-iib4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 9fh6-iib4 (Police Department Service Calls and "
+      "Response Times) on performance.cityofrc.us. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_AFF2238A8D", .name = "performance.providenceri.gov - Community Gardens",
+    .name_ja = "performance.providenceri.gov - Community Gardens",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/fzdp-dp72.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset fzdp-dp72 (Community Gardens) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7397C4331D", .name = "performance.cityofdavenportiowa.com - Number of Bids/RFPs",
+    .name_ja = "performance.cityofdavenportiowa.com - Number of Bids/RFPs",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/563s-58qg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 563s-58qg (Number of Bids/RFPs) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_CB06697C91", .name = "performance.cityofrc.us - Fire Emergency Management Program "
+      "Tracking",
+    .name_ja = "performance.cityofrc.us - Fire Emergency Management Program Tracking",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/tzpa-mart.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tzpa-mart (Fire Emergency Management Program "
+      "Tracking) on performance.cityofrc.us. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_B813BB76D2", .name = "performance.providenceri.gov - Streetlighting Energy Use in KWH "
+      "2010-2015",
+    .name_ja = "performance.providenceri.gov - Streetlighting Energy Use in KWH 2010-2015",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/exck-gn78.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset exck-gn78 (Streetlighting Energy Use in KWH "
+      "2010-2015) on performance.providenceri.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_1B92BB62F9", .name = "performance.cityofdavenportiowa.com - Transit Ridership",
+    .name_ja = "performance.cityofdavenportiowa.com - Transit Ridership",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/vxui-y4hm.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset vxui-y4hm (Transit Ridership) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8DCC023C1D", .name = "performance.cityofrc.us - Fire Emergency Management",
+    .name_ja = "performance.cityofrc.us - Fire Emergency Management",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/h4jr-t2i8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset h4jr-t2i8 (Fire Emergency Management) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_BD81A6A9E6", .name = "performance.providenceri.gov - Residential Energy Use",
+    .name_ja = "performance.providenceri.gov - Residential Energy Use",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/426p-6fpy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 426p-6fpy (Residential Energy Use) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3BC4B51C1E", .name = "performance.cityofdavenportiowa.com - Payroll 2015",
+    .name_ja = "performance.cityofdavenportiowa.com - Payroll 2015",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/9kfy-3qnx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 9kfy-3qnx (Payroll 2015) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3DCAF81701", .name = "performance.cityofrc.us - LibraryVisitors",
+    .name_ja = "performance.cityofrc.us - LibraryVisitors",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/peca-zpm6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset peca-zpm6 (LibraryVisitors) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_8B93184CC1", .name = "performance.providenceri.gov - Energy Data",
+    .name_ja = "performance.providenceri.gov - Energy Data",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/y2p9-3e64.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset y2p9-3e64 (Energy Data) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C256CF3AA5", .name = "performance.cityofdavenportiowa.com - Monthly Aggravated "
+      "Assaults",
+    .name_ja = "performance.cityofdavenportiowa.com - Monthly Aggravated Assaults",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/8s5g-czyk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 8s5g-czyk (Monthly Aggravated Assaults) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8B062453AB", .name = "performance.cityofrc.us - CSD Playhouse Ticket Sales 15-16 "
+      "Prevailing Metric",
+    .name_ja = "performance.cityofrc.us - CSD Playhouse Ticket Sales 15-16 Prevailing Metric",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/yuqu-f76v.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset yuqu-f76v (CSD Playhouse Ticket Sales 15-16 "
+      "Prevailing Metric) on performance.cityofrc.us. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7934D7B474", .name = "performance.providenceri.gov - Heating Degree Day Vs Energy Use "
+      "In MBTU 2010-2015",
+    .name_ja = "performance.providenceri.gov - Heating Degree Day Vs Energy Use In MBTU 2010-2015",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/c2d2-ra9i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset c2d2-ra9i (Heating Degree Day Vs Energy Use In "
+      "MBTU 2010-2015) on performance.providenceri.gov. SODA /resource "
+      "records, $offset paging, keyed on :id. From a complete scroll of "
+      "the api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D5A00D9209", .name = "performance.cityofdavenportiowa.com - Payroll 2016",
+    .name_ja = "performance.cityofdavenportiowa.com - Payroll 2016",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/y2xh-npbe.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset y2xh-npbe (Payroll 2016) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8DFCD52527", .name = "performance.cityofrc.us - PD Crime Reports With Call Codes "
+      "2013-2015",
+    .name_ja = "performance.cityofrc.us - PD Crime Reports With Call Codes 2013-2015",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/cedx-b5y5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset cedx-b5y5 (PD Crime Reports With Call Codes "
+      "2013-2015) on performance.cityofrc.us. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D3441254CB", .name = "performance.providenceri.gov - ENERGY ROLL UP",
+    .name_ja = "performance.providenceri.gov - ENERGY ROLL UP",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/p7vi-agia.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset p7vi-agia (ENERGY ROLL UP) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_1383368DB8", .name = "performance.cityofdavenportiowa.com - Home Independence (CASI)",
+    .name_ja = "performance.cityofdavenportiowa.com - Home Independence (CASI)",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/aq9a-y9yx.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset aq9a-y9yx (Home Independence (CASI)) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_6694B3EB17", .name = "performance.cityofrc.us - Fire Incident Data",
+    .name_ja = "performance.cityofrc.us - Fire Incident Data",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/msym-xf3d.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset msym-xf3d (Fire Incident Data) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_997C6C886B", .name = "performance.providenceri.gov - featured_stories",
+    .name_ja = "performance.providenceri.gov - featured_stories",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/a7e8-cyyq.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset a7e8-cyyq (featured_stories) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_1B1C6A49F6", .name = "performance.cityofdavenportiowa.com - Volunteer Hours (CASI)",
+    .name_ja = "performance.cityofdavenportiowa.com - Volunteer Hours (CASI)",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/srue-nse4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset srue-nse4 (Volunteer Hours (CASI)) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_74ACACFF35", .name = "performance.cityofrc.us - Priority E Response Times (cr)",
+    .name_ja = "performance.cityofrc.us - Priority E Response Times (cr)",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/3qw6-jgxt.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 3qw6-jgxt (Priority E Response Times (cr)) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_4DF5B2A9DF", .name = "performance.providenceri.gov - Food Scrap Diversion",
+    .name_ja = "performance.providenceri.gov - Food Scrap Diversion",
+    .category = "open-data", .portal = "https://performance.providenceri.gov/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.providenceri.gov/resource/jw75-ggbi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset jw75-ggbi (Food Scrap Diversion) on "
+      "performance.providenceri.gov. SODA /resource records, $offset "
+      "paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_A443D60801", .name = "performance.cityofdavenportiowa.com - Linear Feet of Fiber",
+    .name_ja = "performance.cityofdavenportiowa.com - Linear Feet of Fiber",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/uf8k-79zu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset uf8k-79zu (Linear Feet of Fiber) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_DF8955879E", .name = "performance.cityofrc.us - Library_Youth_Literacy",
+    .name_ja = "performance.cityofrc.us - Library_Youth_Literacy",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/rndp-cpy8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rndp-cpy8 (Library_Youth_Literacy) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_6D55934847", .name = "performance.cityofdavenportiowa.com - Miles of Streets Swept",
+    .name_ja = "performance.cityofdavenportiowa.com - Miles of Streets Swept",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/jjwq-t5iu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset jjwq-t5iu (Miles of Streets Swept) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_2169AE1CA5", .name = "performance.cityofrc.us - 2015 Emergency Management Program "
+      "Tracking",
+    .name_ja = "performance.cityofrc.us - 2015 Emergency Management Program Tracking",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/4yja-nvzn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4yja-nvzn (2015 Emergency Management Program "
+      "Tracking) on performance.cityofrc.us. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_D53DC6A060", .name = "performance.cityofdavenportiowa.com - Council Agenda Items",
+    .name_ja = "performance.cityofdavenportiowa.com - Council Agenda Items",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/7e9c-fixi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 7e9c-fixi (Council Agenda Items) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C47D7073A7", .name = "performance.cityofrc.us - PD Crime By Year 2012 - 2014-2",
+    .name_ja = "performance.cityofrc.us - PD Crime By Year 2012 - 2014-2",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/gxhb-zpfy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset gxhb-zpfy (PD Crime By Year 2012 - 2014-2) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_DE8FF0B6E0", .name = "performance.cityofdavenportiowa.com - DSCD Course Offerings",
+    .name_ja = "performance.cityofdavenportiowa.com - DSCD Course Offerings",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/cs5q-hgrn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset cs5q-hgrn (DSCD Course Offerings) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_46B7F1344A", .name = "performance.cityofrc.us - Cat and Dog Percentages",
+    .name_ja = "performance.cityofrc.us - Cat and Dog Percentages",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/ngds-je3p.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset ngds-je3p (Cat and Dog Percentages) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_3D2209D29C", .name = "performance.cityofdavenportiowa.com - Waste Diverted from the "
+      "Landfill",
+    .name_ja = "performance.cityofdavenportiowa.com - Waste Diverted from the Landfill",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/rp6f-ffan.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rp6f-ffan (Waste Diverted from the Landfill) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_F67CD4406C", .name = "performance.cityofrc.us - Total Crime 2014-2016",
+    .name_ja = "performance.cityofrc.us - Total Crime 2014-2016",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/4s9u-febi.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 4s9u-febi (Total Crime 2014-2016) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_6DE20088D4", .name = "performance.cityofdavenportiowa.com - Number of Downtown "
+      "Apartments",
+    .name_ja = "performance.cityofdavenportiowa.com - Number of Downtown Apartments",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/dpxt-b8m4.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dpxt-b8m4 (Number of Downtown Apartments) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_51B7BFEC83", .name = "performance.cityofrc.us - PD Total Crime 2013-2015",
+    .name_ja = "performance.cityofrc.us - PD Total Crime 2013-2015",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/dfn6-eknu.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dfn6-eknu (PD Total Crime 2013-2015) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_2E1800BEB2", .name = "performance.cityofdavenportiowa.com - CIP Investment",
+    .name_ja = "performance.cityofdavenportiowa.com - CIP Investment",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/e49d-3kzn.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset e49d-3kzn (CIP Investment) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C40A1F0517", .name = "performance.cityofrc.us - Dog Percentages",
+    .name_ja = "performance.cityofrc.us - Dog Percentages",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/k9g8-9cv6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset k9g8-9cv6 (Dog Percentages) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_CE53BD5E73", .name = "performance.cityofdavenportiowa.com - Public Works Performance "
+      "Measures",
+    .name_ja = "performance.cityofdavenportiowa.com - Public Works Performance Measures",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/dhxq-u2iy.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dhxq-u2iy (Public Works Performance Measures) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8A4D44477F", .name = "performance.cityofrc.us - Cat Percentages",
+    .name_ja = "performance.cityofrc.us - Cat Percentages",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/h6qk-3z9i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset h6qk-3z9i (Cat Percentages) on "
+      "performance.cityofrc.us. SODA /resource records, $offset paging, "
+      "keyed on :id. From a complete scroll of the api.us.socrata.com "
+      "federated catalogue (43,369 datasets, 285 domains), selected "
+      "most-viewed first, round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_F6C7DD284C", .name = "performance.cityofdavenportiowa.com - Parks Program "
+      "Registrations",
+    .name_ja = "performance.cityofdavenportiowa.com - Parks Program Registrations",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/kehc-jr9w.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset kehc-jr9w (Parks Program Registrations) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_681D9DD2C7", .name = "performance.cityofrc.us - CSD Playhouse Ticket Sales 14-15 "
+      "Season Prevailing Metric",
+    .name_ja = "performance.cityofrc.us - CSD Playhouse Ticket Sales 14-15 Season Prevailing Metric",
+    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofrc.us/resource/55tp-teaj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 55tp-teaj (CSD Playhouse Ticket Sales 14-15 "
+      "Season Prevailing Metric) on performance.cityofrc.us. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_8BC28EDD68", .name = "performance.cityofdavenportiowa.com - Library Gate Count Totals",
+    .name_ja = "performance.cityofdavenportiowa.com - Library Gate Count Totals",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/tmz9-yi39.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tmz9-yi39 (Library Gate Count Totals) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_387D456496", .name = "performance.cityofdavenportiowa.com - Rental Inspections "
+      "Completed",
+    .name_ja = "performance.cityofdavenportiowa.com - Rental Inspections Completed",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/iydp-d2q6.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset iydp-d2q6 (Rental Inspections Completed) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7F558429CE", .name = "performance.cityofdavenportiowa.com - Total Attendance (Figge)",
+    .name_ja = "performance.cityofdavenportiowa.com - Total Attendance (Figge)",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/mcqq-286i.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset mcqq-286i (Total Attendance (Figge)) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_7C28A8842A", .name = "performance.cityofdavenportiowa.com - Housing Vouchers",
+    .name_ja = "performance.cityofdavenportiowa.com - Housing Vouchers",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/84yu-fy59.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 84yu-fy59 (Housing Vouchers) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_3D1AB9CF22", .name = "performance.cityofdavenportiowa.com - General Fund Reserves",
+    .name_ja = "performance.cityofdavenportiowa.com - General Fund Reserves",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/tgbw-acb2.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset tgbw-acb2 (General Fund Reserves) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_C9200F8AEB", .name = "performance.cityofdavenportiowa.com - Homicides",
+    .name_ja = "performance.cityofdavenportiowa.com - Homicides",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/rhi4-k9qa.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset rhi4-k9qa (Homicides) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_8930005F1D", .name = "performance.cityofdavenportiowa.com - Ash Trees Treated/Removed",
+    .name_ja = "performance.cityofdavenportiowa.com - Ash Trees Treated/Removed",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/dx2j-gxc8.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset dx2j-gxc8 (Ash Trees Treated/Removed) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_085FF6148E", .name = "performance.cityofdavenportiowa.com - SubStandard Letters Issued",
+    .name_ja = "performance.cityofdavenportiowa.com - SubStandard Letters Issued",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/trgv-vx88.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset trgv-vx88 (SubStandard Letters Issued) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_4465FB2E23", .name = "performance.cityofdavenportiowa.com - QCCVB Booked "
+      "Meeting/Sports/Group Tour Attendees",
+    .name_ja = "performance.cityofdavenportiowa.com - QCCVB Booked Meeting/Sports/Group Tour Attendees",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/bv66-jdqj.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset bv66-jdqj (QCCVB Booked Meeting/Sports/Group "
+      "Tour Attendees) on performance.cityofdavenportiowa.com. SODA "
+      "/resource records, $offset paging, keyed on :id. From a complete "
+      "scroll of the api.us.socrata.com federated catalogue (43,369 "
+      "datasets, 285 domains), selected most-viewed first, round-robin "
+      "across domains." },
+
+  { .id = "JO67_SOCRATA_26358154B5", .name = "performance.cityofdavenportiowa.com - Potholes Filled",
+    .name_ja = "performance.cityofdavenportiowa.com - Potholes Filled",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/szu2-yvkg.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset szu2-yvkg (Potholes Filled) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
+  { .id = "JO67_SOCRATA_658D83729E", .name = "performance.cityofdavenportiowa.com - QCCVB Total Number of "
+      "Employees in Local Tourism Industry",
+    .name_ja = "performance.cityofdavenportiowa.com - QCCVB Total Number of Employees in Local Tourism Industry",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/mbhb-ajmk.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset mbhb-ajmk (QCCVB Total Number of Employees in "
+      "Local Tourism Industry) on performance.cityofdavenportiowa.com. "
+      "SODA /resource records, $offset paging, keyed on :id. From a "
+      "complete scroll of the api.us.socrata.com federated catalogue "
+      "(43,369 datasets, 285 domains), selected most-viewed first, "
+      "round-robin across domains." },
+
+  { .id = "JO67_SOCRATA_687B91E4F3", .name = "performance.cityofdavenportiowa.com - Monthly Arson Crimes",
+    .name_ja = "performance.cityofdavenportiowa.com - Monthly Arson Crimes",
+    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .record_type = "dataset-record",
+    .tags = "\"socrata\",\"open-data\",\"government\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://performance.cityofdavenportiowa.com/resource/26nn-u7s5.json?%24select=%2A%2C%3Aid&%24order=%3Aid&%24limit=100&%24offset=0",
+    .array_path = ".",
+    .id_keys = ":id",
+    .interval = 604800,
+    .page_param = "$offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nombre,nom,label,:id",
+    .description = "Socrata dataset 26nn-u7s5 (Monthly Arson Crimes) on "
+      "performance.cityofdavenportiowa.com. SODA /resource records, "
+      "$offset paging, keyed on :id. From a complete scroll of the "
+      "api.us.socrata.com federated catalogue (43,369 datasets, 285 "
+      "domains), selected most-viewed first, round-robin across "
+      "domains." },
+
 };
 
 HP_REGISTER_TABLE(HP3B67_SOCRATA)

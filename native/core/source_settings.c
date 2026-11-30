@@ -31,15 +31,13 @@ typedef struct {
 #define MB (1024L * 1024L)
 
 static const srcset_key KEYS[] = {
-  { SRCSET_BODY_CEILING, 64 * MB, 512 * MB, 64 * MB, "bytes",
-    "Large response allowance",
-    "How large a single response body this source may hold in memory. The "
-    "default 64 MB is a security bound against a compressed body that "
-    "inflates to many gigabytes, so raise it only for a source whose "
-    "complete answer is one known-large file — ods-public-geonames needs "
-    "~111 MB for the 171,176-record export it cannot page. The ceiling is "
-    "still enforced on the decompressed stream, and an explicit "
-    "$JO_HTTP_MAX_BODY caps this." },
+  { SRCSET_BODY_CEILING, 64 * MB, 512 * MB, 0, "bytes",
+    "Response size limit",
+    "How large a single response body this source may hold in memory. "
+    "There is no limit by default (0); enable this to bound one source "
+    "whose upstream could send more than this machine should hold. The "
+    "limit is enforced on the decompressed stream, and an explicit "
+    "$JO_HTTP_MAX_BODY caps every source." },
   { SRCSET_INTERVAL, SI_MIN_SEC, SI_MAX_SEC, 0, "seconds",
     "Collection interval",
     "How often this source runs, set for this source alone. It outranks the "

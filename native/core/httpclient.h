@@ -161,6 +161,9 @@ enum { HTTP_TLS_NONE = 0,
                                       * cipher or security level              */
        HTTP_TLS_OTHER };             /* a verification failure none of the above */
 int http_last_tls_cause(void);
+/* 1 when the last failed request on this thread was aborted by the response
+ * body ceiling ($JO_HTTP_MAX_BODY, a per-source setting or a caller's own). */
+int http_last_body_over(void);
 /* Clear this thread's last transport error and TLS cause (start of a run). */
 void http_reset_last_error(void);
 /* One clause naming the cause, and one naming what to do about it. Both are
