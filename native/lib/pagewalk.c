@@ -617,6 +617,9 @@ const pw_pager PW_PAGERS[] = {
   { "page_size", "page",   NULL,     1, PWP_JSON | PWP_DECL | PWP_GEO | PWP_HP },  /* DRF                             */
   { "pageSize",  "page",   NULL,     1, PWP_JSON | PWP_DECL | PWP_HP },            /* ArcGIS Hub, many .NET APIs      */
   { "perPage",   "page",   NULL,     1, PWP_JSON | PWP_DECL | PWP_HP },            /* house style                     */
+  /* The DHS Program API's spelling, all lower case: 19 rows read ONE page of
+   * a 333,097-record collection until it was added (2026-11-14). */
+  { "perpage",   "page",   NULL,     1, PWP_JSON | PWP_DECL | PWP_HP },
   { "rp",        "page",   NULL,     1, PWP_JSON },                       /* flexigrid — taginfo (OSM)       */
   { "itemsPerPage", "page",NULL,     1, PWP_JSON | PWP_DECL },            /* ERDDAP index.json               */
   { "size",      "page",   NULL,     1, PWP_JSON | PWP_DECL | PWP_HP },            /* Spring Data / Apollo (RESF)     */
@@ -664,7 +667,16 @@ const pw_pager PW_PAGERS[] = {
    * spellings only that list knew are here, with no cursor — hpengine advances
    * by its own page_param arithmetic, never through this table. */
   { "Count",     NULL,     NULL,     0, PWP_HP },
-  { "take",      NULL,     NULL,     0, PWP_HP },
+  /* UK Parliament's REST APIs page by `take` + `skip` (committees-api,
+   * commonsvotes, the EDM API); the Commons divisions API ALSO accepts the
+   * bound-model spelling `queryParameters.take`/`.skip`, and the EDM API
+   * `parameters.take`/`.skip`. Missing until the 2026-11 merge of main's
+   * audit: rows declaring `take=` read ONE page a run and disclosed nothing.
+   * pw_url_int matches a name from the START of a parameter, so bare `take`
+   * never reads `queryParameters.take` — each spelling is its own row. */
+  { "take",      "skip",   NULL,     0, PWP_JSON | PWP_DECL | PWP_HP },
+  { "queryParameters.take", "queryParameters.skip", NULL, 0, PWP_JSON | PWP_DECL },
+  { "parameters.take", "parameters.skip", NULL, 0, PWP_JSON | PWP_DECL },
   { "pagesize",  NULL,     NULL,     0, PWP_HP },
   { NULL, NULL, NULL, 0, 0 }
 };
@@ -999,6 +1011,20 @@ char *pw_next_page(const cJSON *doc, const char *page_url, int got,
       if (PW_PAGERS[i].alt_cursor && pw_url_int(page_url, PW_PAGERS[i].alt_cursor) >= 0)
         cursor = PW_PAGERS[i].alt_cursor;
       long cur = pw_url_int(page_url, cursor);
+      /* An OFFSET-style family whose URL already binds a page NUMBER
+       * (`limit=100&page=1`): the author wrote the page dial, so turn that one
+       * rather than invent an offset. Measured 2026-11-09 on OpenAerialMap and
+       * USAspending: `page=2` answers the next records and `offset=100` is
+       * IGNORED (the same page again). */
+      if (!PW_PAGERS[i].page_numbered && cur < 0) {
+        static const char *const PNUM[] = { "page", "p", "pageNumber",
+                                            "pagina", "pageNum", NULL };
+        for (int k = 0; PNUM[k] && !next; k++) {
+          long pn = pw_url_int(page_url, PNUM[k]);
+          if (pn >= 1) next = pw_url_set(page_url, PNUM[k], pn + 1);
+        }
+        if (next) break;
+      }
       /* A page NUMBER the URL does not state (or states as 0) is followed by
        * page 1, not 2. This used to be `cur > 0 ? cur + 1 : 2`, which is right
        * for a 1-based API and silently skips page 1 of a 0-based one (Spring
@@ -1562,6 +1588,7 @@ int pw_walk_list(int flavor, intel_sink *sink, const char *source_id,
 
   pw_list_state st = {0};
   st.available = -1;
+  char avail_key[48] = "";    /* which envelope key carried `available` */
   unsigned long long prev_fp = 0;
   char *prev_url = NULL;      /* the page read before this one, for the probe */
   int probed = 0;             /* the page-1 probe is tried at most once        */
@@ -1589,7 +1616,10 @@ int pw_walk_list(int flavor, intel_sink *sink, const char *source_id,
       }
       break;
     }
-    if (st.available < 0) st.available = pw_declared_total(doc, PW_TOT_COUNT);
+    if (st.available < 0) {
+      st.available = jo_declared_total(doc, JO_TOTAL_TRUST_BARE_COUNT,
+                                       avail_key, sizeof avail_key);
+    }
 
     cJSON *arr = ops->records(ops->ud, doc);
     int got = arr ? cJSON_GetArraySize(arr) : 0;
@@ -1748,6 +1778,10 @@ int pw_walk_list(int flavor, intel_sink *sink, const char *source_id,
     n.available = st.available;
     n.avail_style = PW_AVAIL_STRING;
     n.basis = "upstream declared this total";
+    if (avail_key[0]) {   /* which envelope key said so (main's records_available_key) */
+      n.extra = cJSON_CreateObject();
+      if (n.extra) cJSON_AddStringToObject(n.extra, "records_available_key", avail_key);
+    }
     /* The GeoJSON notice never carried records_fetched; it counts against its
      * own emitted total. */
     n.fetched = json ? st.fetched : -1;
