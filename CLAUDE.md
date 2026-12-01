@@ -1606,8 +1606,9 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,959** (2026-12-01, `make source-count`, the
-binary's registry agreeing, both floors re-recorded): 110,611 plus 349 rows
+**The registered count is 111,604** (2026-12-01, `make source-count` on the
+merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
 that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
 reading of the endpoint `CA_BUSINESS_REGISTRIES` now reads
 (`docs/removed-sources-2026-12-01-duplicate.tsv`). Five open items were closed
@@ -1657,6 +1658,21 @@ in that pass:
   new key is checked against the distinct count of the data, not against its
   own fixtures.**
 * **Scheduler workers**: see the reading under "Infrastructure audit".
+
+**Main's count was 111,256** (2026-12-01, `make source-count` on the
+merge with main, the binary's registry agreeing, both floors re-recorded):
+main's 110,611 plus the 648 batch-68 removals restored and marked down under
+rule 1b, less three rows that duplicated an older row once they read the same
+export (`docs/removed-sources-2026-11-29-duplicate.tsv`). The same pass removed
+the default response ceiling (the per-source settings paragraph has the
+detail) and moved 552 more OpenDataSoft rows of 10,000 to 1,000,000 records
+onto `/exports/json`, each read whole through the engine; 51 that failed, ran
+past ten minutes or died were put back on paging. **The records API caps
+`offset + limit` at 10,000, so a paged row on a larger dataset never reads past
+its first 10,000 whatever its order: the export is the complete read.** About
+100 paged rows over a million records were not tried. The 154 restored Socrata
+rows carry `page_param = "%24offset"`, the spelling their URLs use.
+
 
 **The registered count was 110,611** (2026-11-30, `make source-count` on the
 merge of main's 110,255 with this branch's 356 batch-69 rows, the binary's
@@ -3307,12 +3323,13 @@ navigation or placeholder content. Those go in a
 `docs/removed-sources-<date>-<why>.tsv` as before.
 
 This replaces the earlier practice ("removed rather than left registered and
-failing every run"). Removals made before this date are not restored
-wholesale; their evidence files say which were unreachable rather than wrong,
-and those can be restored from history when someone asks. The first rows kept
-under this rule are the 88 on `dadosabertos.bndes.gov.br`, removed on
-2026-11-23 as unreadable from the measuring container and restored on
-2026-11-29.
+failing every run"). The first rows kept under this rule are the 88 on
+`dadosabertos.bndes.gov.br`, and on 2026-11-30 the 648 other batch-68 removals
+that were unreachable rather than wrong came back the same way (forbidden
+datastores, hosts without DNS, withdrawn resources, moved portals), each
+restored from history exactly as it was validated. Left removed from that
+file: 85 BigQuery-backed datastores that answer but cannot be paged stably,
+and two duplicates. Older removal files have not been re-read under this rule.
 
 ## 2. Never discard data — a source that is called must be used exhaustively
 
@@ -4398,6 +4415,17 @@ underneath them that older notes in this file predate:
   that enforces the gate, so the page states who may change a thing instead of
   offering a form and then refusing it with 403. Reads are plain-auth; writes
   are operator-gated and audited (`source.setting.put`).
+
+  **THERE IS NO DEFAULT RESPONSE CEILING since 2026-11-30** (the owner's
+  decision). The 64 MB default described below refused every dataset whose
+  complete answer is one large export. `core/httpclient.c` still counts the
+  decompressed stream, so `$JO_HTTP_MAX_BODY` bounds a deployment, this
+  per-source key bounds one source (it is a LIMIT now, off by default), and a
+  caller's own `http_request_max()` value still applies. What is given up: with
+  nothing set, one upstream can make one worker hold as much as it sends. A
+  transfer a ceiling aborts sets `body_ceiling_hit` on the fetch-failure
+  record, so the note no longer blames the network. The history below is the
+  record of the old default.
 
   The one key it ships with is **`http_body_ceiling_bytes`**, which raises
   `core/httpclient.c`'s 64 MB response ceiling for ONE source. That ceiling is

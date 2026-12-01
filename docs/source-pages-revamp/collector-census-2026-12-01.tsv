@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 110959 sources)
+# collector census - ./bin/japanosint --collector-census (registry 111604 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -400,18 +400,18 @@ hp3b61_us	3908	infrastructure:1358;geospatial:829;safety:816
 hp3b62_eu	4535	geospatial:2936;infrastructure:910;transport:337
 hp3b63_euods	1854	open-data:1854
 hp3b63_euwfs	591	geospatial:591
-hp3b64_ckands	2080	open-data:2080
+hp3b64_ckands	2168	open-data:2168
 hp3b64_derest	851	geospatial:851
-hp3b64_ods	2412	open-data:2412
-hp3b65_ckands	1963	open-data:1963
-hp3b65_ods	2529	open-data:2529
-hp3b66_ckands	1814	open-data:1814
+hp3b64_ods	2574	open-data:2574
+hp3b65_ckands	2034	open-data:2034
+hp3b65_ods	2580	open-data:2580
+hp3b66_ckands	1881	open-data:1881
 hp3b66_ods	28	open-data:28
 hp3b66_socrata	3627	open-data:3627
-hp3b67_ckands	1244	open-data:1244
+hp3b67_ckands	1249	open-data:1249
 hp3b67_ckanhost	19	open-data:19
 hp3b67_ods	377	open-data:377
-hp3b67_socrata	4655	open-data:4655
+hp3b67_socrata	4856	open-data:4856
 hp3b68_asia	772	government:388;corporate:272;news:43
 hp3b68_jpdisaster	4199	safety:1707;environment:1648;infrastructure:803
 hp3b68_webcams	86	infrastructure:81;webcam:5
