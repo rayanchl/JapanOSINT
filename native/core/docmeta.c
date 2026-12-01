@@ -1042,7 +1042,7 @@ static int looks_texty(const unsigned char *b, size_t len) {
  * other answer is decided from at most DOCMETA_SNIFF_WINDOW head bytes.
  * "text"/"html"/"json"/"csv" are heuristics over that window and are labelled
  * as heuristics in docmeta_extract()'s output. */
-static const char *docmeta_sniff(const void *buf, size_t len) {
+const char *docmeta_sniff(const void *buf, size_t len) {
   const unsigned char *b = (const unsigned char *)buf;
   if (!b || len == 0) return "unknown";
 
