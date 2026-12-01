@@ -151,7 +151,7 @@ int main(void) {
   assert(json_has(j, SRCSET_BODY_CEILING));
   assert(json_has(j, "\"configured\":false"));
   assert(json_has(j, "\"enabled\":false"));
-  assert(json_has(j, "\"effective\":67108864"));   /* the 64 MB default */
+  assert(json_has(j, "\"effective\":0"));   /* no limit by default */
   assert(json_has(j, "\"can_write\":false"));
   free(j);
 

@@ -6729,6 +6729,11 @@ date_step_back:
       /* the scheduler's record carried this and hp's did not */
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(first_tls));
     }
+    /* Our own ceiling aborting a transfer is not a transport finding. */
+    if (first_status <= 0 && http_last_body_over()) {
+      cJSON_AddBoolToObject(p, "body_ceiling_hit", 1);
+      cJSON_AddStringToObject(p, "body_ceiling_remedy", "the response was larger than the body ceiling in force ($JO_HTTP_MAX_BODY, this source's own response size limit, or a ceiling its collector passes) and the transfer was aborted by this client, not by the network: raise or clear that limit");
+    }
     cJSON_AddStringToObject(p, "outcome",
       first_status == 0
         ? "the request was never made — the row needed a token it could not build"
