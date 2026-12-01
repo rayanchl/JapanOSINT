@@ -346,6 +346,15 @@ export default function SourceDetailPage() {
     );
   }
   if (!d) return null;
+  // A 200 that carries no registry block is not a source detail: say so
+  // instead of rendering fields of a row nobody sent.
+  if (!reg) {
+    return (
+      <Page wide title={id} subtitle={<Link to="/console/sources" className="hover:text-accent">← all sources</Link>}>
+        <ErrorNotice error={new Error('The server answered without the source\u2019s registry row.')} title="Could not read the source" onRetry={detail.reload} />
+      </Page>
+    );
+  }
 
   return (
     <Page wide
