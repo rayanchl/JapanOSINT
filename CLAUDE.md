@@ -6877,7 +6877,17 @@ failing tests repaired. What it guarantees, and the knobs it adds:
   workers only lengthened each run, which is this container's egress, not the
   database — so whether 40 delivers the ~6 runs/s the 6 h lap needs is a
   property of the deployment's network and is unmeasured from here. Read the
-  heartbeat's `deferred=N` on the real host before raising it further. A boot ramp (`JO_SCHED_RAMP_SEC`, 900 s) instead of a stampede,
+  heartbeat's `deferred=N` on the real host before raising it further. **Re-measured
+  2026-12-01 above the default** (fresh database, 240 s each, ramp off,
+  110,959 sources): 40 workers 423 runs (1.76/s, median run 2.7 s), 64 536
+  (2.23/s, 3.1 s), 96 619 (2.58/s, 4.4 s). Throughput rises well under
+  linearly, **and write batches are now refused with "database is locked": 7
+  at 40 workers, 30 at 64, 67 at 96** — each a batch of up to 64 records not
+  stored, disclosed as `EMIT-FAILED` on the run line. The November reading saw
+  none at 40, so this is a second reading that disagrees, not a settled fact.
+  The default stays 40: more workers buy little here and cost stored records.
+  The 6 h policy's ~5 runs/s was not reached at any setting from this
+  container. A boot ramp (`JO_SCHED_RAMP_SEC`, 900 s) instead of a stampede,
   a maintenance lane (`JO_SCHED_MAINT_WORKERS`, 2) that collectors and pods
   never share, real cancellation; `log-retention` prunes fetch_log, anomalies,
   repairs and alert deliveries/events in `JO_RETAIN_BATCH` (5,000) batches.
