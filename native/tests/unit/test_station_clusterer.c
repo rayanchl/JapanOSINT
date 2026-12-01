@@ -123,13 +123,18 @@ int main(void) {
   /* wikidata identity beats distance */
   station("unified-trains", "t-wd1", "train", "Alpha Central", 34.0, 135.0, "{\"wikidata\":\"Q42\"}");
   station("unified-trains", "t-wd2", "train", "Zeta Terminal", 36.0, 140.0, "{\"wikidata\":\"Q42\"}");
-  /* LLM merges: 0.69 does not count, 0.7 does, same=0 never */
+  /* LLM merges (owner's decision 2026-11-12, core/station_merges.h): only a
+   * REVIEWED same=1 merges — status 'approved'. A pending verdict changes
+   * nothing however confident the model was (0.99 here), the confidence is the
+   * reviewer's advice and not a gate (0.5 approved still merges), and same=0
+   * never merges even when approved. */
   station("unified-trains", "t-l1", "train", "Lunar One", 33.0, 131.0, "{}");
   station("unified-trains", "t-l2", "train", "Mars Two", 33.5, 131.5, "{}");
   station("unified-trains", "t-l3", "train", "Venus Three", 33.7, 131.7, "{}");
   station("unified-trains", "t-l4", "train", "Saturn Four", 33.9, 131.9, "{}");
-  ex("INSERT INTO llm_station_merges(uid_a,uid_b,same,confidence) VALUES"
-     "('t-l1','t-l2',1,0.69),('t-l1','t-l3',1,0.7),('t-l1','t-l4',0,0.99)");
+  ex("INSERT INTO llm_station_merges(uid_a,uid_b,same,confidence,status) VALUES"
+     "('t-l1','t-l2',1,0.99,'pending'),('t-l1','t-l3',1,0.5,'approved'),"
+     "('t-l1','t-l4',0,0.99,'approved')");
   /* not a station source / no coordinates / non-point geometry: ignored */
   ex("INSERT INTO intel_items(uid,source_id,fetched_at,record_type,tenant_id,title,lat,lon) VALUES('other|x','other-src','2026-01-01','station','legacy','東京駅',35.6812,139.7671)");
   ex("INSERT INTO intel_items(uid,source_id,fetched_at,record_type,tenant_id,title) VALUES('unified-trains|nocoord','unified-trains','2026-01-01','station','legacy','Nowhere')");
@@ -143,7 +148,7 @@ int main(void) {
   ok(!same_cluster("t-ab", "s-ac"), "names under 3 code points need an exact fingerprint");
   ok(same_cluster("t-wd1", "t-wd2"), "wikidata identity merges regardless of distance and name");
   ok(same_cluster("t-l1", "t-l3") && !same_cluster("t-l1", "t-l2") && !same_cluster("t-l1", "t-l4"),
-     "LLM merge trusted at confidence >= 0.7 and same=1 only");
+     "LLM merge applied only when reviewed (approved) and same=1, whatever the confidence");
   ok(cluster_of("nocoord") == 0 && cluster_of("x") == 0, "coordinate-less rows and foreign sources are not clustered");
 
   printf("-- cluster rows\n");
