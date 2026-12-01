@@ -570,12 +570,12 @@ char *jo_resolve_link(const char *base, const char *href) {
  * its own, and reading one record's field as the collection's size would make
  * the disclosure itself a fabrication. */
 long pw_declared_total_xml(const char *body, const char *rec_open) {
-  static const char *const EL[] = {
+  static const char *EL[] = {
     "SearchHits", "TotalCount", "TotalResults", "TotalHits", "SearchCount",
     "RecordCount", "ResultCount", "numberMatched", "totalResults",
-    "totalCount", "numFound", NULL };
-  /* The first RECORD element, found the way the record loop finds it: a tag
-   * name is only that name when the next character ends it. KKJ wraps its
+    "totalCount", "numFound", "numberOfRecords", NULL };
+  /* The first RECORD element, found the way the record loop below finds it: a
+   * tag name is only that name when the next character ends it. KKJ wraps its
    * <SearchResult> records in a <SearchResults> envelope and puts the count
    * inside that envelope, so a plain strstr for "<SearchResult" stops at the
    * wrapper and the whole searchable span is the four lines before it. */
@@ -589,17 +589,49 @@ long pw_declared_total_xml(const char *body, const char *rec_open) {
   }
   size_t limit = first ? (size_t)(first - body) : strlen(body);
   for (int i = 0; EL[i]; i++) {
-    char open[64];
-    int n = snprintf(open, sizeof open, "<%s>", EL[i]);
-    if (n <= 0 || (size_t)n >= sizeof open) continue;
-    const char *p = jo_memmem(body, limit, open, (size_t)n);
+    /* `<name>`, or `<prefix:name>` — SRU writes `<srw:numberOfRecords>` and
+     * `<zs:numberOfRecords>`, and a bare-name search could not reach a
+     * prefixed element at all (audit 2026-11-07). The name must be preceded
+     * by `<` or by `prefix:` after a `<`, and end at `>`. */
+    size_t nl = strlen(EL[i]);
+    for (const char *p = jo_memmem(body, limit, EL[i], nl); p;
+         p = jo_memmem(p + nl, limit - (size_t)(p + nl - body), EL[i], nl)) {
+      if (p == body || (size_t)(p - body) + nl >= limit || p[nl] != '>') continue;
+      const char *q = p - 1;
+      if (*q == ':') {
+        while (q > body && (isalnum((unsigned char)q[-1]) || q[-1] == '_' || q[-1] == '-')) q--;
+        if (q == p - 1 || q == body) continue;
+        q--;
+      }
+      if (*q != '<') continue;
+      char *end = NULL;
+      long v = strtol(p + nl + 1, &end, 10);
+      /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is
+       * not a count, and neither is an empty element. */
+      if (end && end != p + nl + 1 && *end == '<' && v >= 0) return v;
+    }
+  }
+  /* A total carried as an ATTRIBUTE, which no element search sees:
+   *   - WFS 2.0 `numberMatched="N"` on the FeatureCollection root (before the
+   *     first member, so inside `limit`; "unknown" is not a number and is
+   *     skipped). NOT `numberOfFeatures`: in WFS 1.1 that is the count in THIS
+   *     response, a page size — reading it as the total would make a cut-short
+   *     walk look complete.
+   *   - OAI-PMH `<resumptionToken completeListSize="N">`, which the protocol
+   *     puts AFTER the records, so it is searched in the whole body; the
+   *     attribute name is the protocol's own and occurs nowhere else.
+   * 415 hp rows are ListRecords/searchRetrieve requests and every one read
+   * "the upstream declares no total" with the number in the envelope. */
+  static const struct { const char *attr; int whole; } AT[] = {
+    { "numberMatched=\"", 0 }, { "completeListSize=\"", 1 }, { NULL, 0 } };
+  for (int i = 0; AT[i].attr; i++) {
+    size_t al = strlen(AT[i].attr);
+    size_t span = AT[i].whole ? strlen(body) : limit;
+    const char *p = jo_memmem(body, span, AT[i].attr, al);
     if (!p) continue;
-    p += n;
     char *end = NULL;
-    long v = strtol(p, &end, 10);
-    /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is not
-     * a count, and neither is an empty element. */
-    if (end && end != p && *end == '<' && v >= 0) return v;
+    long v = strtol(p + al, &end, 10);
+    if (end && end != p + al && *end == '"' && v >= 0) return v;
   }
   return -1;
 }
