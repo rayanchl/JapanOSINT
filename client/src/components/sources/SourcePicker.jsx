@@ -18,19 +18,24 @@ import { Input } from '../ui/kit.jsx';
 export default function SourcePicker({ value, onChange, placeholder = 'source id or name…', limit = 20, hasItems = true, className }) {
   const listId = useId();
   const [draft, setDraft] = useState(value || '');
-  const [opts, setOpts] = useState({ rows: [], total: null, error: null });
-  useEffect(() => { setDraft(value || ''); }, [value]);
+  const [prevValue, setPrevValue] = useState(value);
+  if (prevValue !== value) { setPrevValue(value); setDraft(value || ''); }
+  // Suggestions are stored with the query they answer; any other query shows none.
+  const [answer, setAnswer] = useState({ q: null, rows: [], total: null, error: null });
+  const query = draft.trim();
+  const opts = answer.q === query && query !== (value || '')
+    ? answer : { rows: [], total: null, error: null };
 
   useEffect(() => {
     const q = draft.trim();
-    if (!q || q === value) { setOpts((o) => (o.rows.length ? { rows: [], total: null, error: null } : o)); return undefined; }
+    if (!q || q === value) return undefined;
     let cancelled = false;
     const t = setTimeout(async () => {
       try {
         const j = await api.get(searchPath({ q, has_items: hasItems }, { limit }));
-        if (!cancelled) setOpts({ rows: Array.isArray(j?.data) ? j.data : [], total: Number.isFinite(j?.page?.total) ? j.page.total : null, error: null });
+        if (!cancelled) setAnswer({ q, rows: Array.isArray(j?.data) ? j.data : [], total: Number.isFinite(j?.page?.total) ? j.page.total : null, error: null });
       } catch (e) {
-        if (!cancelled) setOpts({ rows: [], total: null, error: e });
+        if (!cancelled) setAnswer({ q, rows: [], total: null, error: e });
       }
     }, 250);
     return () => { cancelled = true; clearTimeout(t); };
