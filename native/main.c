@@ -379,7 +379,7 @@ int main(int argc, char **argv) {
       sched_policy pol; sched_policy_load(&pol);
       time_t now = time(NULL);
       printf("id\tcollector\tsource_kind\tkind\tdeclared\tadaptive\tmeasured\toverride\t"
-             "runs_every\tbasis\tfailures\tlast_run\tnext_due_in\n");
+             "runs_every\tbasis\tfailures\tlast_run\tnext_due_in\texempt\n");
       for (int k = 0; k < registry_count(); k++) {
         const source_def *d = a[k];
         sched_state st; sched_state_load_one(&db, d->id, &st);
@@ -402,8 +402,11 @@ int main(int argc, char **argv) {
                d->update_interval_sec, d->adaptive_interval, st.freshness_interval,
                ov, sched_next_delay(&st, &pol, d), basis,
                st.consecutive_failures, (long)st.last_run);
-        if (!sched) printf("\n");
-        else printf("%ld\n", due > now ? (long)(due - now) : 0L);
+        /* `exempt` is cadence_exempt_reason: why the policy does not move this
+         * row ("pod" | "realtime"), shown even when a per-source override, a
+         * quarantine or a backoff is what decides `basis` ("-" = governed). */
+        if (!sched) printf("\t%s\n", "-");
+        else printf("%ld\t%s\n", due > now ? (long)(due - now) : 0L, exempt ? exempt : "-");
       }
       db_close(&db);
       return 0;
