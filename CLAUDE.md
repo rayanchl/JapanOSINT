@@ -1618,6 +1618,40 @@ mirror to ask drops a partial list beside the remark (main's rule); a reader
 with one endpoint asks only when it was handed no elements, so what one
 request returned is kept. `hptest` 64–64e, `test_overpass_remark.c` 1–8.
 
+**The registered count is 112,811** (2026-12-01, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 112,355 plus **batch 72's 456 rows**, WFS layers from 71
+public GeoServers outside batch 63's INSPIRE set — city and regional servers,
+Latin American statistics and mapping agencies, East African regional centres,
+UN and humanitarian servers, Victoria's and British Columbia's warehouses, two
+university libraries (`collectors/pivot/table/hp3b72_wfs*.c`,
+`native/collectors/OSINT_SOURCES_BATCH_72_WFS_WORLD.md`, `tools/wfs_sweep.py`).
+178 endpoints were asked for their capabilities; 79 answered with 50,791
+feature types; 2,054 were probed. Engine-measured: 456 of 456 store records,
+442,895 emitted and 442,746 stored under a three-page brake. Three things:
+
+* **A WFS request with no `startIndex` and one with `startIndex=0` are
+  different pages on one type in five** (278 of 1,426): natural order against
+  primary-key order. The probe's first version compared an unbound sample with
+  a bound page and called 308 working types unpageable. Bind the offset in the
+  row's URL, and bind it in the PROBE that judges the row.
+* **Ask whether an offset works before the row exists.** Batch 63 learned
+  GeoServer's "Cannot do natural order without a primary key" from 123
+  registered rows answering 400. `wfs_sweep.py probe` asks for features 3 and
+  4 by offset, then under `sortBy` on each integer property distinct on the
+  sample: 227 types page only that way, and 192 that exceed one request with
+  no such property are rejected.
+* **The probe can pass a server the engine cannot reach.** `tools/jo_tls.py`
+  lowers the cipher security level so the tools can see hosts the engine
+  reaches; `geo.pacioos.hawaii.edu` offers a Diffie-Hellman key OpenSSL calls
+  too small, the tool accepted it and the engine refused it twice. The seven
+  rows are out and the engine's level stays. The engine's reading outranks
+  the probe's, in this direction too.
+
+A polygon layer is megabytes a page and the engine keeps 256 vertices a ring,
+so `wfs_sweep.py` bounds a page at 2.5 MB and a RUN at 50 MB: a heavy cycling
+layer reads fewer pages a run instead of 200.
+
 **The registered count was 112,355** (2026-12-01, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 111,906 plus **batch 71's 468 rows**, less 19 CKAN twins.
@@ -4853,6 +4887,7 @@ says why.
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
 | `tools/dkan_sweep.py` | the DKAN method as a tool (batch 70): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in (data.medicaid.gov is batch 71). `--stale-before <date>` gives a dataset last modified before it a 30-day interval; on a portal marked `app_stores` it rejects development, test and staging copies of application tables by name (`NON_PRODUCTION`) |
+| `tools/wfs_sweep.py` | the WFS method as a tool (batch 72): `caps` sends each endpoint of a roots TSV one GetCapabilities; `probe` reads five features of each chosen type as GeoJSON and asks for features 3 and 4 by `startIndex` (then under `sortBy`), so a type that refuses an offset is known before a row is written; `manifest` writes the beats and a rejected TSV, sizes a page under 2.5 MB and a run under 50 MB, places point layers (`lon_key`/`lat_key`), and with `--engine-refused` drops servers the engine could not read. `--self-test` is in `make tools-selftest` |
 | `tools/wp_routes_sweep.py` | the WordPress method as a tool: `sweep` asks each host for its REST root (the homepage's `Link rel="https://api.w.org/"`, else `/wp-json`), its post types and one page of each collection, writing routes.tsv/probe.tsv; `manifest` turns probe.tsv into host-type beats and a rejected TSV. Hosts are normalised (`www.` dropped, one row per REST root) because `funq.jp` and `www.funq.jp` reached the same site and only `batch_exclusions.py` noticed |
 | `./bin/japanosint --host-agents` | the per-host User-Agent table (`core/host_agents.def`) as the engine resolved it: host, agent kind, the agent string, and the extra headers an `HA_BROWSER` host gets. The probe reads the same `.def`, so what it prints is what both send |
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |
