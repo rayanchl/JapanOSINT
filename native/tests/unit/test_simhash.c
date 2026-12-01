@@ -142,9 +142,9 @@ int main(void) {
   ok(!(c8 && c1 && !strcmp(c8, c1)), "the same story in another tenant does not cluster into the shared corpus's cluster");
 
   printf("-- ingest hook is total\n");
-  simhash_on_item(&db, "legacy", "no-such|uid", "t", "body words here");
-  simhash_on_item(&db, "legacy", NULL, "t", "b");
-  simhash_on_item(&db, NULL, "src-a|k1", NULL, NULL);
+  simhash_on_item_segmented(&db, "legacy", "no-such|uid", "t", "body words here");
+  simhash_on_item_segmented(&db, "legacy", NULL, "t", "b");
+  simhash_on_item_segmented(&db, NULL, "src-a|k1", NULL, NULL);
   ok(1, "hook on a missing uid / NULL arguments returns silently");
   ok(simhash_backfill(&db, 0, NULL) >= 0, "backfill on a fully fingerprinted corpus returns a non-negative count");
   { volatile int cancel = 1;

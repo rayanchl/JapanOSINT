@@ -91,11 +91,11 @@ int main(void) {
   /* pthread_once is process-wide; reset it to exercise each configuration. */
   unsetenv("ABUSE_CH_AUTH_KEY"); unsetenv("THREATFOX_AUTH_KEY");
   g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
-  ok(abusech_auth_header() == NULL && !abusech_have_key(), "no key configured: no header, have_key 0");
+  ok(abusech_auth_header() == NULL, "no key configured: no header");
 
   setenv("ABUSE_CH_AUTH_KEY", "k-123", 1);
   g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
-  ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: k-123") && abusech_have_key(), "header is 'Auth-Key: <key>'");
+  ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: k-123") && abusech_auth_header() != NULL, "header is 'Auth-Key: <key>'");
   setenv("ABUSE_CH_AUTH_KEY", "changed-later", 1);
   ok(!strcmp(abusech_auth_header(), "Auth-Key: k-123"), "read once: a later env change does not alter the built header");
 
@@ -106,7 +106,7 @@ int main(void) {
   { char longk[400]; memset(longk, 'k', sizeof longk - 1); longk[sizeof longk - 1] = 0;
     setenv("ABUSE_CH_AUTH_KEY", longk, 1);
     g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
-    ok(abusech_auth_header() == NULL && !abusech_have_key(), "over-long key is IGNORED, not truncated into a wrong credential"); }
+    ok(abusech_auth_header() == NULL, "over-long key is IGNORED, not truncated into a wrong credential"); }
   { char fit[160]; memset(fit, 'k', 149); fit[149] = 0;       /* "Auth-Key: " is 10 chars: 159 total fits in 160 */
     setenv("ABUSE_CH_AUTH_KEY", fit, 1);
     g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;

@@ -61,6 +61,19 @@ static cJSON *feat(const char *id_json, const char *ring, const char *name) {
   return j;
 }
 
+/* station_footprints_count() had no caller and was removed from the module
+ * (main, 2026-11); the tests count the table themselves. */
+static int fp_count(db_handle *d) {
+  if (!d || !d->h) return -1;
+  sqlite3_stmt *st;
+  if (sqlite3_prepare_v2(d->h, "SELECT COUNT(*) FROM station_footprints", -1, &st, NULL) != SQLITE_OK)
+    return -1;
+  int n = -1;
+  if (sqlite3_step(st) == SQLITE_ROW) n = sqlite3_column_int(st, 0);
+  sqlite3_finalize(st);
+  return n;
+}
+
 int main(void) {
   assert(db_open(&db, NULL, NULL) == 0);
   ex("DELETE FROM station_footprints");
@@ -68,12 +81,12 @@ int main(void) {
 
   printf("-- guards\n");
   ok(station_footprints_upsert_tx(NULL, NULL) == -1 && station_footprints_link_clusters_tx(NULL, NULL) == -1, "NULL db -> -1");
-  ok(station_footprints_fc_json(NULL) == NULL && station_footprints_count(NULL) == -1, "NULL db: fc NULL, count -1");
+  ok(station_footprints_fc_json(NULL) == NULL && fp_count(NULL) == -1, "NULL db: fc NULL, count -1");
   ok(station_footprints_upsert_tx(&db, NULL) == 0, "NULL features: empty run, 0");
   cJSON *notarr = cJSON_CreateObject();
   ok(station_footprints_upsert_tx(&db, notarr) == 0, "non-array features: empty run, 0");
   cJSON_Delete(notarr);
-  ok(station_footprints_count(&db) == 0, "empty table counts 0");
+  ok(fp_count(&db) == 0, "empty table counts 0");
   char *js = station_footprints_fc_json(&db);
   cJSON *fc = cJSON_Parse(js);
   free(js);
@@ -94,7 +107,7 @@ int main(void) {
   cJSON_AddItemToArray(arr, cJSON_Parse("{\"type\":\"Feature\",\"properties\":{\"footprint_id\":\"fp-nogeom\"}}"));
   int n = station_footprints_upsert_tx(&db, arr);
   ok(n == 3, "3 written (fp-a, fp-b, numeric id 77); empty/null id, empty ring, no-finite-vertex, null entry, no geometry are skipped, not counted");
-  ok(station_footprints_count(&db) == 3, "table holds exactly those 3");
+  ok(fp_count(&db) == 3, "table holds exactly those 3");
   ok(num("SELECT bbox_min_lon FROM station_footprints WHERE footprint_id='fp-a'") == 139.0 &&
          num("SELECT bbox_max_lat FROM station_footprints WHERE footprint_id='fp-a'") == 35.2 &&
          num("SELECT bbox_min_lat FROM station_footprints WHERE footprint_id='fp-a'") == 35.0 &&
@@ -118,7 +131,7 @@ int main(void) {
   cJSON_AddItemToArray(arr, feat("\"fp-b\"", "[[139.1,35.1],[139.18,35.1],[139.18,35.18],[139.1,35.1]]", "\"Beta 2\""));
   ok(station_footprints_upsert_tx(&db, arr) == 1, "re-upsert counts as written");
   cJSON_Delete(arr);
-  ok(station_footprints_count(&db) == 3, "no duplicate row");
+  ok(fp_count(&db) == 3, "no duplicate row");
   ok(num("SELECT COUNT(*) FROM station_footprints WHERE footprint_id='fp-b' AND name='Beta 2' AND first_seen_at='2020-01-01 00:00:00' AND last_seen_at<>'2020-01-01 00:00:00'") == 1,
      "first_seen kept, last_seen and name refreshed");
   ok(num("SELECT bbox_max_lon FROM station_footprints WHERE footprint_id='fp-b'") == 139.18, "bbox follows the new geometry");
