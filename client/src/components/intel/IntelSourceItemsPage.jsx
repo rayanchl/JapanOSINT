@@ -57,11 +57,13 @@ export default function IntelSourceItemsPage() {
    * filters as the list on screen; the export walks every matching row up to
    * the plan's row cap and says in the file when it stopped. No UI reached
    * the export routes other than the case list until 2026-11-07. */
+  // Category strings are compared case-insensitively, as everywhere.
+  const isBreach = String(source?.category || '').toLowerCase() === 'breach';
   const [exporting, setExporting] = useState(false);
   const exportItems = async (format) => {
     setExporting(true);
     try {
-      const kind = source?.category === 'breach' ? 'breach' : 'intel';
+      const kind = isBreach ? 'breach' : 'intel';
       const query = { source: id, q: qApplied || undefined, since: sinceAt, record_type: rt.trim() || undefined, has_geom: geo ? 'yes' : undefined };
       if (kind === 'intel' && qApplied && sort === 'relevance') query.sort = 'relevance';
       await downloadExport(kind, query, format);
@@ -69,12 +71,11 @@ export default function IntelSourceItemsPage() {
     } catch (e) { toast(`Export refused — ${errorMessage(e)}`, { tone: 'danger', ttl: 6000 }); }
     finally { setExporting(false); }
   };
-  const isBreach = source?.category === 'breach';
 
   return (
     <Page wide
       title={<span className="flex items-center gap-2 flex-wrap">{source?.name || id}{source?.name_ja && source.name_ja !== source.name && <span className="text-sm text-osint-muted font-normal">{source.name_ja}</span>}</span>}
-      subtitle={<span><Link to="/intel?view=sources" className="hover:text-accent">← all sources</Link> · <span className="font-mono">{id}</span> · <Link to={`/console/sources/${encodeURIComponent(id)}`} className="text-accent hover:underline">how this source works →</Link>{source?.description ? ` — ${source.description}` : ''}</span>}
+      subtitle={<span><Link to="/console/sources" className="hover:text-accent">← all sources</Link> · <span className="font-mono">{id}</span> · <Link to={`/console/sources/${encodeURIComponent(id)}`} className="text-accent hover:underline">how this source works →</Link>{source?.description ? ` — ${source.description}` : ''}</span>}
       actions={!isBreach && source && <RunControl source={source} onDone={() => { reload(); sources.reload({ silent: true }); }} />}
     >
       {sources.error && sources.error.status !== 404 && <ErrorNotice error={sources.error} title="Could not load source metadata" onRetry={sources.reload} />}

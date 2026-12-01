@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LuWifi, LuCircleCheck, LuCircleX, LuSun, LuMoon, LuRefreshCw } from 'react-icons/lu';
+import { LuWifi, LuCircleCheck, LuCircleX, LuSun, LuMoon } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
@@ -11,16 +11,16 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
   Page, Section, Row, Pill, Button, Input, Segmented, ConfirmDialog,
-  ErrorNotice, EmptyState, LoadingState, Spinner, PagedFooter, cx, toast,
+  ErrorNotice, EmptyState, LoadingState, PagedFooter, cx, toast,
 } from '../ui/kit.jsx';
 
 /**
- * Settings — port of the iOS `SettingsTab` (+ `SourceScheduleSettingsView`).
+ * Settings — port of the iOS `SettingsTab`.
  * Device-only preferences live in localStorage; server-side settings talk to:
  *   GET /api/health                       {status,timestamp}
- *   GET /api/sources/search, /api/sources/:id   paged search + one raw row (schedule_mode)
- *   PUT /api/sources/:id/schedule         {mode:"map_cron"|"search_only"}   (platform operator)
+ *   GET /api/sources/search               paged search (probe consent list)
  *   GET /api/status/:id                   one status row (probe consent lives on probeConsent)
+ * Source schedules are not edited here: see the Scheduler and each source's page.
  */
 
 const THEME_KEY = 'osint:theme';
@@ -38,7 +38,7 @@ function applyTheme(t) {
 export default function SettingsPage() {
   const auth = useAuth();
   return (
-    <Page title="Settings" subtitle="Backend, appearance, schedules and limits for this browser and this workspace." wide>
+    <Page title="Settings" subtitle="Backend, appearance and limits for this browser and this workspace." wide>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-4">
           <BackendSection />
@@ -192,7 +192,7 @@ function DataCacheSection() {
         <span>{savedCount}</span>
         <Button size="sm" variant="danger" disabled={!savedCount} onClick={() => setConfirm('saved')}>Clear</Button>
       </Row>
-      <Row label="Saved list"><Link to="/saved" className="text-accent hover:underline">Open ›</Link></Row>
+      <Row label="Saved list"><Link to="/cases?tab=saved" className="text-accent hover:underline">Open ›</Link></Row>
       <ConfirmDialog
         open={confirm === 'layers'}
         onClose={() => setConfirm(null)}
@@ -215,68 +215,18 @@ function DataCacheSection() {
 
 /* ---------------------------------------------------- source scheduling */
 
-/* The server searches and pages the registry (GET /api/sources/search); the
- * schedule mode of ONE source is read when its row is opened (GET
- * /api/sources/:id). This section used to download all /api/sources (~61k
- * rows) to show sixty of them and rewrote that array on every toggle. */
-function ScheduleRow({ row }) {
-  const [open, setOpen] = useState(false);
-  const one = useApi(open ? `/api/sources/${encodeURIComponent(row.id)}` : null);
-  const [mode, setMode] = useState(null);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState(null);
-  const current = mode || one.data?.schedule_mode || 'map_cron';
-  const choose = async (m) => {
-    if (m === current) return;
-    setSaving(true); setSaveError(null);
-    try {
-      await api.put(`/api/sources/${encodeURIComponent(row.id)}/schedule`, { mode: m });
-      setMode(m);
-    } catch (e) { setSaveError(new Error(`Save failed for ${row.name || row.id}: ${e.message}`)); }
-    finally { setSaving(false); }
-  };
-  return (
-    <div className="py-1 border-b border-osint-border last:border-0">
-      <div className="flex items-center justify-between gap-2">
-        <span className="min-w-0">
-          <span className="block text-xs text-osint-text truncate">{row.name || row.id}</span>
-          <span className="block text-[10px] text-osint-muted font-mono truncate">{row.id}{row.category ? ` · ${row.category}` : ''}</span>
-        </span>
-        {!open
-          ? <Button size="sm" onClick={() => setOpen(true)} aria-label={`Edit schedule mode of ${row.id}`}>Mode…</Button>
-          : (
-            <span className="flex items-center gap-1.5">
-              {(saving || one.loading) && <Spinner size={11} />}
-              {one.data && <Segmented value={current} onChange={choose} options={[{ value: 'map_cron', label: 'Map cron' }, { value: 'search_only', label: 'Search only' }]} />}
-            </span>
-          )}
-      </div>
-      {one.error && <div className="text-[10px] text-neon-red font-mono">{one.error.message}</div>}
-      {saveError && <div className="text-[10px] text-neon-red font-mono">{saveError.message}</div>}
-    </div>
-  );
-}
-
+/* Schedules are edited in two places only: the fleet-wide Scheduler and the
+ * Frequency section of each source's own page (which carries the map-cron /
+ * search-only mode this section used to edit from a third list). */
 function SourceScheduleSection() {
-  const [q, setQ] = useState('');
-  const [qApplied, setQApplied] = useState('');
-  const list = usePagedList(`/api/sources/search${qApplied ? `?q=${encodeURIComponent(qApplied)}&sort=name` : '?sort=name'}`, { pageSize: 50 });
   return (
-    <Section label="Source scheduling" right={<Button size="sm" variant="ghost" onClick={() => list.reload()} aria-label="Reload sources"><LuRefreshCw size={12} /></Button>}>
-      <div className="text-[11px] text-osint-muted">Map cron pre-collects on a schedule so the map is ready instantly. Search only skips the schedule and grabs live from the Search tab. Both still feed Intel everywhere. Server-wide: platform operators only. Search for a source, then open its mode.</div>
-      <form className="flex items-center gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }}>
-        <Input aria-label="Search sources to schedule" placeholder="Search sources (Enter)…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Button type="submit" size="sm">Search</Button>
-      </form>
-      {list.loading && list.rows.length === 0 && <LoadingState label="Searching sources…" />}
-      {list.error && <ErrorNotice error={list.error} title="Could not load sources" onRetry={list.reload} className="mt-2" />}
-      {list.loaded && !list.error && (
-        <div className="mt-2 max-h-[420px] overflow-auto -mx-1 px-1">
-          {list.rows.length === 0 && <EmptyState title="No sources match." />}
-          {list.rows.map((r) => <ScheduleRow key={r.id} row={r} />)}
-          <PagedFooter className="pt-2" shown={list.rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />
-        </div>
-      )}
+    <Section label="Source scheduling">
+      <Row label="Scheduler" hint="Every source's cadence and run history, fleet-wide.">
+        <Link to="/console/scheduler" className="text-accent hover:underline">Open ›</Link>
+      </Row>
+      <Row label="One source" hint="Interval and map-cron / search-only mode are under Frequency on the source's page.">
+        <Link to="/console/sources" className="text-accent hover:underline">Sources ›</Link>
+      </Row>
     </Section>
   );
 }

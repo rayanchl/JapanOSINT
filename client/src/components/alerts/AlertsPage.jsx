@@ -49,8 +49,8 @@ export default function AlertsPage() {
   const [busyId, setBusyId] = useState(null);
   const [historyFor, setHistoryFor] = useState(null);
   const [testResult, setTestResult] = useState(null);
-  // Deep link from Areas of interest: /console/alerts?aoi=<id> opens a new rule on that area.
-  // Also from Workspace › Queries: /console/alerts?new=1&mode=fts|llm&q=…&nl_query=…
+  // Deep link from Areas of interest: /console/alerts?tab=rules&aoi=<id> opens a new rule on that area.
+  // Also "Save as alert" on Search and Intel › Search (saveAsAlertPath): ?tab=rules&new=1&mode=fts|llm&q=…&nl_query=…
   const [params] = useSearchParams();
   const presetAoi = params.get('aoi');
   const presetNew = params.get('new');

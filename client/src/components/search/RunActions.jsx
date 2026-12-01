@@ -40,7 +40,7 @@ export function SaveSearchSheet({ open, onClose, query, kind = 'osint' }) {
         </div>
         <div className="text-[11px] text-osint-muted">
           {kind === 'intel'
-            ? 'Intel searches can later be turned into an alert rule from Console → Saved searches.'
+            ? 'Intel searches can later be turned into an alert rule from Cases → Searches.'
             : 'Only intel searches can later become alert rules — this kind cannot. The kind is fixed once saved.'}
           {' '}Everyone in this workspace will see it; only you can rename or delete it.
         </div>

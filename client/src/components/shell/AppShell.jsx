@@ -12,7 +12,7 @@ function readCollapsed() {
   try { return window.localStorage.getItem(COLLAPSE_KEY) === '1'; } catch { return false; }
 }
 
-/** Unread alert-events count for the Console / Inbox badges. */
+/** Unread alert-events count for the Console tab and Alerts row badges. */
 export function useUnreadCount() {
   const { data } = useApi('/api/alert-events/unread-count', { poll: 60_000 });
   if (!data) return 0;
