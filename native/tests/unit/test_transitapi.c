@@ -11,6 +11,13 @@
 #include "../../core/transitapi.c"
 #include <assert.h>
 
+/* transitapi.c's private qget()/url_decode() were replaced by the shared
+ * core/jo_codec.h reader (main); the flags below are the ones the module
+ * passes, so these fixtures still pin the semantics it actually has. */
+static int qget(const char *query, const char *key, char *out, size_t cap) {
+  return jo_qs_get(query, key, out, cap, JO_QS_DECODE | JO_QS_BARE_KEY);
+}
+
 static int g_fail = 0;
 static void ok(int c, const char *w) {
   printf("%s  %s\n", c ? "  ok  " : "FAIL  ", w);
