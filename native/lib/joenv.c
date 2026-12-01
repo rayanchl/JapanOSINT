@@ -42,8 +42,13 @@ static void warn(const char *name, const char *val, const char *what) {
     fprintf(stderr, "[env] %s=\"%.64s\" %s\n", name, val, what);
 }
 
+/* Read through jo_getenv(): a pivot run for a workspace sees that workspace's
+ * saved value first (only a known-credential name resolves there, so a knob
+ * is the environment's as before), and a test that setenv()s still sees it. */
+const char *jo_getenv(const char *name);
+
 static const char *raw(const char *name) {
-  const char *v = getenv(name);
+  const char *v = jo_getenv(name);
   return (v && *v) ? v : NULL;
 }
 

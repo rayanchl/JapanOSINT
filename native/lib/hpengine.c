@@ -2394,6 +2394,12 @@ static int hp_body_is_botwall(const char *body) {
                    * `_Incapsula_Resource` script, which harp.lg.jp also
                    * serves on an ordinary 404 page. */
                   jo_strcasestr(body, "Incapsula incident ID") ||
+                  /* The <noscript> text of the cookie wall
+                   * archives.meurthe-et-moselle.fr answers rss.xml with
+                   * (measured 2026-11-24: 229 bytes of text/html, a
+                   * bot_mitigation_cookie, a script redirecting to a token
+                   * URL). A vendor's own interstitial wording. */
+                  jo_strcasestr(body, "JS enabled and cookies") ||
                   jo_strcasestr(body, "captcha"));
 }
 
@@ -6359,7 +6365,7 @@ date_step_back:
         /* $JO_PAGE_MAX is the operator's brake and OUTRANKS a row's own
          * page_max (jo_page_max_for). With it set, "raise page_max" named a
          * knob that would change nothing (audit 2026-11-07). */
-        : (getenv("JO_PAGE_MAX") && atoi(getenv("JO_PAGE_MAX")) > 0)
+        : jo_env_int("JO_PAGE_MAX", 0, 0, INT_MAX) > 0
         ? "the ceiling that stopped this walk is $JO_PAGE_MAX, the operator's "
           "brake, which outranks this row's own page_max: raise or unset it "
           "first. Only then is the row's page_max the binding ceiling"

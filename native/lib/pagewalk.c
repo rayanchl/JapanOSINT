@@ -249,7 +249,8 @@ static int pw_url_find(const char *url, const char *name, int ci,
                        long *val, size_t *dstart, size_t *dend) {
   size_t nl = strlen(name);
   const char *q = strchr(url, '?');
-  if (!q) return 0;
+  const char *fr = strchr(url, '#');
+  if (!q || (fr && fr < q)) return 0;      /* a '?' inside the fragment is not a query */
   /* A `#fragment` ends the query (RFC 3986): nothing after it is a
    * parameter, and a value it follows ends there. Fixed 2026-11-07 with the
    * same defect in lib/jsonlist.c's jsonlist_query_int/_set. */
@@ -287,28 +288,36 @@ long pw_url_int(const char *url, const char *name) {
 
 /* Replace `name=<old>` with `name=<new>`, or append it. Caller frees. */
 char *pw_url_set(const char *url, const char *name, long value) {
+  /* A `#fragment` is not part of the query: split it off, edit the rest, put
+   * it back after the LAST parameter (RFC 3986). */
+  const char *fr = strchr(url, '#');
+  size_t ulen = fr ? (size_t)(fr - url) : strlen(url);
   size_t cap = strlen(url) + strlen(name) + 48;
   char *out = malloc(cap);
   if (!out) return NULL;
-  const char *q = strchr(url, '?');
+  const char *q = memchr(url, '?', ulen);
   size_t nlen = strlen(name);
   const char *hit = NULL;
   if (q) {
-    for (const char *p = q + 1; p && *p; ) {
-      if (!strncmp(p, name, nlen) && p[nlen] == '=') { hit = p; break; }
-      p = strchr(p, '&');
+    const char *end = url + ulen;
+    for (const char *p = q + 1; p && p < end; ) {
+      if ((size_t)(end - p) > nlen && !strncmp(p, name, nlen) && p[nlen] == '=') { hit = p; break; }
+      p = memchr(p, '&', (size_t)(end - p));
       if (p) p++;
     }
   }
   if (!hit) {
-    snprintf(out, cap, "%s%c%s=%ld", url, q ? '&' : '?', name, value);
+    snprintf(out, cap, "%.*s%c%s=%ld%s", (int)ulen, url, q ? '&' : '?', name, value,
+             fr ? fr : "");
     return out;
   }
-  const char *tail = strchr(hit, '&');
+  const char *end = url + ulen;
+  const char *tail = memchr(hit, '&', (size_t)(end - hit));
   size_t head = (size_t)(hit - url);
   memcpy(out, url, head);
   int w = snprintf(out + head, cap - head, "%s=%ld", name, value);
-  if (tail) snprintf(out + head + w, cap - head - w, "%s", tail);
+  if (tail) w += snprintf(out + head + w, cap - head - w, "%.*s", (int)(end - tail), tail);
+  if (fr) snprintf(out + head + w, cap - head - w, "%s", fr);
   return out;
 }
 
@@ -462,7 +471,7 @@ long jo_declared_total(const cJSON *doc, long page_records,
   static const char *const KEYS[] = {
     /* jsonlist's order first: the VJSON fleet is the largest population, and
      * a body carrying two of these with different values keeps its winner. */
-    "total_count", "totalCount", "total", "meta.count",
+    "total_count", "totalCount", "total",
     "numberMatched", "totalResults", "result.count", "meta.total",
     "totalElements", "recordsTotal",
     /* ROR `number_of_results`, Solr `numFound`/`response.numFound`, ODS
@@ -519,12 +528,18 @@ long jo_declared_total(const cJSON *doc, long page_records,
     if (basis && cap) snprintf(basis, cap, "d.__count");
     return od;
   }
-  const cJSON *c = cJSON_GetObjectItem(doc, "count");
-  if (pw_is_count(c)) {
+  /* The ambiguous spellings, last: a bare root `count` and `meta.count` are
+   * "records in THIS page" as often as the whole set, so each is a total only
+   * when the caller trusts it (DRF-style envelope) or it EXCEEDS the page. */
+  static const char *const AMBIG[] = { "count", "meta.count", NULL };
+  for (int i = 0; AMBIG[i]; i++) {
+    const cJSON *c = i == 0 ? cJSON_GetObjectItem(doc, "count")
+                            : pw_dotted(doc, AMBIG[i]);
+    if (!pw_is_count(c)) continue;
     long v = (long)c->valuedouble;
     if (page_records == JO_TOTAL_TRUST_BARE_COUNT ||
         (page_records >= 0 && v > page_records)) {
-      if (basis && cap) snprintf(basis, cap, "count");
+      if (basis && cap) snprintf(basis, cap, "%s", AMBIG[i]);
       return v;
     }
   }
@@ -555,12 +570,12 @@ char *jo_resolve_link(const char *base, const char *href) {
  * its own, and reading one record's field as the collection's size would make
  * the disclosure itself a fabrication. */
 long pw_declared_total_xml(const char *body, const char *rec_open) {
-  static const char *const EL[] = {
+  static const char *EL[] = {
     "SearchHits", "TotalCount", "TotalResults", "TotalHits", "SearchCount",
     "RecordCount", "ResultCount", "numberMatched", "totalResults",
-    "totalCount", "numFound", NULL };
-  /* The first RECORD element, found the way the record loop finds it: a tag
-   * name is only that name when the next character ends it. KKJ wraps its
+    "totalCount", "numFound", "numberOfRecords", NULL };
+  /* The first RECORD element, found the way the record loop below finds it: a
+   * tag name is only that name when the next character ends it. KKJ wraps its
    * <SearchResult> records in a <SearchResults> envelope and puts the count
    * inside that envelope, so a plain strstr for "<SearchResult" stops at the
    * wrapper and the whole searchable span is the four lines before it. */
@@ -574,17 +589,49 @@ long pw_declared_total_xml(const char *body, const char *rec_open) {
   }
   size_t limit = first ? (size_t)(first - body) : strlen(body);
   for (int i = 0; EL[i]; i++) {
-    char open[64];
-    int n = snprintf(open, sizeof open, "<%s>", EL[i]);
-    if (n <= 0 || (size_t)n >= sizeof open) continue;
-    const char *p = jo_memmem(body, limit, open, (size_t)n);
+    /* `<name>`, or `<prefix:name>` — SRU writes `<srw:numberOfRecords>` and
+     * `<zs:numberOfRecords>`, and a bare-name search could not reach a
+     * prefixed element at all (audit 2026-11-07). The name must be preceded
+     * by `<` or by `prefix:` after a `<`, and end at `>`. */
+    size_t nl = strlen(EL[i]);
+    for (const char *p = jo_memmem(body, limit, EL[i], nl); p;
+         p = jo_memmem(p + nl, limit - (size_t)(p + nl - body), EL[i], nl)) {
+      if (p == body || (size_t)(p - body) + nl >= limit || p[nl] != '>') continue;
+      const char *q = p - 1;
+      if (*q == ':') {
+        while (q > body && (isalnum((unsigned char)q[-1]) || q[-1] == '_' || q[-1] == '-')) q--;
+        if (q == p - 1 || q == body) continue;
+        q--;
+      }
+      if (*q != '<') continue;
+      char *end = NULL;
+      long v = strtol(p + nl + 1, &end, 10);
+      /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is
+       * not a count, and neither is an empty element. */
+      if (end && end != p + nl + 1 && *end == '<' && v >= 0) return v;
+    }
+  }
+  /* A total carried as an ATTRIBUTE, which no element search sees:
+   *   - WFS 2.0 `numberMatched="N"` on the FeatureCollection root (before the
+   *     first member, so inside `limit`; "unknown" is not a number and is
+   *     skipped). NOT `numberOfFeatures`: in WFS 1.1 that is the count in THIS
+   *     response, a page size — reading it as the total would make a cut-short
+   *     walk look complete.
+   *   - OAI-PMH `<resumptionToken completeListSize="N">`, which the protocol
+   *     puts AFTER the records, so it is searched in the whole body; the
+   *     attribute name is the protocol's own and occurs nowhere else.
+   * 415 hp rows are ListRecords/searchRetrieve requests and every one read
+   * "the upstream declares no total" with the number in the envelope. */
+  static const struct { const char *attr; int whole; } AT[] = {
+    { "numberMatched=\"", 0 }, { "completeListSize=\"", 1 }, { NULL, 0 } };
+  for (int i = 0; AT[i].attr; i++) {
+    size_t al = strlen(AT[i].attr);
+    size_t span = AT[i].whole ? strlen(body) : limit;
+    const char *p = jo_memmem(body, span, AT[i].attr, al);
     if (!p) continue;
-    p += n;
     char *end = NULL;
-    long v = strtol(p, &end, 10);
-    /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is not
-     * a count, and neither is an empty element. */
-    if (end && end != p && *end == '<' && v >= 0) return v;
+    long v = strtol(p + al, &end, 10);
+    if (end && end != p + al && *end == '"' && v >= 0) return v;
   }
   return -1;
 }
@@ -894,6 +941,15 @@ char *pw_resolve_url(const char *base, const char *ref, unsigned flags) {
   return out;
 }
 
+/* A next link read out of a response ENVELOPE: "//host/p" is refused (this
+ * tree's rule, pinned by pagewalktest) - it names a host the walk was never
+ * pointed at, and a response must not send the walk anywhere. pw_resolve_url
+ * itself still resolves it for a caller whose row declared the link. */
+static char *pw_envelope_link(const char *base, const char *u) {
+  if (u && u[0] == '/' && u[1] == '/') return NULL;
+  return pw_resolve_url(base, u, 0);
+}
+
 /* The server's own "next page" link, if it published one — THE list. It was
  * three: jsonlist's `next_link` KEYS, this file's `pw_next_link` (direct names,
  * four nested objects, the rel=next array) and geojson's `gj_next_link` (the
@@ -945,7 +1001,7 @@ char *pw_next_link(const cJSON *doc, const char *base) {
       if ((strncasecmp(u, "http://", 7) && strncasecmp(u, "https://", 8)) ||
           n < 8 || n > 4000) continue;
     }
-    char *out = pw_resolve_url(base, u, 0);
+    char *out = pw_envelope_link(base, u);
     if (out) return out;
   }
   /* The ARRAY form, {"links":[{"rel":"next","href":…},…]} — Oracle ORDS, HAL
@@ -967,7 +1023,7 @@ char *pw_next_link(const cJSON *doc, const char *base) {
                strncasecmp(href->valuestring, "https://", 8)) || n < 8 || n > 4000)
             continue;
         }
-        char *out = pw_resolve_url(base, href->valuestring, 0);
+        char *out = pw_envelope_link(base, href->valuestring);
         if (out) return out;
       }
     }
@@ -1604,8 +1660,17 @@ int pw_walk_list(int flavor, intel_sink *sink, const char *source_id,
        * an error. A failure mid-walk is different: we already have real
        * records, so we keep them and stop — but the walk ended early, which is
        * a shortfall and gets disclosed below. */
-      if (st.pages == 0) { free(page_url); free(probe_fps); return -1; }
       long fst = feed_last_json_status();
+      /* Page 1 answered the upstream's own "nothing matched" (a 204, or a 404
+       * whose body says so): rule 1's honest empty — rc 0, no records, no
+       * notice. Only page 1; a later page's empty is the cut ruling's to name. */
+      if (st.pages == 0 && feed_status_declared_empty(fst)) {
+        fprintf(stderr, "[%s] the upstream answered with its own no-data status: "
+                        "an EMPTY result, not a refusal\n", source_id);
+        free(page_url); free(probe_fps);
+        return 0;
+      }
+      if (st.pages == 0) { free(page_url); free(probe_fps); return -1; }
       /* Only asked for on the upstream's evidence, so any failure is a cut. */
       if (pw_later_page_cut(fst, 0, 1, 1, -1, 0)) {
         st.truncated = 1;
@@ -1709,30 +1774,28 @@ int pw_walk_list(int flavor, intel_sink *sink, const char *source_id,
    * It cannot cry wolf: a walk that read everything has `available == fetched`
    * and files nothing, which is the property that makes a notice worth
    * reading at all. */
-  int declared_short = json && !st.failed && !st.truncated && !st.full_unadvanced &&
+  int declared_short = !st.failed && !st.truncated && !st.full_unadvanced &&
                        st.available >= 0 && st.available > st.fetched;
 
   if (st.truncated || st.full_unadvanced || declared_short) {
-    char fdesc[64] = "", freason[256] = "";
+    char fdesc[64] = "", freason[400] = "", ffix[400] = "";
     if (st.failed) {
       feed_status_describe(st.failed_status, fdesc, sizeof fdesc);
-      pw_failed_page_reason(st.failed_page, st.failed_status, freason, sizeof freason);
+      pw_cut_describe(st.failed_page, st.failed_status, freason, sizeof freason,
+                      ffix, sizeof ffix);
     }
-    char ceil_remedy[160];
-    snprintf(ceil_remedy, sizeof ceil_remedy,
-             "raise $%s — see docs/SOURCE_EXHAUSTIVENESS.md",
-             legacy_env ? legacy_env : "JO_PAGE_MAX");
+    /* The ceiling that bit, named (op's $JO_PAGE_MAX, the legacy knob, or the
+     * default) — it used to read "raise $<legacy>" whichever one had won. */
+    char ceil_why[200], ceil_remedy[400];
+    jo_page_ceiling_describe(page_max, 0, legacy_env, ceil_why, sizeof ceil_why,
+                             ceil_remedy, sizeof ceil_remedy);
     char reason_buf[512], title[256];
     const char *reason, *remedy;
     if (st.failed) {
       reason = freason;
-      remedy = "re-run; a host that refuses or rate-limits later pages needs a "
-               "per-host minimum gap (core/hostgate.c) — see docs/SOURCE_EXHAUSTIVENESS.md";
+      remedy = ffix;
     } else if (st.truncated) {
-      snprintf(reason_buf, sizeof reason_buf,
-               "the page ceiling stopped the walk while the upstream still had %s",
-               json ? "pages" : "features");
-      reason = reason_buf;
+      reason = ceil_why;
       remedy = ceil_remedy;
     } else if (declared_short) {
       reason = "the walk ended without reaching the upstream's own declared total — "
@@ -2155,6 +2218,26 @@ static int pw_walk_impl(const source_ctx *c, intel_sink *s, const char *id,
     n.reason = reason;
     n.remedy = remedy;
     n.key_style = PW_KEY_SCOPED;
+    if (resume_on) {
+      /* Three outcomes, not two (hpengine's rule): a position, the end of the
+       * collection, and a page that FAILED — which clears the position and
+       * must not be reported as a tidy completion. */
+      n.extra = cJSON_CreateObject();
+      if (n.extra) {
+        cJSON_AddBoolToObject(n.extra, "reads_over_a_cycle", 1);
+        cJSON_AddBoolToObject(n.extra, "resumed_this_run", resumed);
+        if (resume_tok)
+          cJSON_AddStringToObject(n.extra, "next_run_resumes_at", resume_tok);
+        else if (failed_page > 0)
+          cJSON_AddStringToObject(n.extra, "next_run_resumes_at",
+                                  "the start — the position was NOT advanced "
+                                  "because a page failed, so this row re-reads "
+                                  "the same slice until its paging is re-pointed");
+        else
+          cJSON_AddStringToObject(n.extra, "next_run_resumes_at",
+                                  "the start — this run completed the cycle");
+      }
+    }
     pw_notice_emit(s, &n);
     fprintf(stderr, "[%s] emitted %ld across %d page(s) — TRUNCATED (%s)\n",
             id, total, pages, reason);
