@@ -7,6 +7,7 @@
  * obj/core/station_clusterer.o from this test's link line. */
 #include "../../core/station_clusterer.c"
 #include <assert.h>
+#include <ctype.h>
 
 static int g_fail = 0;
 static void ok(int c, const char *w) {
