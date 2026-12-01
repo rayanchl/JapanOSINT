@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Cross-source FTS results — used at the top of `IntelTab` when the search
-/// bar has text. Returns flat list of items, grouped visually by source via
+/// Cross-source FTS results — the body of `IntelTab` when the search bar has
+/// text. Returns flat list of items, grouped visually by source via
 /// the source pill on each row.
 ///
 /// Bilingual search: when `bilingual.translated` is set, the request carries
@@ -22,6 +22,10 @@ import SwiftUI
 /// shown as the reason, never as "no matches".
 struct CrossSourceSearchView: View {
     let bilingual: BilingualQuery
+    /// Full-text (false) or Semantic (true). Owned by `IntelTab` so a re-run
+    /// history row / saved search can pick the mode it was recorded with, and
+    /// so "Save as alert" knows which kind of rule to draft.
+    @Binding var semantic: Bool
 
     @EnvironmentObject var apiClient: APIClient
     @Environment(\.theme) private var theme
@@ -35,7 +39,6 @@ struct CrossSourceSearchView: View {
     @State private var loadingMore = false
     @State private var error: String?
     @State private var lastKey: String?
-    @State private var semantic = false
 
     private static let pageSize = 50
 
