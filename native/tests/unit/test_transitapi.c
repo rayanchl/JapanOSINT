@@ -119,7 +119,9 @@ int main(void) {
   j = call("/routes", "mode=bus");
   ok(cJSON_GetArraySize(cJSON_GetObjectItem(j, "features")) == 0, "no bus rows: empty collection");
   cJSON_Delete(j);
-  ok(line_intersects_bbox(cJSON_Parse("[[\"x\",1],[2,2]]"), &(bbox_t){ 0, 0, 3, 3 }) == 1, "a non-numeric vertex is skipped, not read as 0");
+  { cJSON *line = cJSON_Parse("[[\"x\",1],[2,2]]");
+    ok(line_intersects_bbox(line, &(bbox_t){ 0, 0, 3, 3 }) == 1, "a non-numeric vertex is skipped, not read as 0");
+    cJSON_Delete(line); }
 
   printf("-- /gtfs/operators\n");
   j = call("/gtfs/operators", NULL);
