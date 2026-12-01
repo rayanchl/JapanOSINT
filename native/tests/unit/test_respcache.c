@@ -108,6 +108,7 @@ int main(void) {
     free(b);
     b = respcache_get(k2, 5, NULL);
     ok(b && !strcmp(b, "different"), "the second long key (differs at position 100) has its own body");
+    free(b);
     respcache_put(longk, "long2");
     b = respcache_get(longk, 5, NULL);
     ok(b && !strcmp(b, "long2"), "re-putting a long key replaces in place (no slot burned)");

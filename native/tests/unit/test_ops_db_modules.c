@@ -194,7 +194,9 @@ static void t_misc(db_handle *db) {
   ok(allbad, "every malformed/invalid mode answers the \\1bad sentinel");
   ok(scalar(db, "SELECT COUNT(*) FROM sources WHERE id='mi-a' AND schedule_mode='search_only'") == 1,
      "a rejected mode leaves the row alone");
-  ok(miscapi_set_schedule(db, "mi-a", "{\"mode\":\"map_cron\"}") != NULL, "map_cron accepted");
+  { char *acc = miscapi_set_schedule(db, "mi-a", "{\"mode\":\"map_cron\"}");
+    ok(acc != NULL, "map_cron accepted");
+    free(acc); }
 
   /* logs: envelope, newest first, paging, clamps */
   exec_ok(db, "DELETE FROM fetch_log WHERE source_id='mi-a'");
@@ -303,6 +305,7 @@ int main(void) {
   t_metrics(&db);
   t_misc(&db);
   t_migrate(&db);
+  db_close(&db);               /* t_migrate leaves the last reopened handle to us */
   printf(g_fail ? "FAILED: %d\n" : "all passed\n", g_fail);
   return g_fail ? 1 : 0;
 }

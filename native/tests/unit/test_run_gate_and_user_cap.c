@@ -230,6 +230,7 @@ int main(void) {
          memmem(c->send.buf, c->send.len, "too_many_requests_in_flight", 27) &&
          "per-user refusal is a 429, not a 503");
   mg_iobuf_free(&c->send);
+  free(c);
 
   /* another user is not affected */
   assert(admit_as("user-B", &th[nth++]) == 1 && "one user's flood is not another's refusal");
