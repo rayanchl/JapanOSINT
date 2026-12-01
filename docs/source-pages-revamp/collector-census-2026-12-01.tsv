@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 110900 sources)
+# collector census - ./bin/japanosint --collector-census (registry 111256 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -422,8 +422,26 @@ hp3b69_jpgov	80	government:80
 hp3b69_jpheal	451	health:451
 hp3b69_jplib	129	library:129
 hp3b69_jpmedia	29	media:29
+hp3b69_jpprefedu	20	education:20
+hp3b69_jpprefgov	36	government:36
+hp3b69_jpprefhealth	1	health:1
+hp3b69_jpprefinfra	11	infrastructure:11
+hp3b69_jpprefopendata	1	open-data:1
+hp3b69_jpprefpolice	23	police:23
+hp3b69_jppreftransport	19	transport:19
 hp3b69_jpschool	9	education:9
 hp3b69_jptourism	74	tourism:74
+hp3b69_wwacadfeeds	7	research:7
+hp3b69_wwcivicfeeds	6	government:6
+hp3b69_wwecofeeds	4	economy:4
+hp3b69_wwenvfeeds	15	environment:15
+hp3b69_wwforumfeeds	25	social:25
+hp3b69_wwgovfeeds	10	government:10
+hp3b69_wwgovwp	58	government:58
+hp3b69_wwhealthfeeds	1	health:1
+hp3b69_wwixpfeeds	13	telecom:13
+hp3b69_wwtechfeeds	7	cyber:7
+hp3b69_wwvulnfeeds	99	cyber:99
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8
