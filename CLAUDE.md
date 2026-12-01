@@ -1606,7 +1606,59 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,611** (2026-11-30, `make source-count` on the
+**The registered count is 110,959** (2026-12-01, `make source-count`, the
+binary's registry agreeing, both floors re-recorded): 110,611 plus 349 rows
+that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
+reading of the endpoint `CA_BUSINESS_REGISTRIES` now reads
+(`docs/removed-sources-2026-12-01-duplicate.tsv`). Five open items were closed
+in that pass:
+
+* **The 382 staged Japanese WordPress rows were classified BY HAND**, from each
+  of the 97 hosts' own WordPress site name and homepage title
+  (`hp3b69_jpstaged.c`, the hand rows in `docs/batch69-host-classes.tsv`). 346
+  are registered, each naming its publisher's batch-69 collector; 74 sit under
+  the residue collector `hp3b69_jpother` where the host names a body but not
+  its type. 36 are rejected: 8 taken-over or spam domains, 3 shops, 6
+  placeholder `posts` collections. Engine reading: 334 store records; 15 on
+  three hosts failed twice and are kept marked down (rule 1b). The 3 worldwide
+  feeds are registered in `hp3b69_wwstaged.c`.
+* **Overpass `remark` is read** (`overpass_doc_runtime_error`, lib/overpass.c,
+  `test_overpass_remark.c`). A failed query answers HTTP 200 with
+  `"remark": "runtime error: Query timed out in \"query\" at line 1 after 2
+  seconds."` or `"runtime error: Query ran out of memory …"` and an empty
+  `elements` (wording measured on maps.mail.ru, Overpass API 0.7.62.4); a
+  syntax error is an HTTP 400 HTML page. Only a remark beginning
+  `runtime error` is a failure. maps.mail.ru is the fifth mirror: the only one
+  that answers from this container, it flaps (504 on two reads of three), and
+  it served the engine end to end (`national-parks`, 14 records) with
+  `JO_OVERPASS_TOTAL_MS` raised so the walk reached it — the default 300 s
+  budget is spent on the four mirrors before it when they time out.
+* **`CA_BUSINESS_REGISTRIES` is re-pointed, not re-keyed.** Its host
+  `searchapi.mrasservice.ca` is gone from public DNS, so the suspected
+  comma-for-plus key was never measurable there. The successor is
+  `ised-isde.canada.ca/cbr/srch/api/v1/search`: `q=` is required, `page` is
+  1-based (14 other paging spellings return page 1), results past 400 are
+  refused with HTTP 400, and `MRAS_ID` is 146 distinct of 146 over five pages.
+  Engine: 15 of 15 for one company, an honest empty for an impossible name,
+  356 of a declared 408,143 with the truncation notice for a broad word.
+* **`id_keys = "$record"`** (lib/hpengine.c, `hptest` 63–63f) keys a record on
+  a hash of its own fields, skipping names beginning `:` (the platform's) or
+  `_` (the engine's) and `detail.`. It is for a register with no identifier on
+  a platform that re-mints its row id on every dataset replace. 29 Socrata rows
+  carry it; all 18 with a same-day direct count store exactly their
+  distinct-record count (`docs/socrata-record-key-2026-12-01.tsv`). The trade:
+  byte-identical rows store once, and a row the publisher revises arrives as a
+  new record. Two VJSON rows are unchanged, the token being hpengine's. **The
+  token was wrong twice before it was right, and only the engine reading
+  against an independent count showed either**: the in-page guard's content
+  suffix hashes the row id, so identical rows were still kept apart (28,329
+  stored for 24,889 distinct); and a plain sum of FNV field hashes let a +1 in
+  one figure cancel a −1 in another (83,609 stored for 97,258 distinct). **A
+  new key is checked against the distinct count of the data, not against its
+  own fixtures.**
+* **Scheduler workers**: see the reading under "Infrastructure audit".
+
+**The registered count was 110,611** (2026-11-30, `make source-count` on the
 merge of main's 110,255 with this branch's 356 batch-69 rows, the binary's
 registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both floors
 re-recorded from that build).
