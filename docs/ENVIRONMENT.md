@@ -202,7 +202,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_HTTP_MAX_WORKERS` |  | `1..INT_MAX` | `core/httpd.c` |
 | `JO_HTTP_USER_WORKERS` | `4` | `0..INT_MAX` | `core/httpd.c` |
 | `JO_IMAGE_EMBED_MAX_WALK` | `512` | `1..LONG_MAX` | `core/image_vec.c` |
-| `JO_INGEST_BATCH` | `64` | `0..4096` | `core/scheduler.c` |
+| `JO_INGEST_BATCH` | `200` | `0..100000` | `core/intel.c` |
 | `JO_JSONLIST_PAGE_MAX` |  | `1..INT_MAX` | `collectors/feed/generated/vsrc_economy_1.c`, `collectors/feed/generated/vsrc_government_3.c`, `collectors/feed/generated/vsrc_infrastructure_1.c` and 2 more |
 | `JO_JSONSTREAM_MAX_RECORDS` | `0` | `1..LONG_MAX` | `lib/jsonstream.c` |
 | `JO_JWT_ISS` |  |  | `core/auth.c` |
@@ -227,7 +227,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_OSINT_FANOUT` |  | `1..16` | `core/pipeline.c` |
 | `JO_OVERPASS_ATTEMPT_MS` | `180000` | `1..INT_MAX` | `lib/overpass.c` |
 | `JO_OVERPASS_TOTAL_MS` | `300000` | `1..INT_MAX` | `lib/overpass.c` |
-| `JO_PAGE_MAX` | `0` | `1..INT_MAX` | `lib/hpengine.c`, `lib/pagewalk.c` |
+| `JO_PAGE_MAX` | `0` | `0..INT_MAX`, `1..INT_MAX` | `lib/hpengine.c`, `lib/pagewalk.c` |
 | `JO_PAGE_WALK` |  |  | `lib/pagewalk.c` |
 | `JO_PROMPT_RECORDS_PER_SERVICE` | `8` | `1..INT_MAX` | `core/pipeline.c` |
 | `JO_PROMPT_RERANK_MAX` |  | `1..INT_MAX` | `core/prompt_rank.c` |
@@ -288,7 +288,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SMTP_URL` |  |  | `core/alert_deliver.c` |
 | `JO_SMTP_USER` |  |  | `core/alert_deliver.c` |
 | `JO_SOURCEAPI_SNAP_SEC` | `10` | `0..INT_MAX / 1000` | `core/sourceapi.c` |
-| `JO_STATION_JUDGE_MAX` |  |  | `core/station_merges.c` |
+| `JO_STATION_JUDGE_MAX` |  | `0..LONG_MAX` | `core/station_merges.c` |
 | `JO_STORY_BUDGET_MS` |  | `1..INT_MAX` | `core/story.c` |
 | `JO_STORY_HOOK` |  |  | `core/story.c` |
 | `JO_STORY_MAX_MEMBERS` |  | `1..INT_MAX` | `core/story.c` |

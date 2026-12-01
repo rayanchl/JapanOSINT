@@ -315,9 +315,21 @@ char *pw_url_set(const char *url, const char *name, long value) {
   const char *tail = memchr(hit, '&', (size_t)(end - hit));
   size_t head = (size_t)(hit - url);
   memcpy(out, url, head);
-  int w = snprintf(out + head, cap - head, "%s=%ld", name, value);
-  if (tail) w += snprintf(out + head + w, cap - head - w, "%.*s", (int)(end - tail), tail);
-  if (fr) snprintf(out + head + w, cap - head - w, "%s", fr);
+  size_t w = head;
+  int nw = snprintf(out + w, cap - w, "%s=%ld", name, value);
+  if (nw < 0 || (size_t)nw >= cap - w) { free(out); return NULL; }
+  w += (size_t)nw;
+  if (tail) {                                  /* the parameters after the one replaced */
+    size_t tl = (size_t)(end - tail);
+    if (w + tl >= cap) { free(out); return NULL; }
+    memcpy(out + w, tail, tl); w += tl;
+  }
+  if (fr) {                                    /* the #fragment, after the LAST parameter */
+    size_t fl = strlen(fr);
+    if (w + fl >= cap) { free(out); return NULL; }
+    memcpy(out + w, fr, fl); w += fl;
+  }
+  out[w] = 0;
   return out;
 }
 
