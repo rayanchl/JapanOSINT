@@ -14,33 +14,42 @@
 
 static const hp_source HP2_NORTHAM_CA_MX[] = {
   /* ── Canada ────────────────────────────────────────────────────────────── */
-  /* `CA_MRAS_SEARCH` (hp_americas_deep.c) read this same URL with the same
-   * `array_path = "docs"` and was retired on 2026-11-05 as a double read; this
-   * row is the keeper because its key list is the longer of the two.
-   *
-   * UNMEASURED SUSPICION, written down rather than acted on: `Juri_ID` looks
-   * like a JURISDICTION id, and `,` CHOOSES rather than composes, so every
-   * company a query returns in one jurisdiction would collapse onto one uid —
-   * `Juri_ID+Company_Number` would be the fix if so. It is not changed here
-   * because `searchapi.mrasservice.ca` answers a transport failure with 0
-   * bytes from this container (two requests, 2026-11-05), so whether Juri_ID
-   * repeats across the records of one answer could not be read — and this
-   * tree's rule is that a collision is a question to measure, not a key to
-   * rewrite on inference. Re-measure from an environment that reaches the
-   * host before touching it. */
+  /* CA_BUSINESS_REGISTRIES — re-pointed 2026-12-01, every line measured.
+   * `mrasservice.ca` is gone from public DNS (NXDOMAIN for the apex and for
+   * `searchapi.`; `beta.canadasbusinessregistries.ca` too). The same federated
+   * search is served by ISED now, and its contract changed:
+   *   - the query is `q=<text>`; the old `fq=keyword:{...}` form alone is
+   *     HTTP 400 "Search text (q) or a filter is required";
+   *   - `page` is a 1-based page NUMBER (page=2 answers different records);
+   *     `start`, `rows`, `offset`, `pageSize`, `limit` and nine other spellings
+   *     each returned page 1 unchanged, as did the control `frobnicate=7`;
+   *   - a page is ~30 results but 26 to 33 DOCS, because a parent's child
+   *     registrations ride along (`hierarchy: child`), so no page_size is
+   *     declared — a "short" page is not the end of the data here;
+   *   - "Results past 400 are not available" (HTTP 400 at page 48, 49, 60), so
+   *     `page_max = 14` stops inside the upstream's own window and the
+   *     remainder is disclosed against its `totalResults` (1,431 for "bank");
+   *   - an impossible entity answers `totalResults: 0` (rule 4d holds), and
+   *     page 2 read twice is identical.
+   * KEY: `MRAS_ID` (e.g. `QC_1170994595`) is 146 distinct of 146 docs over five
+   * pages, equal to the distinct whole records. The old `Juri_ID,Company_Number`
+   * was the comma-for-plus mistake AND named a field (`Company_Number`) no
+   * record carries; `Juri_ID` alone is the registry's number without its
+   * jurisdiction, which `MRAS_ID` prefixes. */
   { .id = "CA_BUSINESS_REGISTRIES", .name = "Canada — federated business registries search",
     .name_ja = "カナダ 企業登記 横断検索", .category = "government",
-    .portal = "https://beta.canadasbusinessregistries.ca", .record_type = "ca-entity",
+    .portal = "https://ised-isde.canada.ca/cbr/srch/", .record_type = "ca-entity",
     .tags = "\"ca\",\"registry\"", .free_tier = 1,
-    .url = "https://searchapi.mrasservice.ca/Search/api/v1/search?"
-      "fq=keyword:%7B{q}%7D&lang=en&queryaction=fieldquery&sortfield=score&sortorder=desc",
-    .array_path = "docs", .title_keys = "Company_Name,MRAS_Jurisdiction",
-    .id_keys = "Juri_ID,Company_Number", .date_keys = "Date_Established",
-    .page_param = "start", .page_size = 100, .page_start = 0,
+    .url = "https://ised-isde.canada.ca/cbr/srch/api/v1/search?q={q}&lang=en&page=1",
+    .array_path = "docs", .title_keys = "Company_Name",
+    .id_keys = "MRAS_ID", .date_keys = "Date_Incorporated,Display_Date",
+    .page_param = "page", .page_start = 1, .page_max = 14,
     .description = "One query across every Canadian federal and provincial "
-      "corporate register — jurisdiction, registry number, status and "
-      "establishment date. Canada has no single company register, so this "
-      "federation is the only way to see an entity's whole national footprint" },
+      "corporate register — jurisdiction, registry number, entity type, status, "
+      "registered-office city and incorporation date. Canada has no single "
+      "company register, so this federation is the only way to see an entity's "
+      "whole national footprint. The search serves the first 400 results of a "
+      "query" },
 
   { .id = "CA_SEMA_SANCTIONS_CSV", .name = "Canada — consolidated autonomous sanctions (SEMA, structured)",
     .name_ja = "カナダ 独自制裁リスト", .category = "government",

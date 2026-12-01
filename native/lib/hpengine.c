@@ -1148,6 +1148,35 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
     for (char *tok = strtok_r(buf, ",", &save); tok;
          tok = strtok_r(NULL, ",", &save)) {
       while (*tok == ' ') tok++;
+      /* `$record` (identity picks only): the key is a hash of the record's OWN
+       * fields. For a register that publishes no identifier AND is replaced
+       * wholesale on each refresh — where the platform's row id (Socrata's
+       * `:id`) is minted anew for every row, so a row keyed on it stores the
+       * whole dataset again each time. Skipped: a name beginning with ':' (the
+       * platform's system fields), '_' (engine annotations) and `detail.` (a
+       * merged second hop). Two byte-identical rows are one record under this
+       * key, which is the ceiling any key has. */
+      if (ident && !strcmp(tok, "$record")) {
+        /* Per-field hashes are SUMMED, so the key does not depend on the order
+         * the upstream happens to serialise its columns in. */
+        unsigned long long h = 0; int present = 0;
+        for (const cJSON *f = flat ? flat->child : NULL; f; f = f->next) {
+          if (!f->string || f->string[0] == ':' || f->string[0] == '_' ||
+              !strncmp(f->string, "detail.", 7)) continue;
+          char ps[64];
+          const char *v = hp_scalar_str(f, ps, sizeof ps);
+          if (!v || !*v) continue;
+          present++;
+          unsigned long long fh = 1469598103934665603ULL;
+          for (const unsigned char *c = (const unsigned char *)f->string; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+          fh ^= 0x1f; fh *= 1099511628211ULL;
+          for (const unsigned char *c = (const unsigned char *)v; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+          h += fh;
+        }
+        if (!present) continue;
+        snprintf(scratch, cap, "r:%016llx", (unsigned long long)h);
+        return scratch;
+      }
       /* `a+b+c` is a COMPOSITE: every named part joined with '|', in order.
        * `,` remains a PRECEDENCE list (first present wins) because ~existing
        * rows rely on it as a fallback chain (`id,uid,code`), so the two

@@ -737,6 +737,15 @@ static const hp_source T[] = {
     .array_path = "items", .id_keys = "id", .title_keys = "name",
     .record_type = "t-bigid", .free_tier = 1, .description = "d" },
 
+  /* `$record`: a register with no identifier on a platform that mints a new
+   * row id for every row on each refresh (Socrata's `:id`). */
+  { .id = "T_RECKEY", .name = "record-hash key", .url = "https://x.test/rk", .interval = 3600,
+    .array_path = ".", .id_keys = "$record", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+  { .id = "T_RECKEY_OFF", .name = "same body keyed on the row id", .url = "https://x.test/rk",
+    .interval = 3600, .array_path = ".", .id_keys = ":id", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+
   /* `comma` is the obvious spelling of the default and nothing accepted it:
    * the engine took the first character of an unrecognised value, so 87 rows
    * split their files on the letter **c**. Both fixture bodies below contain
@@ -5999,6 +6008,44 @@ int main(void) {
   ok(rc == 0 && cap_count("t-bigid", NULL) == 4 &&
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
+
+  /* 63. `$record` keys a record on its own fields, not on the platform's row
+   *     id. The same two rows are served twice with different `:id`s and a
+   *     different column order (a wholesale dataset replace): the keys must
+   *     not move. A changed field must move its key. */
+  { char k1[2][256], k2[2][256];
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-bbbb\",\"name\":\"Brix\",\"amount\":20}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63: two different records get two different $record keys");
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k1[i], sizeof k1[i], "%s", g_cap[i].key);
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"amount\":10,\"name\":\"Acme\",\":id\":\"row-cccc\"},"
+           "{\":id\":\"row-dddd\",\"name\":\"Brix\",\"amount\":21}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k2[i], sizeof k2[i], "%s", g_cap[i].key);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(k1[0], k2[0]),
+       "63b: a new :id and a new column order leave the $record key unchanged");
+    ok(g_ncap == 2 && strcmp(k1[1], k2[1]) != 0,
+       "63c: a changed field changes the $record key");
+    /* 63d. THE CONTROL: the same two bodies keyed on :id re-key the unchanged
+     *      record, which is the defect the token exists for. */
+    char c1[256] = "", c2[256] = "";
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c1, sizeof c1, "%s", g_cap[0].key);
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-cccc\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c2, sizeof c2, "%s", g_cap[0].key);
+    ok(*c1 && *c2 && strcmp(c1, c2) != 0,
+       "63d: keyed on :id the unchanged record is re-keyed (the control)");
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
