@@ -888,11 +888,12 @@ size_t sched_body_ceiling_for(db_handle *db, const char *source_id) {
 int scheduler_run_source(db_handle *db, const source_def *d,
                          const char *entity) {
   intel_sink inner = intel_sink_make(db, d->id, "legacy");
-  /* Records are written JO_INGEST_BATCH to a transaction (64; 0 or 1 = one
-   * each, as before). Measured 2026-11-27: with one commit per record the
-   * whole fleet stored about 470 records a second and the workers queued
-   * behind the writer. */
-  intel_sink_set_batch(&inner, (int)jo_env_long("JO_INGEST_BATCH", 64, 0, 4096));
+  /* Records are written JO_SINK_BATCH to a transaction (default 200; 1 = one
+   * each). The knob lives in the sink (core/intel.c, which also reads
+   * JO_INGEST_BATCH as an alias) so there is ONE default and ONE name that
+   * rules; the scheduler does not override it. Measured 2026-11-27: with one
+   * commit per record the whole fleet stored about 470 records a second and
+   * the workers queued behind the writer. */
   count_sink cs = { .inner = &inner, .n = 0, .notices = 0, .failed = 0 };
   intel_sink sink = { .ctx = &cs, .emit = count_emit };
   /* ctx->cancel used to point at a local nobody else could reach, so every
@@ -954,14 +955,11 @@ int scheduler_run_source(db_handle *db, const source_def *d,
   feed_last_json_status_reset();
   int rc = d->run(&ctx, &sink);
   /* Everything still waiting in the batch is written NOW, before anything
-   * below reads a count. A row a batch could not store was answered 0 at
-   * emit time, so it is moved from the emitted count to the failed one here
-   * (as a record: the batch does not say which of its rows were notices). */
+   * below reads a count. A refusal learned at flush is reported through the
+   * sink's own ledger (a later emit() answers -1 once per refused record, and
+   * what is still owed at the end is added below as intel_sink_failed_pending)
+   * - ONE mechanism, so a refused record is counted failed exactly once. */
   intel_sink_flush(&inner);
-  {
-    long bf = intel_sink_failed(&inner);
-    if (bf > 0) { cs.failed += bf; cs.n = cs.n > bf ? cs.n - bf : 0; }
-  }
   http_run_body_ceiling_set(prev_ceiling);
   hostgate_set_cancel(NULL);
   content_change_scope_end();

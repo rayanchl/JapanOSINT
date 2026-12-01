@@ -272,11 +272,18 @@ int main(void) {
     /* searchable and fingerprinted like a row written one at a time */
     assert(int1("SELECT count(*) FROM intel_items_fts_uid_map WHERE uid LIKE "
                 "'t-batch|%' AND ?1 IS NOT NULL", "x") == 20);
-    /* a record with no key is refused at flush and counted, not lost in silence */
+    /* a record with no key is refused, and the caller is TOLD: emit() answers
+     * -1 at once (source.h's contract, intel.c: "-1 for an item with no uid,
+     * exactly as before"), which the scheduler's per-call `failed=` counts.
+     * It is not also added to intel_sink_failed() — that counter is the
+     * refusals the caller learns of later, and counting this one in both would
+     * be the double count that one-mechanism accounting exists to prevent. */
     intel_item bad = {0}; bad.title = "no key";
-    assert(b.emit(&b, &bad) == 0);
+    assert(b.emit(&b, &bad) == -1);
     intel_sink_flush(&b);
-    assert(intel_sink_failed(&b) == 1);
+    assert(intel_sink_failed(&b) == 0);
+    assert(int1("SELECT count(*) FROM intel_items WHERE source_id='t-batch' "
+                "AND ?1 IS NOT NULL AND title='no key'", "x") == 0);
     /* free() writes whatever is still waiting */
     assert(put(&b, "tail", "written by free", "body") == 0);
     intel_sink_free(&b);

@@ -1165,7 +1165,11 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
   st->magic = SINK_MAGIC;
   st->db = db;
   st->seen.max_slots = SEEN_MAX;
-  st->batch_max   = jo_env_int("JO_SINK_BATCH", 200, 1, 100000);
+  { /* JO_SINK_BATCH rules; JO_INGEST_BATCH (the older name, 0 or 1 = one
+     * record each) is read only when it is unset. */
+    int dflt = jo_env_int("JO_INGEST_BATCH", 200, 0, 100000);
+    st->batch_max = jo_env_int("JO_SINK_BATCH", dflt < 1 ? 1 : dflt, 1, 100000);
+  }
   st->trace       = getenv("JO_SINK_TRACE") != NULL;
   st->batch_ms    = jo_env_int("JO_SINK_BATCH_MS", 500, 0, 600000);
   st->batch_bytes = (size_t)jo_env_int("JO_SINK_BATCH_BYTES", 8 << 20, 1 << 16, 1 << 30);
