@@ -264,12 +264,12 @@ static void test_row_interval_composition(db_handle *db) {
   d.adaptive_interval = 0;
   assert(sched_row_interval(&st, &d) == 604800);            /* not adaptive: declared */
   d.adaptive_interval = 1;
-  cadence_policy floor6h = {0, 21600, 0};
+  cadence_policy floor6h = {0, 21600, 0, CAD_DEFAULT_REALTIME_SEC};
   assert(cadence_set(db, &floor6h, "test", &err) == 0);
   assert(sched_row_interval(&st, &d) == 21600);             /* a person's floor outranks hourly */
   st.freshness_interval = 86400;
   assert(sched_row_interval(&st, &d) == 86400);             /* ...and lets a slower measurement stand */
-  cadence_policy global = {900, 0, 0};
+  cadence_policy global = {900, 0, 0, CAD_DEFAULT_REALTIME_SEC};
   assert(cadence_set(db, &global, "test", &err) == 0);
   assert(sched_row_interval(&st, &d) == 900);               /* a global outranks both */
   source_def pivot = { .id = "UNIT_PIVOT", .update_interval_sec = 0, .adaptive_interval = 1 };

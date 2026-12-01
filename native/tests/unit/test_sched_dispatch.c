@@ -120,7 +120,10 @@ static void test_tick(db_handle *db) {
 
   /* DEFERRED rows stay due. Leave room for one, make three due, oldest first. */
   pthread_mutex_lock(&g_q.mu);
-  g_q.lane[LANE_COLLECT].count = SCHED_QCAP - 1;      /* one slot of room */
+  /* one slot of room for a PLAIN row: the last SCHED_RT_RESERVE slots belong
+   * to front-of-queue rows (sched_front_row), so a plain row sees the lane as
+   * full SCHED_RT_RESERVE slots earlier */
+  g_q.lane[LANE_COLLECT].count = SCHED_QCAP - SCHED_RT_RESERVE - 1;
   plan_set(r[4], now - 30); plan_set(r[5], now - 20); plan_set(r[6], now - 10);
   pthread_mutex_unlock(&g_q.mu);
   int def = sched_tick(db, now, cand);
@@ -140,6 +143,29 @@ static void test_tick(db_handle *db) {
   assert(g_q.next[r[5]] > now && g_q.next[r[6]] > now);
   drain_lanes();
   printf("  tick: a full lane defers rows, oldest first, and they stay due\n");
+
+  /* the reserve: with only the reserved slots left, a plain row is deferred
+   * and a front-of-queue row (declared under SCHED_FRONT_SEC) still goes */
+  {
+    int f = -1;
+    for (int i = 0; i < g_n && f < 0; i++)
+      if (sched_front_row(g_all[i]) && lane_of(g_all[i]) == LANE_COLLECT) f = i;
+    assert(f >= 0 && "the registry holds no front-of-queue row to test with");
+    park_all(now + 1000000);
+    pthread_mutex_lock(&g_q.mu);
+    g_q.lane[LANE_COLLECT].count = SCHED_QCAP - SCHED_RT_RESERVE;   /* only the reserve is left */
+    plan_set(r[4], now - 30);                 /* a plain row, the more overdue */
+    plan_set(f, now - 5);                     /* a front row */
+    pthread_mutex_unlock(&g_q.mu);
+    int d2 = sched_tick(db, now, cand);
+    assert(d2 == 1 && g_q.running[f] && !g_q.running[r[4]] &&
+           "a plain row took a reserved slot, or the front row was not served");
+    assert(g_q.next[r[4]] == now - 30 && "the deferred plain row lost its due time");
+    pthread_mutex_lock(&g_q.mu); g_q.running[r[4]] = 0; pthread_mutex_unlock(&g_q.mu);
+    drain_lanes();
+    park_all(now + 1000000);                  /* the deferred row is still due: put it away */
+    printf("  tick: the last SCHED_RT_RESERVE slots serve front-of-queue rows only\n");
+  }
 
   /* a stale pair is dropped: re-plan a due row into the future before the tick */
   pthread_mutex_lock(&g_q.mu);
@@ -178,7 +204,18 @@ static void test_tick(db_handle *db) {
   long pulled = sched_replan(now);
   assert(pulled > 1000 && "the policy change re-planned nothing");
   assert(g_q.next[r[2]] == now + 600);
-  assert(sched_tick(db, now + 599, cand) == 0 && lane_count(LANE_COLLECT) == 0);
+  /* one second before the new spacing nothing the POLICY governs is due; rows
+   * the policy does not move (transport, declared under an hour: they keep
+   * their own cadence, the owner's decision of 2026-11-14) are planned at their
+   * own interval and may be. So: whatever was queued is exempt, and the
+   * governed row is not among it. */
+  assert(sched_tick(db, now + 599, cand) >= 0);
+  assert(!g_q.running[r[2]] && "a governed row was due before its new spacing");
+  pthread_mutex_lock(&g_q.mu);
+  for (int k = 0; k < g_q.lane[LANE_COLLECT].count; k++)
+    assert(cadence_exempt_reason(g_all[g_q.lane[LANE_COLLECT].idx[k]]) &&
+           "a row the policy governs was queued before its spacing");
+  pthread_mutex_unlock(&g_q.mu);
   {                                                    /* the heap holds a valid pair at the new time */
     int found = 0;
     pthread_mutex_lock(&g_q.mu);
