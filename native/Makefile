@@ -396,8 +396,8 @@ FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datet
 fuzz-build:
 	@command -v $(FUZZ_CC) >/dev/null || { echo "fuzz: $(FUZZ_CC) not found (clang with -fsanitize=fuzzer required)"; exit 1; }
 	@mkdir -p $(FUZZ_DIR)
-	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_zipread tests/fuzz/fuzz_zipread.c lib/zipread.c -lz
-	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_xlsx tests/fuzz/fuzz_xlsx.c lib/xlsx.c lib/zipread.c -lz
+	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_zipread tests/fuzz/fuzz_zipread.c lib/zipread.c lib/joenv.c -lz -lm
+	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_xlsx tests/fuzz/fuzz_xlsx.c lib/xlsx.c lib/zipread.c lib/joenv.c -lz -lm
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_csv tests/fuzz/fuzz_csv.c lib/csv.c third_party/cJSON.c $(ICONV_LIB) -lm
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_htmlparse tests/fuzz/fuzz_htmlparse.c lib/htmlparse.c lib/seenset.c
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_rss_atom tests/fuzz/fuzz_rss_atom.c $(FUZZ_RSS_SRCS) \

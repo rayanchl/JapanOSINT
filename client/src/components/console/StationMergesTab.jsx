@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { LuRefreshCw, LuCheck, LuX } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -47,7 +47,7 @@ export function MergeRow({ m, onDecided }) {
         <Pill tone={m.same ? 'accent' : 'neutral'}>{m.same ? 'judge: same' : 'judge: different'}</Pill>
         <Pill tone="neutral">conf {typeof m.confidence === 'number' ? m.confidence.toFixed(2) : '—'}</Pill>
         <Pill tone={STATUS_TONE[m.status] || 'neutral'}>{m.status}</Pill>
-        {m.applied && <Pill tone="accent" title="Merged on the clusterer's next run">applied</Pill>}
+        {m.applied && <Pill tone="accent" title="Merged on the clusterer&apos;s next run">applied</Pill>}
         <span className="ml-auto text-[10px] font-mono text-osint-muted">
           {typeof m.dist_m === 'number' ? `${Math.round(m.dist_m)} m · ` : ''}{m.model || 'model unknown'} · {m.decided_at || ''}
         </span>
@@ -68,11 +68,12 @@ export function MergeRow({ m, onDecided }) {
 export default function StationMergesTab() {
   const [status, setStatus] = useState('pending');
   const { data, error, loading, reload } = useApi(`/api/admin/station-merges?status=${status}&limit=${PAGE}`, { deps: [status] });
-  const [rows, setRows] = useState([]);
-  const [page, setPage] = useState(null);
+  const [rows, setRows] = useState(() => (Array.isArray(data?.data) ? data.data : []));
+  const [page, setPage] = useState(() => data?.page || null);
   const [moreBusy, setMoreBusy] = useState(false);
   const [moreErr, setMoreErr] = useState(null);
-  useEffect(() => { setRows(Array.isArray(data?.data) ? data.data : []); setPage(data?.page || null); }, [data]);
+  const [prevData, setPrevData] = useState(data);
+  if (prevData !== data) { setPrevData(data); setRows(Array.isArray(data?.data) ? data.data : []); setPage(data?.page || null); }
   const meta = data?.meta || {};
 
   // A decided row leaves a status-filtered list; it stays (updated) under "all".
@@ -98,7 +99,7 @@ export default function StationMergesTab() {
         padded={false}
       >
         <div className="px-3 pt-2 text-[11px] text-osint-muted">
-          Verdicts the LLM judge gave on station pairs the clusterer's name rule could not decide. Only an approved “same” verdict merges, on the clusterer's next run; the confidence is the judge's, for you to weigh. Pending {counts.pending ?? '—'} · approved {counts.approved ?? '—'} · rejected {counts.rejected ?? '—'}.
+          Verdicts the LLM judge gave on station pairs the clusterer&apos;s name rule could not decide. Only an approved “same” verdict merges, on the clusterer&apos;s next run; the confidence is the judge&apos;s, for you to weigh. Pending {counts.pending ?? '—'} · approved {counts.approved ?? '—'} · rejected {counts.rejected ?? '—'}.
           {meta.judge_enabled === false && ' The judge is not running here (no LLM_BASE_URL, or JO_STATION_JUDGE_MAX=0), so no new verdicts are being recorded.'}
           {meta.judge_enabled && ` Up to ${meta.judge_budget_per_run} pairs are asked per clusterer run.`}
         </div>

@@ -15,6 +15,7 @@
 #endif
 #include "netjail.h"
 #include "hostgate.h"
+#include "../lib/joclock.h"   /* jo_mono_ms: jocore.h below is inside the Linux-only block, and macOS needs the clock too */
 
 #include <arpa/inet.h>
 #include <ctype.h>
