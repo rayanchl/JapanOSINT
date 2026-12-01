@@ -56,3 +56,43 @@ MACHINEGUNS played a museum's festival.
   display names), as in batch 57's registered beats.
 * Pools B and C of this batch (prefectural sites; worldwide hosts) are
   measured separately and are not in this count.
+
+## Pools B and C (2026-11-29): 356 more rows, batch total 2,012
+
+Two discovery passes after the re-classified WordPress pool, each measured
+through the engine row by row (356 of 356 OK, 23,817 emitted / 23,843 stored
+in a three-page pass, 0 lost to uid collision).
+
+| pool | beats | rows | method |
+| --- | --- | --- | --- |
+| B — Japanese prefectures and designated cities | `jpprefgov` 36, `jppreftransport` 19, `jpprefpolice` 23, `jpprefedu` 20, `jpprefinfra` 11, `jpprefhealth` 1, `jpprefopendata` 1 | 111 | the feeds each body declares or links on its own site, its WordPress REST collections, one CKAN catalogue (Yamanashi) |
+| C — feeds on non-Japanese hosts the registry already reads | `wwvulnfeeds` 99, `wwforumfeeds` 25, `wwenvfeeds` 15, `wwixpfeeds` 13, `wwgovfeeds` 10, `wwacadfeeds` 7, `wwtechfeeds` 7, `wwcivicfeeds` 6, `wwecofeeds` 4, `wwhealthfeeds` 1 | 187 | `--discover-feeds` over 3,866 hosts that had no feed row |
+| C — government WordPress | `wwgovwp` | 58 | `tools/wp_routes_sweep.py` over 1,438 official hosts (18 run WordPress REST) |
+
+(The per-beat numbers are the rows in each `hp3b69_*.c` table; `make
+source-count` is the total.)
+
+What the passes cost, each kept as data in `docs/rejected-sources-batch69*.tsv`:
+
+* **168 discovered feeds were second readings and are not registered.** A feed
+  a host declares is often the same collection the registry already reads
+  through that host's API: 26 Lemmy instance feeds beside `api/v3/post/list`,
+  31 status-page `history.rss` beside `api/v2/incidents.json`, Arch security
+  advisories, HIBP breaches, Homebrew, endoflife.date, and every
+  `cve.circl.lu` feed, which is a host twin of `vulnerability.circl.lu`.
+  `--discover-feeds` marks a feed REGISTERED only when its own URL is; it
+  cannot see that an API row covers it. **Before registering a discovered
+  feed, list what the registry already reads on that host.**
+* **The generator's default category was wrong for a third of the pool.** It
+  filed anything it could not name under `government`, which was right for the
+  `.gov` hosts of the first pass and wrong for forums, internet exchanges and
+  software projects found by the third. Those rows are grouped by what the
+  publisher is; three hosts no evidence classifies are staged, not registered.
+* 118 open-data portal catalogue feeds (Socrata `catalog.rss`, CKAN, DCAT) were
+  excluded as ground batches 58–68 already cover.
+* Eight rows left after measurement: four `kobe-wb.jp` collections behind an
+  HTTP 202 challenge, a Sejm feed that now serves HTML, one 403, and the
+  WordPress author lists of pool B (staff login names, not publications).
+* The yield is low and that is the finding: 1,438 official hosts gave 18
+  WordPress installs, and 3,866 hosts gave 539 declared feeds of which 187
+  were new. Main's batches 58–68 had already taken most of this ground.

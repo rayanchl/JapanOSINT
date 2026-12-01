@@ -1,0 +1,60 @@
+host	rest_root	rest_base	type_name	status	count	x_wp_total	shape
+dfpi.ca.gov	https://dfpi.ca.gov/wp-json	posts	post	200	0	0	empty
+dfpi.ca.gov	https://dfpi.ca.gov/wp-json	project	project	200	0	0	empty
+dfpi.ca.gov	https://dfpi.ca.gov/wp-json	enforcement_action	enforcement_action	200	0		not-a-list
+dfpi.ca.gov	https://dfpi.ca.gov/wp-json	press_release	press_release	200	0		not-a-list
+dfpi.ca.gov	https://dfpi.ca.gov/wp-json	tec_calendar_embed	tec_calendar_embed	200	0	0	empty
+ezamowienia.gov.pl	https://ezamowienia.gov.pl/wp-json	users	user	401	0		
+dfpi.ca.gov	https://dfpi.ca.gov/wp-json	users	user	401	0		
+itd.idaho.gov	https://itd.idaho.gov/wp-json	posts	post	200	0	0	empty
+itd.idaho.gov	https://itd.idaho.gov/wp-json	tec_calendar_embed	tec_calendar_embed	200	0	0	empty
+itd.idaho.gov	https://itd.idaho.gov/wp-json	users	user	404	0		
+ppra.go.ke	https://ppra.go.ke/wp-json	pages	page	-1	0		
+ppra.go.ke	https://ppra.go.ke/wp-json	users	user	403	0		
+bpp.gov.ng	https://bpp.gov.ng/wp-json	e-floating-buttons	e-floating-buttons	200	0	0	empty
+bpp.gov.ng	https://bpp.gov.ng/wp-json	users	user	403	0		
+bahia.gob.ar	https://www.bahia.gob.ar/wp-json	users	user	-1	0		
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	pages	page	200	0	88	not-a-list
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	e-floating-buttons	e-floating-buttons	200	0	0	empty
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	jetpack-search-overlay	jp_search_overlay	200	0	0	empty
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	feedback	feedback	401	0		
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	jetpack-forms	jetpack_form	401	0		
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	activity-log-events	jp_act_log_event	401	0		
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	knowledge	wp_knowledge	401	0		
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	jp_pay_order	jp_pay_order	401	0		
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	jp_pay_product	jp_pay_product	200	0	0	empty
+chhs.ca.gov	https://www.chhs.ca.gov/wp-json	users	user	404	0		
+honolulu.gov	https://www.honolulu.gov/wp-json	posts	post	200	0	0	empty
+honolulu.gov	https://www.honolulu.gov/wp-json	e-floating-buttons	e-floating-buttons	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	eventos	eventos	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	tramites2	tramites2	200	0	0	empty
+oce.pr.gov	https://oce.pr.gov/wp-json	posts	post	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	audiencia_publica	audiencia_publica	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	popups	popup	404	0		
+oce.pr.gov	https://oce.pr.gov/wp-json	project	project	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	popup-themes	popup_theme	404	0		
+oce.pr.gov	https://oce.pr.gov/wp-json	widgetopts_snippet	widgetopts_snippet	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	ctas	pum_cta	404	0		
+oce.pr.gov	https://oce.pr.gov/wp-json	et_pb_canvas	et_pb_canvas	200	0	0	empty
+mades.gov.py	https://www.mades.gov.py/wp-json	users	user	-1	0		
+oce.pr.gov	https://oce.pr.gov/wp-json	users	user	401	0		
+pi.gov.br	https://www.pi.gov.br/wp-json	e-floating-buttons	e-floating-buttons	200	0	0	empty
+pi.gov.br	https://www.pi.gov.br/wp-json	banner	banner	200	5	5	machinery
+pi.gov.br	https://www.pi.gov.br/wp-json	users	user	403	0		
+providenceri.gov	https://www.providenceri.gov/wp-json	tec_calendar_embed	tec_calendar_embed	200	0	0	empty
+providenceri.gov	https://www.providenceri.gov/wp-json	users	user	403	0		
+sandiegocounty.gov	https://www.sandiegocounty.gov/wp-json	posts	post	200	0	0	empty
+sandiegocounty.gov	https://www.sandiegocounty.gov/wp-json	users	user	401	0		
+sat.gob.gt	https://portal.sat.gob.gt/portal/wp-json	pages	page	200	0	329	not-a-list
+sat.gob.gt	https://portal.sat.gob.gt/portal/wp-json	wpb_gutenberg_param	wpb_gutenberg_param	200	0	0	empty
+sat.gob.gt	https://portal.sat.gob.gt/portal/wp-json	tribe_events	tribe_events	200	0	0	empty
+sat.gob.gt	https://portal.sat.gob.gt/portal/wp-json	wprss_feed_item	wprss_feed_item	200	0	0	empty
+sat.gob.gt	https://portal.sat.gob.gt/portal/wp-json	users	user	403	0		
+westofengland-ca.gov.uk	https://www.westofengland-ca.gov.uk/wp-json	posts	post	200	0	0	empty
+wpcouncils.nsw.gov.au	https://wpcouncils.nsw.gov.au/wp-json	posts	post	403	0		
+vue.gov.py	https://www.vue.gov.py/wp-json	e-floating-buttons	e-floating-buttons	200	0	0	empty
+wpcouncils.nsw.gov.au	https://wpcouncils.nsw.gov.au/wp-json	users	user	403	0		
+vue.gov.py	https://www.vue.gov.py/wp-json	novedades	novedades	200	0	0	empty
+vue.gov.py	https://www.vue.gov.py/wp-json	wppopups-templates	wppopups-templates	200	0	0	empty
+westofengland-ca.gov.uk	https://www.westofengland-ca.gov.uk/wp-json	skills-portal	skills-portal	200	0	0	empty
+westofengland-ca.gov.uk	https://www.westofengland-ca.gov.uk/wp-json	users	user	403	0		

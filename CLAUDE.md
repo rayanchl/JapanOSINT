@@ -1606,7 +1606,32 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 110,255** (2026-11-29, `make source-count` on the
+**The registered count is 110,611** (2026-11-30, `make source-count` on the
+merge of main's 110,255 with this branch's 356 batch-69 rows, the binary's
+registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both floors
+re-recorded from that build).
+
+**This branch's count was 110,524** (2026-11-29, `make source-count` on the
+merge of main's 110,168 with this branch's 356 batch-69 rows, the binary's
+registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both floors
+re-recorded from that build). Main had moved twice while this branch waited on
+CI (its audit rounds and a dead real-time source cleanup), so the count is
+measured on the merged tree, not added.
+
+**This branch's count was 110,551** (2026-11-29, `make source-count` on the merge
+of main's 110,195 with this branch, both floors re-recorded): 356 more
+batch-69 rows — 111 feeds and
+WordPress collections of Japanese prefectures and designated cities, 187 feeds
+declared on non-Japanese hosts the registry already read through an API or
+HTML row, and 58 WordPress collections of 18 foreign government hosts. Batch
+69 is 2,012 rows in all, every one engine-measured. One lesson: **a feed a
+host declares can be a second reading of what its API row already stores** —
+168 discovered feeds (Lemmy instances, status pages, `cve.circl.lu` beside
+`vulnerability.circl.lu`) were dropped for that, and `--discover-feeds` cannot
+see it, because it compares feed URLs and not collections. List what the
+registry reads on the host first. Details in the batch note.
+
+**Main's count was 110,255** (2026-11-29, `make source-count` on the
 merge with main, the binary's registry agreeing, both floors re-recorded):
 main's 110,168 (its floor files, and this build's reading) plus the 88
 `dadosabertos.bndes.gov.br` rows restored and marked down under rule 1b, less
@@ -1673,7 +1698,7 @@ OpenDataSoft rows that had no total order onto the dataset's `/exports/json` —
 page seam and the key question together** — and added the `page-param-spelling`
 lint.
 
-**Main's count was 110,378** (2026-11-29, `make source-count`, the
+**The registered count was 110,378** (2026-11-29, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 108,722 plus **batch 69's 1,656 rows**, the Japanese
 WordPress collections batch 57 measured and held back, re-beated by what each
