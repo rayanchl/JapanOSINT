@@ -40,8 +40,32 @@ SITES = {
     "cmspd":    dict(base="https://data.cms.gov/provider-data", label="CMS Provider Data Catalog", tag="cms,provider-data"),
     "openpay":  dict(base="https://openpaymentsdata.cms.gov", label="CMS Open Payments", tag="cms,open-payments"),
     "hcgov":    dict(base="https://data.healthcare.gov", label="HealthCare.gov data", tag="cms,healthcare-gov,insurance"),
-    "medicaid": dict(base="https://data.medicaid.gov", label="Medicaid.gov data", tag="cms,medicaid"),
+    "medicaid": dict(base="https://data.medicaid.gov", label="Medicaid.gov data", tag="cms,medicaid", app_stores=True),
 }
+
+
+def nonprod(title):
+    """Why a dataset is an application's NON-PRODUCTION backing store, or None.
+
+    data.medicaid.gov's metastore lists, beside its published datasets, the
+    tables its own web applications read (DQ Atlas: `<env>Auto_*`; the Medicaid
+    Scorecard and Core Set sites: `Scorecard|CoreSet <table> v<ver> (<env>)`),
+    once per deployment environment. Measured 2026-11-30 on 430 usable
+    datasets: 134 are such tables and 17 of them are the production copy.
+    A development, test or local copy answers, parses and stores like any
+    other dataset, and would be filed as Medicaid data under a real-looking
+    name, so only a copy whose own title says production is kept; one whose
+    title names no environment is not guessed at."""
+    t = title or ""
+    m = re.match(r"([A-Za-z]+)Auto_", t)
+    if m:
+        return None if m.group(1) == "prod" else "the %s copy of an application table (%sAuto_*)" % (m.group(1), m.group(1))
+    if re.search(r"scorecard|coreset", t, re.I):
+        e = re.search(r"\(([^)]*)\)\s*$", t)
+        if not e:
+            return "an application table whose title names no environment"
+        return None if e.group(1).strip().lower() in ("production", "prod") else "the '%s' copy of an application table" % e.group(1).strip()
+    return None
 SORT = "rowIds=true&sorts%5B0%5D%5Bproperty%5D=record_number&sorts%5B0%5D%5Border%5D=asc"
 PAGE = 500
 PAGE_BYTES_MAX = 2_500_000      # measured safe at 2.3 MB; cuts seen from 4.2 MB up
@@ -121,6 +145,10 @@ NAMEPAT = [r"^facility_name$", r"^provider_name$", r"^hospital_name$", r"^organi
            r"name$", r"_name_", r"^name", r"title", r"description$", r"question"]
 
 
+QUALPAT = (r"state|state_name|state_abbreviation|stateid|ndc|ndc11|year|quarter|month|"
+           r"measure_id|measureid|reporting_period|enrollment_year|enrollment_month|plan_year|period")
+
+
 def title_keys(cols):
     cols = [c for c in cols if c != "record_number"]
     picks = []
@@ -133,6 +161,14 @@ def title_keys(cols):
             break
     if not picks and cols:
         picks = [cols[0]]
+    # The name alone is often a DIMENSION ("Alabama" on every enrolment row of
+    # a state, one labeler on thousands of drug rows; the DQ Atlas tables read
+    # "6" for every record). Where the table also carries the usual qualifiers,
+    # the first candidate composes them; a record missing one falls back to the
+    # bare name. Titles only: the id is record_number either way.
+    quals = [c for c in cols if c not in picks and re.fullmatch(QUALPAT, c)][:3]
+    if quals and picks:
+        picks = ["+".join([picks[0]] + quals)] + picks
     return picks + ["record_number"]
 
 
@@ -159,13 +195,17 @@ def page_bytes(path):
 
 
 def page_for(per_row):
-    """The largest of 500 / 200 / 100 rows whose page stays under PAGE_BYTES_MAX."""
+    """The largest of 500 / 200 / 100 / 50 / 20 / 5 rows whose page stays under
+    PAGE_BYTES_MAX. The small steps exist for tables whose one column is a
+    serialised document: data.medicaid.gov's prodAuto_states_measures is about
+    425 KB a ROW, and its datastore answers HTTP 503 ("Technical Difficulties")
+    to a 100-row page of it."""
     if per_row is None:
         return PAGE
-    for n in (PAGE, 200, 100):
+    for n in (PAGE, 200, 100, 50, 20, 5):
         if per_row * n <= PAGE_BYTES_MAX:
             return n
-    return 100
+    return 5
 
 
 def manifest(a):
@@ -201,6 +241,10 @@ def manifest(a):
             if cnt < a.min_rows:
                 rej.append((key, i, r.get("title"), "BELOW_MIN_ROWS", "%d rows, under --min-rows %d" % (cnt, a.min_rows)))
                 continue
+            why = nonprod(r.get("title")) if si.get("app_stores") else None
+            if why:
+                rej.append((key, i, r.get("title"), "NON_PRODUCTION", why))
+                continue
             if key in since and (r.get("modified") or "")[:10] < since[key]:
                 rej.append((key, i, r.get("title"), "NOT_CURRENT",
                             "modified %s, before the %s cut-off for this portal" % ((r.get("modified") or "?")[:10], since[key])))
@@ -212,8 +256,13 @@ def manifest(a):
             if pages > 200:
                 opts += ["page_max=200", "page_resume=1"]
             elif pages > 15:
-                opts += ["page_max=%d" % (pages + 4)]       # headroom: an exact ceiling files a false notice
-            opts += ["interval=604800", "timeout_ms=60000"]
+                # headroom: an exact ceiling files a false notice, and these
+                # tables GROW (a DQ Atlas table went 1,905 -> 2,141 rows in the
+                # days between its probe and its first run, landing exactly
+                # on a +4 ceiling)
+                opts += ["page_max=%d" % min(200, pages + max(4, pages // 4))]
+            stale = bool(a.stale_before) and (r.get("modified") or "9999")[:10] < a.stale_before
+            opts += ["interval=%d" % (2592000 if stale else 604800), "timeout_ms=60000"]
             url = "%s/api/1/datastore/query/%s/0?limit=%d&offset=0&%s" % (si["base"], i, page, SORT)
             cols = [c for c in r["cols"] if c != "record_number"]
             th = r.get("theme") or []
@@ -221,7 +270,8 @@ def manifest(a):
                     "query API %d rows a page in the datastore's own row order (record_number ascending), %s. %s") % (
                 si["label"], i, (" (" + ", ".join(th) + ")") if th else "", format(cnt, ","), len(cols),
                 ", ".join(cols[:8]), ", ..." if len(cols) > 8 else "", page,
-                "the whole table each run" if pages <= 200 else "200 pages a run over a resumed cycle",
+                ("the whole table each run" if pages <= 200 else "200 pages a run over a resumed cycle")
+                + (", declared monthly because the portal last modified it on %s" % (r.get("modified") or "?")[:10] if stale else ""),
                 clean(re.sub(r"<[^>]+>", " ", r.get("desc") or ""))[:300])
             tags = si["tag"] + ",dkan,usa" + "".join("," + re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") for t in th[:2])
             name = "%s - %s" % (si["label"], clean(r["title"]))
@@ -255,6 +305,8 @@ def main():
     m.add_argument("--min-rows", type=int, default=1)
     m.add_argument("--page-bytes", default="",
                    help="a probe_hp_batch.py TSV: size each row's page so it stays under %d bytes" % PAGE_BYTES_MAX)
+    m.add_argument("--stale-before", default="",
+                   help="YYYY-MM-DD: a dataset the portal says was last modified before that day is declared monthly, not weekly")
     m.add_argument("--modified-since", default="",
                    help="site=YYYY-MM-DD[,site=...]: keep only datasets the portal says were modified on or after that day")
     a = ap.parse_args()

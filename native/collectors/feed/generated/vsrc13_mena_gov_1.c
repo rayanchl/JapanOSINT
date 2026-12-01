@@ -239,13 +239,6 @@ VJSON(afr_ilgov_ds_driving_shcool_3f06e2, "afr-ilgov-ds-driving-shcool-3f06e2", 
   "he", "[\"isr\",\"opendata\",\"datastore\"]", 43200,
   "Register of licensed driving schools with address and licence status.");
 
-VJSON(afr_ilgov_ds_flydata_e83f76, "afr-ilgov-ds-flydata-e83f76", "data.gov.il — Israel Airports Authority — flight schedule and status", "data.gov.il — Israel Airports Authority — flight schedule and status",
-  "mena_gov", "transport",
-  "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=100&sort=_id%20asc",
-  "result.records",
-  "he", "[\"isr\",\"opendata\",\"datastore\"]", 64800,
-  "Live arrivals and departures for Israeli airports: flight number, airline, origin, scheduled and actual times.");
-
 VJSON(afr_ilgov_ds_gemelnet_91c849, "afr-ilgov-ds-gemelnet-91c849", "data.gov.il — Capital Market Authority — provident fund returns (Gemelnet)", "data.gov.il — Capital Market Authority — provident fund returns (Gemelnet)",
   "mena_gov", "economy",
   "https://data.gov.il/api/3/action/datastore_search?resource_id=91c849ed-ddc4-472b-bd09-0f5486cea35c&limit=100&sort=_id%20asc",

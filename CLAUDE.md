@@ -1618,6 +1618,48 @@ mirror to ask drops a partial list beside the remark (main's rule); a reader
 with one endpoint asks only when it was handed no elements, so what one
 request returned is kept. `hptest` 64–64e, `test_overpass_remark.c` 1–8.
 
+**The registered count was 112,355** (2026-12-01, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 111,906 plus **batch 71's 468 rows**, less 19 CKAN twins.
+
+* **Batch 71** is the pool batch 70 probed and left out: data.medicaid.gov
+  (313 rows: State Drug Utilization from 1991, the drug rebate files, NADAC,
+  enrolment, CMS-64, the Scorecard) and the 155 older HealthCare.gov plan-year
+  files (`collectors/pivot/table/hp3b71_*.c`,
+  `native/collectors/OSINT_SOURCES_BATCH_71_US_MEDICAID_DKAN.md`). 468 of 468
+  OK in the engine, 376,745 emitted and stored under a three-page brake, four
+  rows read unbraked. **A portal's metastore can list its own applications'
+  backing tables in every environment**: of data.medicaid.gov's 430 usable
+  datasets, 134 are DQ Atlas and Scorecard tables (`devAuto_*`, `featAuto_*`,
+  `implAuto_*`, `prodAuto_*`; `Scorecard … (Development | ETL Test | Staging |
+  Production)`), and only 17 are the production copy. The other 117 are
+  rejected by name — each answers, parses and stores, so no count tells a test
+  copy from the real table. **And a page ceiling of "pages needed plus four"
+  is not headroom on a table that grows**: one went 1,905 → 2,141 rows between
+  its probe and its first run and landed exactly on the ceiling, storing
+  everything and filing a truncation notice. The headroom is a quarter of the
+  pages now.
+* **The 21 CKAN twin pairs are measured, both rows of each into one database**
+  (`docs/removed-sources-2026-12-01-ckan-twins.tsv`): 19 generated
+  `JO6x_CKANDS_*` rows removed, 2 kept. In eleven pairs the curated row reads
+  the resource whole and the generated row its first 2,000. In eight the two
+  stored the same records `_id` for `_id` and NEITHER was right to keep as it
+  stood — the curated VJSON row titled every record "<category> <n>" and could
+  not cycle, the generated row had real titles under a host's name — so those
+  eight curated rows are hpengine rows now under their own ids
+  (`collectors/pivot/table/hp3_ckan_curated.c`): 461, 2,380, 2,307 and 32,110
+  read whole, and the four large Israeli registers (trademarks 364,924, holders
+  381,000, patents 288,131, inheritance applications 1,302,783) cycle where
+  both rows had read the first 2,000 for ever. Their uids change
+  (`<id>|<_id>` → `<id>|<id>|<_id>`); `tools/cleanup_stale_uids.py` is for the
+  rows an old database keeps. The two pairs kept (NESO carbon intensity and
+  generation mix) share no `_id` — newest-first beside oldest-first — and the
+  oldest-first row, which had read the same 2,000 every week, cycles the whole
+  series now. **When a duplicate pair is measured, read one stored TITLE from
+  each row before choosing the keeper**: the record sets were identical and the
+  rows were not. One curated row had also been cut at exactly 14,000 by a
+  `page_max` of 14 on a resource that had grown to 14,120.
+
 **The registered count was 111,906** (2026-12-01, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): main's 111,604 (below) plus **batch 70's 302
@@ -4810,7 +4852,7 @@ says why.
 | `tools/audit_registry_emit.py` | rule 4 **and** 4b for the whole REGISTRY, manifest or not — `--list-sources` is the source list, so nothing registered can hide. Measures emitted *and* stored, per run, against a fresh copy of a warm template DB. `--scheduled`/`--match`/`--only`/`--ids-file`, `--jobs`, `--timeout`, TSV out, `--resume`. A MAINTENANCE POD is reported `POD` and not run (2026-10-22): a collector whose name begins with `_` writes its own tables and nothing to `intel_items` by design, so the first registry-wide sweep reported eight of them — the embedding backfill, the translator, the camera stills lane, the vector indexers — as EMITS_NOTHING, which is this tool making the very confusion that verdict exists to expose. **`GATED`** is the same correction for a key-gated row (2026-10-23): it stores one `collector-status-notice` naming the env var it needs — rule 1's gated note — and until the database read mirrored the ENGINE's definition of a notice (`collector-%-notice` plus `collector-fetch-failure`, not a copied list of three kinds) the run line counted that row as a notice while this tool counted it as a RECORD, and the verdict was `SINK_MISMATCH`: "a collector emitting under another id, or a bug", about two rows behaving exactly as designed |
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
-| `tools/dkan_sweep.py` | the DKAN method as a tool (batch 70): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in; data.medicaid.gov is probed and not registered |
+| `tools/dkan_sweep.py` | the DKAN method as a tool (batch 70): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in (data.medicaid.gov is batch 71). `--stale-before <date>` gives a dataset last modified before it a 30-day interval; on a portal marked `app_stores` it rejects development, test and staging copies of application tables by name (`NON_PRODUCTION`) |
 | `tools/wp_routes_sweep.py` | the WordPress method as a tool: `sweep` asks each host for its REST root (the homepage's `Link rel="https://api.w.org/"`, else `/wp-json`), its post types and one page of each collection, writing routes.tsv/probe.tsv; `manifest` turns probe.tsv into host-type beats and a rejected TSV. Hosts are normalised (`www.` dropped, one row per REST root) because `funq.jp` and `www.funq.jp` reached the same site and only `batch_exclusions.py` noticed |
 | `./bin/japanosint --host-agents` | the per-host User-Agent table (`core/host_agents.def`) as the engine resolved it: host, agent kind, the agent string, and the extra headers an `HA_BROWSER` host gets. The probe reads the same `.def`, so what it prints is what both send |
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |

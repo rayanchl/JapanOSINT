@@ -536,6 +536,8 @@ LABELS_AUDIT = {
     "hp3b70_cmspd": "United States — CMS Provider Data Catalog datasets (batch 70)",
     "hp3b70_openpay": "United States — CMS Open Payments datasets (batch 70)",
     "hp3b70_hcgov": "United States — HealthCare.gov datasets (batch 70)",
+    "hp3b71_medicaid": "United States — Medicaid and CHIP open data (data.medicaid.gov, batch 71)",
+    "hp3b71_hcgov": "United States — HealthCare.gov datasets, older editions (batch 71)",
     "hp3b60_eu": "Europe — council & municipal ArcGIS layers (batch 60)",
     "hp3b61_us": "United States — municipal & county ArcGIS layers (batch 61)",
     "hp3b61_jp": "Japan — prefectural & city GIS ArcGIS layers (batch 61)",

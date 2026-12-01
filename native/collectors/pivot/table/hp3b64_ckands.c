@@ -287,25 +287,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "ckan.pf-sapporo.jp. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_32EAEACF5A", .name = "acikveri.bizizmir.com - Taksi Durak Bilgileri",
-    .name_ja = "acikveri.bizizmir.com - Taksi Durak Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=64a72577-5f4c-404c-8842-780d88f351df&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "ADI,_id",
-    .description = "CKAN datastore resource 64a72577-5f4c-404c-8842-780d88f351df "
-      "(Taksi Durak Bilgileri) from dataset Taksi Durak Bilgileri on "
-      "acikveri.bizizmir.com. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_11F5C25CEA", .name = "ckan.pbh.gov.br - 2026 Receitas",
     .name_ja = "ckan.pbh.gov.br - 2026 Receitas",
     .category = "open-data", .portal = "https://ckan.pbh.gov.br",
@@ -385,26 +366,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Empleo-2026-11 on dadesobertes.gva.es. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_3D02F85DD8", .name = "ckan.pref.akita.lg.jp - 050008_kumadas.csv",
-    .name_ja = "ckan.pref.akita.lg.jp - 050008_kumadas.csv",
-    .category = "open-data", .portal = "https://ckan.pref.akita.lg.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ckan.pref.akita.lg.jp/api/3/action/datastore_search?resource_id=0678f9b3-4bf7-4212-9c0e-c0cb9b09b3cf&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "地番情報,_id",
-    .description = "CKAN datastore resource 0678f9b3-4bf7-4212-9c0e-c0cb9b09b3cf "
-      "(050008_kumadas.csv) from dataset "
-      "【秋田県】ツキノワグマ等情報マップシステム『クマダス』データ（20261031時点） on "
-      "ckan.pref.akita.lg.jp. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_5A659A9885", .name = "dados.prefeitura.sp.gov.br - (2025) Fluxo de Caixa - ADESAMPA",
     .name_ja = "dados.prefeitura.sp.gov.br - (2025) Fluxo de Caixa - ADESAMPA",
@@ -583,25 +544,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_94287C5540", .name = "data.data4citizen.jp - 会津若松市のイベント情報",
-    .name_ja = "data.data4citizen.jp - 会津若松市のイベント情報",
-    .category = "open-data", .portal = "https://data.data4citizen.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.data4citizen.jp/api/3/action/datastore_search?resource_id=278639b4-8f7f-4bda-b36d-55711f19552b&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 278639b4-8f7f-4bda-b36d-55711f19552b "
-      "(会津若松市のイベント情報) from dataset 会津若松市のイベント情報 on "
-      "data.data4citizen.jp. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_021F5067A4", .name = "data.gov.ie - Purchase Orders Greater Than €20,000 2026 Q1",
     .name_ja = "data.gov.ie - Purchase Orders Greater Than €20,000 2026 Q1",
     .category = "open-data", .portal = "https://data.gov.ie",
@@ -621,25 +563,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Courts Service Purchase Orders Greater Than €20,000 2026 on "
       "data.gov.ie. datastore_search API, offset paging, each row is a "
       "tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_180298D9E5", .name = "data.gov.il - מאגר טיסות",
-    .name_ja = "data.gov.il - מאגר טיסות",
-    .category = "open-data", .portal = "https://data.gov.il",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "CHOPER,_id",
-    .description = "CKAN datastore resource e83f763b-b7d7-479e-b172-ae981ddc6de5 "
-      "(מאגר טיסות) from dataset מאגר טיסות on data.gov.il. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
 
   { .id = "JO64_CKANDS_82B12DF8CC", .name = "data.gov.lv - Zibens režģa operatīvie dati",
     .name_ja = "data.gov.lv - Zibens režģa operatīvie dati",
@@ -2183,25 +2106,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "data.gov.ie. datastore_search API, offset paging, each row is a "
       "tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_120423B68F", .name = "data.gov.il - סימני מסחר Trademark Database",
-    .name_ja = "data.gov.il - סימני מסחר Trademark Database",
-    .category = "open-data", .portal = "https://data.gov.il",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.il/api/3/action/datastore_search?resource_id=6284d4a9-fdd4-45c9-a1d6-58143c7d8127&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "דמות,_id",
-    .description = "CKAN datastore resource 6284d4a9-fdd4-45c9-a1d6-58143c7d8127 "
-      "(סימני מסחר Trademark Database) from dataset סימני מסחר on "
-      "data.gov.il. datastore_search API, offset paging, each row is a "
-      "tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_8F13B136B5", .name = "data.gov.lv - Meteoroloģiskie operatīvie dati",
     .name_ja = "data.gov.lv - Meteoroloģiskie operatīvie dati",
     .category = "open-data", .portal = "https://data.gov.lv",
@@ -3378,27 +3282,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(住民基本台帳人口 令和7年（2025年）総数) from dataset 区、男女別人口及び世帯数（住民基本台帳人口） on "
       "ckan.pf-sapporo.jp. datastore_search API, offset paging, each "
       "row is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_87F6015F08", .name = "acikveri.bizizmir.com - Afet ve Acil Durum Toplanma Alanları "
-      "Listesi",
-    .name_ja = "acikveri.bizizmir.com - Afet ve Acil Durum Toplanma Alanları Listesi",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=e626876b-f121-4101-90c2-b6db03b13d6b&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "ADI,_id",
-    .description = "CKAN datastore resource e626876b-f121-4101-90c2-b6db03b13d6b "
-      "(Afet ve Acil Durum Toplanma Alanları Listesi) from dataset Afet "
-      "ve Acil Durum Toplanma Alanları on acikveri.bizizmir.com. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
 
   { .id = "JO64_CKANDS_28987E70FE", .name = "ckan.pbh.gov.br - 2024 Receitas",
     .name_ja = "ckan.pbh.gov.br - 2024 Receitas",
@@ -6700,27 +6583,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(HBFI Payments Q3 2021) from dataset HBFI Payments Q3 2021 on "
       "data.gov.ie. datastore_search API, offset paging, each row is a "
       "tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_5B86072828", .name = "data.gov.il - לקוחות ובעלי רשות לסימן מסחר Trademark Holders and "
-      "Licensees",
-    .name_ja = "data.gov.il - לקוחות ובעלי רשות לסימן מסחר Trademark Holders and Licensees",
-    .category = "open-data", .portal = "https://data.gov.il",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.il/api/3/action/datastore_search?resource_id=d4a365c7-357a-4172-8815-1a6650e848e2&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "סוג לקוח,_id",
-    .description = "CKAN datastore resource d4a365c7-357a-4172-8815-1a6650e848e2 "
-      "(לקוחות ובעלי רשות לסימן מסחר Trademark Holders and Licensees) "
-      "from dataset סימני מסחר on data.gov.il. datastore_search API, "
-      "offset paging, each row is a tabular record with its own "
-      "columns." },
 
   { .id = "JO64_CKANDS_D84174F051", .name = "data.gov.lv - Hidroloģiskie arhīva dati",
     .name_ja = "data.gov.lv - Hidroloģiskie arhīva dati",
@@ -10490,26 +10352,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "mesecih on podatki.gov.si. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_BFEE07A65F", .name = "api.neso.energy - Daily Operational Planning Margin Requirement",
-    .name_ja = "api.neso.energy - Daily Operational Planning Margin Requirement",
-    .category = "open-data", .portal = "https://api.neso.energy",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=0eede912-8820-4c66-a58a-f7436d36b95f&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 0eede912-8820-4c66-a58a-f7436d36b95f "
-      "(Daily Operational Planning Margin Requirement) from dataset "
-      "Daily operational planning margin requirement (OPMR) on "
-      "api.neso.energy. datastore_search API, offset paging, each row "
-      "is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_DCC3AB96DF", .name = "catalog.city.kobe.lg.jp - 2026年8月食品許可施設",
     .name_ja = "catalog.city.kobe.lg.jp - 2026年8月食品許可施設",
     .category = "open-data", .portal = "https://catalog.city.kobe.lg.jp",
@@ -12518,25 +12360,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "offset paging, each row is a tabular record with its own "
       "columns." },
 
-  { .id = "JO64_CKANDS_98B7930797", .name = "data.gov.il - בקשות לפטנטים",
-    .name_ja = "data.gov.il - בקשות לפטנטים",
-    .category = "open-data", .portal = "https://data.gov.il",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.il/api/3/action/datastore_search?resource_id=adca9a88-bf91-462a-8a49-62381af9b588&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "שם האמצאה בעברית,_id",
-    .description = "CKAN datastore resource adca9a88-bf91-462a-8a49-62381af9b588 "
-      "(בקשות לפטנטים) from dataset בקשות לפטנטים on data.gov.il. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
-
   { .id = "JO64_CKANDS_F0A2786E67", .name = "data.gov.lv - Hidroloģiskie parametri",
     .name_ja = "data.gov.lv - Hidroloģiskie parametri",
     .category = "open-data", .portal = "https://data.gov.lv",
@@ -13901,25 +13724,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "datastore_search API, offset paging, each row is a tabular "
       "record with its own columns." },
 
-  { .id = "JO64_CKANDS_E32DAD6526", .name = "data.gov.il - בקשות שהוגשו לרשם הירושה",
-    .name_ja = "data.gov.il - בקשות שהוגשו לרשם הירושה",
-    .category = "open-data", .portal = "https://data.gov.il",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.il/api/3/action/datastore_search?resource_id=7691b4a2-fe1d-44ec-9f1b-9f2f0a15381b&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "סוג בקשה,_id",
-    .description = "CKAN datastore resource 7691b4a2-fe1d-44ec-9f1b-9f2f0a15381b "
-      "(בקשות שהוגשו לרשם הירושה) from dataset רשם הירושה on "
-      "data.gov.il. datastore_search API, offset paging, each row is a "
-      "tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_3F49888A3E", .name = "data.gov.lv - Meteoroloģiskie arhīva dati (Faktiskie)",
     .name_ja = "data.gov.lv - Meteoroloģiskie arhīva dati (Faktiskie)",
     .category = "open-data", .portal = "https://data.gov.lv",
@@ -14790,25 +14594,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "mesecih on podatki.gov.si. datastore_search API, offset paging, "
       "each row is a tabular record with its own columns." },
 
-  { .id = "JO64_CKANDS_89F02A1DB8", .name = "api.neso.energy - Daily Wind Availability",
-    .name_ja = "api.neso.energy - Daily Wind Availability",
-    .category = "open-data", .portal = "https://api.neso.energy",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=7aa508eb-36f5-4298-820f-2fa6745ae2e7&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
-    .description = "CKAN datastore resource 7aa508eb-36f5-4298-820f-2fa6745ae2e7 "
-      "(Daily Wind Availability) from dataset Daily Wind Availability "
-      "on api.neso.energy. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
-
   { .id = "JO64_CKANDS_B7C61470B0", .name = "catalog.city.kobe.lg.jp - 2026年7月理容所確認施設",
     .name_ja = "catalog.city.kobe.lg.jp - 2026年7月理容所確認施設",
     .category = "open-data", .portal = "https://catalog.city.kobe.lg.jp",
@@ -15320,25 +15105,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "Ireland Payments Q2 2026 on data.gov.ie. datastore_search API, "
       "offset paging, each row is a tabular record with its own "
       "columns." },
-
-  { .id = "JO64_CKANDS_CFE9679FFA", .name = "data.gov.il - קובץ רשימת מאגרים לחופש המידע",
-    .name_ja = "data.gov.il - קובץ רשימת מאגרים לחופש המידע",
-    .category = "open-data", .portal = "https://data.gov.il",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.gov.il/api/3/action/datastore_search?resource_id=fd56bf5b-7918-4906-99e4-b0e5102ae268&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "שם מלא,_id",
-    .description = "CKAN datastore resource fd56bf5b-7918-4906-99e4-b0e5102ae268 "
-      "(קובץ רשימת מאגרים לחופש המידע) from dataset מאגר פנקס מאגרי "
-      "המידע on data.gov.il. datastore_search API, offset paging, each "
-      "row is a tabular record with its own columns." },
 
   { .id = "JO64_CKANDS_328D2A4CCE", .name = "data.gov.lv - Laika parādību operatīvie dati",
     .name_ja = "data.gov.lv - Laika parādību operatīvie dati",
@@ -19123,14 +18889,24 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=f93d1835-75bc-43e5-84ad-12472b180a98&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=f93d1835-75bc-43e5-84ad-12472b180a98&limit=1000&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
     .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    /* THE ARCHIVE HALF OF A PAIR (2026-12-01). NESO_HISTORIC_GENERATION_MIX reads this
+     * resource newest-first for the live series; this row read the OLDEST
+     * 2,000 rows (_id asc, 20 pages of 100) and, with no cycle, the same 2,000
+     * every week of the 314,099 rows the datastore declares. Measured in one
+     * database the two rows shared no `_id`, so neither is a second reading
+     * of the other. limit=1000 with page_resume walks the whole series
+     * forward, 20,000 rows a run; new rows land at the tail of an ascending
+     * `_id` order, where the walk has not been yet. */
+    .page_size = 1000,
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "DATETIME+GENERATION+CARBON_INTENSITY,DATETIME",
+    .date_keys = "DATETIME",
     .description = "CKAN datastore resource f93d1835-75bc-43e5-84ad-12472b180a98 "
       "(Historic GB Generation Mix) from dataset Historic generation "
       "mix and carbon intensity on api.neso.energy. datastore_search "
@@ -19572,27 +19348,6 @@ static const hp_source HP3B64_CKANDS[] = {
       "(RPS CSV) from dataset Record of Protected Structures on "
       "data.corkcity.ie. datastore_search API, offset paging, each row "
       "is a tabular record with its own columns." },
-
-  { .id = "JO64_CKANDS_02CA656132", .name = "data.city.fukuyama.hiroshima.jp - "
-      "食品営業許認可施設一覧（全施設）（2026年3月末時点）.csv",
-    .name_ja = "data.city.fukuyama.hiroshima.jp - 食品営業許認可施設一覧（全施設）（2026年3月末時点）.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
-    .record_type = "dataset-record",
-    .tags = "\"ckan\",\"datastore\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.city.fukuyama.hiroshima.jp/api/3/action/datastore_search?resource_id=21fec913-dc08-4344-94d1-ffb0068ab147&limit=100&offset=0&sort=_id%20asc",
-    .array_path = "result.records",
-    .id_keys = "_id",
-    .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "申請者＿申請者名,申請者＿役職名,施設＿名称（屋号・商号）１,_id",
-    .description = "CKAN datastore resource 21fec913-dc08-4344-94d1-ffb0068ab147 "
-      "(食品営業許認可施設一覧（全施設）（2026年3月末時点）.csv) from dataset "
-      "営業許認可等施設一覧（食品衛生関係） on data.city.fukuyama.hiroshima.jp. "
-      "datastore_search API, offset paging, each row is a tabular "
-      "record with its own columns." },
 
   { .id = "JO64_CKANDS_4A7F52C5F9", .name = "data.city.sendai.jp - 令和7年（2025年）4月1日（2月1日時点） 企業主導型保育施設の空枠状況",
     .name_ja = "data.city.sendai.jp - 令和7年（2025年）4月1日（2月1日時点） 企業主導型保育施設の空枠状況",
@@ -20549,14 +20304,24 @@ static const hp_source HP3B64_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=0e5fde43-2de7-4fb4-833d-c7bca3b658b0&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://api.neso.energy/api/3/action/datastore_search?resource_id=0e5fde43-2de7-4fb4-833d-c7bca3b658b0&limit=1000&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
     .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
-    .title_keys = "index,_id",
+    /* THE ARCHIVE HALF OF A PAIR (2026-12-01). NESO_CARBON_INTENSITY_FORECAST reads this
+     * resource newest-first for the live series; this row read the OLDEST
+     * 2,000 rows (_id asc, 20 pages of 100) and, with no cycle, the same 2,000
+     * every week of the 157,697 rows the datastore declares. Measured in one
+     * database the two rows shared no `_id`, so neither is a second reading
+     * of the other. limit=1000 with page_resume walks the whole series
+     * forward, 20,000 rows a run; new rows land at the tail of an ascending
+     * `_id` order, where the walk has not been yet. */
+    .page_size = 1000,
+    .page_resume = 1,
+    .timeout_ms = 60000,
+    .title_keys = "datetime+index+forecast,datetime",
+    .date_keys = "datetime",
     .description = "CKAN datastore resource 0e5fde43-2de7-4fb4-833d-c7bca3b658b0 "
       "(National Carbon Intensity Forecast) from dataset National "
       "Carbon Intensity Forecast on api.neso.energy. datastore_search "
