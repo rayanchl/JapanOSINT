@@ -985,7 +985,7 @@ static const hp_source HP3B19_TRANSPORT[] = {
     .tags = "\"rail\",\"usa\",\"fra\",\"accident\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.transportation.gov/resource/jm8x-ccxs.json?$limit=1000&$select=*,:id&$order=:id",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 86400,
     .page_param = "$offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */

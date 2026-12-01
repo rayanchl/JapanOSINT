@@ -6032,6 +6032,25 @@ int main(void) {
        "63b: a new :id and a new column order leave the $record key unchanged");
     ok(g_ncap == 2 && strcmp(k1[1], k2[1]) != 0,
        "63c: a changed field changes the $record key");
+    /* 63e. Two rows identical but for :id, in ONE page, are one record: the
+     *      in-page guard's content suffix (which hashes :id) must not apply. */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-1\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-2\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(g_cap[0].key, g_cap[1].key) && !strcmp(g_cap[0].key, k1[0]),
+       "63e: rows identical but for :id share one $record key, with no content suffix");
+    /* 63f. Two records whose figures differ by +1 in one column and -1 in
+     *      another are two records. An unmixed sum of FNV field hashes gave
+     *      them one key (Oakland Form 460: 83,609 stored of 97,258 distinct). */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"name\":\"Acme\",\"amount\":\"11\",\"total\":\"20\"},"
+           "{\"name\":\"Acme\",\"amount\":\"10\",\"total\":\"21\"}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63f: offsetting last-digit changes in two fields do not cancel in the key");
     /* 63d. THE CONTROL: the same two bodies keyed on :id re-key the unchanged
      *      record, which is the defect the token exists for. */
     char c1[256] = "", c2[256] = "";

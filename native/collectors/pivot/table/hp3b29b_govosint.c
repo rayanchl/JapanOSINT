@@ -190,7 +190,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.cityofchicago.org/resource/5d79-9xqr.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "period_end",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 3,
     .page_param = "$offset",
@@ -224,7 +224,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.lacity.org/resource/j4zm-9kqu.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "date_registered",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 5,
     .page_param = "$offset",
@@ -313,7 +313,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.dallasopendata.com/resource/ffkm-63hd.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "sworndate",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 3,
     .page_param = "$offset",
@@ -387,7 +387,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://hicscdata.hawaii.gov/resource/3maa-4fgr.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 36,
     .page_param = "$offset",
@@ -405,7 +405,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://hicscdata.hawaii.gov/resource/rajm-32md.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 24,
     .page_param = "$offset",
@@ -423,7 +423,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://hicscdata.hawaii.gov/resource/riiu-7d4b.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 8,
     .page_param = "$offset",
@@ -477,7 +477,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://hicscdata.hawaii.gov/resource/m822-j8iy.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 4,
     .page_param = "$offset",
@@ -551,7 +551,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.oaklandca.gov/resource/rsxe-vvuw.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "rpt_date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 23,
     .page_param = "$offset",
@@ -569,7 +569,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.oaklandca.gov/resource/eted-3m9d.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "tran_date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 4,
     .page_param = "$offset",
@@ -587,7 +587,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.oaklandca.gov/resource/qact-u8hq.json?$select=:*,*&$order=:id&$limit=5000",
     .date_keys = "ctrib_date",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 3,
     .page_param = "$offset",
@@ -768,7 +768,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .tags = "\"us\",\"newjersey\",\"ethics\",\"financial-disclosure\",\"officials\",\"socrata\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.nj.gov/resource/u7sw-fvgt.json?$select=:*,*&$order=:id&$limit=5000",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 8,
     .page_param = "$offset",
@@ -785,7 +785,7 @@ static const hp_source HP3B29B_GOVOSINT[] = {
     .tags = "\"us\",\"newjersey\",\"ethics\",\"decision\",\"enforcement\",\"socrata\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.nj.gov/resource/54br-q95u.json?$select=:*,*&$order=:id&$limit=5000",
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .interval = 604800,
     .page_max = 3,
     .page_param = "$offset",

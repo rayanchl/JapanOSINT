@@ -1171,6 +1171,15 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
           for (const unsigned char *c = (const unsigned char *)f->string; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
           fh ^= 0x1f; fh *= 1099511628211ULL;
           for (const unsigned char *c = (const unsigned char *)v; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+          /* FINALISE before summing. FNV's last step is linear, so two raw
+           * field hashes whose values differ in their last character differ by
+           * a multiple of the prime — and one figure ending one digit higher
+           * beside another ending one lower then sums to the SAME key.
+           * Measured 2026-12-01 on Oakland's Form 460 summary: 100,032 rows,
+           * 97,258 distinct, 83,609 stored under the unmixed sum. */
+          fh ^= fh >> 30; fh *= 0xbf58476d1ce4e5b9ULL;
+          fh ^= fh >> 27; fh *= 0x94d049bb133111ebULL;
+          fh ^= fh >> 31;
           h += fh;
         }
         if (!present) continue;
@@ -2303,7 +2312,16 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   char khash[17];
   if (strlen(kpart) > 120) { hp_fnv_hex(kpart, khash); kpart = khash; }
 
-  if (st->dup_map && st->dup_map[st->rec_idx]) {
+  /* A row keyed on `$record` alone: two records sharing that key ARE the same
+   * record by construction (every field but the platform's own agrees), so the
+   * guard's content suffix must not be added — it hashes the whole flattened
+   * record, platform row id included, and would re-key those rows on every
+   * dataset replace, which is the defect the token exists to end. Measured
+   * 2026-12-01 before this line: Hawaii's non-candidate expenditures stored
+   * 28,329 for 24,889 distinct records. (`occurrence_rows` does not combine
+   * with `$record`: its occurrence numbers hash the row id too.) */
+  int record_keyed = s->id_keys && !strcmp(s->id_keys, "$record") && !strncmp(kpart, "r:", 2);
+  if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
     char *js = cJSON_PrintUnformatted(flat);
     char chash[17];
     hp_fnv_hex(js ? js : title, chash);
