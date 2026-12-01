@@ -7,6 +7,7 @@
  * with the same table definition as core/schema.sql. */
 #include "../../core/collcache.c"
 #include <assert.h>
+#include <stdio.h>
 
 static int g_fail = 0;
 static void ok(int c, const char *w) {

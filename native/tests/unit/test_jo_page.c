@@ -7,6 +7,7 @@
  * caller-chosen count key, and that has_more is the caller's verdict. */
 #include "../../core/jo_page.c"
 #include <assert.h>
+#include <stdio.h>
 #include <string.h>
 
 static int g_fail = 0;
