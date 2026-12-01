@@ -54,18 +54,27 @@ int main(void) {
     ok(strcmp(hex, h2) != 0, "different bodies sign differently");
   }
 
-  printf("-- base64\n");
+  printf("-- base64 (core/jo_codec.h's jo_b64_encode: the one encoder alert_deliver.c uses)\n");
   {
-    char o[64];
-    b64((const unsigned char *)"", 0, o, sizeof o);       ok(!strcmp(o, ""), "RFC 4648 '' -> ''");
-    b64((const unsigned char *)"f", 1, o, sizeof o);      ok(!strcmp(o, "Zg=="), "'f' -> Zg==");
-    b64((const unsigned char *)"fo", 2, o, sizeof o);     ok(!strcmp(o, "Zm8="), "'fo' -> Zm8=");
-    b64((const unsigned char *)"foo", 3, o, sizeof o);    ok(!strcmp(o, "Zm9v"), "'foo' -> Zm9v");
-    b64((const unsigned char *)"foobar", 6, o, sizeof o); ok(!strcmp(o, "Zm9vYmFy"), "'foobar' -> Zm9vYmFy");
-    b64((const unsigned char *)"\xff\xfe\xfd", 3, o, sizeof o); ok(!strcmp(o, "//79"), "high bytes use the + / alphabet");
-    char small[10]; memset(small, 'Z', sizeof small);
-    b64((const unsigned char *)"foobarfoobar", 12, small, sizeof small);
-    ok(strlen(small) < sizeof small && small[strlen(small)] == 0, "output is bounded by out_sz and NUL-terminated");
+    /* alert_deliver.c's private b64() was replaced by the shared codec
+     * (main, 2026-11-12); the RFC 4648 vectors that pinned it now pin the
+     * function the Subject encoder actually calls. */
+    static const struct { const char *in; size_t n; const char *want; const char *what; } V[] = {
+      { "", 0, "", "RFC 4648 '' -> ''" },
+      { "f", 1, "Zg==", "'f' -> Zg==" },
+      { "fo", 2, "Zm8=", "'fo' -> Zm8=" },
+      { "foo", 3, "Zm9v", "'foo' -> Zm9v" },
+      { "foobar", 6, "Zm9vYmFy", "'foobar' -> Zm9vYmFy" },
+      { "\xff\xfe\xfd", 3, "//79", "high bytes use the + / alphabet" },
+    };
+    for (size_t i = 0; i < sizeof V / sizeof V[0]; i++) {
+      char *o = jo_b64_encode(V[i].in, V[i].n);
+      ok(o && !strcmp(o, V[i].want), V[i].what);
+      free(o);
+    }
+    char *o = jo_b64_encode("foobarfoobar", 12);
+    ok(o && strlen(o) == 16 && o[16] == 0, "output is padded to a multiple of 4 and NUL-terminated");
+    free(o);
   }
 
   printf("-- subject encoding / header injection\n");
