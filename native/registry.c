@@ -198,7 +198,7 @@ static int registry_sampled_out(const source_def *def) {
   }
   if (!g_stride) return 0;
   g_offered++;
-  if (def->collector && def->collector[0] == '_') return 0;
+  if (source_def_is_internal(def)) return 0;   /* kind POD or PROBE, never the spelling */
   const char *id = def->id ? def->id : "";
   /* By a hash of the id, never by registration order: link order differs
    * between machines, and a test that names a source must find it everywhere. */

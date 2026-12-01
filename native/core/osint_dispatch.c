@@ -1071,7 +1071,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * we have on X" could not tell a refusal from an honest no. Same triggers,
    * same record, written to the real sink only — it is not an answer, so it
    * must not enter the response's records (see dual_emit). */
-  if (db && def->collector && def->collector[0] != '_')
+  if (db && !source_def_is_internal(def))   /* a pod or probe: the declared kind */
     sched_disclose_if_silent(real_sink, def, entity, rc, ds.n_emit,
                              ds.n_notices, http);
   if (tkey) { OPENSSL_cleanse(tkey, strlen(tkey)); free(tkey); tkey = NULL; }

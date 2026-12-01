@@ -17,7 +17,8 @@ NATIVE = os.path.dirname(os.path.dirname(HERE))
 SRCDIR = os.path.join(NATIVE, "collectors", "sources")
 
 
-LIST_RE = re.compile(r"^(\S+)\s+collector=(\S+)\s+interval=(-?\d+)\s*$")
+# `kind=` is the DECLARED kind (feed|pivot|pod|probe); older binaries print none.
+LIST_RE = re.compile(r"^(\S+)\s+collector=(\S+)\s+interval=(-?\d+)(?:\s+kind=(\w+))?\s*$")
 
 
 def seed_db():
@@ -33,7 +34,7 @@ def seed_db():
     for line in p.stdout.decode("utf-8", "replace").splitlines():
         m = LIST_RE.match(line)
         if m:
-            listing[m.group(1)] = (m.group(2), int(m.group(3)))
+            listing[m.group(1)] = (m.group(2), int(m.group(3)), m.group(4))
     return tmp, db, listing
 
 
@@ -89,8 +90,8 @@ def main():
             if not f:
                 n_unattributed += 1
             rec = {k: d.get(k) for k in want if k in d}
-            coll, iv = listing.get(sid, (None, None))
-            rec["collector"], rec["interval"] = coll, iv
+            coll, iv, kind = listing.get(sid, (None, None, None))
+            rec["collector"], rec["interval"], rec["kind"] = coll, iv, kind
             rec["file"] = f
             rec["reads_entity"] = bool(f and f in ef)
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
