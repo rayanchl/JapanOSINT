@@ -4324,25 +4324,6 @@ static const hp_source HP3B63_EUODS[] = {
       "Records API Explore v2.1, paged by offset. Fields vary per "
       "dataset." },
 
-  { .id = "JO63_EUODS_D9EAE2ACDE", .name = "data.paysdelaloire.fr — Effectifs salariés privés depuis 2006 "
-      "par commune",
-    .name_ja = "data.paysdelaloire.fr — Effectifs salariés privés depuis 2006 par commune",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
-    .record_type = "dataset-record",
-    .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234400034_effectifs_prives/exports/json",
-    .array_path = ".",
-    .interval = 604800,
-    .timeout_ms = 300000,
-    .title_keys = "com_name,epci_name",
-    .id_keys = "code_geographique+annee",
-    .description = "OpenDataSoft dataset '234400034_effectifs_prives' ('Effectifs "
-      "salariés privés depuis 2006 par commune') published on the "
-      "European open-data portal data.paysdelaloire.fr (the portal's "
-      "own dataset, not federated). Records API Explore v2.1, paged by "
-      "offset. Fields vary per dataset." },
-
   { .id = "JO63_EUODS_219D310649", .name = "data.paysdelaloire.fr — Qualité de l'air - Indice ATMO - Pays de "
       "la Loire – 2017 / 2020",
     .name_ja = "data.paysdelaloire.fr — Qualité de l'air - Indice ATMO - Pays de la Loire – 2017 / 2020",
@@ -6024,10 +6005,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.laregion.fr/api/explore/v2.1/catalog/datasets/hotel-de-tourisme-en-occitanie/exports/json",
-    .array_path = ".",
+    .url = "https://data.laregion.fr/api/explore/v2.1/catalog/datasets/hotel-de-tourisme-en-occitanie/records?limit=100&offset=0&order_by=codgeo%2Ccategorie",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "libelle_commune_ou_arm,dep_name,reg_name,categorie",
     .id_keys = "codgeo+categorie",
     .description = "OpenDataSoft dataset 'hotel-de-tourisme-en-occitanie' ('Hotel de "
@@ -34306,10 +34289,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/indicateur-suivi-covid19-departement-france/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/indicateur-suivi-covid19-departement-france/records?limit=100&offset=0&order_by=extract_date%2Cdep_code",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "dep_name,reg_name",
     .id_keys = "extract_date+dep_code",
     .description = "OpenDataSoft dataset "
@@ -34510,10 +34495,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/hydrographie-surfaces-deau/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/hydrographie-surfaces-deau/records?limit=100&offset=0&order_by=id",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "epci_name,dep_name,reg_name,commune",
     .id_keys = "id",
     .description = "OpenDataSoft dataset 'hydrographie-surfaces-deau' ('Hydrographie "
@@ -34529,10 +34516,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/accidents-corporels-de-la-circulation-millesime/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/accidents-corporels-de-la-circulation-millesime/records?limit=100&offset=0&order_by=num_acc",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom_com,com_name,com_arm_name,epci_name",
     .id_keys = "num_acc",
     .description = "OpenDataSoft dataset "
@@ -34548,10 +34537,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/communes-millesimees/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/communes-millesimees/records?limit=100&offset=0&order_by=id_geofla%2Cinsee_com%2Ccode_commune",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "commune,departement,region,libepci",
     .description = "OpenDataSoft dataset 'communes-millesimees' ('Communes "
       "Millésimées') published on the European open-data portal "
@@ -34677,10 +34668,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/comptes-des-collectivites/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/comptes-des-collectivites/records?limit=100&offset=0&order_by=commune%2Cpopulation%2Cproduits_total",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "commune",
     .description = "OpenDataSoft dataset 'comptes-des-collectivites' ('Comptes des "
       "Collectivités') published on the European open-data portal "
@@ -34729,24 +34722,6 @@ static const hp_source HP3B63_EUODS[] = {
       "portal public.opendatasoft.com (the portal's own dataset, not "
       "federated). Records API Explore v2.1, paged by offset. Fields "
       "vary per dataset." },
-
-  { .id = "JO63_EUODS_AC6B49C87E", .name = "public.opendatasoft.com — Food Services - Australia - OSM data",
-    .name_ja = "public.opendatasoft.com — Food Services - Australia - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
-    .record_type = "dataset-record",
-    .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/osm-australia-food-service/exports/json",
-    .array_path = ".",
-    .interval = 604800,
-    .timeout_ms = 300000,
-    .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label",
-    .id_keys = "meta_osm_id",
-    .description = "OpenDataSoft dataset 'osm-australia-food-service' ('Food "
-      "Services - Australia - OSM data') published on the European "
-      "open-data portal public.opendatasoft.com (the portal's own "
-      "dataset, not federated). Records API Explore v2.1, paged by "
-      "offset. Fields vary per dataset." },
 
   { .id = "JO63_EUODS_FD99159944", .name = "public.opendatasoft.com — Code Postal - Code INSEE 2015",
     .name_ja = "public.opendatasoft.com — Code Postal - Code INSEE 2015",
@@ -34897,10 +34872,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/elections-municipales-2020-france-candidatures-au-1er-tour/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/elections-municipales-2020-france-candidatures-au-1er-tour/records?limit=100&offset=0&order_by=code_commune%2Ccom_code%2Ccode_epci",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label",
     .description = "OpenDataSoft dataset "
       "'elections-municipales-2020-france-candidatures-au-1er-tour' "
@@ -35195,10 +35172,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/bpe-2017/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/bpe-2017/records?limit=100&offset=0&order_by=codgeo%2Ccode_epci%2Ctype_dequipement",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom_dep,nom_reg,type_dequipement,categorie",
     .id_keys = "codgeo+code_epci+type_dequipement",
     .description = "OpenDataSoft dataset 'bpe-2017' ('Base permanente des "
@@ -35346,10 +35325,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-united-states-of-america-county-subdivision-millesime/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-united-states-of-america-county-subdivision-millesime/records?limit=100&offset=0&order_by=cousub_fp_code%2Ccousub_gnis_code%2Ccousub_area_code",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "cousub_type",
     .description = "OpenDataSoft dataset "
       "'georef-united-states-of-america-county-subdivision-millesime' "
@@ -37882,10 +37863,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/buildingref-france-sitadel-non-residentiel/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/buildingref-france-sitadel-non-residentiel/records?limit=100&offset=0&order_by=num_dau",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "reg_libelle,dep_libelle,type_service_public,type_princip_locaux_transformes",
     .description = "OpenDataSoft dataset "
       "'buildingref-france-sitadel-non-residentiel' ('Autorisations "
@@ -38105,10 +38088,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-france-iris-millesime/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-france-iris-millesime/records?limit=100&offset=0&order_by=iris_grd_quart_code%2Ciris_name_upper%2Ciris_area_code",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "iris_name_upper,iris_name_lower,iris_grd_quart_name,iris_type",
     .description = "OpenDataSoft dataset 'georef-france-iris-millesime' ('Iris - "
       "Millésimé - France') published on the European open-data portal "
@@ -38167,10 +38152,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-united-states-of-america-zcta5-millesime/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-united-states-of-america-zcta5-millesime/records?limit=100&offset=0&order_by=year",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "zcta5_type",
     .description = "OpenDataSoft dataset "
       "'georef-united-states-of-america-zcta5-millesime' ('Zip Codes "
@@ -38768,10 +38755,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/elections-legislatives-2017-resultats-par-bureaux-de-vote-tour-1/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/elections-legislatives-2017-resultats-par-bureaux-de-vote-tour-1/records?limit=100&offset=0&order_by=nom%2Cabstentions%2Ccode_de_la_commune",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label",
     .description = "OpenDataSoft dataset "
       "'elections-legislatives-2017-resultats-par-bureaux-de-vote-tour-1' "
@@ -38908,10 +38897,12 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/economicref-france-intercommunalite-banatic-groupement-millesime/exports/json",
-    .array_path = ".",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/economicref-france-intercommunalite-banatic-groupement-millesime/records?limit=100&offset=0&order_by=intercommunalite_code%2Cintercommunalite_pop_tot%2Ccom_siren_code_office",
+    .array_path = "results",
     .interval = 604800,
-    .timeout_ms = 300000,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
     .title_keys = "intercommunalite_name,com_name_office,dep_name_office,reg_name_office",
     .description = "OpenDataSoft dataset "
       "'economicref-france-intercommunalite-banatic-groupement-millesime' "
