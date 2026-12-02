@@ -762,6 +762,8 @@ const pw_pager PW_PAGERS[] = {
 #define PWC_TOTAL_PAGE 4u   /* paired walk, declared-total path: a page number    */
 #define PWC_SEED       8u   /* "the URL already carries a cursor": do not seed one */
 #define PWC_GEO        16u  /* GeoJSON: advanced by the records the page held     */
+#define PWC_URL_PAGE   32u  /* an OFFSET-family URL that already binds one of these
+                             * page numbers: turn that dial (pw_next_page)       */
 typedef struct { const char *name; unsigned uses; } pw_cursor;
 static const pw_cursor PW_CURSORS[] = {
   { "offset",       PWC_OFF_DECL | PWC_SEED | PWC_GEO },
@@ -772,11 +774,11 @@ static const pw_cursor PW_CURSORS[] = {
   { "startIndex",   PWC_OFF_DECL | PWC_SEED | PWC_GEO },
   { "startindex",   PWC_GEO },
   { "start",        PWC_OFF_DECL | PWC_SEED },
-  { "page",         PWC_PAGE_DECL | PWC_TOTAL_PAGE | PWC_SEED },
-  { "pageNumber",   PWC_PAGE_DECL | PWC_TOTAL_PAGE | PWC_SEED },
-  { "p",            PWC_PAGE_DECL | PWC_TOTAL_PAGE | PWC_SEED },
-  { "pagina",       PWC_TOTAL_PAGE },
-  { "pageNum",      PWC_TOTAL_PAGE },
+  { "page",         PWC_PAGE_DECL | PWC_TOTAL_PAGE | PWC_SEED | PWC_URL_PAGE },
+  { "pageNumber",   PWC_PAGE_DECL | PWC_TOTAL_PAGE | PWC_SEED | PWC_URL_PAGE },
+  { "p",            PWC_PAGE_DECL | PWC_TOTAL_PAGE | PWC_SEED | PWC_URL_PAGE },
+  { "pagina",       PWC_TOTAL_PAGE | PWC_URL_PAGE },
+  { "pageNum",      PWC_TOTAL_PAGE | PWC_URL_PAGE },
   { NULL, 0 }
 };
 
@@ -1085,11 +1087,10 @@ char *pw_next_page(const cJSON *doc, const char *page_url, int got,
        * USAspending: `page=2` answers the next records and `offset=100` is
        * IGNORED (the same page again). */
       if (!PW_PAGERS[i].page_numbered && cur < 0) {
-        static const char *const PNUM[] = { "page", "p", "pageNumber",
-                                            "pagina", "pageNum", NULL };
-        for (int k = 0; PNUM[k] && !next; k++) {
-          long pn = pw_url_int(page_url, PNUM[k]);
-          if (pn >= 1) next = pw_url_set(page_url, PNUM[k], pn + 1);
+        for (int k = 0; PW_CURSORS[k].name && !next; k++) {
+          if (!(PW_CURSORS[k].uses & PWC_URL_PAGE)) continue;
+          long pn = pw_url_int(page_url, PW_CURSORS[k].name);
+          if (pn >= 1) next = pw_url_set(page_url, PW_CURSORS[k].name, pn + 1);
         }
         if (next) break;
       }
@@ -1375,8 +1376,10 @@ void pw_cut_describe(int failed_page, long status, char *reason, size_t rcap,
  * ignored there, so naming the variable for them would send the reader to a
  * knob that did nothing.) */
 static int pw_env_ceiling_set(const char *name) {
-  const char *e = name ? getenv(name) : NULL;
-  return e && *e && atoi(e) > 0;
+  /* The SAME parser pw_page_ceiling reads JO_PAGE_MAX with: "5abc" and an
+   * overflowing value are rejected by both, so the notice never names a knob
+   * the walk did not honour. */
+  return name && jo_env_int_strict(name, 0, 1, INT_MAX) > 0;
 }
 
 /* Which ceiling stopped a walk, named — see pagewalk.h. */
