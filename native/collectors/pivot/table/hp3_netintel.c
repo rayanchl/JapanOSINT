@@ -182,6 +182,7 @@ static const hp_source HP3_NETINTEL[] = {
     .tags = "\"web\",\"tor\",\"anonymity\",\"relay\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://onionoo.torproject.org/details?search={q}&limit=200",
+    .page_walk = 1,
     .array_path = "relays",
     .lat_key = "latitude",
     .lon_key = "longitude",
@@ -224,6 +225,7 @@ static const hp_source HP3_NETINTEL[] = {
     .tags = "\"web\",\"code\",\"github\",\"organisation\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.github.com/orgs/{q}/repos?per_page=100",
+    .page_walk = 1,
     .description = "Every public repository belonging to a named GitHub "
       "organisation. An organisation repository list frequently exposes "
       "internal tooling, infrastructure-as-code naming its cloud "
@@ -250,6 +252,7 @@ static const hp_source HP3_NETINTEL[] = {
     .tags = "\"web\",\"supply-chain\",\"rust\",\"package\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://crates.io/api/v1/crates?q={q}&per_page=100",
+    .page_walk = 1,
     .array_path = "crates",
     .detail_key = "name",
     .detail_url = "https://crates.io/api/v1/crates/{v}",
@@ -264,6 +267,7 @@ static const hp_source HP3_NETINTEL[] = {
     .tags = "\"web\",\"supply-chain\",\"docker\",\"container\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://hub.docker.com/v2/search/repositories/?query={q}&page_size=100",
+    .page_walk = 1,
     .array_path = "results",
     .id_keys = "repo_name",
     .title_keys = "repo_name",

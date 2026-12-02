@@ -28,6 +28,8 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"us\",\"regulation\",\"rulemaking\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D={q}&per_page=100",
+    .id_keys = "document_number",
+    .page_walk = 1,
     .array_path = "results",
     .description = "Every rule, proposed rule, notice and presidential document "
       "published in the US Federal Register, with the issuing agency, "
@@ -88,6 +90,8 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"eu\",\"opendata\",\"dataset\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.europa.eu/api/hub/search/search?q={q}&limit=100",
+    .id_keys = "id",
+    .page_param = "page", .page_zero_based = 1,
     .array_path = "result.results",
     .description = "The official EU open data portal, federating the national "
       "catalogues of every member state: dataset title, publisher, "

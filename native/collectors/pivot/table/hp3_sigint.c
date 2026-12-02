@@ -213,6 +213,8 @@ static const hp_source HP3_SIGINT[] = {
     .tags = "\"hazard\",\"seismic\",\"europe\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=200&minmag=3",
+    .id_keys = "id",
+    .page_walk = 1,
     .interval = 3600,
     .description = "The European-Mediterranean Seismological Centre event feed, with "
       "denser coverage of the Mediterranean, Middle East and Caucasus "

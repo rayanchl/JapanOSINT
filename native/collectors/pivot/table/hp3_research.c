@@ -224,6 +224,8 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"environment\",\"biodiversity\",\"species\",\"geo\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.gbif.org/v1/occurrence/search?q={q}&limit=100",
+    .id_keys = "key",
+    .page_walk = 1,
     .array_path = "results",
     .lat_key = "decimalLatitude",
     .lon_key = "decimalLongitude",
