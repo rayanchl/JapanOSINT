@@ -159,7 +159,7 @@ static const hp_source HP3_GEO[] = {
     .record_type = "natural-event",
     .tags = "\"hazard\",\"nasa\",\"satellite\",\"geo\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://eonet.gsfc.nasa.gov/api/v3/events?limit=200",
+    .url = "https://eonet.gsfc.nasa.gov/api/v3/events",
     .array_path = "events",
     .interval = 3600,
     .description = "Natural events curated from satellite observation: wildfires, "
