@@ -295,7 +295,10 @@ struct SourceDetailView: View {
     @ViewBuilder
     private func runSection(_ d: SourceDetailEnvelope) -> some View {
         let pivot = needsEntity(d)
-        let internalOnly = d.registry?.kind == "internal"
+        // A maintenance pod or probe is run by a platform operator (the server
+        // gates it and answers 403 otherwise); `settings.can_write` is the
+        // operator signal this view already reads from the server.
+        let internalOnly = d.registry?.kind == "internal" && settings?.can_write != true
         section("Run") {
             VStack(alignment: .leading, spacing: 8) {
                 if pivot {
@@ -327,7 +330,7 @@ struct SourceDetailView: View {
                     Spacer()
                 }
                 if internalOnly {
-                    Text("Internal maintenance pod: it has no records to fetch.")
+                    Text("Internal maintenance pod or probe: running it needs the platform-operator role.")
                         .font(.caption2).foregroundStyle(theme.textMuted)
                 }
             }
