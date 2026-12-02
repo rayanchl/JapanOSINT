@@ -461,7 +461,10 @@ static const hp_source HP3B58_ARCGIS2[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://gisweb.miamidade.gov/arcgis/rest/services/BusMetro_RealTime/MoverRealTime/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=ESRI_OID%20ASC&resultRecordCount=1000&f=json",
     .array_path = "features",
-    .id_keys = "attributes.ESRI_OID",
+    /* ESRI_OID is generated per request on this layer: two identical
+     * requests returned the same records under different ids (measured
+     * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
+    .id_keys = "#record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
