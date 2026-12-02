@@ -93,7 +93,7 @@ int main(void) {
   ok(s.n == 4, "an all-empty record does not crash");
   intel_item notjson = mk("t", "t", "plain text, not json");
   relev_sample_add(&s, &notjson);
-  ok(strstr(s.text[4], "plain text"), "non-JSON properties are used verbatim");
+  ok(strstr(s.text[4], "plain text") != NULL, "non-JSON properties are used verbatim");
   relev_sample_free(&s);
   ok(s.n == 0, "free resets n");
   memset(&s, 0, sizeof s);

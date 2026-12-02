@@ -68,16 +68,16 @@ int main(void) {
   assert(loopdl_disarm() == 0);
   printf("  armed, cheap query: not interrupted: ok\n");
 
-  long long t0 = mono_ms();
+  long long t0 = jo_mono_ms();
   loopdl_arm_ms(50);
   int rc = run_count(h, 2000000000L, &n);
-  long long el = mono_ms() - t0;
+  long long el = jo_mono_ms() - t0;
   assert(rc == SQLITE_INTERRUPT);
   assert(el < 3000 && "interrupted promptly, not after the full recursion");
   /* a further big query in the same request aborts at its first check */
-  t0 = mono_ms();
+  t0 = jo_mono_ms();
   assert(run_count(h, 2000000000L, &n) == SQLITE_INTERRUPT);
-  assert(mono_ms() - t0 < 500);
+  assert(jo_mono_ms() - t0 < 500);
   assert(loopdl_disarm() == 1);
   printf("  armed, 50 ms deadline: interrupted in %lld ms and reported: ok\n", el);
 
@@ -132,9 +132,9 @@ int main(void) {
     assert(sqlite3_exec(wr, "CREATE TABLE t(x); BEGIN EXCLUSIVE;", NULL, NULL, NULL) == SQLITE_OK);
 
     loopdl_arm_ms(150);
-    long long t1 = mono_ms();
+    long long t1 = jo_mono_ms();
     int brc = sqlite3_exec(loop, "INSERT INTO t VALUES(1)", NULL, NULL, NULL);
-    long long bel = mono_ms() - t1;
+    long long bel = jo_mono_ms() - t1;
     assert(brc == SQLITE_BUSY);
     assert(bel >= 100 && bel < 1500 && "lock wait gives up at the deadline");
     assert(loopdl_disarm() == 1 && "reported so the route answers 503");
