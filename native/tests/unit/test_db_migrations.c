@@ -125,7 +125,7 @@ int main(void) {
   assert(open_in_child(pa) == 0);
   sqlite3 *h = raw_open(pa);
   int fresh_ver = scalar(h, "PRAGMA user_version");
-  assert(fresh_ver >= 4 && "fresh database must be stamped with the latest migration");
+  assert(fresh_ver >= 2 && "fresh database must be stamped with the latest migration");
   char *dump_a = dump(h);
   sqlite3_close(h);
   printf("  ok   fresh database stamped %d\n", fresh_ver);

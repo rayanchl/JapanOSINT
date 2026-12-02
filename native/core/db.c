@@ -659,13 +659,16 @@ static void anomaly_verdict_migrate(db_handle *db);       /* below db_open */
  *   own_txn = 1  fn manages its own transaction (it needs writable_schema or
  *                a temp table across COMMIT); the runner stamps afterwards.
  *
- * What stays OUTSIDE the table: the per-module *_migrate()/ensure_schema()
- * passes below (translate, media, FTS, ...). They are not versioned steps:
+ * What stays OUTSIDE the table: alert_events_unique_migrate() and
+ * anomaly_verdict_migrate() (self-guarded repairs of an index and a CHECK
+ * that a deployed database can lack at ANY version: tests drop the index at
+ * the current version and expect the next open to rebuild it), and the
+ * per-module *_migrate()/ensure_schema() passes below (translate, media, FTS, ...). They are not versioned steps:
  * they run on every boot, are cheap when there is nothing to do, and several
  * create indexes over columns migration 2 adds. ALTER TABLE ADD COLUMN calls
  * in OTHER modules (collector_ttl, entity_stats, tenantapi, station_merges,
  * vecindex) are likewise still ad hoc. */
-#define JO_SCHEMA_VERSION 4
+#define JO_SCHEMA_VERSION 2
 
 typedef struct {
   int version;
@@ -778,8 +781,6 @@ static void mig_boot_columns(db_handle *db) {
 
 static const db_migration DB_MIGRATIONS[] = {
   { 2, "boot-columns",             0, mig_boot_columns },
-  { 3, "alert-events-unique-rule-item", 1, alert_events_unique_migrate },
-  { 4, "anomaly-verdict-never-produced", 1, anomaly_verdict_migrate },
 };
 
 /* Run the migrations above `from`. 0 = every one applied and stamped. */
@@ -881,6 +882,8 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
     db->h = NULL;
     return 1;
   }
+  alert_events_unique_migrate(db);
+  anomaly_verdict_migrate(db);
 
   /* Translation (roadmap 29) owns its own migration: its pending-scan partial
    * index references title_en/translated_at/translate_failed, which do not
