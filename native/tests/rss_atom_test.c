@@ -58,6 +58,7 @@ int http_last_transport_error(void) { return HTTP_TE_NONE; }
 int http_last_tls_cause(void) { return HTTP_TLS_NONE; }
 const char *http_credential_refusal(void) { return NULL; }
 void http_credential_refusal_reset(void) {}
+int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) { (void)cause; return ""; }
 const char *http_tls_cause_remedy(int cause) { (void)cause; return ""; }
 /* lib/hpengine.c's fetch-failure record names the TLS cause by its short name

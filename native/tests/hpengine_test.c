@@ -174,6 +174,7 @@ int http_last_tls_cause(void) { return g_fx_tls; }
 static const char *g_fx_cred = NULL;
 const char *http_credential_refusal(void) { return g_fx_cred; }
 void http_credential_refusal_reset(void) {}
+int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }

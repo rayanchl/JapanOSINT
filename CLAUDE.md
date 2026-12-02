@@ -33,7 +33,7 @@ emitted as findings, or seeded values standing in for a failed fetch.
 - `return n >= 0 ? 0 : -1` is a defect only where zero cannot be honest; "honest empty, never -1" is a claim about the upstream and can be false. A bespoke collector's reasoned empty goes stale once the disclosure machinery exists.
 - Re-read a row before acting on a note about it (a third of every verdict column was transient). Identical byte counts across unrelated hosts group candidates; they do not make a family, and across rows meant to differ by a filter they mean the filter is ignored.
 - A 403 remedy: ask the ENGINE agent again first (40.9% of one 403 column was transient), then bisect; measure a candidate through `--run` before writing an `HA_COMPAT` line. Most remaining 403s are Cloudflare challenges no agent reaches.
-- The text fetch path records its status (`feed_last_json_status()`, `feed_last_failed_body()`) so a bespoke collector can tell a maintenance 503 from a moved endpoint. An export over the body ceiling fails as `rc=-1 bytes=0`; the `[http]` line names the cause.
+- The text fetch path records its status (`feed_last_json_status()`, `feed_last_failed_body()`) so a bespoke collector can tell a maintenance 503 from a moved endpoint. An export over a configured body ceiling fails as `rc=-1 bytes=0`; the `[http]` line names the cause.
 - Overpass reports errors in a 200's `remark` field, read nowhere: unmeasured, needs one mirror caught mid-timeout.
 - A taken-over domain passes probe and emit; scan item titles, then read hits. Removals still go in `docs/removed-sources-<date>-<why>.tsv`.
 
@@ -46,7 +46,7 @@ Owner's decision 2026-11-29: a source found by a real probe on a publisher's own
 - It stays registered and is marked down at run time (fetch-failure record, `sources.status` offline, quarantine after 12 failures with a weekly re-probe: `JO_SCHED_QUARANTINE_AFTER`, `JO_SCHED_QUARANTINE_PROBE_SEC`) and in `docs/down-sources.tsv` (date, last reading, reason, what brings it back; delete the line when it stores again).
 - Never put "down" in a row's name, tags or description.
 - Still removed (wrong or duplicate data): a second reading of something another row reads, a taken-over domain, an ignored filter (rule 4d), a row that only stored navigation/placeholder content. Evidence in `docs/removed-sources-<date>-<why>.tsv`.
-- This supersedes "removed rather than left registered and failing"; earlier removals are not restored wholesale. Rows main retired as twins/self-hops stay retired.
+- This supersedes "removed rather than left registered and failing". Restored so far: 88 BNDES rows and the 648 batch-68 removals that were unreachable rather than wrong (2026-11-30); older removal files have not been re-read. Rows main retired as twins/self-hops stay retired.
 
 History: `docs/history/rule1b-down-sources.md`.
 
@@ -66,7 +66,7 @@ Use everything a call returns: every record, field, page, and the detail endpoin
 - A ceiling can be the upstream's, served as an empty 200 (Japan Search `from+size<=2000`) or 408/400; probe one record past the ceiling before raising `page_max`.
 
 - `detail-self-hop` also sees a hop that FILTERS its own collection by a query parameter (RPC-style `act=`/`mode=` excluded); a hop that adds nothing is removed, one that adds fields carries `detail-self-hop-ok:` with the measurement. A detail body is merged under `detail.*` and competes in the id fallback lists: declare `id_keys`/`title_keys` on every detail row.
-- An export that fits one response (ODS `/exports/json`, ENA `limit=0`) beats paging: no seam, no key question. Over the 64 MB ceiling it fails; keep paging there.
+- An export that fits one response (ODS `/exports/json`, ENA `limit=0`) beats paging: no seam, no key question. The ODS records API caps `offset + limit` at 10,000, so a paged row on a larger dataset never reads past its first 10,000: the export is the complete read (552 rows moved 2026-11-30; 51 that failed or ran past ten minutes stay on paging).
 - `page_param` must be spelled exactly as the URL spells it (`%24offset` vs `$offset` appends a second offset); `make lint-sources` `page-param-spelling`. A sweep braked at `JO_PAGE_MAX=2` reads such a row OK; read the truncation notice or run `audit_cycle_advance.py`.
 - A pager the walk does not know reads ONE page of a long collection (DHS `perpage`/`page`, declared total `RecordCount`); add to `PAGERS` and both declared-total lists together. A key list over 512 bytes is cut by `hp_pick_s` (registration prints `KEY LIST TOO LONG`). A path-valued detail key keeps its slashes.
 - Detail budget is a count OR a clock (`JO_HP_DETAIL_SEC`); size `page_max` so the clock does not leave `_detail_pending` on a cycling row.
@@ -240,7 +240,7 @@ History: `docs/history/cadence-and-scheduling.md`.
 ## Source pages API and per-source settings
 
 - `core/sourceapi.c`: `GET /api/sources/search`, `/:id/detail`, `/:id/summary` (facts only; on LLM failure status plus facts, never prose), `/api/collectors[/:key]`. `sources.status` is written after every run. Every collector row has a key (hpengine default: table file basename); there is no `osint` collector; `core/collectors.def` is generated.
-- `core/source_settings.c`: the key set is CLOSED (typed, bounded, bound re-checked on read); `enabled` is separate from the value; reads plain-auth, writes operator-gated and audited (`source.setting.put`). `http_body_ceiling_bytes` raises the 64 MB body ceiling per source (still clamped by `$JO_HTTP_MAX_BODY`).
+- `core/source_settings.c`: the key set is CLOSED (typed, bounded, bound re-checked on read); `enabled` is separate from the value; reads plain-auth, writes operator-gated and audited (`source.setting.put`). There is NO default response ceiling since 2026-11-30 (owner's decision): `http_body_ceiling_bytes` is a per-source LIMIT, off by default; `$JO_HTTP_MAX_BODY` bounds a deployment; a caller's `http_request_max()` still applies. A transfer a ceiling aborts sets `body_ceiling_hit` on the fetch-failure record.
 - Plan and notes: `docs/source-pages-revamp/`. History: `docs/history/source-pages-api-and-settings.md`.
 
 ## Embeddings, thresholds, tenancy, CORS
