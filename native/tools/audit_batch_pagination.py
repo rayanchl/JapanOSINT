@@ -50,7 +50,7 @@ PAGE_PARAM = re.compile(
 # refetch one document and emit duplicates. So a from/start whose value parses
 # as a date or an epoch is a time window, not an offset, and is not a finding.
 TIMESTAMPY = re.compile(
-    r"^(\d{9,13}|\d{4}-\d{2}-\d{2}([T ].*)?|-?\d+[dhwmy]|now(-.*)?"
+    r"^(\d{8,13}|\d{4}-\d{2}-\d{2}([T ].*)?|-?\d+[dhwmy]|now(-.*)?"
     # The engine's own date tokens ({date-5d}, {date-7d:%Y%m01}, {ago:N},
     # {wstart}/{wend}) expand to an instant: a start= that carries one is a
     # time window by construction (EIDA WFCatalog, NASA POWER).
