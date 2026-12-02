@@ -613,6 +613,9 @@ int http_last_transport_error(void) { return g_last_te; }
 static __thread int g_last_tls = HTTP_TLS_NONE;
 
 int http_last_tls_cause(void) { return g_last_tls; }
+
+static __thread char g_last_eff_host[256];
+const char *http_last_effective_host(void) { return g_last_eff_host; }
 /* Both are per-THREAD and a scheduler worker outlives the run it is on, so a
  * run that made no request used to read the previous source's cause back out
  * of them and print it in its own fetch-failure notice. The scheduler clears
@@ -988,6 +991,12 @@ static int do_once(http_client *c, const char *method, const char *url,
   if (gated) hostgate_release(url);
   long code = 0;
   curl_easy_getinfo(e, CURLINFO_RESPONSE_CODE, &code);
+  {
+    char *eff = NULL;                 /* the host that ANSWERED, after redirects */
+    g_last_eff_host[0] = 0;
+    if (curl_easy_getinfo(e, CURLINFO_EFFECTIVE_URL, &eff) == CURLE_OK && eff)
+      hostgate_url_host(eff, g_last_eff_host, sizeof g_last_eff_host);
+  }
   {
     /* A timeout before the connection completed is a host that is not there
      * (black-holed), not a slow answer; the LLM worker retries the first and

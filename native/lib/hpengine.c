@@ -1327,6 +1327,7 @@ typedef struct {
    * condition did not occur. */
   int   sh_path_missing;    /* pages where the declared array_path resolved to nothing */
   int   sh_unlabelled;      /* anchors that matched href_must and had no label >=3 ch */
+  char  sh_redirect_host[128]; /* page 1 was answered by ANOTHER host ("" = no) */
   char  sh_path_kind[96];   /* what it resolved to instead ("absent", "string", …) */
   int   sh_fb_pages;        /* pages where the densest-array guess had ≥2 candidates */
   hp_arrfind sh_fb;         /* the last such guess, for the notice's numbers    */
@@ -4787,14 +4788,30 @@ static void hp_shape_notices(hp_run_state *st, intel_sink *sink,
     cJSON_AddNumberToObject(p, "pages_affected", st->sh_path_missing);
     cJSON_AddNumberToObject(p, "pages_read", st->page);
     cJSON_AddNumberToObject(p, "records_emitted", emitted);
+    /* The body came from ANOTHER HOST: nine OpenGov-hosted CKAN portals
+     * redirected every API call to the vendor's status page, which answers a
+     * JSON client with well-formed JSON ("Major System Outage") of its own
+     * shape (2026-12-02, 745 rows). That is not a changed envelope, and
+     * "re-point array_path" sends the reader after a move that never
+     * happened. */
+    if (st->sh_redirect_host[0]) {
+      cJSON_AddStringToObject(p, "redirected_to_host", st->sh_redirect_host);
+      cJSON_AddStringToObject(p, "remedy",
+        "the request was REDIRECTED to another host and that host's document "
+        "is what was read: open the row's URL and read where it lands. A "
+        "status or maintenance page means wait and re-read; do not re-point "
+        "array_path on this reading");
+    } else
     cJSON_AddStringToObject(p, "remedy",
       "the upstream's envelope changed: re-point array_path in the manifest "
       "(tools/diagnose_emit_keys.py), or the row is not a record source");
     snprintf(title, sizeof title,
-             "%s: declared array_path \"%s\" resolved to %s on %d of %d page(s); "
+             "%s: declared array_path \"%s\" resolved to %s on %d of %d page(s)%s%s; "
              "%d record(s) emitted",
              s->id, s->array_path ? s->array_path : "", st->sh_path_kind,
-             st->sh_path_missing, st->page, emitted);
+             st->sh_path_missing, st->page,
+             st->sh_redirect_host[0] ? " — the request was redirected to " : "",
+             st->sh_redirect_host, emitted);
     jo_shape_notice(sink, s->id, "array-path-missing", title, p, TAGS);
   }
 
@@ -5754,6 +5771,17 @@ dated_restart:;
                         req_body, req_body ? strlen(req_body) : 0,
                         s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT,
                         1, &hr);
+    }
+    if (page == 0 && rc == 0) {
+      /* Who answered page 1, read here — a detail hop inside the mode driver
+       * overwrites it. "www." alone is not another host. */
+      const char *eff = http_last_effective_host();
+      char *want = hp_host_of(page_url);
+      const char *e2 = eff && !strncmp(eff, "www.", 4) ? eff + 4 : eff;
+      const char *w2 = want && !strncmp(want, "www.", 4) ? want + 4 : want;
+      if (e2 && *e2 && w2 && *w2 && strcasecmp(e2, w2) != 0)
+        snprintf(st.sh_redirect_host, sizeof st.sh_redirect_host, "%s", eff);
+      free(want);
     }
     if (rc != 0 || hr.status != 200 || !hr.body) {
       long fst = rc != 0 ? -1 : hr.status;

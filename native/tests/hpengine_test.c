@@ -170,6 +170,8 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
  * not what a sentence in another file says. test_http_tls_cause.c owns the
  * classifier and the wording. */
 int http_last_tls_cause(void) { return g_fx_tls; }
+static const char *g_fx_eff_host = "";
+const char *http_last_effective_host(void) { return g_fx_eff_host; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }
@@ -6110,6 +6112,34 @@ int main(void) {
        "record instead of parsing archive bytes");
     free(z);
   }
+
+  /* ── 66. A BODY OF THE WRONG SHAPE FROM ANOTHER HOST IS A REDIRECT.
+   *
+   * Nine OpenGov-hosted CKAN portals redirected every API call to the
+   * vendor's status page, which answers a JSON client with its own
+   * well-formed JSON; 745 rows filed "re-point array_path" (2026-12-02). */
+  fx_reset();
+  fx_add("/ed?q=", 200, "{\"page\":{\"name\":\"Vendor\"},\"status\":{\"indicator\":\"critical\"}}");
+  g_fx_eff_host = "status.vendor.test";
+  rc = run_source("T_ERRDOC", "x");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-shape-notice", &nt) >= 1 && nt &&
+       strstr(nt->props, "\"redirected_to_host\":\"status.vendor.test\"") != NULL &&
+       strstr(nt->props, "re-point array_path in the manifest") == NULL,
+       "66: a wrong-shaped body answered by another host names the redirect, "
+       "not a changed envelope"); }
+  /* 66b. The control: the same body from the row's own host (www. or not)
+   * keeps the envelope remedy. */
+  fx_reset();
+  fx_add("/ed?q=", 200, "{\"page\":{\"name\":\"Vendor\"},\"status\":{\"indicator\":\"critical\"}}");
+  g_fx_eff_host = "www.x.test";
+  rc = run_source("T_ERRDOC", "x");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-shape-notice", &nt) >= 1 && nt &&
+       strstr(nt->props, "redirected_to_host") == NULL &&
+       strstr(nt->props, "re-point array_path in the manifest") != NULL,
+       "66b: the same body from the row's own host keeps the envelope remedy"); }
+  g_fx_eff_host = "";
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

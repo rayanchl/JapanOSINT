@@ -8975,7 +8975,7 @@ ODS_IRELAND	OK	0	0	3000	3001	3000	3000	12.3
 MALPEDIA_ACTORS	OK	0	0	23	23	23	23	2.2	
 MALPEDIA_FAMILIES	OK	0	0	1	1	1	1	3.0	
 CD_CAMI_LICENCE_APPLICATIONS	OK	0	0	95	95	95	95	1.4	
-KE_MINING_CADASTRE_LICENCES	OK	0	0	1	1	0	-1	2.2	
+KE_MINING_CADASTRE_LICENCES	FETCH_FAILED	0	0	1	1	0	-1	2.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 MITRE_CAPEC	OK	0	0	2666	2666	2666	2666	2.7	
 ECDC_RESPIRATORY	OK	0	0	12648	12648	12648	12648	9.2	
 CD_CAMI_EXPLOITATION_LICENCES	OK	0	0	715	715	715	715	2.3	
@@ -13479,7 +13479,7 @@ JO29A_CAM_OTTAWA_REDLIGHT_CAMERAS	OK	0	0	88	88	88	88	1.8
 JO29A_CAM_SEATTLE_TRAFFIC_SAFETY_CAMERAS	OK	0	0	121	121	121	121	1.5	
 JO29A_FGT_OPENCOM_NO_CKAN	OK	0	0	300	301	300	300	6.7	
 JO29A_CAM_LAPALMA_CABILDO_WEBCAMS	OK	0	0	60	60	60	60	1.2	
-JO29A_CAM_SEATTLE_TRAFFIC_CAMERAS	OK	0	0	1	1	0	-1	1.5	
+JO29A_CAM_SEATTLE_TRAFFIC_CAMERAS	FETCH_FAILED	0	0	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO29A_CAM_NOLA_RTCC_CAMERAS	OK	0	0	528	528	528	528	1.9	
 JO29A_CAM_NOLA_TRAFFIC_SAFETY_CAMERAS	OK	0	0	139	139	139	139	1.8	
 JO29A_CAM_IOWA_DOT_TRAFFIC_CAMERAS	OK	0	0	1251	1251	1251	1251	2.8	
@@ -13490,7 +13490,7 @@ JO28_FUKUOKA_WANTED_CASES	OK	0	0	3	3	3	3	7.9
 JO29A_CAM_EPA_REGIONAL_HAZE_WEBCAMS	OK	0	0	63	63	63	63	1.7	
 JO29A_CAM_BANGKOK_BMA_CCTV	OK	0	0	591	591	591	591	4.3	
 JO29A_FGT_BUFFALO_SOCRATA	OK	0	0	106	106	106	106	6.2	
-JO29A_CAM_ADOT_EXISTING_CCTV	OK	0	0	1	1	0	-1	1.4	
+JO29A_CAM_ADOT_EXISTING_CCTV	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO29A_CAM_OREGON_ALERTWEST_CAMERAS	OK	0	0	73	73	73	73	1.7	
 JO29A_CAM_BROOKHAVEN_FLOCK_CAMERAS	OK	0	0	124	124	124	124	2.0	
 JO29A_CAM_NCDOT_TIMS_CAMERAS	OK	0	0	1197	1197	1197	1197	2.7	
@@ -13512,9 +13512,9 @@ JO29A_CAM_SOUTHFULTON_POLICE_CAMERAS	OK	0	0	44	44	44	44	1.8
 JO29A_CAM_MRMPO_CCTV	OK	0	0	404	404	404	404	2.3	
 JO29A_CAM_TEMECULA_FLOCK_CAMERAS	OK	0	0	50	50	50	50	1.9	
 JO29A_CAM_TORONTO_TRAFFIC_CAMERAS	OK	0	0	336	336	336	336	2.1	
-JO29A_CAM_UPPER_AUSTRIA_ASFINAG_WEBCAMS	OK	0	0	1	1	0	-1	1.3	
+JO29A_CAM_UPPER_AUSTRIA_ASFINAG_WEBCAMS	FETCH_FAILED	0	0	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO29A_CAM_YORK_REGION_TRAFFIC_CAMERAS	OK	0	0	394	394	394	394	1.1	
-JO29A_CAM_UPPER_AUSTRIA_WEBCAMS	OK	0	0	1	1	0	-1	1.4	
+JO29A_CAM_UPPER_AUSTRIA_WEBCAMS	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO29A_CAM_NL_HIGHWAY_CAMERAS	OK	0	0	48	48	48	48	1.7	
 JO29A_CAM_CHICAGO_SPEED_CAMERAS	OK	0	0	209	209	209	209	2.1	
 JO29A_CAM_CHICAGO_REDLIGHT_CAMERAS	OK	0	0	300	300	300	300	2.2	
@@ -23123,7 +23123,7 @@ JO45_WP_NEWSNISSYOKU_SERIALIZATION	OK	0	0	157	157	157	157	23.3
 JO45_WP_NIIGATACCI_PAGES	OK	0	0	246	247	246	246	17.2	
 JO46_AGS_SERVICES1_BRIDGES	OK	0	0	785	785	785	785	1.2	
 JO45_WP_KEK_POSTS	OK	0	0	160	160	160	160	9.9	
-JO46_AGS_GISSERVICES_TRAILHEAD	OK	1	-1	1	1	0	-1	0.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO46_AGS_GISSERVICES_TRAILHEAD	FETCH_FAILED	1	-1	1	1	0	-1	0.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO45_WP_KEK_USERS	OK	0	0	47	47	47	47	3.4	
 JO45_WP_NIIGATACCI_POSTS	OK	0	0	300	301	300	300	21.1	
 JO45_WP_KEK_GLOSSARIES	OK	0	0	28	28	28	28	4.1	
@@ -23139,7 +23139,7 @@ JO45_WP_NEWSNISSYOKU_TODAY	OK	0	0	300	301	300	300	26.6
 JO45_WP_MAGTECTURE_PROJECT	OK	0	0	300	301	300	300	40.6	
 JO45_WP_NEWSNISSYOKU_HYAKUSAI	OK	0	0	300	301	300	300	32.1	
 JO45_WP_MAGTECTURE_PROFILE	OK	0	0	300	301	300	300	29.8	
-JO46_AGS_SERVICES_PEDESTRIAN_ROUTES_C	OK	0	0	1	1	0	-1	0.8	
+JO46_AGS_SERVICES_PEDESTRIAN_ROUTES_C	FETCH_FAILED	0	0	1	1	0	-1	0.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO46_AGS_SERVICES7_GPA00_09	OK	0	0	3000	3001	3000	3000	2.5	
 JO46_AGS_SERVICES2_LIFTSTATIONINSPECT	OK	0	0	827	827	827	827	1.2	
 JO46_AGS_SERVICES8_CALS_CONSTRUCTION_B6F2	OK	0	0	1339	1339	1339	1339	2.3	
@@ -23190,7 +23190,7 @@ JO46_AGS_SERVICES8_CALS_CONSTRUCTION	OK	0	0	6000	6001	6000	6000	10.8
 JO46_AGS_SERVICES7_1997_LISTED_BUILDI	OK	0	0	261	261	261	261	1.8	
 JO46_AGS_SERVICES6_AKITA_SCHOOL	OK	0	0	729	729	729	729	2.3	
 JO45_WP_NISTEP_PAGES	OK	0	0	300	301	300	300	22.9	
-JO46_AGS_GISSERVICES_BACK_COUNTRY_FEA	OK	1	-1	1	1	0	-1	1.8	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO46_AGS_GISSERVICES_BACK_COUNTRY_FEA	FETCH_FAILED	1	-1	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO46_AGS_SERVICES_2020_HSIP_BRIDGE	OK	0	0	89	89	89	89	1.6	
 JO46_AGS_SERVICES5_BCHYDROPOLESREPROJ	OK	0	0	6000	6001	6000	6000	5.5	
 JO45_WP_KEK_COVERAGES	OK	0	0	300	301	300	300	18.2	
@@ -42836,7 +42836,7 @@ JO48_NEWS_Q55608783	OK	0	0	20	20	20	20	1.2
 JO48_NEWS_Q136008696	OK	0	0	10	10	10	10	2.2	
 JO48_NEWS_Q188515	OK	0	0	94	94	94	94	0.7	
 JO48_NEWS_Q17069105	OK	0	0	10	10	10	10	0.8	
-JO48_NEWS_Q12132447	FETCH_FAILED	1	-1	1	1	0	-1	3.0	TLS other; the certificate failed verification for a reason this build ; NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: read the libcurl message on the [http] line above: "no local issuer", "expired", "hostname mismatch" and "self-signed" are four findings with four remedies
+JO48_NEWS_Q12132447	FETCH_FAILED	1	-1	1	1	0	-1	3.0	"TLS other; the certificate failed verification for a reason this build ; NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: read the libcurl message on the [http] line above: ""no local issuer"", ""expired"", ""hostname mismatch"" and ""self-signed"" are four findings with four remedies"
 JO48_NEWS_Q136391095	OK	0	0	10	10	10	10	2.3	
 JO48_NEWS_Q442288	OK	0	0	20	20	20	20	0.8	
 JO48_NEWS_Q221718	OK	0	0	33	33	33	33	0.9	
@@ -49296,10 +49296,10 @@ JO53_AGS_SERVICES6_ADDRESS_SCORES_ALL	OK	0	0	6000	6001	6000	6000	3.7
 JO53_AGS_GISWEB_PROPERTY	OK	0	0	3000	3001	3000	3000	1.9	
 JO49_WP_ZENNANCHO_PAGES	OK	0	0	93	93	93	93	9.6	
 JO53_AGS_SERVICES9_C11203_POLYGONS	OK	0	0	63	63	63	63	0.8	
-JO53_AGS_SERVICES_ROADWAYS_CFEC	OK	0	0	1	1	0	-1	0.8	
+JO53_AGS_SERVICES_ROADWAYS_CFEC	FETCH_FAILED	0	0	1	1	0	-1	0.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO53_AGS_SERVICES9_C11201_POLYGONS	OK	0	0	95	95	95	95	0.9	
 JO53_AGS_SERVICES_TRANSIT_CONTRACTS_A	OK	0	0	70	70	70	70	0.9	
-JO53_AGS_SERVICES_FREIGHT_ROUTES_CFEC	OK	0	0	1	1	0	-1	0.5	
+JO53_AGS_SERVICES_FREIGHT_ROUTES_CFEC	FETCH_FAILED	0	0	1	1	0	-1	0.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO53_AGS_SERVICES3_EVENTPOLYGON2019	OK	0	0	6000	6001	6000	6000	4.2	
 JO53_AGS_SERVICES_101420_PSPS_AREAS	OK	0	0	210	210	210	210	4.9	
 JO53_AGS_SERVICES3_AREAS_WITH_NO_METE	OK	0	0	230	230	230	230	1.2	
@@ -49383,7 +49383,7 @@ JO53_AGS_SERVICES_AP1_STR_WALKWAY_COV	OK	0	0	346	346	346	346	2.5
 JO53_AGS_SERVICES1_2023NSHM	OK	0	0	1020	1020	1020	1020	1.4	
 JO53_AGS_SERVICES1_WATERSHED_O8_WITHI	OK	0	0	6000	6001	6000	6000	9.1	
 JO53_AGS_SERVICES3_FA_CEEC	OK	0	0	4226	4227	4226	4226	8.1	
-JO53_AGS_SERVICES1_COUNTRIES_2020_ADM	OK	0	0	1	1	0	-1	0.7	
+JO53_AGS_SERVICES1_COUNTRIES_2020_ADM	FETCH_FAILED	0	0	1	1	0	-1	0.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO53_AGS_SERVICES_AP1_STR_SUBWAY	OK	0	0	555	555	555	555	2.7	
 JO53_AGS_SERVICES_PHOTO_COVERAGE	OK	0	0	6000	6001	6000	6000	6.0	
 JO53_AGS_SERVICES1_COUNTIES_SUMMARY	OK	0	0	159	159	159	159	1.9	
@@ -53464,172 +53464,172 @@ JO58_AGS_US_NSS_FEMA_NSS_7_B9BE77	OK	0	0	6000	6001	6000	6000	12.3
 JO58_AGS_US_PARTNER_IHS_FACILITIES_0_17EF33	OK	0	0	162	162	162	162	3.6	
 JO58_AGS_US_PARTNER_IHS_FACILITIES_0_7762B3	OK	0	0	162	162	162	162	3.8	
 JO58_AGS_US_WWA_WATCH_WARN_ADV_1_A23DC5	OK	0	0	751	751	751	751	1.2	
-JO58_AGS_US_BUILDINGFOOTPRINTS_1_E1C1A0	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_BUILDINGFOOTPRINTS_1_50DD1A	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_BUILDINGFOOTPRINTS_1_E1C1A0	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_BUILDINGFOOTPRINTS_1_50DD1A	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_FEMA_IA_APPLICANTS_1_0E9A0C	OK	0	0	4432	4433	4432	4432	18.1	
 JO58_AGS_US_NSS_FEMA_NSS_11_C10E05	OK	0	0	6000	6001	6000	6000	10.7	
-JO58_AGS_US_BUILDINGFOOTPRINTS_2_2096D9	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_GAS_STATION_0_6B08B5	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_BUILDINGFOOTPRINTS_2_1CB3F4	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_BUILDINGFOOTPRINTS_2_2096D9	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_GAS_STATION_0_6B08B5	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_BUILDINGFOOTPRINTS_2_1CB3F4	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_9_37E664	OK	0	0	6000	6001	6000	6000	11.6	
-JO58_AGS_US_GAS_STATION_2_FBA035	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_GAS_STATION_2_FBA035	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_10_55329A	OK	0	0	6000	6001	6000	6000	11.7	
-JO58_AGS_US_GAS_STATION_1_D0D250	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_GAS_STATION_1_D0D250	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_6_B3A873	OK	0	0	6000	6001	6000	6000	13.2	
-JO58_AGS_US_GAS_STATION_3_C6328A	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_GAS_STATION_5_6640C8	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_GAS_STATION_3_C6328A	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_GAS_STATION_5_6640C8	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_PARTNER_DOE_CRUDE_OIL_PR_0_859A23	OK	0	0	59	59	59	59	7.9	
-JO58_AGS_US_GAS_STATION_4_1A9577	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_ASSEMBLY_DISTRICTS_0_BDFC89	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_GAS_STATION_4_1A9577	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_ASSEMBLY_DISTRICTS_0_BDFC89	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_5_DA8404	OK	0	0	6000	6001	6000	6000	13.7	
 JO58_AGS_US_NSS_FEMA_NSS_12_0C6EB4	OK	0	0	6000	6001	6000	6000	14.7	
-JO58_AGS_US_NYS_ASSEMBLY_DISTRICTS_0_CDD1B4	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_0_4896BB	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_1_AA82D5	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_ASSEMBLY_DISTRICTS_0_CDD1B4	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_0_4896BB	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_1_AA82D5	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WWA_WATCH_WARN_ADV_1_24A272	OK	0	0	751	751	751	751	3.6	
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_2_71E2BD	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_3_C8B6B7	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_2_71E2BD	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_3_C8B6B7	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_7_0446BC	OK	0	0	6000	6001	6000	6000	14.1	
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_2_AB8926	OK	1	-1	1	1	0	-1	0.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_8_8EF402	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_3_82095B	OK	1	-1	1	1	0	-1	0.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_6_A926DF	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_4_FC9A69	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_1_FA6E32	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_0_7A3304	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_7_63BA14	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_5_019ADC	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_4_56764A	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_7_C15CB1	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_6_9AB162	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CONGRESSIONAL_DISTRI_0_6AC06A	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_8_40092F	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_CIVIL_BOUNDARIES_5_AC6646	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_EXITS_0_B6A4B9	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_2_AB8926	FETCH_FAILED	1	-1	1	1	0	-1	0.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_8_8EF402	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_3_82095B	FETCH_FAILED	1	-1	1	1	0	-1	0.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_6_A926DF	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_4_FC9A69	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_1_FA6E32	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_0_7A3304	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_7_63BA14	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_5_019ADC	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_4_56764A	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_7_C15CB1	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_6_9AB162	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CONGRESSIONAL_DISTRI_0_6AC06A	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_8_40092F	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CIVIL_BOUNDARIES_5_AC6646	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_EXITS_0_B6A4B9	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_1_F3ABAE	OK	0	0	6000	6001	6000	6000	15.8	
-JO58_AGS_US_NYS_CONGRESSIONAL_DISTRI_0_332AA9	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_CONGRESSIONAL_DISTRI_0_332AA9	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_4_61E626	OK	0	0	6000	6001	6000	6000	6.9	
-JO58_AGS_US_NYS_EXITS_1_135478	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_EXITS_0_9226AC	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_1_CB3166	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_EXITS_1_135478	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_EXITS_0_9226AC	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_1_CB3166	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_0_E78365	OK	0	0	6000	6001	6000	6000	7.6	
-JO58_AGS_US_NYS_EXITS_1_E52815	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_4_8574E6	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_8_D2B37D	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_6_7E68F6	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_9_00B098	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_5_D38E10	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_EXITS_1_E52815	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_4_8574E6	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_8_D2B37D	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_6_7E68F6	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_9_00B098	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_5_D38E10	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_3_8A138D	OK	0	0	6000	6001	6000	6000	7.4	
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_10_854F14	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_14_DD0869	OK	1	-1	1	1	0	-1	0.9	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_10_854F14	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_14_DD0869	FETCH_FAILED	1	-1	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_5_C79023	OK	0	0	6000	6001	6000	6000	7.5	
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_11_DA89FA	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_13_33D9EA	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_12_8ADA2A	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_15_52471A	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_1_120E34	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_4_81E054	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_11_DA89FA	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_13_33D9EA	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_12_8ADA2A	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_HOLLOWFI_15_52471A	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_1_120E34	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_4_81E054	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_8_7218A5	OK	0	0	6000	6001	6000	6000	7.7	
-JO58_AGS_US_NYS_MESONET_0_FE7B20	OK	1	-1	1	1	0	-1	0.9	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_MESONET_0_FE7B20	FETCH_FAILED	1	-1	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_9_7221A5	OK	0	0	6000	6001	6000	6000	7.8	
 JO58_AGS_US_WATER_RIV_GAUGES_6_C7CFAE	OK	0	0	6000	6001	6000	6000	8.1	
-JO58_AGS_US_NYS_HYDROGRAPHY_5_A5DD9D	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_1_FE937C	OK	1	-1	1	1	0	-1	0.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_11_C49B91	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_12_108E2E	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_5_A5DD9D	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_1_FE937C	FETCH_FAILED	1	-1	1	1	0	-1	0.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_11_C49B91	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_12_108E2E	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_NSS_FEMA_NSS_12_673298	OK	0	0	6000	6001	6000	6000	15.8	
-JO58_AGS_US_NYS_HYDROGRAPHY_8_64067E	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_10_EDB3FB	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_6_15774E	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_13_FFAE0B	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_9_42E7F2	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_15_AB561F	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_HYDROGRAPHY_14_F06120	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_8_64067E	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_10_EDB3FB	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_6_15774E	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_13_FFAE0B	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_9_42E7F2	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_15_AB561F	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_HYDROGRAPHY_14_F06120	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_15_EE88F6	OK	0	0	6000	6001	6000	6000	7.8	
-JO58_AGS_US_NYS_SCHOOLS_4_69AA50	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_PLACE_POINTS_0_280D5C	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_PLACE_POINTS_0_49A8E6	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_3_EDAE54	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_2_92952B	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_4_69AA50	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_PLACE_POINTS_0_280D5C	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_PLACE_POINTS_0_49A8E6	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_3_EDAE54	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_2_92952B	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_7_743D8C	OK	0	0	6000	6001	6000	6000	9.1	
 JO58_AGS_US_WATER_RIV_GAUGES_14_B26C10	OK	0	0	6000	6001	6000	6000	8.5	
-JO58_AGS_US_NYS_SCHOOLS_5_F8B41A	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_6_4D8952	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_8_FF951E	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_5_F8B41A	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_6_4D8952	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_8_FF951E	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_11_111511	OK	0	0	6000	6001	6000	6000	9.2	
-JO58_AGS_US_NYS_SCHOOLS_7_DA8A17	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_9_8B65A1	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_10_F9C7E3	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_13_FABD7C	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_12_3AEE16	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_7_DA8A17	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_9_8B65A1	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_10_F9C7E3	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_13_FABD7C	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_12_3AEE16	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_13_BDC118	OK	0	0	6000	6001	6000	6000	9.1	
-JO58_AGS_US_NYS_SCHOOLS_15_3B0B82	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_15_3B0B82	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_12_C51CC2	OK	0	0	6000	6001	6000	6000	9.4	
-JO58_AGS_US_NYS_SCHOOLS_11_3C3B5D	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_17_303702	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_16_21BEB1	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_14_749C85	OK	1	-1	1	1	0	-1	1.8	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_7_8AA982	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_18_2CEB18	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_2_ADAA81	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_3_06BBE4	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_1_55D4A7	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_5_6BF41D	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_4_A6B733	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_11_3C3B5D	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_17_303702	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_16_21BEB1	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_14_749C85	FETCH_FAILED	1	-1	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_7_8AA982	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_18_2CEB18	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_2_ADAA81	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_3_06BBE4	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_1_55D4A7	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_5_6BF41D	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_4_A6B733	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_WATER_RIV_GAUGES_10_24BA8C	OK	0	0	6000	6001	6000	6000	9.9	
-JO58_AGS_US_NYS_SCHOOLS_6_BE5F0F	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_12_D4B567	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_14_9082B6	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_16_CED50F	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_17_C54E99	OK	1	-1	1	1	0	-1	0.9	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_8_A9583C	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_9_C1676D	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_10_A773BD	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_14_70CC49	OK	1	-1	1	1	0	-1	0.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_15_669D14	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_11_C1A5AC	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_13_65EAFC	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SENATE_DISTRICTS_0_C5FB45	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_0_DD5058	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SCHOOLS_18_2DD149	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_SENATE_DISTRICTS_0_AEFA51	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_6_9C6E94	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_2_3A3AA7	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_1_B73710	OK	1	-1	1	1	0	-1	1.1	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_5_98C2A7	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_7_A68A6E	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_8_CFA2E1	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_1_B63456	OK	1	-1	1	1	0	-1	1.8	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_4_59FD3E	OK	1	-1	1	1	0	-1	1.8	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_8_64A88F	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_6_0D6876	OK	1	-1	1	1	0	-1	1.2	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_11_4F8BF4	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_12_44F1FE	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_9_96DCFE	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_13_0937E6	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_10_9897FF	OK	1	-1	1	1	0	-1	1.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_0_726194	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_14_B4C06F	OK	1	-1	1	1	0	-1	1.0	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCEL_CENTROID__0_CA410C	OK	1	-1	1	1	0	-1	0.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_7_CC3EED	OK	1	-1	1	1	0	-1	1.3	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_5_180E40	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_ORTHO_15_7E9EBB	OK	1	-1	1	1	0	-1	1.8	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_2_D68221	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_4_3428A2	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_15_4B5A35	OK	1	-1	1	1	0	-1	0.9	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_10_01F6B9	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_9_6415BE	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_13_8D9B0A	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCELS_STATE_OW_0_B85447	OK	1	-1	1	1	0	-1	0.7	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_11_C7EA05	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCELS_STATE_OW_0_A60C5E	OK	1	-1	1	1	0	-1	0.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_STREETS_12_E40549	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_0_B62B67	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_0_5D7B86	OK	1	-1	1	1	0	-1	1.5	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_1_9DB679	OK	1	-1	1	1	0	-1	1.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_1_58389C	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_REGIONAL_ECONOMIC_DEVELO_0_A74BDD	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
-JO58_AGS_US_REGIONAL_ECONOMIC_DEVELO_0_45C09D	OK	1	-1	1	1	0	-1	1.6	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_6_BE5F0F	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_12_D4B567	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_14_9082B6	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_16_CED50F	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_17_C54E99	FETCH_FAILED	1	-1	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_8_A9583C	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_9_C1676D	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_10_A773BD	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_14_70CC49	FETCH_FAILED	1	-1	1	1	0	-1	0.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_15_669D14	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_11_C1A5AC	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_13_65EAFC	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SENATE_DISTRICTS_0_C5FB45	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_0_DD5058	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SCHOOLS_18_2DD149	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_SENATE_DISTRICTS_0_AEFA51	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_6_9C6E94	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_2_3A3AA7	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_1_B73710	FETCH_FAILED	1	-1	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_5_98C2A7	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_7_A68A6E	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_8_CFA2E1	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_1_B63456	FETCH_FAILED	1	-1	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_4_59FD3E	FETCH_FAILED	1	-1	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_8_64A88F	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_6_0D6876	FETCH_FAILED	1	-1	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_11_4F8BF4	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_12_44F1FE	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_9_96DCFE	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_13_0937E6	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_10_9897FF	FETCH_FAILED	1	-1	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_0_726194	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_14_B4C06F	FETCH_FAILED	1	-1	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCEL_CENTROID__0_CA410C	FETCH_FAILED	1	-1	1	1	0	-1	0.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_7_CC3EED	FETCH_FAILED	1	-1	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_5_180E40	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_ORTHO_15_7E9EBB	FETCH_FAILED	1	-1	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_2_D68221	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_4_3428A2	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_15_4B5A35	FETCH_FAILED	1	-1	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_10_01F6B9	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_9_6415BE	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_13_8D9B0A	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCELS_STATE_OW_0_B85447	FETCH_FAILED	1	-1	1	1	0	-1	0.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_11_C7EA05	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCELS_STATE_OW_0_A60C5E	FETCH_FAILED	1	-1	1	1	0	-1	0.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_STREETS_12_E40549	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_0_B62B67	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_0_5D7B86	FETCH_FAILED	1	-1	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_1_9DB679	FETCH_FAILED	1	-1	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_NYS_TAX_PARCELS_PUBLIC_1_58389C	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_REGIONAL_ECONOMIC_DEVELO_0_A74BDD	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO58_AGS_US_REGIONAL_ECONOMIC_DEVELO_0_45C09D	FETCH_FAILED	1	-1	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO58_AGS_US_FEMA_REGHQS_2_D76A86	OK	0	0	10	10	10	10	27.1	
 JO58_AGS_US_FEMA_DECS_ALL_1_8EF61D	OK	0	0	3352	3352	3352	3352	41.7	
 JO58_AGS_US_EGC_SERVICES_MAP_VCGI_HI_3_5435D5	OK	0	0	1	1	1	1	2.5	
@@ -55422,7 +55422,7 @@ JO58_AGS_US_KCGIS_GISAPI_30_A327C4	OK	0	0	2319	2319	2319	2319	2.7
 JO58_AGS_US_DPH_PH_ESR_0_927AC8	OK	0	0	6000	6001	6000	6000	13.1	
 JO58_AGS_US_PARKS_KINGCO_PARKSANDTRA_0_2AF2B0	OK	0	0	72	72	72	72	1.4	
 JO58_AGS_US_PARKS_KINGCO_PARKSANDTRA_2_2A6462	OK	0	0	47	47	47	47	1.4	
-JO58_AGS_US_PARKS_KINGCO_PARKSANDTRA_3_E3A5B5	OK	0	0	1	1	0	-1	1.4	
+JO58_AGS_US_PARKS_KINGCO_PARKSANDTRA_3_E3A5B5	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO58_AGS_US_PARKS_KINGCO_PARKSANDTRA_5_5193F9	OK	0	0	183	183	183	183	1.3	
 JO58_AGS_US_PARKS_KINGCO_PARKSANDTRA_3_92DB0A	OK	0	0	2632	2633	2632	2632	2.9	
 JO58_AGS_US_DPH_PH_ESR_2_34A099	OK	0	0	6000	6001	6000	6000	13.8	
@@ -55434,7 +55434,7 @@ JO58_AGS_US_PLANNING_KINGCO_PLANNING_2_8983A0	OK	0	0	11	11	11	11	1.2
 JO58_AGS_US_PLANNING_KINGCO_PLANNING_1_8BCE23	OK	0	0	13	13	13	13	1.4	
 JO58_AGS_US_PLANNING_KINGCO_PLANNING_28_6AC3C5	OK	0	0	102	102	102	102	1.3	
 JO58_AGS_US_FWSD_FEDERALWAY_SCHOOLDI_2_83EFBE	OK	0	0	3000	3001	3000	3000	10.9	
-JO58_AGS_US_PLANNING_KINGCO_PLANNING_8_5D0E26	OK	0	0	1	1	0	-1	0.6	
+JO58_AGS_US_PLANNING_KINGCO_PLANNING_8_5D0E26	FETCH_FAILED	0	0	1	1	0	-1	0.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO58_AGS_US_PLANNING_KINGCO_PLANNING_7_FE221C	OK	0	0	7	7	7	7	0.8	
 JO58_AGS_US_SMARTCORRIDORS_BEACHCORR_6_CDEBF1	OK	0	0	218	218	218	218	37.4	
 JO58_AGS_US_KCGIS_GISAPI_15_16D3D9	OK	0	0	25	25	25	25	6.1	
@@ -57077,7 +57077,7 @@ JO59_JPGIS_C0020F6546	OK	0	0	5	5	5	5	2.1
 JO59_JPGIS_E9F4FAA5D2	OK	0	0	677	677	677	677	2.8	
 JO59_JPGIS_CB0EA483AC	OK	0	0	13	13	13	13	2.1	
 JO59_JPGIS_B6DE86C2E8	OK	0	0	102	102	102	102	3.2	
-JO59_JPGIS_72806E5A83	OK	0	0	1	1	0	-1	1.8	
+JO59_JPGIS_72806E5A83	FETCH_FAILED	0	0	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_988C4CCC12	OK	0	0	43	43	43	43	1.6	
 JO59_JPGIS_88FCCFADFB	OK	0	0	13	13	13	13	1.6	
 JO59_JPGIS_92DF306131	OK	0	0	67	67	67	67	2.9	
@@ -57146,7 +57146,7 @@ JO59_JPGIS_FB2BDC9261	OK	0	0	1	1	1	1	2.0
 JO59_JPGIS_9D966DD51B	OK	0	0	63	63	63	63	1.8	
 JO59_JPGIS_619D90244A	OK	0	0	6	6	6	6	6.8	
 JO59_JPGIS_B7E50CF283	OK	0	0	3	3	3	3	2.1	
-JO59_JPGIS_FFC173D464	OK	0	0	1	1	0	-1	1.6	
+JO59_JPGIS_FFC173D464	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_5C7588BD08	OK	0	0	3949	3949	3949	3949	11.9	
 JO59_JPGIS_4DF543ACDD	OK	0	0	6000	6001	6000	6000	12.3	
 JO59_JPGIS_E550FE4D5A	OK	0	0	91	91	91	91	2.1	
@@ -57159,7 +57159,7 @@ JO59_JPGIS_EC5358504A	OK	0	0	3	3	3	3	2.1
 JO59_JPGIS_8365F2F826	OK	0	0	2772	2772	2772	2772	6.7	
 JO59_JPGIS_F2A28115B1	OK	0	0	67	67	67	67	2.0	
 JO59_JPGIS_667622F901	OK	0	0	2993	2994	2993	2993	4.2	
-JO59_JPGIS_411CD9830D	OK	0	0	1	1	0	-1	1.9	
+JO59_JPGIS_411CD9830D	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_B59BDE61E7	OK	0	0	2	2	2	2	1.9	
 JO59_JPGIS_EA240981A6	OK	0	0	428	428	428	428	1.8	
 JO59_JPGIS_9B93A34B7C	OK	0	0	5539	5540	5539	5539	7.6	
@@ -57169,19 +57169,19 @@ JO59_JPGIS_25FCACF248	OK	0	0	493	493	493	493	2.2
 JO59_JPGIS_789B1F4F91	OK	0	0	3000	3001	3000	3000	6.1	
 JO59_JPGIS_AB834F436A	OK	0	0	2430	2431	2430	2430	6.4	
 JO59_JPGIS_2E8FBF2EF1	OK	0	0	1278	1278	1278	1278	4.2	
-JO59_JPGIS_219F7A20AA	OK	0	0	1	1	0	-1	1.5	
+JO59_JPGIS_219F7A20AA	FETCH_FAILED	0	0	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_CFDE0D471E	OK	0	0	13	13	13	13	2.1	
-JO59_JPGIS_02D555B4D4	OK	0	0	1	1	0	-1	1.5	
+JO59_JPGIS_02D555B4D4	FETCH_FAILED	0	0	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_E1A45A916B	OK	0	0	236	236	236	236	2.1	
 JO59_JPGIS_5CE7B76C5F	OK	0	0	7	7	7	7	1.9	
-JO59_JPGIS_65639A9671	OK	0	0	1	1	0	-1	1.2	
+JO59_JPGIS_65639A9671	FETCH_FAILED	0	0	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_7E09A1E474	OK	0	0	6000	6001	6000	6000	7.8	
 JO59_JPGIS_DD2C2E8027	OK	0	0	29	29	29	29	2.0	
 JO59_JPGIS_5E10A7F17D	OK	0	0	2233	2234	2233	2233	7.4	
 JO59_JPGIS_4B2413F016	OK	0	0	3000	3001	3000	3000	4.6	
 JO59_JPGIS_EFEF8EAB58	OK	0	0	3000	3001	3000	3000	6.7	
 JO59_JPGIS_E1DBC04216	OK	0	0	14	14	14	14	2.0	
-JO59_JPGIS_19ED67D6BE	OK	0	0	1	1	0	-1	1.9	
+JO59_JPGIS_19ED67D6BE	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_368E9F409C	OK	0	0	456	456	456	456	2.1	
 JO59_JPGIS_06CEBAA052	OK	0	0	4	4	4	4	2.1	
 JO59_JPGIS_F28E5236BB	OK	0	0	3128	3128	3128	3128	13.4	
@@ -57902,7 +57902,7 @@ JO59_JPGIS_D3B0CD1F2C	OK	0	0	1255	1255	1255	1255	4.1
 JO59_JPGIS_0EE9837B22	OK	0	0	179	179	179	179	2.4	
 JO59_JPGIS_3C10E4E280	OK	0	0	2	2	2	2	1.7	
 JO59_JPGIS_223762CFA6	OK	0	0	15	15	15	15	1.7	
-JO59_JPGIS_91430D33DA	OK	0	0	1	1	0	-1	1.6	
+JO59_JPGIS_91430D33DA	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO59_JPGIS_DE93209D96	OK	0	0	15	15	15	15	1.9	
 JO59_JPGIS_5DF771AD9C	OK	0	0	11	11	11	11	2.3	
 JO59_JPGIS_981810B939	OK	0	0	154	154	154	154	2.2	
@@ -59306,7 +59306,7 @@ JO60_EUGIS_77DA9982DA	OK	0	0	1	1	1	1	2.0
 JO60_EUGIS_530B7C5364	OK	0	0	6000	6001	6000	6000	4.3	
 JO60_EUGIS_C936AC97C3	OK	0	0	7	7	7	7	3.7	
 JO60_EUGIS_0BA67491BC	OK	0	0	6000	6001	6000	6000	4.5	
-JO60_EUGIS_C59FAC9E2B	OK	0	0	1	1	0	-1	1.1	
+JO60_EUGIS_C59FAC9E2B	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_EUGIS_F8AE5562AC	OK	0	0	1	1	1	1	1.7	
 JO60_EUGIS_1CBDF1179A	OK	0	0	89	89	89	89	3.9	
 JO60_EUGIS_96AD03DBA7	OK	0	0	1	1	1	1	2.0	
@@ -60533,7 +60533,7 @@ JO60_USGIS_95889CA11A	OK	0	0	8	8	8	8	2.2
 JO60_USGIS_A2F1BB3164	OK	0	0	3000	3001	3000	3000	6.0	
 JO60_USGIS_CEE9F95862	OK	0	0	3177	3177	3177	3177	6.7	
 JO60_USGIS_FAA22CDF67	OK	0	0	2641	2642	2641	2641	4.0	
-JO60_USGIS_077D2043DC	OK	0	0	1	1	0	-1	1.6	
+JO60_USGIS_077D2043DC	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_420FE0D756	OK	0	0	5	5	5	5	1.7	
 JO60_USGIS_975DABF4DC	OK	0	0	6000	6001	6000	6000	7.5	
 JO60_USGIS_95195B9DA0	OK	0	0	63	63	63	63	4.6	
@@ -60617,7 +60617,7 @@ JO60_USGIS_ED2F648DF4	OK	0	0	142	142	142	142	2.0
 JO60_USGIS_C542C267CC	OK	0	0	6000	6001	6000	6000	19.6	
 JO60_USGIS_8B2A493D2B	OK	0	0	63	63	63	63	2.9	
 JO60_USGIS_035D83519D	OK	0	0	308	308	308	308	1.8	
-JO60_USGIS_7E885DB8C1	OK	0	0	1	1	0	-1	1.5	
+JO60_USGIS_7E885DB8C1	FETCH_FAILED	0	0	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_B2A6B985C0	OK	0	0	84	84	84	84	2.4	
 JO60_USGIS_EA4F0D402B	OK	0	0	310	310	310	310	1.7	
 JO60_USGIS_0B2609661F	OK	0	0	1	1	1	1	1.9	
@@ -60691,8 +60691,8 @@ JO60_USGIS_0A7A0BA1F7	OK	0	0	304	304	304	304	1.9
 JO60_USGIS_B78E656FB4	OK	0	0	6000	6001	6000	6000	5.5	
 JO60_USGIS_9C063FAF76	OK	0	0	6000	6001	6000	6000	11.2	
 JO60_USGIS_E370450EC4	OK	0	0	888	888	888	888	2.0	
-JO60_USGIS_3AADAF5EE2	OK	0	0	1	1	0	-1	1.2	
-JO60_USGIS_73F948D832	OK	0	0	1	1	0	-1	1.4	
+JO60_USGIS_3AADAF5EE2	FETCH_FAILED	0	0	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO60_USGIS_73F948D832	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_896793F0BE	OK	0	0	6000	6001	6000	6000	8.7	
 JO60_USGIS_61727B9084	OK	0	0	223	223	223	223	2.0	
 JO60_USGIS_4B61DC2479	OK	0	0	6000	6001	6000	6000	7.3	
@@ -60829,7 +60829,7 @@ JO60_USGIS_294A7AD0F9	OK	0	0	351	351	351	351	2.4
 JO60_USGIS_EA5C06DDF7	OK	0	0	94	94	94	94	2.2	
 JO60_USGIS_BD8368202A	OK	0	0	6000	6001	6000	6000	6.4	
 JO60_USGIS_E8A4A4B9CE	OK	0	0	2	2	2	2	2.0	
-JO60_USGIS_F929A53C60	OK	0	0	1	1	0	-1	1.3	
+JO60_USGIS_F929A53C60	FETCH_FAILED	0	0	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_7FFA6D6A85	OK	0	0	3035	3035	3035	3035	6.9	
 JO60_USGIS_F8C4153610	OK	0	0	23	23	23	23	2.4	
 JO60_USGIS_24961187DA	OK	0	0	1	1	1	1	1.8	
@@ -60916,7 +60916,7 @@ JO60_USGIS_23616B7705	OK	0	0	4	4	4	4	1.7
 JO60_USGIS_A5F4E7946D	OK	0	0	392	392	392	392	3.1	
 JO60_USGIS_7487E4B60C	OK	0	0	6000	6001	6000	6000	5.9	
 JO60_USGIS_974C8C391D	OK	0	0	52	52	52	52	1.6	
-JO60_USGIS_D54378035C	OK	0	0	1	1	0	-1	1.4	
+JO60_USGIS_D54378035C	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_71711BC51C	OK	0	0	3	3	3	3	2.0	
 JO60_USGIS_9275FB2D03	OK	0	0	3000	3001	3000	3000	6.5	
 JO60_USGIS_717C20FF06	OK	0	0	192	192	192	192	3.1	
@@ -61059,7 +61059,7 @@ JO60_USGIS_E6DB6191CC	OK	0	0	724	724	724	724	2.2
 JO60_USGIS_AD6E7F85CA	OK	0	0	148	148	148	148	3.1	
 JO60_USGIS_725CF5DE23	OK	0	0	6000	6001	6000	6000	9.3	
 JO60_USGIS_AD5543473C	OK	0	0	16	16	16	16	2.0	
-JO60_USGIS_407D90DED1	OK	0	0	1	1	0	-1	1.6	
+JO60_USGIS_407D90DED1	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_F0240FA2CC	OK	0	0	576	576	576	576	2.3	
 JO60_USGIS_A7AD3428D0	OK	0	0	6000	6001	6000	6000	12.5	
 JO60_USGIS_7688DDEDF7	OK	0	0	12	12	12	12	1.8	
@@ -61162,7 +61162,7 @@ JO60_USGIS_728D82335D	OK	0	0	4912	4913	4912	4912	5.4
 JO60_USGIS_6DD5D1F31C	OK	0	0	6000	6001	6000	6000	10.6	
 JO60_USGIS_EC0B67F603	OK	0	0	1	1	1	1	1.5	
 JO60_USGIS_9ED16CFF26	OK	0	0	1284	1284	1284	1284	3.4	
-JO60_USGIS_B2169E89FD	OK	0	0	1	1	0	-1	1.2	
+JO60_USGIS_B2169E89FD	FETCH_FAILED	0	0	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_40D45F6081	OK	0	0	48	48	48	48	2.2	
 JO60_USGIS_1BA3CF08E9	OK	0	0	6000	6001	6000	6000	19.6	
 JO60_USGIS_BFDD81FA03	OK	0	0	2054	2055	2054	2054	3.9	
@@ -61464,7 +61464,7 @@ JO60_USGIS_5825B4E34E	OK	0	0	4	4	4	4	2.0
 JO60_USGIS_5D53CF7F39	OK	0	0	4261	4262	4261	4261	8.8	
 JO60_USGIS_3A13677CD6	OK	0	0	6	6	6	6	2.1	
 JO60_USGIS_0E6DDC91A8	OK	0	0	6000	6001	6000	6000	14.9	
-JO60_USGIS_DF1A541FE5	OK	0	0	1	1	0	-1	1.7	
+JO60_USGIS_DF1A541FE5	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_B8C858BE13	OK	0	0	6	6	6	6	2.0	
 JO60_USGIS_F6E44A6D04	OK	0	0	2760	2760	2760	2760	3.1	
 JO60_USGIS_30664FF21A	OK	0	0	1	1	1	1	2.3	
@@ -61590,7 +61590,7 @@ JO60_USGIS_AB495E6D5F	OK	0	0	7	7	7	7	1.6
 JO60_USGIS_996E219CA0	OK	0	0	1	1	1	1	2.0	
 JO60_USGIS_D72C3F2764	OK	0	0	6000	6001	6000	6000	7.9	
 JO60_USGIS_9F62E4296F	OK	0	0	129	129	129	129	9.5	
-JO60_USGIS_639450D06D	OK	0	0	1	1	0	-1	2.0	
+JO60_USGIS_639450D06D	FETCH_FAILED	0	0	1	1	0	-1	2.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_F2E59649AB	OK	0	0	11	11	11	11	1.8	
 JO60_USGIS_FDC445FC3B	OK	0	0	24	24	24	24	2.2	
 JO60_USGIS_B00662801A	OK	0	0	12	12	12	12	2.3	
@@ -61692,7 +61692,7 @@ JO60_USGIS_01A53E330A	OK	0	0	2	2	2	2	3.0
 JO60_USGIS_37E18C317F	OK	0	0	3000	3001	3000	3000	5.1	
 JO60_USGIS_1C2156B720	OK	0	0	943	943	943	943	3.0	
 JO60_USGIS_2581779A5B	OK	0	0	2282	2282	2282	2282	34.3	
-JO60_USGIS_4474B166BB	OK	0	0	1	1	0	-1	1.9	
+JO60_USGIS_4474B166BB	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_C95249072E	OK	0	0	2336	2336	2336	2336	4.8	
 JO60_USGIS_BD12868A15	OK	0	0	5695	5696	5695	5695	16.2	
 JO60_USGIS_7388DB8B6C	OK	0	0	66	66	66	66	2.5	
@@ -61730,7 +61730,7 @@ JO60_USGIS_1CB12F1F43	OK	0	0	5	5	5	5	1.9
 JO60_USGIS_8353652743	OK	0	0	127	127	127	127	1.8	
 JO60_USGIS_FF2E0164A2	OK	0	0	1027	1027	1027	1027	2.5	
 JO60_USGIS_0201B3C198	OK	0	0	8	8	8	8	1.9	
-JO60_USGIS_CF8E249399	OK	0	0	1	1	0	-1	1.3	
+JO60_USGIS_CF8E249399	FETCH_FAILED	0	0	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_3E53AE232F	OK	0	0	26	26	26	26	2.1	
 JO60_USGIS_8E6E678EF4	OK	0	0	29	29	29	29	2.4	
 JO60_USGIS_E98E1825A6	OK	0	0	6000	6001	6000	6000	11.2	
@@ -62323,7 +62323,7 @@ JO60_USGIS_D07E6DED11	OK	0	0	24	24	24	24	1.8
 JO60_USGIS_4D75311322	OK	0	0	6000	6001	6000	6000	7.2	
 JO60_USGIS_B77C739F46	OK	0	0	8	8	8	8	1.7	
 JO60_USGIS_E24E5215CE	OK	0	0	28	28	28	28	2.0	
-JO60_USGIS_203AEEBDDE	OK	0	0	1	1	0	-1	1.7	
+JO60_USGIS_203AEEBDDE	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_95121DFAE3	OK	0	0	23	23	23	23	1.7	
 JO60_USGIS_67314A0FF8	OK	0	0	2518	2518	2518	2518	3.9	
 JO60_USGIS_7BF9768D1C	OK	0	0	1	1	1	1	2.3	
@@ -62332,7 +62332,7 @@ JO60_USGIS_41E301E62F	OK	0	0	907	907	907	907	3.8
 JO60_USGIS_CD5CB2802E	OK	0	0	566	566	566	566	4.5	
 JO60_USGIS_CC28789221	OK	0	0	3	3	3	3	1.8	
 JO60_USGIS_93CC3BC093	OK	0	0	237	237	237	237	2.8	
-JO60_USGIS_967FA3B6CC	OK	0	0	1	1	0	-1	1.6	
+JO60_USGIS_967FA3B6CC	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_4FFD6EADDD	OK	0	0	10	10	10	10	2.7	
 JO60_USGIS_B33BE94994	OK	0	0	37	37	37	37	2.3	
 JO60_USGIS_CC8D9AEAA6	OK	0	0	35	35	35	35	1.5	
@@ -62377,7 +62377,7 @@ JO60_USGIS_84C446265B	OK	0	0	13	13	13	13	1.9
 JO60_USGIS_FCB420212C	OK	0	0	37	37	37	37	3.3	
 JO60_USGIS_7C57B0C1DC	OK	0	0	374	374	374	374	2.6	
 JO60_USGIS_B74DFE2F4B	OK	0	0	6000	6001	6000	6000	13.5	
-JO60_USGIS_ED917ED508	OK	0	0	1	1	0	-1	1.7	
+JO60_USGIS_ED917ED508	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO60_USGIS_1F1893F2B5	OK	0	0	6	6	6	6	2.4	
 JO60_USGIS_0A24827E5A	OK	0	0	97	97	97	97	1.5	
 JO60_USGIS_69BC16B2A4	OK	0	0	2	2	2	2	1.9	
@@ -64254,11 +64254,11 @@ JO61_USGIS_0298978929	OK	0	0	213	213	213	213	2.0
 JO61_USGIS_4F0AB06222	OK	0	0	95	95	95	95	2.1	
 JO61_USGIS_6B9FCC11F0	OK	0	0	6000	6001	6000	6000	5.7	
 JO61_USGIS_D0D154D260	OK	0	0	1151	1151	1151	1151	3.4	
-JO61_USGIS_149044E736	OK	0	0	1	1	0	-1	1.6	
+JO61_USGIS_149044E736	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_C6EA7B4E5D	OK	0	0	28	28	28	28	1.8	
-JO61_USGIS_6127EEE009	OK	0	0	1	1	0	-1	1.4	
+JO61_USGIS_6127EEE009	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_C2D8FC2F16	OK	0	0	60	60	60	60	1.9	
-JO61_USGIS_FB208DABED	OK	0	0	1	1	0	-1	1.7	
+JO61_USGIS_FB208DABED	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_1492BE2DC5	OK	0	0	52	52	52	52	1.8	
 JO61_USGIS_6C90789F33	OK	0	0	1	1	1	1	1.7	
 JO61_USGIS_64E869C9B8	OK	0	0	6	6	6	6	1.8	
@@ -65642,23 +65642,23 @@ JO61_USGIS_7C2328A3EE	OK	0	0	16	16	16	16	1.9
 JO61_USGIS_D7ADB76274	OK	0	0	4814	4815	4814	4814	13.1	
 JO61_USGIS_2D0DB3ED3A	OK	0	0	1	1	1	1	1.9	
 JO61_USGIS_D52B103DE8	OK	0	0	1	1	1	1	2.0	
-JO61_USGIS_54128D47F5	OK	0	0	1	1	0	-1	0.8	
-JO61_USGIS_1CCB200CA5	OK	0	0	1	1	0	-1	1.1	
+JO61_USGIS_54128D47F5	FETCH_FAILED	0	0	1	1	0	-1	0.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO61_USGIS_1CCB200CA5	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_CF040CF35C	OK	0	0	3296	3296	3296	3296	4.7	
 JO61_USGIS_02E1AFDBEE	OK	0	0	5	5	5	5	2.0	
 JO61_USGIS_2C85B5B6A0	OK	0	0	5	5	5	5	2.0	
 JO61_USGIS_FB1019644A	OK	0	0	7	7	7	7	2.2	
-JO61_USGIS_E1B358B71D	OK	0	0	1	1	0	-1	1.6	
+JO61_USGIS_E1B358B71D	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_F74B6A634D	OK	0	0	6	6	6	6	2.3	
 JO61_USGIS_764847BA60	OK	0	0	1	1	1	1	2.4	
 JO61_USGIS_E2A32F4D27	OK	0	0	1	1	1	1	2.5	
-JO61_USGIS_7430D6BD1D	OK	0	0	1	1	0	-1	1.7	
+JO61_USGIS_7430D6BD1D	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_5839AC2812	OK	0	0	31	31	31	31	2.3	
 JO61_USGIS_BCA139E13D	OK	0	0	6000	6001	6000	6000	5.3	
-JO61_USGIS_05C0A404FB	OK	0	0	1	1	0	-1	1.6	
+JO61_USGIS_05C0A404FB	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_A8857E36CD	OK	0	0	53	53	53	53	2.1	
 JO61_USGIS_0DFB437328	OK	0	0	2740	2740	2740	2740	14.9	
-JO61_USGIS_5FAB0A71A3	OK	0	0	1	1	0	-1	1.4	
+JO61_USGIS_5FAB0A71A3	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_E9F96823BC	OK	0	0	45	45	45	45	2.0	
 JO61_USGIS_6FDC47BA4E	OK	0	0	6000	6001	6000	6000	15.0	
 JO61_USGIS_495B7D8E36	OK	0	0	487	487	487	487	2.4	
@@ -65754,7 +65754,7 @@ JO61_USGIS_2CD9049AC9	OK	0	0	96	96	96	96	2.6
 JO61_USGIS_1BC0ACF03E	OK	0	0	35	35	35	35	2.5	
 JO61_USGIS_C1EE5875D9	OK	0	0	78	78	78	78	1.4	
 JO61_USGIS_FE11BCAACE	OK	0	0	213	213	213	213	2.0	
-JO61_USGIS_D1A705A547	OK	0	0	1	1	0	-1	1.6	
+JO61_USGIS_D1A705A547	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_C537F3A259	OK	0	0	403	403	403	403	2.8	
 JO61_USGIS_A4A5964DE2	OK	0	0	40	40	40	40	1.8	
 JO61_USGIS_6ED7968FB8	OK	0	0	607	607	607	607	2.1	
@@ -65766,7 +65766,7 @@ JO61_USGIS_FA512CD45F	OK	0	0	67	67	67	67	2.1
 JO61_USGIS_DBF943B0E8	OK	0	0	1	1	1	1	2.4	
 JO61_USGIS_56DDBD549E	OK	0	0	1	1	1	1	1.9	
 JO61_USGIS_8999ED4D17	OK	0	0	496	496	496	496	2.5	
-JO61_USGIS_46C0913EE4	OK	0	0	1	1	0	-1	2.7	
+JO61_USGIS_46C0913EE4	FETCH_FAILED	0	0	1	1	0	-1	2.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_C6424D05D5	OK	0	0	1	1	1	1	2.2	
 JO61_USGIS_443C84B9D2	OK	0	0	33	33	33	33	4.8	
 JO61_USGIS_BFFA2A1227	OK	0	0	1	1	1	1	1.0	
@@ -66290,7 +66290,7 @@ JO61_USGIS_189354BC26	OK	0	0	6	6	6	6	2.1
 JO61_USGIS_BEE6D67712	OK	0	0	10	10	10	10	1.4	
 JO61_USGIS_B1B35029F6	OK	0	0	5702	5703	5702	5702	10.4	
 JO61_USGIS_7CA3BB3BDC	OK	0	0	8	8	8	8	2.0	
-JO61_USGIS_89E5E61D25	OK	0	0	1	1	0	-1	2.0	
+JO61_USGIS_89E5E61D25	FETCH_FAILED	0	0	1	1	0	-1	2.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_797BB33B2D	OK	0	0	45	45	45	45	2.0	
 JO61_USGIS_B3AFA844FB	OK	0	0	17	17	17	17	2.1	
 JO61_USGIS_FE42327524	OK	0	0	50	50	50	50	2.2	
@@ -66610,7 +66610,7 @@ JO61_USGIS_7732A54C13	OK	0	0	6000	6001	6000	6000	7.6
 JO61_USGIS_8B54656BFC	OK	0	0	65	65	65	65	2.3	
 JO61_USGIS_D7013B71D8	OK	0	0	323	323	323	323	2.6	
 JO61_USGIS_583F72FCE7	OK	0	0	3000	3001	3000	3000	6.3	
-JO61_USGIS_14F16BB13B	OK	0	0	1	1	0	-1	2.0	
+JO61_USGIS_14F16BB13B	FETCH_FAILED	0	0	1	1	0	-1	2.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_6522BA7BB1	OK	0	0	853	853	853	853	2.7	
 JO61_USGIS_958D40621F	OK	0	0	993	993	993	993	3.1	
 JO61_USGIS_D361D7AD25	OK	0	0	58	58	58	58	2.2	
@@ -67477,7 +67477,7 @@ JO61_USGIS_8698DFFC65	OK	0	0	5	5	5	5	2.3
 JO61_USGIS_062405FC1A	OK	0	0	18	18	18	18	1.9	
 JO61_USGIS_F8993B3421	OK	0	0	18	18	18	18	1.9	
 JO61_USGIS_7494899B16	OK	0	0	86	86	86	86	2.6	
-JO61_USGIS_5924A7875B	OK	0	0	1	1	0	-1	2.2	
+JO61_USGIS_5924A7875B	FETCH_FAILED	0	0	1	1	0	-1	2.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO61_USGIS_882CE0C428	OK	0	0	7	7	7	7	2.3	
 JO61_USGIS_73BD1092FD	OK	0	0	2314	2314	2314	2314	3.8	
 JO61_USGIS_4EF770A73E	OK	0	0	23	23	23	23	2.0	
@@ -67829,7 +67829,7 @@ JO62_EUGIS_6A7EBD64DE	OK	0	0	585	585	585	585	1.7
 JO62_EUGIS_FE4B9154F4	OK	0	0	2310	2310	2310	2310	4.1	
 JO62_EUGIS_2204DD680B	OK	0	0	5462	5463	5462	5462	4.7	
 JO62_EUGIS_A87D58C935	OK	0	0	63	63	63	63	2.0	
-JO62_EUGIS_5ACF4AAB37	OK	0	0	1	1	0	-1	1.5	
+JO62_EUGIS_5ACF4AAB37	FETCH_FAILED	0	0	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_71EE6921FE	OK	0	0	169	169	169	169	2.2	
 JO62_EUGIS_D629F593EA	OK	0	0	3	3	3	3	1.5	
 JO62_EUGIS_65D3E94834	OK	0	0	5	5	5	5	1.8	
@@ -68021,7 +68021,7 @@ JO62_EUGIS_91ED15DB95	OK	0	0	10	10	10	10	1.3
 JO62_EUGIS_2575893650	OK	0	0	12	12	12	12	2.0	
 JO62_EUGIS_E1A18685FC	OK	0	0	6000	6001	6000	6000	6.0	
 JO62_EUGIS_97D2AA7BF5	OK	0	0	1	1	1	1	2.3	
-JO62_EUGIS_A00CD0A596	OK	0	0	1	1	0	-1	0.9	
+JO62_EUGIS_A00CD0A596	FETCH_FAILED	0	0	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_1FBD80EC96	OK	0	0	39	39	39	39	1.8	
 JO62_EUGIS_2C1CF03196	OK	0	0	29	29	29	29	1.8	
 JO62_EUGIS_421A23E3CD	OK	0	0	13	13	13	13	1.9	
@@ -68029,17 +68029,17 @@ JO62_EUGIS_3DE154ABF7	OK	0	0	1	1	1	1	1.7
 JO62_EUGIS_EC696FF558	OK	0	0	55	55	55	55	1.4	
 JO62_EUGIS_0CBD1B6D92	OK	0	0	96	96	96	96	1.9	
 JO62_EUGIS_BC3C82F341	OK	0	0	112	112	112	112	2.0	
-JO62_EUGIS_7700D25ED2	OK	0	0	1	1	0	-1	1.7	
-JO62_EUGIS_F3E69A060B	OK	0	0	1	1	0	-1	1.6	
-JO62_EUGIS_1656D7BA78	OK	0	0	1	1	0	-1	1.6	
+JO62_EUGIS_7700D25ED2	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO62_EUGIS_F3E69A060B	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO62_EUGIS_1656D7BA78	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_E06988CA22	OK	0	0	3000	3001	3000	3000	3.6	
 JO62_EUGIS_AC4A8B088A	OK	0	0	1	1	1	1	1.3	
 JO62_EUGIS_D0D9072842	OK	0	0	5659	5660	5659	5659	5.9	
 JO62_EUGIS_5A755A6FA3	OK	0	0	97	97	97	97	2.3	
 JO62_EUGIS_A9B970586C	OK	0	0	42	42	42	42	2.0	
-JO62_EUGIS_1E932348FE	OK	0	0	1	1	0	-1	1.7	
-JO62_EUGIS_A9DC9F3C66	OK	0	0	1	1	0	-1	1.6	
-JO62_EUGIS_DED2D9F9A4	OK	0	0	1	1	0	-1	1.4	
+JO62_EUGIS_1E932348FE	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO62_EUGIS_A9DC9F3C66	FETCH_FAILED	0	0	1	1	0	-1	1.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO62_EUGIS_DED2D9F9A4	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_8D45F3BC3A	OK	0	0	5661	5662	5661	5661	6.1	
 JO62_EUGIS_59A6518CFE	OK	0	0	7	7	7	7	2.2	
 JO62_EUGIS_B8758615D5	OK	0	0	23	23	23	23	1.9	
@@ -68050,7 +68050,7 @@ JO62_EUGIS_669F449E83	OK	0	0	158	158	158	158	2.0
 JO62_EUGIS_0A5E134EA8	OK	0	0	162	162	162	162	2.2	
 JO62_EUGIS_C976E6894C	OK	0	0	1	1	1	1	1.5	
 JO62_EUGIS_9BB9B5451C	OK	0	0	19	19	19	19	2.1	
-JO62_EUGIS_274DB21231	OK	0	0	1	1	0	-1	1.8	
+JO62_EUGIS_274DB21231	FETCH_FAILED	0	0	1	1	0	-1	1.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_263BEC7D53	OK	0	0	4941	4942	4941	4941	6.6	
 JO62_EUGIS_0C340E46F9	OK	0	0	33	33	33	33	2.4	
 JO62_EUGIS_A82A870DCD	OK	0	0	200	200	200	200	2.6	
@@ -68972,11 +68972,11 @@ JO62_EUGIS_0C4FFF2875	OK	0	0	14	14	14	14	2.0
 JO62_EUGIS_C004794564	OK	0	0	14	14	14	14	1.6	
 JO62_EUGIS_4E3569CEDC	OK	0	0	12	12	12	12	3.5	
 JO62_EUGIS_48E0F2B10D	OK	0	0	25	25	25	25	1.6	
-JO62_EUGIS_7B1A5B182C	OK	0	0	1	1	0	-1	1.9	
+JO62_EUGIS_7B1A5B182C	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_9013D23E23	OK	0	0	1	1	1	1	2.1	
 JO62_EUGIS_B6A9049F3E	OK	0	0	1	1	1	1	2.3	
 JO62_EUGIS_02DF864B23	OK	0	0	11	11	11	11	2.1	
-JO62_EUGIS_EB061D4F75	OK	0	0	1	1	0	-1	1.7	
+JO62_EUGIS_EB061D4F75	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_7C2512BB72	OK	0	0	164	164	164	164	2.2	
 JO62_EUGIS_5D77289B58	OK	0	0	6	6	6	6	1.4	
 JO62_EUGIS_CB10A8E8DD	OK	0	0	12	12	12	12	2.2	
@@ -69486,7 +69486,7 @@ JO62_EUGIS_D1101A1BC6	OK	0	0	68	68	68	68	0.9
 JO62_EUGIS_80168441E3	OK	0	0	1111	1111	1111	1111	1.1	
 JO62_EUGIS_EAF5C6A8C4	OK	0	0	102	102	102	102	59.8	
 JO62_EUGIS_31B2F1C8D8	OK	0	0	24	24	24	24	1.1	
-JO62_EUGIS_5A14ECF1EE	OK	0	0	1	1	0	-1	1.0	
+JO62_EUGIS_5A14ECF1EE	FETCH_FAILED	0	0	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_FB6A3221F7	OK	0	0	54	54	54	54	0.9	
 JO62_EUGIS_B8F21F6F3A	OK	0	0	14	14	14	14	0.9	
 JO62_EUGIS_629CB0FCD6	OK	0	0	5	5	5	5	1.0	
@@ -70398,13 +70398,13 @@ JO62_EUGIS_F8596B5A83	OK	0	0	6	6	6	6	2.2
 JO62_EUGIS_9E7799B118	OK	0	0	8	8	8	8	1.9	
 JO62_EUGIS_F17EECB2D1	OK	0	0	3	3	3	3	2.2	
 JO62_EUGIS_1E0BA70609	OK	0	0	153	153	153	153	2.6	
-JO62_EUGIS_3393C6EBBC	OK	0	0	1	1	0	-1	1.4	
+JO62_EUGIS_3393C6EBBC	FETCH_FAILED	0	0	1	1	0	-1	1.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_714EFE23C4	OK	0	0	20	20	20	20	1.7	
 JO62_EUGIS_D7FFE26C60	OK	0	0	3	3	3	3	2.2	
 JO62_EUGIS_8F0E8F201B	OK	0	0	4	4	4	4	1.5	
 JO62_EUGIS_28EC5A7E96	OK	0	0	6000	6001	6000	6000	7.6	
 JO62_EUGIS_AFFC651D6D	OK	0	0	48	48	48	48	3.4	
-JO62_EUGIS_20C29D57BD	OK	0	0	1	1	0	-1	2.1	
+JO62_EUGIS_20C29D57BD	FETCH_FAILED	0	0	1	1	0	-1	2.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_AEA5ABDE37	OK	0	0	20	20	20	20	1.0	
 JO62_EUGIS_7BFD9F4597	OK	0	0	37	37	37	37	2.6	
 JO62_EUGIS_0E26104F7E	OK	0	0	19	19	19	19	2.9	
@@ -70567,7 +70567,7 @@ JO62_EUGIS_715E4A6F2A	OK	0	0	5	5	5	5	4.8
 JO62_EUGIS_D8C0076C66	OK	0	0	108	108	108	108	5.1	
 JO62_EUGIS_5D4C231344	OK	0	0	1795	1795	1795	1795	3.2	
 JO62_EUGIS_EB695E6829	OK	0	0	108	108	108	108	10.7	
-JO62_EUGIS_A525B95F25	OK	0	0	1	1	0	-1	1.9	
+JO62_EUGIS_A525B95F25	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_8C703A7663	OK	0	0	1789	1789	1789	1789	3.2	
 JO62_EUGIS_10941461E3	OK	0	0	6000	6001	6000	6000	8.4	
 JO62_EUGIS_DDD9BF9FD9	OK	0	0	54	54	54	54	2.1	
@@ -70987,13 +70987,13 @@ JO62_EUGIS_D1FF18AB4B	OK	0	0	8	8	8	8	1.8
 JO62_EUGIS_A873A526A6	OK	0	0	7	7	7	7	2.1	
 JO62_EUGIS_DD17DFFB34	OK	0	0	505	505	505	505	3.0	
 JO62_EUGIS_984D55F9F0	OK	0	0	174	174	174	174	2.2	
-JO62_EUGIS_A9E6DDCC9B	OK	0	0	1	1	0	-1	1.9	
+JO62_EUGIS_A9E6DDCC9B	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_8EA41472A3	OK	0	0	103	103	103	103	2.6	
 JO62_EUGIS_4A696366C3	OK	0	0	1	1	1	1	2.0	
 JO62_EUGIS_7C78549306	OK	0	0	6000	6001	6000	6000	8.0	
 JO62_EUGIS_1A55B7D50C	OK	0	0	8	8	8	8	1.9	
 JO62_EUGIS_FC69E49BF4	OK	0	0	82	82	82	82	2.3	
-JO62_EUGIS_3B54052D79	OK	0	0	1	1	0	-1	1.7	
+JO62_EUGIS_3B54052D79	FETCH_FAILED	0	0	1	1	0	-1	1.7	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_7C92704FC7	OK	0	0	52	52	52	52	2.3	
 JO62_EUGIS_0364D577DA	OK	0	0	174	174	174	174	2.7	
 JO62_EUGIS_55BB15F58F	OK	0	0	144	144	144	144	2.3	
@@ -72053,7 +72053,7 @@ JO62_EUGIS_2212F937E0	OK	0	0	126	126	126	126	2.0
 JO62_EUGIS_D9506F062C	OK	0	0	460	460	460	460	2.5	
 JO62_EUGIS_7E1A4DF949	OK	0	0	88	88	88	88	1.9	
 JO62_EUGIS_CDB68BF6ED	OK	0	0	166	166	166	166	2.2	
-JO62_EUGIS_049EFF46F6	OK	0	0	1	1	0	-1	1.9	
+JO62_EUGIS_049EFF46F6	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_A7FA3078A4	OK	0	0	196	196	196	196	2.2	
 JO62_EUGIS_3660EFBA4D	OK	0	0	46	46	46	46	1.6	
 JO62_EUGIS_8D47B172C0	OK	0	0	124	124	124	124	2.8	
@@ -72072,7 +72072,7 @@ JO62_EUGIS_4CF4D86DF6	OK	0	0	1811	1811	1811	1811	4.7
 JO62_EUGIS_7C903B48FD	OK	0	0	11	11	11	11	1.7	
 JO62_EUGIS_1F640BAFB8	OK	0	0	106	106	106	106	1.9	
 JO62_EUGIS_35B4DF14D9	OK	0	0	434	434	434	434	2.0	
-JO62_EUGIS_817372C690	OK	0	0	1	1	0	-1	1.9	
+JO62_EUGIS_817372C690	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_5221B126F6	OK	0	0	737	737	737	737	2.9	
 JO62_EUGIS_9A04098CED	OK	0	0	11	11	11	11	1.5	
 JO62_EUGIS_53AFCD284A	OK	0	0	392	392	392	392	2.1	
@@ -72084,13 +72084,13 @@ JO62_EUGIS_DFBC340C5E	OK	0	0	3386	3386	3386	3386	5.0
 JO62_EUGIS_1AF48444B6	OK	0	0	1	1	1	1	2.0	
 JO62_EUGIS_A87A77494A	OK	0	0	943	943	943	943	4.0	
 JO62_EUGIS_0CBAA484E4	OK	0	0	43	43	43	43	2.3	
-JO62_EUGIS_13CEE27489	OK	0	0	1	1	0	-1	2.0	
+JO62_EUGIS_13CEE27489	FETCH_FAILED	0	0	1	1	0	-1	2.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_06A2ECECD1	OK	0	0	65	65	65	65	2.3	
 JO62_EUGIS_C7B3968778	OK	0	0	1	1	1	1	2.2	
 JO62_EUGIS_C893D437E8	OK	0	0	108	108	108	108	2.3	
 JO62_EUGIS_9794A39325	OK	0	0	4	4	4	4	2.1	
 JO62_EUGIS_DB6BCE8F93	OK	0	0	73	73	73	73	2.0	
-JO62_EUGIS_C0EBEA9CDD	OK	0	0	1	1	0	-1	1.9	
+JO62_EUGIS_C0EBEA9CDD	FETCH_FAILED	0	0	1	1	0	-1	1.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO62_EUGIS_67E20EE131	OK	0	0	65	65	65	65	2.1	
 JO62_EUGIS_7F00C0FA71	OK	0	0	24	24	24	24	1.7	
 JO62_EUGIS_5F4141B94C	OK	0	0	472	472	472	472	1.7	
@@ -77089,23 +77089,23 @@ JO64_DEGIS_CAA9475728	OK	0	0	513	513	513	513	1.2
 JO64_DEGIS_E5D3FD2EDD	OK	0	0	3000	3001	3000	3000	1.9	
 JO64_DEGIS_ED72F104A1	OK	0	0	3000	3001	3000	3000	2.3	
 JO64_DEGIS_186F80B360	OK	0	0	3000	3001	3000	3000	2.1	
-JO64_DEGIS_ECA3070C97	OK	0	0	1	1	0	-1	1.1	
+JO64_DEGIS_ECA3070C97	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_0E12424D4B	OK	0	0	3000	3001	3000	3000	2.5	
 JO64_DEGIS_F99BEBB47C	OK	0	0	3000	3001	3000	3000	2.1	
 JO64_DEGIS_ACB89FF5F6	OK	0	0	3000	3001	3000	3000	2.1	
 JO64_DEGIS_B1C8B43B66	OK	0	0	3000	3001	3000	3000	2.3	
-JO64_DEGIS_5958A21C48	OK	0	0	1	1	0	-1	1.1	
-JO64_DEGIS_1C63FA1E60	OK	0	0	1	1	0	-1	1.1	
-JO64_DEGIS_97D8828494	OK	0	0	1	1	0	-1	1.1	
-JO64_DEGIS_7913DA2D26	OK	0	0	1	1	0	-1	1.1	
+JO64_DEGIS_5958A21C48	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_1C63FA1E60	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_97D8828494	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_7913DA2D26	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_D6A1141CBE	OK	0	0	1152	1152	1152	1152	1.8	
-JO64_DEGIS_7A94AE4293	OK	0	0	1	1	0	-1	1.1	
-JO64_DEGIS_555350E803	OK	0	0	1	1	0	-1	1.2	
-JO64_DEGIS_01D0E677FC	OK	0	0	1	1	0	-1	1.0	
+JO64_DEGIS_7A94AE4293	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_555350E803	FETCH_FAILED	0	0	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_01D0E677FC	FETCH_FAILED	0	0	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_EEB3A8F70E	OK	0	0	1	1	1	1	1.2	
 JO64_DEGIS_FECCC0F684	OK	0	0	1	1	1	1	1.2	
-JO64_DEGIS_05BE1FD06C	OK	0	0	1	1	0	-1	1.5	
-JO64_DEGIS_A003F9D8BC	OK	0	0	1	1	0	-1	0.9	
+JO64_DEGIS_05BE1FD06C	FETCH_FAILED	0	0	1	1	0	-1	1.5	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_A003F9D8BC	FETCH_FAILED	0	0	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_74C0E6CC5B	OK	0	0	76	76	76	76	6.6	
 JO64_DEGIS_89A8874139	OK	0	0	4000	4001	4000	4000	2.8	
 JO64_DEGIS_ECF2A9384B	OK	0	0	556	556	556	556	1.3	
@@ -77220,29 +77220,29 @@ JO64_DEGIS_63270103F8	OK	0	0	53	53	53	53	1.2
 JO64_DEGIS_4395CDDB86	FETCH_FAILED	1	-1	1	1	0	-1	80.4	NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: re-run; if the status persists the endpoint has moved or retired
 JO64_DEGIS_CBC02DB4D9	OK	0	0	714	714	714	714	1.8	
 JO64_DEGIS_741664A77B	OK	0	0	282	282	282	282	1.5	
-JO64_DEGIS_D6EE34CC0A	OK	0	0	1	1	0	-1	0.8	
-JO64_DEGIS_3CF05F904F	OK	0	0	1	1	0	-1	0.9	
+JO64_DEGIS_D6EE34CC0A	FETCH_FAILED	0	0	1	1	0	-1	0.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_3CF05F904F	FETCH_FAILED	0	0	1	1	0	-1	0.9	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_75FC12F0A7	OK	0	0	1829	1829	1829	1829	1.5	
 JO64_DEGIS_BFB0AEF439	OK	0	0	6000	6001	6000	6000	14.3	
 JO64_DEGIS_1CBB20D183	OK	0	0	282	282	282	282	1.5	
-JO64_DEGIS_BD113A6FD7	OK	0	0	1	1	0	-1	1.0	
-JO64_DEGIS_5158F80925	OK	0	0	1	1	0	-1	1.1	
+JO64_DEGIS_BD113A6FD7	FETCH_FAILED	0	0	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_5158F80925	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_CE5E8F519E	OK	0	0	6000	6001	6000	6000	15.0	
 JO64_DEGIS_7EF6A48196	OK	0	0	6000	6001	6000	6000	2.2	
 JO64_DEGIS_89D0AB6F4D	OK	0	0	6000	6001	6000	6000	3.0	
-JO64_DEGIS_4B7F9118FA	OK	0	0	1	1	0	-1	1.3	
+JO64_DEGIS_4B7F9118FA	FETCH_FAILED	0	0	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_3EBC286216	OK	0	0	3000	3001	3000	3000	3.2	
-JO64_DEGIS_75E728059E	OK	0	0	1	1	0	-1	1.0	
-JO64_DEGIS_A77CC28014	OK	0	0	1	1	0	-1	1.1	
+JO64_DEGIS_75E728059E	FETCH_FAILED	0	0	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_A77CC28014	FETCH_FAILED	0	0	1	1	0	-1	1.1	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_E51AF5EC17	OK	0	0	6000	6001	6000	6000	2.9	
 JO64_DEGIS_4AD28D283F	OK	0	0	6000	6001	6000	6000	3.4	
-JO64_DEGIS_D74A6494FA	OK	0	0	1	1	0	-1	1.3	
-JO64_DEGIS_76DC70964A	OK	0	0	1	1	0	-1	1.2	
+JO64_DEGIS_D74A6494FA	FETCH_FAILED	0	0	1	1	0	-1	1.3	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_76DC70964A	FETCH_FAILED	0	0	1	1	0	-1	1.2	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_6E333E709A	OK	0	0	6000	6001	6000	6000	3.5	
 JO64_DEGIS_B7D7AE4FDF	OK	0	0	6000	6001	6000	6000	2.8	
 JO64_DEGIS_C4FE0D90C9	OK	0	0	6000	6001	6000	6000	3.4	
-JO64_DEGIS_AE7746EA01	OK	0	0	1	1	0	-1	1.0	
-JO64_DEGIS_1FF68E3234	OK	0	0	1	1	0	-1	1.0	
+JO64_DEGIS_AE7746EA01	FETCH_FAILED	0	0	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
+JO64_DEGIS_1FF68E3234	FETCH_FAILED	0	0	1	1	0	-1	1.0	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_E423CC4331	FETCH_FAILED	1	-1	1	1	0	-1	80.4	NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: re-run; if the status persists the endpoint has moved or retired
 JO64_DEGIS_620E2D64B8	FETCH_FAILED	1	-1	1	1	0	-1	80.4	NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: re-run; if the status persists the endpoint has moved or retired
 JO64_DEGIS_FF7C5477AC	FETCH_FAILED	1	-1	1	1	0	-1	23.2	NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: re-run; if the status persists the endpoint has moved or retired
@@ -77253,7 +77253,7 @@ JO64_DEGIS_143ACF6785	FETCH_FAILED	1	-1	1	1	0	-1	80.4	NO CERTIFICATE WAS JUDGED 
 JO64_DEGIS_6C447710F5	FETCH_FAILED	1	-1	1	1	0	-1	80.4	NO CERTIFICATE WAS JUDGED and no status was measured, which is also what this container's own egress looks like — check $HTTPS_PROXY/__agentproxy/status and re-read from another network before treating this as the source's (CLAUDE.md: a peer reset here can be ours) | remedy: re-run; if the status persists the endpoint has moved or retired
 JO64_DEGIS_84F76C93D9	OK	0	0	3000	3001	3000	3000	4.7	
 JO64_DEGIS_4C26DB534A	OK	0	0	31	31	31	31	1.3	
-JO64_DEGIS_A17BFAC9E4	OK	0	0	1	1	0	-1	3.6	
+JO64_DEGIS_A17BFAC9E4	FETCH_FAILED	0	0	1	1	0	-1	3.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO64_DEGIS_09384DFC47	OK	0	0	396	396	396	396	1.8	
 JO64_DEGIS_C1E5596283	OK	0	0	31	31	31	31	1.4	
 JO64_DEGIS_A6FE943AE3	OK	0	0	396	396	396	396	1.6	
@@ -97404,7 +97404,7 @@ JO68_JPDIS_53F9F73F40	OK	0	0	64	64	64	64	1.0
 JO68_JPDIS_E2643DB54A	OK	0	0	357	357	357	357	1.0	
 JO68_JPDIS_262DA26336	OK	0	0	1	1	1	1	0.8	
 JO68_JPDIS_95026B7F45	OK	0	0	1	1	1	1	1.2	
-JO68_JPDIS_BDE18769E1	OK	0	0	1	1	0	-1	0.6	
+JO68_JPDIS_BDE18769E1	FETCH_FAILED	0	0	1	1	0	-1	0.6	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO68_JPDIS_88362266B8	OK	0	0	18	18	18	18	0.9	
 JO68_JPDIS_54DCB66330	OK	0	0	1	1	1	1	1.4	
 JO68_JPDIS_BF2DBAE8EC	OK	0	0	3	3	3	3	1.1	
@@ -97711,7 +97711,7 @@ JO68_JPDIS_A4E99F1821	OK	0	0	20	20	20	20	0.8
 JO68_JPDIS_3E833BF4DB	OK	0	0	1256	1256	1256	1256	1.4	
 JO68_JPDIS_19AC64C9FD	OK	0	0	1741	1741	1741	1741	24.0	
 JO68_JPDIS_975322FB8E	OK	0	0	237	237	237	237	1.1	
-JO68_JPDIS_E82FCE1349	OK	1	-1	1	1	0	-1	0.4	RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
+JO68_JPDIS_E82FCE1349	FETCH_FAILED	1	-1	1	1	0	-1	0.4	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: RC_NEGATIVE: the collector returned rc=-1 after emitting 1 record(s) -- a partial run (a later page or upstream failed) or a sloppy return code; read the run's stderr
 JO68_JPDIS_6886B74386	OK	0	0	3000	3001	3000	3000	1.3	
 JO68_JPDIS_787B59B598	OK	0	0	1	1	1	1	1.3	
 JO68_JPDIS_F4DC77414B	OK	0	0	1	1	1	1	0.6	
@@ -98049,7 +98049,7 @@ JO68_JPDIS_8275A0B368	OK	0	0	1853	1853	1853	1853	38.4
 JO68_JPDIS_D85B4727A5	OK	0	0	1798	1798	1798	1798	39.7	
 JO68_JPDIS_AC73B677F3	OK	0	0	1798	1798	1798	1798	39.4	
 JO68_JPDIS_D8F95169D3	OK	0	0	1798	1798	1798	1798	45.7	
-JO68_JPDIS_89A0DF5CF5	OK	0	0	1	1	0	-1	0.8	
+JO68_JPDIS_89A0DF5CF5	FETCH_FAILED	0	0	1	1	0	-1	0.8	re-labelled 2026-12-02: the run stored no record, only its fetch-failure disclosure (the tool read this as OK); was: 
 JO68_JPDIS_2672096448	OK	0	0	2	2	2	2	1.2	
 JO68_JPDIS_0EECDFD08B	OK	0	0	3000	3001	3000	3000	4.0	
 JO68_JPDIS_E4A3EF1BC1	OK	0	0	5	5	5	5	1.3	

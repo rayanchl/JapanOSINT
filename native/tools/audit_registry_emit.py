@@ -671,6 +671,19 @@ def verdict_for(sid, blob, rc, rows, secs, timed_out, notices=0, gated=None,
                 "not parse; the engine stored a collector-fetch-failure "
                 "notice that carried no cause fields (rule 1)")
 
+    # The same finding read from the DATABASE instead of stderr: the run left
+    # no record and at least one collector-fetch-failure row. The rule above
+    # needs a stderr line it recognises, and a disclosure whose line it does
+    # not know (143 rows of the 2026-12-01 sweep, e.g. an HTTP-200 error
+    # document) fell through to OK with db_rows=0 -- a failed fetch in the
+    # healthy column.
+    if rows == 0 and ff_rows > 0:
+        return (sid, "FETCH_FAILED", rc, sched_rc, emitted, stored, rows,
+                available, secs,
+                failcause or
+                "the run stored no record and %d collector-fetch-failure "
+                "disclosure(s) (rule 1)" % ff_rows)
+
     # `rows` excludes collector-fetch-failure (see _NOTICE_SQL); the run
     # line's stored-minus-notices does not, because the engine does not call it
     # a notice. Same set on both sides, or a row that stored records AND a
@@ -878,6 +891,8 @@ def self_test():
         ("real collision, no notice",    0, 2000, 1500, 0, 1500, 0, 0,
          "COLLISION", "500 of 2000"),
         # the one kind that IS in records= and not in db rows: added back
+        ("only a fetch-failure row",     -1, 1,   1,    0, 0,    1, 0,
+         "FETCH_FAILED", "collector-fetch-failure"),
         ("records + fetch-failure row",  0, 501,  501,  0, 500,  1, 0,   # NEW
          "OK", None),
         ("collapse beside a ff row",     0, 501,  500,  0, 499,  1, 0,   # NEW

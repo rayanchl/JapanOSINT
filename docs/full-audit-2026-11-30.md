@@ -113,3 +113,53 @@ Build at 0 warnings. `hptest`, `pagewalktest`, `rsstest`, `lint-sources`,
 full unit suite passes on the tree with every change above. `launch.sh up`
 starts the server and scheduler (health 200, 370 runs in about 100 s at 40
 workers, no refused write).
+
+## Registry sweep (2026-12-01 to 2026-12-02)
+
+Every scheduled source run once through the real binary against a fresh
+database: `docs/registry-health-sweep-2026-12-01.tsv`, 107,934 rows (107,915
+sources plus the 19 maintenance pods, which are not run). Each run was capped
+at 3 pages (`JO_PAGE_MAX=3`), 90 s and 200 MB, 40 at a time, so this measures
+"does it fetch and store real records", not completeness. One reading per row.
+
+| Verdict | Rows | Meaning |
+| --- | --- | --- |
+| OK | 98,855 | fetched and stored records (44.3 million in total) |
+| FETCH_FAILED | 6,605 | refused or unreadable, and disclosed |
+| EMITS_NOTHING | 1,104 | fetched a body and stored no record |
+| SLOW | 558 | hit the 90 s limit; unmeasured, not failed |
+| COLLISION | 477 | some records collapsed onto one uid |
+| GATED | 206 | needs an API key and says so |
+| SIZE_CAPPED / WINDOW_EMPTY | 106 | stopped by the sweep's own caps |
+| NO_RUN_LINE | 3 | two known 90 MB rows over the size cap; one abort that does not reproduce alone |
+| SINK_MISMATCH | 1 | `luchtmeetnet-nl`, one row apart; not investigated |
+
+What the failures are:
+
+* **2,137 "TLS handshake" failures are this container's egress, not the
+  sources.** 12 sampled hosts all present a valid certificate when contacted
+  directly (`openssl s_client`), fail or flap through the proxy, and appear in
+  the proxy's own relay-failure list. A re-read at 8 jobs gave the same answer
+  (83 of 90 still failing), so it is not the sweep's concurrency. These rows
+  are unmeasured from here.
+* **745 of the 1,104 EMITS_NOTHING rows are one outage.** Nine US CKAN portals
+  hosted by OpenGov (`data.chhs.ca.gov`, `data.boston.gov`, `data.ok.gov` and
+  six more) redirect every API call to `opengovstatus.com`, which reports
+  "Major System Outage" and answers a JSON client with JSON of its own shape.
+  The engine read that as a changed envelope and told the reader to re-point
+  the path. It now records which host answered: the notice names the redirect
+  and says to wait (`hptest` 66/66b; confirmed on a real row).
+* HTTP 403 (1,025), 503 (1,004, mostly the JAIRO repositories still in
+  maintenance), 404 (416), 429 (167), 401 (118) and 569 unreadable or
+  error-document bodies served as 200 make up most of the rest.
+* **The tool mislabelled 237 failed fetches as OK**: a run that stored only
+  its fetch-failure disclosure passed when its stderr line was one the tool
+  did not recognise. The verdict now reads the database for it, with a
+  fixture, and those 237 rows are re-labelled in the file (their notes say
+  so).
+* 477 collisions lose 46,000 records between them, 25,000 of that the known
+  `gr-diavgeia-positions` repeat. The batch 64 `DEGIS` rows (3,000 emitted,
+  1,400 to 2,600 stored) are the largest group not yet explained.
+
+Not done on these results: the 359 other EMITS_NOTHING rows, the `DEGIS`
+collisions and the 558 SLOW rows have not been read individually.
