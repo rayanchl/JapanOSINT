@@ -426,6 +426,7 @@ env-doc-check:
 lint-sources:
 	python3 tools/lint_sources.py
 	python3 tools/lint_env_readers.py
+	python3 tools/lint_clock.py
 
 # Re-record the baseline after a batch of fixes lands.
 lint-baseline:
@@ -461,7 +462,7 @@ collectors-def-check: $(BIN)
 # the engine against fixtures the previous model got wrong (see each tool's
 # self_test). measure_thresholds and cleanup_stale_uids run from
 # tests/unit/run.sh already; the rest had a self-test nothing ran, or none.
-TOOLS_SELFTEST := ctable jo_http hpjson gen_hp_batch audit_idkeys \
+TOOLS_SELFTEST := lint_clock ctable jo_http hpjson gen_hp_batch audit_idkeys \
                   diagnose_emit_keys audit_page_two audit_batch_reachable \
                   probe_hp_batch measure_thresholds threshold_label
 # Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit

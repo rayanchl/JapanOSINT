@@ -20,6 +20,7 @@
 #include <string.h>
 #include <time.h>
 #include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 /* ── small shared helpers (same idioms as core/alertsapi.c) ─────────────── */
 
@@ -632,10 +633,7 @@ int translate_run_ex(db_handle *db, llm_client *llm, int limit,
       cJSON_AddStringToObject(nl, "reason", why);
     }
     char at[32];
-    time_t t = time(NULL);
-    struct tm tm;
-    gmtime_r(&t, &tm);
-    strftime(at, sizeof at, "%Y-%m-%dT%H:%M:%SZ", &tm);
+    jo_iso_now_s(at, sizeof at);
     cJSON_AddStringToObject(nl, "at", at);
     char *js = cJSON_PrintUnformatted(nl);
     cJSON_Delete(nl);

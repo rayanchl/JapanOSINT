@@ -9,6 +9,7 @@
 #include <string.h>
 #include <time.h>
 #include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 /* Pessimistic on purpose — see llm_ctx_chars() in llm.h. Ids, JSON and
  * Japanese all tokenize worse than the ~4 bytes/token English average, and
@@ -177,11 +178,7 @@ static void add_sampler_defaults(cJSON *b) {
 #define LLM_CTX_SLOTS 8
 typedef struct { char url[256]; int ctx; long asked; int used; } ctx_slot;
 
-static long mono_sec(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (long)ts.tv_sec;
-}
+static long mono_sec(void) { return (long)(jo_mono_ms() / 1000); }
 
 size_t llm_ctx_chars(llm_client *c, int reserve_tokens) {
   static ctx_slot slots[LLM_CTX_SLOTS];

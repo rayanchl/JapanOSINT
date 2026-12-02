@@ -28,6 +28,7 @@ int sqlite3_vec_init(sqlite3 *db, char **pzErrMsg, const sqlite3_api_routines *p
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include "../lib/joclock.h"
 
 /* JO_REPO_ROOT is -D'd by the Makefile to the JapanOSINT repo root so the
  * binary finds the DB + schema without args; JO_DB / JO_SCHEMA env override. */
@@ -408,10 +409,7 @@ static void vec_register(void) {
 static pthread_mutex_t g_wgate = PTHREAD_MUTEX_INITIALIZER;
 static __thread int t_wgate_held;
 static __thread long long t_busy_t0;
-static long long db_gate_now(void) {
-  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
-  return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
-}
+static long long db_gate_now(void) { return jo_mono_ms(); }
 static _Atomic int g_wgate_waiters;
 void db_writer_enter(void) {
   atomic_fetch_add(&g_wgate_waiters, 1);
@@ -451,10 +449,7 @@ long db_busy_ms_get(sqlite3 *h) {
 }
 
 typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; long nstmt; } db_trace_ctx;
-static long long db_trace_now(void) {
-  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
-  return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
-}
+static long long db_trace_now(void) { return jo_mono_ms(); }
 static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
   (void)mask;
   db_trace_ctx *c = (db_trace_ctx *)ctx;

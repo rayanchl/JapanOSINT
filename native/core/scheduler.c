@@ -1985,7 +1985,7 @@ int sched_walk_index(int k, int n, int stride) {
   return n > 0 ? (int)(((long long)k * stride) % n) : 0;
 }
 
-static long long sched_steady_sec(void) {
+static long long sched_steady_sec(void) { /* clock-ok: CLOCK_BOOTTIME, which joclock.h does not offer */
   struct timespec ts;
 #ifdef CLOCK_BOOTTIME
   if (clock_gettime(CLOCK_BOOTTIME, &ts) == 0) return (long long)ts.tv_sec;

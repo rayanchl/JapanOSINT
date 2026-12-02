@@ -21,6 +21,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 #define VOCAB_TTL_SEC   300
 #define VOCAB_SLOTS     8
@@ -166,9 +167,7 @@ static char *build(db_handle *db, const char *tenant) {
 
   cJSON *meta = cJSON_CreateObject();
   char ts[40];
-  { time_t t = time(NULL); struct tm g; gmtime_r(&t, &g);
-    snprintf(ts, sizeof ts, "%04d-%02d-%02dT%02d:%02d:%02dZ",
-             g.tm_year + 1900, g.tm_mon + 1, g.tm_mday, g.tm_hour, g.tm_min, g.tm_sec); }
+  jo_iso_now_s(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "generated_at", ts);
   cJSON_AddNumberToObject(meta, "ttl_sec", VOCAB_TTL_SEC);
   cJSON_AddNumberToObject(meta, "max_values_per_open_vocab", VOCAB_MAX_VALUES);

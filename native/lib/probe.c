@@ -20,10 +20,5 @@ int probe_head(http_client *http, const char *url) {
 
 void probe_iso_now(char *out, size_t n) {
   const long long ms = jo_wall_ms();
-  const time_t sec = (time_t)(ms / 1000);
-  struct tm g;
-  gmtime_r(&sec, &g);
-  snprintf(out, n, "%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
-           g.tm_year + 1900, g.tm_mon + 1, g.tm_mday,
-           g.tm_hour, g.tm_min, g.tm_sec, (int)(ms % 1000));
+  jo_iso_fmt((time_t)(ms / 1000), (int)(ms % 1000), out, n);
 }

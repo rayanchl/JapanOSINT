@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 #define RRF_K VECINDEX_RRF_K
 
@@ -43,7 +44,7 @@ static char *fail(int *status, int code, const char *err, const char *detail,
   return s;
 }
 
-static long ms_since(const struct timespec *t0) {
+static long ms_since(const struct timespec *t0) { /* clock-ok: elapsed against a caller-held timespec */
   struct timespec t1; clock_gettime(CLOCK_MONOTONIC, &t1);
   return (t1.tv_sec - t0->tv_sec) * 1000L + (t1.tv_nsec - t0->tv_nsec) / 1000000L;
 }
@@ -815,8 +816,7 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
   FS("has_geom", Q.has_geom);
 #undef FS
   cJSON *meta = cJSON_CreateObject();
-  { char ts[40]; time_t now = time(NULL); struct tm tmv; gmtime_r(&now, &tmv);
-    strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%SZ", &tmv);
+  { char ts[40]; jo_iso_now_s(ts, sizeof ts);
     cJSON_AddStringToObject(meta, "fetched_at", ts); }
   cJSON_AddItemToObject(meta, "filters", filters);
   cJSON_AddStringToObject(meta, "sort", "hybrid");

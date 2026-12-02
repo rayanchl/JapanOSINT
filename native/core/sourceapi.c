@@ -38,8 +38,7 @@
 /* ── small helpers ──────────────────────────────────────────────────────── */
 
 static void iso_epoch(long long t, char *buf, size_t n) {
-  time_t tt = (time_t)t; struct tm tm; gmtime_r(&tt, &tm);
-  strftime(buf, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_epoch_s((time_t)t, buf, n);
 }
 /* "YYYY-MM-DD HH:MM:SS" (sqlite) or ISO "YYYY-MM-DDTHH:MM:SS[.mmm][Z]" → epoch */
 static long long parse_ts(const char *s) {
