@@ -4,6 +4,7 @@ import { AuthProvider, useAuth, GATE } from './auth/AuthContext.jsx';
 import { sessionStore } from './auth/session.js';
 import AppShell from './components/shell/AppShell.jsx';
 import ConsoleHubPage from './components/shell/ConsoleHubPage.jsx';
+import { SegmentRedirect } from './components/shell/SegmentHub.jsx';
 import OnboardingFlow from './components/auth/OnboardingFlow.jsx';
 import AuthCallback from './components/auth/AuthCallback.jsx';
 import SearchPage from './components/search/SearchPage';
@@ -26,16 +27,12 @@ const CollectorsPage = lazy(() => import('./components/collectors/CollectorsPage
 const CollectorDetailPage = lazy(() => import('./components/collectors/CollectorDetailPage.jsx'));
 const IntelSourceItemsPage = lazy(() => import('./components/intel/IntelSourceItemsPage.jsx'));
 const IntelItemPage = lazy(() => import('./components/intel/IntelItemPage.jsx'));
-const CasesPage = lazy(() => import('./components/cases/CasesPage.jsx'));
+const CasesHubPage = lazy(() => import('./components/cases/CasesHubPage.jsx'));
 const CaseDetailPage = lazy(() => import('./components/cases/CaseDetailPage.jsx'));
-const SavedPage = lazy(() => import('./components/saved/SavedPage.jsx'));
-const TimelinePage = lazy(() => import('./components/timeline/TimelinePage.jsx'));
-const AlertInboxPage = lazy(() => import('./components/alerts/AlertInboxPage.jsx'));
-const AlertsPage = lazy(() => import('./components/alerts/AlertsPage.jsx'));
+const AlertsHubPage = lazy(() => import('./components/alerts/AlertsHubPage.jsx'));
 const AOIPage = lazy(() => import('./components/alerts/AOIPage.jsx'));
 const WatchlistsPage = lazy(() => import('./components/alerts/WatchlistsPage.jsx'));
 const BreachMonitorsPage = lazy(() => import('./components/alerts/BreachMonitorsPage.jsx'));
-const SavedSearchesPage = lazy(() => import('./components/alerts/SavedSearchesPage.jsx'));
 const ApiKeysPage = lazy(() => import('./components/console/ApiKeysPage.jsx'));
 const WorkspacePage = lazy(() => import('./components/console/WorkspacePage.jsx'));
 const SettingsPage = lazy(() => import('./components/console/SettingsPage.jsx'));
@@ -133,12 +130,11 @@ function Shell() {
           <Route path="/intel/sources/:id" element={<IntelSourceItemsPage />} />
           <Route path="/intel/items/:uid" element={<IntelItemPage />} />
           <Route path="/search" element={<SearchPage />} />
-          <Route path="/cases" element={<CasesPage />} />
+          {/* Cases · Saved · Searches (?tab=) */}
+          <Route path="/cases" element={<CasesHubPage />} />
           <Route path="/cases/:id" element={<CaseDetailPage />} />
           <Route path="/entities" element={<EntitiesPage />} />
           <Route path="/entities/:type/:id" element={<EntityProfile />} />
-          <Route path="/saved" element={<SavedPage />} />
-          <Route path="/timeline" element={<TimelinePage />} />
 
           <Route path="/console" element={<ConsoleHubPage />} />
           <Route path="/console/sources" element={<SourcesListPage />} />
@@ -146,16 +142,15 @@ function Shell() {
           <Route path="/console/collectors" element={<CollectorsPage />} />
           <Route path="/console/collectors/:key" element={<CollectorDetailPage />} />
           <Route path="/console/cameras" element={<div className="h-full overflow-hidden"><CameraDiscoveryThread /></div>} />
-          <Route path="/console/inbox" element={<AlertInboxPage />} />
-          <Route path="/console/alerts" element={<AlertsPage />} />
+          {/* Inbox · Rules · Timeline (?tab=) */}
+          <Route path="/console/alerts" element={<AlertsHubPage />} />
           <Route path="/console/aoi" element={<AOIPage />} />
           <Route path="/console/watchlists" element={<WatchlistsPage />} />
           <Route path="/console/breach-monitors" element={<BreachMonitorsPage />} />
-          <Route path="/console/saved-searches" element={<SavedSearchesPage />} />
           <Route path="/console/api-keys" element={<ApiKeysPage />} />
           {/* Every member may open it: the Switch tab is the only place a
             * viewer/analyst can change workspace. WorkspacePage gates its
-            * Members and Queries tabs on the owner/admin role itself. */}
+            * Members tab on the owner/admin role itself. */}
           <Route path="/console/workspace" element={<WorkspacePage />} />
           <Route path="/console/settings" element={<SettingsPage />} />
           <Route path="/console/admin" element={<OperatorOnly><AdminPage /></OperatorOnly>} />
@@ -163,8 +158,13 @@ function Shell() {
           <Route path="/console/scheduler" element={<OperatorOnly><div className="h-full overflow-auto p-4 flex justify-center"><DatabasePanel initialTab="scheduler" /></div></OperatorOnly>} />
           <Route path="/console/follow" element={<OperatorOnly><div className="h-full overflow-hidden"><FollowPanel embedded /></div></OperatorOnly>} />
 
-          {/* Old top-level paths */}
+          {/* Old paths. The four below became segments of Cases and Alerts;
+            * the query string is carried over (a case-scoped timeline link). */}
           <Route path="/sources" element={<Navigate to="/console/sources" replace />} />
+          <Route path="/saved" element={<SegmentRedirect to="/cases" tab="saved" />} />
+          <Route path="/console/saved-searches" element={<SegmentRedirect to="/cases" tab="searches" />} />
+          <Route path="/console/inbox" element={<SegmentRedirect to="/console/alerts" />} />
+          <Route path="/timeline" element={<SegmentRedirect to="/console/alerts" tab="timeline" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

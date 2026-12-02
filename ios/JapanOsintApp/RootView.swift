@@ -2,16 +2,20 @@ import SwiftUI
 
 /// Top-level shell.
 ///
-/// Phone (compact horizontal size class) → 4-tab `TabView`:
-///   Map · Intel · Saved · Console
-/// Everything that used to be a separate tab (Sources, Database, Scheduler,
-/// Cameras, Follow log, API Keys, Settings) lives inside Console — see
-/// `ConsoleHub`. iOS truncates a phone TabView at 5 tabs into a generic
-/// "More" drawer, so anything past tab 4 used to lose all styling.
+/// Phone (compact horizontal size class) → 5-tab `TabView`:
+///   Map · Intel · Search · Cases · Console
+/// Intel is the cross-source item search; the source catalogue is Console ›
+/// Sources. Cases (`CasesHub`) holds three segments: Cases · Saved · Searches.
+/// Everything operational (Sources, Camera discovery, Alerts, Areas of
+/// interest, Watchlists, Breach monitors, API keys, Workspace, Settings,
+/// Admin) lives inside Console — see `ConsoleHub`. Console › Alerts
+/// (`AlertsHub`) holds three segments: Inbox · Rules · Timeline. iOS collapses
+/// a 6th phone tab into a generic "More" drawer that loses all styling, so
+/// five is the ceiling.
 ///
-/// iPad (regular horizontal size class) → `NavigationSplitView` with a single
-/// sidebar that exposes every workspace + every Console destination, so
-/// admin surfaces are reachable in one tap instead of two.
+/// iPad (regular horizontal size class) and macOS → `NavigationSplitView` with
+/// one sidebar: the same four workspaces plus Entities, then the Console
+/// destinations as rows, so admin surfaces are one tap away instead of two.
 struct RootView: View {
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var auth: AuthSession
@@ -23,7 +27,7 @@ struct RootView: View {
     /// Owned here so the tab badge and the inbox list read one counter.
     @StateObject private var alertInbox = AlertInboxModel()
 
-    /// Owner/admins reach the Workspace console surface (members, queries).
+    /// Owner/admins reach the Workspace console surface (members, permissions).
     private var canManageWorkspace: Bool {
         let role = auth.me?.tenant?.role
         return role == "owner" || role == "admin"
@@ -76,6 +80,9 @@ struct RootView: View {
             #endif
         }
         .sensoryFeedback(.selection, trigger: mapNav.selectedTab)
+        // `ConsoleHub` reads the inbox store from the environment (its Alerts
+        // row badge and the merged Alerts screen); this is the one instance.
+        .environmentObject(alertInbox)
     }
 
     // MARK: - Phone (compact)
@@ -94,18 +101,16 @@ struct RootView: View {
                 .tabItem { Label("Search", systemImage: "magnifyingglass") }
                 .tag(AppTab.search.rawValue)
 
-            // Cases takes the slot Saved used to hold. iOS collapses a 6th
-            // phone tab into the generic "More" drawer — the exact styling
-            // loss this file's header warns about — and Cases supersedes the
-            // flat starred list anyway. Saved stays reachable from Console
-            // (and is a full sidebar row on iPad).
-            CasesTab()
+            // One destination for what the analyst has kept: server-side
+            // cases, starred map features ("Saved") and saved searches are
+            // segments of this tab.
+            CasesHub()
                 .tabItem { Label("Cases", systemImage: "folder.fill") }
                 .tag(AppTab.cases.rawValue)
 
             // Unread alerts badge rides on Console, because that is where the
-            // inbox lives on phone — badging Cases would point at the wrong
-            // screen.
+            // inbox lives (Console › Alerts › Inbox, whose row carries the
+            // same count) — badging Cases would point at the wrong screen.
             ConsoleHub()
                 .tabItem { Label("Console", systemImage: "slider.horizontal.3") }
                 .tag(AppTab.console.rawValue)
@@ -117,15 +122,15 @@ struct RootView: View {
 
     // MARK: - iPad (regular)
 
-    /// Sidebar items. Map / Intel / Saved are top-level workspaces; every
-    /// Console destination is also a sidebar row so iPad gets one-tap access
-    /// to admin surfaces instead of "Console → row".
+    /// Sidebar items. Map / Intel / Search / Cases are top-level workspaces;
+    /// Console destinations are also sidebar rows so iPad gets one-tap access
+    /// to admin surfaces instead of "Console → row". Saved is a segment of
+    /// Cases and Timeline a segment of Alerts, on every layout.
     enum SidebarItem: Hashable {
         case workspace(AppTab)
         case console(ConsoleDestination)
         case entities          // entity browser (iPad sidebar; phone reaches
                                // it via push from entity chips)
-        case timeline          // unified temporal view (roadmap 18)
     }
 
     @State private var sidebar: SidebarItem? = .workspace(.map)
@@ -144,18 +149,34 @@ struct RootView: View {
         #endif
         // Mirror cross-tab deep links into the sidebar selection on iPad.
         // Phone gets this for free via `selectedTab` driving the TabView.
-        .onChange(of: mapNav.selectedTab) { _, raw in
-            guard let tab = AppTab(rawValue: raw) else { return }
-            switch tab {
-            case .map, .intel, .saved, .search, .cases: sidebar = .workspace(tab)
-            case .console:
-                if let dest = mapNav.consolePath.first {
-                    sidebar = .console(dest)
-                }
-            }
-        }
+        .onChange(of: mapNav.selectedTab) { _, _ in syncSidebarFromNavigation() }
+        // Sidebar clicks do not write `selectedTab` back, so a deep link to
+        // the tab it already holds changes nothing observable above. The
+        // `show…` helpers bump this counter so the request is applied anyway.
+        .onChange(of: mapNav.navigationRequest) { _, _ in syncSidebarFromNavigation() }
         .onChange(of: mapNav.consolePath) { _, newPath in
             if let dest = newPath.first {
+                sidebar = .console(dest)
+            }
+        }
+        // A re-run entity search (Search history, saved searches) lands on the
+        // Entities browser, which exists on this layout only; `EntitiesView`
+        // consumes the query.
+        .onChange(of: mapNav.pendingEntityQuery) { _, q in
+            if q != nil { sidebar = .entities }
+        }
+        // The phone layout refreshes the unread count from its TabView; the
+        // sidebar's Alerts row shows the same badge, so it needs it too.
+        .task { await alertInbox.refreshUnreadCount(api: apiClient.api) }
+    }
+
+    /// Point the sidebar at whatever `MapNavigation` currently asks for.
+    private func syncSidebarFromNavigation() {
+        guard let tab = AppTab(rawValue: mapNav.selectedTab) else { return }
+        switch tab {
+        case .map, .intel, .search, .cases: sidebar = .workspace(tab)
+        case .console:
+            if let dest = mapNav.consolePath.first {
                 sidebar = .console(dest)
             }
         }
@@ -169,8 +190,6 @@ struct RootView: View {
                     sidebarLabel(.workspace(.search), icon: "magnifyingglass",   title: "Search")
                     sidebarLabel(.workspace(.cases),  icon: "folder.fill",       title: "Cases")
                     sidebarLabel(.entities,           icon: "point.3.connected.trianglepath.dotted", title: "Entities")
-                    sidebarLabel(.workspace(.saved),  icon: "star.fill",         title: "Saved")
-                    sidebarLabel(.timeline,           icon: "chart.bar.xaxis",   title: "Timeline")
                 } header: {
                     Text("Workspace")
                 }
@@ -179,6 +198,7 @@ struct RootView: View {
                     sidebarLabel(.console(.sources),   icon: "chart.pie.fill",               title: "Sources")
                     sidebarLabel(.console(.cameras),   icon: "video.fill",                   title: "Camera discovery")
                     sidebarLabel(.console(.alerts),    icon: "bell.badge.fill",              title: "Alerts")
+                        .badge(alertInbox.unreadCount)
                     sidebarLabel(.console(.apiKeys),   icon: "key.fill",                     title: "API keys")
                     if canManageWorkspace {
                         sidebarLabel(.console(.workspace), icon: "person.2.badge.key.fill",  title: "Workspace")
@@ -209,16 +229,8 @@ struct RootView: View {
         case .workspace(.map),  .none: MapTab()
         case .workspace(.intel):       IntelTab()
         case .workspace(.search):      SearchTab()
-        case .workspace(.cases):       CasesTab()
+        case .workspace(.cases):       CasesHub()
         case .entities:                EntitiesView()
-        // `TimelineScreen`, NOT `TimelineView` — SwiftUI owns that name and
-        // MapTab/OnboardingFlow use it unqualified; a module-scope
-        // `TimelineView` would shadow it and break those files.
-        case .timeline:                NavigationStack { TimelineScreen() }
-        // SavedTab brings no NavigationStack of its own (Console pushes it into
-        // one); the sidebar detail has to supply it or the title, search field
-        // and toolbar have nothing to attach to.
-        case .workspace(.saved):       NavigationStack { SavedTab() }
         case .workspace(.console):     ConsoleHub()
         case .console(let dest):
             // Console destinations need their own NavigationStack on iPad
@@ -231,19 +243,15 @@ struct RootView: View {
                 case .cameras:    CameraDiscoveryTab()
                 case .followLog:  FollowLogTab()
                 case .apiKeys:    ApiKeysTab()
-                case .alerts:     AlertsTab()
+                // Inbox / Rules / Timeline — the same merged screen ConsoleHub
+                // pushes; `mapNav.alertsSegment` picks the segment.
+                case .alerts:     AlertsHub(inbox: alertInbox)
                 case .settings:   SettingsTab()
                 case .workspace:  WorkspaceSettingsTab()
                 case .admin:      AdminPanel()
-                // Newer console destinations — same views ConsoleHub presents,
-                // so an iPad deep-link (and the Spotlight "saved" route) resolves
-                // here too instead of tripping an exhaustiveness error.
-                case .saved:          SavedTab()
-                case .inbox:          AlertInboxView(model: alertInbox)
                 case .aoi:            AOIListView()
                 case .watchlists:     WatchlistsView()
                 case .breachMonitors: BreachMonitorsView()
-                case .savedSearches:  SavedSearchesView()
                 }
             }
         }
