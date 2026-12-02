@@ -626,6 +626,7 @@ def _od(*terms):
 # "district" in it; health before safety (a death rate is a health table); a crash is
 # safety before it is traffic; budget before culture (a sports-club subsidy is spending).
 OD_RULES = [
+ ('transport', re.compile(r'transports? scolaires?|school (bus|transport)|ramassage scolaire', re.I)),   # before education
  ('economy', re.compile(r'(?=.*covid)(?=.*\b(business|entrepris|commerce))', re.I | re.S)),   # covid aid to businesses is an economy table
  ('government', _od(r'election', r'electoral', r'elezion', r'eleccion', r'wahl', r'vote\b', r'votes\b', r'voting', r'voter',
                     r'precinct', r'ballot', r'polling', r'lieux? de vote', r'conseils? municipa', r'deliberation',
@@ -660,7 +661,7 @@ OD_RULES = [
                      r'residuos', r'waste', r'dechets?', r'avfall', r'abfall', r'recycl', r'pollut', r'emission', r'\bco2\b',
                      r'forest', r'foret', r'biodivers', r'\btrees?\b', r'arbres?\b', r'river\b', r'rivi', r'\btide', r'\bflood',
                      r'water quality', r'groundwater', r'piezometr', r'hydro', r'wildlife', r'habitat', r'espaces? naturels?',
-                     r'noise\b', r'bruit', r'\bnature\b',
+                     r'noise\b', r'bruit',
                      r'環境', r'大気', r'気象', r'メタン', r'ガス状', r'たんはん')),
  ('budget', _od(r'budget', r'compte administratif', r'expenditure', r'expenses', r'spending', r'revenue', r'appropriation',
                 r'payroll', r'salar', r'compensation', r'\bledger\b', r'subvention', r'arrecadacao', r'arrecadaci',
