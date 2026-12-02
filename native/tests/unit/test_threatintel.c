@@ -47,6 +47,11 @@ static cJSON *runner(const char *key, const source_ctx *ctx, void *ud) {
   return a;
 }
 
+static const char *g_late_key;
+static const char *ti_res_a(void *c, const char *n) { (void)c; return !strcmp(n, "ABUSE_CH_AUTH_KEY") ? "ws-A" : NULL; }
+static const char *ti_res_b(void *c, const char *n) { (void)c; return !strcmp(n, "ABUSE_CH_AUTH_KEY") ? "ws-B" : NULL; }
+static const char *ti_res_late(void *c, const char *n) { (void)c; return !strcmp(n, "ABUSE_CH_AUTH_KEY") ? g_late_key : NULL; }
+
 int main(void) {
   cap_t cap; memset(&cap, 0, sizeof cap);
   intel_sink sink = { &cap, cap_emit };
@@ -88,33 +93,40 @@ int main(void) {
   ok(rc == 3 && g_calls == 1 && !strcmp(g_seen_key, "(null)"), "env_key NULL means an ungated feed: runner called with a NULL key");
 
   printf("-- abuse.ch header\n");
-  /* pthread_once is process-wide; reset it to exercise each configuration. */
   unsetenv("ABUSE_CH_AUTH_KEY"); unsetenv("THREATFOX_AUTH_KEY");
-  g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
   ok(abusech_auth_header() == NULL, "no key configured: no header");
 
   setenv("ABUSE_CH_AUTH_KEY", "k-123", 1);
-  g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
   ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: k-123") && abusech_auth_header() != NULL, "header is 'Auth-Key: <key>'");
   setenv("ABUSE_CH_AUTH_KEY", "changed-later", 1);
-  ok(!strcmp(abusech_auth_header(), "Auth-Key: k-123"), "read once: a later env change does not alter the built header");
+  ok(!strcmp(abusech_auth_header(), "Auth-Key: changed-later"), "never cached: a later env change is seen");
 
   unsetenv("ABUSE_CH_AUTH_KEY"); setenv("THREATFOX_AUTH_KEY", "tf-1", 1);
-  g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
   ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: tf-1"), "THREATFOX_AUTH_KEY accepted as the fallback name");
 
   { char longk[400]; memset(longk, 'k', sizeof longk - 1); longk[sizeof longk - 1] = 0;
     setenv("ABUSE_CH_AUTH_KEY", longk, 1);
-    g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
     ok(abusech_auth_header() == NULL, "over-long key is IGNORED, not truncated into a wrong credential"); }
   { char fit[160]; memset(fit, 'k', 149); fit[149] = 0;       /* "Auth-Key: " is 10 chars: 159 total fits in 160 */
     setenv("ABUSE_CH_AUTH_KEY", fit, 1);
-    g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
     ok(abusech_auth_header() != NULL && strlen(abusech_auth_header()) == 159, "longest key that fits (159-byte header) is kept whole");
     fit[150] = 0; memset(fit + 149, 'k', 1);
     setenv("ABUSE_CH_AUTH_KEY", fit, 1);
-    g_abusech_once = (pthread_once_t)PTHREAD_ONCE_INIT; g_abusech_ok = 0; g_abusech_hdr[0] = 0;
     ok(abusech_auth_header() == NULL, "one byte more (160-byte header, no room for NUL) is refused"); }
+
+  printf("-- abuse.ch key is per resolver, never process-wide\n");
+  unsetenv("ABUSE_CH_AUTH_KEY"); unsetenv("THREATFOX_AUTH_KEY");
+  jo_env_resolver_set(ti_res_a, NULL);
+  ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: ws-A"), "resolver A gets its own key");
+  jo_env_resolver_set(ti_res_b, NULL);
+  ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: ws-B"), "resolver B gets ITS key, not A's");
+  jo_env_resolver_set(NULL, NULL);
+  ok(abusech_auth_header() == NULL, "no resolver, no env: A's key did not leak");
+  jo_env_resolver_set(ti_res_late, NULL);
+  ok(abusech_auth_header() == NULL, "resolver with no key yet: no header");
+  g_late_key = "late-1";
+  ok(abusech_auth_header() && !strcmp(abusech_auth_header(), "Auth-Key: late-1"), "a key saved later is seen without a restart");
+  jo_env_resolver_set(NULL, NULL);
 
   if (g_fail) { printf("%d FAILED\n", g_fail); return 1; }
   printf("all passed\n");

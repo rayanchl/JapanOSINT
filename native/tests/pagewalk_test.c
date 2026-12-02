@@ -1165,6 +1165,19 @@ int main(void) {
        "control: a URL that names its offset keeps advancing the offset");
   }
 
+  /* L4: the ceiling notice reads JO_PAGE_MAX with the ceiling's own parser. */
+  {
+    char why[512], fix[512];
+    setenv("JO_PAGE_MAX", "5abc", 1);
+    jo_page_ceiling_describe(7, 0, NULL, why, sizeof why, fix, sizeof fix);
+    ok(strstr(why, "JO_PAGE_MAX") == NULL,
+       "L4: a garbage JO_PAGE_MAX (the walk ignores it) is not named as the knob that stopped the walk");
+    setenv("JO_PAGE_MAX", "5", 1);
+    jo_page_ceiling_describe(7, 0, NULL, why, sizeof why, fix, sizeof fix);
+    ok(strstr(why, "JO_PAGE_MAX") != NULL, "L4 control: a valid JO_PAGE_MAX is named");
+    unsetenv("JO_PAGE_MAX");
+  }
+
   printf(failures ? "\n%d FAILED\n" : "\nall passed\n", failures);
   return failures ? 1 : 0;
 }

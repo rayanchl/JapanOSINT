@@ -300,60 +300,30 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
 }
 
 /* Set `key=value` in a URL's query string: REPLACE an existing occurrence,
- * append only when there is none. Returns malloc'd, or NULL on OOM.
+ * append only when there is none. This is lib/pagewalk.c's pw_url_set (the one
+ * URL-parameter setter; a second copy here appended after a `#fragment`).
  *
- * WHY THIS IS NOT A snprintf("%s&%s=%ld"). It was, and a row whose URL already
- * named its own page parameter got `…&pagina=1&pagina=2` — and a server that
- * binds the FIRST occurrence of a repeated parameter (Spring and JAX-RS both
- * do) then served page 1 for every page of the walk. The engine emitted N
- * pages, the sink stored one, and the run exited 0: BR_PNCP_CONTRATOS lost
- * 4,499 of 5,000 records with every gate in this repository green. The URL is
- * also where the parameter is REQUIRED to be for some upstreams (PNCP answers
- * 400 without `pagina`), so "just leave it out of the url" is not available.
- *
- * Matching is on a real parameter boundary — `?key=` or `&key=` — so a row
- * paging on `page` does not rewrite `?homepage=x` or `?page_size=100`. */
+ * WHY REPLACE AND NOT snprintf("%s&%s=%ld"): a row whose URL already named its
+ * own page parameter got `...&pagina=1&pagina=2`, and a server that binds the
+ * FIRST occurrence of a repeated parameter (Spring, JAX-RS) served page 1 for
+ * every page of the walk: BR_PNCP_CONTRATOS lost 4,499 of 5,000 records with
+ * every gate green. The URL is also where some upstreams REQUIRE the parameter
+ * (PNCP answers 400 without `pagina`). Matching is on a real parameter
+ * boundary, so paging on `page` does not rewrite `?homepage=x`. */
 static char *hp_url_set_param(const char *url, const char *key, long value) {
   if (!url || !key || !*key) return NULL;
-  size_t kl = strlen(key);
-  const char *q = strchr(url, '?');
-  const char *found = NULL;
-  for (const char *p = q; p; p = strchr(p + 1, '&')) {
-    const char *cand = p + 1;                     /* just past '?' or '&' */
-    if (strncmp(cand, key, kl) == 0 && cand[kl] == '=') { found = cand; break; }
-  }
-  size_t n = strlen(url) + kl + 48;
-  char *out = malloc(n);
-  if (!out) return NULL;
-  if (!found) {
-    snprintf(out, n, "%s%c%s=%ld", url, q ? '&' : '?', key, value);
-    return out;
-  }
-  const char *val_end = found + kl + 1;
-  while (*val_end && *val_end != '&' && *val_end != '#') val_end++;
-  size_t head = (size_t)(found - url);
-  snprintf(out, n, "%.*s%s=%ld%s", (int)head, url, key, value, val_end);
-  return out;
+  return pw_url_set(url, key, value);
 }
 
-/* Read the integer the URL already binds to `key`, on the same `?key=` /
- * `&key=` boundary hp_url_set_param replaces. Returns 1 and sets *out only
- * when the WHOLE value is an integer (a date or a composite is not an offset);
- * 0 otherwise, leaving *out untouched. */
+/* Read the integer the URL already binds to `key` (pw_url_int, the one reader):
+ * 1 and *out only when the WHOLE value is an integer (a date or a composite is
+ * not an offset); 0 otherwise, leaving *out untouched. */
 static int hp_url_num_param(const char *url, const char *key, long *out) {
   if (!url || !key || !*key || !out) return 0;
-  size_t kl = strlen(key);
-  for (const char *p = strchr(url, '?'); p; p = strchr(p + 1, '&')) {
-    const char *cand = p + 1;
-    if (strncmp(cand, key, kl) != 0 || cand[kl] != '=') continue;
-    const char *d = cand + kl + 1, *e = d;
-    if (!isdigit((unsigned char)*e)) return 0;
-    while (isdigit((unsigned char)*e)) e++;
-    if (*e && *e != '&' && *e != '#') return 0;
-    *out = strtol(d, NULL, 10);
-    return 1;
-  }
-  return 0;
+  long v = pw_url_int(url, key);
+  if (v < 0) return 0;
+  *out = v;
+  return 1;
 }
 
 /* THE PAGE SIZE A ROW'S OWN URL ASKS FOR, when the row does not declare one in
@@ -1355,11 +1325,7 @@ static int hp_detail_secs(void) {
   return jo_env_int("JO_HP_DETAIL_SEC", HP_DETAIL_SEC_DEF, 0, INT_MAX);
 }
 
-static double hp_mono_sec(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
-}
+static double hp_mono_sec(void) { return (double)jo_mono_ms() / 1000.0; }
 
 /* May THIS record take a second hop? Spends the budget when it says yes, and
  * counts the record as pending when it says no — the one place the decision
@@ -4332,6 +4298,17 @@ static int hp_run_table(hp_run_state *st, const char *body) {
   if (!html_table_parse(body, s->table_must, s->table_index, &tb)) {
     fprintf(stderr, "[hp:%s] no <table> containing \"%s\" (index %d)\n",
             s->id, s->table_must, s->table_index);
+    /* No table where one was declared: a rate-limit page, a wall or a
+     * maintenance page served as 200 ends here too, so the one refusal test
+     * runs (as in the anchor path) and a cause that fires makes this a failed
+     * fetch, not `records=0 rc=0`. A quiet page with no table stays an honest
+     * empty. */
+    hp_body_refusal(st, body);
+    if (st->unreadable_ratelimit || st->unreadable_botwall ||
+        st->unreadable_maintenance || st->unreadable_ipblock) {
+      hp_unreadable_log(st, "a page with no table where one was declared");
+      st->unreadable = 1;
+    }
     return 0;
   }
   /* A table cut at the parser's memory bound is said so (shape notice (g)). */
@@ -4997,7 +4974,13 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     /* A workspace's own key first, when the dispatcher handed one down for
      * this pivot (hp_run_key_set, 2026-11-12), else the environment. */
     key = hp_run_key_for(s->key_env);
-    if (!key) key = getenv(s->key_env);
+    /* Then the one credential reader: the per-thread resolver (a `lazy`
+     * workspace dispatch) and only then the environment. A raw getenv here
+     * meant a workspace key on that path never arrived. hp_run_key_set stays
+     * because core/osint_dispatch.c (not lib/) sets it on the non-lazy path
+     * and its call site is outside this change; it is a thin override ahead of
+     * jo_getenv, not a second reader of the environment. */
+    if (!key) key = jo_getenv(s->key_env);
     if (!key || !*key) {
       /* NOT a bare `return 0` with a log line. That is the invisible nothing
        * house rule 1 names: fetch_log status='ok' records=0, /api/status green,
@@ -5748,7 +5731,8 @@ dated_restart:;
      * all, and flagged so a first-page run files the fetch-failure notice
      * (rate-limit / bot-wall named from the page's own words). */
     int html_for_feed = !zip_body &&
-        (s->mode == HP_XML || s->mode == HP_CSV || s->mode == HP_NDJSON) &&
+        (s->mode == HP_XML || s->mode == HP_CSV || s->mode == HP_NDJSON ||
+         s->mode == HP_RECJAR) &&
         hp_body_is_html(pbody);
     if (html_for_feed) {
       hp_body_refusal(&st, pbody);          /* main's one word test (all five shapes) */
@@ -5756,7 +5740,8 @@ dated_restart:;
       {
         char what[96];
         snprintf(what, sizeof what, "the body is an HTML document, not a %s feed",
-                 s->mode == HP_XML ? "XML" : s->mode == HP_CSV ? "CSV" : "NDJSON");
+                 s->mode == HP_XML ? "XML" : s->mode == HP_CSV ? "CSV"
+                 : s->mode == HP_RECJAR ? "record-jar" : "NDJSON");
         hp_unreadable_log(&st, what);       /* the one `unreadable body:` phrase */
       }
       out = st.emitted;
@@ -5956,7 +5941,7 @@ dated_restart:;
        * like an offset); page-number style otherwise. */
       int step = s->page_size > 0 ? s->page_size : st.page_records;
       int offset_style = (s->page_size > 0) || offset_named;
-      long value = offset_style ? (long)(page_start + (page + 1) * step)
+      long value = offset_style ? ((long)page_start + ((long)page + 1) * (long)step)
                                 : (long)(page_start + page + 1);
       nextp = hp_url_set_param(url, s->page_param, value);
     } else if (page_walk) {                  /* jsonlist_next_page's decision */
@@ -6814,10 +6799,10 @@ void hp_register(const hp_source *specs, int n, source_def *defs,
      * finding licenses. */
     {
       const char *const kl[] = { s->id_keys, s->title_keys, s->date_keys,
-                                 s->link_keys };
+                                 s->link_keys, s->body_keys, s->detail_key };
       static const char *const kn[] = { "id_keys", "title_keys", "date_keys",
-                                        "link_keys" };
-      for (int k = 0; k < 4; k++)
+                                        "link_keys", "body_keys", "detail_key" };
+      for (int k = 0; k < 6; k++)
         if (kl[k] && strlen(kl[k]) >= 512)
           fprintf(stderr, "[hp] KEY LIST TOO LONG %s '%s': %s is %zu bytes and "
                   "is cut at 511 — shorten it\n",

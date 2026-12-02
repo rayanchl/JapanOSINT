@@ -749,8 +749,7 @@ int rss_collect(const source_ctx *ctx, intel_sink *sink,
                   || jo_strcasestr(xml, "<rdf:rdf") || jo_strcasestr(xml, "<item")
                   || jo_strcasestr(xml, "<entry");
     if (!looks_feed) {
-      int looks_html = jo_strcasestr(xml, "<!doctype html")
-                    || jo_strcasestr(xml, "<html");
+      int looks_html = feed_body_is_html(xml);   /* the one HTML test */
       fprintf(stderr, "[rss] %s: HTTP %ld returned %zu bytes that are %s — "
                       "treating as a failed fetch, not an empty feed\n",
               ctx->source_id ? ctx->source_id : url, r.status, body_len,

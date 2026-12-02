@@ -21,12 +21,10 @@
 #ifndef JO_LLM_FAULT_H
 #define JO_LLM_FAULT_H
 #include "llm.h"
-#include <time.h>
+#include "../lib/joclock.h"
 
 static inline long llm_fault_now_ms(void) {
-  struct timespec t;
-  clock_gettime(CLOCK_MONOTONIC, &t);
-  return (long)t.tv_sec * 1000L + t.tv_nsec / 1000000L;
+  return (long)jo_mono_ms();
 }
 
 /* 1 = transport (server down / timed out), 0 = the model answered badly.
