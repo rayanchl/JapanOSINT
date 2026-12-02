@@ -264,15 +264,18 @@ jobs:
       #   python3 tools/batch_exclusions.py --bin ./bin/japanosint --check <new manifest>
       # on the next one, and restore a step pointing at it while it stages.
 
-      # NOT GATING, deliberately and visibly. On 2026-10-06 this reports 104 of
-      # 7,685 rows "declare no pagination but look paged" — all of them in the
-      # batch 18 (96) and batch 19 (8) manifests, 29 in 18.portals alone. Those beats shipped long ago and
-      # CLAUDE.md is explicit that the C, not the manifest, is the maintained
-      # copy, so a flag here may already be fixed in the table (make
-      # audit-sources gates the C for `single-page`). Each needs a human read
-      # against its .c before this can gate; until then it is printed on every
-      # run instead of not at all.
-      - name: Manifest pagination (report only — 104 rows untriaged)
+      # NOT GATING, deliberately and visibly. Measured 2026-12-02 (this tree, run
+      # locally: exit 1): 187 of 99,164 manifest rows "declare no pagination but
+      # look paged" — batch 18 (96: portals 29, society 14, research 12, geo 11,
+      # gov 10, energy 7, netintel 6, corp 4, threat 2, sigint 1), batch 19 (19),
+      # batch 31 (1) and batch 63.euwfs (71, WFS rows whose URL carries a page
+      # size of 1000). 2,762 rows declare `pagination_ok`. CLAUDE.md is explicit
+      # that the C, not the manifest, is the maintained copy, so a flag here may
+      # already be fixed in the table (make audit-sources gates the C for
+      # `single-page`). Each needs a human read against its .c before this can
+      # gate; until then it is printed on every run instead of not at all.
+      # Update the number here when the audit's total moves.
+      - name: Manifest pagination (report only — 187 rows untriaged)
         working-directory: native
         continue-on-error: true
         run: |
@@ -282,7 +285,7 @@ jobs:
           # run summary page so it is seen every time (OPS-09).
           if [ "$rc" -ne 0 ]; then
             echo "::warning::Manifest pagination audit reported findings (exit $rc) - report-only, not gating"
-            echo "**Manifest pagination (report only, non-gating):** exit $rc - findings printed in the step log; 104 rows were untriaged when this was made non-gating." >> "$GITHUB_STEP_SUMMARY"
+            echo "**Manifest pagination (report only, non-gating):** exit $rc - findings printed in the step log; 187 rows untriaged (measured 2026-12-02; 104 when first made non-gating)." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "**Manifest pagination (report only):** clean." >> "$GITHUB_STEP_SUMMARY"
           fi
