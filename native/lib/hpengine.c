@@ -1140,6 +1140,46 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
                              const char *const *fallback,
                              char *scratch, size_t cap, int ident) {
   char buf[512];
+  /* `id_keys = "#record"` or `"#record-ESRI_OID,Shape__Area"`: the identity
+   * is the RECORD ITSELF — a hash of its own fields, minus the ones named.
+   * For an upstream whose only "id" is generated per request: on 65 BfG
+   * query layers ESRI_OID differs between two identical requests (418 of
+   * 1,000 shared, the records themselves identical — measured 2026-12-02),
+   * so keying on it re-keys the whole layer every run and collapses pages
+   * onto each other. Names match a flattened key's LAST dotted segment, as
+   * hp_flat_get does. The engine's own annotations (`_x`) and a merged detail
+   * (`detail.`) are never part of it, so the uid does not depend on whether
+   * a hop was reached. The guard and the emitter both come through here. */
+  if (ident && csv_keys && !strncmp(csv_keys, "#record", 7) &&
+      (csv_keys[7] == 0 || csv_keys[7] == '-') && flat && cap >= 17) {
+    const char *ex = csv_keys[7] == '-' ? csv_keys + 8 : "";
+    unsigned long long h = 1469598103934665603ULL;
+    const cJSON *c;
+    cJSON_ArrayForEach(c, flat) {
+      const char *k = c->string;
+      if (!k || k[0] == '_' || !strncmp(k, "detail.", 7)) continue;
+      const char *seg = strrchr(k, '.');
+      seg = seg ? seg + 1 : k;
+      size_t sl = strlen(seg);
+      int skip = 0;
+      for (const char *e = ex; *e && !skip; ) {
+        const char *ce = strchr(e, ',');
+        size_t el = ce ? (size_t)(ce - e) : strlen(e);
+        if (el == sl && !strncasecmp(e, seg, el)) skip = 1;
+        e = ce ? ce + 1 : e + el;
+      }
+      if (skip) continue;
+      char *vs = cJSON_IsString(c) ? NULL : cJSON_PrintUnformatted(c);
+      const char *v = cJSON_IsString(c) ? c->valuestring : vs;
+      for (const char *q = k; *q; q++) { h ^= (unsigned char)*q; h *= 1099511628211ULL; }
+      h ^= '='; h *= 1099511628211ULL;
+      for (const char *q = v ? v : ""; *q; q++) { h ^= (unsigned char)*q; h *= 1099511628211ULL; }
+      h ^= '\n'; h *= 1099511628211ULL;
+      free(vs);
+    }
+    snprintf(scratch, cap, "%016llx", h);
+    return scratch;
+  }
   if (csv_keys && *csv_keys) {
     snprintf(buf, sizeof buf, "%s", csv_keys);
     /* strtok_r: hp_pick runs for every record on every concurrent dispatch

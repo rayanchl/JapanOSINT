@@ -770,6 +770,9 @@ static const hp_source T[] = {
 
   /* Conventional key names holding JSON NUMBERS (SEC's cik, RIPEstat's number,
    * BrandMeister's id). cJSON_IsString alone was blind to every one of them. */
+  { .id = "T_RECID", .name = "record identity", .url = "https://x.test/rid?q={q}",
+    .array_path = "items", .record_type = "t-recid", .title_keys = "name",
+    .id_keys = "#record-oid", .free_tier = 1, .description = "d" },
   { .id = "T_NUM_ID", .name = "numeric identifier", .url = "https://x.test/n?q={q}",
     .array_path = "items", .record_type = "t-num",
     .free_tier = 1, .description = "d" },
@@ -6140,6 +6143,27 @@ int main(void) {
        strstr(nt->props, "re-point array_path in the manifest") != NULL,
        "66b: the same body from the row's own host keeps the envelope remedy"); }
   g_fx_eff_host = "";
+
+  /* ── 67. `#record`: THE RECORD IS ITS OWN IDENTITY when the upstream's id
+   * is regenerated per request (ESRI_OID on a query layer: two identical
+   * requests return the same records under different ids). */
+  { char k1[2][256];
+    fx_reset();
+    fx_add("/rid?q=", 200, "{\"items\":[{\"oid\":1,\"name\":\"a\",\"v\":10},{\"oid\":2,\"name\":\"b\",\"v\":20}]}");
+    g_ncap = 0;
+    rc = run_source("T_RECID", "x");
+    int n1 = cap_count("t-recid", NULL);
+    snprintf(k1[0], sizeof k1[0], "%s", g_ncap > 0 ? g_cap[0].key : "");
+    snprintf(k1[1], sizeof k1[1], "%s", g_ncap > 1 ? g_cap[1].key : "");
+    fx_reset();
+    fx_add("/rid?q=", 200, "{\"items\":[{\"oid\":7,\"name\":\"a\",\"v\":10},{\"oid\":9,\"name\":\"b\",\"v\":21}]}");
+    g_ncap = 0;
+    rc = run_source("T_RECID", "x");
+    ok(n1 == 2 && cap_count("t-recid", NULL) == 2 && k1[0][0] &&
+       strcmp(k1[0], k1[1]) != 0 && !strcmp(g_cap[0].key, k1[0]),
+       "67: with id_keys \"#record-oid\" the same record keeps its uid when only the excluded id changed");
+    ok(strcmp(g_cap[1].key, k1[1]) != 0,
+       "67b: and a record whose own field changed is a different uid"); }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
