@@ -305,7 +305,7 @@ function EventRow({ ev, colors }) {
           {ev.source_id && <span className="text-osint-muted">· {ev.source_id}</span>}
           <span className="text-osint-muted">· {fmtAbs(ev.ts)}</span>
           {ev.kind === 'mention' && ev.ref && <span className="text-osint-muted">· entity {ev.ref}</span>}
-          {ev.kind === 'alert' && ev.ref && <Link to="/console/alerts" className="text-osint-muted hover:text-accent">· rule {ev.ref}</Link>}
+          {ev.kind === 'alert' && ev.ref && <Link to="/console/alerts?tab=rules" className="text-osint-muted hover:text-accent">· rule {ev.ref}</Link>}
         </div>
       </div>
       <div className="flex items-center gap-1 flex-shrink-0">

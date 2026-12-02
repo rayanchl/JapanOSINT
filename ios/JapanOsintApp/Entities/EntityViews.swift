@@ -4,6 +4,7 @@ import SwiftUI
 /// OSINT-search discoveries; kanji-substring works via kuromoji).
 struct EntitiesView: View {
     @EnvironmentObject var apiClient: APIClient
+    @EnvironmentObject var mapNav: MapNavigation
     @Environment(\.theme) private var theme
     @State private var q = ""
     @State private var hits: [EntityHit] = []
@@ -51,6 +52,16 @@ struct EntitiesView: View {
             }
         }
         .onDisappear { searchTask?.cancel() }
+        // Query handed in by a re-run entity search (Search history, saved
+        // searches). Setting `q` runs the search through the `onChange` above.
+        .onChange(of: mapNav.pendingEntityQuery) { _, p in consumePendingQuery(p) }
+        .task { consumePendingQuery(mapNav.pendingEntityQuery) }
+    }
+
+    private func consumePendingQuery(_ p: String?) {
+        guard let p, !p.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        mapNav.pendingEntityQuery = nil
+        q = p
     }
 
     /// The list searches as you type, so a keystroke is never recorded; the

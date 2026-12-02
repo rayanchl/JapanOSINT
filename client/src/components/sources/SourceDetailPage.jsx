@@ -6,7 +6,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import RunControl from './RunControl.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
-import { Page, Card, Section, Pill, Button, KV, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, cx, toast } from '../ui/kit.jsx';
+import { Page, Card, Section, Pill, Button, KV, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, cx, toast } from '../ui/kit.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
@@ -43,6 +43,38 @@ export function fmtSetting(unit, v) {
   if (unit === 'bytes') return fmtBytes(v);
   if (unit === 'seconds') return fmtInterval(v);
   return String(v);
+}
+
+/* ── Schedule mode: map cron (pre-collected on the schedule) or search only
+ * (skipped by the schedule, fetched live from Search). PUT
+ * /api/sources/:id/schedule {mode} — platform operators only, so it is only
+ * rendered for one. This is the single place the mode is edited; Settings
+ * used to carry a second, searchable list of every source for it. */
+const SCHEDULE_MODES = [{ value: 'map_cron', label: 'Map cron' }, { value: 'search_only', label: 'Search only' }];
+
+export function ScheduleModeControl({ sourceId, mode, onSaved }) {
+  const [saved, setSaved] = useState(null);
+  const [busy, setBusy] = useState(false);
+  /* A source with no stored mode runs on the schedule (the server's default). */
+  const current = saved || mode || 'map_cron';
+  const choose = async (m) => {
+    if (m === current || busy) return;
+    setBusy(true);
+    try {
+      await api.put(`/api/sources/${encodeURIComponent(sourceId)}/schedule`, { mode: m });
+      setSaved(m);
+      if (onSaved) onSaved(m);
+      toast('Schedule mode saved', { tone: 'ok' });
+    } catch (e) { toast(errorMessage(e), { tone: 'danger', ttl: 6000 }); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-2 mt-2" data-testid="schedule-mode">
+      <span className="text-xs font-medium">Schedule mode</span>
+      <Segmented value={current} onChange={choose} options={SCHEDULE_MODES} />
+      <span className="text-[11px] text-osint-muted">Map cron pre-collects on the schedule so the map is ready; search only skips the schedule and fetches live from Search. Both feed Intel. Server-wide.</span>
+    </div>
+  );
 }
 
 export function SettingsSection({ sourceId, onSaved }) {
@@ -456,6 +488,7 @@ export default function SourceDetailPage() {
             ['average duration (30 d)', (() => { const v = sch.stats_30d?.avg_duration_ms_30d ?? sch.stats_30d?.avg_duration_ms; return v != null ? `${Math.round(v)} ms` : NOT_MEASURED; })()],
             ['last run', when(sch.stats_30d?.last_run_at)],
           ]} />
+          {isOperator && <ScheduleModeControl sourceId={id} mode={sch.schedule_mode} onSaved={reloadDetailFresh} />}
         </Card>
       </Section>
 
