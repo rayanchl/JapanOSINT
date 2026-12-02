@@ -128,6 +128,7 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"australia\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.gov.au/data/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .description = "The Australian government open data catalogue in CKAN form: "
       "dataset title, organisation, licence, update frequency and every "
@@ -140,6 +141,7 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"uk\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://ckan.publishing.service.gov.uk/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .description = "The UK government open data catalogue with publishing "
       "organisation, licence, update frequency and resource URLs for "
@@ -178,6 +180,7 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"netherlands\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.overheid.nl/data/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .description = "The Dutch national open data register with publisher, theme, "
       "licence and resource URLs. The Netherlands publishes unusually "
