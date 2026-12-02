@@ -121,6 +121,7 @@
 #include <sys/time.h>
 #include <time.h>
 #include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 #define EMBED_DONE_TABLE "intel_vec_done"
 #define EMBED_SID        "embedding-backfill"
@@ -223,12 +224,6 @@ char *embed_bound_text(const char *text) {
 }
 
 /* ---- time ---------------------------------------------------------------- */
-
-static long long wall_ms(void) {
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  return (long long)tv.tv_sec * 1000LL + tv.tv_usec / 1000;
-}
 
 /* The shape of intel_items.fetched_at (core/intel.c iso_now). */
 static void iso_ms(char *buf, size_t n, long long ms) {
@@ -590,7 +585,7 @@ static void refresh_counts(db_handle *db, const char *since, const char *types,
   long refresh = jo_env_long("JO_EMBED_ELIGIBLE_REFRESH_SEC", 3600, LONG_MIN, LONG_MAX);
   if (!force && meta_get(db, "eligible_counted_at", at, sizeof at) && at[0]) {
     long long then = parse_iso_ms(at);
-    if (then > 0 && wall_ms() - then < refresh * 1000LL) return;
+    if (then > 0 && jo_wall_ms() - then < refresh * 1000LL) return;
   }
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h, SQL_ELIGIBLE, -1, &s, NULL) == SQLITE_OK) {
@@ -753,7 +748,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   db_handle *db = db_worker_open(&own, ctx->db);
   ensure_meta(db);
   vecindex_ensure_side_tables(db, SPEC);
-  long long tick_ms = wall_ms();
+  long long tick_ms = jo_wall_ms();
   char now[40], mark[40];
   iso_ms(now, sizeof now, tick_ms);
   iso_ms(mark, sizeof mark, tick_ms - EMBED_OVERLAP_SEC * 1000LL);

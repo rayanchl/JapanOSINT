@@ -2,6 +2,7 @@
 #include "overpass.h"
 #include "geojson.h"
 #include "joenv.h"
+#include "joclock.h"
 #include "../core/httpclient.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -241,14 +242,11 @@ static cJSON *collect_fetch(const source_ctx *ctx, const char *body,
                    : jo_env_int_strict("JO_OVERPASS_ATTEMPT_MS", 180000, 1, INT_MAX);
   int total_ms   = jo_env_int_strict("JO_OVERPASS_TOTAL_MS", 300000, 1, INT_MAX);
 
-  struct timespec t0;
-  clock_gettime(CLOCK_MONOTONIC, &t0);
+  const long long t0 = jo_mono_ms();
 
   cJSON *elements = NULL;
   for (int e = 0; e < N_ENDPOINTS; e++) {
-    struct timespec tn;
-    clock_gettime(CLOCK_MONOTONIC, &tn);
-    long spent = (tn.tv_sec - t0.tv_sec) * 1000 + (tn.tv_nsec - t0.tv_nsec) / 1000000;
+    long spent = (long)(jo_mono_ms() - t0);
     long left = total_ms - spent;
     if (left < 10000) {                 /* not enough left to be worth a try */
       fprintf(stderr, "[overpass] %s budget exhausted after %ld ms (%d/%d endpoints)\n",
@@ -329,8 +327,7 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
    * every mirror is slow. The single-query path was given a deadline first;
    * this one was missed, which left the worst case unbounded. */
   int total_ms = jo_env_int_strict("JO_OVERPASS_TOTAL_MS", 300000, 1, INT_MAX);
-  struct timespec t0;
-  clock_gettime(CLOCK_MONOTONIC, &t0);
+  const long long t0 = jo_mono_ms();
   cJSON *all = cJSON_CreateArray();
   /* Owned by this call: no other collector can see or clear it. A failed
    * filter calloc is not fatal — seen_has falls back to the exact strcmp
@@ -351,9 +348,7 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
              qt, tbody, ways ? "geom" : "center");
     cJSON *got = NULL;
     for (int ei = 0; ei < N_ENDPOINTS; ei++) {
-      struct timespec tn;
-      clock_gettime(CLOCK_MONOTONIC, &tn);
-      long spent = (tn.tv_sec - t0.tv_sec) * 1000 + (tn.tv_nsec - t0.tv_nsec) / 1000000;
+      long spent = (long)(jo_mono_ms() - t0);
       long left = total_ms - spent;
       if (left < 10000) {
         fprintf(stderr, "[overpass] %s tiled budget exhausted after %ld ms "

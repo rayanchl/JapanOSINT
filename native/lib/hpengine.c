@@ -1325,11 +1325,7 @@ static int hp_detail_secs(void) {
   return jo_env_int("JO_HP_DETAIL_SEC", HP_DETAIL_SEC_DEF, 0, INT_MAX);
 }
 
-static double hp_mono_sec(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
-}
+static double hp_mono_sec(void) { return (double)jo_mono_ms() / 1000.0; }
 
 /* May THIS record take a second hop? Spends the budget when it says yes, and
  * counts the record as pending when it says no — the one place the decision
