@@ -116,6 +116,35 @@ class T(unittest.TestCase):
         o = self.sh(os.path.join(HERE, "audit_batch_pagination.py"), self.man)
         self.assertIn("MALFORMED", o.upper(), o)
 
+    # -- split_beats_* `manifest` mode and batch_exclusions (shared readers) --
+    def test_split_beats_manifest_uses_shared_parser(self):
+        import shutil
+        import split_beats_by_body_type as sb
+        import split_beats_by_theme as st
+        for mod, plan in ((sb, {"GOOD_ROW": ("t", "k_new", "newcat")}),
+                          (st, {"GOOD_ROW": ("t", "k_new", "newcat"),
+                                "DROP_ROW": ("t", "-", "x")})):
+            m = os.path.join(self.d, "split-%s.txt" % mod.__name__)
+            shutil.copy(self.man, m)
+            mod.cmd_manifest(plan, [m])
+            rows, bad = manifest.iter_rows([m])
+            by = {r["id"]: r for r in rows}
+            self.assertEqual(by["GOOD_ROW"]["category"], "newcat")
+            o, dups, _j = manifest.parse_opts(by["GOOD_ROW"]["opts"])
+            self.assertEqual((o.get("collector"), dups, o.get("page_param")),
+                             ("k_new", [], "page"))
+            self.assertEqual(by["DROP_ROW"]["category"], "cat")   # untouched
+            self.assertEqual(len(bad), 1)                         # still reported
+        # a duplicated key is left alone, never resolved
+        self.assertIsNone(manifest.set_opt("a=1;a=2", "collector", "k"))
+        self.assertEqual(manifest.set_opt("collector=x;a=1", "collector", "k"),
+                         "collector=k;a=1")
+
+    def test_batch_exclusions_reads_registry_through_jo_registry(self):
+        import batch_exclusions
+        self.assertEqual(sorted(batch_exclusions.ids_from_binary(self.bin)),
+                         ["DROP_ROW", "GOOD_ROW"])
+
     # -- the dispatcher ----------------------------------------------------
     def test_jo_audit_dispatch(self):
         self.sh(os.path.join(HERE, "jo_audit.py"), "--self-test", rc=0)
