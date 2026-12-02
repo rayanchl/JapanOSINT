@@ -54,6 +54,19 @@ struct WorkspaceSettingsTab: View {
                 }
             }
 
+            Section {
+                NavigationLink {
+                    ReportTemplateView()
+                } label: {
+                    Label("Report template", systemImage: "doc.richtext")
+                }
+            } header: {
+                Text("Reports")
+            } footer: {
+                Text("Branding printed on this workspace's case reports. Any member can read it; the owner or an admin edits it.")
+                    .font(.caption2)
+            }
+
             if !canManage {
                 Section {
                     Text("Workspace settings are managed by the workspace owner or an admin.")

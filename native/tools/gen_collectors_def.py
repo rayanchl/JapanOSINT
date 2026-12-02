@@ -894,6 +894,41 @@ for _k, (_l, _j, _d, _g) in BODY_COLLECTORS.items():
     OVERRIDES[_k] = _g
     LABELS[_k] = (_l, _j, _d)
 
+# 2026-12-02 row-level subject split of the 12 dataset-per-row open-data portal
+# tables (tools/split_beats_by_theme.py od-plan; 8,667 of 23,247 rows placed by
+# dataset title, the rest stay in the portal collector). Key: `<table>_<subject>`;
+# the SUBJECT decides the group, the portal only the label. The subject set and its
+# groups come from the splitter so the two cannot drift.
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from split_beats_by_theme import OD_SUBJECTS as _OD_SUBJECTS, OD_TABLES as _OD_TABLES
+OD_SUBJECT_LABELS = {
+    "transport": ("transport", "交通"),
+    "health": ("health, food & agriculture", "保健・食品・農業"),
+    "environment": ("environment & climate", "環境・気候"),
+    "energy_utilities": ("energy & utilities", "エネルギー・公共設備"),
+    "safety": ("safety, police & justice", "安全・警察・司法"),
+    "education": ("education", "教育"),
+    "culture": ("culture, sport & tourism", "文化・スポーツ・観光"),
+    "economy": ("economy & business", "経済・事業"),
+    "budget": ("budgets, spending & contracts", "予算・支出・契約"),
+    "government": ("government, elections & councils", "行政・選挙・議会"),
+    "geo": ("geography & boundaries", "地理・境界"),
+}
+OD_PORTAL_LABELS = {
+    "euods": "OpenDataSoft (Europe, b63)", "ods": "OpenDataSoft", "ckands": "CKAN datastore",
+    "socrata": "Socrata", "ckanhost": "CKAN host catalogues",
+}
+for _t in _OD_TABLES:
+    _kind = _t.split("_", 1)[1]
+    _batch = _t[4:6]
+    _pl = OD_PORTAL_LABELS[_kind] + ("" if _kind == "euods" else f" (b{_batch})")
+    for _s, _g in _OD_SUBJECTS.items():
+        _k = f"{_t}_{_s}"
+        OVERRIDES[_k] = _g
+        LABELS[_k] = (f"{_pl}: {OD_SUBJECT_LABELS[_s][0]} datasets", f"{_pl}: {OD_SUBJECT_LABELS[_s][1]}データセット",
+                      "Datasets of an open-data portal typed by title keywords "
+                      "(tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample).")
+
 COUNTRY = {
     "ae": "UAE", "ar": "Argentina", "au": "Australia", "be": "Belgium", "bf": "Burkina Faso", "bh": "Bahrain",
     "bj": "Benin", "bn": "Brunei", "bo": "Bolivia", "br": "Brazil", "bt": "Bhutan", "bw": "Botswana",

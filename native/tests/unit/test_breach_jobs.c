@@ -37,8 +37,12 @@ static int jobs_count(const char *id) {
 }
 
 int main(void) {
-  char root[] = "/tmp/jo-breachjobs-XXXXXX";
-  assert(mkdtemp(root));
+  char tmpl[] = "/tmp/jo-breachjobs-XXXXXX";
+  assert(mkdtemp(tmpl));
+  /* The resolved name: on macOS /tmp is a symlink to /private/tmp, and
+   * breach_path_confine answers with the resolved path. */
+  char root[PATH_MAX];
+  assert(realpath(tmpl, root));
   setenv("JO_BREACH_DIR", root, 1);
   char evil[PATH_MAX], inside[PATH_MAX], outside[PATH_MAX], link[PATH_MAX], sub[PATH_MAX];
   snprintf(evil, sizeof evil, "%s-evil", root);

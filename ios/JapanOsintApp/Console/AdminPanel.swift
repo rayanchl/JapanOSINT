@@ -81,6 +81,12 @@ struct AdminPanel: View {
         navRow(icon: "slider.horizontal.3",
                title: "Source scheduling",
                subtitle: "Per-source map-cron vs search-only") { SourceScheduleSettingsView() }
+        navRow(icon: "timer",
+               title: "Collector TTLs",
+               subtitle: "Per-source cache lifetime") { CollectorTtlsView() }
+        navRow(icon: "tram.fill",
+               title: "Station merges",
+               subtitle: "Review LLM-judged station pairs") { StationMergesView() }
         navRow(icon: "scroll",
                title: "Follow log",
                subtitle: "Live activity stream") { FollowLogTab() }
