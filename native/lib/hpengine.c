@@ -4332,6 +4332,17 @@ static int hp_run_table(hp_run_state *st, const char *body) {
   if (!html_table_parse(body, s->table_must, s->table_index, &tb)) {
     fprintf(stderr, "[hp:%s] no <table> containing \"%s\" (index %d)\n",
             s->id, s->table_must, s->table_index);
+    /* No table where one was declared: a rate-limit page, a wall or a
+     * maintenance page served as 200 ends here too, so the one refusal test
+     * runs (as in the anchor path) and a cause that fires makes this a failed
+     * fetch, not `records=0 rc=0`. A quiet page with no table stays an honest
+     * empty. */
+    hp_body_refusal(st, body);
+    if (st->unreadable_ratelimit || st->unreadable_botwall ||
+        st->unreadable_maintenance || st->unreadable_ipblock) {
+      hp_unreadable_log(st, "a page with no table where one was declared");
+      st->unreadable = 1;
+    }
     return 0;
   }
   /* A table cut at the parser's memory bound is said so (shape notice (g)). */
@@ -5748,7 +5759,8 @@ dated_restart:;
      * all, and flagged so a first-page run files the fetch-failure notice
      * (rate-limit / bot-wall named from the page's own words). */
     int html_for_feed = !zip_body &&
-        (s->mode == HP_XML || s->mode == HP_CSV || s->mode == HP_NDJSON) &&
+        (s->mode == HP_XML || s->mode == HP_CSV || s->mode == HP_NDJSON ||
+         s->mode == HP_RECJAR) &&
         hp_body_is_html(pbody);
     if (html_for_feed) {
       hp_body_refusal(&st, pbody);          /* main's one word test (all five shapes) */
@@ -5756,7 +5768,8 @@ dated_restart:;
       {
         char what[96];
         snprintf(what, sizeof what, "the body is an HTML document, not a %s feed",
-                 s->mode == HP_XML ? "XML" : s->mode == HP_CSV ? "CSV" : "NDJSON");
+                 s->mode == HP_XML ? "XML" : s->mode == HP_CSV ? "CSV"
+                 : s->mode == HP_RECJAR ? "record-jar" : "NDJSON");
         hp_unreadable_log(&st, what);       /* the one `unreadable body:` phrase */
       }
       out = st.emitted;

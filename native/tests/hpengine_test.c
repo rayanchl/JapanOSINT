@@ -742,6 +742,11 @@ static const hp_source T[] = {
     .array_path = "items", .id_keys = "id", .title_keys = "name",
     .record_type = "t-bigid", .free_tier = 1, .description = "d" },
 
+  /* 63: a record-jar row (RFC-style "%%"-separated key: value stanzas). */
+  { .id = "T_RECJAR", .name = "record jar", .url = "https://x.test/jar.txt", .interval = 3600,
+    .mode = HP_RECJAR, .id_keys = "Id", .title_keys = "Name",
+    .record_type = "t-recjar", .free_tier = 1, .description = "d" },
+
   /* `comma` is the obvious spelling of the default and nothing accepted it:
    * the engine took the first character of an unrecognised value, so 87 rows
    * split their files on the letter **c**. Both fixture bodies below contain
@@ -6123,6 +6128,60 @@ int main(void) {
   ok(rc == 0 && cap_count("t-bigid", NULL) == 4 &&
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
+
+  /* 63. The table and record-jar sub-modes run the ONE refusal test.
+   *     hp_run_table returned 0 on "no table" and hp_run_recjar never looked at
+   *     its body, so a wall / rate-limit / maintenance page served as 200 ended
+   *     as records=0 rc=0 with no collector-fetch-failure. */
+  fx_reset();
+  fx_add("/reg/list.html", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body>Enable JavaScript and cookies to continue</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_TABLE", "");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL") != NULL,
+       "63a: a table row whose 200 is a bot wall discloses the wall");
+    (void)rc; }
+  fx_reset();
+  fx_add("/reg/list.html", 200,
+         "<!DOCTYPE html><html><head><title>Rate limit</title></head>"
+         "<body>Too many requests. Rate limit exceeded, try again later.</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_TABLE", "");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "RATE-LIMIT") != NULL,
+       "63b: a table row whose 200 is a rate-limit page discloses the limiter");
+    (void)rc; }
+  /* control: an ordinary page with no table and no refusal words is an honest
+   * empty, not a failed fetch. */
+  fx_reset();
+  fx_add("/reg/list.html", 200,
+         "<!DOCTYPE html><html><head><title>List</title></head>"
+         "<body><p>Nothing is registered this month.</p></body></html>");
+  g_ncap = 0;
+  rc = run_source("T_TABLE", "");
+  ok(cap_count("collector-fetch-failure", NULL) == 0 && g_ncap == 0,
+     "63c control: a table page with no table and no refusal wording is an honest empty");
+  fx_reset();
+  fx_add("/jar.txt", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body>Enable JavaScript and cookies to continue</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_RECJAR", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL") != NULL,
+       "63d: a record-jar row whose 200 is a bot wall discloses the wall");
+    (void)rc; }
+  fx_reset();
+  fx_add("/jar.txt", 200, "Id: 1\nName: alpha\n%%\nId: 2\nName: beta\n");
+  g_ncap = 0;
+  rc = run_source("T_RECJAR", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && cap_count("t-recjar", NULL) == 2,
+     "63e control: a real record-jar body still stores its records");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
