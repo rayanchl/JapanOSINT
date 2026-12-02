@@ -440,7 +440,7 @@ static const hp_source HP3_GEO[] = {
     .tags = "\"environment\",\"marine\",\"biodiversity\",\"geo\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.obis.org/v3/occurrence?scientificname={q}&size=100",
-    .next_path = "$last.id",
+    .next_path = "results.$last.id",
     .next_tmpl = "https://api.obis.org/v3/occurrence?scientificname={q}&size=100&after={v}",
     .id_keys = "id",
     .array_path = "results",
