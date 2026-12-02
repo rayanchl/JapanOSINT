@@ -9,6 +9,7 @@
 #include "../../lib/arcgis_dir.h"
 #include "../../core/httpclient.h"
 #include "../../third_party/cJSON.h"
+#include "free_port.h"
 #include <assert.h>
 #include <signal.h>
 #include <stdio.h>
@@ -128,11 +129,20 @@ static cJSON *props_of(cap *c, const char *key_substr) {
 }
 
 int main(void) {
-  int port = 18377;
-  if (stub_start(port) != 0) {
-    printf("test_arcgis_dir: stub unavailable, skipped\n");
+  /* The outbound floor refuses loopback by default (2026-11-12) and the
+   * sandbox's egress proxy must not carry it: this test's stub is on
+   * 127.0.0.1. Without this the stub never answered and the whole test was
+   * silently skipped (and so passed) from that date on. */
+  setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
+  setenv("NO_PROXY", "127.0.0.1,localhost", 1);
+  setenv("no_proxy", "127.0.0.1,localhost", 1);
+  http_client_global_init();
+  int port = jo_free_port();
+  if (port <= 0 || stub_start(port) != 0) {
+    /* A stub that cannot start is a FAILED test, never a pass with no assertions. */
+    printf("FAIL  test_arcgis_dir: python3 stub did not start on port %d\n", port);
     stub_stop();
-    return 0;
+    return 1;
   }
   http_client *hc = http_client_new();
   source_ctx ctx;
@@ -157,8 +167,10 @@ int main(void) {
   int rc = arcgis_dir_walk(&ctx, &s1, "unit-arcgis", base, "service", "en", "[\"arcgis\"]");
   ok(rc == 0, "returns 0: records were emitted even though one folder failed");
   ok(count_type(&c1, "service") >= 4, "root service + 3 Hydro + 1 Hazards services emitted (folder names alone are NOT records)");
+  char expect_url[200];
+  snprintf(expect_url, sizeof expect_url, "%s/Basemap/MapServer", base);
   cJSON *p = props_of(&c1, "Basemap");
-  ok(p && !strcmp(cJSON_GetObjectItem(p, "service_url")->valuestring, "http://127.0.0.1:18377/ok/rest/services/Basemap/MapServer"),
+  ok(p && !strcmp(cJSON_GetObjectItem(p, "service_url")->valuestring, expect_url),
      "root service_url composed as base/name/type");
   ok(p && !strcmp(cJSON_GetObjectItem(p, "id")->valuestring, "Basemap/MapServer"), "id composed as name/type");
   cJSON_Delete(p);

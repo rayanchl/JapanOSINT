@@ -103,7 +103,7 @@ OVERRIDES = {
     # which no KEYWORD or CATEGORY_GROUP rule covers, so without this the
     # check reports it UNASSIGNED. The other two are listed beside it so the
     # grouping is stated rather than left to a substring match on the key.
-    "hp3b54_jpwporg": "grp_legal", "hp3b54_jpwpmedia": "grp_media",
+    "hp3b54_jpwporg": "grp_legal", "hp3b54_jpwpmedia": "grp_government",   # 2026-12-02: see the R6-07 block below
     "hp3b54_jpwpcorp": "grp_corporate",
     "hp3b45_jpwpculture": "grp_culture", "hp3b45_jpwpcyber": "grp_cyber", "hp3b45_jpwpscience": "grp_science",
     "hp3b45_jpwpenv": "grp_environment", "hp3b45_jpwpgov": "grp_government",
@@ -146,7 +146,7 @@ OVERRIDES = {
     "hp3b19_landreg": "grp_corporate", "hp3b19_idbridge": "grp_osint",
     "hp3b22_deeparchive": "grp_osint", "hp3b20_standards": "grp_osint", "hp3b19_reference": "grp_osint",
     "hp3b24_jpbulk": "grp_osint", "hp_people_ident": "grp_social",
-    "hp3b22_pastechat": "grp_cyber", "hp3b22_extortion": "grp_cyber", "hp3b22_onion": "grp_cyber",
+    "hp3b22_pastechat": "grp_social", "hp3b22_extortion": "grp_cyber", "hp3b22_onion": "grp_cyber",
     "hp3b23_jpcyber": "grp_cyber", "hp3b19_cyber": "grp_cyber",
     "hp3b25_jpdeep": "grp_cyber", "hp3b28_jpdeepweb": "grp_cyber", "hp3b33_supplychain": "grp_cyber",
     "hp3b35_strings": "grp_cyber", "hp3b34_ndjson": "grp_cyber", "hp_netintel_deep": "grp_cyber",
@@ -229,6 +229,36 @@ OVERRIDES = {
     # 1,151 of 1,160 *.ac.jp university/college sites and had gone to Education
     # through its `education` category.
     "hp3b57_jpedu": "grp_science",
+    # R6-07 collector-by-collector pass (2026-12-02): rows read by name and
+    # category against the group each collector sat in. Each line is a collector
+    # whose group contradicted what its rows are; counts are rows.
+    #   hp3b68_webcams (86): webcams/river cameras, beside hp3b29a_webcams and
+    #     hp3b30_jpcam, filed under Infrastructure by the `infrastructure` category.
+    #   hp3b68_jpdisaster (4,199): ISUT/NIED flood-depth, damage and shelter data;
+    #     Environment's description names "flood and disaster feeds". The word
+    #     `disaster` in the key never matched a keyword (it has no `_` before it),
+    #     so the category tie (safety 1,707 / environment 1,648) decided.
+    #   hp3b22_pastechat (148, set above): 148 of 148 rows are Mastodon / Lemmy /
+    #     PeerTube / Discourse / Nostr / Matrix directories (category social);
+    #     none is a paste site.
+    #   hp3b57_jpinfra (27): 16 community-radio broadcasters, 5 airports, 3 railways,
+    #     3 tourism offices; the radio stations are the majority (media, as the
+    #     community radio of hp3b69_jpmedia).
+    #   hp3b54_jpwpmedia (15, set above): co-operatives, medical and land-surveyor
+    #     associations, a zoo; "information/event" is the WordPress post type, not
+    #     a publisher of media. Its label already says "public facilities & local bodies".
+    #   korea_gov (41): 23 newspaper feeds, 16 KMA forecasts, 2 government; the
+    #     precedent of seasia_gov / sasia_gov (mostly press).
+    #   taiwan_gov (31): 21 Taiwan Stock Exchange / TPEx rows, 8 Legislative Yuan, 2 CWA.
+    #   ua_legal (5): wanted-persons, stolen-vehicle, stolen-device, firearms and
+    #     missing-persons registers of the Ministry of Internal Affairs (police).
+    #   hp3b52_statsgov (2): ONS Algeria statistics releases + a Pakistani council's notices.
+    #   bh_statistics, qa_statistics: one row each, air-quality / coastal environmental
+    #     monitoring stations, not statistics offices.
+    "hp3b68_webcams": "grp_surveillance", "hp3b68_jpdisaster": "grp_environment",
+    "hp3b57_jpinfra": "grp_media", "korea_gov": "grp_media", "taiwan_gov": "grp_corporate",
+    "ua_legal": "grp_safety", "hp3b52_statsgov": "grp_opendata",
+    "bh_statistics": "grp_environment", "qa_statistics": "grp_environment",
     # CKAN / Socrata / OpenDataSoft PORTAL CATALOGUES filed under government because
     # their rows carry category `government`: the group description of Open data
     # portals names exactly these. Measured by name: ckanbulk 87/87 "every dataset",
@@ -470,7 +500,7 @@ LABELS = {
     "hp3b29a_webcams": ("Public webcams (batch 29)", "公開ウェブカメラ", None),
     "hp3b30_jpcam": ("Japan — webcams (batch 30)", "日本 ウェブカメラ", None),
     "hp3b33_supplychain": ("Software supply chain and package registries (batch 33)", "ソフトウェア・サプライチェーン", None),
-    "hp3b22_pastechat": ("Paste sites and chat leaks (batch 22)", "ペーストサイト・チャット", None),
+    "hp3b22_pastechat": ("Fediverse, forum & relay directories — Mastodon, Lemmy, PeerTube, Discourse, Nostr, Matrix (batch 22)", "フェディバース・フォーラム・リレー一覧", None),
     "hp3b22_extortion": ("Extortion and ransomware leak sites (batch 22)", "恐喝・ランサムウェア", None),
     "hp3b22_deeparchive": ("Web archives (batch 22)", "ウェブアーカイブ", None),
     "hp3b35_jpweko": ("Japan — JAIRO Cloud repositories (batch 35)", "日本 機関リポジトリ", None),
@@ -546,7 +576,9 @@ LABELS_AUDIT = {
     "hp3b57_jpmuni": "Japan — municipal & town websites (batch 57)",
     "hp3b57_jppref": "Japan — prefectural websites (batch 57)",
     "hp3b57_jppolice": "Japan — prefectural police websites (batch 57)",
-    "hp3b57_jpinfra": "Japan — airports, railways & transit operators (batch 57)",
+    "hp3b57_jpinfra": "Japan — community radio, airports, railways & tourism offices (batch 57)",
+    "hp3b68_webcams": "Webcams — river, road and municipal public cameras (batch 68)",
+    "hp3b68_jpdisaster": "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)",
     "hp3b48_igo": "International organisations, associations & institutions (batch 48)",
     # Japan institutions
     "hp3b57_jpedu": "Japan — universities & colleges: WordPress and site feeds (batch 57)",
@@ -833,7 +865,10 @@ BODY_COLLECTORS = {
     "igo_intergovernmental": ("Intergovernmental organisations", "政府間国際機関", None, "grp_government"),
     "igo_associations": ("International associations, federations & networks", "国際団体・連盟・ネットワーク", None, "grp_social"),
     "igo_companies_blogs": ("Companies & studios (filed with IGOs by Wikidata class)", "企業・スタジオ", "Game studios, publishers and company blogs Wikidata classed as think tanks.", "grp_corporate"),
-    "igo_other": ("Other / unclassified (Wikidata think-tank class)", "その他・未分類", "Bodies the name alone does not type.", "grp_government"),
+    # 2026-12-02: 16 of 16 sampled rows are game studios and small companies
+    # (Survios, Nordcurrent, Coatsink, Giochi Preziosi...), the same kind as
+    # igo_companies_blogs; category `international` is Wikidata's claim, not a subject.
+    "igo_other": ("Other / unclassified (Wikidata think-tank class)", "その他・未分類", "Bodies the name alone does not type.", "grp_corporate"),
     "uk_gov_local": ("UK — councils & local authorities", "英国 — 地方自治体", None, "grp_government"),
     "uk_gov_departments": ("UK — government departments", "英国 — 省庁", None, "grp_government"),
     "uk_gov_regulators": ("UK — regulators & commissions", "英国 — 規制当局", None, "grp_government"),

@@ -47,6 +47,8 @@ label of a `<region>_gis_<theme>` key from the same THEMES table, so nothing is
 hand-listed); `make collectors-def` + `make collectors-def-check` verify it.
 """
 import re, sys, collections, os, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import manifest
 
 R = lambda *p: re.compile('|'.join(p), re.I)
 
@@ -103,7 +105,7 @@ THEME_RULES = [
                   X('学校', '小学校', '中学校', '高校', '高等学校', '大学', '学区', '通学', '教育', '幼稚園', '学習', '図書館', 'gakkou', 'gakko', 'shougakkou', 'chuugakkou', 'shogakko', 'chugakko', 'youchien', 'tosyokan'))),
  ('transport', R(S('road', 'roadway', 'street', 'highway', 'motorway', 'freeway', 'interstate', 'route', 'bus\\b', 'buses', 'busstop', 'bstop', 'bus stop', 'stops?\\b', 'transit', 'tram', 'metro\\b', 'subway', 'rail', 'train', 'airport', 'airfield', 'airstrip', 'airspace', 'heliport', 'port\\b', 'ports\\b', 'harbo', 'ferr', 'marina', 'boat (ramp|launch)', 'bike', 'bicycle', 'cycl', 'greenway', 'sidewalk', 'crosswalk', 'crossing', 'pedestrian', 'bridge', 'tunnel', 'overpass', 'intersection', 'signal', 'traffic', 'parking', 'park and ride', 'park-and-ride', 'plow', 'snow route', 'winter maintenance', 'paving', 'pavement', 'centerline', 'center line', 'mile ?(post|marker)', 'milepost', 'corridor', 'transport', 'mobility', 'vehicle', 'taxi', 'scooter', 'divvy', 'ev\\b', 'adt\\b', 'aadt', 'curb', 'lane\\b', 'lanes\\b', 'detour', 'closure', 'fietspad', 'fietsroute', 'fietsnet', 'fietsen', 'wegen', 'weg\\b', 'straat', 'straten', 'parkeer', 'parkeren', 'bushalte', 'halte', 'spoor', 'trein', 'treinstation', 'station (bus|train|rail|metro)', 'vei\\b', 'veg\\b', 'veier', 'fylkesveg', 'riksveg', 'fotrute', 'sykkel', 'ferje', 'gang og sykkel', 'gangvei', 'trafikk', 'väg', 'gata', 'gator', 'cykel', 'trafik', 'straße', 'strasse', 'strassen', 'bahn', 'haltestelle', 'radweg', 'verkehr', 'rue\\b', 'rues\\b', 'voirie', 'chaussée', 'arrêt', 'transports', 'stationnement', 'horodateur', 'circulation', 'carretera', 'calle', 'parada', 'estrada', 'rua\\b', 'ruas', 'ciclovia', 'aeroporto', 'aeropuerto', 'ponte', 'puente', 'brug', 'viaduct', 'strada', 'strade', 'fermata', 'logradouro', 'tronçon', 'troncon', 'tramo', 'trecho', 'pdipr', 'randonnée', 'sentier'),
                     X('道路', '橋', 'トンネル', '歩道', '横断', '交通', 'バス', '鉄道', '駅', '空港', '港', '路線', '停留所', '自転車', '駐車', '駐輪', '踏切', '信号', '通学路', '中心線', '中央帯', '除雪', '防雪', '橋梁', '道路台帳', 'douro', 'kyouryou', 'kyoryo', 'tonneru', 'chushajo', 'chuushajou', 'kousaten', '平均車速', '車速', '渋滞', '立体交差', '交差点', 'fusyoujiko', 'ガソリンスタンド', 'gasorin', '給油', 'railway', 'tcd_points', 'tetsudo', 'tetudo', '高速', 'kousoku', '林道', 'rindo', '通行', '通れる', '区間', 'kukan', '測点', '路', 'アンダーパス', 'underpass', '構造化', '管理課', '国道', '県道', '市道', 'kokudo', 'kendo', 'shido'))),
- ('culture_recreation', R(S('park\\b', 'parks\\b', 'park and recreation', 'recreation', 'playground', 'playfield', 'trailhead', 'trail\\b', 'trails\\b', 'picnic', 'golf', 'sports?\\b', 'athletic', 'stadium', 'ball ?field', 'courts?\\b', 'basketball', 'tennis', 'pickleball', 'bbq', 'grill', 'pool\\b', 'pools\\b', 'swimming', 'splash pad', 'dog park', 'skate', 'camp(ground|site)?s?\\b', 'boat ramp', 'fishing', 'hunting', 'museum', 'theat', 'cemeter', 'graves?\\b', 'burial', 'historic', 'heritage', 'monument', 'landmark', 'cultural', 'culture', 'public art', 'tourism', 'tourist', 'attraction', 'visitor', 'points? of interest', 'poi\\b', 'amenit', 'community (center|centre)', 'rec ?center', 'civic center', 'worship', 'church', 'temple', 'shrine', 'religious', 'zoo\\b', 'botanical', 'garden', 'open space', 'green ?space', 'natural area', 'nature (reserve|preserve)', 'preserve', 'scenic', 'viewpoint', 'overlook', 'festival', 'kunstobject', 'kunst', 'speelplaats', 'speeltuin', 'sportveld', 'sportpark', 'begraafplaats', 'erfgoed', 'cultuur', 'kerk', 'klatring', 'turistcenter', 'turhytte', 'turist', 'friluft', 'stiar', 'stier\\b', 'sti\\b', 'kulturminne', 'fornminne', 'kultur', 'idrett', 'idrott', 'spielplatz', 'friedhof', 'denkmal', 'freizeit', 'sehenswürd', 'parc\\b', 'parcs\\b', 'jardin', 'cimeti', 'patrimoine', 'sport\\b', 'loisir', 'musée', 'randonn', 'parque', 'jard[ií]n', 'cementerio', 'patrim[oó]nio', 'cultura', 'mercado', 'mercati'),
+ ('culture_recreation', R(S('park\\b', 'parks\\b', 'park and recreation', 'recreation', 'playground', 'playfield', 'trailhead', 'trail\\b', 'trails\\b', 'picnic', 'golf', 'sports?\\b', 'athletic', 'stadium', 'ball ?field', 'courts?\\b', 'basketball', 'tennis', 'pickleball', 'bbq', 'grill', 'pool\\b', 'pools\\b', 'swimming', 'splash pad', 'dog park', 'skate', 'camp(ground|site)?s?\\b', 'boat ramp', 'fishing', 'hunting', 'museum', 'theat', 'cemeter', 'graves?\\b', 'burial', 'historic', 'heritage', 'monument', 'landmark', 'cultural', 'culture', 'public art', 'tourism', 'tourist', 'attraction', 'visitor', 'points? of interest', 'poi\\b', 'amenit', 'community (center|centre)', 'rec ?center', 'civic center', 'worship', 'church', 'temple', 'shrine', 'religious', 'zoo\\b', 'botanical', 'garden', 'open space', 'green ?space', 'natural area', 'nature (reserve|preserve)', 'preserve', 'scenic', 'viewpoint', 'overlook', 'festival', 'kunstobject', 'kunst', 'speelplaats', 'speeltuin', 'sportveld', 'sportpark', 'begraafplaats', 'erfgoed', 'cultuur', 'kerk', 'klatring', 'turistcenter', 'turhytte', 'turist', 'friluft', 'stiar', 'stier\\b', 'sti\\b', 'kulturminne', 'fornminne', 'kultur', 'idrett', 'idrott', 'spielplatz', 'friedhof', 'denkmal', 'freizeit', 'sehenswürd', 'parc\\b', 'parcs\\b', 'jardin', 'cimeti', 'patrimoine', 'sport\\b', 'loisir', 'musée', 'randonn', 'parque', 'jard[ií]n', 'cementerio', 'patrim[oó]nio', 'cultura\\b'),   # not bare 'cultura': Portuguese 'Culturas' is CROPS (R6-07); 'mercado'/'mercati' are markets, economy_business
                           X('公園', 'koen', 'kouen', '文化財', 'bunkazai', '文化', '史跡', '観光', 'kanko', '眺望', 'chobo', 'スポーツ', '運動', '体育', '広場', '遊具', '墓地', '寺', '神社', '名所', '景勝', 'キャンプ', 'ゴルフ', 'プール', '博物館', '美術館', 'イベント', '祭', 'ライブカメラ', 'パンマップ', '歴史', '遺跡', '遊歩道', 'ハイキング', '登山', '温泉', 'ベンチ', '休憩', '火葬', 'kasou', '葬', '眺望', 'チーズ', '動物', '飛行機', '風景', '写真', '投稿', '写真撮影', 'photo', '推奨', '食堂', 'ショップ'))),
  ('planning_zoning', R(S('zoning', 'overlay', 'future land use', 'land use (plan|designation|map|category)', 'general plan', 'comprehensive plan', 'comp plan', 'master plan', 'specific plan', 'plan(ning)? (area|zone|district|boundary|map|application|proposal|reserve)', 'planning', 'zonage', 'plu\\b', 'plui', 'bestemmingsplan', 'bebouwing', 'bebouwde', 'detaljplan', 'bebauungsplan', 'flächennutzung', 'kommuneplan', 'kplan', 'kpa', 'reguleringsplan', 'planreserve', 'development', 'redevelopment', 'rezoning', 'annex', 'variance', 'permit', 'permitted', 'building permit', 'application', 'entitlement', 'tif\\b', 'tax increment', 'opportunity zone', 'historic district', 'conservation area', 'design (review|district)', 'urban (growth|renewal|development)', 'growth (boundary|area)', 'setback', 'height (limit|district|overlay)', 'floor area', 'density', 'affordable', 'housing (element|site|opportunity|project)', 'site inventory', 'objective', 'strategic', 'settlement', 'infill', 'allocation', 'urbaniz', 'urbanismo', 'ordenaci', 'planeamento', 'pdm\\b', 'ordenamento', 'plan\\b', 'plans\\b', 'planned', 'proposed', 'future', 'ldp\\b', 'rmkrfo', 'consultation', 'concession', 'enforcement', 'licen[cs]'),
                         X('開発', '建築', '届出', '許可', '誘導', 'zoneamento'))),
@@ -145,7 +147,7 @@ EXTRA = {
                   x=[]),
  'culture_recreation': dict(s=['sporthal', 'sporthall', 'speelplek', 'speelplaats', 'play space', 'play area', 'playspace', 'konst', 'clocher', 'parcours', 'ens ouverts', 'celtic', 'archeologisch', 'terrasvlak', 'cultuurhistor', 'molen', 'kasteel', 'kerk', 'kapel', 'kapelle', 'kirche', 'schloss', 'burg\\b', 'monastery', 'abbaye', 'abbey', 'cathedral', 'church', 'chapel', 'mosque', 'synagogue', 'museu', 'museo', 'teatro', 'teatr', 'cinema', 'kino', 'bibliothe', 'zwembad', 'schwimmbad', 'badeplatz', 'badestelle', 'strandbad', 'sportanlage', 'sportplatz', 'sportplads', 'idrætsanlæg', 'idrottsplats', 'fotball', 'football', 'soccer', 'rugby', 'cricket', 'wandel', 'wander', 'vandr', 'turist', 'turstier', 'turløype', 'ski\\b', 'skiløype', 'langrenn', 'klatring', 'climb', 'boulder', 'rodel', 'bad\\b', 'sauna', 'terme', 'picnic', 'pique', 'campeggio', 'camping', 'caravan', 'wohnmobil', 'stellplatz', 'aire de', 'ludique', 'jeux', 'jeu\\b', 'aire de jeux', 'plaine de jeux', 'skatepark', 'pumptrack', 'bmx', 'recr', 'ocio', 'lazer', 'divertiment'],
                           x=['火葬場', '火葬']),
- 'economy_business': dict(s=['terras', 'terrasvlak', 'horeca', 'winkel', 'markt', 'wochenmarkt', 'gaststätte', 'gastronom', 'restaurant', 'café', 'bar\\b', 'pub\\b', 'brasserie', 'boulangerie', 'commerce', 'commerçant', 'kommersiell', 'næring', 'næringsliv', 'verksamhet', 'verksamheter', 'ubyggnadsriktning', 'foretag', 'företag', 'arbeitsplatz', 'gewerbegebiet', 'industriegebiet', 'bedrijventerrein', 'zone artisanale', 'zone industrielle', 'zone d.activit', 'polígono', 'poligono industrial', 'agricol', 'landwirt', 'landbouw', 'boerderij', 'vineyard', 'viticol', 'vignoble', 'aoc\\b', 'igp\\b', 'mercados', 'app_mercados', 'mercato', 'mercati', 'tienda', 'comercial', 'turismo', 'alojamiento', 'hotel', 'hostel', 'airbnb', 'overnatting', 'overnattning', 'logi\\b'],
+ 'economy_business': dict(s=['mercado', 'mercati', 'terras', 'terrasvlak', 'horeca', 'winkel', 'markt', 'wochenmarkt', 'gaststätte', 'gastronom', 'restaurant', 'café', 'bar\\b', 'pub\\b', 'brasserie', 'boulangerie', 'commerce', 'commerçant', 'kommersiell', 'næring', 'næringsliv', 'verksamhet', 'verksamheter', 'ubyggnadsriktning', 'foretag', 'företag', 'arbeitsplatz', 'gewerbegebiet', 'industriegebiet', 'bedrijventerrein', 'zone artisanale', 'zone industrielle', 'zone d.activit', 'polígono', 'poligono industrial', 'agricol', 'landwirt', 'landbouw', 'boerderij', 'vineyard', 'viticol', 'vignoble', 'aoc\\b', 'igp\\b', 'mercados', 'app_mercados', 'mercato', 'mercati', 'tienda', 'comercial', 'turismo', 'alojamiento', 'hotel', 'hostel', 'airbnb', 'overnatting', 'overnattning', 'logi\\b'],
                         x=[]),
  'imagery_basemap': dict(s=['dybdekurve', 'depth contour', 'bathymetr', 'grid\\b', 'cuadricula', ],
                          x=[]),
@@ -525,22 +527,31 @@ def cmd_apply(plan, files):
 
 
 def cmd_manifest(plan, files):
+    # Read and rewritten through manifest.py (rule 4c: one parser). A line that
+    # looks like a row and is not, or whose opts repeat a key, is left as it is
+    # and COUNTED -- never silently skipped as if it were a comment.
     for f in files:
-        out = []; n = 0; miss = 0
-        for line in open(f, encoding='utf-8'):
-            if line.startswith('#') or '|' not in line:
-                out.append(line); continue
-            fld = line.rstrip('\n').split('|')
-            if fld[0] not in plan or plan[fld[0]][1] == '-':
-                miss += 1; out.append(line); continue
-            _, key, cat = plan[fld[0]]
-            while len(fld) < 13:
-                fld.append('')
-            fld[3] = cat
-            fld[12] = (fld[12] + ';' if fld[12] else '') + f'collector={key}'
-            out.append('|'.join(fld) + '\n'); n += 1
+        out = []; n = 0; miss = 0; bad = 0
+        for lno, raw, kind, row in manifest.iter_lines(f):
+            if kind == 'skip':
+                out.append(raw + '\n'); continue
+            if kind == 'bad':
+                bad += 1; out.append(raw + '\n')
+                print(f'{f}:{lno}: NOT CHECKED, {raw.count("|") + 1} fields', file=sys.stderr)
+                continue
+            if row['id'] not in plan or plan[row['id']][1] == '-':
+                miss += 1; out.append(raw + '\n'); continue
+            _, key, cat = plan[row['id']]
+            opts = manifest.set_opt(row['opts'], 'collector', key)
+            if opts is None:
+                bad += 1; out.append(raw + '\n')
+                print(f'{f}:{lno}: NOT CHECKED, duplicate key in opts', file=sys.stderr)
+                continue
+            row['category'] = cat
+            row['opts'] = opts
+            out.append(manifest.join_row(row) + '\n'); n += 1
         open(f, 'w', encoding='utf-8').write(''.join(out))
-        print(f'{f}: {n} rows mirrored, {miss} rows not in the tree (left as they are)', file=sys.stderr)
+        print(f'{f}: {n} rows mirrored, {miss} rows not in the tree (left as they are), {bad} not checked', file=sys.stderr)
 
 
 def cmd_summary(plan):

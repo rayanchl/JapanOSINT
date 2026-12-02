@@ -109,6 +109,26 @@ def opt(row, key, default=None):
     return o.get(key, default)
 
 
+def set_opt(opts, key, value):
+    """The opts field with `key` set to `value`: replaced where the key is
+    already present once, appended where absent. A row whose opts repeat any key is NOT
+    resolved here (-> None): the caller leaves that row alone and says so."""
+    _o, dups, _j = parse_opts(opts)
+    if dups:
+        return None
+    toks = split_opts(opts)
+    for i, kv in enumerate(toks):
+        if kv.partition("=")[0].strip() == key and "=" in kv:
+            toks[i] = "%s=%s" % (key, value)
+            return ";".join(t for t in toks if t)
+    return ";".join([t for t in toks if t] + ["%s=%s" % (key, value)])
+
+
+def join_row(row):
+    """A row dict from iter_lines() -> its manifest line (no newline)."""
+    return "|".join(row[c] for c in COLS)
+
+
 # ── line-level reading ───────────────────────────────────────────────────────
 # Kinds: "row" (a parsed dict), "skip" (blank or comment), "bad" (a line that
 # looks like a row and is not). Nothing is dropped on the floor.

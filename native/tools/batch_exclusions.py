@@ -121,6 +121,7 @@ COLLECTORS = os.path.join(NATIVE, "collectors")
 sys.path.insert(0, HERE)
 from manifest import iter_lines                             # noqa: E402
 import ctable                                               # noqa: E402  (THE C row reader)
+import jo_registry                                          # noqa: E402  (THE --list-sources reader)
 
 URL_FIELD = re.compile(r'\.(?:url|detail_url)\s*=\s*"([^"]+)"')
 # The same field, with every adjacent literal of its value (after macro
@@ -357,11 +358,7 @@ def ids_from_binary(binpath):
                            text=True, env=env, timeout=900)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    out = set()
-    for line in (p.stdout or "").splitlines():
-        m = re.match(r"^(\S+)\s+collector=", line)
-        if m:
-            out.add(m.group(1))
+    out = {sid for sid, _c, _i in jo_registry.parse_list_sources(p.stdout)}
     if not out:
         raise SystemExit("--bin %s produced no source list; refusing to report "
                          "on an id set this tool did not get.\n%s"

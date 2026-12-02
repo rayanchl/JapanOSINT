@@ -23692,7 +23692,7 @@ static const hp_source HP3B60_EU[] = {
   { .id = "JO60_EUGIS_4DEC4DD077", .name = "Município de Mafra — "
       "REOT2024_OB_313_Bio_ServicosEco_PolinizacaoCulturas",
     .name_ja = "Município de Mafra — REOT2024_OB_313_Bio_ServicosEco_PolinizacaoCulturas",
-    .category = "geospatial", .collector = "eu_gis_culture_recreation", .portal = "https://services6.arcgis.com",
+    .category = "geospatial", .collector = "eu_gis_economy_business", .portal = "https://services6.arcgis.com",
     .record_type = "gis-feature",
     .tags = "\"arcgis\",\"europe\",\"government\",\"gis\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

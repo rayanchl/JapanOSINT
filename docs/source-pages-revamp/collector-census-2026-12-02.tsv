@@ -114,8 +114,8 @@ eu_corporate	8	corporate:8
 eu_energy	4	energy:4
 eu_environment	5	environment:5
 eu_gis_boundaries	1291	geospatial:978;infrastructure:170;environment:99
-eu_gis_culture_recreation	379	geospatial:242;infrastructure:41;environment:30
-eu_gis_economy_business	63	geospatial:46;environment:6;transport:6
+eu_gis_culture_recreation	377	geospatial:240;infrastructure:41;environment:30
+eu_gis_economy_business	65	geospatial:48;environment:6;transport:6
 eu_gis_education	64	geospatial:54;infrastructure:5;environment:3
 eu_gis_elections_admin	148	geospatial:73;infrastructure:72;environment:1
 eu_gis_environment_hazards	2223	environment:942;geospatial:923;infrastructure:203
