@@ -2082,7 +2082,12 @@ int media_analyze_batch(db_handle *db, http_client *http, int limit,
       free(sid);
       continue;
     }
+    /* Range is only a request: with no default body ceiling a server that
+     * ignores it would stream into this malloc unbounded. Bound the read at
+     * what is checked below, +1 so "over cap" is still told from "at cap". */
+    size_t prev_ceil = http_run_body_ceiling_set((size_t)maxb + 1);
     int rc = upload ? 0 : http_request_strict(http, "GET", a->url, hdrs, NULL, 0, tmo, 1, 1, &r);
+    http_run_body_ceiling_set(prev_ceil);
     if (rc != 0 || (r.status != 200 && r.status != 206) ||
         !r.body || r.body_len < 16) {
       http_response_free(&r);
