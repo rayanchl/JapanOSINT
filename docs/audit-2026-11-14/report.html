@@ -134,19 +134,19 @@ a{color:var(--accent)}
       <div class="scroll"><table>
         <tr><th>Check</th><th>Result</th></tr>
         <tr><td>Full build, <code>-Wall -Wextra</code>, 1,889 objects</td><td><span class="pill okp">pass</span> 0 warnings</td></tr>
-        <tr><td><code>lint-sources</code></td><td><span class="pill okp">pass</span> 85,767 source defs</td></tr>
+        <tr><td><code>lint-sources</code></td><td><span class="pill okp">pass</span> 111,255 source defs</td></tr>
         <tr><td><code>source-floor</code>, <code>registry-floor</code></td><td><span class="pill okp">pass</span> 0 duplicates, 0 dropped, 0 never-runs</td></tr>
-        <tr><td><code>audit-sources</code> strict set</td><td><span class="pill okp">pass</span> 386 files, 0 findings</td></tr>
-        <tr><td><code>collectors-def-check</code></td><td><span class="pill okp">pass</span> 654 collectors, 0 unassigned</td></tr>
+        <tr><td><code>audit-sources</code> strict set</td><td><span class="pill okp">pass</span> 427 strict files and the rest of the tree, 0 findings (the gate now fails on any)</td></tr>
+        <tr><td><code>collectors-def-check</code></td><td><span class="pill okp">pass</span> 775 collectors, 0 unassigned</td></tr>
         <tr><td><code>hptest</code>, <code>pagewalktest</code>, <code>htmlparsetest</code>, <code>rsstest</code>, <code>authtest</code></td><td><span class="pill okp">pass</span></td></tr>
-        <tr><td>Web client: <code>vitest</code> and <code>vite build</code></td><td><span class="pill okp">pass</span> 200 tests; main bundle 2.8 MB</td></tr>
+        <tr><td>Web client: <code>vitest</code> and <code>vite build</code></td><td><span class="pill okp">pass</span> 269 tests, lint 0 warnings</td></tr>
         <tr><td><code>test_sourceapi</code> after reclassification</td><td><span class="pill okp">pass</span></td></tr>
-        <tr><td>Full <code>make unit</code> on the final tree (2026-11-24)</td><td><span class="pill okp">pass</span> 143 unit test files</td></tr>
-        <tr><td>Concurrency gate, <code>tools-selftest</code>, <code>env-doc-check</code> (478 variables)</td><td><span class="pill okp">pass</span></td></tr>
+        <tr><td>Full <code>make unit</code> on the merged tree (2026-12-02)</td><td><span class="pill okp">pass</span> 159 unit test files</td></tr>
+        <tr><td>Concurrency gate, <code>tools-selftest</code>, <code>env-doc-check</code></td><td><span class="pill okp">pass</span></td></tr>
         <tr><td>Regression: 300 sources that worked at the audit</td><td><span class="pill okp">295 work</span> 5 network failures, disclosed</td></tr>
         <tr><td>Swift 6.2 syntax check, 154 files; API and model layer type-check and JSON decode</td><td><span class="pill okp">pass</span> on Linux</td></tr>
         <tr><td>Scheduler boot, 15 min, 96 workers (new default)</td><td>4,434 runs, 3.81M records, 0 refused; one pass in 5.8 h</td></tr>
-        <tr><td>TSan, ASan, macOS, iOS build, Docker image</td><td>not run: the CI trigger was refused for this session</td></tr>
+        <tr><td>CI on draft PR #93 (2026-12-02)</td><td>iOS app build in Xcode (the 20 iOS fixes compile; the widget and share targets under <code>ios/Unbuilt/</code> are not part of it), web client, fuzz and one thread-sanitizer job pass; build-and-test, ASan, thread-sanitizer and macOS were still running when this was written</td></tr>
       </table></div>
     </div>
     <div>
@@ -505,27 +505,27 @@ const ISS=[
 ["WEB-18","low",0,"Main bundle is 2.8 MB because the map page is imported eagerly","client App.jsx:9","lazy() the map page.",1],
 ["WEB-19","low",0,"Status summary polled every 30 s and stats every 60 s even when the tab is hidden","client SourcesListPage.jsx:69; useDataSources.js:39","Pause when hidden.",1],
 ["WEB-20","low",0,"No test covers Run now, the cadence gate, or the screens that load the full registry","client sourcePages.test.jsx","Add those tests.",1],
-["IOS-01","critical",0,"Dashboard downloads the full /api/status (every source) on each open and refresh, against a 120 s timeout","ios SourceDashboardTab.swift:621; API.swift:217","/api/status?summary=1, /api/collectors, /api/sources/search with paging.",3],
-["IOS-02","critical",0,"Main-actor work over every row on each state change, including one chart dot per source and an O(n²) settings form","ios SourceDashboardTab.swift:234-445; SourceScheduleSettingsView.swift:30-75","Goes away with server paging; meanwhile counts not dots, lazy lists, dictionary lookup.",3],
-["IOS-03","critical",0,"Intel tab downloads all of /api/intel/sources and rewrites every row in SwiftData on the main actor, again after each Run tap","ios IntelTab.swift:314; Persistence/IntelCache.swift:11-42","Page the catalogue; refresh one row after a run.",3],
-["IOS-04","critical",0,"Run all sources posts a run for every registered source with no confirmation and swallowed errors","ios IntelTab.swift:329-366","Remove, or scope to one collector with a count confirmation.",3],
-["IOS-05","high",1,"Run now on a pivot reports ran: 0 new rows although nothing ran","ios SourceDashboardTab.swift:891; core/httpd.c:1821","Same server change as WEB-01; disable Run for pivots until then.",3],
-["IOS-06","high",0,"Long runs always show failed: the client timeout is 120 s despite comments saying none","ios API.swift:34-38, 112-117","Make the run a job the client polls.",3],
-["IOS-07","high",0,"Operator access is hardcoded to one email address in the app","ios Auth/PlatformAdmin.swift:12","Ask the server, as the web client does.",3],
-["IOS-08","high",0,"Map layers are capped at 10,000 by the server and decimated to 500 on the device with no N of M shown","ios MapTab.swift:819-872, 1004; core/dataapi.c:287","Read _meta; show the counts; page with /api/layers/:id/geojson.",3],
-["IOS-09","high",1,"Restart server button reports success; the server answers 501","ios API.swift:492; AdminPanel.swift:208; core/httpd.c:3186","Remove the control or surface the 501.",3],
-["IOS-10","medium",0,"Item uid is not percent-encoded in three routes (uids contain | and :)","ios API.swift:366, 372, 378","Encode as similarItems already does.",3],
-["IOS-11","medium",0,"Fetch-failure and shape notices render as ordinary findings","ios Models.swift:720-725","Match collector-*-notice plus collector-fetch-failure; show the reason fields.",3],
-["IOS-12","medium",0,"Dashboard has no filter for kind, engine or pending; pods are not distinguished","ios SourceDashboardTab.swift:30","Take facets from /api/sources/search.",3],
-["IOS-13","medium",0,"Source detail has no notices, run history, data shape, settings or interval","ios SourceDashboardTab.swift:756-855","Mirror the web source page.",3],
-["IOS-14","medium",0,"waitsForConnectivity delays the offline screen by up to two minutes","ios API.swift:39","Turn it off or override per request.",3],
-["IOS-15","medium",0,"Per-source item search never cancels the previous request; an older response can overwrite a newer one","ios IntelSourceItemsView.swift:102-107","task(id:) with a debounce.",3],
-["IOS-16","medium",0,"API keys and Breach screens pull the full status dump to decorate a view","ios ApiKeysView.swift:300; BreachCorpusView.swift:480","Filtered search or summary.",3],
+["IOS-01","critical",0,"Dashboard downloads the full /api/status (every source) on each open and refresh, against a 120 s timeout","ios SourceDashboardTab.swift:621; API.swift:217","/api/status?summary=1, /api/collectors, /api/sources/search with paging.",1],
+["IOS-02","critical",0,"Main-actor work over every row on each state change, including one chart dot per source and an O(n²) settings form","ios SourceDashboardTab.swift:234-445; SourceScheduleSettingsView.swift:30-75","Goes away with server paging; meanwhile counts not dots, lazy lists, dictionary lookup.",1],
+["IOS-03","critical",0,"Intel tab downloads all of /api/intel/sources and rewrites every row in SwiftData on the main actor, again after each Run tap","ios IntelTab.swift:314; Persistence/IntelCache.swift:11-42","Page the catalogue; refresh one row after a run.",1],
+["IOS-04","critical",0,"Run all sources posts a run for every registered source with no confirmation and swallowed errors","ios IntelTab.swift:329-366","Remove, or scope to one collector with a count confirmation.",1],
+["IOS-05","high",1,"Run now on a pivot reports ran: 0 new rows although nothing ran","ios SourceDashboardTab.swift:891; core/httpd.c:1821","Same server change as WEB-01; disable Run for pivots until then.",1],
+["IOS-06","high",0,"Long runs always show failed: the client timeout is 120 s despite comments saying none","ios API.swift:34-38, 112-117","Make the run a job the client polls.",1],
+["IOS-07","high",0,"Operator access is hardcoded to one email address in the app","ios Auth/PlatformAdmin.swift:12","Ask the server, as the web client does.",1],
+["IOS-08","high",0,"Map layers are capped at 10,000 by the server and decimated to 500 on the device with no N of M shown","ios MapTab.swift:819-872, 1004; core/dataapi.c:287","Read _meta; show the counts; page with /api/layers/:id/geojson.",1],
+["IOS-09","high",1,"Restart server button reports success; the server answers 501","ios API.swift:492; AdminPanel.swift:208; core/httpd.c:3186","Remove the control or surface the 501.",1],
+["IOS-10","medium",0,"Item uid is not percent-encoded in three routes (uids contain | and :)","ios API.swift:366, 372, 378","Encode as similarItems already does.",1],
+["IOS-11","medium",0,"Fetch-failure and shape notices render as ordinary findings","ios Models.swift:720-725","Match collector-*-notice plus collector-fetch-failure; show the reason fields.",1],
+["IOS-12","medium",0,"Dashboard has no filter for kind, engine or pending; pods are not distinguished","ios SourceDashboardTab.swift:30","Take facets from /api/sources/search.",1],
+["IOS-13","medium",0,"Source detail has no notices, run history, data shape, settings or interval","ios SourceDashboardTab.swift:756-855","Mirror the web source page.",1],
+["IOS-14","medium",0,"waitsForConnectivity delays the offline screen by up to two minutes","ios API.swift:39","Turn it off or override per request.",1],
+["IOS-15","medium",0,"Per-source item search never cancels the previous request; an older response can overwrite a newer one","ios IntelSourceItemsView.swift:102-107","task(id:) with a debounce.",1],
+["IOS-16","medium",0,"API keys and Breach screens pull the full status dump to decorate a view","ios ApiKeysView.swift:300; BreachCorpusView.swift:480","Filtered search or summary.",1],
 ["IOS-17","low",0,"Widgets and Share extension are not targets in the project; that code never compiles","ios project.pbxproj; EXTENSION_TARGETS_TODO.md","Add the targets or delete the code and plist entries.","needs Xcode: the project file is hand-maintained, so the targets were not added from here. The widget and share sources moved to ios/Unbuilt with the steps, and the app no longer pretends they exist"],
-["IOS-18","low",0,"SSE search stream sends the bearer token without the origin guard other requests use","ios API.swift:815-820","Reuse the guard.",3],
-["IOS-19","low",0,"Release default backend is a developer machine's hostname over plain http","ios BuildConfig.swift:24-29","Empty default, required at first launch.",3],
-["IOS-20","low",0,"Stale copy and hardcoded lists: 100+ collectors, thresholds never measured, showcase layer ids","ios OnboardingFlow.swift:375, 614; SimilarityThresholdsView.swift:49","Read counts from the server.",3],
-["IOS-21","low",0,"A force unwrap on scenes.first and a few unlabelled fixed limits (200 alerts, 200 cases, 12 runs)","ios Auth/OAuth.swift:162; AlertEventsView.swift:144","Guard; label the bounds.",3],
+["IOS-18","low",0,"SSE search stream sends the bearer token without the origin guard other requests use","ios API.swift:815-820","Reuse the guard.",1],
+["IOS-19","low",0,"Release default backend is a developer machine's hostname over plain http","ios BuildConfig.swift:24-29","Empty default, required at first launch.",1],
+["IOS-20","low",0,"Stale copy and hardcoded lists: 100+ collectors, thresholds never measured, showcase layer ids","ios OnboardingFlow.swift:375, 614; SimilarityThresholdsView.swift:49","Read counts from the server.",1],
+["IOS-21","low",0,"A force unwrap on scenes.first and a few unlabelled fixed limits (200 alerts, 200 cases, 12 runs)","ios Auth/OAuth.swift:162; AlertEventsView.swift:144","Guard; label the bounds.",1],
 ["OPS-01","high",0,"CLAUDE.md is 324 KB (about 80,000 tokens) and loads into every agent session","CLAUDE.md","Keep rules under 10 KB; move history to docs/.",1],
 ["OPS-02","high",0,"No hardening flags: no stack protector, FORTIFY_SOURCE, PIE or RELRO","native/Makefile:40","Add them, vendored objects included.",1],
 ["OPS-03","high",0,"No LICENSE; Mongoose (GPLv2 or commercial) vendored with no decision; no third-party notices","repo root; native/third_party","Add LICENSE and notices; decide on Mongoose.",1],
