@@ -193,7 +193,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_HP_DETAIL_MAX` |  | `lib/hpengine.c` |
 | `JO_HP_DETAIL_SEC` |  | `lib/hpengine.c` |
 | `JO_HTTP_BLOCK_PRIVATE` |  | `core/hostgate.c` |
-| `JO_HTTP_MAX_BODY` |  | `core/httpclient.c` |
 | `JO_HTTP_MAX_WORKERS` |  | `core/httpd.c` |
 | `JO_IMAGE_EMBED_MAX_WALK` | `512` | `core/image_vec.c` |
 | `JO_INGEST_BATCH` | `64` | `core/scheduler.c` |

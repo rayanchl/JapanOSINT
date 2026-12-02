@@ -1006,11 +1006,6 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   ctx.http        = http;
   ctx.llm         = llm;
   ctx.cancel      = &cancel;
-  /* The operator's per-source body ceiling: the scheduler resolved it and this
-   * path did not, so `http_body_ceiling_bytes` was ignored on every pivot run
-   * (audit 2026-11-07). Bound for the whole run, as the scheduler does. */
-  ctx.body_ceiling = sched_body_ceiling_for(db, def->id);
-  size_t prev_ceiling = http_run_body_ceiling_set(ctx.body_ceiling);
 
   /* THE WORKSPACE'S OWN KEY (2026-11-12, the repository owner's decision: "use
    * them for pivots"). A pivot dispatched for a workspace resolves the row's
@@ -1049,7 +1044,6 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   content_change_scope_begin(db, def->id);
 
   int rc = def->run(&ctx, run_sink);
-  http_run_body_ceiling_set(prev_ceiling);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
 
