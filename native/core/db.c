@@ -440,6 +440,14 @@ static int db_gate_busy(void *ctx, int count) {
 void db_set_busy_ms(sqlite3 *h, long ms) {
   if (ms < 1) ms = 1;
   sqlite3_busy_handler(h, db_gate_busy, (void *)(size_t)ms);
+  /* Remembered on the handle so a borrower can put it back (db_busy_ms_get):
+   * SQLite cannot report a handler's limit, and PRAGMA busy_timeout reads 0
+   * once a handler is installed. */
+  sqlite3_set_clientdata(h, "jo.busy_ms", (void *)(size_t)ms, NULL);
+}
+long db_busy_ms_get(sqlite3 *h) {
+  void *p = sqlite3_get_clientdata(h, "jo.busy_ms");
+  return p ? (long)(size_t)p : -1;
 }
 
 typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; long nstmt; } db_trace_ctx;
@@ -493,7 +501,8 @@ static void db_apply_pragmas(sqlite3 *h) {
    * too short at production load (2026-11-29, 24 workers, 21 min, 2.4 GB DB):
    * 105 "database is locked" lines and 19 runs whose sink refused records.
    * A worker that waits loses nothing; one that gives up drops data. The event
-   * loop is not affected: core/loopdl.c installs its own busy handler there. */
+   * loop is not affected: core/loopdl.c installs its own busy handler there.
+   * Nothing else may touch the handler (lint-sources busy-timeout-outside-db). */
   db_set_busy_ms(h, jo_env_int("JO_DB_BUSY_MS", 20000, 1000, 600000));
   sqlite3_exec(h, "PRAGMA synchronous=NORMAL;", NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA cache_size=-65536;", NULL, NULL, NULL);

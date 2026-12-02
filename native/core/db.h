@@ -90,5 +90,8 @@ int  db_writer_waiters(void);
 /* Lock-wait limit for one connection, through the gate-aware busy handler.
  * Use this, never PRAGMA busy_timeout (which would replace the handler). */
 void db_set_busy_ms(sqlite3 *h, long ms);
+/* The limit db_set_busy_ms last set on this handle, or -1 if none was set
+ * (SQLite cannot report it; PRAGMA busy_timeout reads 0 under a handler). */
+long db_busy_ms_get(sqlite3 *h);
 
 #endif

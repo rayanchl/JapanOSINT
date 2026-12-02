@@ -365,7 +365,7 @@ static void *dispatch_worker(void *arg) {
   disp_pool *p = (disp_pool *)arg;
   db_handle own = {0};
   if (db_attach(&own, NULL) != 0) return NULL;   /* jobs fall to other workers */
-  sqlite3_exec(own.h, "PRAGMA busy_timeout=30000;", NULL, NULL, NULL);
+  db_set_busy_ms(own.h, 30000);
   http_client *http = http_client_new();
   llm_client llm; llm_init(&llm, http);
   intel_sink sink = intel_sink_make(&own, "osint-search", "legacy");
