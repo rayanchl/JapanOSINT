@@ -569,7 +569,188 @@ def cmd_summary(plan):
         print(f'region {r}: {reg[r]} rows, other {oth[r]} ({100*oth[r]/reg[r]:.1f}%)')
 
 
+# ------------------------------------------------------------ open-data portal tables
+# 2026-12-02: the 12 dataset-per-row portal tables (23,247 rows, all category
+# `open-data`) were one collector each, so a subject browser could not find a
+# transport or health dataset. `od-plan` types a row by its DATASET TITLE (the part
+# after "<host> - "; the host and the description boilerplate name the portal, not
+# the subject) with first-match keyword rules over a CLOSED subject set, written to
+# be read against a hand-labelled sample:
+#     python3 tools/split_beats_by_theme.py od-eval ../docs/audit-2026-11-14/reaudit-2026-12-02/opendata-labelled-sample.tsv
+# prints precision and coverage per subject. Only the subjects in OD_SHIP (precision
+# >= 0.9 on that sample) are applied; every other row prints `-` and stays in its
+# portal collector, which is the honest home for a title no rule places with
+# confidence. The plan feeds the existing `apply` and `manifest` modes unchanged.
+import unicodedata
+
+OD_TABLES = ['hp3b63_euods', 'hp3b64_ckands', 'hp3b65_ckands', 'hp3b66_ckands', 'hp3b67_ckands',
+             'hp3b64_ods', 'hp3b65_ods', 'hp3b66_ods', 'hp3b67_ods', 'hp3b66_socrata',
+             'hp3b67_socrata', 'hp3b67_ckanhost']
+
+# subject: (group, label). The group names are the existing ones (gen_collectors_def.py).
+OD_SUBJECTS = {
+    'transport': 'grp_transport', 'health': 'grp_health', 'environment': 'grp_environment',
+    'energy_utilities': 'grp_infrastructure', 'safety': 'grp_safety', 'education': 'grp_education',
+    'culture': 'grp_culture', 'economy': 'grp_corporate', 'budget': 'grp_procurement',
+    'government': 'grp_government', 'geo': 'grp_geo',
+}
+
+
+def od_fold(s):
+    # Latin accents only: NFKD would split kana voicing marks (バ -> ハ).
+    out = []
+    for c in s:
+        if ord(c) < 0x250:
+            c = ''.join(x for x in unicodedata.normalize('NFKD', c) if not unicodedata.combining(x))
+        out.append(c)
+    return ''.join(out).lower()
+
+
+def od_title(name):
+    m = re.match(r'^\S+\s+(?:—|-)\s+(.*)$', name, re.S)
+    return m.group(1) if m else name
+
+
+def _od(*terms):
+    """terms are regex fragments; a plain word matches as a prefix (stem) at a word start."""
+    lat = [t for t in terms if '\\u' not in t]
+    cjk = [t for t in terms if '\\u' in t]      # no word boundaries in CJK
+    parts = []
+    if lat:
+        parts.append(r'\b(?:' + '|'.join(lat) + r')')
+    parts += cjk
+    return re.compile('|'.join(parts), re.I)
+
+
+# ORDER is the argument. An election is government before anything with "commune" or
+# "district" in it; health before safety (a death rate is a health table); a crash is
+# safety before it is traffic; budget before culture (a sports-club subsidy is spending).
+OD_RULES = [
+ ('economy', re.compile(r'(?=.*covid)(?=.*\b(business|entrepris|commerce))', re.I | re.S)),   # covid aid to businesses is an economy table
+ ('government', _od(r'election', r'electoral', r'elezion', r'eleccion', r'wahl', r'vote\b', r'votes\b', r'voting', r'voter',
+                    r'precinct', r'ballot', r'polling', r'lieux? de vote', r'conseils? municipa', r'deliberation',
+                    r'council meeting', r'city council', r'311\b', r'actos publicos')),
+ ('health', _od(r'covid', r'coronavirus', r'vaccin', r'health', r'hospital', r'\bnhs\b', r'prescrib', r'dispensed items',
+                r'pharmac', r'nursing home', r'medical', r'medicin', r'mortality', r'\bdeaths?\b', r'suicid', r'disease',
+                r'\bflu\b', r'epidemi', r'cancer', r'diabet', r'sante\b', r'\bwic\b', r'food (business|establishment|safety)',
+                r'restaurant (health|inspection)', r'health inspection', r'veterinar', r'pesticid', r'crop', r'cultivo',
+                r'agricult', r'cantines?', r'disabled', r'handicap', r'ryan white', r'birth',
+                r'clinic', r'dental', r'maladie', r'infection', r'salud', r'sanidad',
+                r'病院', r'医療', r'薬局', r'食品営業', r'食品衣生', r'保健',
+                r'感染', r'診療', r'介護', r'福祉')),
+ ('safety', _od(r'crimes?\b', r'criminal', r'police', r'polici', r'arrests?\b', r'fire (incident|department|station|call)',
+                r'homicide', r'crash', r'collision', r'accident', r'delinquen', r'jail', r'prison', r'sheriff',
+                r'court', r'juvenile', r'emergency (call|incident)', r'police', r'犯罪', r'消防', r'警察', r'交通事故',
+                r'火災')),
+ ('education', _od(r'school', r'ecoles?\b', r'escuela', r'colegio', r'schul', r'student', r'etudiant', r'estudiante',
+                   r'enrol', r'universit', r'college', r'diplom', r'education', r'apprentissage', r'educaci',
+                   r'matricula', r'enseignement', r'lycee', r'scolair', r'periscolaire', r'kindergarten',
+                   r'学校', r'大学', r'教育', r'幼稚園', r'学童')),
+ ('transport', _od(r'transit', r'\bbus\b', r'buses', r'bus stop', r'gtfs', r'trams?\b', r'tramway', r'metro\b', r'subway', r'traffic', r'trafic',
+                   r'road', r'route\b', r'routes\b', r'cycl', r'bicycl', r'bike', r'velo\b', r'parking', r'stationnement', r'\brail',
+                   r'railway', r'train\b', r'airport', r'aeroport', r'vehicle', r'vehicule', r'ridership', r'passengers?',
+                   r'viajeros', r'pedestrian', r'pietons?', r'lane closure', r'closures?\b', r'mobilit', r'transport', r'voirie',
+                   r'signalisation', r'opal tap', r'bridge', r'highway', r'\bcars\b',
+                   r'道路', r'交通', r'バス', r'鉄道', r'駐車', r'駐輪')),
+ ('energy_utilities', _od(r'energy', r'energie', r'energi\b', r'energia', r'electricity', r'electric (power|grid|utility|vehicle|consumption)', r'power\b', r'solar', r'wind\b', r'eolien',
+                          r'generat(ing|ion) capacity', r'sewer', r'wastewater', r'drinking water', r'water (network|main|supply|use)',
+                          r'agua potable', r'fuel', r'gas (network|consumption|station)', r'electricity', r'opwek', r'boilers?\b',
+                          r'uninterruptible', r'電力', r'下水', r'水道')),
+ ('environment', _od(r'air quality', r'qualite de l.air', r'weather', r'meteo', r'climat', r'precipitation', r'temperature',
+                     r'residuos', r'waste', r'dechets?', r'avfall', r'abfall', r'recycl', r'pollut', r'emission', r'\bco2\b',
+                     r'forest', r'foret', r'biodivers', r'\btrees?\b', r'arbres?\b', r'river\b', r'rivi', r'\btide', r'\bflood',
+                     r'water quality', r'groundwater', r'piezometr', r'hydro', r'wildlife', r'habitat', r'espaces? naturels?',
+                     r'noise\b', r'bruit', r'\bnature\b',
+                     r'環境', r'大気', r'気象', r'メタン', r'ガス状', r'たんはん')),
+ ('budget', _od(r'budget', r'compte administratif', r'expenditure', r'expenses', r'spending', r'revenue', r'appropriation',
+                r'payroll', r'salar', r'compensation', r'\bledger\b', r'subvention', r'arrecadacao', r'arrecadaci',
+                r'contracts?\b', r'contrats?\b', r'purchases?', r'procurement', r'tenders?', r'\bgrants?\b',
+                r'financial (report|statement)', r'capital projects?', r'tax (revenue|receipts)',
+                r'予算', r'決算', r'歳出', r'歳入', r'事業費')),
+ ('culture', _od(r'librar', r'bibliothe', r'biblioteca', r'museum', r'musee', r'theatre', r'theater', r'cinema', r'recreation',
+                 r'parks?\b', r'playground', r'playing pitch', r'sport', r'swimming', r'pool\b', r'\bzoo', r'touris', r'hotel',
+                 r'heritage', r'patrimoine', r'monument', r'festival', r'cultur', r'\bart\b', r'arts\b', r'trails?\b', r'randonn',
+                 r'itineraires', r'presenze', r'installations sportives', r'equipements? sportifs?', r'clubs?\b',
+                 r'公園', r'図書館', r'観光', r'文化', r'博物館', r'動物園', r'スポーツ')),
+ ('economy', _od(r'business', r'entreprise', r'commerces?\b', r'company', r'companies', r'employment', r'industr',
+                 r'economic', r'econom', r'export', r'import', r'wages?\b', r'licen[cs]ee', r'permits? and licen', r'business licen',
+                 r'price index', r'loan', r'consumer price', r'workforce', r'yellow pages', r'erte', r'chomage',
+                 r'unemployment', r'retail', r'property sales', r'valeurs foncieres', r'real estate', r'startup',
+                 r'事業所', r'消費者物価', r'産業', r'雇用')),
+ ('geo', _od(r'boundar', r'city limits', r'subdivision', r'zoning', r'zonage', r'parcel', r'cadastr', r'topograph', r'terrain model',
+             r'\bgrid\b', r'epsg', r'districts? map', r'shapefile', r'stadsdel', r'^communes? d[eu]\b', r'administrative (area|unit)',
+             r'land use', r'境界', r'区域', r'用途地域')),
+]
+
+
+def od_subject(name):
+    t = od_fold(od_title(name))
+    for subj, rx in OD_RULES:
+        if rx.search(t):
+            return subj
+    return None
+
+
+# Subjects whose precision on the labelled sample reached 0.9 (od-eval, 2026-12-02).
+OD_SHIP = set(OD_SUBJECTS)
+
+
+def od_rows():
+    for t in OD_TABLES:
+        for r in rows_full(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'collectors', 'pivot', 'table', t + '.c')):
+            r['table'] = t
+            yield r
+
+
+def cmd_od_plan(ship=None):
+    ship = OD_SHIP if ship is None else ship
+    tally = collections.Counter()
+    for r in od_rows():
+        if r['collector']:
+            print(f"{r['id']}\t{r['table']}\t-\t{r['cat']}")
+            tally[(r['table'], '(already explicit)')] += 1
+            continue
+        s = od_subject(r['name'])
+        if s in ship:
+            key = f"{r['table']}_{s}"
+        else:
+            key = '-'
+            s = '(left)'
+        tally[(r['table'], s)] += 1
+        print(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}")
+    for (t, k), n in sorted(tally.items()):
+        print(f'{t:22s} {k:20s} {n:6d}', file=sys.stderr)
+
+
+def cmd_od_eval(path):
+    rows = [l.rstrip('\n').split('\t') for l in open(path) if not l.startswith('#')][1:]
+    pred = [(od_subject(r[2]), r[3], r) for r in rows]
+    n = len(pred)
+    print(f'{"subject":18s} {"labelled":>8s} {"placed":>7s} {"correct":>7s} {"precision":>9s} {"recall":>7s}')
+    tot_placed = tot_ok = 0
+    for s in list(OD_SUBJECTS) + ['(none)']:
+        lab = sum(1 for p, l, _ in pred if l == s) if s != '(none)' else sum(1 for p, l, _ in pred if l == 'unclear')
+        plc = sum(1 for p, l, _ in pred if p == s)
+        ok = sum(1 for p, l, _ in pred if p == s and l == s)
+        if s == '(none)':
+            continue
+        tot_placed += plc; tot_ok += ok
+        print(f'{s:18s} {lab:8d} {plc:7d} {ok:7d} {(ok/plc if plc else float("nan")):9.3f} {(ok/lab if lab else float("nan")):7.3f}')
+    print(f'overall: {n} rows, placed {tot_placed} ({100*tot_placed/n:.1f}%), correct {tot_ok} (precision {tot_ok/max(tot_placed,1):.3f}); '
+          f'labelled-subject rows {sum(1 for _, l, _ in pred if l != "unclear")}')
+    if '-v' in sys.argv:
+        for p, l, r in pred:
+            if p and p != l:
+                print('WRONG', p, l, r[2][:100], sep='\t')
+            elif not p and l != 'unclear':
+                print('MISSED', l, r[2][:100], sep='\t')
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['od-plan']:
+        cmd_od_plan(); raise SystemExit
+    if sys.argv[1:2] == ['od-eval']:
+        cmd_od_eval(sys.argv[2]); raise SystemExit
     if len(sys.argv) < 3 or sys.argv[1] not in ('plan', 'apply', 'manifest', 'summary', 'gov-plan', 'gov-apply'):
         raise SystemExit(__doc__)
     if sys.argv[1] == 'plan':
