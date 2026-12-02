@@ -929,12 +929,11 @@ int scheduler_run_source(db_handle *db, const source_def *d,
     ctx.resume_in = resume_tok;
   if (!entity) ctx.resume_out = sched_resume_out;
   /* The operator's per-source body ceiling, resolved once per run. 0 when the
-   * setting is absent or switched off, which every caller reads as "use the
-   * process default" — so a deployment that sets nothing is byte-identical to
+   * setting is absent or switched off, which every caller reads as "no
+   * per-source ceiling" (the process setting alone applies) — so a deployment that sets nothing is byte-identical to
    * before this field existed. Resolved HERE rather than inside the collector
    * because lib/ and the collectors hold no database code (source.h). */
-  ctx.body_ceiling = (size_t)source_settings_int(db, d->id,
-                                                 SRCSET_BODY_CEILING, 0);
+  ctx.body_ceiling = sched_body_ceiling_for(db, d->id);
 
   struct timespec t0, t1;
   clock_gettime(CLOCK_MONOTONIC, &t0);
@@ -2185,7 +2184,7 @@ void scheduler_loop(db_handle *db) {
    * of one database, other builds competing for the machine: 8 workers 217 runs
    * (0.72/s), 24 workers 363 runs (1.21/s), and at 24 zero failed= emits and
    * zero SQLITE_BUSY lines. The 1.7x (not 3x) gain is the boot ramp, hostgate
-   * pacing and shared egress, not the database. The clamp stays 1-32. */
+   * pacing and shared egress, not the database. The clamp is 1-256 below. */
   /* RE-MEASURED 2026-11-29 on the batched sink with the writer gate (db.c) and
    * near-duplicate fingerprinting standing aside under load, real boots from an
    * empty database on a 4-core machine, network via proxy:
