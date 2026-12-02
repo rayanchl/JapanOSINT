@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { LuHistory, LuSearch, LuSparkles } from 'react-icons/lu';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { LuBellPlus, LuHistory, LuSearch, LuSparkles } from 'react-icons/lu';
+import { useAuthOptional } from '../../auth/AuthContext.jsx';
+import { canWriteWorkspace } from '../../auth/roles.js';
+import { saveAsAlertPath } from '../../utils/saveAsAlert.js';
 import { useSearchStore, useSearchSuggestions } from '../../hooks/useSearch.js';
 import { attachRun } from '../../store/searchStore.js';
 import { api } from '../../api/client.js';
@@ -19,6 +22,10 @@ import { Button, Input, Pill, SectionLabel, ErrorNotice, EmptyState, cx } from '
  * Deep links: `?q=<query>` runs a query; `?run=<request_id>` re-attaches to a
  * run; `?t=<permalink token>` resolves a view-state token (kind osint/intel
  * with params.q) — see RunActions.SearchShareSheet.
+ *
+ * "Save as alert" turns the typed query into a "describe it in words" alert
+ * rule (the editor opens pre-filled; required keywords are added there). It
+ * was the one thing only Console › Workspace › Queries could do.
  */
 export default function SearchPage() {
   const { active, completed, lastError, startSearch } = useSearchStore();
@@ -35,6 +42,9 @@ export default function SearchPage() {
   const [linkNotice, setLinkNotice] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const consumed = useRef(false);
+  const navigate = useNavigate();
+  // Creating a rule needs analyst or above (alertsapi.c).
+  const canAlert = canWriteWorkspace(useAuthOptional()?.role);
 
   const run = useCallback(async (q) => {
     const qq = (q ?? query).trim();
@@ -127,6 +137,12 @@ export default function SearchPage() {
               </button>
             </div>
             <Button type="submit" variant="primary" size="lg" busy={busy} disabled={!query.trim()}>Investigate</Button>
+            {canAlert && (
+              <Button size="lg" disabled={!query.trim()} onClick={() => navigate(saveAsAlertPath({ mode: 'llm', nl_query: query }))}
+                title="Open the alert editor on a new rule that fires when new intel means the same thing as this query" aria-label="Save as alert">
+                <LuBellPlus size={14} /> <span className="hidden sm:inline">Save as alert</span>
+              </Button>
+            )}
           </form>
           {historyOpen && (
             <div className="absolute left-0 right-0 top-full mt-1 z-30">

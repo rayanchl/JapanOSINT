@@ -4,9 +4,9 @@ import SwiftUI
 // Cases (roadmap item 14) — the list. The spine of the analyst workflow and the
 // screen that supersedes the flat starred list in `SavedTab`.
 //
-// Owns its own NavigationStack (like `SavedTab` / `CameraDiscoveryTab`) because
-// it is mounted as a top-level tab on phone and as a sidebar workspace on iPad;
-// in neither position does a parent stack exist to push `CaseDetailView` onto.
+// Mounted as the "Cases" segment of `CasesHub`, which owns the NavigationStack
+// (top-level tab on phone, sidebar workspace on iPad) that `CaseDetailView` is
+// pushed onto.
 //
 // Deleting a case is NOT a swipe action here. It is irreversible and takes the
 // findings, notes and activity with it, so it lives behind a typed confirmation
@@ -48,8 +48,10 @@ struct CasesTab: View {
         var apiValue: String? { self == .all ? nil : rawValue }
     }
 
+    /// Does NOT own a `NavigationStack`: `CasesHub` (the Cases tab) supplies it
+    /// and mounts this as its "Cases" segment, next to Saved and Searches.
     var body: some View {
-        NavigationStack {
+        Group {
             VStack(spacing: 0) {
                 filterPicker
                 content

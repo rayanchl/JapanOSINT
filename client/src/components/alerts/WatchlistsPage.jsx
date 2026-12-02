@@ -112,7 +112,7 @@ export default function WatchlistsPage() {
                     {w.enabled != null && <Toggle on={Boolean(w.enabled)} onChange={() => toggle(w)} disabled={!canWrite || busy === w.id} />}
                     {canWrite && <Button size="sm" onClick={() => setEditing(w)} title="Edit"><LuPencil size={12} /></Button>}
                     <CopyButton text={w.id} label="Copy id" />
-                    {w.rule_id && <Link to="/console/alerts"><Button size="sm" title={w.rule_id}>Rule</Button></Link>}
+                    {w.rule_id && <Link to="/console/alerts?tab=rules"><Button size="sm" title={w.rule_id}>Rule</Button></Link>}
                     {canWrite && <Button size="sm" variant="ghost" busy={busy === w.id} onClick={() => setConfirmDel(w)} title="Delete"><LuTrash2 size={12} /></Button>}
                   </div>
                 </div>

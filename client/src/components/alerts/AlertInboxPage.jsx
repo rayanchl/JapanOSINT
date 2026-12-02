@@ -159,7 +159,7 @@ export default function AlertInboxPage() {
       {error && <ErrorNotice error={error} title="Could not load the inbox" onRetry={() => load()} />}
       {loading && rows.length === 0 && !error && <LoadingState label="Loading inbox…" />}
       {!loading && !error && rows.length === 0 && (
-        <EmptyState title={filter === 'unread' ? 'Nothing unread' : 'Inbox is empty'} action={filter === 'unread' ? <Button onClick={() => setFilter('all')}>Show all</Button> : <Link to="/console/alerts"><Button>Manage alert rules</Button></Link>}>
+        <EmptyState title={filter === 'unread' ? 'Nothing unread' : 'Inbox is empty'} action={filter === 'unread' ? <Button onClick={() => setFilter('all')}>Show all</Button> : <Link to="/console/alerts?tab=rules"><Button>Manage alert rules</Button></Link>}>
           Matches land here as soon as a rule fires. Delivery to email / webhook channels happens independently.
         </EmptyState>
       )}

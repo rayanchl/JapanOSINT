@@ -1,30 +1,26 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { LuUsers, LuSearch, LuX, LuRefreshCw } from 'react-icons/lu';
+import { LuUsers, LuX, LuRefreshCw } from 'react-icons/lu';
 import { api } from '../../api/client.js';
-import { recordSearch } from '../../api/searchHistory.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
-import { useSearchStore } from '../../hooks/useSearch.js';
 import { KeyPolicySheet } from './ApiKeysPage.jsx';
 import ReportTemplateTab from './ReportTemplateTab.jsx';
 import {
   Page, Section, Row, Pill, Button, Input, Field, Select, Segmented,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, Spinner, cx, toast,
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, Spinner, cx, toast,
 } from '../ui/kit.jsx';
 
 /**
- * Workspace — port of the iOS `WorkspaceSettingsTab` + `WorkspaceMembersView`
- * + `WorkspaceQueryView`.
+ * Workspace — port of the iOS `WorkspaceSettingsTab` + `WorkspaceMembersView`.
  *
  *   GET    /api/members                      {members[{user_id,email,role}], invites[{id,email,role,created_at}]}
  *   POST   /api/members/invite   {email,role} → {ok,status:"invited"|"added"|"already_member",…}
  *   PATCH  /api/members/:userId/role {role}
  *   DELETE /api/members/:userId
  *   DELETE /api/members/invite/:id
- * Queries: GET /api/intel/items?q=&limit= (FTS), the search pipeline store
- * (LLM). Saved as an alert, an LLM query becomes a "Describe it in words"
- * (semantic) rule — the description itself matches, by embedding.
+ * There is no query builder here any more: full-text queries are Intel ›
+ * Search, LLM investigations are Search, and both offer "Save as alert"
+ * (utils/saveAsAlert.js), which was this page's only unique action.
  */
 const ROLES = ['owner', 'admin', 'analyst', 'viewer'];
 const ROLE_TONE = { owner: 'accent', admin: 'cyan', analyst: 'neutral', viewer: 'neutral' };
@@ -35,13 +31,13 @@ export default function WorkspacePage() {
   const [picked, setPicked] = useState(null);
   const [showPolicy, setShowPolicy] = useState(false);
   const isOwner = auth.role === 'owner';
-  // Members and Queries are owner/admin surfaces; Switch is for every member.
+  // Members is an owner/admin surface; Switch is for every member.
   // The whole page used to sit behind an owner/admin gate, which left
   // analysts and viewers with no way to change workspace at all. The report
   // template is readable by every member and editable by owner/admin — the
   // server enforces that (GET/PUT /api/reports/template) and says which.
   const tabs = canManage
-    ? [{ value: 'members', label: 'Members' }, { value: 'queries', label: 'Queries' }, { value: 'reports', label: 'Report template' }, { value: 'switch', label: 'Switch' }]
+    ? [{ value: 'members', label: 'Members' }, { value: 'reports', label: 'Report template' }, { value: 'switch', label: 'Switch' }]
     : [{ value: 'switch', label: 'Switch' }, { value: 'reports', label: 'Report template' }];
   const tab = tabs.some((t) => t.value === picked) ? picked : tabs[0].value;
 
@@ -49,16 +45,15 @@ export default function WorkspacePage() {
     <Page
       title="Workspace"
       subtitle={canManage
-        ? 'Invite users by email and manage their roles, or build FTS / LLM-pipeline queries and save them as alerts.'
+        ? 'Invite users by email and manage their roles, edit the report template, or switch workspace.'
         : 'Switch the active workspace.'}
       actions={tabs.length > 1 ? <Segmented value={tab} onChange={setPicked} options={tabs} /> : null}
       wide
     >
       {!canManage && (
-        <div className="text-[11px] text-osint-muted">Members and queries need the owner or admin role; your role in this workspace is {auth.role || 'unknown'}.</div>
+        <div className="text-[11px] text-osint-muted">Members need the owner or admin role; your role in this workspace is {auth.role || 'unknown'}.</div>
       )}
       {tab === 'members' && <MembersView />}
-      {tab === 'queries' && <QueryView />}
       {tab === 'switch' && <SwitchView />}
       {tab === 'reports' && <ReportTemplateTab />}
 
@@ -212,129 +207,6 @@ function MembersView() {
         confirmLabel="Remove"
         message={`${removeTarget?.email || ''} loses access to this workspace immediately. The server refuses to remove the last owner.`}
       />
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- queries */
-
-function QueryView() {
-  const navigate = useNavigate();
-  const { active, completed, startSearch } = useSearchStore();
-  const [mode, setMode] = useState('fts');
-  const [q, setQ] = useState('');
-  const [nl, setNl] = useState('');
-  const [results, setResults] = useState(null);
-  const [page, setPage] = useState(null);
-  const [running, setRunning] = useState(false);
-  const [error, setError] = useState(null);
-
-  const canRun = mode === 'llm' ? nl.trim().length > 0 : q.trim().length > 0;
-
-  const run = async (e) => {
-    e?.preventDefault();
-    setError(null);
-    if (mode === 'llm') {
-      setRunning(true);
-      try { await startSearch(nl.trim()); }
-      catch (err) { setError(err); }
-      finally { setRunning(false); }
-      return;
-    }
-    setRunning(true);
-    try {
-      const r = await api.get('/api/intel/items', { query: { q: q.trim(), limit: 50 } });
-      setResults(Array.isArray(r?.data) ? r.data : []);
-      setPage(r?.page || null);
-      recordSearch('intel', { view: 'search', mode: 'fts', q: q.trim() },
-        r?.page?.total ?? (Array.isArray(r?.data) ? r.data.length : undefined));
-    } catch (err) { setError(err); setResults(null); }
-    finally { setRunning(false); }
-  };
-
-  const saveAsAlert = () => {
-    const p = new URLSearchParams({ new: '1', mode });
-    if (q.trim()) p.set('q', q.trim());
-    if (mode === 'llm' && nl.trim()) p.set('nl_query', nl.trim());
-    navigate(`/console/alerts?${p.toString()}`);
-  };
-
-  return (
-    <div className="space-y-4">
-      <Section label="Query">
-        <form onSubmit={run} className="space-y-2">
-          <Segmented value={mode} onChange={setMode} options={[{ value: 'fts', label: 'FTS' }, { value: 'llm', label: 'LLM pipeline' }]} />
-          {mode === 'llm' && (
-            <Input placeholder="Natural-language query (e.g. phishing targeting JP banks)" value={nl} onChange={(e) => setNl(e.target.value)} />
-          )}
-          <Input mono placeholder={mode === 'llm' ? 'Also require keywords (optional, alert only)' : 'FTS query (e.g. phishing AND tld:.jp)'} value={q} onChange={(e) => setQ(e.target.value)} />
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit" variant="primary" busy={running} disabled={!canRun}><LuSearch size={13} /> Run</Button>
-            <Button type="button" disabled={!canRun} onClick={saveAsAlert}>Save as alert</Button>
-          </div>
-        </form>
-        <div className="text-[11px] text-osint-muted mt-2">
-          {mode === 'llm'
-            ? 'Runs the agentic search pipeline on your natural-language query, ingesting new intel. “Save as alert” makes it a “Describe it in words” rule: new items that mean the same thing fire it.'
-            : 'Searches existing intel via full-text search. Save it as an alert to get pinged on new matches. “Save as alert” opens the alert editor pre-filled with this query.'}
-        </div>
-      </Section>
-
-      {error && <ErrorNotice error={error} title="Query failed" />}
-
-      {mode === 'fts' && results && (
-        <Section label={`Results · ${results.length}`} right={<BoundNote shown={results.length} total={page?.total ?? null} noun="matches" />} padded={false}>
-          {results.length === 0 ? <EmptyState title="No intel matched this FTS query." /> : (
-            <ul className="divide-y divide-osint-border">
-              {results.map((it) => (
-                <li key={it.uid}>
-                  <button type="button" onClick={() => navigate(`/intel/items/${encodeURIComponent(it.uid)}`)} className="w-full text-left px-3 py-2 hover:bg-white/5">
-                    <div className="text-sm text-osint-text line-clamp-2">{it.title || it.summary || '(untitled)'}</div>
-                    <div className="flex gap-2 text-[10px] font-mono mt-0.5">
-                      <span className="text-accent">{it.source_id}</span>
-                      {it.published_at && <span className="text-osint-muted">{it.published_at}</span>}
-                    </div>
-                    {(it.summary || it.body) && <div className="text-[11px] text-osint-muted line-clamp-2 mt-0.5">{it.summary || it.body}</div>}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {page?.next_cursor && <div className="px-3 py-2 text-[11px] text-accent font-mono">More matches exist beyond the first {results.length} — open Intel › Search to page through them.</div>}
-        </Section>
-      )}
-
-      {mode === 'llm' && (
-        <Section label="Pipeline runs" padded={false}>
-          {active.length === 0 && completed.length === 0 ? <EmptyState title="No runs yet." /> : (
-            <ul className="divide-y divide-osint-border">
-              {active.map((r) => (
-                <li key={r.request_id} className="flex items-center gap-3 px-3 py-2">
-                  <Spinner size={12} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm text-osint-text truncate">{r.query}</span>
-                    <span className="block text-[10px] text-osint-muted font-mono">{r.snapshot?.phase || 'queued'}</span>
-                  </span>
-                </li>
-              ))}
-              {completed.map((r) => {
-                const n = r.snapshot?.results?.services?.length;
-                return (
-                  <li key={r.request_id}>
-                    <button type="button" onClick={() => navigate('/search')} className="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-white/5">
-                      <span className="text-neon-green">✓</span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm text-osint-text truncate">{r.query}</span>
-                        <span className="block text-[10px] text-osint-muted font-mono">completed{n ? ` · ${n} service${n === 1 ? '' : 's'}` : ''}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Section>
-      )}
     </div>
   );
 }
