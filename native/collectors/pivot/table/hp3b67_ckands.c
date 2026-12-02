@@ -24,7 +24,7 @@
 static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F97A8AA5E9", .name = "data.santamonica.gov - Police Calls for Service",
     .name_ja = "data.santamonica.gov - Police Calls for Service",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43,7 +43,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C9BF991CC6", .name = "data.santamonica.gov - Police Calls for Service 2021",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2021",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -62,7 +62,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4586DE5E8A", .name = "data.santamonica.gov - Police Calls for Service 2020",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2020",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -81,7 +81,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F797EC584E", .name = "data.santamonica.gov - Police Calls for Service 2019",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2019",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -100,7 +100,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0505413163", .name = "data.santamonica.gov - Police Calls for Service 2018",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2018",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -119,7 +119,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_04CD0D160D", .name = "data.santamonica.gov - Police Calls for Service 2017",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2017",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -138,7 +138,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_96375030D9", .name = "data.santamonica.gov - Police Calls for Service 2016",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2016",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -157,7 +157,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FCF3E84E23", .name = "data.santamonica.gov - Police Calls for Service 2015",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2015",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -176,7 +176,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5D733E227D", .name = "data.santamonica.gov - Police Calls for Service 2014",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2014",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -195,7 +195,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8822ECB58C", .name = "data.santamonica.gov - Police Calls for Service 2013",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2013",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -214,7 +214,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_00E6B256DE", .name = "data.santamonica.gov - Police Calls for Service 2012",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2012",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -233,7 +233,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7DA3D54B36", .name = "data.santamonica.gov - Police Calls for Service 2011",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2011",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -252,7 +252,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4F45376E88", .name = "data.santamonica.gov - Police Calls for Service 2010",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2010",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -271,7 +271,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_AA429CA13B", .name = "data.santamonica.gov - Police Calls for Service 2009",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2009",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -290,7 +290,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C548B451EB", .name = "data.santamonica.gov - Police Calls for Service 2008",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2008",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -309,7 +309,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_59F0A1F195", .name = "data.santamonica.gov - Police Calls for Service 2007",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2007",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -328,7 +328,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_45CE6CEE5C", .name = "data.santamonica.gov - Police Calls for Service 2006",
     .name_ja = "data.santamonica.gov - Police Calls for Service 2006",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -499,7 +499,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C29F8C8C14", .name = "data.santamonica.gov - police_calls_for_service.csv",
     .name_ja = "data.santamonica.gov - police_calls_for_service.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -995,7 +995,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5D65245615", .name = "data.santamonica.gov - SLE_6_Economic_Health-Employment.csv",
     .name_ja = "data.santamonica.gov - SLE_6_Economic_Health-Employment.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1395,7 +1395,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_13C939E12E", .name = "data.chhs.ca.gov - Wastewater Surveillance, California",
     .name_ja = "data.chhs.ca.gov - Wastewater Surveillance, California",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1452,7 +1452,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_257BAC7E0C", .name = "data.chhs.ca.gov - Wastewater Change Surveillance Log",
     .name_ja = "data.chhs.ca.gov - Wastewater Change Surveillance Log",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1472,7 +1472,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EC1662D82E", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By "
       "County",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By County",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1493,7 +1493,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_070B871277", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By "
       "County (2025-2026 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By County (2025-2026 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1514,7 +1514,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_237AB3E1B4", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By "
       "County (2024-2025 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By County (2024-2025 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1535,7 +1535,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_37B9586ACD", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By "
       "County (2023-2024 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By County (2023-2024 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1556,7 +1556,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4D29D6D2B5", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By "
       "County (Booster Metric archived)",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered By County (Booster Metric archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1576,7 +1576,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3D2714E415", .name = "data.chhs.ca.gov - COVID-19 Progress Dashboard Data Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Progress Dashboard Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1597,7 +1597,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AA5F5EFEB2", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1618,7 +1618,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C3F7B99866", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics (2025-2026 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics (2025-2026 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1639,7 +1639,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7D8BFC3834", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics (2024-2025 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics (2024-2025 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1660,7 +1660,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_19A028C37A", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics (2023-2024 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics (2023-2024 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1681,7 +1681,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6CE1D72841", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics (Booster Metric archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics (Booster Metric archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1702,7 +1702,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_528EF260B2", .name = "data.chhs.ca.gov - COVID-19 Vaccinations By Demographics - Data "
       "Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccinations By Demographics - Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1723,7 +1723,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D676E6A397", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI "
       "Quartile",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI Quartile",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1744,7 +1744,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5B242300CA", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI "
       "Quartile (2025-2026 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI Quartile (2025-2026 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1765,7 +1765,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A685F69CC5", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI "
       "Quartile (2024-2025 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI Quartile (2024-2025 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1786,7 +1786,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_13CE8D6A55", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI "
       "Quartile (2023-2024 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI Quartile (2023-2024 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1807,7 +1807,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0D7456EFBA", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI "
       "Quartile (Booster Metric archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI Quartile (Booster Metric archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1828,7 +1828,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E7B8CFA98A", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI "
       "Quartile - Data Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By HPI Quartile - Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1849,7 +1849,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5C487A5CEF", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By VEM "
       "Quartile",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By VEM Quartile",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1870,7 +1870,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_676B274718", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By VEM "
       "Quartile (Age 5+ archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By VEM Quartile (Age 5+ archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1891,7 +1891,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_540C6E2168", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By VEM "
       "Quartile (Age 16+ archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By VEM Quartile (Age 16+ archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1912,7 +1912,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_360B545999", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics By County",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics By County",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1933,7 +1933,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6262F4AADC", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics By County (2024-2025 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics By County (2024-2025 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1954,7 +1954,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8D2CECA622", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics By County (2023-2024 updated vaccine archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics By County (2023-2024 updated vaccine archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1975,7 +1975,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_52ABBFA422", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics By County (Booster Metric archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics By County (Booster Metric archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1996,7 +1996,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D0F15E5CE8", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics By County (Age 5+ archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics By County (Age 5+ archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2017,7 +2017,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_270AC4E6B3", .name = "data.chhs.ca.gov - COVID-19 Vaccines Administered By "
       "Demographics By County (Age 16+ archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Administered By Demographics By County (Age 16+ archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2038,7 +2038,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_32C1C195D3", .name = "data.chhs.ca.gov - COVID-19 Vaccines By Demographics by County - "
       "Data Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines By Demographics by County - Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2059,7 +2059,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_01966FF8C8", .name = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand "
       "(archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand (archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2080,7 +2080,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1684A85A1F", .name = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand "
       "(archived)",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand (archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2101,7 +2101,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9ECCB82056", .name = "data.chhs.ca.gov - COVID-19 Vaccines Shipped and Delivered - "
       "Data Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Shipped and Delivered - Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2121,7 +2121,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CF43F4BB76", .name = "data.chhs.ca.gov - California WIC Enabled Farmers List",
     .name_ja = "data.chhs.ca.gov - California WIC Enabled Farmers List",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2141,7 +2141,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C30FBA3101", .name = "data.chhs.ca.gov - California WIC Authorized Farmer Markets List",
     .name_ja = "data.chhs.ca.gov - California WIC Authorized Farmer Markets List",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2162,7 +2162,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2311C9891A", .name = "data.chhs.ca.gov - 2012 - 2017 CY Hospital Annual Selected File "
       "(Machine-Readable format)",
     .name_ja = "data.chhs.ca.gov - 2012 - 2017 CY Hospital Annual Selected File (Machine-Readable format)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2183,7 +2183,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C30A2234FB", .name = "data.chhs.ca.gov - 2023 CY Hospital Annual Selected File "
       "(October 2025 Extract)",
     .name_ja = "data.chhs.ca.gov - 2023 CY Hospital Annual Selected File (October 2025 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2204,7 +2204,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E3E65EC4FB", .name = "data.chhs.ca.gov - 2023 Pivot Table - Hospital Annual Selected "
       "File (October 2025 Extract)",
     .name_ja = "data.chhs.ca.gov - 2023 Pivot Table - Hospital Annual Selected File (October 2025 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2225,7 +2225,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4C1A6B587D", .name = "data.chhs.ca.gov - 2022-2023 FY Hospital Annual Selected File "
       "(October 2025 Extract)",
     .name_ja = "data.chhs.ca.gov - 2022-2023 FY Hospital Annual Selected File (October 2025 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2246,7 +2246,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8AADFBF1F2", .name = "data.chhs.ca.gov - 2022 CY Hospital Annual Selected File "
       "(October 2024 Extract)",
     .name_ja = "data.chhs.ca.gov - 2022 CY Hospital Annual Selected File (October 2024 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2267,7 +2267,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0C8C41C64A", .name = "data.chhs.ca.gov - 2022 Pivot Table - Hospital Annual Selected "
       "File (October 2024 Extract)",
     .name_ja = "data.chhs.ca.gov - 2022 Pivot Table - Hospital Annual Selected File (October 2024 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2288,7 +2288,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D0392DDF6E", .name = "data.chhs.ca.gov - 2021-2022 FY Hospital Annual Selected File "
       "(October 2024 Extract)",
     .name_ja = "data.chhs.ca.gov - 2021-2022 FY Hospital Annual Selected File (October 2024 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2309,7 +2309,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A4F1619E84", .name = "data.chhs.ca.gov - 2021 CY Hospital Annual Selected File "
       "(October 2023 Extract)",
     .name_ja = "data.chhs.ca.gov - 2021 CY Hospital Annual Selected File (October 2023 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2330,7 +2330,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6B4DB200FF", .name = "data.chhs.ca.gov - 2021 Pivot Table - Hospital Annual Selected "
       "File (October 2023 Extract)",
     .name_ja = "data.chhs.ca.gov - 2021 Pivot Table - Hospital Annual Selected File (October 2023 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2351,7 +2351,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AF7B6AC703", .name = "data.chhs.ca.gov - 2021 Pivot Table - Hospital Annual Selected "
       "File (April 2023 Extract)",
     .name_ja = "data.chhs.ca.gov - 2021 Pivot Table - Hospital Annual Selected File (April 2023 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2372,7 +2372,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_66ED1248BC", .name = "data.chhs.ca.gov - 2020-2021 FY Hospital Annual Selected File "
       "(October 2022 Extract)",
     .name_ja = "data.chhs.ca.gov - 2020-2021 FY Hospital Annual Selected File (October 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2393,7 +2393,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DC83748437", .name = "data.chhs.ca.gov - 2020 CY Hospital Annual Selected File "
       "(October 2022 Extract)",
     .name_ja = "data.chhs.ca.gov - 2020 CY Hospital Annual Selected File (October 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2414,7 +2414,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E7224E482B", .name = "data.chhs.ca.gov - 2020 Pivot Table - Hospital Annual Selected "
       "File (October 2022 Extract)",
     .name_ja = "data.chhs.ca.gov - 2020 Pivot Table - Hospital Annual Selected File (October 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2435,7 +2435,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_05808B0A47", .name = "data.chhs.ca.gov - 2019-2020 FY Hospital Annual Selected File "
       "(April 2022 Extract)",
     .name_ja = "data.chhs.ca.gov - 2019-2020 FY Hospital Annual Selected File (April 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2456,7 +2456,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F76ADD3A15", .name = "data.chhs.ca.gov - 2015 - 2019 Hospital Trends Pivot (April 2022 "
       "Extract)",
     .name_ja = "data.chhs.ca.gov - 2015 - 2019 Hospital Trends Pivot (April 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2477,7 +2477,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D581961079", .name = "data.chhs.ca.gov - 2019 CY Hospital Annual Selected File (April "
       "2022 Extract)",
     .name_ja = "data.chhs.ca.gov - 2019 CY Hospital Annual Selected File (April 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2498,7 +2498,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D6375D02CB", .name = "data.chhs.ca.gov - 2019 Pivot Table - Hospital Annual Selected "
       "File (April 2022 Extract)",
     .name_ja = "data.chhs.ca.gov - 2019 Pivot Table - Hospital Annual Selected File (April 2022 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2519,7 +2519,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4ED5236E4A", .name = "data.chhs.ca.gov - 2018-2019 FY Hospital Annual Selected File "
       "(May 2021 Extract)",
     .name_ja = "data.chhs.ca.gov - 2018-2019 FY Hospital Annual Selected File (May 2021 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2540,7 +2540,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_60785968F1", .name = "data.chhs.ca.gov - 2014 - 2018 Hospital Trends Pivot (May 2021 "
       "Extract)",
     .name_ja = "data.chhs.ca.gov - 2014 - 2018 Hospital Trends Pivot (May 2021 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2561,7 +2561,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C2BCDCFCF1", .name = "data.chhs.ca.gov - 2018 CY Hospital Annual Selected File "
       "(November 2020 Extract)",
     .name_ja = "data.chhs.ca.gov - 2018 CY Hospital Annual Selected File (November 2020 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2582,7 +2582,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_236C6457E3", .name = "data.chhs.ca.gov - 2018 Pivot Table - Hospital Annual Selected "
       "File (November 2020 Extract)",
     .name_ja = "data.chhs.ca.gov - 2018 Pivot Table - Hospital Annual Selected File (November 2020 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2603,7 +2603,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F04290BA79", .name = "data.chhs.ca.gov - 2017 - 2018 FY Hospital Annual Selected File "
       "(April 2020 Extract)",
     .name_ja = "data.chhs.ca.gov - 2017 - 2018 FY Hospital Annual Selected File (April 2020 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2624,7 +2624,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1DC34E8E06", .name = "data.chhs.ca.gov - 2013 - 2017 Hospital Trends Pivot (October "
       "2019 Extract)",
     .name_ja = "data.chhs.ca.gov - 2013 - 2017 Hospital Trends Pivot (October 2019 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2645,7 +2645,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_539FCD7A4E", .name = "data.chhs.ca.gov - 2017 CY Hospital Annual Selected File "
       "(October 2019 Extract)",
     .name_ja = "data.chhs.ca.gov - 2017 CY Hospital Annual Selected File (October 2019 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2666,7 +2666,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_360D2AB907", .name = "data.chhs.ca.gov - 2017 Pivot Table - Hospital Annual Selected "
       "File (October 2019 Extract)",
     .name_ja = "data.chhs.ca.gov - 2017 Pivot Table - Hospital Annual Selected File (October 2019 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2686,7 +2686,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3156B95DDD", .name = "data.chhs.ca.gov - 2012 - 2016 Hospital Trends Pivot",
     .name_ja = "data.chhs.ca.gov - 2012 - 2016 Hospital Trends Pivot",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2707,7 +2707,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_51B69A7BF2", .name = "data.chhs.ca.gov - 2016 CY Hospital Annual Selected File "
       "(September 2018 Extract)",
     .name_ja = "data.chhs.ca.gov - 2016 CY Hospital Annual Selected File (September 2018 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2728,7 +2728,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4E31C0E2B0", .name = "data.chhs.ca.gov - 2016 Pivot Table - Hospital Annual Selected "
       "File (September 2018 Extract)",
     .name_ja = "data.chhs.ca.gov - 2016 Pivot Table - Hospital Annual Selected File (September 2018 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2749,7 +2749,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EFC5B3C340", .name = "data.chhs.ca.gov - 2016 - 2017 FY Hospital Annual Selected File "
       "(April 2019 Extract)",
     .name_ja = "data.chhs.ca.gov - 2016 - 2017 FY Hospital Annual Selected File (April 2019 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2770,7 +2770,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FC3602ADF6", .name = "data.chhs.ca.gov - 2015 CY Hospital Annual Selected File (March "
       "2018 Extract)",
     .name_ja = "data.chhs.ca.gov - 2015 CY Hospital Annual Selected File (March 2018 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2791,7 +2791,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2BA2A0F541", .name = "data.chhs.ca.gov - 2015 Pivot Table Hospital Annual Selected "
       "File",
     .name_ja = "data.chhs.ca.gov - 2015 Pivot Table Hospital Annual Selected File",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2812,7 +2812,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4639817819", .name = "data.chhs.ca.gov - 2015 - 2016 FY Hospital Annual Selected File "
       "(September 2018 Extract)",
     .name_ja = "data.chhs.ca.gov - 2015 - 2016 FY Hospital Annual Selected File (September 2018 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2833,7 +2833,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F7750FA88C", .name = "data.chhs.ca.gov - 2014 CY Hospital Annual Selected File (April "
       "2017 Extract)",
     .name_ja = "data.chhs.ca.gov - 2014 CY Hospital Annual Selected File (April 2017 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2854,7 +2854,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2F8EF76FA7", .name = "data.chhs.ca.gov - 2014 Pivot Table Hospital Annual Selected "
       "File",
     .name_ja = "data.chhs.ca.gov - 2014 Pivot Table Hospital Annual Selected File",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2875,7 +2875,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E359FF7216", .name = "data.chhs.ca.gov - 2014 - 2015 FY Hospital Annual Selected File "
       "(April 2017 Extract)",
     .name_ja = "data.chhs.ca.gov - 2014 - 2015 FY Hospital Annual Selected File (April 2017 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2896,7 +2896,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_857A93F03F", .name = "data.chhs.ca.gov - 2013 CY Hospital Annual Selected File "
       "(September 2014 Extract)",
     .name_ja = "data.chhs.ca.gov - 2013 CY Hospital Annual Selected File (September 2014 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2917,7 +2917,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9AF30F6930", .name = "data.chhs.ca.gov - 2013 Pivot Table Hospital Annual Selected "
       "File",
     .name_ja = "data.chhs.ca.gov - 2013 Pivot Table Hospital Annual Selected File",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2938,7 +2938,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7740B8DD92", .name = "data.chhs.ca.gov - 2013 - 2014 FY Hospital Annual Selected File "
       "(September 2015 Extract)",
     .name_ja = "data.chhs.ca.gov - 2013 - 2014 FY Hospital Annual Selected File (September 2015 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2959,7 +2959,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9761DA0E7E", .name = "data.chhs.ca.gov - 2012 CY Hospital Annual Selected File "
       "(October 2014 Extract)",
     .name_ja = "data.chhs.ca.gov - 2012 CY Hospital Annual Selected File (October 2014 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2980,7 +2980,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9C9E5E3436", .name = "data.chhs.ca.gov - 2012-2013 FY Hospital Annual Selected File "
       "(June 2014 Extract)",
     .name_ja = "data.chhs.ca.gov - 2012-2013 FY Hospital Annual Selected File (June 2014 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3001,7 +3001,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B179236C15", .name = "data.chhs.ca.gov - 2012 Pivot Table Hospital Annual Selected "
       "File",
     .name_ja = "data.chhs.ca.gov - 2012 Pivot Table Hospital Annual Selected File",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3022,7 +3022,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_46A180E9D6", .name = "data.chhs.ca.gov - 2023-202 FY Hospital Annual Selected File "
       "(October 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2023-202 FY Hospital Annual Selected File (October 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3043,7 +3043,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_54B952740A", .name = "data.chhs.ca.gov - 2024 CY Hospital Annual Selected File "
       "(October 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2024 CY Hospital Annual Selected File (October 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3064,7 +3064,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_96A55975BD", .name = "data.chhs.ca.gov - 2024-2025 FY Hospital Annual Selected File "
       "(October 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2024-2025 FY Hospital Annual Selected File (October 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3085,7 +3085,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9D5DCF98CB", .name = "data.chhs.ca.gov - 2025 CY Hospital Annual Selected File "
       "(October 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2025 CY Hospital Annual Selected File (October 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3105,7 +3105,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9BE615AED5", .name = "data.chhs.ca.gov - Medi-Cal Managed Care Enrollment Report",
     .name_ja = "data.chhs.ca.gov - Medi-Cal Managed Care Enrollment Report",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3124,7 +3124,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B7A5E4EA8C", .name = "data.chhs.ca.gov - COVID-19 Vaccines by ZIP Code Data Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines by ZIP Code Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3145,7 +3145,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C5F5479340", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered by "
       "Zip Code",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered by Zip Code",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3166,7 +3166,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_927F7D577F", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered by "
       "Zip Code (Age 5+ archived)",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered by Zip Code (Age 5+ archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3187,7 +3187,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EA1F79A3F0", .name = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered by "
       "Zip Code (Age 12+ archived)",
     .name_ja = "data.chhs.ca.gov - Statewide COVID-19 Vaccines Administered by Zip Code (Age 12+ archived)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3208,7 +3208,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2CE94FF9E5", .name = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand "
       "by ZIP Code - Data Dictionary",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand by ZIP Code - Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3229,7 +3229,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7CA05B8CAE", .name = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On "
       "Hand, by County & Zip",
     .name_ja = "data.chhs.ca.gov - COVID-19 Vaccines Shipped, Delivered, On Hand, by County & Zip",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3269,7 +3269,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E3AC60CD1D", .name = "data.chhs.ca.gov - COVID-19 Nowcasts",
     .name_ja = "data.chhs.ca.gov - COVID-19 Nowcasts",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3289,7 +3289,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B3C82DA59A", .name = "data.chhs.ca.gov - Variant Proportion Nowcasts for COVID-19",
     .name_ja = "data.chhs.ca.gov - Variant Proportion Nowcasts for COVID-19",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3465,7 +3465,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_820F459142", .name = "data.chhs.ca.gov - Current California Healthcare Facility "
       "Listing",
     .name_ja = "data.chhs.ca.gov - Current California Healthcare Facility Listing",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3486,7 +3486,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2D8BF11F26", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2026",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2026",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3507,7 +3507,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E07515A71C", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2025",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2025",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3528,7 +3528,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_596987CAB1", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2025",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2025",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3549,7 +3549,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_74C684679E", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2024",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2024",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3570,7 +3570,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_748A0853A3", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2024",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2024",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3591,7 +3591,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_530D642A15", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2023",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2023",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3612,7 +3612,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8CEB51D1B3", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2023",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2023",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3633,7 +3633,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_297C3A2721", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2022",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2022",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3654,7 +3654,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BDD12FE771", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2022",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2022",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3675,7 +3675,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DB33D66043", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2021",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2021",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3696,7 +3696,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6F24F17BD1", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2021",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2021",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3717,7 +3717,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DF1194224F", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2020",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2020",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3738,7 +3738,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FB6C7351D4", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2020",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2020",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3759,7 +3759,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F2040EDA87", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2019",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2019",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3780,7 +3780,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3853EA6549", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2019",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2019",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3801,7 +3801,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1464FD078C", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2018",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2018",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3822,7 +3822,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BC6118EE3E", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2018",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2018",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3843,7 +3843,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_934688D5E8", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2017",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2017",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3864,7 +3864,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5E51D98764", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June "
       "30, 2017",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, June 30, 2017",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3885,7 +3885,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9B24934F83", .name = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, "
       "December 31, 2016 (CSV)",
     .name_ja = "data.chhs.ca.gov - Licensed Healthcare Facility Listing, December 31, 2016 (CSV)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3925,7 +3925,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B7A79E9E88", .name = "data.chhs.ca.gov - Enrolled Medi-Cal Fee-for-Service (FFS) "
       "Providers",
     .name_ja = "data.chhs.ca.gov - Enrolled Medi-Cal Fee-for-Service (FFS) Providers",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4143,7 +4143,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C66B1AEFD8", .name = "data.chhs.ca.gov - IDB Diseases Provisional Monthly Summary "
       "Report Counts By Month LHJ Technical Notes",
     .name_ja = "data.chhs.ca.gov - IDB Diseases Provisional Monthly Summary Report Counts By Month LHJ Technical Notes",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4165,7 +4165,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_514478AFFA", .name = "data.chhs.ca.gov - IDB Diseases Monthly Summary Report Data "
       "Dictionary",
     .name_ja = "data.chhs.ca.gov - IDB Diseases Monthly Summary Report Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4302,7 +4302,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_09166E9365", .name = "data.chhs.ca.gov - 2018-2024 California Hospital Performance "
       "Ratings for Coronary Artery Bypass Graft (CABG) Surgery",
     .name_ja = "data.chhs.ca.gov - 2018-2024 California Hospital Performance Ratings for Coronary Artery Bypass Graft (CABG) Surgery",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4324,7 +4324,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_733A44FD5C", .name = "data.chhs.ca.gov - 2011-2018 California Hospital Performance "
       "Ratings for Coronary Artery Bypass Graft (CABG) Surgery",
     .name_ja = "data.chhs.ca.gov - 2011-2018 California Hospital Performance Ratings for Coronary Artery Bypass Graft (CABG) Surgery",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4365,7 +4365,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4BEEB5F3EB", .name = "data.chhs.ca.gov - Vaccine Preventable Disease Cases Data "
       "Dictionary",
     .name_ja = "data.chhs.ca.gov - Vaccine Preventable Disease Cases Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4443,7 +4443,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FD81F90F9E", .name = "data.neolaiacampus.eu - UNISA Mobility INCOMING 24-25.csv",
     .name_ja = "data.neolaiacampus.eu - UNISA Mobility INCOMING 24-25.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4617,7 +4617,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8BBBA611A6", .name = "data.neolaiacampus.eu - SVK International Mobility for Outgoing "
       "Students 2024 - 2025",
     .name_ja = "data.neolaiacampus.eu - SVK International Mobility for Outgoing Students 2024 - 2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4638,7 +4638,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_24FA9F4A86", .name = "data.neolaiacampus.eu - SVK International Mobility for Incoming "
       "Students 2024 - 2025",
     .name_ja = "data.neolaiacampus.eu - SVK International Mobility for Incoming Students 2024 - 2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4659,7 +4659,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4B2023C4AF", .name = "data.neolaiacampus.eu - USV - outgoing student mobility 2024 - "
       "2025",
     .name_ja = "data.neolaiacampus.eu - USV - outgoing student mobility 2024 - 2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4680,7 +4680,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_595FDF4FFE", .name = "data.neolaiacampus.eu - USV - incoming student mobility "
       "2024-2025",
     .name_ja = "data.neolaiacampus.eu - USV - incoming student mobility 2024-2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4739,7 +4739,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A06214EC71", .name = "data.neolaiacampus.eu - UNISA Mobility OUTGOING 24-25",
     .name_ja = "data.neolaiacampus.eu - UNISA Mobility OUTGOING 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4759,7 +4759,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0DDF328FE6", .name = "data.neolaiacampus.eu - OU - Mobility outgoing 24-25",
     .name_ja = "data.neolaiacampus.eu - OU - Mobility outgoing 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4816,7 +4816,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_947D804BF9", .name = "data.neolaiacampus.eu - UNIC Mobility Incoming 2024/25",
     .name_ja = "data.neolaiacampus.eu - UNIC Mobility Incoming 2024/25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4836,7 +4836,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_25CD5E2816", .name = "data.neolaiacampus.eu - UNIC Mobility Outgoing 2024-25",
     .name_ja = "data.neolaiacampus.eu - UNIC Mobility Outgoing 2024-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4856,7 +4856,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_52363F38BC", .name = "data.neolaiacampus.eu - ORU Incoming mobility 24-25",
     .name_ja = "data.neolaiacampus.eu - ORU Incoming mobility 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4876,7 +4876,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A2EE1924BA", .name = "data.neolaiacampus.eu - ORU Outgoing mobility 24-25",
     .name_ja = "data.neolaiacampus.eu - ORU Outgoing mobility 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4972,7 +4972,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2E6330FDDD", .name = "data.neolaiacampus.eu - OU - Mobility incoming 24-25",
     .name_ja = "data.neolaiacampus.eu - OU - Mobility incoming 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4992,7 +4992,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CEF74D75CC", .name = "data.neolaiacampus.eu - UT outgoing Erasmus+ student mobility "
       "2024-2025",
     .name_ja = "data.neolaiacampus.eu - UT outgoing Erasmus+ student mobility 2024-2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5013,7 +5013,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3D37A575B2", .name = "data.neolaiacampus.eu - UT incoming Erasmus+ student mobility "
       "2024-2025",
     .name_ja = "data.neolaiacampus.eu - UT incoming Erasmus+ student mobility 2024-2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5190,7 +5190,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BF96236693", .name = "data.neolaiacampus.eu - OSTRAVA International Mobility INCOMING "
       "2023-2024.csv",
     .name_ja = "data.neolaiacampus.eu - OSTRAVA International Mobility INCOMING 2023-2024.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5211,7 +5211,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_956948F284", .name = "data.neolaiacampus.eu - OU International Mobility OUTGOING "
       "2023-2024.csv",
     .name_ja = "data.neolaiacampus.eu - OU International Mobility OUTGOING 2023-2024.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5232,7 +5232,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7959366536", .name = "data.neolaiacampus.eu - UNISA International "
       "Mobility-incoming-23-24.csv",
     .name_ja = "data.neolaiacampus.eu - UNISA International Mobility-incoming-23-24.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5252,7 +5252,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_ADB9CDF005", .name = "data.neolaiacampus.eu - ORU Student mobility outgoing 2023-2024",
     .name_ja = "data.neolaiacampus.eu - ORU Student mobility outgoing 2023-2024",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5348,7 +5348,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_AC1F0F0DA2", .name = "data.neolaiacampus.eu - NEOLAiA mobility incoming 23-24.csv",
     .name_ja = "data.neolaiacampus.eu - NEOLAiA mobility incoming 23-24.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5425,7 +5425,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7EB96328E4", .name = "data.neolaiacampus.eu - NEOLAiA Mobility OUTGOING 23-24",
     .name_ja = "data.neolaiacampus.eu - NEOLAiA Mobility OUTGOING 23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5446,7 +5446,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_18AB341CC7", .name = "data.neolaiacampus.eu - SVK international mobility for Incoming "
       "students 23-24.csv",
     .name_ja = "data.neolaiacampus.eu - SVK international mobility for Incoming students 23-24.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5467,7 +5467,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_559B6CF1C5", .name = "data.neolaiacampus.eu - SVK international mobility for outgoing "
       "23-24",
     .name_ja = "data.neolaiacampus.eu - SVK international mobility for outgoing 23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5488,7 +5488,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6C9A06288C", .name = "data.neolaiacampus.eu - UNIBI International mobility "
       "outgoing_23-24",
     .name_ja = "data.neolaiacampus.eu - UNIBI International mobility outgoing_23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5509,7 +5509,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1EF8D85954", .name = "data.neolaiacampus.eu - UJA International Mobility INCOMING "
       "23-24",
     .name_ja = "data.neolaiacampus.eu - UJA International Mobility INCOMING 23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5549,7 +5549,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_27A6746CCF", .name = "data.neolaiacampus.eu - UNIC Mobility Incoming 2023_24",
     .name_ja = "data.neolaiacampus.eu - UNIC Mobility Incoming 2023_24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5817,7 +5817,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_04655E4ADF", .name = "openregina.ca - Zoning Code Description Table",
     .name_ja = "openregina.ca - Zoning Code Description Table",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_geo", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5836,7 +5836,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FE9BD41F2A", .name = "openregina.ca - Zoning and Land Use JSON Data Service",
     .name_ja = "openregina.ca - Zoning and Land Use JSON Data Service",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_geo", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6007,7 +6007,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1DA29B6AA1", .name = "opendata.gov.je - Jersey House Price Index",
     .name_ja = "opendata.gov.je - Jersey House Price Index",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6027,7 +6027,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7D3201763A", .name = "opendata.gov.je - Annual House Price Index Numbers and "
       "Percentage Changes",
     .name_ja = "opendata.gov.je - Annual House Price Index Numbers and Percentage Changes",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6047,7 +6047,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BDB3F4469F", .name = "opendata.gov.je - Annual House Price Index, Retail Price Index "
       "and Average Earnings Index",
     .name_ja = "opendata.gov.je - Annual House Price Index, Retail Price Index and Average Earnings Index",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6067,7 +6067,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B03B13E875", .name = "opendata.gov.je - Weekly Royal Court transactions",
     .name_ja = "opendata.gov.je - Weekly Royal Court transactions",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6162,7 +6162,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D6151D2530", .name = "opendata.gov.je - Loans in the Royal Court",
     .name_ja = "opendata.gov.je - Loans in the Royal Court",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6200,7 +6200,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9B90B9C19D", .name = "opendata.gov.je - Loans in the royal court TRANSPOSED",
     .name_ja = "opendata.gov.je - Loans in the royal court TRANSPOSED",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6333,7 +6333,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_497C1A5DEA", .name = "opendata.gov.je - Jobs by sector and employment status",
     .name_ja = "opendata.gov.je - Jobs by sector and employment status",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6372,7 +6372,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_29A3B6E9C2", .name = "opendata.gov.je - Jobs by sector, employment status and "
       "residential status",
     .name_ja = "opendata.gov.je - Jobs by sector, employment status and residential status",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6429,7 +6429,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_22F0032AD5", .name = "opendata.gov.je - Agriculture and fishing jobs by sub-sector",
     .name_ja = "opendata.gov.je - Agriculture and fishing jobs by sub-sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6469,7 +6469,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A46AF872C7", .name = "opendata.gov.je - Transport and storage sector jobs by "
       "sub-sector",
     .name_ja = "opendata.gov.je - Transport and storage sector jobs by sub-sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6489,7 +6489,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5FE4E6716A", .name = "opendata.gov.je - Hotels, restaurants and bars sector jobs by "
       "sub-sector",
     .name_ja = "opendata.gov.je - Hotels, restaurants and bars sector jobs by sub-sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6709,7 +6709,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9EE97CDB99", .name = "opendata.gov.je - All indicators and business situation broken "
       "down by sector",
     .name_ja = "opendata.gov.je - All indicators and business situation broken down by sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6886,7 +6886,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DEE5C58742", .name = "opendata.gov.je - 2009-2024 Indicators for the hospitality "
       "sector",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the hospitality sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6906,7 +6906,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_896E0EA47B", .name = "opendata.gov.je - 2009-2024 Indicators for the wholesale and "
       "retail sector",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the wholesale and retail sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6946,7 +6946,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B8EEEF8C25", .name = "opendata.gov.je - 2009-2024 Indicators for the other non-finance "
       "sector including hospitality",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the other non-finance sector including hospitality",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7107,7 +7107,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D24A0899F5", .name = "opendata.gov.je - Medical Benefit (GP Consultations and HIF "
       "services)",
     .name_ja = "opendata.gov.je - Medical Benefit (GP Consultations and HIF services)",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7126,7 +7126,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_04C83A24BD", .name = "opendata.gov.je - Pharmaceutical Benefit",
     .name_ja = "opendata.gov.je - Pharmaceutical Benefit",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7343,7 +7343,7 @@ static const hp_source HP3B67_CKANDS[] = {
       "Gross Operating Surplus in both real and nominal terms "
       "2012-2025.",
     .name_ja = "opendata.gov.je - GVA (Market), Compensation of Employees and Gross Operating Surplus in both real and nominal terms 2012-2025.",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7385,7 +7385,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E347D4F4FE", .name = "opendata.gov.je - Public spending statistics international "
       "comparisons",
     .name_ja = "opendata.gov.je - Public spending statistics international comparisons",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7404,7 +7404,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_968394F4E4", .name = "opendata.gov.je - Jobs and employment by sector",
     .name_ja = "opendata.gov.je - Jobs and employment by sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7423,7 +7423,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C6CEDAE0B2", .name = "opendata.gov.je - Employment by sector and residential status",
     .name_ja = "opendata.gov.je - Employment by sector and residential status",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7442,7 +7442,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_ABE0694879", .name = "opendata.gov.je - Employment by sector and contract type",
     .name_ja = "opendata.gov.je - Employment by sector and contract type",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7461,7 +7461,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FD3F49FD96", .name = "opendata.gov.je - Employment by nationality",
     .name_ja = "opendata.gov.je - Employment by nationality",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7827,7 +7827,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4A2327C802", .name = "opendata.gov.je - Quintile boundaries",
     .name_ja = "opendata.gov.je - Quintile boundaries",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_geo", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7967,7 +7967,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_736BFB786F", .name = "opendata.gov.je - Annual number of births to Jersey resident "
       "mothers",
     .name_ja = "opendata.gov.je - Annual number of births to Jersey resident mothers",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8005,7 +8005,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9C7DE27570", .name = "opendata.gov.je - Crude birth rate",
     .name_ja = "opendata.gov.je - Crude birth rate",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8446,7 +8446,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A779A7A3C3", .name = "data.qld.gov.au - Storm tide data",
     .name_ja = "data.qld.gov.au - Storm tide data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8465,7 +8465,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F5AD39D000", .name = "data.qld.gov.au - Tide data (7 day)",
     .name_ja = "data.qld.gov.au - Tide data (7 day)",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8504,7 +8504,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E7C642394E", .name = "data.qld.gov.au - Suspended Licencees",
     .name_ja = "data.qld.gov.au - Suspended Licencees",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8523,7 +8523,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2ADADDEF89", .name = "data.qld.gov.au - Cancelled Licensees",
     .name_ja = "data.qld.gov.au - Cancelled Licensees",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8580,7 +8580,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_31705142B7", .name = "data.qld.gov.au - Transport customer service centres",
     .name_ja = "data.qld.gov.au - Transport customer service centres",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8600,7 +8600,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_328706F4BD", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "Disclosure Report 2024-25",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract Disclosure Report 2024-25",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8621,7 +8621,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4941B4B22D", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "Disclosure Report 2023-24",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract Disclosure Report 2023-24",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8642,7 +8642,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4D9992295D", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "Disclosure Report 2022-23",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract Disclosure Report 2022-23",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8663,7 +8663,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FD472DCACC", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "Disclosure Report 2021-22",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract Disclosure Report 2021-22",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8684,7 +8684,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0C58DEAEFA", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "disclosure report 2020-21",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract disclosure report 2020-21",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8705,7 +8705,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F440828A10", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "disclosure report 2019-20",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract disclosure report 2019-20",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8726,7 +8726,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EF15C48DD8", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "Disclosure Report 2025-26",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract Disclosure Report 2025-26",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8747,7 +8747,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3301CF40DE", .name = "data.qld.gov.au - Queensland Parliamentary Service - Contract "
       "Disclosure Report 2026-27",
     .name_ja = "data.qld.gov.au - Queensland Parliamentary Service - Contract Disclosure Report 2026-27",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8767,7 +8767,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_22D906510E", .name = "data.qld.gov.au - List of current proposed road closures.",
     .name_ja = "data.qld.gov.au - List of current proposed road closures.",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8787,7 +8787,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_563A58EBAC", .name = "data.qld.gov.au - 2027 — Rosslyn Bay tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Rosslyn Bay tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8808,7 +8808,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CE0B562418", .name = "data.qld.gov.au - 2026 — Rosslyn Bay tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Rosslyn Bay tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8829,7 +8829,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AC559A5DD9", .name = "data.qld.gov.au - 2027 — Rosslyn Bay tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2027 — Rosslyn Bay tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8850,7 +8850,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7C300E1FA7", .name = "data.qld.gov.au - 2026—Rosslyn Bay tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2026—Rosslyn Bay tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8871,7 +8871,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_32520AA902", .name = "data.qld.gov.au - 2025—Rosslyn Bay tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2025—Rosslyn Bay tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8892,7 +8892,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B08297E5DB", .name = "data.qld.gov.au - 2024—Rosslyn Bay tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2024—Rosslyn Bay tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8913,7 +8913,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DEDE4A09EA", .name = "data.qld.gov.au - 2027 — Port Alma tide gauge predicted high/low "
       "data",
     .name_ja = "data.qld.gov.au - 2027 — Port Alma tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8934,7 +8934,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_42ACFE809C", .name = "data.qld.gov.au - 2026 — Port Alma tide gauge predicted high/low "
       "data",
     .name_ja = "data.qld.gov.au - 2026 — Port Alma tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8955,7 +8955,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B4ED4B877D", .name = "data.qld.gov.au - 2027 — Port Alma tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2027 — Port Alma tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8976,7 +8976,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9678D47BA6", .name = "data.qld.gov.au - 2026—Port Alma tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2026—Port Alma tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8997,7 +8997,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5B266AA586", .name = "data.qld.gov.au - 2025—Port Alma tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2025—Port Alma tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9018,7 +9018,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4239E1B9A5", .name = "data.qld.gov.au - 2027 — Fishermans Landing tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Fishermans Landing tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9039,7 +9039,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EA460DF96D", .name = "data.qld.gov.au - 2026 — Fisherman's Landing tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Fisherman's Landing tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9060,7 +9060,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E32A9FCD0B", .name = "data.qld.gov.au - 2027 — Fishermans Landing tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2027 — Fishermans Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9081,7 +9081,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_48B80A3C2C", .name = "data.qld.gov.au - 2026 — Fisherman's Landing tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2026 — Fisherman's Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9102,7 +9102,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CB007BC7F1", .name = "data.qld.gov.au - 2025 — Fisherman's Landing tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2025 — Fisherman's Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9123,7 +9123,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2C794D8EB4", .name = "data.qld.gov.au - 2024 — Fisherman's Landing tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2024 — Fisherman's Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9144,7 +9144,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B3FE4FD169", .name = "data.qld.gov.au - 2023 — Fisherman's Landing tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2023 — Fisherman's Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9165,7 +9165,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B56CD0DB23", .name = "data.qld.gov.au - 2022 — Fisherman's Landing tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2022 — Fisherman's Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9186,7 +9186,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D0C1FAA528", .name = "data.qld.gov.au - 2021 — Fisherman's Landing tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2021 — Fisherman's Landing tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9207,7 +9207,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EDD87ECDA3", .name = "data.qld.gov.au - 2027 — South Trees tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2027 — South Trees tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9228,7 +9228,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E4317BEE78", .name = "data.qld.gov.au - 2026 — South Trees tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2026 — South Trees tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9249,7 +9249,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_61E56DF031", .name = "data.qld.gov.au - 2027 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2027 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9270,7 +9270,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_13A71F7A21", .name = "data.qld.gov.au - 2026 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2026 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9291,7 +9291,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6AEC0AC2DA", .name = "data.qld.gov.au - 2025 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2025 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9312,7 +9312,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FFD2ED88D2", .name = "data.qld.gov.au - 2024 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2024 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9333,7 +9333,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_73DB275839", .name = "data.qld.gov.au - 2023 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2023 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9354,7 +9354,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BF42C7B04D", .name = "data.qld.gov.au - 2022 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2022 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9375,7 +9375,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_36F9DC6EAD", .name = "data.qld.gov.au - 2021 — South Trees tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2021 — South Trees tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9396,7 +9396,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4EE78A9DB7", .name = "data.qld.gov.au - 2027 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Golding Reciprocal F/L Gladstone tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9417,7 +9417,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_58ECD93D75", .name = "data.qld.gov.au - 2026 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Golding Reciprocal F/L Gladstone tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9438,7 +9438,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AEDEBF69BC", .name = "data.qld.gov.au - 2027 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2027 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9459,7 +9459,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D87DFE8D02", .name = "data.qld.gov.au - 2026 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2026 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9480,7 +9480,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6BBF46F9D0", .name = "data.qld.gov.au - 2025 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2025 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9501,7 +9501,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A786E9019F", .name = "data.qld.gov.au - 2024 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2024 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9522,7 +9522,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_536B1B88F9", .name = "data.qld.gov.au - 2023 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2023 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9543,7 +9543,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E3011D8C1F", .name = "data.qld.gov.au - 2022 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2022 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9564,7 +9564,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_16CDF87C1F", .name = "data.qld.gov.au - 2021 — Golding Reciprocal F/L Gladstone tide "
       "gauge predicted interval data",
     .name_ja = "data.qld.gov.au - 2021 — Golding Reciprocal F/L Gladstone tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9585,7 +9585,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DA48A12A60", .name = "data.qld.gov.au - 2027 — Gladstone Auckland Point tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Gladstone Auckland Point tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9606,7 +9606,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4A61AB0DAF", .name = "data.qld.gov.au - 2026 — Gladstone Auckland Point tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Gladstone Auckland Point tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9627,7 +9627,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ECAFB567AC", .name = "data.qld.gov.au - 2027 — Gladstone Auckland Point tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2027 — Gladstone Auckland Point tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9648,7 +9648,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E8BEAB065A", .name = "data.qld.gov.au - 2026—Gladstone Auckland Point tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2026—Gladstone Auckland Point tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9669,7 +9669,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8CC75A201B", .name = "data.qld.gov.au - 2025—Gladstone Auckland Point tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2025—Gladstone Auckland Point tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9690,7 +9690,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A6492F4977", .name = "data.qld.gov.au - 2027 — Burnett Heads tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Burnett Heads tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9711,7 +9711,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F649516C19", .name = "data.qld.gov.au - 2026 — Burnett Heads tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Burnett Heads tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9732,7 +9732,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5538CD42D1", .name = "data.qld.gov.au - 2027 — Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2027 — Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9753,7 +9753,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7B860479BE", .name = "data.qld.gov.au - 2026— Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2026— Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9774,7 +9774,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E53BE9CF57", .name = "data.qld.gov.au - 2025 — Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2025 — Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9795,7 +9795,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_554F1191B4", .name = "data.qld.gov.au - 2024 — Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2024 — Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9816,7 +9816,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BE3066FDDA", .name = "data.qld.gov.au - 2023 — Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2023 — Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9837,7 +9837,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BB24394F80", .name = "data.qld.gov.au - 2022 — Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2022 — Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9858,7 +9858,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CF4DFFC575", .name = "data.qld.gov.au - 2021 — Burnett Heads tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2021 — Burnett Heads tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9879,7 +9879,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0ECE1D51F3", .name = "data.qld.gov.au - 2027 — Tin Can Bay Snapper Creek tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Tin Can Bay Snapper Creek tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9900,7 +9900,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FC8F15D428", .name = "data.qld.gov.au - 2026 — Tin Can Bay Snapper Creek tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Tin Can Bay Snapper Creek tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9921,7 +9921,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6F0271F220", .name = "data.qld.gov.au - 2027 — Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2027 — Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9942,7 +9942,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7BE947BDBC", .name = "data.qld.gov.au - 2026— Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2026— Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9963,7 +9963,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9D4D0EBD2E", .name = "data.qld.gov.au - 2025 — Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2025 — Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9984,7 +9984,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AA51BAEFC5", .name = "data.qld.gov.au - 2024 — Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2024 — Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10005,7 +10005,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5E23769A4B", .name = "data.qld.gov.au - 2023 — Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2023 — Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10026,7 +10026,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_317F4CD67E", .name = "data.qld.gov.au - 2022 — Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2022 — Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10047,7 +10047,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9F68139B4C", .name = "data.qld.gov.au - 2021 — Tin Can Bay Snapper Creek tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2021 — Tin Can Bay Snapper Creek tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10068,7 +10068,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_52E52EA259", .name = "data.qld.gov.au - 2027 — Bundaberg tide gauge predicted high/low "
       "data",
     .name_ja = "data.qld.gov.au - 2027 — Bundaberg tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10089,7 +10089,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7EEF2E24C4", .name = "data.qld.gov.au - 2026 — Bundaberg tide gauge predicted high/low "
       "data",
     .name_ja = "data.qld.gov.au - 2026 — Bundaberg tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10110,7 +10110,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D8F3ADB853", .name = "data.qld.gov.au - 2027 — Bundaberg tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2027 — Bundaberg tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10131,7 +10131,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_712188D1E7", .name = "data.qld.gov.au - 2026—Bundaberg tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2026—Bundaberg tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10152,7 +10152,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_63985BD220", .name = "data.qld.gov.au - 2025—Bundaberg tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2025—Bundaberg tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10173,7 +10173,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D7365ABD57", .name = "data.qld.gov.au - 2027 — Urangan Fairway Beacon tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Urangan Fairway Beacon tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10194,7 +10194,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9B447ED290", .name = "data.qld.gov.au - 2026 — Urangan Fairway Beacon tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Urangan Fairway Beacon tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10215,7 +10215,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CBCF96AD27", .name = "data.qld.gov.au - 2027 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2027 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10236,7 +10236,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_84560DEFAE", .name = "data.qld.gov.au - 2026 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2026 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10257,7 +10257,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4F72E443CE", .name = "data.qld.gov.au - 2025 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2025 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10278,7 +10278,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_943200F6D5", .name = "data.qld.gov.au - 2024 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2024 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10299,7 +10299,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3BE87928D3", .name = "data.qld.gov.au - 2023 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2023 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10320,7 +10320,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_14438EAF39", .name = "data.qld.gov.au - 2022 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2022 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10341,7 +10341,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_04E7E6695E", .name = "data.qld.gov.au - 2021 — Urangan Fairway Beacon tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2021 — Urangan Fairway Beacon tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10381,7 +10381,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3D9C44ABF5", .name = "data.qld.gov.au - 2027 — Kingfisher Bay Jetty tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Kingfisher Bay Jetty tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10402,7 +10402,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A07A90DBFA", .name = "data.qld.gov.au - 2026 — Kingfisher Bay Jetty tide gauge "
       "predicted high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Kingfisher Bay Jetty tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10423,7 +10423,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CB372C9D51", .name = "data.qld.gov.au - 2027 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2027 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10444,7 +10444,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5B28790F17", .name = "data.qld.gov.au - 2026 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2026 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10465,7 +10465,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DA0B75FC55", .name = "data.qld.gov.au - 2025 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2025 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10486,7 +10486,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_09BCB9FB0E", .name = "data.qld.gov.au - 2024 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2024 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10507,7 +10507,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0B155BE33C", .name = "data.qld.gov.au - 2023 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2023 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10528,7 +10528,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_719C51D817", .name = "data.qld.gov.au - 2022 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2022 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10549,7 +10549,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4DBC93588A", .name = "data.qld.gov.au - 2021 — Kingfisher Bay Jetty tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2021 — Kingfisher Bay Jetty tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10570,7 +10570,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7832DA2EDF", .name = "data.qld.gov.au - 2027 — Urangan tide gauge predicted high/low "
       "data",
     .name_ja = "data.qld.gov.au - 2027 — Urangan tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10591,7 +10591,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B12073168C", .name = "data.qld.gov.au - 2026 — Urangan tide gauge predicted high/low "
       "data",
     .name_ja = "data.qld.gov.au - 2026 — Urangan tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10612,7 +10612,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1F8CE2B898", .name = "data.qld.gov.au - 2027 — Urangan tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2027 — Urangan tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10633,7 +10633,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_61C4E68B88", .name = "data.qld.gov.au - 2026—Urangan tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2026—Urangan tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10654,7 +10654,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E97BF3B48E", .name = "data.qld.gov.au - 2025—Urangan tide gauge predicted interval "
       "data",
     .name_ja = "data.qld.gov.au - 2025—Urangan tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10675,7 +10675,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0273E5F052", .name = "data.qld.gov.au - 2027 — Waddy Point K'gari tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2027 — Waddy Point K'gari tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10696,7 +10696,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B63BAB918C", .name = "data.qld.gov.au - 2026 — Waddy Point K'gari tide gauge predicted "
       "high/low data",
     .name_ja = "data.qld.gov.au - 2026 — Waddy Point K'gari tide gauge predicted high/low data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10717,7 +10717,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8D80B7D75F", .name = "data.qld.gov.au - 2027 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2027 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10738,7 +10738,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BE42B91F84", .name = "data.qld.gov.au - 2026 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2026 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10759,7 +10759,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9E88D2296B", .name = "data.qld.gov.au - 2025 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2025 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10780,7 +10780,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D5CB54EA34", .name = "data.qld.gov.au - 2024 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2024 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10801,7 +10801,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C992BEA497", .name = "data.qld.gov.au - 2023 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2023 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10822,7 +10822,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8CAC768A87", .name = "data.qld.gov.au - 2022 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2022 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10843,7 +10843,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A9DE0A01D3", .name = "data.qld.gov.au - 2021 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2021 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10864,7 +10864,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D75559CA21", .name = "data.qld.gov.au - 2020 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2020 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10885,7 +10885,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_77867B7DBD", .name = "data.qld.gov.au - 2019 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2019 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10906,7 +10906,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1736E040AB", .name = "data.qld.gov.au - 2018 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2018 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10927,7 +10927,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D0264A40BA", .name = "data.qld.gov.au - 2017 — Waddy Point K'gari tide gauge predicted "
       "interval data",
     .name_ja = "data.qld.gov.au - 2017 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10948,7 +10948,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B4800C00A2", .name = "data.qld.gov.au - 2011-2016 — Waddy Point K'gari tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2011-2016 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10969,7 +10969,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ED3CAC42CE", .name = "data.qld.gov.au - 2001-2010 — Waddy Point K'gari tide gauge "
       "predicted interval data",
     .name_ja = "data.qld.gov.au - 2001-2010 — Waddy Point K'gari tide gauge predicted interval data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11210,7 +11210,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_839279C272", .name = "data.qld.gov.au - OIC Contract Disclosure over 10K 2019/20",
     .name_ja = "data.qld.gov.au - OIC Contract Disclosure over 10K 2019/20",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11230,7 +11230,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B4F37239A0", .name = "data.qld.gov.au - OIC Contract Disclosure over 10K 2023/24",
     .name_ja = "data.qld.gov.au - OIC Contract Disclosure over 10K 2023/24",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11250,7 +11250,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C5976B6F7C", .name = "data.qld.gov.au - OIC Contract Disclosure over 10K 2024/25",
     .name_ja = "data.qld.gov.au - OIC Contract Disclosure over 10K 2024/25",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11270,7 +11270,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_631D188184", .name = "data.qld.gov.au - OIC Contract Disclosure over 10K 2025/26",
     .name_ja = "data.qld.gov.au - OIC Contract Disclosure over 10K 2025/26",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11290,7 +11290,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7934F379BD", .name = "data.qld.gov.au - OIC Contract Disclosure over 10K 2026/27",
     .name_ja = "data.qld.gov.au - OIC Contract Disclosure over 10K 2026/27",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11310,7 +11310,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6A5F03DC27", .name = "data.qld.gov.au - QAGOMA Contract disclosure report 2023-24",
     .name_ja = "data.qld.gov.au - QAGOMA Contract disclosure report 2023-24",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11329,7 +11329,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F43B89BDA3", .name = "data.qld.gov.au - QAGOMA Contract disclosure report 2022-23",
     .name_ja = "data.qld.gov.au - QAGOMA Contract disclosure report 2022-23",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11348,7 +11348,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3B74314EBD", .name = "data.qld.gov.au - QAGOMA Contract disclosure report 2024-25",
     .name_ja = "data.qld.gov.au - QAGOMA Contract disclosure report 2024-25",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11367,7 +11367,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A56FD9AA7D", .name = "data.qld.gov.au - QAGOMA Contract disclosure report 2025-26",
     .name_ja = "data.qld.gov.au - QAGOMA Contract disclosure report 2025-26",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11386,7 +11386,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1DAD7E4365", .name = "data.qld.gov.au - QAGOMA Contract disclosure report 2026-27",
     .name_ja = "data.qld.gov.au - QAGOMA Contract disclosure report 2026-27",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11406,7 +11406,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FA27E18C0F", .name = "data.qld.gov.au - Regional Urban Bus Patronage By "
       "Region/Operator",
     .name_ja = "data.qld.gov.au - Regional Urban Bus Patronage By Region/Operator",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11425,7 +11425,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5BA406D7CA", .name = "data.qld.gov.au - Bowen Regional Bus Patronage",
     .name_ja = "data.qld.gov.au - Bowen Regional Bus Patronage",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11444,7 +11444,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D82EFC01D5", .name = "data.qld.gov.au - Bundaberg (Duffys) Regional Bus Patronage",
     .name_ja = "data.qld.gov.au - Bundaberg (Duffys) Regional Bus Patronage",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11464,7 +11464,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FB27B187C9", .name = "admin.opendatani.gov.uk - Translink Bus Stop List valid as of "
       "12th November 2026",
     .name_ja = "admin.opendatani.gov.uk - Translink Bus Stop List valid as of 12th November 2026",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11485,7 +11485,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BC7AF9DFAC", .name = "admin.opendatani.gov.uk - Translink Bus Stop List valid as of "
       "January 2018",
     .name_ja = "admin.opendatani.gov.uk - Translink Bus Stop List valid as of January 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11505,7 +11505,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E49489FE38", .name = "admin.opendatani.gov.uk - Translink Bus Stop List valid as of "
       "29th Nov 2017",
     .name_ja = "admin.opendatani.gov.uk - Translink Bus Stop List valid as of 29th Nov 2017",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11582,7 +11582,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2E61896B9B", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "January 2025",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, January 2025",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11602,7 +11602,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9A7AB829F9", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11622,7 +11622,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_465C02CB1B", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11642,7 +11642,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_52AA8F40BB", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "October 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, October 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11662,7 +11662,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A94EF93031", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11682,7 +11682,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5B42AC3CB1", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "August 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, August 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11702,7 +11702,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6BC55DFE92", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "July 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, July 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11722,7 +11722,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7FC725378F", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "June 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11742,7 +11742,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_12C43E7225", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "May 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, May 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11762,7 +11762,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3EC2A31602", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11782,7 +11782,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3291CB4E4E", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "March 2024",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, March 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11802,7 +11802,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7B85F9BBC2", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11822,7 +11822,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A1643A4957", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11842,7 +11842,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5D64D6082A", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11862,7 +11862,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_71FC6EB320", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "July 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, July 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11882,7 +11882,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4F462C36F3", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "May 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, May 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11902,7 +11902,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9D5F3E81B5", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11922,7 +11922,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A3920A2145", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "March 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, March 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11942,7 +11942,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_56F14F8477", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "February 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, February 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11962,7 +11962,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AF8143B68E", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "January 2023",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, January 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11982,7 +11982,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7ABFCBE96D", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12002,7 +12002,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7280D525DE", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12022,7 +12022,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E8AC9733BE", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "October 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, October 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12042,7 +12042,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_494ECFB180", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12062,7 +12062,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6BDD015EAA", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "July 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, July 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12082,7 +12082,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3DF1435F92", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "June 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12102,7 +12102,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_935332983E", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "May 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, May 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12122,7 +12122,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ADCDD688CB", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12142,7 +12142,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C826950C8A", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "February 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, February 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12162,7 +12162,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F6977F7C01", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "January 2022",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, January 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12182,7 +12182,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9D3C9E00BB", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12202,7 +12202,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_69F35FD827", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12222,7 +12222,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_441BF6FC31", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "October 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, October 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12242,7 +12242,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ADA8EFB54F", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12262,7 +12262,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DC1872611E", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "July 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, July 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12282,7 +12282,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0A893230CA", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "June 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12302,7 +12302,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_888FAB0AD5", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "May 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, May 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12322,7 +12322,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_057C3F1359", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12342,7 +12342,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ECDE29C971", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "March 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, March 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12362,7 +12362,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_763DF2AD8D", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "February 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, February 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12382,7 +12382,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9997E6C163", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "January 2021",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, January 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12402,7 +12402,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_88E8236229", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12422,7 +12422,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FE9B69B10C", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12442,7 +12442,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EF5E1E57F1", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "October 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, October 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12462,7 +12462,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_55D496D3EE", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12482,7 +12482,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_00A5116A72", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "August 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, August 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12502,7 +12502,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_203B90D527", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "July 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, July 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12522,7 +12522,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_49C2C9E6CE", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "June 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12542,7 +12542,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9AE8722252", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "May 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, May 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12562,7 +12562,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4C6F170804", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12582,7 +12582,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F1516CD8D2", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "March 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, March 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12602,7 +12602,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A653E6C637", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "February 2020",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, February 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12622,7 +12622,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7D218A6DD9", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12642,7 +12642,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C5C8EAEC13", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12662,7 +12662,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D7C3E83711", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12682,7 +12682,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CA07E99E5D", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "August 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, August 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12702,7 +12702,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_542F8E3C4E", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Phamacy, "
       "July 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Phamacy, July 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12722,7 +12722,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7C67AC0594", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "June 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12742,7 +12742,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B9417E550A", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12762,7 +12762,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0C3CEC42D2", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "March 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, March 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12782,7 +12782,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3E0B87FE76", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "February 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, February 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12802,7 +12802,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0E0CB77C1A", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "January 2019",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, January 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12822,7 +12822,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4218A7766C", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "December 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, December 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12842,7 +12842,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E15CB4F20D", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "November 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, November 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12862,7 +12862,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A563A126D0", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "October 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, October 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12882,7 +12882,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8341BF2920", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "September 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, September 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12902,7 +12902,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_129DB6AE82", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "August 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, August 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12922,7 +12922,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1655EAF4C6", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "July 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, July 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12942,7 +12942,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_85F187F84F", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "June 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12962,7 +12962,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FD178B4842", .name = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, "
       "April 2018",
     .name_ja = "admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, April 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13096,7 +13096,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DAB22D407D", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March "
       "2025",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March 2025",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13116,7 +13116,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A87A4EDD89", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "January 2025",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, January 2025",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13136,7 +13136,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AE1A7C1971", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "December 2024",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, December 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13156,7 +13156,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CC1C0BE7F3", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "November 2024",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, November 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13176,7 +13176,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B3DE1ED0DF", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "August 2024",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, August 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13196,7 +13196,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1E36FACBBC", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June "
       "2024",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13216,7 +13216,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2C9966F8C7", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May "
       "2024",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13236,7 +13236,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_156BA824DE", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "November 2023",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, November 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13256,7 +13256,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B7E2FCB88D", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "October 2023",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, October 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13276,7 +13276,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9E3982B6BD", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "February 2023",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, February 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13296,7 +13296,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A87613C1E8", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "December 2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, December 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13316,7 +13316,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_15D3FF8AC0", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "October 2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, October 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13336,7 +13336,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8D6C233E13", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "September 2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, September 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13356,7 +13356,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_497DC9F5A8", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July "
       "2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13376,7 +13376,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4F55F5DA26", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May "
       "2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13396,7 +13396,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2C83AE5C4F", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April "
       "2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13416,7 +13416,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_08515ABA55", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March "
       "2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13436,7 +13436,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E4EB6EACE0", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "February 2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, February 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13456,7 +13456,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_138FF6AE51", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "January 2022",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, January 2022",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13476,7 +13476,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_95513937B4", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "November 2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, November 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13496,7 +13496,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BCF6409F3E", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "September 2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, September 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13516,7 +13516,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_876E4605F8", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "August 2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, August 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13536,7 +13536,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9FD46C96BA", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July "
       "2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13556,7 +13556,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_35FE7E3990", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June "
       "2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13576,7 +13576,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_91A9C387D2", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May "
       "2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13596,7 +13596,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_88724864A4", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April "
       "2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13616,7 +13616,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3FE70A1385", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March "
       "2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13636,7 +13636,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6D2DBF92EB", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "February 2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, February 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13656,7 +13656,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_612E68EB82", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "January 2021",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, January 2021",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13676,7 +13676,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DCC4BDCD0F", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "December 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, December 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13696,7 +13696,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D58421A5FA", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "November 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, November 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13716,7 +13716,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E8BEEB9D0C", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "October 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, October 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13736,7 +13736,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_682EADC5EA", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "September 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, September 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13756,7 +13756,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_44A1A4AC23", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "August 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, August 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13776,7 +13776,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B1DA9B78D9", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July "
       "2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13796,7 +13796,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D050CE8BC4", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June "
       "2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13816,7 +13816,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BF94D77FE3", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May "
       "2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13836,7 +13836,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EF1267513A", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April "
       "2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13856,7 +13856,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B1E3A8428A", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March "
       "2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13876,7 +13876,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B716C6FBE8", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "February 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, February 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13896,7 +13896,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ED5BEB3CBF", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "January 2020",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, January 2020",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13916,7 +13916,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2D325DE9D9", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "December 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, December 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13936,7 +13936,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_86FE4CD4C8", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "November 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, November 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13956,7 +13956,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_518E1D7728", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "October 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, October 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13976,7 +13976,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_224D83C4C3", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "September 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, September 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13996,7 +13996,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F7F2620E46", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "August 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, August 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14016,7 +14016,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_980E999ABD", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July "
       "2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14036,7 +14036,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7BB62EBE18", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June "
       "2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14056,7 +14056,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7DD51558DC", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May "
       "2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14076,7 +14076,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_49C4FFD54F", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April "
       "2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14096,7 +14096,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_40A4773B38", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March "
       "2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14116,7 +14116,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F93E5BEE95", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "February 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, February 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14136,7 +14136,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_380BA56126", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "January 2019",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, January 2019",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14156,7 +14156,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6D621A7896", .name = "admin.opendatani.gov.uk - GP Prescribing, Northern Ireland - "
       "December 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing, Northern Ireland - December 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14176,7 +14176,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_03E55F2B82", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "November 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, November 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14196,7 +14196,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3D27ACCF3A", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "October 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, October 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14216,7 +14216,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E1E1FA76B9", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "September 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, September 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14236,7 +14236,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_868C60E06F", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "August 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, August 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14256,7 +14256,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DFCCD83D60", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July "
       "2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, July 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14276,7 +14276,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F19ABEA898", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June "
       "2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14296,7 +14296,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4719770616", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May "
       "2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, May 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14316,7 +14316,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6E258B6ABB", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March "
       "2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, March 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14336,7 +14336,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7AEDD5B3E4", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "February 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, February 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14356,7 +14356,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6EDC83FE8A", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "January 2018",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, January 2018",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14376,7 +14376,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5C1D1B1ECF", .name = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, "
       "December 2017",
     .name_ja = "admin.opendatani.gov.uk - GP Prescribing Northern Ireland, December 2017",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14618,7 +14618,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_EF07CFB834", .name = "donnees.ville.montreal.qc.ca - Cyclistes CSV",
     .name_ja = "donnees.ville.montreal.qc.ca - Cyclistes CSV",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14638,7 +14638,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A4B8F7AC43", .name = "donnees.ville.montreal.qc.ca - Velos - comptage sur les pistes "
       "cyclables, 2026",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - comptage sur les pistes cyclables, 2026",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15083,7 +15083,7 @@ static const hp_source HP3B67_CKANDS[] = {
       "Fichier consolidé (Arrondissements dans le système corporatif "
       "seulement)",
     .name_ja = "donnees.ville.montreal.qc.ca - Inventaire arbres publics - Fichier consolidé (Arrondissements dans le système corporatif seulement)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15106,7 +15106,7 @@ static const hp_source HP3B67_CKANDS[] = {
       "Fichier consolidé (Arrondissements dans le système corporatif "
       "seulement)",
     .name_ja = "donnees.ville.montreal.qc.ca - Historique DHP arbres publics - Fichier consolidé (Arrondissements dans le système corporatif seulement)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15128,7 +15128,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5F0FCEB597", .name = "donnees.ville.montreal.qc.ca - État de l'inventaire d'arbres par "
       "arrondissement",
     .name_ja = "donnees.ville.montreal.qc.ca - État de l'inventaire d'arbres par arrondissement",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15148,7 +15148,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2A1693BB1B", .name = "donnees.ville.montreal.qc.ca - Arbres publics - Montréal-Nord",
     .name_ja = "donnees.ville.montreal.qc.ca - Arbres publics - Montréal-Nord",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15168,7 +15168,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0E5F8EE131", .name = "donnees.ville.montreal.qc.ca - Arbres publics - Outremont",
     .name_ja = "donnees.ville.montreal.qc.ca - Arbres publics - Outremont",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15449,7 +15449,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_21B474E9BA", .name = "donnees.ville.montreal.qc.ca - Signalisation routière",
     .name_ja = "donnees.ville.montreal.qc.ca - Signalisation routière",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15470,7 +15470,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AB34745169", .name = "donnees.ville.montreal.qc.ca - Signalisation-codification RPA "
       "des panneaux",
     .name_ja = "donnees.ville.montreal.qc.ca - Signalisation-codification RPA des panneaux",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15491,7 +15491,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3801B2038C", .name = "donnees.ville.montreal.qc.ca - Signalisation-codification RTP "
       "des panneaux",
     .name_ja = "donnees.ville.montreal.qc.ca - Signalisation-codification RTP des panneaux",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15511,7 +15511,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C6CFD696BE", .name = "donnees.ville.montreal.qc.ca - Signalisation- Stationnement",
     .name_ja = "donnees.ville.montreal.qc.ca - Signalisation- Stationnement",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15532,7 +15532,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_37F4F73F3D", .name = "donnees.ville.montreal.qc.ca - Signalisation-codification RPA "
       "des panneaux",
     .name_ja = "donnees.ville.montreal.qc.ca - Signalisation-codification RPA des panneaux",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15553,7 +15553,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CA92324078", .name = "donnees.ville.montreal.qc.ca - Signalisation-codification RTP "
       "des panneaux",
     .name_ja = "donnees.ville.montreal.qc.ca - Signalisation-codification RTP des panneaux",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15573,7 +15573,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9FB6B6DE45", .name = "donnees.ville.montreal.qc.ca - Emplacements d'arbres",
     .name_ja = "donnees.ville.montreal.qc.ca - Emplacements d'arbres",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15592,7 +15592,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FB19D27263", .name = "donnees.ville.montreal.qc.ca - Poteaux de signalisation",
     .name_ja = "donnees.ville.montreal.qc.ca - Poteaux de signalisation",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15612,7 +15612,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2C48AA015F", .name = "donnees.ville.montreal.qc.ca - Programmation de sports et "
       "loisirs (année en cours)",
     .name_ja = "donnees.ville.montreal.qc.ca - Programmation de sports et loisirs (année en cours)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15633,7 +15633,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_482284DD0E", .name = "donnees.ville.montreal.qc.ca - Programmation actuelle de sports "
       "et loisirs (2020 à 2022)",
     .name_ja = "donnees.ville.montreal.qc.ca - Programmation actuelle de sports et loisirs (2020 à 2022)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15654,7 +15654,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_103DDD20A4", .name = "donnees.ville.montreal.qc.ca - Programmation historique de "
       "sports et loisirs (2017 à 2019)",
     .name_ja = "donnees.ville.montreal.qc.ca - Programmation historique de sports et loisirs (2017 à 2019)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15675,7 +15675,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_36B68E6604", .name = "donnees.ville.montreal.qc.ca - Programmation de sports et "
       "loisirs (3 dernières années)",
     .name_ja = "donnees.ville.montreal.qc.ca - Programmation de sports et loisirs (3 dernières années)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15813,7 +15813,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C9909CBE6B", .name = "donnees.ville.montreal.qc.ca - Incidents - réseau du métro",
     .name_ja = "donnees.ville.montreal.qc.ca - Incidents - réseau du métro",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15986,7 +15986,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F637791087", .name = "donnees.ville.montreal.qc.ca - Lieux publics climatisés",
     .name_ja = "donnees.ville.montreal.qc.ca - Lieux publics climatisés",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16005,7 +16005,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_34DAEA9BAD", .name = "donnees.ville.montreal.qc.ca - Kilométrage métro budgété",
     .name_ja = "donnees.ville.montreal.qc.ca - Kilométrage métro budgété",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16026,7 +16026,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F777DDC42F", .name = "donnees.ville.montreal.qc.ca - Kilométrage réalisé par les "
       "voitures de métro",
     .name_ja = "donnees.ville.montreal.qc.ca - Kilométrage réalisé par les voitures de métro",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16046,7 +16046,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E5847AA2D3", .name = "donnees.ville.montreal.qc.ca - Kilométrage métro planifié",
     .name_ja = "donnees.ville.montreal.qc.ca - Kilométrage métro planifié",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16066,7 +16066,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6091EAC720", .name = "donnees.ville.montreal.qc.ca - Calendrier des séances du comité "
       "exécutif, conseil municipal et conseil d'agglomération",
     .name_ja = "donnees.ville.montreal.qc.ca - Calendrier des séances du comité exécutif, conseil municipal et conseil d'agglomération",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_government", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16419,7 +16419,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0A7E06C830", .name = "donnees.ville.montreal.qc.ca - Liste stationnements pour "
       "autocars touristiques",
     .name_ja = "donnees.ville.montreal.qc.ca - Liste stationnements pour autocars touristiques",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16694,7 +16694,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_EC4705B426", .name = "donnees.ville.montreal.qc.ca - Vignettes de stationnement",
     .name_ja = "donnees.ville.montreal.qc.ca - Vignettes de stationnement",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16733,7 +16733,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_23A5C5B1AF", .name = "data.neolaiacampus.eu - USV International Mobility INCOMING aa "
       "2023-2024.csv",
     .name_ja = "data.neolaiacampus.eu - USV International Mobility INCOMING aa 2023-2024.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16754,7 +16754,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_71B47BD74C", .name = "data.neolaiacampus.eu - USV International Mobility OUTGOING "
       "2023-2024.csv",
     .name_ja = "data.neolaiacampus.eu - USV International Mobility OUTGOING 2023-2024.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16775,7 +16775,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_84C05D34C5", .name = "data.neolaiacampus.eu - UJA International Mobility OUTGOING "
       "23-24.csv",
     .name_ja = "data.neolaiacampus.eu - UJA International Mobility OUTGOING 23-24.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16796,7 +16796,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7F3491E251", .name = "data.neolaiacampus.eu - UT International Mobility outgoing "
       "23-24.csv",
     .name_ja = "data.neolaiacampus.eu - UT International Mobility outgoing 23-24.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16817,7 +16817,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4289B0B72A", .name = "data.neolaiacampus.eu - UT International mobility incoming "
       "2023-2024.csv",
     .name_ja = "data.neolaiacampus.eu - UT International mobility incoming 2023-2024.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16837,7 +16837,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3F81C930E0", .name = "data.neolaiacampus.eu - ORU Student mobility incoming 2023-2024",
     .name_ja = "data.neolaiacampus.eu - ORU Student mobility incoming 2023-2024",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16858,7 +16858,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3D308178D8", .name = "data.neolaiacampus.eu - UNISA International mobility outgoing "
       "23-24",
     .name_ja = "data.neolaiacampus.eu - UNISA International mobility outgoing 23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17107,7 +17107,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F543255798", .name = "data.neolaiacampus.eu - UNIBI international mobility "
       "incoming_23-24",
     .name_ja = "data.neolaiacampus.eu - UNIBI international mobility incoming_23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17146,7 +17146,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_46A35C2FB5", .name = "data.neolaiacampus.eu - NEOLAiA Universities Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - NEOLAiA Universities Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17165,7 +17165,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8513AABA3A", .name = "data.neolaiacampus.eu - NEOLAIA UNIVERSITIES.csv",
     .name_ja = "data.neolaiacampus.eu - NEOLAIA UNIVERSITIES.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17184,7 +17184,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_665E945E98", .name = "data.neolaiacampus.eu - unisa distributed museum v2.0.csv",
     .name_ja = "data.neolaiacampus.eu - unisa distributed museum v2.0.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17203,7 +17203,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A37E8A721F", .name = "data.neolaiacampus.eu - UNISA - Distributed Museum.csv",
     .name_ja = "data.neolaiacampus.eu - UNISA - Distributed Museum.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17222,7 +17222,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_581F5EAF60", .name = "data.neolaiacampus.eu - v 3.0 Universities of European Alliances",
     .name_ja = "data.neolaiacampus.eu - v 3.0 Universities of European Alliances",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18668,7 +18668,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5F594ED9A4", .name = "opendata.transport.nsw.gov.au - NSW Bus Routes - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - NSW Bus Routes - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18707,7 +18707,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7ECB226C85", .name = "opendata.transport.nsw.gov.au - Road Traffic Counts Station "
       "Reference (API Generated CSV)",
     .name_ja = "opendata.transport.nsw.gov.au - Road Traffic Counts Station Reference (API Generated CSV)",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18931,7 +18931,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_66769FA552", .name = "opendata.transport.nsw.gov.au - Sydney Train Routes - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Sydney Train Routes - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18991,7 +18991,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EBF441FF2D", .name = "opendata.transport.nsw.gov.au - Bus Trip Counts - by month, "
       "contract region and card type",
     .name_ja = "opendata.transport.nsw.gov.au - Bus Trip Counts - by month, contract region and card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19012,7 +19012,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_48EC081D6A", .name = "opendata.transport.nsw.gov.au - Monthly Opal Bus Trips by "
       "Operator - NO LONGER UPDATED.",
     .name_ja = "opendata.transport.nsw.gov.au - Monthly Opal Bus Trips by Operator - NO LONGER UPDATED.",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19033,7 +19033,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4C5B005046", .name = "opendata.transport.nsw.gov.au - Monthly Opal Bus Trips by "
       "Contract Area - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Monthly Opal Bus Trips by Contract Area - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19093,7 +19093,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_02D97EAA81", .name = "opendata.transport.nsw.gov.au - Opal Train Trip Counts Based on "
       "NRT - by month, line and card type",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Train Trip Counts Based on NRT - by month, line and card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19114,7 +19114,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E131AA5D4F", .name = "opendata.transport.nsw.gov.au - Opal Metro Trip Counts Based on "
       "NRT - by month and card type",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Metro Trip Counts Based on NRT - by month and card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19135,7 +19135,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AD0E24F2EA", .name = "opendata.transport.nsw.gov.au - Opal Train Trip Counts - by "
       "month, line and card type - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Train Trip Counts - by month, line and card type - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19156,7 +19156,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5D3554F735", .name = "opendata.transport.nsw.gov.au - Opal Metro Trip Counts - by "
       "month and card type - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Metro Trip Counts - by month and card type - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19177,7 +19177,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AB53B2B657", .name = "opendata.transport.nsw.gov.au - Opal Train Monthly Trips - NO "
       "LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Train Monthly Trips - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19198,7 +19198,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D4FC43E97A", .name = "opendata.transport.nsw.gov.au - Opal Metro Monthly Trips - NO "
       "LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Metro Monthly Trips - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19219,7 +19219,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9ED9D8F4DF", .name = "opendata.transport.nsw.gov.au - NSW Road Network Categorisation "
       "- CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - NSW Road Network Categorisation - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19240,7 +19240,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CFD04A347E", .name = "opendata.transport.nsw.gov.au - Opal Ferry Trip counts on NRT - "
       "by month, route and Card type",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Ferry Trip counts on NRT - by month, route and Card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19261,7 +19261,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_45EDCA838D", .name = "opendata.transport.nsw.gov.au - Opal Ferry Trip Counts - by "
       "month, route and card type - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Ferry Trip Counts - by month, route and card type - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19302,7 +19302,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_134E4B1DCF", .name = "opendata.transport.nsw.gov.au - School Zone Sites - NO LONGER "
       "UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - School Zone Sites - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19323,7 +19323,7 @@ static const hp_source HP3B67_CKANDS[] = {
       "Station Monthly Usage from November 2024 - Based on Opal Batch "
       "Data",
     .name_ja = "opendata.transport.nsw.gov.au - Train, Metro and Light Rail Station Monthly Usage from November 2024 - Based on Opal Batch Data",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19345,7 +19345,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7A93210B40", .name = "opendata.transport.nsw.gov.au - Train and Metro Station Monthly "
       "Usage - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Train and Metro Station Monthly Usage - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19366,7 +19366,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4FCAF880A4", .name = "opendata.transport.nsw.gov.au - Train and Metro Station Monthly "
       "Usage - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Train and Metro Station Monthly Usage - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19387,7 +19387,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B6EC0BADB7", .name = "opendata.transport.nsw.gov.au - Opal Light Rail Trip Counts "
       "Based on NRT - by month, line and card type",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Light Rail Trip Counts Based on NRT - by month, line and card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19408,7 +19408,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_30674975ED", .name = "opendata.transport.nsw.gov.au - Opal Light Rail Trip Counts - by "
       "month, tap on station and card type - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Light Rail Trip Counts - by month, tap on station and card type - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19429,7 +19429,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3FDF9D884E", .name = "opendata.transport.nsw.gov.au - Opal Light Rail Monthly Trips - "
       "NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Light Rail Monthly Trips - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19450,7 +19450,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_31BB9A33C7", .name = "opendata.transport.nsw.gov.au - Opal Trip Counts Based on NRT - "
       "by month, public transport mode and card type",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Trip Counts Based on NRT - by month, public transport mode and card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19471,7 +19471,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EE9F338426", .name = "opendata.transport.nsw.gov.au - Opal Trip Counts - by month, "
       "public transport mode and card type",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Trip Counts - by month, public transport mode and card type",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19571,7 +19571,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_72863BD477", .name = "opendata.transport.nsw.gov.au - Alpha Numeric Route Numbers - "
       "CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Alpha Numeric Route Numbers - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19611,7 +19611,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5454D8379D", .name = "opendata.transport.nsw.gov.au - NSW Rest Area Temporary Closures "
       "- CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - NSW Rest Area Temporary Closures - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19652,7 +19652,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C1E77525BD", .name = "opendata.transport.nsw.gov.au - Overlapping agencies in GTFS "
       "feeds",
     .name_ja = "opendata.transport.nsw.gov.au - Overlapping agencies in GTFS feeds",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19882,7 +19882,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F9ABC9311E", .name = "opendata.transport.nsw.gov.au - Transport Routes CSV",
     .name_ja = "opendata.transport.nsw.gov.au - Transport Routes CSV",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19902,7 +19902,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_33B279712F", .name = "opendata.transport.nsw.gov.au - Bike Sheds and Lockers - CSV "
       "Format",
     .name_ja = "opendata.transport.nsw.gov.au - Bike Sheds and Lockers - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19922,7 +19922,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1122590BCF", .name = "opendata.transport.nsw.gov.au - Willoughby Council Street "
       "Parking Signs CSV",
     .name_ja = "opendata.transport.nsw.gov.au - Willoughby Council Street Parking Signs CSV",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20063,7 +20063,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EE5BC18C1D", .name = "opendata.transport.nsw.gov.au - NSW level crossings on public "
       "roads - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - NSW level crossings on public roads - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20084,7 +20084,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_67B59698FF", .name = "opendata.transport.nsw.gov.au - TZP24 Employment by GCC Six "
       "Cities 2021-2066",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Employment by GCC Six Cities 2021-2066",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20105,7 +20105,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DD627724AB", .name = "opendata.transport.nsw.gov.au - TZP24 Employment by LGA "
       "2021-2066",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Employment by LGA 2021-2066",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20124,7 +20124,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3F560D659A", .name = "opendata.transport.nsw.gov.au - TZP24 Employment by TZ 2021-2066",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Employment by TZ 2021-2066",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20143,7 +20143,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2A38F25626", .name = "opendata.transport.nsw.gov.au - TZP24 Employment Data Dictionary",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Employment Data Dictionary",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20163,7 +20163,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_71B3FEB8B5", .name = "opendata.transport.nsw.gov.au - TZP24 Workforce (employed "
       "persons) by GCC Six Cities 2021-2066",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Workforce (employed persons) by GCC Six Cities 2021-2066",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20183,7 +20183,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8A8D196908", .name = "opendata.transport.nsw.gov.au - TZP24 Workforce by LGA 2021-2066",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Workforce by LGA 2021-2066",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20203,7 +20203,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D13CAE87DE", .name = "opendata.transport.nsw.gov.au - TZP24 Workforce by status and "
       "travel zone 2021-2066",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Workforce by status and travel zone 2021-2066",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20222,7 +20222,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4D682CD986", .name = "opendata.transport.nsw.gov.au - TZP24 Workforce data dictionary",
     .name_ja = "opendata.transport.nsw.gov.au - TZP24 Workforce data dictionary",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20242,7 +20242,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_34DC4965DB", .name = "opendata.transport.nsw.gov.au - Park&Ride Locations - NO LONGER "
       "UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Park&Ride Locations - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20263,7 +20263,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_487D0A9CD5", .name = "opendata.transport.nsw.gov.au - Sydney Spring Cycle 2017 - Road "
       "Closures",
     .name_ja = "opendata.transport.nsw.gov.au - Sydney Spring Cycle 2017 - Road Closures",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20284,7 +20284,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3E1F5BCC4D", .name = "opendata.transport.nsw.gov.au - Sculpture by the Sea 2017 - Road "
       "Closures",
     .name_ja = "opendata.transport.nsw.gov.au - Sculpture by the Sea 2017 - Road Closures",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20323,7 +20323,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_371EEA356E", .name = "opendata.transport.nsw.gov.au - Off-Street Parking - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Off-Street Parking - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20383,7 +20383,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2235421918", .name = "opendata.transport.nsw.gov.au - Metro / Outer Metro Bus Contract "
       "boundaries - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Metro / Outer Metro Bus Contract boundaries - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20423,7 +20423,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_05919FFDCD", .name = "opendata.transport.nsw.gov.au - NSW Public School Days - Not "
       "updated anymore",
     .name_ja = "opendata.transport.nsw.gov.au - NSW Public School Days - Not updated anymore",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20480,7 +20480,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_557657A725", .name = "opendata.transport.nsw.gov.au - Transport Routes",
     .name_ja = "opendata.transport.nsw.gov.au - Transport Routes",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20582,7 +20582,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_16C2A00CEA", .name = "donnees.ville.montreal.qc.ca - Tableau bilan mensuel sur la "
       "criminalité",
     .name_ja = "donnees.ville.montreal.qc.ca - Tableau bilan mensuel sur la criminalité",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20661,7 +20661,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_915FC552FD", .name = "donnees.ville.montreal.qc.ca - Quartiers de référence en "
       "habitation",
     .name_ja = "donnees.ville.montreal.qc.ca - Quartiers de référence en habitation",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20702,7 +20702,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0327D34EBC", .name = "donnees.ville.montreal.qc.ca - Feux de circulation pour piétons",
     .name_ja = "donnees.ville.montreal.qc.ca - Feux de circulation pour piétons",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20865,7 +20865,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9BC7FFE429", .name = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison "
       "2025-2026",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison 2025-2026",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20907,7 +20907,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B698D80E38", .name = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison "
       "2024-2025",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison 2024-2025",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20970,7 +20970,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0BF918D805", .name = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison "
       "2023-2024",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison 2023-2024",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21012,7 +21012,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_07FDF06F92", .name = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison "
       "2022-2023",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison 2022-2023",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21054,7 +21054,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E08E0D08B9", .name = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison "
       "2021-2022",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison 2021-2022",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21096,7 +21096,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1F1529E210", .name = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison "
       "2020-2021",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrats de déneigement - Saison 2020-2021",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22089,7 +22089,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7CD00EB4C9", .name = "opendata.transport.nsw.gov.au - Local Roads Length",
     .name_ja = "opendata.transport.nsw.gov.au - Local Roads Length",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22108,7 +22108,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C20AF63F9E", .name = "opendata.transport.nsw.gov.au - Train Route Reference File",
     .name_ja = "opendata.transport.nsw.gov.au - Train Route Reference File",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22188,7 +22188,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BF42A5B624", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - "
       "21st to 27th November 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - 21st to 27th November 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22209,7 +22209,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B405229833", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - "
       "26th December 2016 to 1st Jan 2017",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - 26th December 2016 to 1st Jan 2017",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22230,7 +22230,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_94B1C699BB", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location "
       "- 21st to 27th November 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location - 21st to 27th November 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22251,7 +22251,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_39C1A33D48", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location "
       "- 26th December 2016 to 1st Jan 2017",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location - 26th December 2016 to 1st Jan 2017",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22272,7 +22272,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_217D2B9C7C", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time "
       "with Location - 21st to 27th November 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time with Location - 21st to 27th November 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22293,7 +22293,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_44EF377DFA", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time "
       "with Location - 26th December 2016 to 1st Jan 2017",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time with Location - 26th December 2016 to 1st Jan 2017",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22335,7 +22335,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B8F4FED444", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - "
       "25th to 31st July 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - 25th to 31st July 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22356,7 +22356,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E7512E1476", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - "
       "8th to 14th August 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time - 8th to 14th August 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22377,7 +22377,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9671DDE1B0", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location "
       "- 25th to 31st July 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location - 25th to 31st July 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22398,7 +22398,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_868247BD5B", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location "
       "- 8th to 14th August 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Location - 8th to 14th August 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22419,7 +22419,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B0FA7932F4", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time "
       "with Location - 25th to 31st July 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time with Location - 25th to 31st July 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22440,7 +22440,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_55FAC7DA33", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time "
       "with Location - 8th to 14th August 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap Off Time with Location - 8th to 14th August 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22498,7 +22498,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_75ADF340E3", .name = "opendata.transport.nsw.gov.au - CTP Bus Rollout",
     .name_ja = "opendata.transport.nsw.gov.au - CTP Bus Rollout",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22517,7 +22517,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_366803C51B", .name = "opendata.transport.nsw.gov.au - Train Seating Capacity",
     .name_ja = "opendata.transport.nsw.gov.au - Train Seating Capacity",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22537,7 +22537,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_102954370F", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time "
       "Monday 24 February 2020 to Sunday 01 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time Monday 24 February 2020 to Sunday 01 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22558,7 +22558,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DDD94D0902", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time "
       "Monday 23 March 2020 to Sunday 29 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time Monday 23 March 2020 to Sunday 29 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22579,7 +22579,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3E950F79A6", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time "
       "Monday 24 August 2020 to Sunday 30 August 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time Monday 24 August 2020 to Sunday 30 August 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22600,7 +22600,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BC95B54D16", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time "
       "Monday 16 November 2020 to Sunday 22 November 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off time Monday 16 November 2020 to Sunday 22 November 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22621,7 +22621,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F3892F6115", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location "
       "Monday 24 February 2020 to Sunday 01 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location Monday 24 February 2020 to Sunday 01 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22642,7 +22642,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B42E152419", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location "
       "Monday 23 March 2020 to Sunday 29 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location Monday 23 March 2020 to Sunday 29 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22663,7 +22663,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6CA83F3827", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location "
       "Monday 24 August 2020 to Sunday 30 August 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location Monday 24 August 2020 to Sunday 30 August 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22684,7 +22684,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_EF16425AE1", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location "
       "Monday 16 November 2020 to Sunday 22 November 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Location Monday 16 November 2020 to Sunday 22 November 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22705,7 +22705,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ED835A6FC2", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & "
       "Location Monday 24 February 2020 to Sunday 01 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & Location Monday 24 February 2020 to Sunday 01 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22726,7 +22726,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CE94782858", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & "
       "Location Monday 23 March 2020 to Sunday 29 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & Location Monday 23 March 2020 to Sunday 29 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22747,7 +22747,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5DD60E2924", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & "
       "Location Monday 24 August 2020 to Sunday 30 August 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & Location Monday 24 August 2020 to Sunday 30 August 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22768,7 +22768,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_56354BF04C", .name = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & "
       "Location Monday 16 November 2020 to Sunday 22 November 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & Location Monday 16 November 2020 to Sunday 22 November 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22994,7 +22994,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B5217557F4", .name = "opendata.transport.nsw.gov.au - Train Station Entrances 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Train Station Entrances 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23070,7 +23070,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BC8B182AD7", .name = "opendata.transport.nsw.gov.au - Tourist Drives csv file",
     .name_ja = "opendata.transport.nsw.gov.au - Tourist Drives csv file",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23110,7 +23110,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0ACE7D3DA7", .name = "opendata.transport.nsw.gov.au - Bikeshare patronage",
     .name_ja = "opendata.transport.nsw.gov.au - Bikeshare patronage",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23731,7 +23731,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4776DCAE6D", .name = "datosabiertos.navarra.es - Reciclajes - Residuos obras "
       "domiciliarias",
     .name_ja = "datosabiertos.navarra.es - Reciclajes - Residuos obras domiciliarias",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24878,7 +24878,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5EFA5854CF", .name = "data.chhs.ca.gov - 2024 CY Hospital Annual Selected File (April "
       "2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2024 CY Hospital Annual Selected File (April 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24899,7 +24899,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6BDD3EE102", .name = "data.chhs.ca.gov - 2023-2024 FY Hospital Annual Selected File "
       "(April 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2023-2024 FY Hospital Annual Selected File (April 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24940,7 +24940,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C951288CD0", .name = "data.chhs.ca.gov - 2024 Pivot Table - Hospital Annual Selected "
       "File (April 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2024 Pivot Table - Hospital Annual Selected File (April 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24961,7 +24961,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D03D810160", .name = "data.chhs.ca.gov - 2024-2025 FY Hospital Annual Selected File "
       "(April 2026 Extract)",
     .name_ja = "data.chhs.ca.gov - 2024-2025 FY Hospital Annual Selected File (April 2026 Extract)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
