@@ -1,0 +1,2 @@
+id	host	removed	reason
+CA_CORPORATIONS	ised-isde.canada.ca	2026-12-01	second reading of the endpoint CA_BUSINESS_REGISTRIES reads (ised-isde.canada.ca/cbr/srch/api/v1/search): same query, same docs, keyed on Juri_ID without its jurisdiction and one page only. It had answered HTTP 400 since the API replaced fq=keyword with q= (measured 2026-11-30: rc=-1, 41 bytes). The hp row pages, keys on MRAS_ID and discloses the 400-result window.

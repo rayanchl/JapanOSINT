@@ -67,7 +67,7 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 133 collector(s), 25072 sources */
+/* Government & public administration: 133 collector(s), 25109 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b44_usgov", "United States — local governments: cities, counties, townships, tribes, districts (batch 44)", NULL, NULL, "grp_government")  /* 2023 src; government 2023 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
@@ -97,17 +97,17 @@ COLLECTOR("africa_gov", "Africa — government", "アフリカ 政府", NULL, "g
 COLLECTOR("hp3b25_jpnatgov", "Japan — national research bodies & programme reviews (batch 25)", NULL, NULL, "grp_government")  /* 147 src; labour 52, government 40, research 14 */
 COLLECTOR("hp3b19_latam", "Latin America — geoservices, regulators & protected areas (batch 19)", NULL, NULL, "grp_government")  /* 146 src; government 44, energy 19, reference 17 */
 COLLECTOR("hp3b19_usstate", "United States — state agencies: environment, corporate filings, resources (batch 19)", NULL, NULL, "grp_government")  /* 143 src; corporate 40, government 39, energy 17 */
-COLLECTOR("osint_government", "OSINT pivots — government", "OSINTピボット — government", "Hand-written entity pivots whose category is government (collectors/sources/, DEFR/DEF rows).", "grp_government")  /* 143 src; government 143 */
+COLLECTOR("osint_government", "OSINT pivots — government", "OSINTピボット — government", "Hand-written entity pivots whose category is government (collectors/sources/, DEFR/DEF rows).", "grp_government")  /* 142 src; government 142 */
 COLLECTOR("hp3b30_jpprefcity2", "Japan — prefecture & city facility data and BODIK catalogues (batch 30)", NULL, NULL, "grp_government")  /* 133 src; government 53, disaster 26, health 8 */
 COLLECTOR("hp3b23_jpnational", "Japan — national bodies: NDL, PMDA, ministries (batch 23)", NULL, NULL, "grp_government")  /* 127 src; government 58, archive 39, health 19 */
 COLLECTOR("fr_prefectural", "France — prefectures", "フランス 県", NULL, "grp_government")  /* 121 src; government 121 */
 COLLECTOR("europe_gov", "European government", "欧州政府", NULL, "grp_government")  /* 117 src; politics 49, statistics 44, economy 11 */
+COLLECTOR("hp3b69_jpgov", "Japan — towns & villages, WordPress collections (batch 69)", NULL, NULL, "grp_government")  /* 116 src; government 116 */
 COLLECTOR("hp3b25_jppref", "Japan — prefectural press-release and assembly feeds (batch 25)", NULL, NULL, "grp_government")  /* 110 src; government 110 */
 COLLECTOR("frgov_etat", "France — state, regional & departmental administration", "フランス — 国・地域・県の行政機関", "Prefectures, directions, departmental and regional councils, agencies and national bodies.", "grp_government")  /* 107 src; government 107 */
 COLLECTOR("hp3b29b_govosint", "Government OSINT — CERT feeds, campaign-finance enforcement, FOI logs (batch 29)", NULL, NULL, "grp_government")  /* 90 src; politics 56, government 16, spending 10 */
 COLLECTOR("mena_gov", "Middle East & North Africa — gov", NULL, NULL, "grp_government")  /* 89 src; transport 21, economy 17, environment 13 */
 COLLECTOR("hp3b19_mena", "Middle East & North Africa — ports, crime statistics & municipal data (batch 19)", NULL, NULL, "grp_government")  /* 87 src; government 28, maritime 13, economy 12 */
-COLLECTOR("hp3b69_jpgov", "Japan — towns & villages, WordPress collections (batch 69)", NULL, NULL, "grp_government")  /* 80 src; government 80 */
 COLLECTOR("hp3b19_apac", "Asia-Pacific — environment portals & city monitors (batch 19)", NULL, NULL, "grp_government")  /* 79 src; environment 22, corporate 18, government 12 */
 COLLECTOR("hp3b25_jpmunireserve", "Japan — municipal update feeds, reserve set (batch 25)", NULL, NULL, "grp_government")  /* 74 src; government 74 */
 COLLECTOR("hp3b28_jpindustry", "Japan — labour bureaus, statistics pages & subsidies (batch 28)", NULL, NULL, "grp_government")  /* 73 src; labor 47, commerce 18, procurement 5 */
@@ -168,10 +168,10 @@ COLLECTOR("hp3b31_intlbody", "International bodies — OECD, IAEA, World Bank (b
 COLLECTOR("jp_government", "Japan — government", NULL, NULL, "grp_government")  /* 9 src; government 9 */
 COLLECTOR("es_government", "Spain — government", NULL, NULL, "grp_government")  /* 8 src; government 8 */
 COLLECTOR("hp3b19_media", "Transparency & freedom-of-information requests, Wikimedia feeds (batch 19)", NULL, NULL, "grp_government")  /* 8 src; government 6, archive 1, media 1 */
+COLLECTOR("hp3b69_wwcivicfeeds", "World — parliamentary monitors & civic organisations, feeds (batch 69)", NULL, NULL, "grp_government")  /* 8 src; government 6, legal 1, telecom 1 */
 COLLECTOR("hp3b19_intlorg", "International organisations — UNESCO, World Bank, UNHCR reference data (batch 19)", NULL, NULL, "grp_government")  /* 7 src; research 5, energy 1, government 1 */
 COLLECTOR("hp3b36_china", "Hong Kong — data.gov.hk & MTR open data (batch 36)", NULL, NULL, "grp_government")  /* 7 src; government 6, transport 1 */
 COLLECTOR("hp3b55_atparl", "Austria — Parliament materials (batch 55)", "オーストリア議会 資料", "The Austrian Parliament's whole materials index, read as seven complete legislative-period slices.", "grp_government")  /* 7 src; government 7 */
-COLLECTOR("hp3b69_wwcivicfeeds", "World — parliamentary monitors & civic organisations, feeds (batch 69)", NULL, NULL, "grp_government")  /* 6 src; government 6 */
 COLLECTOR("id_permits", "Indonesia — permits", NULL, NULL, "grp_government")  /* 6 src; permits 6 */
 COLLECTOR("eg_government", "Egypt — government", NULL, NULL, "grp_government")  /* 5 src; government 5 */
 COLLECTOR("hp3b38_china", "Hong Kong — GLEIF, OpenAlex & GBIF country slices (batch 38)", NULL, NULL, "grp_government")  /* 5 src; economy 2, environment 2, research 1 */
@@ -237,7 +237,7 @@ COLLECTOR("int_legal", "International — legal", NULL, NULL, "grp_legal")  /* 1
 COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 78 collector(s), 5119 sources */
+/* Companies, finance & markets: 78 collector(s), 5143 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b42_jppages", "Japan — company sites, WordPress pages (batch 42)", "日本 企業サイト 固定ページ", NULL, "grp_corporate")  /* 407 src; corporate 355, research 24, finance 15 */
@@ -247,10 +247,10 @@ COLLECTOR("hp3b42_jpusers", "Japan — company sites, WordPress authors (batch 4
 COLLECTOR("hp3b49_jpwpcommerce", "Japan — corporate-tax associations 法人会 (batch 49)", "日本 法人会", NULL, "grp_corporate")  /* 259 src; business 259 */
 COLLECTOR("hp3b30_jpbank2", "Japan — banks (batch 30)", "日本 銀行", NULL, "grp_corporate")  /* 121 src; finance 121 */
 COLLECTOR("hp3b45_jpwpcorp", "Japan — company sites, WordPress collections (batch 45)", "日本 企業サイト WordPress（45）", NULL, "grp_corporate")  /* 116 src; business 63, corporate 33, commerce 9 */
+COLLECTOR("hp3b69_jpcorp", "Japan — companies (airports, makers, regional firms), WordPress collections (batch 69)", NULL, NULL, "grp_corporate")  /* 116 src; corporate 116 */
 COLLECTOR("hp3b25_jpbizreg", "Japan — municipal business licences & procurement notices (batch 25)", NULL, NULL, "grp_corporate")  /* 104 src; government 51, business 24, health 19 */
 COLLECTOR("hp3b19_finance", "Finance — business registers, exchanges & gazette notices (batch 19)", NULL, NULL, "grp_corporate")  /* 102 src; corporate 66, economy 27, legal 4 */
 COLLECTOR("hp3b25_jpfinance", "Japan — finance press & institution releases (batch 25)", NULL, NULL, "grp_corporate")  /* 93 src; finance 93 */
-COLLECTOR("hp3b69_jpcorp", "Japan — companies (airports, makers, regional firms), WordPress collections (batch 69)", NULL, NULL, "grp_corporate")  /* 92 src; corporate 92 */
 COLLECTOR("economy", "Economy & economic statistics", "経済・経済統計", NULL, "grp_corporate")  /* 72 src; statistics 27, economy 24,  8 */
 COLLECTOR("hp3b25_jpbiz2", "Japan — company IR feeds, bar & trade associations (batch 25)", NULL, NULL, "grp_corporate")  /* 71 src; business 71 */
 COLLECTOR("hp3b36_africa", "Africa — World Bank country indicators (batch 36)", NULL, NULL, "grp_corporate")  /* 59 src; economy 59 */
@@ -487,11 +487,11 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 33 collector(s), 4340 sources */
+/* Health, food & agriculture: 33 collector(s), 4366 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
-COLLECTOR("hp3b69_jpheal", "Japan — hospitals, clinics & care providers, WordPress collections (batch 69)", NULL, NULL, "grp_health")  /* 451 src; health 451 */
+COLLECTOR("hp3b69_jpheal", "Japan — hospitals, clinics & care providers, WordPress collections (batch 69)", NULL, NULL, "grp_health")  /* 477 src; health 477 */
 COLLECTOR("itgov_sanita", "Italy — health authorities, hospitals & care institutions", "イタリア — 保健機関・病院・福祉施設", "ASL/ASP, hospital trusts, IRCCS, care homes and IPAB welfare institutions.", "grp_health")  /* 261 src; health 261 */
 COLLECTOR("health", "Health", "保健・医療", NULL, "grp_health")  /* 192 src; health 67, clinical 53, literature 25 */
 COLLECTOR("hp3b49_jpwpwelfare", "Japan — social welfare councils (batch 49)", "日本 社会福祉協議会", NULL, "grp_health")  /* 181 src; health 181 */
@@ -653,7 +653,7 @@ COLLECTOR("eu_transport", "EU — transport", NULL, NULL, "grp_transport")  /* 2
 COLLECTOR("ae_transport", "UAE — transport", NULL, NULL, "grp_transport")  /* 1 src; transport 1 */
 COLLECTOR("np_logistics", "Nepal — logistics", NULL, NULL, "grp_transport")  /* 1 src; logistics 1 */
 
-/* News & media: 29 collector(s), 7437 sources */
+/* News & media: 29 collector(s), 7446 sources */
 COLLECTOR("news_europe_west", "Press — Western, Northern & Southern Europe", "報道 — 西欧・北欧・南欧", NULL, "grp_media")  /* 1224 src; news 1224 */
 COLLECTOR("news_northam", "Press — United States & Canada", "報道 — 米国・カナダ", NULL, "grp_media")  /* 1034 src; news 1034 */
 COLLECTOR("news", "News", "ニュース", NULL, "grp_media")  /* 1003 src; media 810, wire 190,  3 */
@@ -673,8 +673,8 @@ COLLECTOR("latam_news", "Latin America — news", NULL, NULL, "grp_media")  /* 9
 COLLECTOR("gnews_monitors", "Google News keyword monitors", "Google ニュース キーワード監視", "Google News searches for OSINT keywords (gnews-mon-*).", "grp_media")  /* 70 src; news 70 */
 COLLECTOR("africa_news", "Africa — news", NULL, NULL, "grp_media")  /* 66 src; news 56, conflict 6, economy 2 */
 COLLECTOR("seasia_gov", "South-East Asia — news outlets, central banks & agencies", NULL, NULL, "grp_media")  /* 64 src; news 31, environment 9, opendata 8 */
+COLLECTOR("hp3b69_jpmedia", "Japan — community radio & local media, WordPress collections (batch 69)", NULL, NULL, "grp_media")  /* 38 src; media 38 */
 COLLECTOR("hp3b32_jpfeeds", "Japan — news & bookmark feeds (batch 32)", NULL, NULL, "grp_media")  /* 36 src; news 11, regional 10, technology 5 */
-COLLECTOR("hp3b69_jpmedia", "Japan — community radio & local media, WordPress collections (batch 69)", NULL, NULL, "grp_media")  /* 29 src; media 29 */
 COLLECTOR("mena_news", "Middle East & North Africa — news", NULL, NULL, "grp_media")  /* 26 src; news 19, conflict 3, gov 3 */
 COLLECTOR("sasia_gov", "South Asia — news outlets, central banks & agencies", NULL, NULL, "grp_media")  /* 25 src; news 18, economy 7 */
 COLLECTOR("thinktanks", "Think tanks & policy analysis", "シンクタンク・政策分析", NULL, "grp_media")  /* 24 src; news 24 */
@@ -684,11 +684,11 @@ COLLECTOR("hp3b54_jpwpmedia", "Japan — public facilities & local bodies: infor
 COLLECTOR("osint_news", "OSINT pivots — news", "OSINTピボット — news", "Hand-written entity pivots whose category is news (collectors/sources/, DEFR/DEF rows).", "grp_media")  /* 11 src; news 11 */
 COLLECTOR("osint_media", "OSINT pivots — media", "OSINTピボット — media", "Hand-written entity pivots whose category is media (collectors/sources/, DEFR/DEF rows).", "grp_media")  /* 9 src; media 9 */
 
-/* Social, web & communities: 11 collector(s), 950 sources */
+/* Social, web & communities: 11 collector(s), 951 sources */
 COLLECTOR("hp3b49_jpwpjc", "Japan — Junior Chamber local organisations (batch 49)", "日本 青年会議所", NULL, "grp_social")  /* 745 src; social 745 */
 COLLECTOR("social", "Social platforms", "ソーシャル", NULL, "grp_social")  /* 54 src;  24, social 16, media 14 */
 COLLECTOR("hp3b23_jpsocial", "Japan — social platforms: Mastodon, Zenn, note (batch 23)", NULL, NULL, "grp_social")  /* 42 src; social 34, media 7, infrastructure 1 */
-COLLECTOR("hp3b69_wwforumfeeds", "World — community forums & PeerTube instances, feeds (batch 69)", NULL, NULL, "grp_social")  /* 25 src; social 25 */
+COLLECTOR("hp3b69_wwforumfeeds", "World — community forums & PeerTube instances, feeds (batch 69)", NULL, NULL, "grp_social")  /* 26 src; social 26 */
 COLLECTOR("hp_people_ident", "People & identity lookups — Bluesky, GitHub (hp)", NULL, NULL, "grp_social")  /* 25 src; social 16, cyber 4, investigation 3 */
 COLLECTOR("hp3b24_jpbbs", "Japan — bulletin boards (batch 24)", NULL, NULL, "grp_social")  /* 18 src; social 18 */
 COLLECTOR("osint_social", "OSINT pivots — social", "OSINTピボット — social", "Hand-written entity pivots whose category is social (collectors/sources/, DEFR/DEF rows).", "grp_social")  /* 17 src; social 17 */
@@ -757,15 +757,16 @@ COLLECTOR("hp_sanctions_deep", "Sanctions — OFAC raw lists, OpenSanctions stat
 COLLECTOR("br_sanctions", "Brazil — sanctions", NULL, NULL, "grp_sanctions")  /* 2 src; sanctions 2 */
 COLLECTOR("hp3_worldbank_sanctions", "World Bank debarment list (hp3)", NULL, NULL, "grp_sanctions")  /* 1 src; sanctions 1 */
 
-/* Culture, heritage, libraries & archives: 14 collector(s), 2470 sources */
-COLLECTOR("hp3b69_jpculture", "Japan — museums, galleries, aquariums & halls, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 753 src; culture 753 */
+/* Culture, heritage, libraries & archives: 15 collector(s), 2721 sources */
+COLLECTOR("hp3b69_jpculture", "Japan — museums, galleries, aquariums & halls, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 842 src; culture 842 */
 COLLECTOR("hp3b57_jpcult", "Japan — museums, galleries & cultural facilities (batch 57)", NULL, NULL, "grp_culture")  /* 605 src; culture 605 */
 COLLECTOR("hp3b49_jpwpculture", "Japan — public cultural facilities, zoos & aquariums (batch 49)", "日本 公立文化施設・動物園・水族館", NULL, "grp_culture")  /* 302 src; culture 302 */
 COLLECTOR("hp3b30_jplibrary", "Japan — libraries (batch 30)", "日本 図書館", NULL, "grp_culture")  /* 189 src; library 189 */
-COLLECTOR("hp3b69_jplib", "Japan — public libraries, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 129 src; library 129 */
+COLLECTOR("hp3b69_jptourism", "Japan — tourism associations & visitor sites, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 151 src; tourism 151 */
+COLLECTOR("hp3b69_jplib", "Japan — public libraries, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 140 src; library 140 */
 COLLECTOR("hp3b25_jparchive", "Japan — archives & institutional repositories: Wayback, Aozora, JAIRO (batch 25)", NULL, NULL, "grp_culture")  /* 108 src; research 63, archive 43, culture 1 */
 COLLECTOR("frgov_culture", "France — culture, heritage & French institutes abroad", "フランス — 文化・遺産・在外フランス文化機関", "Instituts français, museums, national monuments, archives and libraries.", "grp_culture")  /* 98 src; culture 98 */
-COLLECTOR("hp3b69_jptourism", "Japan — tourism associations & visitor sites, WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 74 src; tourism 74 */
+COLLECTOR("hp3b69_jpother", "Japan — other bodies named by host (publisher type not established), WordPress collections (batch 69)", NULL, NULL, "grp_culture")  /* 74 src; organization 74 */
 COLLECTOR("hp3b32_jpsearch2", "Japan — Japan Search digital-archive databases (batch 32)", NULL, NULL, "grp_culture")  /* 66 src; archive 66 */
 COLLECTOR("itgov_cultura", "Italy — culture, sport & tourism bodies", "イタリア — 文化・スポーツ・観光", NULL, "grp_culture")  /* 66 src; culture 66 */
 COLLECTOR("hp3b28_jpforgotten", "Japan — digital archives & trade-association member searches (batch 28)", NULL, NULL, "grp_culture")  /* 29 src; directory 18, archive 6, local-history 4 */

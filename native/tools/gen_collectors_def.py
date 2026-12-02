@@ -104,6 +104,11 @@ OVERRIDES = {
     # check reports it UNASSIGNED. The other two are listed beside it so the
     # grouping is stated rather than left to a substring match on the key.
     "hp3b54_jpwporg": "grp_legal", "hp3b54_jpwpmedia": "grp_media",
+    # Batch 69's residue: hosts whose publisher TYPE the site's own name does
+    # not settle (temples and shrines, an ikebana school, foundations, a flower
+    # market). Category `organization`, which no rule covers; filed beside the
+    # cultural institutions the same sweep found, and labelled as a residue.
+    "hp3b69_jpother": "grp_culture",
     "hp3b54_jpwpcorp": "grp_corporate",
     "hp3b45_jpwpculture": "grp_culture", "hp3b45_jpwpcyber": "grp_cyber", "hp3b45_jpwpscience": "grp_science",
     "hp3b45_jpwpenv": "grp_environment", "hp3b45_jpwpgov": "grp_government",
@@ -561,6 +566,7 @@ LABELS_AUDIT = {
     "hp3b69_jptourism": "Japan — tourism associations & visitor sites, WordPress collections (batch 69)",
     "hp3b69_jpcorp": "Japan — companies (airports, makers, regional firms), WordPress collections (batch 69)",
     "hp3b69_jpmedia": "Japan — community radio & local media, WordPress collections (batch 69)",
+    "hp3b69_jpother": "Japan — other bodies named by host (publisher type not established), WordPress collections (batch 69)",
     "hp3b69_jpprefgov": "Japan — prefectures & designated cities: government, assembly and disaster feeds (batch 69)",
     "hp3b69_jpprefedu": "Japan — prefectural & city boards of education, feeds (batch 69)",
     "hp3b69_jpprefpolice": "Japan — prefectural police, feeds (batch 69)",

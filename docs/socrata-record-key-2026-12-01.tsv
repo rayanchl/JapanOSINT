@@ -1,0 +1,32 @@
+source_id	emitted	stored_records	dataset_rows_read_directly	distinct_whole_records	verdict
+CO_SECOP_II_OFERTAS	20000	15936			no direct count taken (dataset over 35,000 rows or read over a cycle)
+NY_DOS_CONSTITUENT_ENTITIES	20000	19355			no direct count taken (dataset over 35,000 rows or read over a cycle)
+CO_LOBBYIST_CLIENTS	20000	19346			no direct count taken (dataset over 35,000 rows or read over a cycle)
+FRA_RAIL_EQUIPMENT_ACCIDENTS	14477	14477	14477	14477	MATCH: stored equals the distinct-record count read directly the same day
+CO_CHARITY_REGISTRATIONS	20000	20000			no direct count taken (dataset over 35,000 rows or read over a cycle)
+CO_REAL_ESTATE_LICENSEES	20000	20000			no direct count taken (dataset over 35,000 rows or read over a cycle)
+CO_LOBBYIST_EXPENDITURES	7455	7444	7455	7444	MATCH: stored equals the distinct-record count read directly the same day
+CO_LIQUOR_LICENSES	20000	19901	20539	20439	run read one cycle slice (20000 of 20539 rows), not comparable with the whole-dataset count
+WA_CONTRACTOR_PRINCIPALS	20000	19502			no direct count taken (dataset over 35,000 rows or read over a cycle)
+OR_OLCC_LIQUOR_LICENSES	20000	20000	24034	24034	run read one cycle slice (20000 of 24034 rows), not comparable with the whole-dataset count
+MD_MDE_WATER_VIOLATIONS	2886	2877	2886	2877	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_ACT_DISCIPLINARY_ACTIONS	401	400	401	400	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_NY_MEDICAL_CONDUCT_ACTIONS	9325	9321	9325	9321	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_CHICAGO_LOBBYIST_GIFTS	785	785	785	785	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_FULTON_SUPERIOR_PENDING_CASES	13046	13046	13046	13046	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_DALLAS_LOBBYIST_REGISTRATION	5547	5436	5547	5436	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_LA_REGISTERED_LOBBYISTS	10812	10812	10812	10812	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_CO_PAID_SOLICITOR_NOTICES	8737	8736	8737	8736	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_HI_NONCANDIDATE_EXPENDITURES	28329	24889	28329	24889	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_HI_NONCANDIDATE_OTHER_RECEIPTS	9351	9156	9351	9156	MATCH: stored equals the distinct-record count read directly the same day
+NY_DOS_DAILY_ENTITY_FILINGS	20000	19912			no direct count taken (dataset over 35,000 rows or read over a cycle)
+JO29B_OAKLAND_496_LATE_IE	8635	6653	8635	6653	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_OAKLAND_497_LATE_CONTRIB	2006	1947	2006	1947	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_NJ_ETHICS_FINANCIAL_DISCLOSURES	30874	30866	30874	30866	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_HI_NONCANDIDATE_CONTRIBUTIONS	108530	108391			no direct count taken (dataset over 35,000 rows or read over a cycle)
+JO29B_NJ_ETHICS_FINAL_DECISIONS	720	719	720	719	MATCH: stored equals the distinct-record count read directly the same day
+DE_LICENSE_DISCIPLINARY_ACTIONS	8512	8344	8512	8344	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_OAKLAND_460_SUMMARY	100032	97258	100032	97258	MATCH: stored equals the distinct-record count read directly the same day
+JO29B_HI_CANDIDATE_EXPENDITURES	168724	168069			no direct count taken (dataset over 35,000 rows or read over a cycle)
+eur-soc-cat-3gwy-ph5m					NOT CHANGED: a VJSON row; $record is an hpengine token
+lat-co-secop1-procesos					NOT CHANGED: a VJSON row; $record is an hpengine token
