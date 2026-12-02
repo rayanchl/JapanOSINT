@@ -709,7 +709,7 @@ static inline int jo_is_utf8(const char *s, size_t n) {
  * clean screen. A sanctions source that reports CLEAR because the download did
  * not finish is worse than one that fails loudly, so a caller fetching a whole
  * register asks for the time it needs. */
-/* The HTTP status of the last jo_get / jo_get_t / jo_get_st on this thread
+/* The HTTP status of the last jo_get / jo_get_t on this thread
  * (2026-11-07). jo_get() returns NULL for EVERY non-200 and used to keep no
  * status, so a collector could not tell "the upstream said no such record"
  * (404 / 204) from "the upstream refused or broke" (429, 5xx, a transport
@@ -779,17 +779,6 @@ static inline char *jo_get_t(const source_ctx *ctx, const char *url,
 static inline char *jo_get(const source_ctx *ctx, const char *url,
                            const char *const *headers, const char *tag) {
   return jo_get_t(ctx, url, headers, tag, 20000);
-}
-
-/* jo_get with the status handed back explicitly (0 = no response). Same body
- * contract as jo_get; jo_get's own signature is unchanged on purpose — 130
- * callers. */
-static inline char *jo_get_st(const source_ctx *ctx, const char *url,
-                              const char *const *headers, const char *tag,
-                              long *status) {
-  char *b = jo_get_t(ctx, url, headers, tag, 20000);
-  if (status) *status = jo_last_status();
-  return b;
 }
 
 

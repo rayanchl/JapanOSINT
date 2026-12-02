@@ -1212,11 +1212,6 @@ long jsonlist_query_int(const char *url, const char *name) { return pw_url_int(u
 char *jsonlist_query_set(const char *url, const char *name, long value) {
   return pw_url_set(url, name, value);
 }
-/* $JO_PAGE_MAX is the knob; $JO_JSONLIST_PAGE_MAX still works, so an operator
- * who set the older name is honoured rather than silently ignored. */
-int jsonlist_page_max(void) {
-  return pw_page_ceiling("JO_JSONLIST_PAGE_MAX", 0);   /* exhaustive-ok: page-walk ceiling, disclosed as a collector-truncation-notice */
-}
 char *jsonlist_next_page(cJSON *doc, const char *page_url, int got,
                          long available, int total, int *full_unadvanced) {
   return pw_next_page(doc, page_url, got, available, total, full_unadvanced);

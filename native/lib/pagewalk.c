@@ -567,9 +567,6 @@ long pw_declared_total(const cJSON *doc, unsigned flags) {
 /* main's names for the shared walkers' primitives, served by this module's one
  * implementation (pw_next_link, pw_resolve_url) so there is a single rule. */
 char *jo_next_link(const cJSON *doc, const char *base) { return pw_next_link(doc, base); }
-char *jo_resolve_link(const char *base, const char *href) {
-  return pw_resolve_url(base, href, 0);
-}
 
 /* The same idea over an XML ENVELOPE. hp_run_json has read a declared total
  * since the truncation notice needed one, and the XML path never did — so NO
@@ -1493,31 +1490,6 @@ void pw_cut_reason(long status, int unreadable, char *out, size_t cap) {
              "given evidence of more (a full previous page, its own total, or a "
              "next link): either a deep-paging limit refused the rest, or the "
              "collection ends exactly on a page boundary", status);
-}
-
-/* The plain form, for a walk whose fetch hook reports only a status
- * (feed_last_json_status's vocabulary) and never an "unreadable 200". */
-void pw_failed_page_reason(int page, long status, char *out, size_t cap) {
-  char fdesc[64];
-  feed_status_describe(status, fdesc, sizeof fdesc);
-  snprintf(out, cap, "page %d answered %s, so the walk stopped before the "
-           "upstream ran out", page, fdesc);
-}
-
-/* The remedy that goes with a cut walk, by what the failing page answered.
- * hpengine's own wording, now the one copy. */
-const char *pw_cut_remedy(long status) {
-  if (status == 304)
-    return "re-run; the engine sends no conditional header on a later page and "
-           "already retried with Cache-Control: no-cache, so a 304 that survives "
-           "that is a cache or proxy in front of the upstream answering for it";
-  if (status >= 400 && status < 500 && status != 401 && status != 403 &&
-      status != 407 && status != 408 && status != 429)
-    return "check whether the upstream caps how deep it pages; if it does, "
-           "narrow each request (a date window or a filter) so every slice fits "
-           "under the cap — see docs/SOURCE_EXHAUSTIVENESS.md";
-  return "re-run; a rate-limited host needs a per-host minimum gap "
-         "(core/hostgate.c) — see docs/SOURCE_EXHAUSTIVENESS.md";
 }
 
 /* ── (f) the disclosure ─────────────────────────────────────────────────────

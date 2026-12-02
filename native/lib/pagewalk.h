@@ -123,9 +123,6 @@ long jo_declared_total(const cJSON *doc, long page_records,
  * unambiguous spellings, "?query" and "/path"; anything else is refused.
  * Returns a malloc'd absolute URL, or NULL. */
 char *jo_next_link(const cJSON *doc, const char *base);
-/* The resolution step alone: `href` against `base`, as jo_next_link does it.
- * malloc'd, or NULL when href is not a URL this rule accepts. */
-char *jo_resolve_link(const char *base, const char *href);
 
 /* WHY A LATER PAGE STOPPED A WALK, and what moves it — the one describer.
  * `status` is in feedlib's vocabulary (feed_last_json_status): an HTTP status,
@@ -271,8 +268,6 @@ const char *pw_ceiling_name(const char *legacy_env, int declared);
 int  pw_later_page_cut(long status, int prev_short, int prev_full,
                        int link_given, long declared_total, long fetched);
 void pw_cut_reason(long status, int unreadable, char *out, size_t cap);
-void pw_failed_page_reason(int page, long status, char *out, size_t cap);
-const char *pw_cut_remedy(long status);
 #define PW_REASON_NEXT_LINK_SELF \
   "the upstream's next-page link pointed back at the page just fetched, so the " \
   "walk stopped rather than re-collecting the same records"
