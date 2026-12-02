@@ -24,7 +24,7 @@
 static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_574E3579A2", .name = "data.issy.com — Parc de véhicules à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Parc de véhicules à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42,7 +42,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F880424629", .name = "data.issy.com — Subventions aux associations à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Subventions aux associations à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -125,7 +125,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_180F9C55B0", .name = "data.issy.com — Restauration scolaire - composants issus de "
       "l'alimentation durable",
     .name_ja = "data.issy.com — Restauration scolaire - composants issus de l'alimentation durable",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -147,7 +147,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2156CCA8ED", .name = "data.issy.com — Nombre de places de stationnement PMR à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Nombre de places de stationnement PMR à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -167,7 +167,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_4A785EFA8A", .name = "data.issy.com — Passages à l'Espace de santé Simone Veil",
     .name_ja = "data.issy.com — Passages à l'Espace de santé Simone Veil",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -232,7 +232,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5E0DE37724", .name = "data.issy.com — Restauration scolaire - coût des repas",
     .name_ja = "data.issy.com — Restauration scolaire - coût des repas",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -273,7 +273,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_259F8E5498", .name = "data.issy.com — Participation à l'élection présidentielle du 10 "
       "avril 2022 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Participation à l'élection présidentielle du 10 avril 2022 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -295,7 +295,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_11B14ED5AA", .name = "data.issy.com — Parcelles de jardins partagés en location à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Parcelles de jardins partagés en location à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -381,7 +381,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_6E364DC715", .name = "data.issy.com — Subventions par adhérent isséen 2019",
     .name_ja = "data.issy.com — Subventions par adhérent isséen 2019",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -423,7 +423,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_ED71663473", .name = "data.issy.com — Subventions par adhérent isséen 2020",
     .name_ja = "data.issy.com — Subventions par adhérent isséen 2020",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -463,7 +463,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D5A166E9AE", .name = "data.issy.com — Participation aux élections européennes en 2019",
     .name_ja = "data.issy.com — Participation aux élections européennes en 2019",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -484,7 +484,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4F5E758D5F", .name = "data.issy.com — Collecte des Déchets d’Équipements Électriques "
       "et Électroniques (D3E) à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Collecte des Déchets d’Équipements Électriques et Électroniques (D3E) à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -505,7 +505,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F59EFA103B", .name = "data.issy.com — Participation aux élections départementales du "
       "20 juin 2021 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Participation aux élections départementales du 20 juin 2021 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -526,7 +526,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_EC6E96FA7D", .name = "data.issy.com — Les entreprises boostées par l'agence So Digital",
     .name_ja = "data.issy.com — Les entreprises boostées par l'agence So Digital",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -546,7 +546,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F7D26DA699", .name = "data.issy.com — Arbres d'Issy-les-Moulineaux dotés d'un code QR",
     .name_ja = "data.issy.com — Arbres d'Issy-les-Moulineaux dotés d'un code QR",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -630,7 +630,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9DF31D2577", .name = "data.issy.com — Fréquentation de l'Office du tourisme "
       "d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Fréquentation de l'Office du tourisme d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -652,7 +652,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_29BA2320D1", .name = "data.issy.com — Résultats des élections régionales du 13 "
       "décembre 2015 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Résultats des élections régionales du 13 décembre 2015 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -714,7 +714,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_0E3084FC79", .name = "data.issy.com — Lieux de vote 2014",
     .name_ja = "data.issy.com — Lieux de vote 2014",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -734,7 +734,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1AB04197EA", .name = "data.issy.com — Résultats à l'élection présidentielle du 10 "
       "avril 2022 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Résultats à l'élection présidentielle du 10 avril 2022 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -774,7 +774,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_83F50E1351", .name = "data.issy.com — Participation aux élections municipales du 23 "
       "mars 2014 à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Participation aux élections municipales du 23 mars 2014 à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -795,7 +795,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5D3146F324", .name = "data.issy.com — Participation à l'élection présidentielle du 23 "
       "avril 2017 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Participation à l'élection présidentielle du 23 avril 2017 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -861,7 +861,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_44E42F72F7", .name = "data.issy.com — Adhérents aux associations sportives isséennes "
       "subventionnées",
     .name_ja = "data.issy.com — Adhérents aux associations sportives isséennes subventionnées",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -882,7 +882,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_7CB2E064FD", .name = "data.issy.com — Lieux de vote 2027",
     .name_ja = "data.issy.com — Lieux de vote 2027",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -901,7 +901,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_4358E6A4C3", .name = "data.issy.com — Hôtels et coliving",
     .name_ja = "data.issy.com — Hôtels et coliving",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -940,7 +940,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_13E1BFE537", .name = "data.issy.com — Participation à l'élection présidentielle du 7 "
       "mai 2017 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Participation à l'élection présidentielle du 7 mai 2017 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -962,7 +962,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E2919FB45B", .name = "data.issy.com — Participation aux élections régionales du 6 "
       "décembre 2015 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Participation aux élections régionales du 6 décembre 2015 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -983,7 +983,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_94B66483B0", .name = "data.issy.com — emissions-co2-acteurs",
     .name_ja = "data.issy.com — emissions-co2-acteurs",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1003,7 +1003,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_2F650321EC", .name = "data.issy.com — Résultats Elections Européennes 2024",
     .name_ja = "data.issy.com — Résultats Elections Européennes 2024",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1024,7 +1024,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BC9097E2A8", .name = "data.issy.com — Niveau de diplôme de la population "
       "d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Niveau de diplôme de la population d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1068,7 +1068,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_794EA4B4EA", .name = "data.issy.com — Résultats des élections départementales du 29 "
       "mars 2015 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Résultats des élections départementales du 29 mars 2015 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1089,7 +1089,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A251BBEC3F", .name = "data.issy.com — Résultats Elections Législatives 2024, 1er tour",
     .name_ja = "data.issy.com — Résultats Elections Législatives 2024, 1er tour",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1107,7 +1107,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2FB2CF25B0", .name = "data.issy.com — Résultats des élections départementales du 22 "
       "mars 2015 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Résultats des élections départementales du 22 mars 2015 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1168,7 +1168,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8F86CCF419", .name = "data.issy.com — Participation aux élections législatives du 19 "
       "juin 2022 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Participation aux élections législatives du 19 juin 2022 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1190,7 +1190,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C9DFD8694C", .name = "data.issy.com — Résultats des élections régionales du 6 décembre "
       "2015 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Résultats des élections régionales du 6 décembre 2015 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1230,7 +1230,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2CF7C3D1C1", .name = "data.issy.com — Résultats des élections régionales du 27 juin "
       "2021 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Résultats des élections régionales du 27 juin 2021 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1247,7 +1247,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_93ED03B966", .name = "data.issy.com — Résultats Elections Européennes 2014",
     .name_ja = "data.issy.com — Résultats Elections Européennes 2014",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1287,7 +1287,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_099B094E33", .name = "data.issy.com — Budget primitif 2014 d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Budget primitif 2014 d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1305,7 +1305,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C6235045FA", .name = "data.issy.com — Résultats des élections municipales et "
       "communautaires du 15 mars 2026 à Issy-les-Moulineaux, 1er tour",
     .name_ja = "data.issy.com — Résultats des élections municipales et communautaires du 15 mars 2026 à Issy-les-Moulineaux, 1er tour",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1324,7 +1324,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AA7B5FC14E", .name = "data.issy.com — Collecte des déchets électriques et "
       "électroniques à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Collecte des déchets électriques et électroniques à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1346,7 +1346,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4EB2D74083", .name = "data.issy.com — Participation aux élections municipales du 22 "
       "mars 2026 à Issy-les-Moulineaux, 2nd tour",
     .name_ja = "data.issy.com — Participation aux élections municipales du 22 mars 2026 à Issy-les-Moulineaux, 2nd tour",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1389,7 +1389,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0D3A29D223", .name = "data.issy.com — Participation aux élections départementales du "
       "22 mars 2015 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Participation aux élections départementales du 22 mars 2015 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1410,7 +1410,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_27BBC2C4DE", .name = "data.issy.com — Lieux de votes Européennes 2019",
     .name_ja = "data.issy.com — Lieux de votes Européennes 2019",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1431,7 +1431,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BE70AA1BB1", .name = "data.nantesmetropole.fr — Elections législatives 2022 dans la "
       "deuxième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2022 dans la deuxième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1454,7 +1454,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ADE168EE2E", .name = "data.nantesmetropole.fr — Election présidentielle 2012 à Nantes "
       "(second tour)",
     .name_ja = "data.nantesmetropole.fr — Election présidentielle 2012 à Nantes (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1522,7 +1522,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B7DC790526", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-2 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-2 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1545,7 +1545,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_53548A50B3", .name = "data.nantesmetropole.fr — Elections législatives 2012 dans la "
       "quatrième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2012 dans la quatrième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1591,7 +1591,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3DA47C55D9", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-3 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-3 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1614,7 +1614,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5E0FC6E93E", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-1 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-1 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1637,7 +1637,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_17D77272A7", .name = "data.nantesmetropole.fr — Niveau de pollution en particules "
       "fines PM10 dans l'agglomération nantaise de 2007 à 2017",
     .name_ja = "data.nantesmetropole.fr — Niveau de pollution en particules fines PM10 dans l'agglomération nantaise de 2007 à 2017",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1660,7 +1660,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7D07F0DC7B", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-1 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-1 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1747,7 +1747,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A0F74A9EB7", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2013 de la "
       "Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2013 de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1765,7 +1765,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_030F8112D7", .name = "data.nantesmetropole.fr — Elections municipales 2008 à Nantes",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2008 à Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1832,7 +1832,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F824706484", .name = "data.nantesmetropole.fr — Elections législatives 2012 dans la "
       "cinquième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2012 dans la cinquième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1855,7 +1855,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CA5C8632C2", .name = "data.nantesmetropole.fr — Subventions versées aux associations "
       "en 2023 par Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Subventions versées aux associations en 2023 par Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1878,7 +1878,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_076072DC58", .name = "data.nantesmetropole.fr — Elections régionales 2015 à Nantes - "
       "Participation",
     .name_ja = "data.nantesmetropole.fr — Elections régionales 2015 à Nantes - Participation",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1943,7 +1943,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F45C7595DA", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2024 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2024 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2029,7 +2029,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D16F32CE72", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-3 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-3 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2073,7 +2073,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_28A9A8BE92", .name = "data.nantesmetropole.fr — Elections municipales 2020 à Nantes - "
       "Participation",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2020 à Nantes - Participation",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2096,7 +2096,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9F39F89C38", .name = "data.nantesmetropole.fr — Elections régionales 2021 à Nantes - "
       "Participation",
     .name_ja = "data.nantesmetropole.fr — Elections régionales 2021 à Nantes - Participation",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2159,7 +2159,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_579FF4735D", .name = "data.nantesmetropole.fr — Elections européennes 2009 à Nantes",
     .name_ja = "data.nantesmetropole.fr — Elections européennes 2009 à Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2181,7 +2181,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_73DA3AFF1A", .name = "data.nantesmetropole.fr — Elections législatives 2017 dans la "
       "deuxième circonscription de Loire-Atlantique (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2017 dans la deuxième circonscription de Loire-Atlantique (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2250,7 +2250,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3FF021B7F7", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-1 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-1 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2273,7 +2273,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DCBB3C1A25", .name = "data.nantesmetropole.fr — Election européenne 2024 à Nantes - "
       "Participation",
     .name_ja = "data.nantesmetropole.fr — Election européenne 2024 à Nantes - Participation",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2317,7 +2317,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5B4ED9B620", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-6 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-6 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2340,7 +2340,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A04213A17E", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-2 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-2 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2363,7 +2363,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_417384C978", .name = "data.nantesmetropole.fr — Election présidentielle 2012 à Nantes "
       "(premier tour)",
     .name_ja = "data.nantesmetropole.fr — Election présidentielle 2012 à Nantes (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2409,7 +2409,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_579A26BC1A", .name = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - "
       "Second tour (infographie)",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - Second tour (infographie)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2432,7 +2432,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E31BB9FA96", .name = "data.nantesmetropole.fr — Subventions versées aux associations "
       "en 2021 par Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Subventions versées aux associations en 2021 par Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2455,7 +2455,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DBD9202D42", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2012 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2012 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2474,7 +2474,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_69DA4ED512", .name = "data.nantesmetropole.fr — Elections législatives 2022 dans la "
       "troisième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2022 dans la troisième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2497,7 +2497,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7DEE7AF690", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-4 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-4 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2520,7 +2520,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_00C91EE0DE", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2011 de la Ville "
       "de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2011 de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2538,7 +2538,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_792BD5E8E9", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-7 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-7 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2561,7 +2561,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_26B8FBE700", .name = "data.nantesmetropole.fr — Elections législatives 2022 dans la "
       "quatrième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2022 dans la quatrième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2606,7 +2606,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DAB17FF8F6", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2010 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2010 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2625,7 +2625,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A5B7186CD1", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-5 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-5 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2648,7 +2648,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_90C2E84FB9", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2025 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2025 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2667,7 +2667,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_19401B2B64", .name = "data.nantesmetropole.fr — Elections législatives 2017 dans la "
       "deuxième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2017 dans la deuxième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2714,7 +2714,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E205B2EABC", .name = "data.nantesmetropole.fr — Election présidentielle 2022 à Nantes "
       "- Second tour (infographie)",
     .name_ja = "data.nantesmetropole.fr — Election présidentielle 2022 à Nantes - Second tour (infographie)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2737,7 +2737,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_73278E6812", .name = "data.nantesmetropole.fr — Elections législatives 2017 dans la "
       "cinquième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2017 dans la cinquième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2760,7 +2760,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_59C880E91E", .name = "data.nantesmetropole.fr — Elections législatives 2022 dans la "
       "deuxième circonscription de Loire-Atlantique (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2022 dans la deuxième circonscription de Loire-Atlantique (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2806,7 +2806,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6590B98802", .name = "data.nantesmetropole.fr — Niveau de pollution d'ozone dans "
       "l'agglomération nantaise de 2005 à 2017",
     .name_ja = "data.nantesmetropole.fr — Niveau de pollution d'ozone dans l'agglomération nantaise de 2005 à 2017",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2829,7 +2829,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4088C60C17", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-6 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-6 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2873,7 +2873,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A27E4AAA9C", .name = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - "
       "Premier tour",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - Premier tour",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2918,7 +2918,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_18CEE32952", .name = "data.nantesmetropole.fr — Elections législatives 2012 dans la "
       "cinquième circonscription de Loire-Atlantique (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2012 dans la cinquième circonscription de Loire-Atlantique (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2941,7 +2941,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4FDE81F01B", .name = "data.nantesmetropole.fr — Elections législatives 2022 dans la "
       "troisième circonscription de Loire-Atlantique (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2022 dans la troisième circonscription de Loire-Atlantique (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2964,7 +2964,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3C8ED2AB5E", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-2 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-2 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2987,7 +2987,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_532F391D13", .name = "data.nantesmetropole.fr — Elections législatives 2017 dans la "
       "première circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2017 dans la première circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3034,7 +3034,7 @@ static const hp_source HP3B63_EUODS[] = {
       "issus du réemploi et intégrant des matières recyclées de la "
       "ville de Nantes et de Nantes",
     .name_ja = "data.nantesmetropole.fr — Déclaration des achats de produits issus du réemploi et intégrant des matières recyclées de la ville de Nantes et de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3058,7 +3058,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_52816E2DD8", .name = "data.nantesmetropole.fr — Elections législatives 2012 dans la "
       "troisième circonscription de Loire-Atlantique (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2012 dans la troisième circonscription de Loire-Atlantique (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3104,7 +3104,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_28EAF9F99B", .name = "data.nantesmetropole.fr — Elections départementales 2015 dans le "
       "canton Nantes-2 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 dans le canton Nantes-2 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3127,7 +3127,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DC5C063A79", .name = "data.nantesmetropole.fr — Périmètres scolaires de la ville de "
       "Nantes",
     .name_ja = "data.nantesmetropole.fr — Périmètres scolaires de la ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3173,7 +3173,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_756CF7A67C", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2022 de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2022 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3215,7 +3215,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_163E517658", .name = "data.nantesmetropole.fr — Elections régionales 2015 à Nantes "
       "(premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections régionales 2015 à Nantes (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3237,7 +3237,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0230BF3E44", .name = "data.nantesmetropole.fr — Elections législatives 2017 dans la "
       "troisième circonscription de Loire-Atlantique (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections législatives 2017 dans la troisième circonscription de Loire-Atlantique (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3260,7 +3260,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D2E5251E13", .name = "data.nantesmetropole.fr — Election présidentielle 2007 à Nantes "
       "(premier tour)",
     .name_ja = "data.nantesmetropole.fr — Election présidentielle 2007 à Nantes (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3283,7 +3283,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3906ED4098", .name = "data.nantesmetropole.fr — Transports en commun TAN - Tarifs "
       "2019/2020",
     .name_ja = "data.nantesmetropole.fr — Transports en commun TAN - Tarifs 2019/2020",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3305,7 +3305,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DB1DCBBBEB", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2023 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2023 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3325,7 +3325,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_99FAFC46F0", .name = "data.nantesmetropole.fr — Elections municipales 2014 à Nantes - "
       "Premier tour",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2014 à Nantes - Premier tour",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3347,7 +3347,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_88E89C997D", .name = "data.nantesmetropole.fr — Elections municipales 2014 à Nantes - "
       "Second tour",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2014 à Nantes - Second tour",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3369,7 +3369,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_435FD375E1", .name = "data.nantesmetropole.fr — Tarifs au 1er juillet 2025 au 30 juin "
       "2026 des transports en commun Naolib de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Tarifs au 1er juillet 2025 au 30 juin 2026 des transports en commun Naolib de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3437,7 +3437,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5E69CDAEC4", .name = "data.nantesmetropole.fr — Déchèteries-écopoints de Nantes "
       "Métropole - Tonnages",
     .name_ja = "data.nantesmetropole.fr — Déchèteries-écopoints de Nantes Métropole - Tonnages",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3460,7 +3460,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5389C8F989", .name = "data.nantesmetropole.fr — Tarifs du 1er juillet 2023 au 30 juin "
       "2024 des transports en commun Naolib de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Tarifs du 1er juillet 2023 au 30 juin 2024 des transports en commun Naolib de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3525,7 +3525,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_22130B3784", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-4 (premier tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-4 (premier tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3570,7 +3570,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F23EDF0B9D", .name = "data.nantesmetropole.fr — Subventions attribuées par la commune "
       "de Saint-Aignan de Grand Lieu",
     .name_ja = "data.nantesmetropole.fr — Subventions attribuées par la commune de Saint-Aignan de Grand Lieu",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3592,7 +3592,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D84FA320BC", .name = "data.nantesmetropole.fr — Lieux de comptage de Place au vélo à "
       "Nantes",
     .name_ja = "data.nantesmetropole.fr — Lieux de comptage de Place au vélo à Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3632,7 +3632,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_6B85D3CDF0", .name = "data.paysdelaloire.fr — Formations en apprentissage 2018",
     .name_ja = "data.paysdelaloire.fr — Formations en apprentissage 2018",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3716,7 +3716,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FD05F0B632", .name = "data.paysdelaloire.fr — Actions Educatives conduites dans les "
       "lycées publics et privés des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Actions Educatives conduites dans les lycées publics et privés des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3736,7 +3736,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CCA7C31360", .name = "data.paysdelaloire.fr — Arrêts, horaires et circuits des lignes "
       "de transports Aléop scolaires en Pays de la Loire (GTFS)",
     .name_ja = "data.paysdelaloire.fr — Arrêts, horaires et circuits des lignes de transports Aléop scolaires en Pays de la Loire (GTFS)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3759,7 +3759,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5104221EF7", .name = "data.paysdelaloire.fr — Déliberations de la Région des Pays de "
       "la Loire",
     .name_ja = "data.paysdelaloire.fr — Déliberations de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3824,7 +3824,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_70B0B71510", .name = "data.paysdelaloire.fr — Budget 2021 - Région des Pays de la "
       "Loire - Recettes",
     .name_ja = "data.paysdelaloire.fr — Budget 2021 - Région des Pays de la Loire - Recettes",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3846,7 +3846,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B8BB352C8A", .name = "data.paysdelaloire.fr — ( BASIAS ) Inventaire historique de "
       "sites industriels et activités de service en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — ( BASIAS ) Inventaire historique de sites industriels et activités de service en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3992,7 +3992,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A7BE82AA97", .name = "data.paysdelaloire.fr — Budget 2017 - Région des Pays de la "
       "Loire - Recettes",
     .name_ja = "data.paysdelaloire.fr — Budget 2017 - Région des Pays de la Loire - Recettes",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4014,7 +4014,7 @@ static const hp_source HP3B63_EUODS[] = {
       "de transports en commun en Pays de la Loire (GTFS Destinéo : "
       "réseaux AOM + Aléop)",
     .name_ja = "data.paysdelaloire.fr — Arrêts, horaires et circuits des lignes de transports en commun en Pays de la Loire (GTFS Destinéo : réseaux AOM + Aléop)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4139,7 +4139,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Loire - Crédits de paiement (CP) et Autorisations de programmes "
       "(AP)",
     .name_ja = "data.paysdelaloire.fr — Budget 2022 - Région des Pays de la Loire - Crédits de paiement (CP) et Autorisations de programmes (AP)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4159,7 +4159,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_50C340E76B", .name = "data.paysdelaloire.fr — Projets économie circulaire en Pays de "
       "la Loire",
     .name_ja = "data.paysdelaloire.fr — Projets économie circulaire en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4179,7 +4179,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_544F0576FE", .name = "data.paysdelaloire.fr — Déchèteries - Mauges Communauté",
     .name_ja = "data.paysdelaloire.fr — Déchèteries - Mauges Communauté",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4200,7 +4200,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E7C7CAE69C", .name = "data.paysdelaloire.fr — Part des véhicules propres dans le "
       "renouvellement du parc - Région des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Part des véhicules propres dans le renouvellement du parc - Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4222,7 +4222,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9ABD1A8166", .name = "data.paysdelaloire.fr — Budget 2020 - Région des Pays de la "
       "Loire - Crédits de paiement",
     .name_ja = "data.paysdelaloire.fr — Budget 2020 - Région des Pays de la Loire - Crédits de paiement",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4260,7 +4260,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_66367B2020", .name = "data.paysdelaloire.fr — Offre kilométrique du réseau régional de "
       "transport en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre kilométrique du réseau régional de transport en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4327,7 +4327,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_219D310649", .name = "data.paysdelaloire.fr — Qualité de l'air - Indice ATMO - Pays de "
       "la Loire – 2017 / 2020",
     .name_ja = "data.paysdelaloire.fr — Qualité de l'air - Indice ATMO - Pays de la Loire – 2017 / 2020",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4369,7 +4369,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7017DA5A24", .name = "data.paysdelaloire.fr — Niveau de diplôme de la population en "
       "2019",
     .name_ja = "data.paysdelaloire.fr — Niveau de diplôme de la population en 2019",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4562,7 +4562,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AFDD7A8B21", .name = "data.paysdelaloire.fr — Ambassadeurs de l'apprentissage de la "
       "Région des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Ambassadeurs de l'apprentissage de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4671,7 +4671,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2562E4FAA9", .name = "data.paysdelaloire.fr — Budget 2019 - Région des Pays de la "
       "Loire - Recettes",
     .name_ja = "data.paysdelaloire.fr — Budget 2019 - Région des Pays de la Loire - Recettes",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4778,7 +4778,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C71C3000BA", .name = "data.paysdelaloire.fr — ( SRCE ) Corridors Cours d'eau assurant "
       "des connexions entre des réservoirs de biodiversité",
     .name_ja = "data.paysdelaloire.fr — ( SRCE ) Corridors Cours d'eau assurant des connexions entre des réservoirs de biodiversité",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4841,7 +4841,7 @@ static const hp_source HP3B63_EUODS[] = {
       "locatifs (meublés et chambre d'hôtes) touristiques en Pays de la "
       "Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : hébergements locatifs (meublés et chambre d'hôtes) touristiques en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4927,7 +4927,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_54CE9F8F97", .name = "data.paysdelaloire.fr — Agenda Culture et Patrimoine de la "
       "Région des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Agenda Culture et Patrimoine de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4971,7 +4971,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A2EF94041D", .name = "data.paysdelaloire.fr — Taux de chômage en Pays de la Loire, en "
       "moyenne trimestrielle",
     .name_ja = "data.paysdelaloire.fr — Taux de chômage en Pays de la Loire, en moyenne trimestrielle",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4993,7 +4993,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3AD3311BFD", .name = "data.paysdelaloire.fr — Développeurs économiques de la Région "
       "des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Développeurs économiques de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5076,7 +5076,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4FBE538970", .name = "data.paysdelaloire.fr — Soutien aux Maisons de santé en Pays de "
       "la Loire",
     .name_ja = "data.paysdelaloire.fr — Soutien aux Maisons de santé en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5098,7 +5098,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FA62D6419C", .name = "data.paysdelaloire.fr — Offre touristique : Villages Vacances en "
       "Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Villages Vacances en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5120,7 +5120,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A6330C6012", .name = "data.paysdelaloire.fr — Offre touristique : Hôtels en Pays de la "
       "Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Hôtels en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5184,7 +5184,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AB19B60E4E", .name = "data.paysdelaloire.fr — Contrats territoriaux et métropolitains "
       "de la Région des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Contrats territoriaux et métropolitains de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5229,7 +5229,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1899079EE1", .name = "data.paysdelaloire.fr — Budget 2017 - Région des Pays de la "
       "Loire - Autorisations de programmes",
     .name_ja = "data.paysdelaloire.fr — Budget 2017 - Région des Pays de la Loire - Autorisations de programmes",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5272,7 +5272,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DEA35FDF1B", .name = "data.paysdelaloire.fr — Bornes de recharge de véhicules "
       "électriques en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Bornes de recharge de véhicules électriques en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5293,7 +5293,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A747737EB5", .name = "data.paysdelaloire.fr — Offre touristique : restaurants en Pays "
       "de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : restaurants en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5311,7 +5311,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_B058D16647", .name = "data.paysdelaloire.fr — Parcours de la Loire à vélo",
     .name_ja = "data.paysdelaloire.fr — Parcours de la Loire à vélo",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5332,7 +5332,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5015EAEF6D", .name = "data.paysdelaloire.fr — Matériel sportif - Plan « Sport et "
       "Handicap » Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Matériel sportif - Plan « Sport et Handicap » Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5392,7 +5392,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C63B795A58", .name = "data.paysdelaloire.fr — Budget 2019 - Région des Pays de la "
       "Loire - Autorisations de Programme",
     .name_ja = "data.paysdelaloire.fr — Budget 2019 - Région des Pays de la Loire - Autorisations de Programme",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5415,7 +5415,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FE743CC7F7", .name = "data.paysdelaloire.fr — Offre touristique : Activités "
       "touristiques en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Activités touristiques en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5434,7 +5434,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_863E58DFEB", .name = "data.paysdelaloire.fr — Offre touristique : Fêtes et "
       "manifestations en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Fêtes et manifestations en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5474,7 +5474,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F0DEFD0390", .name = "data.paysdelaloire.fr — Schéma Régional Vélo Voies Vertes (SRV) "
       "Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Schéma Régional Vélo Voies Vertes (SRV) Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5559,7 +5559,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A37E073862", .name = "data.laregion.fr — Stationnement vélo sécurisé en gare",
     .name_ja = "data.laregion.fr — Stationnement vélo sécurisé en gare",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5600,7 +5600,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CB7E073DC5", .name = "data.laregion.fr — Budget Primitif 2025 de la Région Occitanie "
       "(autorisations de programme/ autorisations d'engagement)",
     .name_ja = "data.laregion.fr — Budget Primitif 2025 de la Région Occitanie (autorisations de programme/ autorisations d'engagement)",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5622,7 +5622,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_82852D359D", .name = "data.laregion.fr — Capacité touristique autres hébergements "
       "touristiques_janvier_2024",
     .name_ja = "data.laregion.fr — Capacité touristique autres hébergements touristiques_janvier_2024",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5705,7 +5705,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_05D05AF5DC", .name = "data.laregion.fr — Budget Primitif 2024 de la Région Occitanie",
     .name_ja = "data.laregion.fr — Budget Primitif 2024 de la Région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5723,7 +5723,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_670D91B324", .name = "data.laregion.fr — Lycées: Evolution de l'offre de formations "
       "professionnelles",
     .name_ja = "data.laregion.fr — Lycées: Evolution de l'offre de formations professionnelles",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5741,7 +5741,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D0CFCCEB99", .name = "data.laregion.fr — Compte Administratif 2023 de la Région "
       "Occitanie",
     .name_ja = "data.laregion.fr — Compte Administratif 2023 de la Région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5758,7 +5758,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3967DDF252", .name = "data.laregion.fr — Historique des émissions de GES en Occitanie",
     .name_ja = "data.laregion.fr — Historique des émissions de GES en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5777,7 +5777,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2CEF999FB8", .name = "data.laregion.fr — Liste des écoles doctorales accréditées en "
       "région Occitanie",
     .name_ja = "data.laregion.fr — Liste des écoles doctorales accréditées en région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5960,7 +5960,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_006954BB72", .name = "data.laregion.fr — Panorama des énergies renouvelables",
     .name_ja = "data.laregion.fr — Panorama des énergies renouvelables",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5981,7 +5981,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_91FCFB9C4F", .name = "data.laregion.fr — Contrat Plan Inter Régional Rhône",
     .name_ja = "data.laregion.fr — Contrat Plan Inter Régional Rhône",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6001,7 +6001,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_EC272F249B", .name = "data.laregion.fr — Hotel de tourisme en Occitanie",
     .name_ja = "data.laregion.fr — Hotel de tourisme en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6022,7 +6022,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ECE2D25256", .name = "data.laregion.fr — Résultat des élections des représentants des "
       "étudiants au sein des Crous de la région Occitanie",
     .name_ja = "data.laregion.fr — Résultat des élections des représentants des étudiants au sein des Crous de la région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6064,7 +6064,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BC9542A5BF", .name = "data.laregion.fr — Menus Occitanie Easilys - année scolaire en "
       "cours",
     .name_ja = "data.laregion.fr — Menus Occitanie Easilys - année scolaire en cours",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6123,7 +6123,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A4558A0D53", .name = "data.laregion.fr — Bibliothèques et Structures documentaires de "
       "l'ensiegnement supérieur en Occitanie",
     .name_ja = "data.laregion.fr — Bibliothèques et Structures documentaires de l'ensiegnement supérieur en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6147,7 +6147,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Occitanie (autorisations de programme / autorisations "
       "d'engagement)",
     .name_ja = "data.laregion.fr — Budget supplémentaire 2026 de la Région Occitanie (autorisations de programme / autorisations d'engagement)",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6189,7 +6189,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BC5C3E5D75", .name = "data.laregion.fr — ​Contrat de Projets Etat - Région Massif "
       "Central",
     .name_ja = "data.laregion.fr — ​Contrat de Projets Etat - Région Massif Central",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6210,7 +6210,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F9A0454390", .name = "data.laregion.fr — Consultation lycée de demain",
     .name_ja = "data.laregion.fr — Consultation lycée de demain",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6231,7 +6231,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_85A773B577", .name = "data.laregion.fr — Données des élections agrégées - résultats en "
       "Occitanie",
     .name_ja = "data.laregion.fr — Données des élections agrégées - résultats en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6269,7 +6269,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_FCA8785A9F", .name = "data.laregion.fr — Aéroports d'Occitanie",
     .name_ja = "data.laregion.fr — Aéroports d'Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6311,7 +6311,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Master en universités et établissements assimilés – Enquête "
       "insertion professionnelle",
     .name_ja = "data.laregion.fr — Insertion professionnelle des diplômés de Master en universités et établissements assimilés – Enquête insertion professionnelle",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6331,7 +6331,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A31D6E8BD8", .name = "data.laregion.fr — Véhicules faibles émissions-renouvellement du "
       "parc - données 2025",
     .name_ja = "data.laregion.fr — Véhicules faibles émissions-renouvellement du parc - données 2025",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6372,7 +6372,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_22ED078DE9", .name = "data.laregion.fr — Véhicules faibles émissions-renouvellement du "
       "parc - données 2021",
     .name_ja = "data.laregion.fr — Véhicules faibles émissions-renouvellement du parc - données 2021",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6517,7 +6517,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DD41629334", .name = "data.laregion.fr — Equipements culturels Occitanie : "
       "Bibliotheques publiques",
     .name_ja = "data.laregion.fr — Equipements culturels Occitanie : Bibliotheques publiques",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6620,7 +6620,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_78E9300019", .name = "data.laregion.fr — Lycées d'Occitanie cartographie",
     .name_ja = "data.laregion.fr — Lycées d'Occitanie cartographie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6662,7 +6662,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_98B492AE21", .name = "data.laregion.fr — OZE parcelle",
     .name_ja = "data.laregion.fr — OZE parcelle",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6682,7 +6682,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9B266CFF49", .name = "data.laregion.fr — Contrat Plan inter-Régional Massif des "
       "Pyrénées",
     .name_ja = "data.laregion.fr — Contrat Plan inter-Régional Massif des Pyrénées",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6704,7 +6704,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B6EF214A39", .name = "data.laregion.fr — Plan Arbre et carbone vivant : chantiers "
       "pilotes de plantation en Occitanie",
     .name_ja = "data.laregion.fr — Plan Arbre et carbone vivant : chantiers pilotes de plantation en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6787,7 +6787,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_94F5743A06", .name = "data.laregion.fr — ArcheOcc : Patrimoine archéologique "
       "d'Occitanie",
     .name_ja = "data.laregion.fr — ArcheOcc : Patrimoine archéologique d'Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6807,7 +6807,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_656E028554", .name = "data.laregion.fr — Lignes de cars du réseau liO",
     .name_ja = "data.laregion.fr — Lignes de cars du réseau liO",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6881,7 +6881,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_B243C9307D", .name = "data.laregion.fr — Patrimoine maritime d’Occitanie",
     .name_ja = "data.laregion.fr — Patrimoine maritime d’Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6898,7 +6898,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_9E7ABE3A81", .name = "data.laregion.fr — Lycées d'Occitanie année scolaire 2025-2026",
     .name_ja = "data.laregion.fr — Lycées d'Occitanie année scolaire 2025-2026",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6918,7 +6918,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_55BBA6E962", .name = "data.laregion.fr — Agenda d'Occitanie Musées",
     .name_ja = "data.laregion.fr — Agenda d'Occitanie Musées",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7045,7 +7045,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6C4EC409B3", .name = "data.laregion.fr — ​Capacités et classement des hébergements "
       "touristiques en Occitanie en 2020",
     .name_ja = "data.laregion.fr — ​Capacités et classement des hébergements touristiques en Occitanie en 2020",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7068,7 +7068,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6B797B3B35", .name = "data.laregion.fr — Principaux établissements d'enseignement "
       "supérieur publics en région Occitanie",
     .name_ja = "data.laregion.fr — Principaux établissements d'enseignement supérieur publics en région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7090,7 +7090,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_9EF304A3E9", .name = "data.laregion.fr — Initiatives \"Région à énergie positive\"",
     .name_ja = "data.laregion.fr — Initiatives \"Région à énergie positive\"",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7146,7 +7146,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EE5827DA0D", .name = "data.laregion.fr — Menus Occitanie Easilys - année scolaire "
       "2025-2026",
     .name_ja = "data.laregion.fr — Menus Occitanie Easilys - année scolaire 2025-2026",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7183,7 +7183,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_81F895DBEF", .name = "data.laregion.fr — Offre de formation et d'apprentissage en "
       "Occitanie",
     .name_ja = "data.laregion.fr — Offre de formation et d'apprentissage en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7357,7 +7357,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5AE9A85B1C", .name = "data.toulouse-metropole.fr — Elections régionales 2021 - 1er "
       "tour - liste des candidats",
     .name_ja = "data.toulouse-metropole.fr — Elections régionales 2021 - 1er tour - liste des candidats",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7378,7 +7378,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_00868B0C6D", .name = "data.toulouse-metropole.fr — Stationnement - réglementation "
       "zones",
     .name_ja = "data.toulouse-metropole.fr — Stationnement - réglementation zones",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7420,7 +7420,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_80CE825D0A", .name = "data.toulouse-metropole.fr — Communes de Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Communes de Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7441,7 +7441,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0ACC1DC683", .name = "data.toulouse-metropole.fr — COMPTE ADMINISTRATIF 2024 TOULOUSE "
       "METROPOLE",
     .name_ja = "data.toulouse-metropole.fr — COMPTE ADMINISTRATIF 2024 TOULOUSE METROPOLE",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7459,7 +7459,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_09D17280A5", .name = "data.toulouse-metropole.fr — Installations sportives de la ville "
       "de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Installations sportives de la ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7499,7 +7499,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_64D5524F81", .name = "data.toulouse-metropole.fr — Délibérations à partir de mars 2026 "
       "- Mairie de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Délibérations à partir de mars 2026 - Mairie de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7522,7 +7522,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3D0D518965", .name = "data.toulouse-metropole.fr — Elections départementales 2021 - "
       "second tour - liste des binômes candidats",
     .name_ja = "data.toulouse-metropole.fr — Elections départementales 2021 - second tour - liste des binômes candidats",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7564,7 +7564,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_AA35EC9B57", .name = "data.toulouse-metropole.fr — TISSEO - Itinéraires",
     .name_ja = "data.toulouse-metropole.fr — TISSEO - Itinéraires",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7585,7 +7585,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C3B2C08E52", .name = "data.toulouse-metropole.fr — 18 Station météo Brax école - "
       "archive 2021",
     .name_ja = "data.toulouse-metropole.fr — 18 Station météo Brax école - archive 2021",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7604,7 +7604,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4642910DAB", .name = "data.toulouse-metropole.fr — Budget Primitif 2014 - Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2014 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7622,7 +7622,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C8AD01932C", .name = "data.toulouse-metropole.fr — Budget primitif 2018 - Transports "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2018 - Transports Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7643,7 +7643,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E6B4375BF7", .name = "data.toulouse-metropole.fr — Budget 2013 - Compte administratif "
       "alloué - Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Budget 2013 - Compte administratif alloué - Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7666,7 +7666,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E266E9079C", .name = "data.toulouse-metropole.fr — Election présidentielle 2012 1er et "
       "2ème tours à Toulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Election présidentielle 2012 1er et 2ème tours à Toulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7689,7 +7689,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_76EBEA4FD3", .name = "data.toulouse-metropole.fr — Budget Primitif 2015 - Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2015 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7729,7 +7729,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5C7C751D78", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2014 -Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2014 -Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7753,7 +7753,7 @@ static const hp_source HP3B63_EUODS[] = {
       "personnes à mobilité réduite - Diagnostic accessibilité 2014 "
       "Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Stationnement réservé pour personnes à mobilité réduite - Diagnostic accessibilité 2014 Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7791,7 +7791,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A3FC292547", .name = "data.toulouse-metropole.fr — Elections cantonales 2008 - 2ieme "
       "tour - Ville de Toulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections cantonales 2008 - 2ieme tour - Ville de Toulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7813,7 +7813,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_B826F68EAB", .name = "data.toulouse-metropole.fr — Centres de vaccination - Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Centres de vaccination - Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7833,7 +7833,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_32040942FD", .name = "data.toulouse-metropole.fr — Aménagement cyclable Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Aménagement cyclable Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7850,7 +7850,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F32DE01BC3", .name = "data.toulouse-metropole.fr — Ecoles - Seilh",
     .name_ja = "data.toulouse-metropole.fr — Ecoles - Seilh",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7887,7 +7887,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_63FECA9C50", .name = "data.toulouse-metropole.fr — 09 Station météo Toulouse La Salade "
       "- archive 2021",
     .name_ja = "data.toulouse-metropole.fr — 09 Station météo Toulouse La Salade - archive 2021",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7929,7 +7929,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9D6E4889C9", .name = "data.toulouse-metropole.fr — Recensement population 2016 - "
       "Grands quartiers - Diplômes",
     .name_ja = "data.toulouse-metropole.fr — Recensement population 2016 - Grands quartiers - Diplômes",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7952,7 +7952,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CBE69605D9", .name = "data.toulouse-metropole.fr — Résultats élections municipales "
       "2026 - 2nd tour",
     .name_ja = "data.toulouse-metropole.fr — Résultats élections municipales 2026 - 2nd tour",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7974,7 +7974,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3434EF4229", .name = "data.toulouse-metropole.fr — Elections régionales 2015 - second "
       "tour - Ville de Toulouse (Cartographie)",
     .name_ja = "data.toulouse-metropole.fr — Elections régionales 2015 - second tour - Ville de Toulouse (Cartographie)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8018,7 +8018,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_792E68E6CD", .name = "data.toulouse-metropole.fr — Budget Primitif 2025 - Budget "
       "Principal Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2025 - Budget Principal Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8040,7 +8040,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_610C646AD2", .name = "data.toulouse-metropole.fr — Résultats élections municipales "
       "2026 - 1er tour",
     .name_ja = "data.toulouse-metropole.fr — Résultats élections municipales 2026 - 1er tour",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8062,7 +8062,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4712766ADE", .name = "data.toulouse-metropole.fr — Comptages en section tous véhicules "
       "- archives",
     .name_ja = "data.toulouse-metropole.fr — Comptages en section tous véhicules - archives",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8080,7 +8080,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A606043DDA", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2021 -Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2021 -Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8103,7 +8103,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BB1C83DB31", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2016 -Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2016 -Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8126,7 +8126,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1E495AC5F0", .name = "data.toulouse-metropole.fr — Budget primitif 2021 - Régie des "
       "transports Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2021 - Régie des transports Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8189,7 +8189,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7CE42AAAE9", .name = "data.toulouse-metropole.fr — Stations de tramway - Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Stations de tramway - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8209,7 +8209,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_17B018B4D8", .name = "data.toulouse-metropole.fr — Comptages routiers et piétons 2025",
     .name_ja = "data.toulouse-metropole.fr — Comptages routiers et piétons 2025",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8227,7 +8227,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C53B2184E0", .name = "data.toulouse-metropole.fr — Budget primitif 2018 - Aéroscopia "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2018 - Aéroscopia Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8248,7 +8248,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D4AF0BDD7C", .name = "data.toulouse-metropole.fr — Compte Administratif 2024 - Régie "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2024 - Régie Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8270,7 +8270,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EE6A5D00A2", .name = "data.toulouse-metropole.fr — Compte administratif 2014 - "
       "Aéroscopia Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2014 - Aéroscopia Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8312,7 +8312,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_550CE60023", .name = "data.toulouse-metropole.fr — Elections départementales 2015 - "
       "second tour - canton - Ville de Toulouse (Cartographie)",
     .name_ja = "data.toulouse-metropole.fr — Elections départementales 2015 - second tour - canton - Ville de Toulouse (Cartographie)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8335,7 +8335,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_33D2DE8F46", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2019 -Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2019 -Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8358,7 +8358,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AA2195DED8", .name = "data.toulouse-metropole.fr — Budget Primitif 2015 - Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2015 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8376,7 +8376,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CB959D3407", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2017 -Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2017 -Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8399,7 +8399,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1B3315E7AF", .name = "data.toulouse-metropole.fr — Compte Administratif 2024 - Service "
       "Aide Domicile (SAD) Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2024 - Service Aide Domicile (SAD) Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8421,7 +8421,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_85072B5483", .name = "data.toulouse-metropole.fr — Subventions Versées 2015 - Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Subventions Versées 2015 - Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8463,7 +8463,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_97FD58540D", .name = "data.toulouse-metropole.fr — 18 Station météo Brax école - "
       "archive 2022",
     .name_ja = "data.toulouse-metropole.fr — 18 Station météo Brax école - archive 2022",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8499,7 +8499,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_1092978B4D", .name = "data.toulouse-metropole.fr — Budget Primitif VT 2024",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif VT 2024",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8517,7 +8517,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BC018995A9", .name = "data.toulouse-metropole.fr — Compte Administratif 2022 - Régie "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2022 - Régie Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8538,7 +8538,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A7BB2EB35C", .name = "data.toulouse-metropole.fr — Elections 2021 - Cantons",
     .name_ja = "data.toulouse-metropole.fr — Elections 2021 - Cantons",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8578,7 +8578,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_90287A0F6D", .name = "data.toulouse-metropole.fr — Compte administratif 2017 - Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2017 - Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8658,7 +8658,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6B27D7A281", .name = "data.toulouse-metropole.fr — Aires piétonnes - Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Aires piétonnes - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8679,7 +8679,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0714CBDFBB", .name = "data.toulouse-metropole.fr — Compte Administratif 2019 de la "
       "Ville de TOULOUSE",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2019 de la Ville de TOULOUSE",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8719,7 +8719,7 @@ static const hp_source HP3B63_EUODS[] = {
       "d'accompagnement à destination d'entreprises - Centres "
       "d'affaires",
     .name_ja = "data.toulouse-metropole.fr — Structures d'hébergement et d'accompagnement à destination d'entreprises - Centres d'affaires",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8741,7 +8741,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1534275DB0", .name = "data.toulouse-metropole.fr — Elections départementales 2021 - "
       "second tour - Ville de Toulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections départementales 2021 - second tour - Ville de Toulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8763,7 +8763,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BB90FA3F2F", .name = "data.toulouse-metropole.fr — Lieux d'enseignement culturel - "
       "Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Lieux d'enseignement culturel - Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8804,7 +8804,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0FB2664B31", .name = "data.toulouse-metropole.fr — Elections européennes 2019 - listes "
       "des candidats",
     .name_ja = "data.toulouse-metropole.fr — Elections européennes 2019 - listes des candidats",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8826,7 +8826,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E8D210B3C9", .name = "data.toulouse-metropole.fr — 11 Station météo Toulouse Soupetard "
       "- archive 2020",
     .name_ja = "data.toulouse-metropole.fr — 11 Station météo Toulouse Soupetard - archive 2020",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8846,7 +8846,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_70753C53F6", .name = "data.toulouse-metropole.fr — Elections législatives 2024 - 2nd "
       "tour - Résultats - Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Elections législatives 2024 - 2nd tour - Résultats - Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8868,7 +8868,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CC44243B1A", .name = "data.toulouse-metropole.fr — Compte Administratif 2022 - CCAS "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2022 - CCAS Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8910,7 +8910,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EA97E6CB5D", .name = "data.toulouse-metropole.fr — Elections régionales 2021 - second "
       "tour - liste des candidats",
     .name_ja = "data.toulouse-metropole.fr — Elections régionales 2021 - second tour - liste des candidats",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8930,7 +8930,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_8811D0075D", .name = "data.toulouse-metropole.fr — Subventions Versées 2017 - Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Subventions Versées 2017 - Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8951,7 +8951,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_029F773CF7", .name = "data.toulouse-metropole.fr — Budget Primitif Toulouse Métropole "
       "2025",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif Toulouse Métropole 2025",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8989,7 +8989,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6FDF1A1A55", .name = "data.toulouse-metropole.fr — Budget primitif 2016 - Transports "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2016 - Transports Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9009,7 +9009,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_43AB927C08", .name = "data.toulouse-metropole.fr — Budget primitif 2016 - CCAS Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2016 - CCAS Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9030,7 +9030,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_826E8D1279", .name = "data.toulouse-metropole.fr — Budget Primitif 2016 - Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2016 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9085,7 +9085,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BBDEB4DD8F", .name = "data.toulouse-metropole.fr — Elections au parlement européen "
       "2009 à Toulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections au parlement européen 2009 à Toulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9105,7 +9105,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BA879D2110", .name = "data.toulouse-metropole.fr — Budget primitif 2016 - Aide à "
       "domicile Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2016 - Aide à domicile Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9127,7 +9127,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_16B7AAB1D3", .name = "data.toulouse-metropole.fr — Subventions versées à des tiers - "
       "2014 - Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des tiers - 2014 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9170,7 +9170,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D8D82FEAF9", .name = "data.toulouse-metropole.fr — Elections législatives 2022 - 1er "
       "tour - Résultats - Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Elections législatives 2022 - 1er tour - Résultats - Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9282,7 +9282,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1D11EFCDE5", .name = "data.iledefrance.fr — Patrimoine fluvial remarquable des bords "
       "de seine et de Marne",
     .name_ja = "data.iledefrance.fr — Patrimoine fluvial remarquable des bords de seine et de Marne",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9352,7 +9352,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D063B17347", .name = "data.iledefrance.fr — Mobilités professionnelles en 2014 : "
       "déplacements domicile - lieu de travail",
     .name_ja = "data.iledefrance.fr — Mobilités professionnelles en 2014 : déplacements domicile - lieu de travail",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9629,7 +9629,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D67FE64DFA", .name = "data.iledefrance.fr — Élections départementales 2015 - "
       "Candidatures 2e tour",
     .name_ja = "data.iledefrance.fr — Élections départementales 2015 - Candidatures 2e tour",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9698,7 +9698,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D4E59B69C9", .name = "data.iledefrance.fr — Base permanente des équipements 2021 : "
       "enseignement supérieur, formation et services de l'éducation",
     .name_ja = "data.iledefrance.fr — Base permanente des équipements 2021 : enseignement supérieur, formation et services de l'éducation",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9719,7 +9719,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F8B58B3B17", .name = "data.iledefrance.fr — Élections régionales 2015 : résultats",
     .name_ja = "data.iledefrance.fr — Élections régionales 2015 : résultats",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9740,7 +9740,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_31272920FA", .name = "data.iledefrance.fr — Élections régionales 2015 : résultats par "
       "départements",
     .name_ja = "data.iledefrance.fr — Élections régionales 2015 : résultats par départements",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9786,7 +9786,7 @@ static const hp_source HP3B63_EUODS[] = {
       "le lieu de résidence situé en Île-de-France et le lieu d'études "
       "en 2014",
     .name_ja = "data.iledefrance.fr — Mobilités scolaires : déplacements entre le lieu de résidence situé en Île-de-France et le lieu d'études en 2014",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9831,7 +9831,7 @@ static const hp_source HP3B63_EUODS[] = {
       "l’UNESCO en Île-de-France (données Ministère de la culture et de "
       "la communication)",
     .name_ja = "data.iledefrance.fr — Sites labellisés patrimoine mondial de l’UNESCO en Île-de-France (données Ministère de la culture et de la communication)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9945,7 +9945,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CE05C7EEFB", .name = "data.iledefrance.fr — Élections départementales 2015 - Résultats "
       "2e tour",
     .name_ja = "data.iledefrance.fr — Élections départementales 2015 - Résultats 2e tour",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10013,7 +10013,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_712985C06C", .name = "data.iledefrance.fr — Base permanente des équipements 2016 : "
       "commerce",
     .name_ja = "data.iledefrance.fr — Base permanente des équipements 2016 : commerce",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10034,7 +10034,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E4404C88CB", .name = "data.iledefrance.fr — Ponts-routes du Réseau ferré national en "
       "Île-de-France",
     .name_ja = "data.iledefrance.fr — Ponts-routes du Réseau ferré national en Île-de-France",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10075,7 +10075,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_43B89FA826", .name = "data.iledefrance.fr — Sites de support de services urbains ou "
       "d'économie circulaire - SDRIF-E",
     .name_ja = "data.iledefrance.fr — Sites de support de services urbains ou d'économie circulaire - SDRIF-E",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10099,7 +10099,7 @@ static const hp_source HP3B63_EUODS[] = {
       "nombre de bénéficiaires de l’obligation d’emploi et taux "
       "d'emploi",
     .name_ja = "data.iledefrance.fr — Inclusion des travailleurs handicapés : nombre de bénéficiaires de l’obligation d’emploi et taux d'emploi",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10121,7 +10121,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7BC596471F", .name = "data.iledefrance.fr — Caractéristiques des entreprises et "
       "établissements au 31 décembre 2015",
     .name_ja = "data.iledefrance.fr — Caractéristiques des entreprises et établissements au 31 décembre 2015",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10165,7 +10165,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6B83C4786B", .name = "data.iledefrance.fr — Olympiade culturelle - La Caravane de "
       "l'Île-de-France",
     .name_ja = "data.iledefrance.fr — Olympiade culturelle - La Caravane de l'Île-de-France",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10285,7 +10285,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E33802E28F", .name = "data.iledefrance.fr — Temps de travail des agents de la Région : "
       "temps plein et temps partiel (siège et lycées)",
     .name_ja = "data.iledefrance.fr — Temps de travail des agents de la Région : temps plein et temps partiel (siège et lycées)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10307,7 +10307,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E43642C584", .name = "data.iledefrance.fr — Monuments historiques classés ou inscrits "
       "de type industriel en Île-de-France (donnée Drac)",
     .name_ja = "data.iledefrance.fr — Monuments historiques classés ou inscrits de type industriel en Île-de-France (donnée Drac)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10329,7 +10329,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D8E44DCD09", .name = "data.iledefrance.fr — Forêts de protection - SDRIF-E",
     .name_ja = "data.iledefrance.fr — Forêts de protection - SDRIF-E",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10350,7 +10350,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_27BED79B30", .name = "data.iledefrance.fr — Liaisons agricoles ou forestières "
       "d'intérêt régional - SDRIF-E",
     .name_ja = "data.iledefrance.fr — Liaisons agricoles ou forestières d'intérêt régional - SDRIF-E",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10419,7 +10419,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F2A9B496D3", .name = "data.iledefrance.fr — Repères de l'activité touristique en "
       "Île-de-France depuis 2014",
     .name_ja = "data.iledefrance.fr — Repères de l'activité touristique en Île-de-France depuis 2014",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10441,7 +10441,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0018F995F2", .name = "data.iledefrance.fr — Départs du personnel de la Région "
       "Île-de-France (siège et lycées)",
     .name_ja = "data.iledefrance.fr — Départs du personnel de la Région Île-de-France (siège et lycées)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10463,7 +10463,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B912A8C65A", .name = "data.iledefrance.fr — Absentéisme des agents de la Région (siège "
       "et lycées) : arrêts par motif",
     .name_ja = "data.iledefrance.fr — Absentéisme des agents de la Région (siège et lycées) : arrêts par motif",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10505,7 +10505,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_821D7E81FE", .name = "data.iledefrance.fr — Titularisations et mises en stage dans les "
       "lycées et les services du siège de la Région",
     .name_ja = "data.iledefrance.fr — Titularisations et mises en stage dans les lycées et les services du siège de la Région",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10588,7 +10588,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_FDB89B1738", .name = "data.iledefrance.fr — Lycées d'Île-de-France 2015",
     .name_ja = "data.iledefrance.fr — Lycées d'Île-de-France 2015",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10652,7 +10652,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7BC6624E94", .name = "data.iledefrance.fr — Capacité des communes franciliennes en "
       "hébergement touristique (format SDMX)",
     .name_ja = "data.iledefrance.fr — Capacité des communes franciliennes en hébergement touristique (format SDMX)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10672,7 +10672,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_40FCD408A5", .name = "data.iledefrance.fr — Chômage : structure par âge (exhaustif) "
       "des communes d'Île-de-France (données Insee)",
     .name_ja = "data.iledefrance.fr — Chômage : structure par âge (exhaustif) des communes d'Île-de-France (données Insee)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10733,7 +10733,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A534AED949", .name = "data.iledefrance.fr — Hydrographie ponctuelle Île-de-France 2018",
     .name_ja = "data.iledefrance.fr — Hydrographie ponctuelle Île-de-France 2018",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10777,7 +10777,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EF48D52003", .name = "data.iledefrance.fr — Bénéficiaires du fonds de soutien Cinéma "
       "international",
     .name_ja = "data.iledefrance.fr — Bénéficiaires du fonds de soutien Cinéma international",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10815,7 +10815,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C300AE7BD9", .name = "data.iledefrance.fr — Carte des licenciés sportifs dans les "
       "Yvelines",
     .name_ja = "data.iledefrance.fr — Carte des licenciés sportifs dans les Yvelines",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10833,7 +10833,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3007B591A4", .name = "data.iledefrance.fr — Arbres remarquables - 2014",
     .name_ja = "data.iledefrance.fr — Arbres remarquables - 2014",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10875,7 +10875,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0F9490EF0C", .name = "data.iledefrance.fr — Projets de thèses financés en partenariat "
       "avec des entreprises franciliennes",
     .name_ja = "data.iledefrance.fr — Projets de thèses financés en partenariat avec des entreprises franciliennes",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10897,7 +10897,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_44A6858724", .name = "data.issy.com — 🔧 Budget Climat - Paramétrage",
     .name_ja = "data.issy.com — 🔧 Budget Climat - Paramétrage",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10958,7 +10958,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C3381731C1", .name = "data.issy.com — Résultats des élections municipales et "
       "communautaires du 22 mars 2026 à Issy-les-Moulineaux, 2nd tour",
     .name_ja = "data.issy.com — Résultats des élections municipales et communautaires du 22 mars 2026 à Issy-les-Moulineaux, 2nd tour",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10998,7 +10998,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_E9E35940E3", .name = "data.issy.com — Associations sportives d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Associations sportives d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11019,7 +11019,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_AA79AFCA5A", .name = "data.issy.com — Monuments de métal à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Monuments de métal à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11039,7 +11039,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_4D37B65891", .name = "data.issy.com — Lieux de vote 2020",
     .name_ja = "data.issy.com — Lieux de vote 2020",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11059,7 +11059,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0DB523CEE5", .name = "data.issy.com — Résultats des élections régionales du 20 juin "
       "2021 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Résultats des élections régionales du 20 juin 2021 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11076,7 +11076,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_90B9C8602A", .name = "data.issy.com — Budget primitif d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Budget primitif d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11116,7 +11116,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_27B8C76092", .name = "data.issy.com — Résultats à l'élection présidentielle du 23 "
       "avril 2017 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Résultats à l'élection présidentielle du 23 avril 2017 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11135,7 +11135,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9006A216E3", .name = "data.issy.com — Participation aux élections régionales du 13 "
       "décembre 2015 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Participation aux élections régionales du 13 décembre 2015 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11179,7 +11179,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B958530FB0", .name = "data.issy.com — Taux de taxes d'habitation et de taxes foncières "
       "à la Ville d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Taux de taxes d'habitation et de taxes foncières à la Ville d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11201,7 +11201,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_437EC98B7C", .name = "data.issy.com — Subventions par adhérent isséen 2017",
     .name_ja = "data.issy.com — Subventions par adhérent isséen 2017",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11262,7 +11262,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_87F5CACA5C", .name = "data.issy.com — Équipements sportifs à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Équipements sportifs à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11302,7 +11302,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F437A15181", .name = "data.issy.com — Carte scolaire *Millésime 2022",
     .name_ja = "data.issy.com — Carte scolaire *Millésime 2022",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11322,7 +11322,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F0E81187CC", .name = "data.issy.com — Résultats à l'élection présidentielle du 7 mai "
       "2017 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Résultats à l'élection présidentielle du 7 mai 2017 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11343,7 +11343,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_0868E276DE", .name = "data.issy.com — Carte scolaire *Millésime 2023",
     .name_ja = "data.issy.com — Carte scolaire *Millésime 2023",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11383,7 +11383,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8877BD736B", .name = "data.issy.com — Résultats 1er tour élections législatives 2012 à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Résultats 1er tour élections législatives 2012 à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11404,7 +11404,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_C3E7E4476B", .name = "data.issy.com — Agriculture urbaine à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Agriculture urbaine à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11481,7 +11481,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A0C328FBCD", .name = "data.issy.com — Liste des établissements scolaires à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Liste des établissements scolaires à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11502,7 +11502,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C834BE0D42", .name = "data.issy.com — Résultats des élections municipales et "
       "communautaires du 23 mars 2014 à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Résultats des élections municipales et communautaires du 23 mars 2014 à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11538,7 +11538,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ED1E5A2CCB", .name = "data.issy.com — Les lieux d'aide à l'emploi et aux entreprises à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Les lieux d'aide à l'emploi et aux entreprises à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11600,7 +11600,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EE65834159", .name = "data.issy.com — Parkings sur le territoire de Grand Paris Seine "
       "Ouest",
     .name_ja = "data.issy.com — Parkings sur le territoire de Grand Paris Seine Ouest",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11621,7 +11621,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_65499FA02F", .name = "data.issy.com — Equipements culturels et de loisirs à "
       "Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Equipements culturels et de loisirs à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11683,7 +11683,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_67FE31E5FA", .name = "data.issy.com — Participation aux élections régionales du 20 "
       "juin 2021 à Issy-les-Moulineaux (1er tour)",
     .name_ja = "data.issy.com — Participation aux élections régionales du 20 juin 2021 à Issy-les-Moulineaux (1er tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11704,7 +11704,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_E9A5C962D1", .name = "data.issy.com — Tous les commerces d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Tous les commerces d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11726,7 +11726,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EAF49A35C1", .name = "data.issy.com — 🔎 Délibérations du Conseil Municipal "
       "d'Issy-les-Moulineaux",
     .name_ja = "data.issy.com — 🔎 Délibérations du Conseil Municipal d'Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11744,7 +11744,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E8CB966040", .name = "data.issy.com — Disponibilité temps réel des places dans les "
       "parkings Indigo",
     .name_ja = "data.issy.com — Disponibilité temps réel des places dans les parkings Indigo",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11786,7 +11786,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_C6D0C32D61", .name = "data.issy.com — Parkings partagés BePark à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Parkings partagés BePark à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11850,7 +11850,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_38F8093D64", .name = "data.issy.com — Lieux de vote 2024",
     .name_ja = "data.issy.com — Lieux de vote 2024",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11869,7 +11869,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_E0B803F573", .name = "data.issy.com — 🏨 Chambres d'hôtels à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — 🏨 Chambres d'hôtels à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11889,7 +11889,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_227CEC36CD", .name = "data.issy.com — Résultats des élections départementales du 27 "
       "juin 2021 à Issy-les-Moulineaux (2nd tour)",
     .name_ja = "data.issy.com — Résultats des élections départementales du 27 juin 2021 à Issy-les-Moulineaux (2nd tour)",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11951,7 +11951,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_DA9A18283D", .name = "data.issy.com — Subventions aux associations non paramunicipales",
     .name_ja = "data.issy.com — Subventions aux associations non paramunicipales",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11972,7 +11972,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_58C54C9A2C", .name = "data.issy.com — Lieux de vote 2022",
     .name_ja = "data.issy.com — Lieux de vote 2022",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12055,7 +12055,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_54D5340D4A", .name = "data.issy.com — Spectacles et spectateurs à l'Auditorium et au "
       "Palais des Arts et des Congrès d'Issy",
     .name_ja = "data.issy.com — Spectacles et spectateurs à l'Auditorium et au Palais des Arts et des Congrès d'Issy",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12118,7 +12118,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_05791440D9", .name = "data.issy.com — Licenciés par club sportif à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Licenciés par club sportif à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12181,7 +12181,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_6F6B0270AF", .name = "data.issy.com — Quartiers de la police municipale",
     .name_ja = "data.issy.com — Quartiers de la police municipale",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_safety", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12263,7 +12263,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_824E77586E", .name = "data.issy.com — Résultats 1er tour élections présidentielles "
       "2012 à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Résultats 1er tour élections présidentielles 2012 à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12285,7 +12285,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C07C7E2928", .name = "data.rennesmetropole.fr — Budget participatif - Ville de Rennes "
       "- Saison 7",
     .name_ja = "data.rennesmetropole.fr — Budget participatif - Ville de Rennes - Saison 7",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12307,7 +12307,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9076CDBC3F", .name = "data.rennesmetropole.fr — Résultats des élections législatives "
       "2017 à Rennes Tour 1",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections législatives 2017 à Rennes Tour 1",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12327,7 +12327,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5C4CDBB1E7", .name = "data.rennesmetropole.fr — Perimetres des bureaux de vote 2014",
     .name_ja = "data.rennesmetropole.fr — Perimetres des bureaux de vote 2014",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12348,7 +12348,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_08BF86BCF2", .name = "data.rennesmetropole.fr — Résultats des élections "
       "départementales à Rennes - 2015",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections départementales à Rennes - 2015",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12411,7 +12411,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9846142D1D", .name = "data.rennesmetropole.fr — Résultats des élections "
       "départementales depuis 2008 à Rennes",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections départementales depuis 2008 à Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12431,7 +12431,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_75F4A6EE67", .name = "data.rennesmetropole.fr — Part des véhicules, à faibles et très "
       "faibles émissions, entrés dans le Parc 2020 de RENNES METROPOLE",
     .name_ja = "data.rennesmetropole.fr — Part des véhicules, à faibles et très faibles émissions, entrés dans le Parc 2020 de RENNES METROPOLE",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12476,7 +12476,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_161F1E7369", .name = "data.rennesmetropole.fr — Statistiques sur la collecte et le "
       "traitement des déchets à Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Statistiques sur la collecte et le traitement des déchets à Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12538,7 +12538,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BDA6A7A0C2", .name = "data.rennesmetropole.fr — Résultats des élections "
       "présidentielles 2017 à Rennes Tour 2 - Dataviz",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections présidentielles 2017 à Rennes Tour 2 - Dataviz",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12560,7 +12560,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A4500D079A", .name = "data.rennesmetropole.fr — Résultats des élections législatives "
       "2017 2ème tour Thorigné-Fouillard",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections législatives 2017 2ème tour Thorigné-Fouillard",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12583,7 +12583,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_271A2637CE", .name = "data.rennesmetropole.fr — CA 2009 - Ville de Rennes - "
       "Subventions exceptionnelles aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2009 - Ville de Rennes - Subventions exceptionnelles aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12604,7 +12604,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_55D942196E", .name = "data.rennesmetropole.fr — Localisation des centres de vote 2014",
     .name_ja = "data.rennesmetropole.fr — Localisation des centres de vote 2014",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12642,7 +12642,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0D4F520B3B", .name = "data.rennesmetropole.fr — BP 2015 - Ville de Rennes - "
       "Subventions exceptionnelles aux associations",
     .name_ja = "data.rennesmetropole.fr — BP 2015 - Ville de Rennes - Subventions exceptionnelles aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12683,7 +12683,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5A62915BC7", .name = "data.rennesmetropole.fr — CA 2012 - Ville de Rennes - "
       "Subventions d'équipement aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2012 - Ville de Rennes - Subventions d'équipement aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12705,7 +12705,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2CF323FA03", .name = "data.rennesmetropole.fr — CA 2017 - Ville de Rennes - Budgets "
       "Annexes",
     .name_ja = "data.rennesmetropole.fr — CA 2017 - Ville de Rennes - Budgets Annexes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12723,7 +12723,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0EAD2218A8", .name = "data.rennesmetropole.fr — Fréquentation détaillée du Musée des "
       "Beaux Arts",
     .name_ja = "data.rennesmetropole.fr — Fréquentation détaillée du Musée des Beaux Arts",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12767,7 +12767,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_1280219935", .name = "data.rennesmetropole.fr — Effectifs scolaires - Cesson-Sévigné",
     .name_ja = "data.rennesmetropole.fr — Effectifs scolaires - Cesson-Sévigné",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12808,7 +12808,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_299F9F2442", .name = "data.rennesmetropole.fr — CA 2018 - Subvention aux associations "
       "- Ville de Thorigné-Fouillard",
     .name_ja = "data.rennesmetropole.fr — CA 2018 - Subvention aux associations - Ville de Thorigné-Fouillard",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12831,7 +12831,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_927FE29B99", .name = "data.rennesmetropole.fr — Ecoles maternelles et primaires de "
       "Rennes",
     .name_ja = "data.rennesmetropole.fr — Ecoles maternelles et primaires de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12852,7 +12852,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BAAC78A4F8", .name = "data.rennesmetropole.fr — CA 2012 - Ville de Rennes - "
       "Subventions ordinaires aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2012 - Ville de Rennes - Subventions ordinaires aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12874,7 +12874,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_45B7C4B263", .name = "data.rennesmetropole.fr — CA 2013 - Ville de Rennes - "
       "Subventions ordinaires aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2013 - Ville de Rennes - Subventions ordinaires aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12896,7 +12896,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2F88B97B97", .name = "data.rennesmetropole.fr — Résultats des élections régionales à "
       "Rennes v2",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections régionales à Rennes v2",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12915,7 +12915,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_20AFF7727E", .name = "data.rennesmetropole.fr — Résultats des élections municipales à "
       "Rennes - 2008 à 2014",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections municipales à Rennes - 2008 à 2014",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12934,7 +12934,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_68AAE9443E", .name = "data.rennesmetropole.fr — Résultats des élections Municipales "
       "2020 à Acigné - Dataviz",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections Municipales 2020 à Acigné - Dataviz",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12955,7 +12955,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6DC204F6A0", .name = "data.rennesmetropole.fr — Résultats des élections municipales à "
       "Rennes - V2",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections municipales à Rennes - V2",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12974,7 +12974,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C051358828", .name = "data.rennesmetropole.fr — Statistiques de prêts de la "
       "bibliothèque des Champs Libres en 2009",
     .name_ja = "data.rennesmetropole.fr — Statistiques de prêts de la bibliothèque des Champs Libres en 2009",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12997,7 +12997,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8692A76D80", .name = "data.rennesmetropole.fr — BP 2013 - Ville de Rennes - Budget "
       "Annexes",
     .name_ja = "data.rennesmetropole.fr — BP 2013 - Ville de Rennes - Budget Annexes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13038,7 +13038,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ADD8CC66E9", .name = "data.rennesmetropole.fr — CA 2019 - Ville de Rennes - "
       "Subventions aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2019 - Ville de Rennes - Subventions aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13060,7 +13060,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_48A5BD3B35", .name = "data.rennesmetropole.fr — Résultats des élections législatives "
       "2017 à Rennes Tour 2 - Dataviz",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections législatives 2017 à Rennes Tour 2 - Dataviz",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13082,7 +13082,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EF5C59FDDF", .name = "data.rennesmetropole.fr — CA 2008 - Ville de Rennes - "
       "Subventions exceptionnelles aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2008 - Ville de Rennes - Subventions exceptionnelles aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13104,7 +13104,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_92C147BF5E", .name = "data.rennesmetropole.fr — Budget primitif 2019 Commune de "
       "Thorigné-Fouillard",
     .name_ja = "data.rennesmetropole.fr — Budget primitif 2019 Commune de Thorigné-Fouillard",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13126,7 +13126,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_964935D8D3", .name = "data.rennesmetropole.fr — CA 2010 - Ville de Rennes - "
       "Subventions exceptionnelles aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2010 - Ville de Rennes - Subventions exceptionnelles aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13148,7 +13148,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D1F435A70C", .name = "data.rennesmetropole.fr — Résultats des élections cantonales "
       "2011 - Rennes",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections cantonales 2011 - Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13169,7 +13169,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AC8D352DD3", .name = "data.rennesmetropole.fr — Statistiques de prêts de la "
       "bibliothèque des Champs Libres en 2007",
     .name_ja = "data.rennesmetropole.fr — Statistiques de prêts de la bibliothèque des Champs Libres en 2007",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13227,7 +13227,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AC00AB7F5F", .name = "data.rennesmetropole.fr — CA 2012 - Ville de Rennes - Budgets "
       "annexes",
     .name_ja = "data.rennesmetropole.fr — CA 2012 - Ville de Rennes - Budgets annexes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13248,7 +13248,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E4F34DD53A", .name = "data.rennesmetropole.fr — Résultats des élections législatives "
       "dans les communes de Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections législatives dans les communes de Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13288,7 +13288,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_02345CD843", .name = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - "
       "Subventions d'équipement aux associations",
     .name_ja = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - Subventions d'équipement aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13391,7 +13391,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A4C831DCBA", .name = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - Budgets "
       "Annexes",
     .name_ja = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - Budgets Annexes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13429,7 +13429,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BEE2D4C183", .name = "data.rennesmetropole.fr — Menus des cantines de St-Jacques de la "
       "Lande",
     .name_ja = "data.rennesmetropole.fr — Menus des cantines de St-Jacques de la Lande",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13450,7 +13450,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3D66E2C0BB", .name = "data.rennesmetropole.fr — BP 2017 - Ville De Rennes - Budgets "
       "Annexes",
     .name_ja = "data.rennesmetropole.fr — BP 2017 - Ville De Rennes - Budgets Annexes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13505,7 +13505,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_183575A8AD", .name = "data.rennesmetropole.fr — CA-2020-Subvention-aux-associations- "
       "Ville de Vezin Le Coquet",
     .name_ja = "data.rennesmetropole.fr — CA-2020-Subvention-aux-associations- Ville de Vezin Le Coquet",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13634,7 +13634,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F0F0AD76F4", .name = "data.rennesmetropole.fr — Zonage d'assainissement collectif sur "
       "Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Zonage d'assainissement collectif sur Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13655,7 +13655,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4CD1189CDB", .name = "data.rennesmetropole.fr — Synthèse des zonages PLUi de Rennes "
       "Métropole (décembre 2020)",
     .name_ja = "data.rennesmetropole.fr — Synthèse des zonages PLUi de Rennes Métropole (décembre 2020)",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13802,7 +13802,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C209EAA6BF", .name = "data.rennesmetropole.fr — Équipements de contrôle d'accès gérés "
       "par la Direction des Jardins et de la Biodiversité de Rennes",
     .name_ja = "data.rennesmetropole.fr — Équipements de contrôle d'accès gérés par la Direction des Jardins et de la Biodiversité de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13845,7 +13845,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_113C0E74E4", .name = "data.rennesmetropole.fr — Synthèse des zonages PLUi de Rennes "
       "Métropole (décembre 2021)",
     .name_ja = "data.rennesmetropole.fr — Synthèse des zonages PLUi de Rennes Métropole (décembre 2021)",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13974,7 +13974,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_77EC6E7133", .name = "data.rennesmetropole.fr — Synthèse des zonages POS et PLU des "
       "communes de Rennes Métropole (décembre 2015)",
     .name_ja = "data.rennesmetropole.fr — Synthèse des zonages POS et PLU des communes de Rennes Métropole (décembre 2015)",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14085,7 +14085,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_01390ED3DE", .name = "data.loire-atlantique.fr — Ecoles de musique municipales en "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Ecoles de musique municipales en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14130,7 +14130,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_10AFB72863", .name = "data.loire-atlantique.fr — Placement familial pour les personnes "
       "handicapées en Loire-Atlantique par EPCI",
     .name_ja = "data.loire-atlantique.fr — Placement familial pour les personnes handicapées en Loire-Atlantique par EPCI",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14200,7 +14200,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CE3569F250", .name = "data.loire-atlantique.fr — Délibérations prises en 2021 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Délibérations prises en 2021 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14221,7 +14221,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_66D499F25B", .name = "data.loire-atlantique.fr — Clubs en Loire-Atlantique de la "
       "Fédération sportive et culturelle de France",
     .name_ja = "data.loire-atlantique.fr — Clubs en Loire-Atlantique de la Fédération sportive et culturelle de France",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14245,7 +14245,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du Département de Loire-Atlantique : Fonds de solidarité pour le "
       "logement (FSL) de 20",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Fonds de solidarité pour le logement (FSL) de 20",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14269,7 +14269,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4F0F160B5D", .name = "data.loire-atlantique.fr — Aide sur l'hébergement touristique "
       "rural en Loire-Atlantique de 2008 à 2012",
     .name_ja = "data.loire-atlantique.fr — Aide sur l'hébergement touristique rural en Loire-Atlantique de 2008 à 2012",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14361,7 +14361,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_917ADB9FE6", .name = "data.loire-atlantique.fr — Subventions versées en 2019 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Subventions versées en 2019 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14475,7 +14475,7 @@ static const hp_source HP3B63_EUODS[] = {
       "modificatives du budget annexe du Département de "
       "Loire-Atlantique : Centre Départemental Enf",
     .name_ja = "data.loire-atlantique.fr — Budgets primitifs et décisions modificatives du budget annexe du Département de Loire-Atlantique : Centre Départemental Enf",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14544,7 +14544,7 @@ static const hp_source HP3B63_EUODS[] = {
       "et décisions modificatives du budget annexe du Département de "
       "Loire-Atlantique : Numé",
     .name_ja = "data.loire-atlantique.fr — Budgets primitifs et supplémentaires, et décisions modificatives du budget annexe du Département de Loire-Atlantique : Numé",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14701,7 +14701,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_301317A49F", .name = "data.loire-atlantique.fr — Mesures d'Accompagnement en Economie "
       "Sociale et familiale (MAESF) en Loire-Atlantique par EPCI",
     .name_ja = "data.loire-atlantique.fr — Mesures d'Accompagnement en Economie Sociale et familiale (MAESF) en Loire-Atlantique par EPCI",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14746,7 +14746,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0E728E80C6", .name = "data.loire-atlantique.fr — Clubs de gymnastique en "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Clubs de gymnastique en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14768,7 +14768,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_375248A6CA", .name = "data.loire-atlantique.fr — Subventions versées par le "
       "Département de Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Subventions versées par le Département de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14811,7 +14811,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6BA1C12E22", .name = "data.loire-atlantique.fr — Mesures d'Accompagnement en Economie "
       "Sociale et familiale (MAESF) en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Mesures d'Accompagnement en Economie Sociale et familiale (MAESF) en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14835,7 +14835,7 @@ static const hp_source HP3B63_EUODS[] = {
       "et décisions modificatives du budget annexe du Département de "
       "Loire-Atlantique : Fond",
     .name_ja = "data.loire-atlantique.fr — Budgets primitifs et supplémentaires, et décisions modificatives du budget annexe du Département de Loire-Atlantique : Fond",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14925,7 +14925,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A9EEEABCEE", .name = "data.loire-atlantique.fr — Offre touristique du Canal de Nantes "
       "à Brest en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Offre touristique du Canal de Nantes à Brest en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15083,7 +15083,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_883BC10774", .name = "data.loire-atlantique.fr — Sites inscrits au Plan Départemental "
       "des Espaces Sites et Itinéraires (PDESI) en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Sites inscrits au Plan Départemental des Espaces Sites et Itinéraires (PDESI) en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15105,7 +15105,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4F30011883", .name = "data.loire-atlantique.fr — Hébergements labellisés 'Tourisme et "
       "Handicap' en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Hébergements labellisés 'Tourisme et Handicap' en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15127,7 +15127,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3C4C1853B1", .name = "data.loire-atlantique.fr — Accueil vélo en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Accueil vélo en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15149,7 +15149,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2640BF1DF4", .name = "data.loire-atlantique.fr — Offices de Tourisme et Syndicats "
       "d’Initiative de Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Offices de Tourisme et Syndicats d’Initiative de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15195,7 +15195,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ADAB7C34B9", .name = "data.loire-atlantique.fr — Placement familial pour les personnes "
       "handicapées en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Placement familial pour les personnes handicapées en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15241,7 +15241,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_76DDFF6AC2", .name = "data.loire-atlantique.fr — Délibérations prises en 2020 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Délibérations prises en 2020 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15333,7 +15333,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D22D6B3211", .name = "data.loire-atlantique.fr — Clubs sportifs soutenus pour la "
       "formation en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Clubs sportifs soutenus pour la formation en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15357,7 +15357,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du Département de Loire-Atlantique : Téléassistance de 2012 à "
       "2015",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Téléassistance de 2012 à 2015",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15470,7 +15470,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_871EA3FFF0", .name = "data.loire-atlantique.fr — Fonds de solidarité pour le logement "
       "(FSL) : aide à l'énergie en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Fonds de solidarité pour le logement (FSL) : aide à l'énergie en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15537,7 +15537,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2A36A5A605", .name = "data.loire-atlantique.fr — Routes départementales de "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Routes départementales de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15581,7 +15581,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D36D8D122A", .name = "data.loire-atlantique.fr — Subventions accordées en 2021 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Subventions accordées en 2021 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15625,7 +15625,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7E6F8CE5E2", .name = "data.loire-atlantique.fr — Budget primitif du budget annexe du "
       "Département de Loire-Atlantique : Port de Pornic de 2009 à 2014",
     .name_ja = "data.loire-atlantique.fr — Budget primitif du budget annexe du Département de Loire-Atlantique : Port de Pornic de 2009 à 2014",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15648,7 +15648,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8B4E237556", .name = "data.loire-atlantique.fr — Élus du Conseil municipal de Chéméré "
       "(Loire-Atlantique)",
     .name_ja = "data.loire-atlantique.fr — Élus du Conseil municipal de Chéméré (Loire-Atlantique)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15671,7 +15671,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E0FEBC2C6B", .name = "data.loire-atlantique.fr — Pistes cyclables départementales en "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Pistes cyclables départementales en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15739,7 +15739,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Département de Loire-Atlantique : Fonds de solidarité pour le "
       "logement (FSL) de 2012 à",
     .name_ja = "data.loire-atlantique.fr — Budget primitif du budget annexe du Département de Loire-Atlantique : Fonds de solidarité pour le logement (FSL) de 2012 à",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15808,7 +15808,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_12FA1363CD", .name = "data.loire-atlantique.fr — Subventions accordées en 2024 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Subventions accordées en 2024 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15849,7 +15849,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DCEAA44089", .name = "data.loire-atlantique.fr — Inscrits à l'animation sportive du "
       "Département de Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Inscrits à l'animation sportive du Département de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15873,7 +15873,7 @@ static const hp_source HP3B63_EUODS[] = {
       "issus du réemploi, de la réutilisation ou intégrant des matières "
       "recyclées du Départe",
     .name_ja = "data.loire-atlantique.fr — Déclaration de l'acquisition de biens issus du réemploi, de la réutilisation ou intégrant des matières recyclées du Départe",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15921,7 +15921,7 @@ static const hp_source HP3B63_EUODS[] = {
       "modificatives du budget annexe du Département de "
       "Loire-Atlantique : Grand Patrimoine",
     .name_ja = "data.loire-atlantique.fr — Budgets primitifs et décisions modificatives du budget annexe du Département de Loire-Atlantique : Grand Patrimoine",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16033,7 +16033,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4B2797C844", .name = "data.loire-atlantique.fr — Budget primitif du budget principal "
       "du Département de Loire-Atlantique de 2009 à 2015",
     .name_ja = "data.loire-atlantique.fr — Budget primitif du budget principal du Département de Loire-Atlantique de 2009 à 2015",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16100,7 +16100,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du Département de Loire-Atlantique : Port de Pornic de 2009 à "
       "2014",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Port de Pornic de 2009 à 2014",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16192,7 +16192,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du Département de Loire-Atlantique : Fonds de solidarité pour le "
       "logement (FSL)",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Fonds de solidarité pour le logement (FSL)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16217,7 +16217,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du Département de Loire-Atlantique : Loire-Atlantique matériels "
       "et travaux (LAMT)",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Loire-Atlantique matériels et travaux (LAMT)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16285,7 +16285,7 @@ static const hp_source HP3B63_EUODS[] = {
       "des transports en commun Naolib de Nantes Métropole au format "
       "SIRI",
     .name_ja = "data.nantesmetropole.fr — Services d'informations en temps réel des transports en commun Naolib de Nantes Métropole au format SIRI",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16328,7 +16328,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2D1FBBA818", .name = "data.nantesmetropole.fr — Statistiques d'occupation 2025 des "
       "parkings-relais de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Statistiques d'occupation 2025 des parkings-relais de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16391,7 +16391,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_924FAF9F1F", .name = "data.nantesmetropole.fr — Circuits des transports scolaires de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Circuits des transports scolaires de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16457,7 +16457,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_373ED45911", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2020 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2020 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16476,7 +16476,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_694CD84729", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2014 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2014 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16495,7 +16495,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4ED31686C7", .name = "data.nantesmetropole.fr — Tarifs 2018/2019 des transports en "
       "commun TAN de Nantes métropole",
     .name_ja = "data.nantesmetropole.fr — Tarifs 2018/2019 des transports en commun TAN de Nantes métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16518,7 +16518,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3E45DDD637", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2020 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2020 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16541,7 +16541,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ED8FDBD45D", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2011 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2011 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16629,7 +16629,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A332C89BCD", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2016 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2016 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16649,7 +16649,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7ADEBDFD6B", .name = "data.nantesmetropole.fr — Elections départementales 2021 dans le "
       "canton Nantes-6 (second tour)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-6 (second tour)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16697,7 +16697,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_776C4DA109", .name = "data.nantesmetropole.fr — Tarifs 2017/2018 des transports en "
       "commun TAN de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Tarifs 2017/2018 des transports en commun TAN de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16720,7 +16720,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F0EB31524B", .name = "data.nantesmetropole.fr — Elections municipales 2020 à Nantes - "
       "Premier tour (infographie)",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2020 à Nantes - Premier tour (infographie)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16743,7 +16743,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D27666664E", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2022 de la "
       "Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2022 de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16762,7 +16762,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7422837C5C", .name = "data.nantesmetropole.fr — Comptages vélo Naolib de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Comptages vélo Naolib de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16803,7 +16803,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_137C79DE9D", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2012 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2012 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16823,7 +16823,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_439CD8F8AB", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2010 de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2010 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16908,7 +16908,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_540C887900", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2011 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2011 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16930,7 +16930,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_55CCC68377", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2018 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2018 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16972,7 +16972,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_941B072067", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2021 de la "
       "Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2021 de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16991,7 +16991,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D97B2EED9D", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2017 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2017 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17074,7 +17074,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CE90E24806", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2021 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2021 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17135,7 +17135,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2CAEAB5244", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2012 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2012 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17177,7 +17177,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3EF3D89CDA", .name = "data.nantesmetropole.fr — Producteurs ayant des lieux de vente "
       "en circuit court à Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Producteurs ayant des lieux de vente en circuit court à Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_safety", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17200,7 +17200,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DE72318EB6", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2010 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2010 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17219,7 +17219,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3B8F2A3E64", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2022 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2022 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17238,7 +17238,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_60E3CB64E6", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2019 du CCAS "
       "de la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2019 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17258,7 +17258,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_534F33F240", .name = "data.nantesmetropole.fr — Elections départementales 2015 à "
       "Nantes - Participation",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2015 à Nantes - Participation",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17281,7 +17281,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E4B6C9CF01", .name = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - "
       "Premier tour (infographie)",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - Premier tour (infographie)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17325,7 +17325,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E68E59E269", .name = "data.nantesmetropole.fr — Elections régionales 2015 1er et 2eme "
       "tour Orvault",
     .name_ja = "data.nantesmetropole.fr — Elections régionales 2015 1er et 2eme tour Orvault",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17346,7 +17346,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_073FEF3776", .name = "data.nantesmetropole.fr — Elections municipales 2001 à Nantes",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2001 à Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17368,7 +17368,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_36C6275357", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2015 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2015 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17387,7 +17387,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4F66A28B9B", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2018 de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2018 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17406,7 +17406,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5A911E8BC2", .name = "data.nantesmetropole.fr — Secteur de stationnement sur la voirie "
       "de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Secteur de stationnement sur la voirie de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17494,7 +17494,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BD9CAE3EEF", .name = "data.nantesmetropole.fr — Subventions versées aux associations "
       "en 2025 par Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Subventions versées aux associations en 2025 par Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17517,7 +17517,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1AEAAAC7DD", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2017 de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2017 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17536,7 +17536,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6A5C8C6EEC", .name = "data.nantesmetropole.fr — Compte administratif (CA) 2015 de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Compte administratif (CA) 2015 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17555,7 +17555,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5D3C504977", .name = "data.nantesmetropole.fr — Stationnement deux-roues motorisés "
       "Naolib de la ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Stationnement deux-roues motorisés Naolib de la ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17598,7 +17598,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_802C855744", .name = "data.nantesmetropole.fr — Elections départementales 2021 à "
       "Nantes - Second tour (infographie)",
     .name_ja = "data.nantesmetropole.fr — Elections départementales 2021 à Nantes - Second tour (infographie)",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17621,7 +17621,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_475C4EFCCE", .name = "data.nantesmetropole.fr — Secteur de stationnement parking de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Secteur de stationnement parking de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17644,7 +17644,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6F98F9CB5A", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2016 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2016 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17685,7 +17685,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5ED86EFEFE", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2018 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2018 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17704,7 +17704,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BC1DAECE4D", .name = "data.nantesmetropole.fr — Point de collecte déchets alimentaires "
       "(biodéchet) de Nantes",
     .name_ja = "data.nantesmetropole.fr — Point de collecte déchets alimentaires (biodéchet) de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17746,7 +17746,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3A35DE78F5", .name = "data.nantesmetropole.fr — Statistiques d'occupation 2019 des "
       "parkings-relais de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Statistiques d'occupation 2019 des parkings-relais de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17769,7 +17769,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_57F059B231", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2024 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2024 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17833,7 +17833,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_946F0BAC10", .name = "data.nantesmetropole.fr — Projet des forêts urbaines de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Projet des forêts urbaines de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17855,7 +17855,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4B3CB53C40", .name = "data.nantesmetropole.fr — Agenda des animations culturelles de "
       "la Bibliothèque Municipale de la ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Agenda des animations culturelles de la Bibliothèque Municipale de la ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17875,7 +17875,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E909B9532E", .name = "data.nantesmetropole.fr — Plan Local d'Urbanisme métropolitain "
       "de Nantes Métropole - Zonage",
     .name_ja = "data.nantesmetropole.fr — Plan Local d'Urbanisme métropolitain de Nantes Métropole - Zonage",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17897,7 +17897,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_83C36D89EA", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2019 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2019 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17937,7 +17937,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_88F9B490FB", .name = "data.nantesmetropole.fr — Inventaire des collections du Musée "
       "d'Arts de Nantes",
     .name_ja = "data.nantesmetropole.fr — Inventaire des collections du Musée d'Arts de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17960,7 +17960,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_54A614F184", .name = "data.nantesmetropole.fr — Déchèteries-écopoints de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Déchèteries-écopoints de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17982,7 +17982,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_98B3E97578", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2013 du CCAS de "
       "la Ville de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2013 du CCAS de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18001,7 +18001,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_73E3F966B1", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2018 de Nantes "
       "Métropole",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2018 de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18040,7 +18040,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AAB46AF0E3", .name = "data.nantesmetropole.fr — Emplacements de stationnement payant "
       "ou zone bleue Naolib de Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Emplacements de stationnement payant ou zone bleue Naolib de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18080,7 +18080,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A25FBCC56F", .name = "data.nantesmetropole.fr — Budget primitif (BP) 2022 de la Ville "
       "de Nantes",
     .name_ja = "data.nantesmetropole.fr — Budget primitif (BP) 2022 de la Ville de Nantes",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18263,7 +18263,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3F93511AE2", .name = "data.nantesmetropole.fr — Panneaux double sens cyclable de "
       "Nantes Métropole",
     .name_ja = "data.nantesmetropole.fr — Panneaux double sens cyclable de Nantes Métropole",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18308,7 +18308,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9442B4DE53", .name = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - "
       "Second tour",
     .name_ja = "data.nantesmetropole.fr — Elections municipales 2026 à Nantes - Second tour",
-    .category = "open-data", .portal = "https://data.nantesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.nantesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18350,7 +18350,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EBC637A1F8", .name = "data.laregion.fr — Budget Primitif 2026 de la Région Occitanie "
       "(autorisations de programme/ autorisations d'engagement)",
     .name_ja = "data.laregion.fr — Budget Primitif 2026 de la Région Occitanie (autorisations de programme/ autorisations d'engagement)",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18372,7 +18372,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CCE83A1A38", .name = "data.laregion.fr — Compte Administratif 2025 de la Région "
       "Occitanie",
     .name_ja = "data.laregion.fr — Compte Administratif 2025 de la Région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18620,7 +18620,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_015AFF0275", .name = "data.laregion.fr — Historique de la consommation d'énergie en "
       "Occitanie",
     .name_ja = "data.laregion.fr — Historique de la consommation d'énergie en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18662,7 +18662,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8BABD84CE0", .name = "data.laregion.fr — Carte Jeune loRdi par lycée de la région "
       "Occitanie- année scolaire 2024-2025",
     .name_ja = "data.laregion.fr — Carte Jeune loRdi par lycée de la région Occitanie- année scolaire 2024-2025",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18684,7 +18684,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BDB8557217", .name = "data.laregion.fr — Labellisés Qualités Tourisme Sud de France "
       "2024",
     .name_ja = "data.laregion.fr — Labellisés Qualités Tourisme Sud de France 2024",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18701,7 +18701,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_4457950666", .name = "data.laregion.fr — Budget Primitif 2023",
     .name_ja = "data.laregion.fr — Budget Primitif 2023",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18757,7 +18757,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_86D3B95DBE", .name = "data.laregion.fr — Top des sites touristiques 2021",
     .name_ja = "data.laregion.fr — Top des sites touristiques 2021",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18797,7 +18797,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_C46E7DA152", .name = "data.laregion.fr — Contrat Plan Inter Régional LOT",
     .name_ja = "data.laregion.fr — Contrat Plan Inter Régional LOT",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18818,7 +18818,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0E104D5B5B", .name = "data.laregion.fr — Offre de formations dans les lycées publics "
       "et privés d'Occitanie",
     .name_ja = "data.laregion.fr — Offre de formations dans les lycées publics et privés d'Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18901,7 +18901,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_946E45B187", .name = "data.laregion.fr — Résultats du 2nd tour des élections "
       "régionales 2021 en Occitanie",
     .name_ja = "data.laregion.fr — Résultats du 2nd tour des élections régionales 2021 en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18924,7 +18924,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B49C07ADBB", .name = "data.laregion.fr — Véhicules faibles émissions-renouvellement du "
       "parc - données 2022",
     .name_ja = "data.laregion.fr — Véhicules faibles émissions-renouvellement du parc - données 2022",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18947,7 +18947,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_553DBF46B7", .name = "data.laregion.fr — Capacité par communes des hébergements en "
       "hôtellerie en Occitanie",
     .name_ja = "data.laregion.fr — Capacité par communes des hébergements en hôtellerie en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18989,7 +18989,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_598D1B3F89", .name = "data.laregion.fr — Véhicules faibles émissions-renouvellement du "
       "parc - données 2023",
     .name_ja = "data.laregion.fr — Véhicules faibles émissions-renouvellement du parc - données 2023",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19011,7 +19011,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A01B8B2D2F", .name = "data.laregion.fr — Communes concernées par un contrat de ville",
     .name_ja = "data.laregion.fr — Communes concernées par un contrat de ville",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19033,7 +19033,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D462359B93", .name = "data.laregion.fr — Périmètre des EPCI concernés par un contrat "
       "de ville",
     .name_ja = "data.laregion.fr — Périmètre des EPCI concernés par un contrat de ville",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19055,7 +19055,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AB0F43A512", .name = "data.laregion.fr — Véhicules faibles émissions-renouvellement du "
       "parc - données 2024",
     .name_ja = "data.laregion.fr — Véhicules faibles émissions-renouvellement du parc - données 2024",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19078,7 +19078,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_07D3687BC6", .name = "data.laregion.fr — Résultats du 1er tour des élections "
       "régionales 2021 en Occitanie",
     .name_ja = "data.laregion.fr — Résultats du 1er tour des élections régionales 2021 en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19121,7 +19121,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du réemploi, de la réutilisation ou intégrant des matières "
       "recyclées (organisation Régi",
     .name_ja = "data.laregion.fr — Déclaration de l'acquisition de biens issus du réemploi, de la réutilisation ou intégrant des matières recyclées (organisation Régi",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19167,7 +19167,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3A21F6EC31", .name = "data.laregion.fr — Contrat Plan Inter Régional LOIRE",
     .name_ja = "data.laregion.fr — Contrat Plan Inter Régional LOIRE",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19188,7 +19188,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D8ECB80297", .name = "data.laregion.fr — Budget Primitif 2025 de la Région Occitanie "
       "(Crédits de paiement)",
     .name_ja = "data.laregion.fr — Budget Primitif 2025 de la Région Occitanie (Crédits de paiement)",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19350,7 +19350,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7E8BC6005C", .name = "data.laregion.fr — Inventaire général du patrimoine culturel "
       "d'Occitanie - Objets mobiliers",
     .name_ja = "data.laregion.fr — Inventaire général du patrimoine culturel d'Occitanie - Objets mobiliers",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19475,7 +19475,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CF9F0CD91E", .name = "data.laregion.fr — Tracé des routes secondaires d'Occitanie",
     .name_ja = "data.laregion.fr — Tracé des routes secondaires d'Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19517,7 +19517,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Licence professionnelle en universités et établissements "
       "assimilés – Enquête insertion pr",
     .name_ja = "data.laregion.fr — Insertion professionnelle des diplômés de Licence professionnelle en universités et établissements assimilés – Enquête insertion pr",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19539,7 +19539,7 @@ static const hp_source HP3B63_EUODS[] = {
       "infrastructures inscrites dans la feuille de route française des "
       "infrastructures de recherche 201",
     .name_ja = "data.laregion.fr — Liste des implantations liées aux infrastructures inscrites dans la feuille de route française des infrastructures de recherche 201",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19563,7 +19563,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2C3AE921B7", .name = "data.laregion.fr — Historique de la consommation d'énergie en "
       "Occitanie sur la période 1990 à 2016",
     .name_ja = "data.laregion.fr — Historique de la consommation d'énergie en Occitanie sur la période 1990 à 2016",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19586,7 +19586,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B28C7CD12A", .name = "data.laregion.fr — Artisans et entreprises affiliés à la marque "
       "\"Fabriqué en Occitanie\"",
     .name_ja = "data.laregion.fr — Artisans et entreprises affiliés à la marque \"Fabriqué en Occitanie\"",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19673,7 +19673,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4683B97910", .name = "data.laregion.fr — Annuaire des clubs sportifs inscrits sur le "
       "Portail Sport de la Région Occitanie",
     .name_ja = "data.laregion.fr — Annuaire des clubs sportifs inscrits sur le Portail Sport de la Région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19715,7 +19715,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_33F010B756", .name = "data.laregion.fr — Menus Occitanie Easilys année scolaire "
       "2024-2025",
     .name_ja = "data.laregion.fr — Menus Occitanie Easilys année scolaire 2024-2025",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19754,7 +19754,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_698834C887", .name = "data.laregion.fr — Budget Primitif 2026 de la Région Occitanie "
       "(crédits de paiement)",
     .name_ja = "data.laregion.fr — Budget Primitif 2026 de la Région Occitanie (crédits de paiement)",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19833,7 +19833,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_07F6694716", .name = "data.laregion.fr — Subventions du Conseil Régional",
     .name_ja = "data.laregion.fr — Subventions du Conseil Régional",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19871,7 +19871,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_38E08FD5F3", .name = "data.laregion.fr — Capacité des communes en hôtellerie de plein "
       "air en Occitanie",
     .name_ja = "data.laregion.fr — Capacité des communes en hôtellerie de plein air en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19914,7 +19914,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_478F39CD6C", .name = "data.laregion.fr — Tracé des routes principales d'Occitanie",
     .name_ja = "data.laregion.fr — Tracé des routes principales d'Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19975,7 +19975,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CBE97CD3E1", .name = "data.laregion.fr — Arrêts de cars du réseau liO",
     .name_ja = "data.laregion.fr — Arrêts de cars du réseau liO",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19994,7 +19994,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EE0890B9DF", .name = "data.laregion.fr — Budget supplémentaire 2026 de la Région "
       "Occitanie (crédits de paiement)",
     .name_ja = "data.laregion.fr — Budget supplémentaire 2026 de la Région Occitanie (crédits de paiement)",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20014,7 +20014,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_891931BD59", .name = "data.laregion.fr — Fréquentation des sites touristiques 2023 en "
       "Occitanie",
     .name_ja = "data.laregion.fr — Fréquentation des sites touristiques 2023 en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20114,7 +20114,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DC3A0B7B5E", .name = "data.laregion.fr — nombres de sportifs licenciés en Occitanie "
       "par fédération et par département",
     .name_ja = "data.laregion.fr — nombres de sportifs licenciés en Occitanie par fédération et par département",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20211,7 +20211,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_51A03D6FA7", .name = "data.laregion.fr — Registre des délibérations de la Région "
       "Occitanie",
     .name_ja = "data.laregion.fr — Registre des délibérations de la Région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20229,7 +20229,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7BCFB6CC9C", .name = "data.laregion.fr — Equipements sportifs et lieux de pratiques en "
       "région Occitanie",
     .name_ja = "data.laregion.fr — Equipements sportifs et lieux de pratiques en région Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20249,7 +20249,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_24EA7158F1", .name = "data.laregion.fr — Bassins de mobilité en Occitanie",
     .name_ja = "data.laregion.fr — Bassins de mobilité en Occitanie",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20312,7 +20312,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_52C70E1C00", .name = "data.paysdelaloire.fr — Lieux d'art contemporain en Pays de la "
       "Loire",
     .name_ja = "data.paysdelaloire.fr — Lieux d'art contemporain en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20355,7 +20355,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C98ADE0EAB", .name = "data.paysdelaloire.fr — Culture au Futur 1ere édition - "
       "L'incroyable manufacture",
     .name_ja = "data.paysdelaloire.fr — Culture au Futur 1ere édition - L'incroyable manufacture",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20377,7 +20377,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_47EB0B4433", .name = "data.paysdelaloire.fr — Inventaire du matériel parasportif dans "
       "les clubs des Pays de la Loire (officiel)",
     .name_ja = "data.paysdelaloire.fr — Inventaire du matériel parasportif dans les clubs des Pays de la Loire (officiel)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20463,7 +20463,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_15BBBDEA74", .name = "data.paysdelaloire.fr — Budget 2017 - Région des Pays de la "
       "Loire - Crédits de paiement",
     .name_ja = "data.paysdelaloire.fr — Budget 2017 - Région des Pays de la Loire - Crédits de paiement",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20485,7 +20485,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_50C9960E50", .name = "data.paysdelaloire.fr — Offre touristique: Lieux de patrimoine "
       "culturel en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique: Lieux de patrimoine culturel en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20505,7 +20505,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E37BA07A39", .name = "data.paysdelaloire.fr — Offre touristique : Aires de camping-car "
       "en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Aires de camping-car en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20569,7 +20569,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D151D660E1", .name = "data.paysdelaloire.fr — Fonds documentaire du patrimoine de la "
       "Région des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Fonds documentaire du patrimoine de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20590,7 +20590,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7B55041FD1", .name = "data.paysdelaloire.fr — Enveloppe des espaces de mobilité de "
       "l'estuaire de la Loire",
     .name_ja = "data.paysdelaloire.fr — Enveloppe des espaces de mobilité de l'estuaire de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20611,7 +20611,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8395B3E785", .name = "data.paysdelaloire.fr — Etablissements d'enseignement supérieur "
       "en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Etablissements d'enseignement supérieur en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20678,7 +20678,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_077EA78D1F", .name = "data.paysdelaloire.fr — Budget 2020 - Région des Pays de la "
       "Loire - Recettes",
     .name_ja = "data.paysdelaloire.fr — Budget 2020 - Région des Pays de la Loire - Recettes",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20847,7 +20847,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_54562E8D8C", .name = "data.paysdelaloire.fr — TRAFIC FERRÉ - SVLO",
     .name_ja = "data.paysdelaloire.fr — TRAFIC FERRÉ - SVLO",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20866,7 +20866,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_53A2B6680B", .name = "data.paysdelaloire.fr — Offre touristique : Lieux de patrimoine "
       "naturel en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Lieux de patrimoine naturel en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20889,7 +20889,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CF81FFAE9B", .name = "data.paysdelaloire.fr — Matériel parasportif dans les clubs et "
       "comités des Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Matériel parasportif dans les clubs et comités des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20931,7 +20931,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A56FE7B3C4", .name = "data.paysdelaloire.fr — Budget 2020 - Région des Pays de la "
       "Loire - Autorisations de Programme",
     .name_ja = "data.paysdelaloire.fr — Budget 2020 - Région des Pays de la Loire - Autorisations de Programme",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21057,7 +21057,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_FE8EDC17BC", .name = "data.paysdelaloire.fr — Zonage sismique en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Zonage sismique en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21101,7 +21101,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5A5E07F50C", .name = "data.paysdelaloire.fr — Arrêts, horaires et circuit de la lignes "
       "Yeu - Continent (GTFS)",
     .name_ja = "data.paysdelaloire.fr — Arrêts, horaires et circuit de la lignes Yeu - Continent (GTFS)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21124,7 +21124,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_977FF37559", .name = "data.paysdelaloire.fr — Equipements sportifs, espaces et sites "
       "de pratiques en Pays de la Loire : fiches installations",
     .name_ja = "data.paysdelaloire.fr — Equipements sportifs, espaces et sites de pratiques en Pays de la Loire : fiches installations",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21147,7 +21147,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BCC486FF1D", .name = "data.paysdelaloire.fr — Budget 2019 - Région des Pays de la "
       "Loire - Crédits de paiement",
     .name_ja = "data.paysdelaloire.fr — Budget 2019 - Région des Pays de la Loire - Crédits de paiement",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21277,7 +21277,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FA80DBA602", .name = "data.paysdelaloire.fr — Aides Régionales aux Economies d'Energie "
       "pour les Particuliers (AREEP)",
     .name_ja = "data.paysdelaloire.fr — Aides Régionales aux Economies d'Energie pour les Particuliers (AREEP)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21316,7 +21316,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_575C9C7242", .name = "data.paysdelaloire.fr — Subventions de la Région des Pays de la "
       "Loire",
     .name_ja = "data.paysdelaloire.fr — Subventions de la Région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21501,7 +21501,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_74F2219A60", .name = "data.paysdelaloire.fr — Qualité de l'air - Niveau de Benzene "
       "(C6H6) en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Qualité de l'air - Niveau de Benzene (C6H6) en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21543,7 +21543,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_6767B438D6", .name = "data.paysdelaloire.fr — Parcours Patrimoine",
     .name_ja = "data.paysdelaloire.fr — Parcours Patrimoine",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21565,7 +21565,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8A9E78002E", .name = "data.paysdelaloire.fr — Qualité de l'air - Inventaire des "
       "émissions de polluants en Pays de la Loire - 2011 à 2016",
     .name_ja = "data.paysdelaloire.fr — Qualité de l'air - Inventaire des émissions de polluants en Pays de la Loire - 2011 à 2016",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21588,7 +21588,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_45F378F791", .name = "data.paysdelaloire.fr — Etat des lieux des équipements sportifs "
       "- Football",
     .name_ja = "data.paysdelaloire.fr — Etat des lieux des équipements sportifs - Football",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21610,7 +21610,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A34C3FCD52", .name = "data.paysdelaloire.fr — Inventaire du patrimoine en région des "
       "Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Inventaire du patrimoine en région des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21676,7 +21676,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_655EEABB6C", .name = "data.paysdelaloire.fr — Budget 2018 - Région des Pays de la "
       "Loire - Autorisations de Programme",
     .name_ja = "data.paysdelaloire.fr — Budget 2018 - Région des Pays de la Loire - Autorisations de Programme",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21714,7 +21714,7 @@ static const hp_source HP3B63_EUODS[] = {
       "pesticides diffus d'origine agricole (SAGE Esuaire de la Loire "
       "2024)",
     .name_ja = "data.paysdelaloire.fr — Secteurs prioritaires vis-à-vis des pesticides diffus d'origine agricole (SAGE Esuaire de la Loire 2024)",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21881,7 +21881,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_9B79F563D7", .name = "data.paysdelaloire.fr — Transport à la demande [TAD] communes",
     .name_ja = "data.paysdelaloire.fr — Transport à la demande [TAD] communes",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21900,7 +21900,7 @@ static const hp_source HP3B63_EUODS[] = {
       "ayant un emploi par sexe, lieu de travail et moyen de "
       "transport-2021",
     .name_ja = "data.paysdelaloire.fr — Population active de 15 ans ou plus ayant un emploi par sexe, lieu de travail et moyen de transport-2021",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21919,7 +21919,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_35EC0F18D2", .name = "data.paysdelaloire.fr — Offre touristique : Hébergements "
       "collectifs touristiques en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Hébergements collectifs touristiques en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21942,7 +21942,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_310FB25875", .name = "data.paysdelaloire.fr — Offre touristique : Hôtelleries de plein "
       "air (camping) en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — Offre touristique : Hôtelleries de plein air (camping) en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21988,7 +21988,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B301ABA582", .name = "data.paysdelaloire.fr — (TRI) Territoires à risque important "
       "d'inondation en Pays de la Loire",
     .name_ja = "data.paysdelaloire.fr — (TRI) Territoires à risque important d'inondation en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22032,7 +22032,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_177754A7EB", .name = "data.paysdelaloire.fr — Budget 2021 - Région des Pays de la "
       "Loire - Crédits de paiement",
     .name_ja = "data.paysdelaloire.fr — Budget 2021 - Région des Pays de la Loire - Crédits de paiement",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22097,7 +22097,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CDF20CB9D9", .name = "data.toulouse-metropole.fr — Accessibilité des Traversées "
       "Piétonnes - Diagnostique accessibilité 2014 Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Accessibilité des Traversées Piétonnes - Diagnostique accessibilité 2014 Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22116,7 +22116,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0E80A3A677", .name = "data.toulouse-metropole.fr — Budget primitif 2014 - Transports "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2014 - Transports Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22137,7 +22137,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D5F2F754D3", .name = "data.toulouse-metropole.fr — COMPTE ADMINISTRATIF 2022 TOULOUSE "
       "METROPOLE",
     .name_ja = "data.toulouse-metropole.fr — COMPTE ADMINISTRATIF 2022 TOULOUSE METROPOLE",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22156,7 +22156,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0E322A3D64", .name = "data.toulouse-metropole.fr — Budget Primitif 2020 Ville de "
       "Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2020 Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22175,7 +22175,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_43735C751A", .name = "data.toulouse-metropole.fr — Inventaire des collections du musée "
       "des Augustins",
     .name_ja = "data.toulouse-metropole.fr — Inventaire des collections du musée des Augustins",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22196,7 +22196,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F2FE41D787", .name = "data.toulouse-metropole.fr — Elections 2021 - découpage des "
       "bureaux de Vote",
     .name_ja = "data.toulouse-metropole.fr — Elections 2021 - découpage des bureaux de Vote",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22217,7 +22217,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AD0252D987", .name = "data.toulouse-metropole.fr — Elections départementales 2021 - "
       "1er tour - Ville de Toulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections départementales 2021 - 1er tour - Ville de Toulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22239,7 +22239,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EB4F7685FF", .name = "data.toulouse-metropole.fr — Budget primitif 2018 - Restauration "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2018 - Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22260,7 +22260,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7C5735E050", .name = "data.toulouse-metropole.fr — Compte Administratif 2020 - Régie "
       "des Transports Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2020 - Régie des Transports Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22303,7 +22303,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0A7A060DAB", .name = "data.toulouse-metropole.fr — Cartographie des secteurs scolaires "
       "élémentaires Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Cartographie des secteurs scolaires élémentaires Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22326,7 +22326,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_413E8E5CB8", .name = "data.toulouse-metropole.fr — Compte administratif 2013 - "
       "Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2013 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22345,7 +22345,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E28F364CA7", .name = "data.toulouse-metropole.fr — Compte administratif 2014 - Aide à "
       "domicile Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2014 - Aide à domicile Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22388,7 +22388,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2D0ED733F0", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2018 -Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2018 -Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22410,7 +22410,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_AE3D99AAAA", .name = "data.toulouse-metropole.fr — Musées",
     .name_ja = "data.toulouse-metropole.fr — Musées",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22450,7 +22450,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8919D44148", .name = "data.toulouse-metropole.fr — Stationnement des deux roues "
       "motorisés",
     .name_ja = "data.toulouse-metropole.fr — Stationnement des deux roues motorisés",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22488,7 +22488,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_903683BF88", .name = "data.toulouse-metropole.fr — Compte Administratif 2016 Ville de "
       "Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2016 Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22507,7 +22507,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EB923F1CF6", .name = "data.toulouse-metropole.fr — Compte Administratif 2020 - "
       "Services Aides a Domicile (SAD)",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2020 - Services Aides a Domicile (SAD)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22529,7 +22529,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_6C47106355", .name = "data.toulouse-metropole.fr — Stationnement vélo",
     .name_ja = "data.toulouse-metropole.fr — Stationnement vélo",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22572,7 +22572,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0247920657", .name = "data.toulouse-metropole.fr — SUBVENTIONS VERSEES A DES "
       "ORGANISMES VILLE DE TOULOUSE 2024",
     .name_ja = "data.toulouse-metropole.fr — SUBVENTIONS VERSEES A DES ORGANISMES VILLE DE TOULOUSE 2024",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22637,7 +22637,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4AD8701CF5", .name = "data.toulouse-metropole.fr — Budget Primitif Ville de Toulouse "
       "2025",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif Ville de Toulouse 2025",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22694,7 +22694,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FFBF754A5F", .name = "data.toulouse-metropole.fr — Elections législatives 2024 - 1er "
       "tour - liste des candidats - Mairie de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Elections législatives 2024 - 1er tour - liste des candidats - Mairie de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22735,7 +22735,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7601F2DDE6", .name = "data.toulouse-metropole.fr — Compte Administratif 2023 - Service "
       "Aide Domicile (SAD) Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2023 - Service Aide Domicile (SAD) Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22758,7 +22758,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0A9B3981A6", .name = "data.toulouse-metropole.fr — Elections départementales 2015 - "
       "second tour - Ville d'Aucamville (Participation)",
     .name_ja = "data.toulouse-metropole.fr — Elections départementales 2015 - second tour - Ville d'Aucamville (Participation)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22781,7 +22781,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E6BDDD20C8", .name = "data.toulouse-metropole.fr — Election présidentielle 2017 - 1er "
       "tour - Résultats - Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Election présidentielle 2017 - 1er tour - Résultats - Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22804,7 +22804,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_467B148A15", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes - Toulouse Métropole 2015",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes - Toulouse Métropole 2015",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22827,7 +22827,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9BA438B0E1", .name = "data.toulouse-metropole.fr — Compte Administratif 2023 - Régie "
       "Transport Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2023 - Régie Transport Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22849,7 +22849,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B1ECC59C96", .name = "data.toulouse-metropole.fr — Sélection de céramiques grecques du "
       "musée Saint-Raymond",
     .name_ja = "data.toulouse-metropole.fr — Sélection de céramiques grecques du musée Saint-Raymond",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22892,7 +22892,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AA7D26DD36", .name = "data.toulouse-metropole.fr — Compte administratif 2015 - "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2015 - Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22914,7 +22914,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C32D19A952", .name = "data.toulouse-metropole.fr — Compte Administratif 2015 Ville de "
       "Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2015 Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22933,7 +22933,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F5FA25B77B", .name = "data.toulouse-metropole.fr — Elections cantonales 2011 - second "
       "tour - Ville deToulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections cantonales 2011 - second tour - Ville deToulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22956,7 +22956,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E3AD6F4C19", .name = "data.toulouse-metropole.fr — Compte Administratif 2020 - Régie "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2020 - Régie Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22978,7 +22978,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CFBA3F0D07", .name = "data.toulouse-metropole.fr — Budget primitif 2022 - Budget "
       "principal ville de Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2022 - Budget principal ville de Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22998,7 +22998,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3DC898EF1E", .name = "data.toulouse-metropole.fr — Délibérations de 2000 à 2011 - "
       "Toulouse Metropole",
     .name_ja = "data.toulouse-metropole.fr — Délibérations de 2000 à 2011 - Toulouse Metropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23020,7 +23020,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0768CDCB51", .name = "data.toulouse-metropole.fr — Elections cantonales 2011 - 1er "
       "tour - Ville deToulouse (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections cantonales 2011 - 1er tour - Ville deToulouse (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23043,7 +23043,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B53D777B8B", .name = "data.toulouse-metropole.fr — Budget primitif 2021 - Services "
       "Aides à Domicile (SAD) Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2021 - Services Aides à Domicile (SAD) Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23083,7 +23083,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F60F30C9CF", .name = "data.toulouse-metropole.fr — Elections départementales 2015 - "
       "second tour - Ville d'Aucamville (Résultats)",
     .name_ja = "data.toulouse-metropole.fr — Elections départementales 2015 - second tour - Ville d'Aucamville (Résultats)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23106,7 +23106,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_79DC743BB6", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2021 -Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2021 -Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23129,7 +23129,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A8D2493A2E", .name = "data.toulouse-metropole.fr — 18 Station météo Brax école - "
       "archive 2020",
     .name_ja = "data.toulouse-metropole.fr — 18 Station météo Brax école - archive 2020",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23171,7 +23171,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E0B0CC1489", .name = "data.toulouse-metropole.fr — Sites de distribution des "
       "autocollants Stop Pub - Déchets et Moyens Techniques",
     .name_ja = "data.toulouse-metropole.fr — Sites de distribution des autocollants Stop Pub - Déchets et Moyens Techniques",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23193,7 +23193,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_83F5878FAE", .name = "data.toulouse-metropole.fr — Galeries d'art et lieux "
       "d'exposition - Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Galeries d'art et lieux d'exposition - Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23213,7 +23213,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5EEFB009D1", .name = "data.toulouse-metropole.fr — Comptage piétons - 2006 / 2019",
     .name_ja = "data.toulouse-metropole.fr — Comptage piétons - 2006 / 2019",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23231,7 +23231,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_884D3794EC", .name = "data.toulouse-metropole.fr — Délibérations de juillet 2020 à "
       "février 2026 Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Délibérations de juillet 2020 à février 2026 Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23253,7 +23253,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D598D26BD4", .name = "data.toulouse-metropole.fr — Budget primitif 2016 - Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2016 - Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23274,7 +23274,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_13E44A28C4", .name = "data.toulouse-metropole.fr — Budget primitif 2023 Toulouse "
       "métropole",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2023 Toulouse métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23292,7 +23292,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0D2ACFD5DC", .name = "data.toulouse-metropole.fr — Budget Primitif 2023 - Services "
       "Aides Domicile( SAD) Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2023 - Services Aides Domicile( SAD) Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23315,7 +23315,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6A51C2FAA3", .name = "data.toulouse-metropole.fr — Budget Primitif 2024 - Service Aide "
       "Domicile (SAD) Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2024 - Service Aide Domicile (SAD) Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23338,7 +23338,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_511AB7D6CD", .name = "data.toulouse-metropole.fr — Budget Primitif 2023 - Régie "
       "Transport Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2023 - Régie Transport Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23360,7 +23360,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EBE3D5BD53", .name = "data.toulouse-metropole.fr — Recensement population 2018 - "
       "Grands quartiers - Diplômes",
     .name_ja = "data.toulouse-metropole.fr — Recensement population 2018 - Grands quartiers - Diplômes",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23383,7 +23383,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C1B01019A8", .name = "data.toulouse-metropole.fr — Compte administratif 2014 - "
       "Transports Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2014 - Transports Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23405,7 +23405,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ACB8F6C5E7", .name = "data.toulouse-metropole.fr — Compte administratif 2014 - "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2014 - Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23449,7 +23449,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1F858A2490", .name = "data.toulouse-metropole.fr — Compte Administratif 2021 - CCAS "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2021 - CCAS Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23493,7 +23493,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8E1134CC6F", .name = "data.toulouse-metropole.fr — Elections législatives 2024 - 1er "
       "tour - Résultats - Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Elections législatives 2024 - 1er tour - Résultats - Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23515,7 +23515,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B57F420099", .name = "data.toulouse-metropole.fr — Budget Primitif 2025- Régie "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget Primitif 2025- Régie Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23537,7 +23537,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E56FF4B743", .name = "data.toulouse-metropole.fr — Délibérations de juillet 2020 à "
       "février 2026 - Mairie de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Délibérations de juillet 2020 à février 2026 - Mairie de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23560,7 +23560,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_20AD552193", .name = "data.toulouse-metropole.fr — Compte administratif 2015 - CCAS "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2015 - CCAS Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23581,7 +23581,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8B9609FF4D", .name = "data.toulouse-metropole.fr — Compte Administratif 2024 - Régie "
       "Transport Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2024 - Régie Transport Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23650,7 +23650,7 @@ static const hp_source HP3B63_EUODS[] = {
       "cheminements piétons - Diagnostique accessibilité 2014 Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Niveau d'accessibilité des cheminements piétons - Diagnostique accessibilité 2014 Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23670,7 +23670,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_24275DEAAF", .name = "data.toulouse-metropole.fr — 09 Station météo Toulouse La Salade "
       "- archive 2020",
     .name_ja = "data.toulouse-metropole.fr — 09 Station météo Toulouse La Salade - archive 2020",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23712,7 +23712,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6BC78A9D35", .name = "data.toulouse-metropole.fr — Prêts annuels de documents du "
       "réseau de la Bibliothèque de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Prêts annuels de documents du réseau de la Bibliothèque de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23734,7 +23734,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_35A4B2F86B", .name = "data.toulouse-metropole.fr — Compte Administratif 2021 - Budget "
       "Prinicipal Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2021 - Budget Prinicipal Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23779,7 +23779,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4645A5AB2B", .name = "data.toulouse-metropole.fr — Délibérations d'Avril 2014 à Juin "
       "2020 - Toulouse Métropole",
     .name_ja = "data.toulouse-metropole.fr — Délibérations d'Avril 2014 à Juin 2020 - Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23802,7 +23802,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A80D24058B", .name = "data.toulouse-metropole.fr — Délibérations de 2003 à Mars 2014 - "
       "Mairie de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Délibérations de 2003 à Mars 2014 - Mairie de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23823,7 +23823,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_16577CD331", .name = "data.toulouse-metropole.fr — Budget primitif 2015 - Aéroscopia "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2015 - Aéroscopia Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23844,7 +23844,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_636A8663D3", .name = "data.toulouse-metropole.fr — Budget primitif 2016 - Restauration "
       "Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Budget primitif 2016 - Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23866,7 +23866,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_211DFE2CB1", .name = "data.toulouse-metropole.fr — Subventions versées à des "
       "organismes 2015 - Ville de Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Subventions versées à des organismes 2015 - Ville de Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23888,7 +23888,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6DB465E85A", .name = "data.toulouse-metropole.fr — Equipements culturels- Toulouse "
       "Métropole",
     .name_ja = "data.toulouse-metropole.fr — Equipements culturels- Toulouse Métropole",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23909,7 +23909,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_79B059DEB0", .name = "data.toulouse-metropole.fr — Elections 2020 - Découpage des "
       "bureaux de vote - Toulouse",
     .name_ja = "data.toulouse-metropole.fr — Elections 2020 - Découpage des bureaux de vote - Toulouse",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23952,7 +23952,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CFEF856171", .name = "data.toulouse-metropole.fr — Compte Administratif 2021 - Régie "
       "Transport Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte Administratif 2021 - Régie Transport Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23974,7 +23974,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_26E30935AC", .name = "data.toulouse-metropole.fr — Emplacements pour Personnes à "
       "Mobilité Réduite (PMR)",
     .name_ja = "data.toulouse-metropole.fr — Emplacements pour Personnes à Mobilité Réduite (PMR)",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23992,7 +23992,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A644C1EF39", .name = "data.toulouse-metropole.fr — Elections 2019 - découpage des "
       "bureaux de vote",
     .name_ja = "data.toulouse-metropole.fr — Elections 2019 - découpage des bureaux de vote",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24014,7 +24014,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A8C974FD93", .name = "data.toulouse-metropole.fr — Compte administratif 2017 - "
       "Restauration Blagnac",
     .name_ja = "data.toulouse-metropole.fr — Compte administratif 2017 - Restauration Blagnac",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24207,7 +24207,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_69C8AACF98", .name = "data.rennesmetropole.fr — Cadastre : Communes",
     .name_ja = "data.rennesmetropole.fr — Cadastre : Communes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24227,7 +24227,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F84D890965", .name = "data.rennesmetropole.fr — Cadastre - Unités foncières",
     .name_ja = "data.rennesmetropole.fr — Cadastre - Unités foncières",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24245,7 +24245,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3144BD64AF", .name = "data.rennesmetropole.fr — Cadastre : Sections",
     .name_ja = "data.rennesmetropole.fr — Cadastre : Sections",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24266,7 +24266,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_928F8A8D3F", .name = "data.rennesmetropole.fr — PLUi de Rennes Métropole : plan "
       "thématique : stationnement",
     .name_ja = "data.rennesmetropole.fr — PLUi de Rennes Métropole : plan thématique : stationnement",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24336,7 +24336,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2CA4655FF3", .name = "data.rennesmetropole.fr — PLUi de Rennes Métropole : plan "
       "thématique : risques : air, bruit, lignes HT THT",
     .name_ja = "data.rennesmetropole.fr — PLUi de Rennes Métropole : plan thématique : risques : air, bruit, lignes HT THT",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24428,7 +24428,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B28FFA328B", .name = "data.rennesmetropole.fr — Cartographie du bruit sur Rennes "
       "Métropole - type a isophones",
     .name_ja = "data.rennesmetropole.fr — Cartographie du bruit sur Rennes Métropole - type a isophones",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24499,7 +24499,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6554421147", .name = "data.rennesmetropole.fr — Bassins versants topographiques des "
       "axes de ruissellement sur Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Bassins versants topographiques des axes de ruissellement sur Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24543,7 +24543,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C59A6CA12E", .name = "data.rennesmetropole.fr — Emplacement des bureaux de vote - "
       "Cesson-Sévigné",
     .name_ja = "data.rennesmetropole.fr — Emplacement des bureaux de vote - Cesson-Sévigné",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24628,7 +24628,7 @@ static const hp_source HP3B63_EUODS[] = {
       "responsables d'unité maintenance de la Direction des Jardins et "
       "de la Biodiversité (DJB) de Re",
     .name_ja = "data.rennesmetropole.fr — Périmètres d'intervention des responsables d'unité maintenance de la Direction des Jardins et de la Biodiversité (DJB) de Re",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24653,7 +24653,7 @@ static const hp_source HP3B63_EUODS[] = {
       "responsables de secteur maintenance de la Direction des Jardins "
       "et de la Biodiversité (DJB) de",
     .name_ja = "data.rennesmetropole.fr — Périmètres d'intervention des responsables de secteur maintenance de la Direction des Jardins et de la Biodiversité (DJB) de",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24677,7 +24677,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_61939D3841", .name = "data.rennesmetropole.fr — Localisation des stations de vélo en "
       "libre service sur Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Localisation des stations de vélo en libre service sur Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24719,7 +24719,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4BECC85758", .name = "data.rennesmetropole.fr — Zones d'activités du Programme Local "
       "de l'Aménagement Economique (PLAE) 2024 de Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Zones d'activités du Programme Local de l'Aménagement Economique (PLAE) 2024 de Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24741,7 +24741,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3B0E7348DB", .name = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - Budget "
       "Principal",
     .name_ja = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - Budget Principal",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24783,7 +24783,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4D44A2D265", .name = "data.rennesmetropole.fr — Statistiques de prêts de la "
       "bibliothèque des Champs Libres en 2011",
     .name_ja = "data.rennesmetropole.fr — Statistiques de prêts de la bibliothèque des Champs Libres en 2011",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24806,7 +24806,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D1ABC7F035", .name = "data.rennesmetropole.fr — Subventions aux associations 2021 - "
       "Ville de Rennes",
     .name_ja = "data.rennesmetropole.fr — Subventions aux associations 2021 - Ville de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24829,7 +24829,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_273C1B31C0", .name = "data.rennesmetropole.fr — BP 2015 - Ville de Rennes - Budgets "
       "Annexes",
     .name_ja = "data.rennesmetropole.fr — BP 2015 - Ville de Rennes - Budgets Annexes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24850,7 +24850,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3EDAB050DB", .name = "data.rennesmetropole.fr — Métro du réseau STAR : emprise des "
       "lignes",
     .name_ja = "data.rennesmetropole.fr — Métro du réseau STAR : emprise des lignes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24915,7 +24915,7 @@ static const hp_source HP3B63_EUODS[] = {
       "la Direction de la Voirie en charge de la propreté des voies "
       "publiques de Rennes",
     .name_ja = "data.rennesmetropole.fr — Secteurs d'intervention des unités de la Direction de la Voirie en charge de la propreté des voies publiques de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24939,7 +24939,7 @@ static const hp_source HP3B63_EUODS[] = {
       "de la Direction de la Voirie en charge de la propreté des voies "
       "publiques de Rennes",
     .name_ja = "data.rennesmetropole.fr — Périmètres d'intervention des équipes de la Direction de la Voirie en charge de la propreté des voies publiques de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24963,7 +24963,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Direction de la Voirie en charge de la propreté des voies "
       "publiques de Rennes",
     .name_ja = "data.rennesmetropole.fr — Sites d'embauche des équipes de la Direction de la Voirie en charge de la propreté des voies publiques de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25006,7 +25006,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1AFFBFC568", .name = "data.rennesmetropole.fr — Résultats des élections "
       "présidentielles à Rennes depuis 2007",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections présidentielles à Rennes depuis 2007",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25047,7 +25047,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_406E978D6F", .name = "data.rennesmetropole.fr — Subventions aux associations 2022 - "
       "Ville de Rennes",
     .name_ja = "data.rennesmetropole.fr — Subventions aux associations 2022 - Ville de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25070,7 +25070,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5B5590720E", .name = "data.rennesmetropole.fr — Résultats des élections municipales à "
       "Rennes",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections municipales à Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25110,7 +25110,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_10F743A29F", .name = "data.rennesmetropole.fr — BP 2019 - Ville de Rennes - "
       "Subventions aux associations",
     .name_ja = "data.rennesmetropole.fr — BP 2019 - Ville de Rennes - Subventions aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25169,7 +25169,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4AEBF76C2E", .name = "data.rennesmetropole.fr — Diagnostic sur le patrimoine arboré "
       "géré par la Ville de Rennes",
     .name_ja = "data.rennesmetropole.fr — Diagnostic sur le patrimoine arboré géré par la Ville de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25188,7 +25188,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FA95EC83EE", .name = "data.rennesmetropole.fr — CA 2009 - Ville de Rennes - Budget "
       "Principal",
     .name_ja = "data.rennesmetropole.fr — CA 2009 - Ville de Rennes - Budget Principal",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25250,7 +25250,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CE9DB79400", .name = "data.rennesmetropole.fr — Budget participatif - Ville de Rennes "
       "- Saison 4",
     .name_ja = "data.rennesmetropole.fr — Budget participatif - Ville de Rennes - Saison 4",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25288,7 +25288,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AD24348063", .name = "data.rennesmetropole.fr — Effectifs scolaires - Ville de Vezin "
       "Le Coquet",
     .name_ja = "data.rennesmetropole.fr — Effectifs scolaires - Ville de Vezin Le Coquet",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25331,7 +25331,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_474780083F", .name = "data.rennesmetropole.fr — Résultats des élections législatives "
       "2017 à Rennes Tour 2",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections législatives 2017 à Rennes Tour 2",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25415,7 +25415,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6693DE72B5", .name = "data.rennesmetropole.fr — Zonage Robien et financement du Plan "
       "Local de l'Habitat de Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Zonage Robien et financement du Plan Local de l'Habitat de Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25437,7 +25437,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_365025C547", .name = "data.rennesmetropole.fr — BP 2013 - Ville de Rennes - "
       "Subventions ordinaires aux associations",
     .name_ja = "data.rennesmetropole.fr — BP 2013 - Ville de Rennes - Subventions ordinaires aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25501,7 +25501,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EEE5203EA7", .name = "data.rennesmetropole.fr — Cartographie du bruit sur Rennes "
       "Métropole - type c dépassements de seuil",
     .name_ja = "data.rennesmetropole.fr — Cartographie du bruit sur Rennes Métropole - type c dépassements de seuil",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25607,7 +25607,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5EA8E6A993", .name = "data.rennesmetropole.fr — Métro du réseau STAR : ouvrages "
       "secondaires",
     .name_ja = "data.rennesmetropole.fr — Métro du réseau STAR : ouvrages secondaires",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25628,7 +25628,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B8DB31F1F1", .name = "data.rennesmetropole.fr — Constitution de la voirie "
       "métropolitaine",
     .name_ja = "data.rennesmetropole.fr — Constitution de la voirie métropolitaine",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25649,7 +25649,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_51DE5B7200", .name = "data.rennesmetropole.fr — Carte scolaire de l'enseignement "
       "primaire de Rennes",
     .name_ja = "data.rennesmetropole.fr — Carte scolaire de l'enseignement primaire de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25668,7 +25668,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3EEF969DC0", .name = "data.rennesmetropole.fr — Adresses de Rennes Métropole "
       "renseignées par divers zonages",
     .name_ja = "data.rennesmetropole.fr — Adresses de Rennes Métropole renseignées par divers zonages",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25687,7 +25687,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CEA80CB6FB", .name = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - "
       "Subventions exceptionnelles aux associations",
     .name_ja = "data.rennesmetropole.fr — BP 2012 - Ville de Rennes - Subventions exceptionnelles aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25729,7 +25729,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1B6F34E237", .name = "data.rennesmetropole.fr — Résultats des élections "
       "présidentielles dans les communes de Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections présidentielles dans les communes de Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25749,7 +25749,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6EA1B70488", .name = "data.rennesmetropole.fr — CA 2014 - Ville de Rennes - "
       "Subventions ordinaires aux associations",
     .name_ja = "data.rennesmetropole.fr — CA 2014 - Ville de Rennes - Subventions ordinaires aux associations",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25771,7 +25771,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BF67DCAD39", .name = "data.rennesmetropole.fr — Résultats des élections "
       "présidentielles 2017 à Rennes Tour 2",
     .name_ja = "data.rennesmetropole.fr — Résultats des élections présidentielles 2017 à Rennes Tour 2",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25810,7 +25810,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2858E28B7A", .name = "data.rennesmetropole.fr — PLUi de Rennes Métropole : Zones "
       "règlementaires - plan de zonage du règlement",
     .name_ja = "data.rennesmetropole.fr — PLUi de Rennes Métropole : Zones règlementaires - plan de zonage du règlement",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25831,7 +25831,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_690D9AA196", .name = "data.rennesmetropole.fr — CA 2008 - Ville de Rennes - Budget "
       "Principal",
     .name_ja = "data.rennesmetropole.fr — CA 2008 - Ville de Rennes - Budget Principal",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25874,7 +25874,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DAD325484F", .name = "data.iledefrance.fr — Budget 2013 par secteurs - Crédits de "
       "paiement (CP)",
     .name_ja = "data.iledefrance.fr — Budget 2013 par secteurs - Crédits de paiement (CP)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25939,7 +25939,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_053BCA87D3", .name = "data.iledefrance.fr — Subventions versées en 2013 aux "
       "associations ou aux fondations",
     .name_ja = "data.iledefrance.fr — Subventions versées en 2013 aux associations ou aux fondations",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25983,7 +25983,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_7C50252EA2", .name = "data.iledefrance.fr — Gratuité des manuels scolaires 2012-2013",
     .name_ja = "data.iledefrance.fr — Gratuité des manuels scolaires 2012-2013",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26023,7 +26023,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_95296A1A58", .name = "data.iledefrance.fr — Apprentissage - effectifs par niveau et "
       "par année 2006-2013",
     .name_ja = "data.iledefrance.fr — Apprentissage - effectifs par niveau et par année 2006-2013",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26044,7 +26044,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_BB7B9FD461", .name = "data.iledefrance.fr — Vote détaillé de la Charte éthique",
     .name_ja = "data.iledefrance.fr — Vote détaillé de la Charte éthique",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26065,7 +26065,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2C0FA2C9B6", .name = "data.iledefrance.fr — Statistiques régionales et départementales "
       "du commerce extérieur - Import (du 01/10/2012 au 31/12/2013)",
     .name_ja = "data.iledefrance.fr — Statistiques régionales et départementales du commerce extérieur - Import (du 01/10/2012 au 31/12/2013)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26144,7 +26144,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_08781DF958", .name = "data.iledefrance.fr — Liste des rapports votés",
     .name_ja = "data.iledefrance.fr — Liste des rapports votés",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26228,7 +26228,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_AF0BE1C551", .name = "data.iledefrance.fr — Budget primitif (BP) - 2022",
     .name_ja = "data.iledefrance.fr — Budget primitif (BP) - 2022",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26288,7 +26288,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F42BD17680", .name = "data.iledefrance.fr — Budget primitif (BP) - 2016",
     .name_ja = "data.iledefrance.fr — Budget primitif (BP) - 2016",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26306,7 +26306,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D09BC08924", .name = "data.iledefrance.fr — Élections régionales 2004 - 2e tour : "
       "suffrages exprimés",
     .name_ja = "data.iledefrance.fr — Élections régionales 2004 - 2e tour : suffrages exprimés",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26414,7 +26414,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_350F3F1053", .name = "data.iledefrance.fr — Lycées partenaires des conventions "
       "\"Education prioritaire\"",
     .name_ja = "data.iledefrance.fr — Lycées partenaires des conventions \"Education prioritaire\"",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26505,7 +26505,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D855978AB3", .name = "data.iledefrance.fr — Élections régionales 2004 - 1er tour : "
       "suffrages exprimés",
     .name_ja = "data.iledefrance.fr — Élections régionales 2004 - 1er tour : suffrages exprimés",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26550,7 +26550,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9523AF0585", .name = "data.iledefrance.fr — Élections municipales 2014 - Les candidats "
       "du 2e tour (communes de moins de 1000 hab.)",
     .name_ja = "data.iledefrance.fr — Élections municipales 2014 - Les candidats du 2e tour (communes de moins de 1000 hab.)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26675,7 +26675,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4447E9CADE", .name = "data.iledefrance.fr — Statistiques régionales et départementales "
       "du commerce extérieur - Export (du 01/10/2012 au 31/12/2013)",
     .name_ja = "data.iledefrance.fr — Statistiques régionales et départementales du commerce extérieur - Export (du 01/10/2012 au 31/12/2013)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26695,7 +26695,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C139A061D0", .name = "data.iledefrance.fr — Apprentissage - effectifs par CFA et par "
       "niveau 2006-2013",
     .name_ja = "data.iledefrance.fr — Apprentissage - effectifs par CFA et par niveau 2006-2013",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26732,7 +26732,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3ED45CFFF1", .name = "data.iledefrance.fr — Apprentissage - effectifs détaillés "
       "2011-2012",
     .name_ja = "data.iledefrance.fr — Apprentissage - effectifs détaillés 2011-2012",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26751,7 +26751,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BD40205491", .name = "data.iledefrance.fr — Olympiade Culturelle : la Caravane de "
       "l'Île-de-France 2024",
     .name_ja = "data.iledefrance.fr — Olympiade Culturelle : la Caravane de l'Île-de-France 2024",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26821,7 +26821,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_77E0FB5575", .name = "data.iledefrance.fr — Bénéficiaires \"Permanence artistique et "
       "culturelle\" 2015",
     .name_ja = "data.iledefrance.fr — Bénéficiaires \"Permanence artistique et culturelle\" 2015",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26883,7 +26883,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_47ED7B86A2", .name = "data.iledefrance.fr — Base permanente des équipements 2016 : "
       "transports tourisme",
     .name_ja = "data.iledefrance.fr — Base permanente des équipements 2016 : transports tourisme",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26905,7 +26905,7 @@ static const hp_source HP3B63_EUODS[] = {
       "gratuité des manuels scolaires pour les formations pré-bac en "
       "2013-2014",
     .name_ja = "data.iledefrance.fr — Dotation initiale de l’aide régionale à la gratuité des manuels scolaires pour les formations pré-bac en 2013-2014",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26927,7 +26927,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CDCF7CA5DB", .name = "data.iledefrance.fr — Plan d'urgence lycées 2019",
     .name_ja = "data.iledefrance.fr — Plan d'urgence lycées 2019",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27121,7 +27121,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CB218B34DB", .name = "data.iledefrance.fr — Soutien aux événements et manifestations "
       "sportives (2010)",
     .name_ja = "data.iledefrance.fr — Soutien aux événements et manifestations sportives (2010)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27185,7 +27185,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_912701D2CB", .name = "data.iledefrance.fr — Lycées – données pédagogiques",
     .name_ja = "data.iledefrance.fr — Lycées – données pédagogiques",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27203,7 +27203,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8EDE44CE76", .name = "data.iledefrance.fr — Carte des licenciés sportifs dans le "
       "Val-de-Marne",
     .name_ja = "data.iledefrance.fr — Carte des licenciés sportifs dans le Val-de-Marne",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27266,7 +27266,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_88011B5F56", .name = "data.iledefrance.fr — Carte des pharmacies de Seine-Saint-Denis",
     .name_ja = "data.iledefrance.fr — Carte des pharmacies de Seine-Saint-Denis",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27412,7 +27412,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FFB5CAA62D", .name = "data.iledefrance.fr — Carte des syndicats d'initiative et "
       "offices de tourisme",
     .name_ja = "data.iledefrance.fr — Carte des syndicats d'initiative et offices de tourisme",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27433,7 +27433,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_61FB237D63", .name = "data.iledefrance.fr — Trophée des étudiants ambassadeurs",
     .name_ja = "data.iledefrance.fr — Trophée des étudiants ambassadeurs",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27498,7 +27498,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du réseau du DIM PAMIR (laboratoires/institutions, réseaux, "
       "acteurs socio-économiques,",
     .name_ja = "data.iledefrance.fr — PAMIR - Soutien à la recherche - Entités du réseau du DIM PAMIR (laboratoires/institutions, réseaux, acteurs socio-économiques,",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27543,7 +27543,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3C383FA7BB", .name = "data.iledefrance.fr — Apprentissage - effectifs détaillés "
       "2008-2009",
     .name_ja = "data.iledefrance.fr — Apprentissage - effectifs détaillés 2008-2009",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27561,7 +27561,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_366A0CD9F7", .name = "data.iledefrance.fr — Fréquentation des musées d'Île-de-France",
     .name_ja = "data.iledefrance.fr — Fréquentation des musées d'Île-de-France",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27582,7 +27582,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FDF75763BE", .name = "data.iledefrance.fr — Étudiants boursiers des formations "
       "sanitaires et sociales (sept. 2011)",
     .name_ja = "data.iledefrance.fr — Étudiants boursiers des formations sanitaires et sociales (sept. 2011)",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27644,7 +27644,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C37659C1BD", .name = "data.iledefrance.fr — Élections régionales 2010 - 1er tour : "
       "suffrages exprimés",
     .name_ja = "data.iledefrance.fr — Élections régionales 2010 - 1er tour : suffrages exprimés",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27706,7 +27706,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9126E31569", .name = "data.iledefrance.fr — Collecte des biodéchets dans les lycées "
       "franciliens",
     .name_ja = "data.iledefrance.fr — Collecte des biodéchets dans les lycées franciliens",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27771,7 +27771,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B464BBBBFB", .name = "data.iledefrance.fr — Élections régionales 2004 - 2e tour : "
       "résultats",
     .name_ja = "data.iledefrance.fr — Élections régionales 2004 - 2e tour : résultats",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27837,7 +27837,7 @@ static const hp_source HP3B63_EUODS[] = {
       "l’introduction de produits biologiques au sein des restaurants "
       "scolaires franciliens",
     .name_ja = "data.iledefrance.fr — Dotation initiale de l’aide régionale à l’introduction de produits biologiques au sein des restaurants scolaires franciliens",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27942,7 +27942,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5BCC9826E2", .name = "data.strasbourg.eu — Zones d'activités économiques existantes",
     .name_ja = "data.strasbourg.eu — Zones d'activités économiques existantes",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27983,7 +27983,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A8D9C9B51A", .name = "data.strasbourg.eu — Atlas de la biodiversité: informations des "
       "entités éco-géographiques par commune",
     .name_ja = "data.strasbourg.eu — Atlas de la biodiversité: informations des entités éco-géographiques par commune",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28025,7 +28025,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7BE24D9709", .name = "data.strasbourg.eu — Atlas de la biodiversité: cartographie de "
       "la flore par maille 5x5km",
     .name_ja = "data.strasbourg.eu — Atlas de la biodiversité: cartographie de la flore par maille 5x5km",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28126,7 +28126,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_816076E5CA", .name = "data.strasbourg.eu — Cartographie des lignes de bus, tram et des "
       "stations de tram",
     .name_ja = "data.strasbourg.eu — Cartographie des lignes de bus, tram et des stations de tram",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28166,7 +28166,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D478C4F4DC", .name = "data.strasbourg.eu — Ateliers d'autoréparation de vélo",
     .name_ja = "data.strasbourg.eu — Ateliers d'autoréparation de vélo",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28226,7 +28226,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_70F0E97D10", .name = "data.strasbourg.eu — Cartes de bruit - documentation",
     .name_ja = "data.strasbourg.eu — Cartes de bruit - documentation",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28247,7 +28247,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9D15AC6959", .name = "data.strasbourg.eu — Opération Programmée d' Amélioration de l' "
       "Habitat de Renouvellement Urbain (OPAH RU)",
     .name_ja = "data.strasbourg.eu — Opération Programmée d' Amélioration de l' Habitat de Renouvellement Urbain (OPAH RU)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28288,7 +28288,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_20E9730309", .name = "data.strasbourg.eu — Signalisation surfacique",
     .name_ja = "data.strasbourg.eu — Signalisation surfacique",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28345,7 +28345,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CD48C2060C", .name = "data.strasbourg.eu — Budget participatif",
     .name_ja = "data.strasbourg.eu — Budget participatif",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28384,7 +28384,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_EA54D22B0F", .name = "data.strasbourg.eu — Les équipements sportifs",
     .name_ja = "data.strasbourg.eu — Les équipements sportifs",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28421,7 +28421,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BADE6044D6", .name = "data.strasbourg.eu — Resultats du second tour des élections "
       "municipales 2020 - version détaillée",
     .name_ja = "data.strasbourg.eu — Resultats du second tour des élections municipales 2020 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28459,7 +28459,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_7D7407E161", .name = "data.strasbourg.eu — Stationnement vélo",
     .name_ja = "data.strasbourg.eu — Stationnement vélo",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28498,7 +28498,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3C1418C9CB", .name = "data.strasbourg.eu — Signalisation horizontale",
     .name_ja = "data.strasbourg.eu — Signalisation horizontale",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28578,7 +28578,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CA82DDAFF6", .name = "data.strasbourg.eu — Signalisation ponctuelle",
     .name_ja = "data.strasbourg.eu — Signalisation ponctuelle",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28615,7 +28615,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_7032AE20FA", .name = "data.strasbourg.eu — Résidences étudiantes 2026",
     .name_ja = "data.strasbourg.eu — Résidences étudiantes 2026",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28674,7 +28674,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2F998D5F8C", .name = "data.strasbourg.eu — COVID-19 : Lieux ouverts pendant le "
       "confinement en Alsace (OSM - ça reste ouvert)",
     .name_ja = "data.strasbourg.eu — COVID-19 : Lieux ouverts pendant le confinement en Alsace (OSM - ça reste ouvert)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28738,7 +28738,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_352ACFC791", .name = "data.strasbourg.eu — Part des véhicules à faibles émissions dans "
       "le renouvellement d'un parc",
     .name_ja = "data.strasbourg.eu — Part des véhicules à faibles émissions dans le renouvellement d'un parc",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28760,7 +28760,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_2AAE19FFC0", .name = "data.strasbourg.eu — Résidences étudiantes",
     .name_ja = "data.strasbourg.eu — Résidences étudiantes",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28820,7 +28820,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4D08357376", .name = "data.strasbourg.eu — COVID-19 : Commerces ouverts, autorisés à "
       "maintenir une activité en Alsace (CCI/CA)",
     .name_ja = "data.strasbourg.eu — COVID-19 : Commerces ouverts, autorisés à maintenir une activité en Alsace (CCI/CA)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28862,7 +28862,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CDE9707371", .name = "data.strasbourg.eu — Plan des cantons avec bureaux de vote 2015",
     .name_ja = "data.strasbourg.eu — Plan des cantons avec bureaux de vote 2015",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28924,7 +28924,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CF9A0D471C", .name = "data.strasbourg.eu — Lieux - Equipements sportifs",
     .name_ja = "data.strasbourg.eu — Lieux - Equipements sportifs",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28983,7 +28983,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EDE7EE5905", .name = "data.strasbourg.eu — Cartographie des lieux d'autoréparation de "
       "vélo",
     .name_ja = "data.strasbourg.eu — Cartographie des lieux d'autoréparation de vélo",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29004,7 +29004,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4E97ED5C45", .name = "data.strasbourg.eu — Participation au second tour des élections "
       "régionales 2021",
     .name_ja = "data.strasbourg.eu — Participation au second tour des élections régionales 2021",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29026,7 +29026,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FBDA1A2916", .name = "data.strasbourg.eu — Résultats du premier tour de l'élection "
       "présidentielle 2017 - version détaillée",
     .name_ja = "data.strasbourg.eu — Résultats du premier tour de l'élection présidentielle 2017 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29046,7 +29046,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AE3DB409BF", .name = "data.strasbourg.eu — Participation au premier tour de l'élection "
       "présidentielle 2022",
     .name_ja = "data.strasbourg.eu — Participation au premier tour de l'élection présidentielle 2022",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29107,7 +29107,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_ACA910C0C2", .name = "data.strasbourg.eu — Droit de préemption commercial - parcelles",
     .name_ja = "data.strasbourg.eu — Droit de préemption commercial - parcelles",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29149,7 +29149,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B1E44F916A", .name = "data.strasbourg.eu — Participation au second tour de l'élection "
       "présidentielle 2022",
     .name_ja = "data.strasbourg.eu — Participation au second tour de l'élection présidentielle 2022",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29171,7 +29171,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_C1F766A124", .name = "data.strasbourg.eu — Liste des bureaux de vote 2020",
     .name_ja = "data.strasbourg.eu — Liste des bureaux de vote 2020",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29215,7 +29215,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1D0E7BD820", .name = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit "
       "industriel (nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit industriel (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29273,7 +29273,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0A4001BD0B", .name = "data.strasbourg.eu — Bruit industriel 2017 - Dépassement des "
       "seuils (nuit)",
     .name_ja = "data.strasbourg.eu — Bruit industriel 2017 - Dépassement des seuils (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29291,7 +29291,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D214C895C5", .name = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit "
       "industriel (nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit industriel (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29309,7 +29309,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A519B57554", .name = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit aérien "
       "(nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit aérien (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29350,7 +29350,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1ADF1F7949", .name = "data.strasbourg.eu — PLU - Stationnement, périmètre des 800m "
       "(ressource carto)",
     .name_ja = "data.strasbourg.eu — PLU - Stationnement, périmètre des 800m (ressource carto)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29430,7 +29430,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6C9DE64BEF", .name = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit "
       "routier (jour, soir, nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit routier (jour, soir, nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29449,7 +29449,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_CE0CE3F782", .name = "data.strasbourg.eu — Aménagements cyclables programmés",
     .name_ja = "data.strasbourg.eu — Aménagements cyclables programmés",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29491,7 +29491,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_105632C156", .name = "data.strasbourg.eu — Anomalies sur l'espace public pour "
       "l'accessibilité aux Personnes à Mobilité Réduite (PMR)",
     .name_ja = "data.strasbourg.eu — Anomalies sur l'espace public pour l'accessibilité aux Personnes à Mobilité Réduite (PMR)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29531,7 +29531,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_68906D952C", .name = "data.strasbourg.eu — Lieux culturels de la Ville et de "
       "l'Eurométropole de Strasbourg",
     .name_ja = "data.strasbourg.eu — Lieux culturels de la Ville et de l'Eurométropole de Strasbourg",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29551,7 +29551,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_1FA9C3E336", .name = "data.strasbourg.eu — Stations de tram",
     .name_ja = "data.strasbourg.eu — Stations de tram",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29610,7 +29610,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_42A3226FA1", .name = "data.strasbourg.eu — Participation aux élections européennes "
       "2024",
     .name_ja = "data.strasbourg.eu — Participation aux élections européennes 2024",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29713,7 +29713,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C708B82DC7", .name = "data.strasbourg.eu — Bruit aérien 2022 - Dépassement des seuils "
       "(nuit)",
     .name_ja = "data.strasbourg.eu — Bruit aérien 2022 - Dépassement des seuils (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29733,7 +29733,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_22F3973993", .name = "data.strasbourg.eu — Cartographie du patrimoine sportif",
     .name_ja = "data.strasbourg.eu — Cartographie du patrimoine sportif",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29754,7 +29754,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_70D3FC3DE0", .name = "data.strasbourg.eu — Résultats du second tour des élections "
       "régionales 2021 - version détaillée",
     .name_ja = "data.strasbourg.eu — Résultats du second tour des élections régionales 2021 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29773,7 +29773,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_87C3D9BFC0", .name = "data.strasbourg.eu — Liste des bureaux de vote municipales 2026",
     .name_ja = "data.strasbourg.eu — Liste des bureaux de vote municipales 2026",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29816,7 +29816,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DABB0905B6", .name = "data.explore.star.fr — Rames de métro utilisées sur le réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Rames de métro utilisées sur le réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29837,7 +29837,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ABAC377AC1", .name = "data.explore.star.fr — Equipements des stations de métro et des "
       "parc relais du réseau STAR",
     .name_ja = "data.explore.star.fr — Equipements des stations de métro et des parc relais du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29879,7 +29879,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FC370FCE3F", .name = "data.explore.star.fr — Dessertes des parcours de bus du réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Dessertes des parcours de bus du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29900,7 +29900,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8E3B877549", .name = "data.explore.star.fr — Vélo en libre-service du STAR au standard "
       "GBFS",
     .name_ja = "data.explore.star.fr — Vélo en libre-service du STAR au standard GBFS",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29940,7 +29940,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_67CA2C6E93", .name = "data.explore.star.fr — Parcours des lignes de métro du réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Parcours des lignes de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29981,7 +29981,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A82444D789", .name = "data.explore.star.fr — Lignes de bus du réseau STAR",
     .name_ja = "data.explore.star.fr — Lignes de bus du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30022,7 +30022,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_7616EE82BC", .name = "data.explore.star.fr — Lignes de métro du réseau STAR",
     .name_ja = "data.explore.star.fr — Lignes de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30084,7 +30084,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FB0EE55355", .name = "data.explore.star.fr — Estimation du niveau de fréquentation "
       "maximale par ligne de bus STAR pour la semaine en cours",
     .name_ja = "data.explore.star.fr — Estimation du niveau de fréquentation maximale par ligne de bus STAR pour la semaine en cours",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30124,7 +30124,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5E8F702AE5", .name = "data.explore.star.fr — Etat des lignes de métro du réseau STAR "
       "en temps réel",
     .name_ja = "data.explore.star.fr — Etat des lignes de métro du réseau STAR en temps réel",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30145,7 +30145,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9B991EF0AC", .name = "data.explore.star.fr — Prochains passages applicables des lignes "
       "de métro du réseau STAR",
     .name_ja = "data.explore.star.fr — Prochains passages applicables des lignes de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30188,7 +30188,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AD6E0C6615", .name = "data.explore.star.fr — Etat des stations de métro du réseau STAR "
       "en temps réel",
     .name_ja = "data.explore.star.fr — Etat des stations de métro du réseau STAR en temps réel",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30208,7 +30208,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_9B1DD41147", .name = "data.explore.star.fr — Communes de Rennes Métropole",
     .name_ja = "data.explore.star.fr — Communes de Rennes Métropole",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30251,7 +30251,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CEA0E13113", .name = "data.explore.star.fr — Pictogrammes des lignes de bus du réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Pictogrammes des lignes de bus du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30272,7 +30272,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3F007AA8E9", .name = "data.explore.star.fr — Dessertes des parcours de métro du réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Dessertes des parcours de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30293,7 +30293,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DB1C243883", .name = "data.explore.star.fr — Pictogrammes des lignes de métro du "
       "réseau STAR",
     .name_ja = "data.explore.star.fr — Pictogrammes des lignes de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30313,7 +30313,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_4C3566ABE1", .name = "data.explore.star.fr — Bus utilisés sur le réseau STAR",
     .name_ja = "data.explore.star.fr — Bus utilisés sur le réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30333,7 +30333,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_25702CC73C", .name = "data.explore.star.fr — Parcours des lignes de bus du réseau STAR",
     .name_ja = "data.explore.star.fr — Parcours des lignes de bus du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30351,7 +30351,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_114C4D564A", .name = "data.explore.star.fr — Topologie des stations de métro du réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Topologie des stations de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30393,7 +30393,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_63ADB8145F", .name = "data.explore.star.fr — Topologie des points d'arrêt de bus du "
       "réseau STAR",
     .name_ja = "data.explore.star.fr — Topologie des points d'arrêt de bus du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30414,7 +30414,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8E93C61161", .name = "data.explore.star.fr — Topologie des points d'arrêt de métro du "
       "réseau STAR",
     .name_ja = "data.explore.star.fr — Topologie des points d'arrêt de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30457,7 +30457,7 @@ static const hp_source HP3B63_EUODS[] = {
       "temps réel aux points d'arrêts sur les lignes de métro du réseau "
       "STAR",
     .name_ja = "data.explore.star.fr — Deux prochains passages des rames en temps réel aux points d'arrêts sur les lignes de métro du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30501,7 +30501,7 @@ static const hp_source HP3B63_EUODS[] = {
       "lignes de bus et de métro du réseau STAR dans les formats GTFS "
       "et NETEX ainsi que les URLs",
     .name_ja = "data.explore.star.fr — Versions des horaires théoriques des lignes de bus et de métro du réseau STAR dans les formats GTFS et NETEX ainsi que les URLs",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30524,7 +30524,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_24969EE207", .name = "data.explore.star.fr — Versions des horaires théoriques de la "
       "ligne régulière de covoiturage star't au format GTFS",
     .name_ja = "data.explore.star.fr — Versions des horaires théoriques de la ligne régulière de covoiturage star't au format GTFS",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30588,7 +30588,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_57CD9BD284", .name = "data.explore.star.fr — Etat des équipements des stations de "
       "métro et des parcs relais du réseau STAR en temps réel",
     .name_ja = "data.explore.star.fr — Etat des équipements des stations de métro et des parcs relais du réseau STAR en temps réel",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30610,7 +30610,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_78290D8D9E", .name = "data.explore.star.fr — Position des bus en circulation sur le "
       "réseau STAR en temps réel",
     .name_ja = "data.explore.star.fr — Position des bus en circulation sur le réseau STAR en temps réel",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30631,7 +30631,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_08089AF141", .name = "data.explore.star.fr — Alertes trafic en temps réel sur les "
       "lignes du réseau STAR",
     .name_ja = "data.explore.star.fr — Alertes trafic en temps réel sur les lignes du réseau STAR",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30652,7 +30652,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AC38C23459", .name = "data.explore.star.fr — Prochains passages des lignes de bus du "
       "réseau STAR en temps réel",
     .name_ja = "data.explore.star.fr — Prochains passages des lignes de bus du réseau STAR en temps réel",
-    .category = "open-data", .portal = "https://data.explore.star.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.explore.star.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30741,7 +30741,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3BCC3B1B02", .name = "data.loire-atlantique.fr — Enquête touristique sur la clientèle "
       "française (2011) en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Enquête touristique sur la clientèle française (2011) en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30806,7 +30806,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2AD3F183A6", .name = "data.loire-atlantique.fr — Aide sociale à l’hébergement pour les "
       "personnes en situation de handicap en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Aide sociale à l’hébergement pour les personnes en situation de handicap en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30830,7 +30830,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Handicap et Allocation Compensatrice en Loire-Atlantique par "
       "EPCI",
     .name_ja = "data.loire-atlantique.fr — Prestation de Compensation du Handicap et Allocation Compensatrice en Loire-Atlantique par EPCI",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30922,7 +30922,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E4B5970794", .name = "data.loire-atlantique.fr — Aide ménagère pour les personnes "
       "handicapées en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Aide ménagère pour les personnes handicapées en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30945,7 +30945,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_79737FAE89", .name = "data.loire-atlantique.fr — Interventions pour accident sur la "
       "voie publique en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Interventions pour accident sur la voie publique en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_safety", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30965,7 +30965,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_74330AA3AD", .name = "data.loire-atlantique.fr — Fonds de solidarité pour le logement "
       "(FSL) : aide à l'énergie en Loire-Atlantique par commune",
     .name_ja = "data.loire-atlantique.fr — Fonds de solidarité pour le logement (FSL) : aide à l'énergie en Loire-Atlantique par commune",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31122,7 +31122,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_DBD5DC5BF8", .name = "data.loire-atlantique.fr — Propositions du budget participatif "
       "2023 du Département de Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Propositions du budget participatif 2023 du Département de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31165,7 +31165,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D9AC6A0730", .name = "data.loire-atlantique.fr — Bibliothèques partenaires de la "
       "Bibliothèque Départementale de Loire Atlantique (BDLA)",
     .name_ja = "data.loire-atlantique.fr — Bibliothèques partenaires de la Bibliothèque Départementale de Loire Atlantique (BDLA)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31188,7 +31188,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0718D8727A", .name = "data.loire-atlantique.fr — Établissements pour les personnes "
       "handicapées en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Établissements pour les personnes handicapées en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31208,7 +31208,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5365FBA57F", .name = "data.loire-atlantique.fr — Compte administratif du budget annexe "
       "du Département de Loire-Atlantique : Grand Patrimoine",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Grand Patrimoine",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31228,7 +31228,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8B8CCD4187", .name = "data.loire-atlantique.fr — Part des véhicules propres dans le "
       "renouvellement du parc du Département de Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Part des véhicules propres dans le renouvellement du parc du Département de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31273,7 +31273,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5FCF411031", .name = "data.loire-atlantique.fr — Châteaux et monuments / Musées et "
       "écomusées / Grandes entreprises et artisanat en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Châteaux et monuments / Musées et écomusées / Grandes entreprises et artisanat en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31456,7 +31456,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Département de Loire-Atlantique : Institut départemental "
       "d'analyse et de conseil (IDAC)",
     .name_ja = "data.loire-atlantique.fr — Budget primitif du budget annexe du Département de Loire-Atlantique : Institut départemental d'analyse et de conseil (IDAC)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31523,7 +31523,7 @@ static const hp_source HP3B63_EUODS[] = {
       "personnes en situation de handicap en Loire-Atlantique par "
       "commune",
     .name_ja = "data.loire-atlantique.fr — Aide sociale à l’hébergement pour les personnes en situation de handicap en Loire-Atlantique par commune",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31546,7 +31546,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_2E6EBD9157", .name = "data.loire-atlantique.fr — Horaires des bacs de Loire en "
       "Loire-Atlantique (GTFS)",
     .name_ja = "data.loire-atlantique.fr — Horaires des bacs de Loire en Loire-Atlantique (GTFS)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31594,7 +31594,7 @@ static const hp_source HP3B63_EUODS[] = {
       "du Département de Loire-Atlantique : Centre Départemental "
       "Enfance Familles (CDEF)",
     .name_ja = "data.loire-atlantique.fr — Compte administratif du budget annexe du Département de Loire-Atlantique : Centre Départemental Enfance Familles (CDEF)",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31641,7 +31641,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A6B1F03D50", .name = "data.loire-atlantique.fr — Sites Espaces naturels sensibles "
       "(ENS) de Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Sites Espaces naturels sensibles (ENS) de Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31661,7 +31661,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EA3611ADF1", .name = "data.loire-atlantique.fr — Aide ménagère pour les personnes "
       "handicapées en Loire-Atlantique par commune",
     .name_ja = "data.loire-atlantique.fr — Aide ménagère pour les personnes handicapées en Loire-Atlantique par commune",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31684,7 +31684,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0A3E655BFB", .name = "data.loire-atlantique.fr — Contrats aidés en Loire-Atlantique "
       "par commune",
     .name_ja = "data.loire-atlantique.fr — Contrats aidés en Loire-Atlantique par commune",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31909,7 +31909,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EF3E23F475", .name = "data.loire-atlantique.fr — Ecoles de musique intercommunales en "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Ecoles de musique intercommunales en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32113,7 +32113,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C041FCAED5", .name = "data.loire-atlantique.fr — Mesures d'Accompagnement en Economie "
       "Sociale et familiale (MAESF) en Loire-Atlantique par commune",
     .name_ja = "data.loire-atlantique.fr — Mesures d'Accompagnement en Economie Sociale et familiale (MAESF) en Loire-Atlantique par commune",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32207,7 +32207,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_295C48DB5C", .name = "data.loire-atlantique.fr — Délibérations prises en 2019 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Délibérations prises en 2019 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32228,7 +32228,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6AE7F8F72F", .name = "data.loire-atlantique.fr — Communes de Loire-Atlantique : "
       "dénominations, localisation, intercommunalité",
     .name_ja = "data.loire-atlantique.fr — Communes de Loire-Atlantique : dénominations, localisation, intercommunalité",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32274,7 +32274,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_30DB3B3E59", .name = "data.loire-atlantique.fr — Clubs de tennis de table en "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Clubs de tennis de table en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32296,7 +32296,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1D8A5BAFD7", .name = "data.loire-atlantique.fr — Ecoles de musique associatives en "
       "Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Ecoles de musique associatives en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32362,7 +32362,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BF9A4989B0", .name = "data.loire-atlantique.fr — Contrat de soutien à l'autonomie des "
       "jeunes en Loire-Atlantique par EPCI",
     .name_ja = "data.loire-atlantique.fr — Contrat de soutien à l'autonomie des jeunes en Loire-Atlantique par EPCI",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32406,7 +32406,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B321FCC574", .name = "data.loire-atlantique.fr — Contributions du projet participatif "
       "- Inventons la route de demain",
     .name_ja = "data.loire-atlantique.fr — Contributions du projet participatif - Inventons la route de demain",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32610,7 +32610,7 @@ static const hp_source HP3B63_EUODS[] = {
       "Département de Loire-Atlantique : Locaux commerciaux de 2009 à "
       "2018",
     .name_ja = "data.loire-atlantique.fr — Budget primitif du budget annexe du Département de Loire-Atlantique : Locaux commerciaux de 2009 à 2018",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32630,7 +32630,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_326C68A204", .name = "data.loire-atlantique.fr — Délibérations prises en 2022 par la "
       "COMPA",
     .name_ja = "data.loire-atlantique.fr — Délibérations prises en 2022 par la COMPA",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32744,7 +32744,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_DBA2578CAE", .name = "data.loire-atlantique.fr — Contrats aidés en Loire-Atlantique",
     .name_ja = "data.loire-atlantique.fr — Contrats aidés en Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.loire-atlantique.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://data.loire-atlantique.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32788,7 +32788,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C155AF4A31", .name = "opendata.aude.fr — Données essentielles des conventions de "
       "subvention de plus de 23 000 euros, du Département de l’Aude",
     .name_ja = "opendata.aude.fr — Données essentielles des conventions de subvention de plus de 23 000 euros, du Département de l’Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32850,7 +32850,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_BDA908C670", .name = "opendata.aude.fr — Centres de Santé Sexuelle de l'Aude",
     .name_ja = "opendata.aude.fr — Centres de Santé Sexuelle de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32871,7 +32871,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_150E83C8A5", .name = "opendata.aude.fr — Comptages routiers sur section de voirie "
       "départementale de l'Aude",
     .name_ja = "opendata.aude.fr — Comptages routiers sur section de voirie départementale de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32889,7 +32889,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D20F05FF52", .name = "opendata.aude.fr — Établissements pour les personnes handicapées "
       "de l'Aude",
     .name_ja = "opendata.aude.fr — Établissements pour les personnes handicapées de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32910,7 +32910,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_01F5F0658E", .name = "opendata.aude.fr — Inventaire des sites dans le cadre des "
       "Espaces Naturels Sensibles de l'Aude",
     .name_ja = "opendata.aude.fr — Inventaire des sites dans le cadre des Espaces Naturels Sensibles de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32932,7 +32932,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9D56FF948A", .name = "opendata.aude.fr — Comptages routiers ponctuels sur la voirie "
       "départementale de l'Aude",
     .name_ja = "opendata.aude.fr — Comptages routiers ponctuels sur la voirie départementale de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32950,7 +32950,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_8C5821EBB3", .name = "opendata.aude.fr — Secteurs des collèges publics de l'Aude",
     .name_ja = "opendata.aude.fr — Secteurs des collèges publics de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32971,7 +32971,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7660B851B0", .name = "opendata.aude.fr — Points de repères des routes départementales "
       "de l'Aude",
     .name_ja = "opendata.aude.fr — Points de repères des routes départementales de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33071,7 +33071,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EB7C53174D", .name = "opendata.aude.fr — Propriétés parcellaires du Département de "
       "l'Aude dans le cadre de la politique ENS",
     .name_ja = "opendata.aude.fr — Propriétés parcellaires du Département de l'Aude dans le cadre de la politique ENS",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33093,7 +33093,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3943F5A10E", .name = "opendata.aude.fr — Collèges publics de l'Aude",
     .name_ja = "opendata.aude.fr — Collèges publics de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33113,7 +33113,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_57687784F0", .name = "opendata.aude.fr — Communes de l'Aude",
     .name_ja = "opendata.aude.fr — Communes de l'Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33255,7 +33255,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_66C1BB70BE", .name = "opendata.aude.fr — Routes classées à Grande Circulation (RGC)",
     .name_ja = "opendata.aude.fr — Routes classées à Grande Circulation (RGC)",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33276,7 +33276,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_DEA319F617", .name = "opendata.aude.fr — Gestion de trafic, routes avec barrières",
     .name_ja = "opendata.aude.fr — Gestion de trafic, routes avec barrières",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33298,7 +33298,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_CC99FD9ABD", .name = "opendata.aude.fr — Zones de préemption dans le cadre des Espaces "
       "Naturels Sensibles de l’Aude",
     .name_ja = "opendata.aude.fr — Zones de préemption dans le cadre des Espaces Naturels Sensibles de l’Aude",
-    .category = "open-data", .portal = "https://opendata.aude.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://opendata.aude.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33480,7 +33480,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_160DFB5790", .name = "data.smartidf.services — Club des partenaires - Annuaire",
     .name_ja = "data.smartidf.services — Club des partenaires - Annuaire",
-    .category = "open-data", .portal = "https://data.smartidf.services/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.smartidf.services/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33578,7 +33578,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_2400DA5F21", .name = "data.smartidf.services — Equipement sportif Bougeott",
     .name_ja = "data.smartidf.services — Equipement sportif Bougeott",
-    .category = "open-data", .portal = "https://data.smartidf.services/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.smartidf.services/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33704,7 +33704,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D29E65746B", .name = "data.smartidf.services — Renseigner un nouvel abri climatique",
     .name_ja = "data.smartidf.services — Renseigner un nouvel abri climatique",
-    .category = "open-data", .portal = "https://data.smartidf.services/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.smartidf.services/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33782,7 +33782,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_59AAE1AA93", .name = "public.opendatasoft.com — Surveillance épidémiologique du réseau "
       "Sentinelles - Annuel",
     .name_ja = "public.opendatasoft.com — Surveillance épidémiologique du réseau Sentinelles - Annuel",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33822,7 +33822,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_558DF6FF03", .name = "public.opendatasoft.com — Nomenclature des actes budgétaires - "
       "Chapitres Nature - Millésimé - France",
     .name_ja = "public.opendatasoft.com — Nomenclature des actes budgétaires - Chapitres Nature - Millésimé - France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33842,7 +33842,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_67658C747A", .name = "public.opendatasoft.com — Bicycle Parking - Australia - OSM data",
     .name_ja = "public.opendatasoft.com — Bicycle Parking - Australia - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33881,7 +33881,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_24DB56DF0A", .name = "public.opendatasoft.com — Equipement sport, loisir par communes "
       "2014",
     .name_ja = "public.opendatasoft.com — Equipement sport, loisir par communes 2014",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33900,7 +33900,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_98DD65FF95", .name = "public.opendatasoft.com — Nomenclature des actes budgétaires - "
       "Comptes Nature - Millésimé - France",
     .name_ja = "public.opendatasoft.com — Nomenclature des actes budgétaires - Comptes Nature - Millésimé - France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_budget", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33941,7 +33941,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8D07299318", .name = "public.opendatasoft.com — Élections régionales - Résultats par "
       "bureau de vote - Millésimé - France",
     .name_ja = "public.opendatasoft.com — Élections régionales - Résultats par bureau de vote - Millésimé - France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33964,7 +33964,7 @@ static const hp_source HP3B63_EUODS[] = {
       "ayant un emploi par sexe, lieu de travail et moyen de transport "
       "- 2016",
     .name_ja = "public.opendatasoft.com — Population active de 15 ans ou plus ayant un emploi par sexe, lieu de travail et moyen de transport - 2016",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34004,7 +34004,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6D38E4BFBE", .name = "public.opendatasoft.com — Démographie des entreprises France "
       "2012",
     .name_ja = "public.opendatasoft.com — Démographie des entreprises France 2012",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34023,7 +34023,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_935A1F685A", .name = "public.opendatasoft.com — Résultats - définitifs - Elections "
       "européennes 2019 - par bureau de vote",
     .name_ja = "public.opendatasoft.com — Résultats - définitifs - Elections européennes 2019 - par bureau de vote",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34158,7 +34158,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C21A77FCBB", .name = "public.opendatasoft.com — SINOE® - Collecte Déchets ménagers et "
       "Assimilés - 2015",
     .name_ja = "public.opendatasoft.com — SINOE® - Collecte Déchets ménagers et Assimilés - 2015",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34180,7 +34180,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D0898E5F1C", .name = "public.opendatasoft.com — Résultats élection présidentielle "
       "France 2017.",
     .name_ja = "public.opendatasoft.com — Résultats élection présidentielle France 2017.",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34221,7 +34221,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_73947D1666", .name = "public.opendatasoft.com — Mobilités professionnelles "
       "(déplacements domicile - lieu de travail) en 2010",
     .name_ja = "public.opendatasoft.com — Mobilités professionnelles (déplacements domicile - lieu de travail) en 2010",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34243,7 +34243,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_8A100D75D6", .name = "public.opendatasoft.com — Surveillance épidémiologique du réseau "
       "Sentinelles - Hebdomadaire",
     .name_ja = "public.opendatasoft.com — Surveillance épidémiologique du réseau Sentinelles - Hebdomadaire",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34262,7 +34262,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A199F88BEF", .name = "public.opendatasoft.com — Demande de valeurs foncières agrégée à "
       "la mutation (DVF+)",
     .name_ja = "public.opendatasoft.com — Demande de valeurs foncières agrégée à la mutation (DVF+)",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34285,7 +34285,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_04477CAC62", .name = "public.opendatasoft.com — Indicateurs de suivi de l’épidémie de "
       "COVID-19 en France",
     .name_ja = "public.opendatasoft.com — Indicateurs de suivi de l’épidémie de COVID-19 en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34327,7 +34327,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_960898B4E8", .name = "public.opendatasoft.com — Résultats des élections législatives "
       "2022 - 2nd tour - par bureau de vote",
     .name_ja = "public.opendatasoft.com — Résultats des élections législatives 2022 - 2nd tour - par bureau de vote",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34387,7 +34387,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_53635195A4", .name = "public.opendatasoft.com — Élections municipales - Résultats par "
       "bureau de vote - Millésimé - France",
     .name_ja = "public.opendatasoft.com — Élections municipales - Résultats par bureau de vote - Millésimé - France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34408,7 +34408,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_3DF3C52FF6", .name = "public.opendatasoft.com — Libraries - New Zealand - OSM data",
     .name_ja = "public.opendatasoft.com — Libraries - New Zealand - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34491,7 +34491,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D85FF22B71", .name = "public.opendatasoft.com — Hydrographie : Surfaces d'eau",
     .name_ja = "public.opendatasoft.com — Hydrographie : Surfaces d'eau",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34512,7 +34512,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C7CC4A0BC6", .name = "public.opendatasoft.com — Accidents corporels de la circulation "
       "millésimé",
     .name_ja = "public.opendatasoft.com — Accidents corporels de la circulation millésimé",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_safety", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34684,7 +34684,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E4E12746AA", .name = "public.opendatasoft.com — Electric Vehicle Charging Stations - "
       "New Zealand - OSM data",
     .name_ja = "public.opendatasoft.com — Electric Vehicle Charging Stations - New Zealand - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34803,7 +34803,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C65B6F5F37", .name = "public.opendatasoft.com — Annuaire et localisation des "
       "professionnels de santé",
     .name_ja = "public.opendatasoft.com — Annuaire et localisation des professionnels de santé",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34823,7 +34823,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F8B1B81547", .name = "public.opendatasoft.com — Patrimoine Wallon - Sites",
     .name_ja = "public.opendatasoft.com — Patrimoine Wallon - Sites",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34845,7 +34845,7 @@ static const hp_source HP3B63_EUODS[] = {
       "d'échéances fiscales accordés dans le cadre de l’épidémie de "
       "COVID-19 en France",
     .name_ja = "public.opendatasoft.com — Données relatives aux reports d'échéances fiscales accordés dans le cadre de l’épidémie de COVID-19 en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34868,7 +34868,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_ECEA901DAC", .name = "public.opendatasoft.com — Élections municipales 2020 - France - "
       "Candidatures au 1er tour",
     .name_ja = "public.opendatasoft.com — Élections municipales 2020 - France - Candidatures au 1er tour",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34890,7 +34890,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9C4A1233D2", .name = "public.opendatasoft.com — Electric Vehicle Charging Stations - "
       "Australia - OSM data",
     .name_ja = "public.opendatasoft.com — Electric Vehicle Charging Stations - Australia - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34910,7 +34910,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_8804797825", .name = "public.opendatasoft.com — Parking Areas - New Zealand - OSM data",
     .name_ja = "public.opendatasoft.com — Parking Areas - New Zealand - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34972,7 +34972,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_56E2899FCF", .name = "public.opendatasoft.com — Données relatives à l'activité "
       "partielle dans le cadre de l'épidémie de COVID-19 en France",
     .name_ja = "public.opendatasoft.com — Données relatives à l'activité partielle dans le cadre de l'épidémie de COVID-19 en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34995,7 +34995,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E1F231227B", .name = "public.opendatasoft.com — Electoral Wards/Divisions - "
       "Vintage/Millésimé - United Kingdom",
     .name_ja = "public.opendatasoft.com — Electoral Wards/Divisions - Vintage/Millésimé - United Kingdom",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35016,7 +35016,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_01FBEC3FE0", .name = "public.opendatasoft.com — Mobilités professionnelles en 2014 : "
       "déplacements domicile - lieu de travail",
     .name_ja = "public.opendatasoft.com — Mobilités professionnelles en 2014 : déplacements domicile - lieu de travail",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35113,7 +35113,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_69DE585D58", .name = "public.opendatasoft.com — Données relatives aux tests de "
       "dépistage de COVID-19 réalisés en laboratoire de ville en France",
     .name_ja = "public.opendatasoft.com — Données relatives aux tests de dépistage de COVID-19 réalisés en laboratoire de ville en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35150,7 +35150,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_E8D3DC5F0E", .name = "public.opendatasoft.com — Hydrographie : Points d'eau en France",
     .name_ja = "public.opendatasoft.com — Hydrographie : Points d'eau en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35226,7 +35226,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_715DF12A05", .name = "public.opendatasoft.com — All Vehicles Model",
     .name_ja = "public.opendatasoft.com — All Vehicles Model",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35261,7 +35261,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F2882ED1B9", .name = "public.opendatasoft.com — US Private Schools",
     .name_ja = "public.opendatasoft.com — US Private Schools",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35279,7 +35279,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_39873B17B3", .name = "public.opendatasoft.com — Cinemas - Australia - OSM data",
     .name_ja = "public.opendatasoft.com — Cinemas - Australia - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35321,7 +35321,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_0BE84178B1", .name = "public.opendatasoft.com — County Subdivisions - "
       "Vintage/Millésimé - United States of America",
     .name_ja = "public.opendatasoft.com — County Subdivisions - Vintage/Millésimé - United States of America",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35384,7 +35384,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_50CB6AB48C", .name = "public.opendatasoft.com — Bureaux de vote - France 2017",
     .name_ja = "public.opendatasoft.com — Bureaux de vote - France 2017",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35401,7 +35401,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_E3459DBED4", .name = "public.opendatasoft.com — Parkings à vélo - France - données OSM",
     .name_ja = "public.opendatasoft.com — Parkings à vélo - France - données OSM",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35481,7 +35481,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_DBDCB9F7BF", .name = "data.strasbourg.eu — Sites des bureaux de vote",
     .name_ja = "data.strasbourg.eu — Sites des bureaux de vote",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35521,7 +35521,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_922840538B", .name = "data.strasbourg.eu — Liste des bureaux de vote législatives 2022",
     .name_ja = "data.strasbourg.eu — Liste des bureaux de vote législatives 2022",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35565,7 +35565,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C53CFE41FA", .name = "data.strasbourg.eu — Résultats du second tour des élections "
       "légistatives 2017 dans la circonscription 1",
     .name_ja = "data.strasbourg.eu — Résultats du second tour des élections légistatives 2017 dans la circonscription 1",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35588,7 +35588,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_21A08608B5", .name = "data.strasbourg.eu — Participation au premier tour des élections "
       "régionales 2021",
     .name_ja = "data.strasbourg.eu — Participation au premier tour des élections régionales 2021",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35628,7 +35628,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_6558CACFE8", .name = "data.strasbourg.eu — Historique de participations aux élections",
     .name_ja = "data.strasbourg.eu — Historique de participations aux élections",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35647,7 +35647,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_830F8F0F3F", .name = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit "
       "routier (nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit routier (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35707,7 +35707,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B7D2817E6E", .name = "data.strasbourg.eu — Participation au second tour des élections "
       "législatives 2022",
     .name_ja = "data.strasbourg.eu — Participation au second tour des élections législatives 2022",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35747,7 +35747,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FE95CDA874", .name = "data.strasbourg.eu — Participation au premier tour des élections "
       "législatives 2024",
     .name_ja = "data.strasbourg.eu — Participation au premier tour des élections législatives 2024",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35770,7 +35770,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_128ED60B74", .name = "data.strasbourg.eu — Résultats du second tour des élections "
       "législatives 2024 - version détaillée",
     .name_ja = "data.strasbourg.eu — Résultats du second tour des élections législatives 2024 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35793,7 +35793,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_32C18CD9F7", .name = "data.strasbourg.eu — Participation au second tour des élections "
       "départementales 2021",
     .name_ja = "data.strasbourg.eu — Participation au second tour des élections départementales 2021",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35896,7 +35896,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_2CCC140C12", .name = "data.strasbourg.eu — Signalisation longitudinale",
     .name_ja = "data.strasbourg.eu — Signalisation longitudinale",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35913,7 +35913,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_35C7019593", .name = "data.strasbourg.eu — Lieux - Déchèteries",
     .name_ja = "data.strasbourg.eu — Lieux - Déchèteries",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35933,7 +35933,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_C29B9092AB", .name = "data.strasbourg.eu — Bruit 2017 - Infrastructures de transports "
       "terrestres",
     .name_ja = "data.strasbourg.eu — Bruit 2017 - Infrastructures de transports terrestres",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35951,7 +35951,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_4D8A36C033", .name = "data.strasbourg.eu — Résultats du premier tour des élections "
       "municipales 2026 - version détaillée",
     .name_ja = "data.strasbourg.eu — Résultats du premier tour des élections municipales 2026 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35971,7 +35971,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_1619FA02DD", .name = "data.strasbourg.eu — Participation au premier tour des élections "
       "législatives 2022",
     .name_ja = "data.strasbourg.eu — Participation au premier tour des élections législatives 2022",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36034,7 +36034,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9D28FEB3E5", .name = "data.strasbourg.eu — Résultats du second tour des élections "
       "départementales 2021 - version détaillée",
     .name_ja = "data.strasbourg.eu — Résultats du second tour des élections départementales 2021 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36075,7 +36075,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_BE029440B5", .name = "data.strasbourg.eu — Agriculture - Registre parcellaire "
       "graphique 2015",
     .name_ja = "data.strasbourg.eu — Agriculture - Registre parcellaire graphique 2015",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36157,7 +36157,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_F7788B4513", .name = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit "
       "ferroviaire (jour, soir, nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit ferroviaire (jour, soir, nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36178,7 +36178,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_573F47C346", .name = "data.strasbourg.eu — Bruit routier 2022 - Dépassement des seuils "
       "(nuit)",
     .name_ja = "data.strasbourg.eu — Bruit routier 2022 - Dépassement des seuils (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36221,7 +36221,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_86B3143C6C", .name = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit "
       "industriel (jour, soir, nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit industriel (jour, soir, nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36239,7 +36239,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A1A0F97CE1", .name = "data.strasbourg.eu — Bruit routier 2017 - future charge sonore "
       "(nuit)",
     .name_ja = "data.strasbourg.eu — Bruit routier 2017 - future charge sonore (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36277,7 +36277,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_7E14A68370", .name = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit aérien "
       "(jour, soir, nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2022 - Zones exposées au bruit aérien (jour, soir, nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36535,7 +36535,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_BE0FCAE622", .name = "data.strasbourg.eu — Aménagements cyclables au format BNAC",
     .name_ja = "data.strasbourg.eu — Aménagements cyclables au format BNAC",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36571,7 +36571,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5630C40562", .name = "data.strasbourg.eu — Les partenaires du Compte Mobilité",
     .name_ja = "data.strasbourg.eu — Les partenaires du Compte Mobilité",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36611,7 +36611,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_B91030A124", .name = "data.strasbourg.eu — Boucles sportives : Vitaboucle",
     .name_ja = "data.strasbourg.eu — Boucles sportives : Vitaboucle",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36632,7 +36632,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_6FC86EDEF5", .name = "data.strasbourg.eu — Lieux - Parkings sur le territoire de "
       "l'Eurométropole",
     .name_ja = "data.strasbourg.eu — Lieux - Parkings sur le territoire de l'Eurométropole",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36693,7 +36693,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D8E3B04BF6", .name = "data.strasbourg.eu — PPRi Eurométropole de Strasbourg – "
       "Inondation par remontée de nappe (zonage)",
     .name_ja = "data.strasbourg.eu — PPRi Eurométropole de Strasbourg – Inondation par remontée de nappe (zonage)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36730,7 +36730,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_89F836C215", .name = "data.strasbourg.eu — Zone à Faibles Emissions-mobilité",
     .name_ja = "data.strasbourg.eu — Zone à Faibles Emissions-mobilité",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36750,7 +36750,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_BD2C129979", .name = "data.strasbourg.eu — SIRAC - Tronçons trafic",
     .name_ja = "data.strasbourg.eu — SIRAC - Tronçons trafic",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36851,7 +36851,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F26F27552C", .name = "data.strasbourg.eu — Secteurs scolaires des écoles élémentaires",
     .name_ja = "data.strasbourg.eu — Secteurs scolaires des écoles élémentaires",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_education", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36872,7 +36872,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_EDF05EAEE4", .name = "data.strasbourg.eu — Bruit ferroviaire 2017 - Dépassement des "
       "seuils (nuit)",
     .name_ja = "data.strasbourg.eu — Bruit ferroviaire 2017 - Dépassement des seuils (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36890,7 +36890,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_347A44987B", .name = "data.strasbourg.eu — Bruit aérien 2017 - Dépassement des seuils "
       "(jour, soir, nuit)",
     .name_ja = "data.strasbourg.eu — Bruit aérien 2017 - Dépassement des seuils (jour, soir, nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36968,7 +36968,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_4C0413E17D", .name = "data.strasbourg.eu — Bornes de déchets alimentaires",
     .name_ja = "data.strasbourg.eu — Bornes de déchets alimentaires",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37025,7 +37025,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_BFE83EB81F", .name = "data.strasbourg.eu — Lignes de tram",
     .name_ja = "data.strasbourg.eu — Lignes de tram",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37045,7 +37045,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_85CF9945F2", .name = "data.strasbourg.eu — PPRi Eurométropole de Strasbourg – Cotes "
       "piézométriques",
     .name_ja = "data.strasbourg.eu — PPRi Eurométropole de Strasbourg – Cotes piézométriques",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37122,7 +37122,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_01E2329D32", .name = "data.strasbourg.eu — PPRi de la Zorn et du Landgraben – Carte du "
       "zonage réglementaire",
     .name_ja = "data.strasbourg.eu — PPRi de la Zorn et du Landgraben – Carte du zonage réglementaire",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37142,7 +37142,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_741CA6D233", .name = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit "
       "ferroviaire (nuit)",
     .name_ja = "data.strasbourg.eu — Bruit 2017 - Zones exposées au bruit ferroviaire (nuit)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37179,7 +37179,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_17A86DC69E", .name = "data.strasbourg.eu — Patrimoine arboré: points verts",
     .name_ja = "data.strasbourg.eu — Patrimoine arboré: points verts",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37220,7 +37220,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_959833DED1", .name = "data.strasbourg.eu — Cartes de bruit sur l'ensemble de "
       "l'Eurométropole de Strasbourg",
     .name_ja = "data.strasbourg.eu — Cartes de bruit sur l'ensemble de l'Eurométropole de Strasbourg",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37241,7 +37241,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_72C6C0AB84", .name = "data.strasbourg.eu — PPRi de la Bruche – Inondation par "
       "débordement (zonage)",
     .name_ja = "data.strasbourg.eu — PPRi de la Bruche – Inondation par débordement (zonage)",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37278,7 +37278,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_D676A911FC", .name = "data.strasbourg.eu — Résultats du premier tour des élections "
       "législatives 2024 - version détaillée",
     .name_ja = "data.strasbourg.eu — Résultats du premier tour des élections législatives 2024 - version détaillée",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37323,7 +37323,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_410585A833", .name = "data.strasbourg.eu — Participation au second tour de l'élection "
       "présidentielle 2017",
     .name_ja = "data.strasbourg.eu — Participation au second tour de l'élection présidentielle 2017",
-    .category = "open-data", .portal = "https://data.strasbourg.eu/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://data.strasbourg.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37366,7 +37366,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_DBB3CEF2AE", .name = "public.opendatasoft.com — Cinémas - France - données OSM",
     .name_ja = "public.opendatasoft.com — Cinémas - France - données OSM",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37386,7 +37386,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_2FED44EB87", .name = "public.opendatasoft.com — Playgrounds - New Zealand - OSM data",
     .name_ja = "public.opendatasoft.com — Playgrounds - New Zealand - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37406,7 +37406,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_54997DA3E3", .name = "public.opendatasoft.com — Airports code",
     .name_ja = "public.opendatasoft.com — Airports code",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37485,7 +37485,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B7CFA5C015", .name = "public.opendatasoft.com — Parkings et stationnements - France - "
       "données OSM",
     .name_ja = "public.opendatasoft.com — Parkings et stationnements - France - données OSM",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37506,7 +37506,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5325B0F9FD", .name = "public.opendatasoft.com — Annuaire Santé : Liste, localisation "
       "et tarifs des professionnels de santé",
     .name_ja = "public.opendatasoft.com — Annuaire Santé : Liste, localisation et tarifs des professionnels de santé",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37526,7 +37526,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_150898E2EA", .name = "public.opendatasoft.com — Mobilités professionnelles en 2015 : "
       "déplacements domicile - lieu de travail",
     .name_ja = "public.opendatasoft.com — Mobilités professionnelles en 2015 : déplacements domicile - lieu de travail",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37581,7 +37581,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_5236CA7D34", .name = "public.opendatasoft.com — Résultats des élections "
       "présidentielles 2022 - 1er tour - par bureau de vote",
     .name_ja = "public.opendatasoft.com — Résultats des élections présidentielles 2022 - 1er tour - par bureau de vote",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37715,7 +37715,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_38A233A56F", .name = "public.opendatasoft.com — US State Boundaries",
     .name_ja = "public.opendatasoft.com — US State Boundaries",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37817,7 +37817,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_AFBB970076", .name = "public.opendatasoft.com — Aides aux entreprises dans le cadre de "
       "l'épidémie de COVID-19 en France",
     .name_ja = "public.opendatasoft.com — Aides aux entreprises dans le cadre de l'épidémie de COVID-19 en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37943,7 +37943,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_512803049C", .name = "public.opendatasoft.com — Météo Vigilance niveau départemental",
     .name_ja = "public.opendatasoft.com — Météo Vigilance niveau départemental",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37984,7 +37984,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_72B345A491", .name = "public.opendatasoft.com — Drinking Water Points - Australia - "
       "OSM data",
     .name_ja = "public.opendatasoft.com — Drinking Water Points - Australia - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_energy_utilities", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38043,7 +38043,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E0977604CD", .name = "public.opendatasoft.com — Tourist Accommodation - New Zealand - "
       "OSM data",
     .name_ja = "public.opendatasoft.com — Tourist Accommodation - New Zealand - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38189,7 +38189,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_299C3C4D1E", .name = "public.opendatasoft.com — World Administrative Boundaries - "
       "Countries and Territories",
     .name_ja = "public.opendatasoft.com — World Administrative Boundaries - Countries and Territories",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38210,7 +38210,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_A591066D99", .name = "public.opendatasoft.com — US County Boundaries",
     .name_ja = "public.opendatasoft.com — US County Boundaries",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38248,7 +38248,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9C9EFCA0CA", .name = "public.opendatasoft.com — Données relatives aux prêts garantis "
       "par l’État dans le cadre de l’épidémie de COVID-19 - France",
     .name_ja = "public.opendatasoft.com — Données relatives aux prêts garantis par l’État dans le cadre de l’épidémie de COVID-19 - France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_health", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38373,7 +38373,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B9D81636FC", .name = "public.opendatasoft.com — Sports Facilities - New Zealand - OSM "
       "data",
     .name_ja = "public.opendatasoft.com — Sports Facilities - New Zealand - OSM data",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38450,7 +38450,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_0B94D769E7", .name = "public.opendatasoft.com — Emplacement des Forêts publiques",
     .name_ja = "public.opendatasoft.com — Emplacement des Forêts publiques",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38529,7 +38529,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_79B0C3ED29", .name = "public.opendatasoft.com — Aides aux entreprises dans le cadre de "
       "l'épidémie de COVID-19 en France - Classe d'effectifs",
     .name_ja = "public.opendatasoft.com — Aides aux entreprises dans le cadre de l'épidémie de COVID-19 en France - Classe d'effectifs",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38669,7 +38669,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_B2F968FE08", .name = "public.opendatasoft.com — Base nationale des lieux de "
       "stationnement en France",
     .name_ja = "public.opendatasoft.com — Base nationale des lieux de stationnement en France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_transport", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38732,7 +38732,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_19B7C7874C", .name = "public.opendatasoft.com — Hébergements touristiques - France - "
       "données OSM",
     .name_ja = "public.opendatasoft.com — Hébergements touristiques - France - données OSM",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38751,7 +38751,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E43E17F16C", .name = "public.opendatasoft.com — Elections législatives 2017 - "
       "Résultats par bureaux de vote - Tour 1",
     .name_ja = "public.opendatasoft.com — Elections législatives 2017 - Résultats par bureaux de vote - Tour 1",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38915,7 +38915,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_3929CF49FC", .name = "public.opendatasoft.com — Election présidentielle 2017 Résultats "
       "par bureaux de vote – Tour 2",
     .name_ja = "public.opendatasoft.com — Election présidentielle 2017 Résultats par bureaux de vote – Tour 2",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_government", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38935,7 +38935,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_A812A2F1C4", .name = "public.opendatasoft.com — Périmètres de reconnaissance "
       "économique - Wallonie",
     .name_ja = "public.opendatasoft.com — Périmètres de reconnaissance économique - Wallonie",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_economy", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38975,7 +38975,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_9459E480E0", .name = "data.iledefrance.fr — Les installations sportives "
       "d'Île-de-France en 2016",
     .name_ja = "data.iledefrance.fr — Les installations sportives d'Île-de-France en 2016",
-    .category = "open-data", .portal = "https://data.iledefrance.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.iledefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
