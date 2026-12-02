@@ -765,6 +765,10 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
       cJSON_AddStringToObject(p, "tls_detail", http_tls_cause_label(tls));
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(tls));
     }
+    if (http_last_body_over()) {
+      cJSON_AddBoolToObject(p, "body_ceiling_hit", 1);
+      cJSON_AddStringToObject(p, "body_ceiling_remedy", "the response was larger than the body ceiling in force ($JO_HTTP_MAX_BODY, this source's own response size limit, or a ceiling its collector passes) and the transfer was aborted by this client, not by the network: raise or clear that limit");
+    }
   }
   /* The text and JSON fetch helpers record what they met (lib/feedlib.h), so
    * for a collector that fetches through them the status IS measured, and a

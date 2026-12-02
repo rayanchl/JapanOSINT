@@ -85,6 +85,17 @@ static const hp_source HP_MARAIR[] = {
       "7700 for emergencies, or a discrete code assigned by a specific control "
       "centre, which is how state and military flights are grouped" },
 
+  { .id = "AIRPLANES_LIVE_HEX", .name = "airplanes.live — live state by hex",
+    .name_ja = "airplanes.live — ICAO24現況", .category = "transport",
+    .portal = "https://airplanes.live", .record_type = "aircraft-state",
+    .tags = "\"aviation\",\"adsb\"", .want = HP_ICAO24, .free_tier = 1,
+    .url = "https://api.airplanes.live/v2/hex/{ql}", .array_path = "ac",
+    .title_keys = "flight,r,t", .id_keys = "hex",
+    .lat_key = "lat", .lon_key = "lon",
+    .description = "Independent second ADS-B network for the same airframe — "
+      "different receiver coverage, and it does not filter blocked registrations the "
+      "same way, so gaps in one feed are often filled by the other" },
+
   { .id = "OPENSKY_AIRCRAFT_META", .name = "OpenSky — aircraft metadata",
     .name_ja = "OpenSky — 機体メタデータ", .category = "transport",
     .portal = "https://opensky-network.org", .record_type = "aircraft",

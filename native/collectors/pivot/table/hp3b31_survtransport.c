@@ -178,6 +178,29 @@ static const hp_source HP3B31_SURVTRANSPORT[] = {
       "at sea" },
 
   /* ── Aviation telemetry ───────────────────────────────────────────────── */
+  { .id = "AIRPLANES_LIVE_CALLSIGN", .name = "airplanes.live — ADS-B by callsign",
+    .name_ja = "航空機ADS-B コールサイン検索", .category = "transport",
+    .portal = "https://api.airplanes.live", .record_type = "aircraft-position",
+    .tags = "\"adsb\",\"aviation\",\"realtime\",\"surveillance\"", .free_tier = 1,
+    .url = "https://api.airplanes.live/v2/callsign/{qU}",
+    .array_path = "ac", .title_keys = "flight,t", .id_keys = "hex",
+    .lat_key = "lat", .lon_key = "lon",
+    .description = "Live ADS-B state vectors for a flight callsign — ICAO24 "
+      "address, registration, type, altitude, speed, squawk and position, from "
+      "a network that does not filter military or blocked registrations" },
+
+  { .id = "AIRPLANES_LIVE_REGISTRATION", .name = "airplanes.live — ADS-B by registration or hex",
+    .name_ja = "航空機ADS-B 登録記号検索", .category = "transport",
+    .portal = "https://api.airplanes.live", .record_type = "aircraft-position",
+    .tags = "\"adsb\",\"aviation\",\"realtime\",\"surveillance\"", .free_tier = 1,
+    .url = "https://api.airplanes.live/v2/reg/{qU}",
+    .array_path = "ac", .title_keys = "flight,t", .id_keys = "hex",
+    .lat_key = "lat", .lon_key = "lon",
+    .description = "The same network keyed on a tail number, which is the "
+      "pivot that matters when starting from an aircraft register entry rather "
+      "than from a flight — position, altitude, emitter category and the "
+      "squawk code including emergency codes" },
+
   { .id = "OPENSKY_FLIGHT_HISTORY", .name = "OpenSky — flights by aircraft over time",
     .name_ja = "OpenSky 航空機飛行履歴", .category = "transport",
     .portal = "https://opensky-network.org", .record_type = "flight",

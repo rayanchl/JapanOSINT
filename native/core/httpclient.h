@@ -73,7 +73,7 @@ int http_request(http_client *c, const char *method, const char *url,
                   int timeout_ms, int retries, http_response *out);
 
 /* The same, with a response-body ceiling for THIS CALL ONLY (0 = the default
- * 64 MB / $JO_HTTP_MAX_BODY). For the few rows whose complete answer is one
+ * none since 2026-11-30, was 64 MB; $JO_HTTP_MAX_BODY sets one). For the few rows whose complete answer is one
  * large file and whose records cannot go through lib/jsonstream.c — that
  * streamer fixes the row shape (no id key, no date key, no geometry), so a row
  * needing those buffers the body instead and says so. The ceiling is
@@ -165,6 +165,9 @@ int http_last_tls_cause(void);
  * ("" when none was made). A body of the wrong shape that came from ANOTHER
  * host is a redirect, not a changed envelope. */
 const char *http_last_effective_host(void);
+/* 1 when the last failed request on this thread was aborted by the response
+ * body ceiling ($JO_HTTP_MAX_BODY, a per-source setting or a caller's own). */
+int http_last_body_over(void);
 /* Clear this thread's last transport error and TLS cause (start of a run). */
 void http_reset_last_error(void);
 /* One clause naming the cause, and one naming what to do about it. Both are

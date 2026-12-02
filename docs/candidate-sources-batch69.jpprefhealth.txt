@@ -1,0 +1,4 @@
+# Batch 69 — beat jpprefhealth: Japan, prefectural and municipal hospital bureaus and hospitals — feeds each body declares or links on its own official site, WordPress collections its REST root advertises, CKAN catalogues
+# id|mode|want|category|record_type|tags|portal|name|name_ja|url|probe|description|opts
+#
+JO69_HEALTH_PREFCHIBA|xml|any|health|health-notice|jpprefhealth,japan,hospital,health,notice|https://www.pref.chiba.lg.jp/|千葉県 / 病院局 - 新着情報-千葉県病院局|千葉県 / 病院局 - 新着情報-千葉県病院局|https://www.pref.chiba.lg.jp/byouin/shinchaku.xml|https://www.pref.chiba.lg.jp/byouin/shinchaku.xml|Fetched 2026-11-29: 5 items, RSS1 feed, newest Wed, 07 Oct 2026 00:00:00 JST. A feed the organisation itself declares or links on its own official site (homepage, a section page, or its RSS index page).|array_path=item;id_keys=guid,link;title_keys=title;date_keys=pubDate,dc:date;link_keys=link;interval=3600;timeout_ms=30000

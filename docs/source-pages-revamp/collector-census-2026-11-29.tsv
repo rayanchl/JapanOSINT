@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 110164 sources)
+# collector census - ./bin/japanosint --collector-census (registry 110255 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -293,7 +293,7 @@ hp3b31_menacis	15	government:12;legal:2;finance:1
 hp3b31_survcam	13	surveillance:13
 hp3b31_survnet	15	surveillance:15
 hp3b31_survsensor	10	surveillance:10
-hp3b31_survtransport	11	transport:8;maritime:3
+hp3b31_survtransport	13	transport:10;maritime:3
 hp3b31_ukie	16	government:13;finance:1;health:1
 hp3b31_usfed	23	government:18;finance:2;health:1
 hp3b31_usstate	22	government:22
@@ -398,14 +398,14 @@ hp3b61_cn	28	government:28
 hp3b61_jp	761	geospatial:370;safety:204;infrastructure:109
 hp3b61_us	3908	infrastructure:1358;geospatial:829;safety:816
 hp3b62_eu	4535	geospatial:2936;infrastructure:910;transport:337
-hp3b63_euods	1855	open-data:1855
+hp3b63_euods	1854	open-data:1854
 hp3b63_euwfs	591	geospatial:591
-hp3b64_ckands	2051	open-data:2051
+hp3b64_ckands	2080	open-data:2080
 hp3b64_derest	851	geospatial:851
 hp3b64_ods	2412	open-data:2412
-hp3b65_ckands	1934	open-data:1934
+hp3b65_ckands	1963	open-data:1963
 hp3b65_ods	2529	open-data:2529
-hp3b66_ckands	1784	open-data:1784
+hp3b66_ckands	1814	open-data:1814
 hp3b66_ods	28	open-data:28
 hp3b66_socrata	3627	open-data:3627
 hp3b67_ckands	1244	open-data:1244
@@ -430,7 +430,7 @@ hp_chain_finance	20	cyber:12;economy:8
 hp_courts_legal	15	legal:13;government:2
 hp_eu_deep	22	government:18;legal:3;geospatial:1
 hp_exposure_geo	14	cyber:9;geospatial:4;satellite:1
-hp_maritime_air	15	transport:15
+hp_maritime_air	16	transport:16
 hp_mena_africa_cis	14	government:12;legal:2
 hp_netintel_deep	27	cyber:24;investigation:2;infrastructure:1
 hp_nordic_baltic	17	government:15;economy:1;geospatial:1
@@ -579,7 +579,7 @@ osint_geospatial	28	geospatial:28
 osint_government	143	government:143
 osint_health	10	health:10
 osint_industry	2	industry:2
-osint_infrastructure	5	infrastructure:5
+osint_infrastructure	6	infrastructure:6
 osint_investigation	62	investigation:62
 osint_media	9	media:9
 osint_news	11	news:11

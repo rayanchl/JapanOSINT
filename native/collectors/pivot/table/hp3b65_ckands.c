@@ -38509,6 +38509,2152 @@ static const hp_source HP3B65_CKANDS[] = {
       "(施術所（柔整）廃止一覧2025年度) from dataset 施術所（柔整）一覧 on "
       "opendata.city.minato.tokyo.jp. datastore_search API, offset "
       "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_7D89BE7B7F", .name = "dadosabertos.bndes.gov.br - Membros de Conselhos e assemelhados",
+    .name_ja = "dadosabertos.bndes.gov.br - Membros de Conselhos e assemelhados",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=e590789b-2b63-4d27-ae8f-ca71e35c13cd&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource e590789b-2b63-4d27-ae8f-ca71e35c13cd "
+      "(Membros de Conselhos e assemelhados) from dataset Membros de "
+      "Conselhos on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C5BE50CB3E", .name = "dadosabertos.bndes.gov.br - Medidas emergenciais Covid19",
+    .name_ja = "dadosabertos.bndes.gov.br - Medidas emergenciais Covid19",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=35c66d66-0c18-4fd5-a944-4e583e91825c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 35c66d66-0c18-4fd5-a944-4e583e91825c "
+      "(Medidas emergenciais Covid19) from dataset Medidas Emergenciais "
+      "COVID19 on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_AC2FEAB119", .name = "dadosabertos.bndes.gov.br - Licitações",
+    .name_ja = "dadosabertos.bndes.gov.br - Licitações",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=989d3d06-e372-437d-ae29-6f1cb8f8be18&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 989d3d06-e372-437d-ae29-6f1cb8f8be18 "
+      "(Licitações) from dataset Licitações on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_80227C5E2A", .name = "dadosabertos.bndes.gov.br - Itens financiáveis",
+    .name_ja = "dadosabertos.bndes.gov.br - Itens financiáveis",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=7c1cc25f-f6a8-45c6-8c21-7377fdbcd167&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7c1cc25f-f6a8-45c6-8c21-7377fdbcd167 "
+      "(Itens financiáveis) from dataset Itens financiáveis on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_04ECC05999", .name = "dadosabertos.bndes.gov.br - Instituições credenciadas",
+    .name_ja = "dadosabertos.bndes.gov.br - Instituições credenciadas",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=532c7024-471f-424a-b1a0-475302507c33&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 532c7024-471f-424a-b1a0-475302507c33 "
+      "(Instituições credenciadas) from dataset Instituições "
+      "credenciadas on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_0713C91521", .name = "dadosabertos.bndes.gov.br - Indicadores Financeiros - Série "
+      "Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Indicadores Financeiros - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=ffa41c30-21aa-4122-aa81-0f835b3553f3&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ffa41c30-21aa-4122-aa81-0f835b3553f3 "
+      "(Indicadores Financeiros - Série Histórica) from dataset "
+      "Indicadores Financeiros on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_60220B8BB6", .name = "dadosabertos.bndes.gov.br - DRE - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - DRE - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=14295391-b579-43e7-b64f-e4196e20ee76&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 14295391-b579-43e7-b64f-e4196e20ee76 "
+      "(DRE - Série Histórica) from dataset Indicadores Financeiros on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_224CB7EFD5", .name = "dadosabertos.bndes.gov.br - Segmento - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Segmento - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=312b02db-07a4-4748-a456-27a7aba4904c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 312b02db-07a4-4748-a456-27a7aba4904c "
+      "(Segmento - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_85447CEF03", .name = "dadosabertos.bndes.gov.br - Recorrente - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Recorrente - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d4816f91-9cd6-4115-98a4-0e63b6ab2ce8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource d4816f91-9cd6-4115-98a4-0e63b6ab2ce8 "
+      "(Recorrente - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_3A511BCDCB", .name = "dadosabertos.bndes.gov.br - Balanço Patrimonial - Série "
+      "Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Balanço Patrimonial - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=355f1872-bd9d-4e02-8261-e70ab8b8b52e&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 355f1872-bd9d-4e02-8261-e70ab8b8b52e "
+      "(Balanço Patrimonial - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_88F5F1E373", .name = "dadosabertos.bndes.gov.br - Carteira de Crédito e Repasses - "
+      "Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Carteira de Crédito e Repasses - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=948a9470-1acd-4ec7-8562-191d28a33b0a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 948a9470-1acd-4ec7-8562-191d28a33b0a "
+      "(Carteira de Crédito e Repasses - Série Histórica) from dataset "
+      "Indicadores Financeiros on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_715A347706", .name = "dadosabertos.bndes.gov.br - Basileia - Série Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Basileia - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=eaccad77-5710-44e4-859f-8fedafb04403&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource eaccad77-5710-44e4-859f-8fedafb04403 "
+      "(Basileia - Série Histórica) from dataset Indicadores "
+      "Financeiros on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_8C0F2E62EF", .name = "dadosabertos.bndes.gov.br - Remuneração do Acionista - Série "
+      "Histórica",
+    .name_ja = "dadosabertos.bndes.gov.br - Remuneração do Acionista - Série Histórica",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=a5ee72d4-4df0-40ab-934a-ca2c86612e15&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a5ee72d4-4df0-40ab-934a-ca2c86612e15 "
+      "(Remuneração do Acionista - Série Histórica) from dataset "
+      "Indicadores Financeiros on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_FA6B1064EA", .name = "dadosabertos.bndes.gov.br - Indicadores estratégicos "
+      "corporativos",
+    .name_ja = "dadosabertos.bndes.gov.br - Indicadores estratégicos corporativos",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=52753cb3-633b-46b0-8b1a-97311e730f7c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 52753cb3-633b-46b0-8b1a-97311e730f7c "
+      "(Indicadores estratégicos corporativos) from dataset Indicadores "
+      "estratégicos on dadosabertos.bndes.gov.br. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_8833188013", .name = "dadosabertos.bndes.gov.br - Fontes de recursos do BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Fontes de recursos do BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=b22fffcb-1382-4728-b718-1568693341fb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource b22fffcb-1382-4728-b718-1568693341fb "
+      "(Fontes de recursos do BNDES) from dataset Fontes de recursos do "
+      "BNDES on dadosabertos.bndes.gov.br. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F48A8E6E3E", .name = "dadosabertos.bndes.gov.br - Sistema BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Sistema BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=7a0382fe-9be3-4467-9568-367b2bcfe165&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7a0382fe-9be3-4467-9568-367b2bcfe165 "
+      "(Sistema BNDES) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_44621E8249", .name = "dadosabertos.bndes.gov.br - BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=3f4ad3fe-1756-4102-863c-d783ad0707cb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 3f4ad3fe-1756-4102-863c-d783ad0707cb "
+      "(BNDES) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_DA4F137BA3", .name = "dadosabertos.bndes.gov.br - FINAME",
+    .name_ja = "dadosabertos.bndes.gov.br - FINAME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=dc4262ac-a361-4035-8256-c080d34168e1&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource dc4262ac-a361-4035-8256-c080d34168e1 "
+      "(FINAME) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_805244FDAC", .name = "dadosabertos.bndes.gov.br - BNDESPAR",
+    .name_ja = "dadosabertos.bndes.gov.br - BNDESPAR",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=7e65fa71-2728-4dba-b7e0-0c70c653e68a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7e65fa71-2728-4dba-b7e0-0c70c653e68a "
+      "(BNDESPAR) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_979EACCDA3", .name = "dadosabertos.bndes.gov.br - BNDES Limited",
+    .name_ja = "dadosabertos.bndes.gov.br - BNDES Limited",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=43963009-86c6-4381-8e98-b56089bdf135&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 43963009-86c6-4381-8e98-b56089bdf135 "
+      "(BNDES Limited) from dataset Execução Orçamentária on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_B8D3C462F0", .name = "dadosabertos.bndes.gov.br - Empregados Terceirizados no BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Empregados Terceirizados no BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=297d195e-b2be-41b9-a34e-0b7d45d8bacb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 297d195e-b2be-41b9-a34e-0b7d45d8bacb "
+      "(Empregados Terceirizados no BNDES) from dataset Empregados "
+      "Terceirizados no BNDES on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_542765A2A0", .name = "dadosabertos.bndes.gov.br - Empregados e Estagiários do BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Empregados e Estagiários do BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0f9b0b80-897a-40e2-8bcb-4431b771a9c1&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0f9b0b80-897a-40e2-8bcb-4431b771a9c1 "
+      "(Empregados e Estagiários do BNDES) from dataset Empregados e "
+      "Estagiários do BNDES on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_386738CEB9", .name = "dadosabertos.bndes.gov.br - Emissões de títulos externos pelo "
+      "BNDES",
+    .name_ja = "dadosabertos.bndes.gov.br - Emissões de títulos externos pelo BNDES",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=bb09784d-2eb0-4320-8300-ab1ad596e899&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource bb09784d-2eb0-4320-8300-ab1ad596e899 "
+      "(Emissões de títulos externos pelo BNDES) from dataset Emissões "
+      "de títulos externos on dadosabertos.bndes.gov.br. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C464252000", .name = "dadosabertos.bndes.gov.br - Distribuição de dividendos e juros",
+    .name_ja = "dadosabertos.bndes.gov.br - Distribuição de dividendos e juros",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=5bef6bf5-9740-4e3b-937b-f168d9a4dac5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5bef6bf5-9740-4e3b-937b-f168d9a4dac5 "
+      "(Distribuição de dividendos e juros) from dataset Distribuição "
+      "de dividendos on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_46674C91C3", .name = "dadosabertos.bndes.gov.br - Despesas viagens",
+    .name_ja = "dadosabertos.bndes.gov.br - Despesas viagens",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=d117404f-092b-435d-a229-dc72c9b27dad&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource d117404f-092b-435d-a229-dc72c9b27dad "
+      "(Despesas viagens) from dataset Despesas viagens on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_29A2DC3A5D", .name = "dadosabertos.bndes.gov.br - Desembolso Anual na modalidade "
+      "pós-embarque por destino das exportações",
+    .name_ja = "dadosabertos.bndes.gov.br - Desembolso Anual na modalidade pós-embarque por destino das exportações",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=4969971d-d358-4ba1-afba-f1c700ed56f2&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 4969971d-d358-4ba1-afba-f1c700ed56f2 "
+      "(Desembolso Anual na modalidade pós-embarque por destino das "
+      "exportações) from dataset Desembolso Anual na modalidade "
+      "pós-embarque por destino das exportações on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_9F72E6E92B", .name = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .name_ja = "dadosabertos.bndes.gov.br - Mapeamento de BNDES para CNAE",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=0492ea21-37a1-4cf9-9182-c6b10e042419&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0492ea21-37a1-4cf9-9182-c6b10e042419 "
+      "(Mapeamento de BNDES para CNAE) from dataset Estatísticas "
+      "Desembolsos MPME on dadosabertos.bndes.gov.br. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_B9CE482E28", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e "
+      "produto - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (diretas) e produto - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=8ad69bd0-b0c7-4fb4-b233-069c420c30b4&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 8ad69bd0-b0c7-4fb4-b233-069c420c30b4 "
+      "(Por forma de apoio (diretas) e produto - Desembolsos MPME) from "
+      "dataset Estatísticas Desembolsos MPME on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_5128B84825", .name = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e "
+      "produto - Desembolsos MPME",
+    .name_ja = "dadosabertos.bndes.gov.br - Por forma de apoio (indiretas) e produto - Desembolsos MPME",
+    .category = "open-data", .portal = "https://dadosabertos.bndes.gov.br",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://dadosabertos.bndes.gov.br/api/3/action/datastore_search?resource_id=69489179-bdc4-4aa1-9328-fc65ed45f43a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 69489179-bdc4-4aa1-9328-fc65ed45f43a "
+      "(Por forma de apoio (indiretas) e produto - Desembolsos MPME) "
+      "from dataset Estatísticas Desembolsos MPME on "
+      "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+  { .id = "JO65_CKANDS_02ED02C929", .name = "admin.opendata.az - Daşksən Rayon İcra Hakimiyyəti başçısı "
+      "aparatında Sənədlərin Ekspertizası və Arxiv işi üzrə Ekspert "
+      "Komissiyasının tərkibi",
+    .name_ja = "admin.opendata.az - Daşksən Rayon İcra Hakimiyyəti başçısı aparatında Sənədlərin Ekspertizası və Arxiv işi üzrə Ekspert Komissiyasının tərkibi",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=5724c43c-a887-4516-bff9-fc5a0e60eaf8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5724c43c-a887-4516-bff9-fc5a0e60eaf8 "
+      "(Daşksən Rayon İcra Hakimiyyəti başçısı aparatında Sənədlərin "
+      "Ekspertizası və Arxiv işi üzrə Ekspert Komissiyasının tərkibi) "
+      "from dataset Daşkəsən Rayon İcra Hakimiyyəti başçısı aparatında "
+      "Sənədlərin Ekspertizası və Arxiv işi üzrə Ekspert Komissiyasının "
+      "tərkibi on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_053CAAC4D8", .name = "admin.opendata.az - Daşkəsən Rayon İcra Hakimiyyəti başçısının "
+      "noyabr ayı üçün yerlərdə keçirəcəyi səyyar qəbulu",
+    .name_ja = "admin.opendata.az - Daşkəsən Rayon İcra Hakimiyyəti başçısının noyabr ayı üçün yerlərdə keçirəcəyi səyyar qəbulu",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=37cd8796-0d3b-4069-9443-b014df0917f3&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 37cd8796-0d3b-4069-9443-b014df0917f3 "
+      "(Daşkəsən Rayon İcra Hakimiyyəti başçısının noyabr ayı üçün "
+      "yerlərdə keçirəcəyi səyyar qəbulu) from dataset Daşkəsən Rayon "
+      "İcra Hakimiyyəti başçısının 2026-cı ilin noyabr ayında səyyar "
+      "qəbulu on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_0B3340D22F", .name = "ckan.opendata.swiss - {'de': "
+      "'timetable-years-world-traffic-point.csv', 'en': "
+      "'timetable-years-world-traffic-point.csv', 'fr': "
+      "'timetable-years-world-",
+    .name_ja = "ckan.opendata.swiss - {'de': 'timetable-years-world-traffic-point.csv', 'en': 'timetable-years-world-traffic-point.csv', 'fr': 'timetable-years-world-",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=632c08c5-0003-47af-a4b4-803a03398270&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 632c08c5-0003-47af-a4b4-803a03398270 "
+      "({'de': 'timetable-years-world-traffic-point.csv', 'en': "
+      "'timetable-years-world-traffic-point.csv', 'fr': "
+      "'timetable-years-world-traffic-point.csv', 'it': "
+      "'timetable-years-world-traffic-point.csv'}) from dataset {'de': "
+      "'Bereiche und Haltekanten', 'en': 'Zones and stop places', 'fr': "
+      "\"Bordures et zones d'arrêt\", 'it': 'Zoni e bordi di fermata'} "
+      "on ckan.opendata.swiss. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_0E3CFAFEDA", .name = "admin.opendata.az - 2026-cı ilin ayları üzrə elektrik "
+      "enerjisinin istehsalı",
+    .name_ja = "admin.opendata.az - 2026-cı ilin ayları üzrə elektrik enerjisinin istehsalı",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=2a3466b8-72b4-4806-8f2d-19fdfe5c509e&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 2a3466b8-72b4-4806-8f2d-19fdfe5c509e "
+      "(2026-cı ilin ayları üzrə elektrik enerjisinin istehsalı) from "
+      "dataset Elektrik enerjisinin aylıq və illik istehsal "
+      "göstəriciləri on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_101305CF51", .name = "admin.opendata.az - \"Azərişıq\" ASC-nin struktur bölmə "
+      "rəhbərləri tərəfindən vətəndaşların qəbulu tarixləri (Noyabr "
+      "2026)",
+    .name_ja = "admin.opendata.az - \"Azərişıq\" ASC-nin struktur bölmə rəhbərləri tərəfindən vətəndaşların qəbulu tarixləri (Noyabr 2026)",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=df8e28e6-9679-4ab8-837d-f83a5475e0f5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource df8e28e6-9679-4ab8-837d-f83a5475e0f5 "
+      "(\"Azərişıq\" ASC-nin struktur bölmə rəhbərləri tərəfindən "
+      "vətəndaşların qəbulu tarixləri (Noyabr 2026)) from dataset "
+      "\"Azərişıq\" ASC-nin struktur bölmə rəhbərləri tərəfindən "
+      "vətəndaşların qəbulu tarixləri (Aylıq) on admin.opendata.az. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_122F55AB5B", .name = "ckan.opendata.swiss - {'de': "
+      "'timetable-years-sectors-and-sector-groups.csv', 'en': "
+      "'timetable-years-sectors-and-sector-groups.csv', 'fr': "
+      "'timetable-",
+    .name_ja = "ckan.opendata.swiss - {'de': 'timetable-years-sectors-and-sector-groups.csv', 'en': 'timetable-years-sectors-and-sector-groups.csv', 'fr': 'timetable-",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=cb7312c3-fa3a-4c87-9982-2cfb122e40b2&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource cb7312c3-fa3a-4c87-9982-2cfb122e40b2 "
+      "({'de': 'timetable-years-sectors-and-sector-groups.csv', 'en': "
+      "'timetable-years-sectors-and-sector-groups.csv', 'fr': "
+      "'timetable-years-sectors-and-sector-groups.csv', 'it': "
+      "'timetable-years-sectors-and-sector-groups.csv'}) from dataset "
+      "{'de': 'Sektoren und Sektorengruppen', 'en': 'Sectors and sector "
+      "groups', 'fr': 'Secteurs et groupes de secteurs', 'it': 'Settori "
+      "e gruppi di settori'} on ckan.opendata.swiss. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_1335694CCE", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, June 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, June 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=77b24fc4-9d79-42a0-85b3-703c0bb403ee&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 77b24fc4-9d79-42a0-85b3-703c0bb403ee "
+      "(Dispensed Items by GP and Pharmacy, June 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_159A70AB15", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, October 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, October 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=f28166a3-f034-4dad-87ae-bfd9fbb84bde&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource f28166a3-f034-4dad-87ae-bfd9fbb84bde "
+      "(Dispensed Items by GP and Pharmacy, October 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_17D31413B5", .name = "ckan.opendata.swiss - {'de': 'BfR_Kombinationslogik.csv', 'en': "
+      "'BfR_Kombinationslogik.csv', 'fr': 'BfR_Kombinationslogik.csv', "
+      "'it': 'BfR_Kombination",
+    .name_ja = "ckan.opendata.swiss - {'de': 'BfR_Kombinationslogik.csv', 'en': 'BfR_Kombinationslogik.csv', 'fr': 'BfR_Kombinationslogik.csv', 'it': 'BfR_Kombination",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=376fd91f-7c93-4e26-8d00-36baed97ed1e&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 376fd91f-7c93-4e26-8d00-36baed97ed1e "
+      "({'de': 'BfR_Kombinationslogik.csv', 'en': "
+      "'BfR_Kombinationslogik.csv', 'fr': 'BfR_Kombinationslogik.csv', "
+      "'it': 'BfR_Kombinationslogik.csv'}) from dataset {'de': "
+      "'Barrierefreies Reisen - Rollstuhlzugänglichkeit', 'en': "
+      "'Accessible travel - Wheelchair accessibility', 'fr': 'En route "
+      "sans barrières - Accessibilité des fauteuils roulants', 'it': "
+      "'In viaggio senza barriere - Accessibilità alle sedie a "
+      "rotelle'} on ckan.opendata.swiss. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_2780DCA3F2", .name = "admin.opendata.az - Yevlax Şəhər İcra Hakimiyyəti Başçısı "
+      "Aparatının strukturu",
+    .name_ja = "admin.opendata.az - Yevlax Şəhər İcra Hakimiyyəti Başçısı Aparatının strukturu",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=0d07b120-6336-4bd6-a451-00b774a6b874&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0d07b120-6336-4bd6-a451-00b774a6b874 "
+      "(Yevlax Şəhər İcra Hakimiyyəti Başçısı Aparatının strukturu) "
+      "from dataset Yevlax Şəhər İcra Hakimiyyəti Başçısı Aparatının "
+      "strukturu on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_2BDDA52D4F", .name = "admin.opendata.az - "
+      "qida_mehsullarinin_istehsali_ilkin_melumat_artan_yekunla",
+    .name_ja = "admin.opendata.az - qida_mehsullarinin_istehsali_ilkin_melumat_artan_yekunla",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=58bce0e0-e8ea-4d26-8005-be5f6f371800&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 58bce0e0-e8ea-4d26-8005-be5f6f371800 "
+      "(qida_mehsullarinin_istehsali_ilkin_melumat_artan_yekunla) from "
+      "dataset Qida məhsullarının istehsalı (ilkin məlumat, artan "
+      "yekunla) on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_2C59DB4CEF", .name = "datos.transporte.gob.ar - Detalle de entrada y salida de buques "
+      "y pasajeros transportados en 2020",
+    .name_ja = "datos.transporte.gob.ar - Detalle de entrada y salida de buques y pasajeros transportados en 2020",
+    .category = "open-data", .portal = "https://datos.transporte.gob.ar",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=d984e9dc-486c-48e7-a03c-79cc4d3aff45&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource d984e9dc-486c-48e7-a03c-79cc4d3aff45 "
+      "(Detalle de entrada y salida de buques y pasajeros transportados "
+      "en 2020) from dataset Detalle de entrada y salida de buques y "
+      "pasajeros transportados on datos.transporte.gob.ar. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_304A09CCCD", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, May 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, May 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=4b072005-823f-490a-8a9c-01ebd5c9d2e5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 4b072005-823f-490a-8a9c-01ebd5c9d2e5 "
+      "(Dispensed Items by GP and Pharmacy, May 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_3256B54B32", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, April 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, April 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=91f2d5fe-ff86-4192-88fb-2552eaaf1662&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 91f2d5fe-ff86-4192-88fb-2552eaaf1662 "
+      "(Dispensed Items by GP and Pharmacy, April 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_33A8793059", .name = "datos.transporte.gob.ar - Empresas de Transporte",
+    .name_ja = "datos.transporte.gob.ar - Empresas de Transporte",
+    .category = "open-data", .portal = "https://datos.transporte.gob.ar",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=86fd247e-f90a-4628-8679-8ae98cfaa839&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 86fd247e-f90a-4628-8679-8ae98cfaa839 "
+      "(Empresas de Transporte) from dataset Empresas de transporte "
+      "urbano de pasajeros de Región Metropolitana de Buenos Aires - "
+      "SUBE on datos.transporte.gob.ar. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_39E6418D57", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, May 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, May 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=2492780f-bf63-41a5-be9a-e2e7d47e8e4a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 2492780f-bf63-41a5-be9a-e2e7d47e8e4a "
+      "(Dispensed Items by GP and Pharmacy, May 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_40CA1D70CE", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, June 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, June 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=b7d9a13f-de44-483d-9e9a-bea86897e683&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource b7d9a13f-de44-483d-9e9a-bea86897e683 "
+      "(Dispensed Items by GP and Pharmacy, June 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_44862E0F36", .name = "admin.opendata.az - Yevlax Şəhər İcra Hakimiyyəti Başçısı "
+      "Aparatının strukturu",
+    .name_ja = "admin.opendata.az - Yevlax Şəhər İcra Hakimiyyəti Başçısı Aparatının strukturu",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=c5966b5e-7230-4efa-84d5-8672adeb0514&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource c5966b5e-7230-4efa-84d5-8672adeb0514 "
+      "(Yevlax Şəhər İcra Hakimiyyəti Başçısı Aparatının strukturu) "
+      "from dataset Yevlax Şəhər İcra Hakimiyyəti Başçısı Aparatının "
+      "strukturu on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_47361DF5DD", .name = "admin.opendata.az - Elektrik enerjisinin 2021-2025-ci illər üzrə "
+      "son istehlak göstəriciləri (mln.kVt·saat)",
+    .name_ja = "admin.opendata.az - Elektrik enerjisinin 2021-2025-ci illər üzrə son istehlak göstəriciləri (mln.kVt·saat)",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=a52b9057-c683-4871-916f-6d56e1789ad8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a52b9057-c683-4871-916f-6d56e1789ad8 "
+      "(Elektrik enerjisinin 2021-2025-ci illər üzrə son istehlak "
+      "göstəriciləri (mln.kVt·saat)) from dataset Elektrik enerjisinin "
+      "aylar və illər üzrə son istehlak göstəriciləri on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_4B111FEB7B", .name = "admin.opendata.az - Bakı şəhərinin elektrik təchizatının "
+      "etibarlılığı və dayanıqlığı barədə məlumat",
+    .name_ja = "admin.opendata.az - Bakı şəhərinin elektrik təchizatının etibarlılığı və dayanıqlığı barədə məlumat",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=21344539-f018-4c65-814d-a6c26b5cc2ef&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 21344539-f018-4c65-814d-a6c26b5cc2ef "
+      "(Bakı şəhərinin elektrik təchizatının etibarlılığı və "
+      "dayanıqlığı barədə məlumat) from dataset Bakı şəhərinin elektrik "
+      "təchizatının etibarlılığı və dayanıqlığı barədə məlumat on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_52BBA81B4D", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, August 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, August 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=1f97c2be-a58b-4889-9901-30ff68361252&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 1f97c2be-a58b-4889-9901-30ff68361252 "
+      "(Dispensed Items by GP and Pharmacy, August 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_536DAA09CA", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, February 2022",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, February 2022",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=902cdefa-a818-48f3-83e9-377e2008c25e&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 902cdefa-a818-48f3-83e9-377e2008c25e "
+      "(Dispensed Items by GP and Pharmacy, February 2022) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_551922041A", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, January 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, January 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=075f3387-f05e-423a-bd04-4d506c6e9a8d&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 075f3387-f05e-423a-bd04-4d506c6e9a8d "
+      "(Dispensed Items by GP and Pharmacy, January 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_55B37CA79B", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, November 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, November 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=fc7b38ca-679b-4c28-891e-2dae77661721&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource fc7b38ca-679b-4c28-891e-2dae77661721 "
+      "(Dispensed Items by GP and Pharmacy, November 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_56811DE0AF", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, July 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, July 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=83cdf70a-a47e-4ad7-afc6-66215f3a77f5&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 83cdf70a-a47e-4ad7-afc6-66215f3a77f5 "
+      "(Dispensed Items by GP and Pharmacy, July 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_5AD49BB992", .name = "admin.opendata.az - Azərbaycan Respublikasının işğaldan azad "
+      "olunmuş ərazilərində təmizləməyə dair statistik məlumatlar",
+    .name_ja = "admin.opendata.az - Azərbaycan Respublikasının işğaldan azad olunmuş ərazilərində təmizləməyə dair statistik məlumatlar",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=30bd871d-d264-4dfc-9661-695b49248023&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 30bd871d-d264-4dfc-9661-695b49248023 "
+      "(Azərbaycan Respublikasının işğaldan azad olunmuş ərazilərində "
+      "təmizləməyə dair statistik məlumatlar) from dataset Azərbaycan "
+      "Respublikasının işğaldan azad olunmuş ərazilərində təmizləməyə "
+      "dair statistik məlumatlar on admin.opendata.az. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_5D75718A34", .name = "ckan.opendata.swiss - {'de': 'full-world-traffic-point.csv', "
+      "'en': 'full-world-traffic-point.csv', 'fr': "
+      "'full-world-traffic-point.csv', 'it': 'full-w",
+    .name_ja = "ckan.opendata.swiss - {'de': 'full-world-traffic-point.csv', 'en': 'full-world-traffic-point.csv', 'fr': 'full-world-traffic-point.csv', 'it': 'full-w",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=3b1043cf-b3f7-454d-babf-dedf991941b8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 3b1043cf-b3f7-454d-babf-dedf991941b8 "
+      "({'de': 'full-world-traffic-point.csv', 'en': "
+      "'full-world-traffic-point.csv', 'fr': "
+      "'full-world-traffic-point.csv', 'it': "
+      "'full-world-traffic-point.csv'}) from dataset {'de': 'Bereiche "
+      "und Haltekanten', 'en': 'Zones and stop places', 'fr': "
+      "\"Bordures et zones d'arrêt\", 'it': 'Zoni e bordi di fermata'} "
+      "on ckan.opendata.swiss. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_602E618E0A", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, September 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, September 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=f6488e0b-c86a-4a5c-a16c-16260b084357&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource f6488e0b-c86a-4a5c-a16c-16260b084357 "
+      "(Dispensed Items by GP and Pharmacy, September 2021) from "
+      "dataset Dispensing by Contractor on "
+      "ckan.publishing.service.gov.uk. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_62F137358C", .name = "admin.opendata.az - Bakı şəhərinin elektrik təchizatının "
+      "etibarlılığı və dayanıqlığı barədə məlumat",
+    .name_ja = "admin.opendata.az - Bakı şəhərinin elektrik təchizatının etibarlılığı və dayanıqlığı barədə məlumat",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=ba7aff32-3852-4c67-ae18-76dfe1d514fc&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ba7aff32-3852-4c67-ae18-76dfe1d514fc "
+      "(Bakı şəhərinin elektrik təchizatının etibarlılığı və "
+      "dayanıqlığı barədə məlumat) from dataset Bakı şəhərinin elektrik "
+      "təchizatının etibarlılığı və dayanıqlığı barədə məlumat on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_6BF30729F0", .name = "admin.opendata.az - Ərazilər üzrə elektrik təchizatında "
+      "planlaşdırılan fasilə tarixləri (Noyabr 2026)",
+    .name_ja = "admin.opendata.az - Ərazilər üzrə elektrik təchizatında planlaşdırılan fasilə tarixləri (Noyabr 2026)",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=ded3ab90-a15e-4747-a79d-f805955a202b&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ded3ab90-a15e-4747-a79d-f805955a202b "
+      "(Ərazilər üzrə elektrik təchizatında planlaşdırılan fasilə "
+      "tarixləri (Noyabr 2026)) from dataset Ərazilər üzrə elektrik "
+      "təchizatında planlaşdırılan fasilə tarixləri (aylıq) on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_6E456E9E0F", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, April 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, April 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=ce114881-9ff2-41d7-bed4-bd0ed7046ee3&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ce114881-9ff2-41d7-bed4-bd0ed7046ee3 "
+      "(Dispensed Items by GP and Pharmacy, April 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_7039E22A5A", .name = "admin.opendata.az - Zərdab Rayon İcra Hakimiyyəti Başçısı "
+      "Aparatının strukturu",
+    .name_ja = "admin.opendata.az - Zərdab Rayon İcra Hakimiyyəti Başçısı Aparatının strukturu",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=75394019-17bf-4ebf-a97b-968dead0ec20&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 75394019-17bf-4ebf-a97b-968dead0ec20 "
+      "(Zərdab Rayon İcra Hakimiyyəti Başçısı Aparatının strukturu) "
+      "from dataset Zərdab Rayon İcra Hakimiyyəti Başçısı Aparatının "
+      "strukturu on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_7474490DB1", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, July 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, July 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=ff2f87ad-f0b4-41e0-935e-87848fe22cd3&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource ff2f87ad-f0b4-41e0-935e-87848fe22cd3 "
+      "(Dispensed Items by GP and Pharmacy, July 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_78070EA4D0", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, December 2019",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, December 2019",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=55a26094-483f-4ec5-bc1a-2e8178f2122a&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 55a26094-483f-4ec5-bc1a-2e8178f2122a "
+      "(Dispensed Items by GP and Pharmacy, December 2019) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_7A3D86FAE9", .name = "admin.opendata.az - Zərdab Rayon İcra Hakimiyyəti Başçısı "
+      "Aparatında vətəndaşların qəbulu cədvəli",
+    .name_ja = "admin.opendata.az - Zərdab Rayon İcra Hakimiyyəti Başçısı Aparatında vətəndaşların qəbulu cədvəli",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=1c5d5176-8ead-43d7-af57-f9d90d46fc09&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 1c5d5176-8ead-43d7-af57-f9d90d46fc09 "
+      "(Zərdab Rayon İcra Hakimiyyəti Başçısı Aparatında vətəndaşların "
+      "qəbulu cədvəli) from dataset Zərdab Rayon İcra Hakimiyyəti "
+      "Başçısı Aparatında vətəndaşların qəbulu cədvəli on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_80A0550791", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, February 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, February 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=99fe4414-4382-4677-99a4-540d38ca0616&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 99fe4414-4382-4677-99a4-540d38ca0616 "
+      "(Dispensed Items by GP and Pharmacy, February 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_8693815F20", .name = "admin.opendata.az - Energetika Nazirliyinin \"Çağrı Mərkəzi\" və "
+      "\"Qaynar xətti\"nə daxil olan zənglərin 2025-ci il üzrə "
+      "statistikası",
+    .name_ja = "admin.opendata.az - Energetika Nazirliyinin \"Çağrı Mərkəzi\" və \"Qaynar xətti\"nə daxil olan zənglərin 2025-ci il üzrə statistikası",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=a041c7d3-1ef0-4195-9cf3-613542bf2217&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource a041c7d3-1ef0-4195-9cf3-613542bf2217 "
+      "(Energetika Nazirliyinin \"Çağrı Mərkəzi\" və \"Qaynar xətti\"nə "
+      "daxil olan zənglərin 2025-ci il üzrə statistikası) from dataset "
+      "Energetika Nazirliyinin \"Çağrı Mərkəzi\"nə daxil olan zənglərin "
+      "statistikası on admin.opendata.az. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_890422E17F", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, February 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, February 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=1a314e18-d6a3-43dd-abb6-8295b718fc12&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 1a314e18-d6a3-43dd-abb6-8295b718fc12 "
+      "(Dispensed Items by GP and Pharmacy, February 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_8F2C5194DA", .name = "admin.opendata.az - Qəbələ rayonunda fəaliyyət göstərən idman "
+      "obyektləri",
+    .name_ja = "admin.opendata.az - Qəbələ rayonunda fəaliyyət göstərən idman obyektləri",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=7d0eb34c-bcb1-4fff-94d5-d1d113e97635&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 7d0eb34c-bcb1-4fff-94d5-d1d113e97635 "
+      "(Qəbələ rayonunda fəaliyyət göstərən idman obyektləri) from "
+      "dataset Qəbələ rayonunda fəaliyyət göstərən idman obyektləri on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_92115052EC", .name = "admin.opendata.az - Daşkəsən Rayon İcra Hakimiyyəti başçısı "
+      "yanında “Uşaq Hüquqlarının Müdafiəsi üzrə Komissiya”",
+    .name_ja = "admin.opendata.az - Daşkəsən Rayon İcra Hakimiyyəti başçısı yanında “Uşaq Hüquqlarının Müdafiəsi üzrə Komissiya”",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=c52abbe9-ae1f-4500-95e1-8a42d392e93e&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource c52abbe9-ae1f-4500-95e1-8a42d392e93e "
+      "(Daşkəsən Rayon İcra Hakimiyyəti başçısı yanında “Uşaq "
+      "Hüquqlarının Müdafiəsi üzrə Komissiya”) from dataset Daşkəsən "
+      "Rayon İcra Hakimiyyəti başçısı yanında “Uşaq Hüquqlarının "
+      "Müdafiəsi üzrə Komissiya” on admin.opendata.az. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_924D381DEA", .name = "ckan.opendata.swiss - {'de': "
+      "'actual-date-sectors-and-sector-groups.csv', 'en': "
+      "'actual-date-sectors-and-sector-groups.csv', 'fr': "
+      "'actual-date-sector",
+    .name_ja = "ckan.opendata.swiss - {'de': 'actual-date-sectors-and-sector-groups.csv', 'en': 'actual-date-sectors-and-sector-groups.csv', 'fr': 'actual-date-sector",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=8975354c-02d7-411a-a56b-244f8f40012d&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 8975354c-02d7-411a-a56b-244f8f40012d "
+      "({'de': 'actual-date-sectors-and-sector-groups.csv', 'en': "
+      "'actual-date-sectors-and-sector-groups.csv', 'fr': "
+      "'actual-date-sectors-and-sector-groups.csv', 'it': "
+      "'actual-date-sectors-and-sector-groups.csv'}) from dataset "
+      "{'de': 'Sektoren und Sektorengruppen', 'en': 'Sectors and sector "
+      "groups', 'fr': 'Secteurs et groupes de secteurs', 'it': 'Settori "
+      "e gruppi di settori'} on ckan.opendata.swiss. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_930611ED5A", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, September 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, September 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=5a813233-6e97-4d90-8117-8a3409e34f36&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5a813233-6e97-4d90-8117-8a3409e34f36 "
+      "(Dispensed Items by GP and Pharmacy, September 2020) from "
+      "dataset Dispensing by Contractor on "
+      "ckan.publishing.service.gov.uk. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_99969EECAC", .name = "datos.transporte.gob.ar - Detalle de entrada y salida de buques "
+      "y pasajeros transportados en el año 2016",
+    .name_ja = "datos.transporte.gob.ar - Detalle de entrada y salida de buques y pasajeros transportados en el año 2016",
+    .category = "open-data", .portal = "https://datos.transporte.gob.ar",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=4e08de32-e8e1-43ca-9ea2-351026df3afb&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 4e08de32-e8e1-43ca-9ea2-351026df3afb "
+      "(Detalle de entrada y salida de buques y pasajeros transportados "
+      "en el año 2016) from dataset Detalle de entrada y salida de "
+      "buques y pasajeros transportados on datos.transporte.gob.ar. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_999ACE5872", .name = "admin.opendata.az - "
+      "qida_mehsullarinin_istehsali_illik_melumatlar",
+    .name_ja = "admin.opendata.az - qida_mehsullarinin_istehsali_illik_melumatlar",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=2766779b-4fd5-4986-b4ab-34a3e32f0d2c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 2766779b-4fd5-4986-b4ab-34a3e32f0d2c "
+      "(qida_mehsullarinin_istehsali_illik_melumatlar) from dataset "
+      "Qida məhsullarının istehsalı (illik məlumatlar) on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_9AB932CF4B", .name = "admin.opendata.az - Ədliyyə Akademiyası tərəfindən göstərilən "
+      "pulsuz hüquqi yardımlar barədə yarımillik məlumat",
+    .name_ja = "admin.opendata.az - Ədliyyə Akademiyası tərəfindən göstərilən pulsuz hüquqi yardımlar barədə yarımillik məlumat",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=e2165351-b468-4dac-b1f1-ce6160fa6dd7&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource e2165351-b468-4dac-b1f1-ce6160fa6dd7 "
+      "(Ədliyyə Akademiyası tərəfindən göstərilən pulsuz hüquqi "
+      "yardımlar barədə yarımillik məlumat) from dataset Ədliyyə "
+      "Akademiyası tərəfindən göstərilən pulsuz hüquqi yardımlar barədə "
+      "yarımillik məlumat on admin.opendata.az. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_9D22579363", .name = "ckan.opendata.swiss - {'de': 'BfR_Haltestellendaten.csv', 'en': "
+      "'BfR_Haltestellendaten.csv', 'fr': 'BfR_Haltestellendaten.csv', "
+      "'it': 'BfR_Haltestelle",
+    .name_ja = "ckan.opendata.swiss - {'de': 'BfR_Haltestellendaten.csv', 'en': 'BfR_Haltestellendaten.csv', 'fr': 'BfR_Haltestellendaten.csv', 'it': 'BfR_Haltestelle",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=71985649-b283-4ada-8819-1e894e2f81ca&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 71985649-b283-4ada-8819-1e894e2f81ca "
+      "({'de': 'BfR_Haltestellendaten.csv', 'en': "
+      "'BfR_Haltestellendaten.csv', 'fr': 'BfR_Haltestellendaten.csv', "
+      "'it': 'BfR_Haltestellendaten.csv'}) from dataset {'de': "
+      "'Barrierefreies Reisen - Rollstuhlzugänglichkeit', 'en': "
+      "'Accessible travel - Wheelchair accessibility', 'fr': 'En route "
+      "sans barrières - Accessibilité des fauteuils roulants', 'it': "
+      "'In viaggio senza barriere - Accessibilità alle sedie a "
+      "rotelle'} on ckan.opendata.swiss. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_A66A3F02B8", .name = "datos.transporte.gob.ar - Empresas de transporte que operan "
+      "Jurisdicción Nacional",
+    .name_ja = "datos.transporte.gob.ar - Empresas de transporte que operan Jurisdicción Nacional",
+    .category = "open-data", .portal = "https://datos.transporte.gob.ar",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://datos.transporte.gob.ar/api/3/action/datastore_search?resource_id=cb4ef948-7a47-47b7-8469-bdfd667b7d56&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource cb4ef948-7a47-47b7-8469-bdfd667b7d56 "
+      "(Empresas de transporte que operan Jurisdicción Nacional) from "
+      "dataset Empresas de transporte de RMBA on "
+      "datos.transporte.gob.ar. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_A9D58D4333", .name = "admin.opendata.az - \"Azərişıq\" ASC-nin struktur bölmə "
+      "rəhbərləri tərəfindən vətəndaşların qəbulu tarixləri (Noyabr "
+      "2026)",
+    .name_ja = "admin.opendata.az - \"Azərişıq\" ASC-nin struktur bölmə rəhbərləri tərəfindən vətəndaşların qəbulu tarixləri (Noyabr 2026)",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=4b21b49d-f625-45a6-8a44-a52f24d121f9&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 4b21b49d-f625-45a6-8a44-a52f24d121f9 "
+      "(\"Azərişıq\" ASC-nin struktur bölmə rəhbərləri tərəfindən "
+      "vətəndaşların qəbulu tarixləri (Noyabr 2026)) from dataset "
+      "\"Azərişıq\" ASC-nin struktur bölmə rəhbərləri tərəfindən "
+      "vətəndaşların qəbulu tarixləri (Aylıq) on admin.opendata.az. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_AAAAAD6E16", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, November 2019",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, November 2019",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=37c00ada-8ce9-4c57-8736-3294e6db7ab0&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 37c00ada-8ce9-4c57-8736-3294e6db7ab0 "
+      "(Dispensed Items by GP and Pharmacy, November 2019) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_AD93399A80", .name = "admin.opendata.az - Ucar Rayon İcra Hakimiyyəti başcısı "
+      "aparatının strukturu",
+    .name_ja = "admin.opendata.az - Ucar Rayon İcra Hakimiyyəti başcısı aparatının strukturu",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=5eadc0fa-9427-41d6-9f18-2d5c4ee3e5c7&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5eadc0fa-9427-41d6-9f18-2d5c4ee3e5c7 "
+      "(Ucar Rayon İcra Hakimiyyəti başcısı aparatının strukturu) from "
+      "dataset Ucar Rayon İcra Hakimiyyəti başcı aparatının strukturu "
+      "on admin.opendata.az. datastore_search API, offset paging, "
+      "deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_AF5A345045", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, March 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, March 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=5159c7ab-e07f-43e8-9eca-11132cf01b8d&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5159c7ab-e07f-43e8-9eca-11132cf01b8d "
+      "(Dispensed Items by GP and Pharmacy, March 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_B52737AA41", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, March 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, March 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=2cc5238f-493d-4af2-926f-0d696a48d6d8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 2cc5238f-493d-4af2-926f-0d696a48d6d8 "
+      "(Dispensed Items by GP and Pharmacy, March 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C102F245D3", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, November 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, November 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=86211c28-53bb-477b-9f3f-b3c549c3d1c6&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 86211c28-53bb-477b-9f3f-b3c549c3d1c6 "
+      "(Dispensed Items by GP and Pharmacy, November 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C2E6C37514", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, May 2022",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, May 2022",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=f2e2b629-1f15-4fee-9094-e650ac29893b&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource f2e2b629-1f15-4fee-9094-e650ac29893b "
+      "(Dispensed Items by GP and Pharmacy, May 2022) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_C36AC2222A", .name = "admin.opendata.az - \"AzerGold\" QSC-nin İdarə heyəti, müşavir "
+      "və şöbə müdirlərinin əlaqə məlumatları",
+    .name_ja = "admin.opendata.az - \"AzerGold\" QSC-nin İdarə heyəti, müşavir və şöbə müdirlərinin əlaqə məlumatları",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=cdaad9e2-d9da-4963-9842-a506089a3383&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource cdaad9e2-d9da-4963-9842-a506089a3383 "
+      "(\"AzerGold\" QSC-nin İdarə heyəti, müşavir və şöbə müdirlərinin "
+      "əlaqə məlumatları) from dataset \"AzerGold\" QSC-nin rəsmi "
+      "şəxslərinin əlaqə məlumatları on admin.opendata.az. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_CB27A2C3E4", .name = "ckan.opendata.swiss - {'de': "
+      "'full-sectors-and-sector-groups.csv', 'en': "
+      "'full-sectors-and-sector-groups.csv', 'fr': "
+      "'full-sectors-and-sector-groups.c",
+    .name_ja = "ckan.opendata.swiss - {'de': 'full-sectors-and-sector-groups.csv', 'en': 'full-sectors-and-sector-groups.csv', 'fr': 'full-sectors-and-sector-groups.c",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=78a91ac4-ee86-4fee-8ba3-5061fe5be5e8&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 78a91ac4-ee86-4fee-8ba3-5061fe5be5e8 "
+      "({'de': 'full-sectors-and-sector-groups.csv', 'en': "
+      "'full-sectors-and-sector-groups.csv', 'fr': "
+      "'full-sectors-and-sector-groups.csv', 'it': "
+      "'full-sectors-and-sector-groups.csv'}) from dataset {'de': "
+      "'Sektoren und Sektorengruppen', 'en': 'Sectors and sector "
+      "groups', 'fr': 'Secteurs et groupes de secteurs', 'it': 'Settori "
+      "e gruppi di settori'} on ckan.opendata.swiss. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_CE4A152A62", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, January 2022",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, January 2022",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=b2030038-f1cc-4c53-85db-ed7b5e91bbff&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource b2030038-f1cc-4c53-85db-ed7b5e91bbff "
+      "(Dispensed Items by GP and Pharmacy, January 2022) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_CEB32606E8", .name = "admin.opendata.az - Elektrik enerjisinin 2021-2025-ci illər üzrə "
+      "istehsal göstəriciləri",
+    .name_ja = "admin.opendata.az - Elektrik enerjisinin 2021-2025-ci illər üzrə istehsal göstəriciləri",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=b43180f9-329b-444b-99b3-487860dd8938&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource b43180f9-329b-444b-99b3-487860dd8938 "
+      "(Elektrik enerjisinin 2021-2025-ci illər üzrə istehsal "
+      "göstəriciləri) from dataset Elektrik enerjisinin aylıq və illik "
+      "istehsal göstəriciləri on admin.opendata.az. datastore_search "
+      "API, offset paging, deeper pass beyond batch 64's first "
+      "60/portal." },
+
+  { .id = "JO65_CKANDS_D41B114744", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, September 2019",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, September 2019",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=5ec81ccf-ef37-4563-9fd0-37aa8ae49e84&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 5ec81ccf-ef37-4563-9fd0-37aa8ae49e84 "
+      "(Dispensed Items by GP and Pharmacy, September 2019) from "
+      "dataset Dispensing by Contractor on "
+      "ckan.publishing.service.gov.uk. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_D6613E57A3", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, December 2021",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, December 2021",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=aad43984-2910-4344-9ef2-a21956b39c9f&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource aad43984-2910-4344-9ef2-a21956b39c9f "
+      "(Dispensed Items by GP and Pharmacy, December 2021) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_D723E537AA", .name = "admin.opendata.az - 2025-ci il ərzində Müdafiə Nazirliyinə daxil "
+      "olan vətəndaş müraciətləri barədə illik məlumat",
+    .name_ja = "admin.opendata.az - 2025-ci il ərzində Müdafiə Nazirliyinə daxil olan vətəndaş müraciətləri barədə illik məlumat",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=86ee0923-2a6b-4e41-8580-56ef57a1b53c&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 86ee0923-2a6b-4e41-8580-56ef57a1b53c "
+      "(2025-ci il ərzində Müdafiə Nazirliyinə daxil olan vətəndaş "
+      "müraciətləri barədə illik məlumat) from dataset 2025-ci il "
+      "ərzində Müdafiə Nazirliyinə daxil olan vətəndaş müraciətləri "
+      "barədə illik məlumat on admin.opendata.az. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_DB03D41A97", .name = "admin.opendata.az - Ərazilər üzrə elektrik təchizatında "
+      "planlaşdırılan fasilə tarixləri (Noyabr 2026)",
+    .name_ja = "admin.opendata.az - Ərazilər üzrə elektrik təchizatında planlaşdırılan fasilə tarixləri (Noyabr 2026)",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=24d595c9-fae8-4f70-9651-ac82772505f1&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 24d595c9-fae8-4f70-9651-ac82772505f1 "
+      "(Ərazilər üzrə elektrik təchizatında planlaşdırılan fasilə "
+      "tarixləri (Noyabr 2026)) from dataset Ərazilər üzrə elektrik "
+      "təchizatında planlaşdırılan fasilə tarixləri (aylıq) on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_DDF73E9474", .name = "ckan.opendata.swiss - {'de': 'BfR_Fahrzeugmapping.csv', 'en': "
+      "'BfR_Fahrzeugmapping.csv', 'fr': 'BfR_Fahrzeugmapping.csv', "
+      "'it': 'BfR_Fahrzeugmapping.c",
+    .name_ja = "ckan.opendata.swiss - {'de': 'BfR_Fahrzeugmapping.csv', 'en': 'BfR_Fahrzeugmapping.csv', 'fr': 'BfR_Fahrzeugmapping.csv', 'it': 'BfR_Fahrzeugmapping.c",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=791b8b7e-0cd7-444b-abcb-835a75ef4c84&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 791b8b7e-0cd7-444b-abcb-835a75ef4c84 "
+      "({'de': 'BfR_Fahrzeugmapping.csv', 'en': "
+      "'BfR_Fahrzeugmapping.csv', 'fr': 'BfR_Fahrzeugmapping.csv', "
+      "'it': 'BfR_Fahrzeugmapping.csv'}) from dataset {'de': "
+      "'Barrierefreies Reisen - Rollstuhlzugänglichkeit', 'en': "
+      "'Accessible travel - Wheelchair accessibility', 'fr': 'En route "
+      "sans barrières - Accessibilité des fauteuils roulants', 'it': "
+      "'In viaggio senza barriere - Accessibilità alle sedie a "
+      "rotelle'} on ckan.opendata.swiss. datastore_search API, offset "
+      "paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F107BE5FE3", .name = "ckan.opendata.swiss - {'de': 'full-timetable-field-number.csv', "
+      "'en': 'full-timetable-field-number.csv', 'fr': "
+      "'full-timetable-field-number.csv', 'it'",
+    .name_ja = "ckan.opendata.swiss - {'de': 'full-timetable-field-number.csv', 'en': 'full-timetable-field-number.csv', 'fr': 'full-timetable-field-number.csv', 'it'",
+    .category = "open-data", .portal = "https://ckan.opendata.swiss",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.opendata.swiss/api/3/action/datastore_search?resource_id=61752631-c4b1-4c8d-8d00-300ff3a9a436&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 61752631-c4b1-4c8d-8d00-300ff3a9a436 "
+      "({'de': 'full-timetable-field-number.csv', 'en': "
+      "'full-timetable-field-number.csv', 'fr': "
+      "'full-timetable-field-number.csv', 'it': "
+      "'full-timetable-field-number.csv'}) from dataset {'de': "
+      "'Fahrplanfeldnummern', 'en': 'Timetable Field Numbers', 'fr': "
+      "'Numéros de lignes et tableaux-horaires', 'it': 'Numeri di "
+      "quadri d’orario'} on ckan.opendata.swiss. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F2094FB8F9", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, December 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, December 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=e17bdb59-a9bd-4a30-ba3d-33aae2c229a2&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource e17bdb59-a9bd-4a30-ba3d-33aae2c229a2 "
+      "(Dispensed Items by GP and Pharmacy, December 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F70E51C1EB", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, October 2020",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, October 2020",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=0535a599-2fdc-456b-969f-7aa0fc56a6ab&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 0535a599-2fdc-456b-969f-7aa0fc56a6ab "
+      "(Dispensed Items by GP and Pharmacy, October 2020) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F87879072D", .name = "admin.opendata.az - Vətəndaşların qəbul qrafiki",
+    .name_ja = "admin.opendata.az - Vətəndaşların qəbul qrafiki",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=44b2c8fb-8c8a-4fb6-ae78-faa5aa0f7501&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 44b2c8fb-8c8a-4fb6-ae78-faa5aa0f7501 "
+      "(Vətəndaşların qəbul qrafiki) from dataset Azərbaycan "
+      "Respublikasının Maliyyə Monitorinqi Xidmətində vətəndaşların "
+      "qəbulu qrafiki on admin.opendata.az. datastore_search API, "
+      "offset paging, deeper pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F8CF022EE7", .name = "admin.opendata.az - Elektrik enerjisinin 2026-cı ilin ayları "
+      "üzrə son istehlak göstəriciləri",
+    .name_ja = "admin.opendata.az - Elektrik enerjisinin 2026-cı ilin ayları üzrə son istehlak göstəriciləri",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=146c1ed5-953d-4dff-a628-cf2a070f3f6f&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 146c1ed5-953d-4dff-a628-cf2a070f3f6f "
+      "(Elektrik enerjisinin 2026-cı ilin ayları üzrə son istehlak "
+      "göstəriciləri) from dataset Elektrik enerjisinin aylar və illər "
+      "üzrə son istehlak göstəriciləri on admin.opendata.az. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_F8EB60F92D", .name = "admin.opendata.az - Qəbələ rayonunda istismarına icazə verilmiş "
+      "obyektlər",
+    .name_ja = "admin.opendata.az - Qəbələ rayonunda istismarına icazə verilmiş obyektlər",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=97c172a5-31ef-4a80-952c-09e2e88a4ccd&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 97c172a5-31ef-4a80-952c-09e2e88a4ccd "
+      "(Qəbələ rayonunda istismarına icazə verilmiş obyektlər) from "
+      "dataset Qəbələ rayonunda istismarına icazə verilmiş "
+      "qeyri-yaşayış binalarının siyahısı.obyektlər on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_FBF30FD783", .name = "ckan.publishing.service.gov.uk - Dispensed Items by GP and "
+      "Pharmacy, April 2022",
+    .name_ja = "ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, April 2022",
+    .category = "open-data", .portal = "https://ckan.publishing.service.gov.uk",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ckan.publishing.service.gov.uk/api/3/action/datastore_search?resource_id=08889b5e-4571-4ef8-875e-be1b49ba2c75&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 08889b5e-4571-4ef8-875e-be1b49ba2c75 "
+      "(Dispensed Items by GP and Pharmacy, April 2022) from dataset "
+      "Dispensing by Contractor on ckan.publishing.service.gov.uk. "
+      "datastore_search API, offset paging, deeper pass beyond batch "
+      "64's first 60/portal." },
+
+  { .id = "JO65_CKANDS_FF8C3A7F7B", .name = "admin.opendata.az - Qəbələ rayonunda fəaliyyət göstərən "
+      "bələdiyyələri",
+    .name_ja = "admin.opendata.az - Qəbələ rayonunda fəaliyyət göstərən bələdiyyələri",
+    .category = "open-data", .portal = "https://admin.opendata.az",
+    .record_type = "dataset-record",
+    .tags = "\"ckan\",\"datastore\",\"open-data\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://admin.opendata.az/api/3/action/datastore_search?resource_id=650ea9ec-30e3-4b34-b498-fb036750c060&limit=100&offset=0",
+    .array_path = "result.records",
+    .id_keys = "_id",
+    .interval = 604800,
+    .page_param = "offset",
+    .page_size = 100,
+    .timeout_ms = 40000,
+    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .description = "CKAN datastore resource 650ea9ec-30e3-4b34-b498-fb036750c060 "
+      "(Qəbələ rayonunda fəaliyyət göstərən bələdiyyələri) from dataset "
+      "Qəbələ rayonunda fəaliyyət göstərən bələdiyyələr on "
+      "admin.opendata.az. datastore_search API, offset paging, deeper "
+      "pass beyond batch 64's first 60/portal." },
+
 };
 
 HP_REGISTER_TABLE(HP3B65_CKANDS)

@@ -172,6 +172,7 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
 int http_last_tls_cause(void) { return g_fx_tls; }
 static const char *g_fx_eff_host = "";
 const char *http_last_effective_host(void) { return g_fx_eff_host; }
+int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }

@@ -4,6 +4,7 @@
  * on ctx->source_id. Real fetch or honest-empty. No API keys.
  *
  *   ADSB_LOL         api.adsb.lol/v2/{hex|reg|callsign}/<e>   (JSON, live ADS-B)
+ *   AIRPLANES_LIVE   api.airplanes.live/v2/{hex|reg|callsign}/<e> (JSON)
  *   OPENSKY_STATES   opensky-network.org/api/states/all?icao24=<hex> (JSON)
  *   PLANESPOTTERS    api.planespotters.net/pub/photos/{hex|reg}/<e> (JSON) */
 #include "source.h"
@@ -232,6 +233,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!enc) return 0;
   int n = 0;
   if      (!strcmp(sid, "ADSB_LOL"))       n = run_reapi(ctx, sink, "api.adsb.lol", "ADSB_LOL", enc, kind);
+  else if (!strcmp(sid, "AIRPLANES_LIVE")) n = run_reapi(ctx, sink, "api.airplanes.live", "AIRPLANES_LIVE", enc, kind);
   else if (!strcmp(sid, "OPENSKY_STATES")) n = run_opensky(ctx, sink, enc, kind);
   else if (!strcmp(sid, "PLANESPOTTERS"))  n = run_planespotters(ctx, sink, enc, kind);
   free(enc);
@@ -248,6 +250,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
 AV_DEF(av_adsblol_def, "ADSB_LOL", "ADSB.lol Aircraft",
   "adsb.lol keyless live ADS-B by hex/registration/callsign (position, type).");
+AV_DEF(av_airplaneslive_def, "AIRPLANES_LIVE", "airplanes.live Aircraft",
+  "airplanes.live keyless live ADS-B by hex/registration/callsign.");
 AV_DEF(av_opensky_def, "OPENSKY_STATES", "OpenSky Network States",
   "OpenSky keyless state vectors filtered by ICAO24 hex (callsign, country, position).");
 AV_DEF(av_planespotters_def, "PLANESPOTTERS", "Planespotters Photos",

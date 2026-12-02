@@ -6,8 +6,14 @@ import SwiftUI
 struct SearchTab: View {
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var nav: MapNavigation
+    @EnvironmentObject var auth: AuthSession
     @Environment(\.theme) private var theme
+    @Environment(\.horizontalSizeClass) private var hSize
     @StateObject private var store = SearchStore()
+
+    /// "Save as alert" draft (moved from the removed Workspace › Queries
+    /// screen); presented in the same `AlertEditor` the Alerts screen uses.
+    @State private var alertDraft: AlertRule?
 
     @State private var query = ""
     @State private var suggestions: [String] = []
@@ -92,21 +98,41 @@ struct SearchTab: View {
             .navigationTitle("Search")
             .toolbar {
                 // Roadmap 38 — reach the (server-synced) search history. Re-run
-                // a past query straight from the row.
+                // a past query straight from the row, on the surface for the
+                // row's OWN kind (`MapNavigation.rerunSearch`): an osint row is
+                // an investigation here, an intel row goes to the Intel search,
+                // an entity row to the Entities browser where there is one.
+                // Anything else is left alone rather than replayed as an LLM
+                // investigation it never was.
                 ToolbarItem(placement: .compatPrimary) {
                     NavigationLink {
                         SearchHistoryView(onRerun: { entry in
-                            if let q = (entry.params?["q"]?.value as? String)
-                                    ?? (entry.params?["query"]?.value as? String),
-                               !q.isEmpty {
-                                Task { await run(q) }
-                            }
+                            _ = nav.rerunSearch(kind: entry.kind,
+                                                params: entry.params,
+                                                entitiesReachable: entitiesReachable)
                         })
                     } label: {
                         Image(systemName: "clock.arrow.circlepath")
                     }
                     .accessibilityLabel("Search history")
                 }
+                // Turn the query being typed into a "Describe it in words"
+                // alert rule. A finished or running investigation offers the
+                // same from its context menu (`runLink`).
+                if canCreateAlerts {
+                    ToolbarItem(placement: .compatPrimary) {
+                        Button {
+                            alertDraft = AlertRule.draft(mode: "llm", q: "", nlQuery: trimmedQuery)
+                        } label: {
+                            Image(systemName: "bell.badge")
+                        }
+                        .disabled(trimmedQuery.isEmpty)
+                        .accessibilityLabel("Save as alert")
+                    }
+                }
+            }
+            .sheet(item: $alertDraft) { rule in
+                AlertEditor(rule: rule, onSave: { _ in alertDraft = nil })
             }
             .searchable(
                 text: $query,
@@ -185,6 +211,34 @@ struct SearchTab: View {
             SearchRunCard(run: item)
         }
         .buttonStyle(.plain)
+        .contextMenu {
+            if canCreateAlerts {
+                Button {
+                    alertDraft = AlertRule.draft(mode: "llm", q: "", nlQuery: item.query)
+                } label: {
+                    Label("Save as alert", systemImage: "bell.badge")
+                }
+            }
+        }
+    }
+
+    /// The server refuses alert-rule creation below analyst (same test as
+    /// `SavedSearchesView.canCreateAlerts`), so a viewer is not offered it.
+    private var canCreateAlerts: Bool {
+        switch auth.me?.tenant?.role {
+        case "owner", "admin", "analyst": return true
+        default: return false
+        }
+    }
+
+    /// The Entities browser exists only on the sidebar layout (same test as
+    /// `RootView.shell`).
+    private var entitiesReachable: Bool {
+        #if os(macOS)
+        return true
+        #else
+        return hSize == .regular
+        #endif
     }
 
     /// How lit the background is. A run in flight drives it to full; otherwise

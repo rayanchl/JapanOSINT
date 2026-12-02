@@ -76,8 +76,18 @@ const char *http_client_host_at(http_client *c, int i,
  * control could OOM the process at will. curl's own CURLOPT_MAXFILESIZE only
  * looks at the advertised Content-Length, which a bomb does not advertise, so
  * the ceiling has to be counted here on the decompressed stream.
- * JO_HTTP_MAX_BODY overrides (bytes); 0 disables. */
-#define HTTP_MAX_BODY_DEFAULT (64u * 1024u * 1024u)
+ * JO_HTTP_MAX_BODY overrides (bytes); 0 disables.
+ *
+ * THERE IS NO DEFAULT CEILING since 2026-11-29 (the owner's decision): the
+ * 64 MB default refused every dataset whose complete answer is one large
+ * export — 72 OpenDataSoft rows in one pass — and a bound that fails closed
+ * on real data was costing more than the bomb it guards against. The counting
+ * stays: an operator bounds a small deployment with $JO_HTTP_MAX_BODY, one
+ * source is bounded from its settings page, and a caller that passes its own
+ * ceiling (http_request_max) still gets it. What is given up is stated, not
+ * hidden: with nothing set, an upstream can make one worker hold as much as
+ * it cares to send. */
+#define HTTP_MAX_BODY_DEFAULT 0u
 
 /* pthread_once, not the `static int done` flag this used to carry with the
  * comment "racy-but-idempotent: same value either way".
@@ -611,6 +621,11 @@ int http_last_transport_error(void) { return g_last_te; }
 /* Which TLS failure, if the last attempt was one — see httpclient.h. Same
  * thread-local reasoning as g_last_te. */
 static __thread int g_last_tls = HTTP_TLS_NONE;
+/* The last failure on this thread was OUR body ceiling aborting the transfer,
+ * not the transport: the fetch-failure records read it so their remedy names
+ * the ceiling instead of sending a reader after the network. */
+static __thread int g_last_body_over;
+int http_last_body_over(void) { return g_last_body_over; }
 
 int http_last_tls_cause(void) { return g_last_tls; }
 
@@ -620,7 +635,7 @@ const char *http_last_effective_host(void) { return g_last_eff_host; }
  * run that made no request used to read the previous source's cause back out
  * of them and print it in its own fetch-failure notice. The scheduler clears
  * them at the start of every run. */
-void http_reset_last_error(void) { g_last_te = HTTP_TE_NONE; g_last_tls = HTTP_TLS_NONE; }
+void http_reset_last_error(void) { g_last_te = HTTP_TE_NONE; g_last_tls = HTTP_TLS_NONE; g_last_body_over = 0; }
 
 const char *http_tls_cause_name(int cause) {
   switch (cause) {
@@ -874,6 +889,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   g_redirect_url[0] = 0;
   g_last_te = HTTP_TE_OTHER;            /* every early refusal below is "other" */
   g_last_tls = HTTP_TLS_NONE;           /* nothing below this is a TLS verdict */
+  g_last_body_over = 0;
   /* Defensive: a NULL client/method/url must never segfault the process.
    * On-demand runs (e.g. dataapi_layer) may invoke an HTTP-backed collector
    * without a client wired up; treat that as a hard failure (rc=1 → caller
@@ -1033,6 +1049,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   *retry_after_ms = hs.retry_after_ms;
 
   if (rc != CURLE_OK) {
+    if (b.over || rc == CURLE_FILESIZE_EXCEEDED) g_last_body_over = 1;
     if (b.over || rc == CURLE_FILESIZE_EXCEEDED)
       fprintf(stderr, "[http] %s: response exceeded %zu byte ceiling\n",
               url, b.cap);

@@ -10,18 +10,6 @@
 
 export const MODALITIES = ['point', 'heatmap', 'line', 'polygon', 'raster'];
 
-// Order the panel lists categories in. Anything the server sends that is not
-// in this list is appended after it, in first-seen order — a category is
-// never dropped for being unknown.
-export const CATEGORY_ORDER = [
-  'crime', 'safety', 'seismic', 'hazard', 'environment', 'weather', 'ocean',
-  'transport', 'health', 'economy', 'statistics', 'government', 'defense',
-  'industry', 'infrastructure', 'telecom', 'satellite', 'cameras', 'cyber',
-  'tourism', 'culture', 'food', 'agriculture', 'wildlife', 'social',
-  'marketplace', 'classifieds', 'commercial', 'geospatial', 'mapping',
-  'intelligence',
-];
-
 // Presentation colour for a server-only layer (one the client has no
 // hand-written style for). Keyed on category so a group reads as a group.
 const CATEGORY_COLORS = {
@@ -70,7 +58,10 @@ function pickModality(v) {
  * Entry shape:
  *   { id, serverId, name, category, modality, data_type, kind, sources,
  *     records_geocoded, temporal, color, icon, endpoint, hidden, sensitive,
- *     subtitle, clientOnly, temporalKey }
+ *     subtitle, clientOnly, temporalKey, serverOrder }
+ *
+ * `serverOrder` is the layer's index in the server's response (null for a
+ * client-only entry); groupByCategory orders categories by it.
  *
  * Client ids (camelCase) are kept as the map-layer id when a client entry
  * matches a server layer on its endpoint slug, so the existing per-layer
@@ -79,10 +70,11 @@ function pickModality(v) {
  */
 export function buildCatalog(serverLayers, clientDefs) {
   const server = new Map();
+  const order = new Map();
   if (Array.isArray(serverLayers)) {
-    for (const l of serverLayers) {
-      if (l && typeof l.id === 'string' && l.id) server.set(l.id, l);
-    }
+    serverLayers.forEach((l, i) => {
+      if (l && typeof l.id === 'string' && l.id && !server.has(l.id)) { server.set(l.id, l); order.set(l.id, i); }
+    });
   }
   const catalog = {};
   const claimed = new Set();
@@ -94,6 +86,7 @@ export function buildCatalog(serverLayers, clientDefs) {
     catalog[id] = {
       id,
       serverId: srv ? srv.id : null,
+      serverOrder: srv ? order.get(srv.id) : null,
       name: srv?.name || def.name || id,
       category: normaliseCategory(srv ? srv.category : def.category),
       modality: srv ? pickModality(srv.modality) : null,
@@ -123,6 +116,7 @@ export function buildCatalog(serverLayers, clientDefs) {
     catalog[sid] = {
       id: sid,
       serverId: sid,
+      serverOrder: order.get(sid),
       name: srv.name || sid,
       category,
       modality: pickModality(srv.modality),
@@ -146,22 +140,31 @@ export function buildCatalog(serverLayers, clientDefs) {
 }
 
 /**
- * Group visible catalogue entries by category, in CATEGORY_ORDER first and
- * then every other category the server sent, in first-seen order.
+ * Group visible catalogue entries by category, in the SERVER's order: a
+ * category is placed where it first appears in the GET /api/layers response
+ * (curated layers in core/layers.def table order, then declared, then
+ * generated ones — miscapi_list_layers). No category name is listed here.
+ * A category only client-only entries carry (or every category, while the
+ * server has not answered) follows, in first-seen catalogue order. A hidden
+ * entry still places its category; it is just not listed in it.
+ * Categories are compared case-insensitively (normaliseCategory).
  * Returns [[category, [ids...]], ...]. Never drops a category.
  */
 export function groupByCategory(catalog) {
-  const groups = new Map();
-  for (const cat of CATEGORY_ORDER) groups.set(cat, []);
+  const groups = new Map();   // category -> { first, seen, ids }
+  let seen = 0;
   for (const [id, entry] of Object.entries(catalog || {})) {
-    if (!entry || entry.hidden) continue;
+    if (!entry) continue;
     const cat = normaliseCategory(entry.category);
-    if (!groups.has(cat)) groups.set(cat, []);
-    groups.get(cat).push(id);
+    let g = groups.get(cat);
+    if (!g) { g = { first: Infinity, seen: seen++, ids: [] }; groups.set(cat, g); }
+    if (Number.isFinite(entry.serverOrder) && entry.serverOrder < g.first) g.first = entry.serverOrder;
+    if (!entry.hidden) g.ids.push(id);
   }
-  const out = [];
-  for (const [cat, ids] of groups) if (ids.length > 0) out.push([cat, ids]);
-  return out;
+  return [...groups.entries()]
+    .filter(([, g]) => g.ids.length > 0)
+    .sort(([, a], [, b]) => (a.first === b.first ? a.seen - b.seen : a.first - b.first))
+    .map(([cat, g]) => [cat, g.ids]);
 }
 
 /**

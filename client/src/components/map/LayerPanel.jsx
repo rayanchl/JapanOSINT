@@ -279,8 +279,8 @@ export default function LayerPanel({
     });
   };
 
-  // Grouped by the SERVER's category. A category this client has never
-  // heard of is appended, not dropped.
+  // Grouped by the SERVER's category, in the order the server first lists
+  // each one (the client holds no category order of its own).
   const groups = groupByCategory(catalog).map(([cat, ids]) => [cat, ids.filter((id) => layers[id])]);
 
   const activeCount = Object.values(layers).filter((l) => l.visible).length;

@@ -118,5 +118,18 @@ walk is stable); 251 Argentine CKAN rows whose portals serve no `_id` (the
 engine content-hashes each record — nothing is lost, but a revised record lands
 as a new row); 367 OpenDataSoft rows over 20,000 records with a partial order;
 and the ~2,500 CKAN titles taken from a first text column, which is the best
-those tables offer. The manifests of the converted rows were not rewritten; the
-C is the maintained copy.
+those tables offer.
+
+## Follow-up, 2026-11-29
+
+* The manifests of all 1,044 export-converted OpenDataSoft rows now match the C.
+* 203 more partially-ordered rows (20,000 to 300,000 records) read whole from
+  `/exports/json`; 72 were tried and reverted to paging because the export
+  exceeds the 64 MB response ceiling. Eight of the 203 collapse repeats, which
+  in a single-request read are byte-identical records.
+* The 88 `dadosabertos.bndes.gov.br` rows are restored and listed in
+  `docs/down-sources.tsv` (CLAUDE.md rule 1b): unreadable from the measuring
+  container, not known to be dead.
+* `JO63_EUODS_67C6DE3BA3` removed as a duplicate of
+  `eur-ods-stras-prenom-nouveaux-nes`.
+* Registered count 110,282.

@@ -1,0 +1,5 @@
+id	host	removed	reason
+JO63_EUODS_67C6DE3BA3	data.strasbourg.eu	2026-11-29	second reading of dataset prenom-nouveaux-nes, which eur-ods-stras-prenom-nouveaux-nes (vsrc13_europe_data_5.c) already reads whole from the same exports/json URL; the duplicate became visible to dup-endpoint when this row moved from the paged records URL to the export
+JO64_EUODS_0542D6D886	hub.huwise.com	2026-12-01	second reading of a dataset an older vsrc13_europe_data_4.c row already reads whole from the same exports/json URL; visible to dup-endpoint once this row moved to the export
+JO63_EUODS_D9EAE2ACDE	data.paysdelaloire.fr	2026-12-01	second reading of a dataset an older vsrc13_europe_data_4.c row already reads whole from the same exports/json URL; visible to dup-endpoint once this row moved to the export
+JO63_EUODS_AC6B49C87E	public.opendatasoft.com	2026-12-01	second reading of a dataset an older vsrc13_europe_data_4.c row already reads whole from the same exports/json URL; visible to dup-endpoint once this row moved to the export
