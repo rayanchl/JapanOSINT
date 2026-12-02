@@ -297,6 +297,7 @@ static const hp_source HP3_SOCIETY[] = {
     .tags = "\"politics\",\"person\",\"wikidata\",\"legislature\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.wikidata.org/w/api.php?action=wbsearchentities&search={q}&language=en&format=json&limit=50&type=item",
+    .page_param = "continue", .page_size = 50, .page_zero_based = 1,
     .array_path = "search",
     .description = "Structured records for political offices and the people who hold "
       "them, with the start and end dates of each term and the citation "

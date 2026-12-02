@@ -28,6 +28,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"research\",\"science\",\"bibliometrics\",\"openalex\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.openalex.org/works?search={q}&per-page=100",
+    .page_param = "page",
     .array_path = "results",
     .description = "The open scholarly graph: every paper with its authors and their "
       "institutional affiliations at time of publication, funders and "
@@ -43,6 +44,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"research\",\"science\",\"person\",\"openalex\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.openalex.org/authors?search={q}&per-page=100",
+    .page_param = "page",
     .array_path = "results",
     .description = "Disambiguated researcher records with ORCID, every institutional "
       "affiliation and the years held, works and citation counts, and "
@@ -56,9 +58,11 @@ static const hp_source HP3_RESEARCH[] = {
     .record_type = "scholarly-work",
     .tags = "\"research\",\"science\",\"doi\",\"crossref\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.crossref.org/works?query={q}&rows=100",
+    .url = "https://api.crossref.org/works?query={q}&rows=100&cursor=*",
+    .next_path = "message.next-cursor",
+    .next_tmpl = "https://api.crossref.org/works?query={q}&rows=100&cursor={v}",
     .array_path = "message.items",
-    .id_keys = "resource.primary.URL",
+    .id_keys = "DOI",
     .title_keys = "title.0",
     .description = "The DOI registration agency metadata: title, all authors with "
       "ORCID and affiliation strings, publisher, journal, publication "
@@ -117,6 +121,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"health\",\"clinical-trial\",\"research\",\"pharma\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://clinicaltrials.gov/api/v2/studies?query.term={q}&pageSize=100",
+    .next_path = "nextPageToken", .next_tmpl = "https://clinicaltrials.gov/api/v2/studies?query.term={q}&pageSize=100&pageToken={v}",
     .array_path = "studies",
     .description = "Registered interventional and observational studies with the "
       "sponsor and collaborators, every participating facility and its "
@@ -149,6 +154,8 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"research\",\"europe\",\"openaire\",\"funding\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.openaire.eu/search/publications?title={q}&format=json&size=50",
+    .id_keys = "header.dri:objIdentifier.$",
+    .page_param = "page",
     .description = "The European open science graph linking publications, datasets, "
       "software and projects to their EU funding programmes and grant "
       "agreements. The project linkage names the Horizon grant and "
@@ -180,6 +187,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"reference\",\"wikidata\",\"knowledge-graph\",\"entity\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.wikidata.org/w/api.php?action=wbsearchentities&search={q}&language=en&format=json&limit=50",
+    .page_param = "continue", .page_size = 50, .page_zero_based = 1,
     .array_path = "search",
     .description = "The structured knowledge base behind Wikipedia: entity "
       "identifiers, labels and descriptions in every language, and "
@@ -241,6 +249,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"research\",\"biology\",\"ncbi\",\"taxonomy\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&term={q}&retmode=json&retmax=100",
+    .page_param = "retstart", .page_size = 100,
     .array_path = "esearchresult.idlist",
     .description = "The NCBI entry point across taxonomy, nucleotide, protein, gene "
       "and BioProject databases. BioProject and BioSample records name "
@@ -255,6 +264,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"research\",\"biomedical\",\"pubmed\",\"ncbi\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term={q}&retmode=json&retmax=100",
+    .page_param = "retstart", .page_size = 100,
     .array_path = "esearchresult.idlist",
     .description = "The authoritative biomedical citation index, returning the PMID "
       "set for a query, each resolvable to full metadata including MeSH "
@@ -268,6 +278,7 @@ static const hp_source HP3_RESEARCH[] = {
     .tags = "\"research\",\"biology\",\"ncbi\",\"sequence\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nuccore&term={q}&retmode=json&retmax=100",
+    .page_param = "retstart", .page_size = 100,
     .array_path = "esearchresult.idlist",
     .description = "The GenBank nucleotide collection, returning the accession set "
       "for a query. Each accession resolves to a record naming the "
