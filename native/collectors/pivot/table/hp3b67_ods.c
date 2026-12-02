@@ -44,7 +44,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2DB3EE0CF6", .name = "opendata.brussel.be - Commerces bruxellois acceptant la Zinne "
       "(monnaie locale bruxelloise)",
     .name_ja = "opendata.brussel.be - Commerces bruxellois acceptant la Zinne (monnaie locale bruxelloise)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -293,7 +293,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_526514795B", .name = "opendata.brussel.be - Itinéraires cyclables régionaux en Région "
       "de Bruxelles-Capitale",
     .name_ja = "opendata.brussel.be - Itinéraires cyclables régionaux en Région de Bruxelles-Capitale",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -328,7 +328,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C69823A73A", .name = "opendata.brussel.be - Food trucks et autres commerces ambulants "
       "de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Food trucks et autres commerces ambulants de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -505,7 +505,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_61986B9557", .name = "opendata.brussel.be - Places de parking Kiss and Ride recensées "
       "par Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking Kiss and Ride recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -525,7 +525,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_62A1D838FC", .name = "opendata.brussel.be - Zones de police de la Région de "
       "Bruxelles-Capitale",
     .name_ja = "opendata.brussel.be - Zones de police de la Région de Bruxelles-Capitale",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_safety", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -544,7 +544,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_4E69662375", .name = "opendata.brussel.be - ​Informatiedragers in de Nederlandstalige "
       "bibliotheken",
     .name_ja = "opendata.brussel.be - ​Informatiedragers in de Nederlandstalige bibliotheken",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -564,7 +564,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_7C0857AD74", .name = "opendata.brussel.be - Monuments funéraires du cimetière de "
       "Laeken",
     .name_ja = "opendata.brussel.be - Monuments funéraires du cimetière de Laeken",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -718,7 +718,7 @@ static const hp_source HP3B67_ODS[] = {
       "et prémétro sur le territoire de la Ville de Bruxelles ou à "
       "proximité",
     .name_ja = "opendata.brussel.be - Entrées des stations souterraines de métro et prémétro sur le territoire de la Ville de Bruxelles ou à proximité",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -739,7 +739,7 @@ static const hp_source HP3B67_ODS[] = {
       "hospitalisations / traitement arrêtées au 27 juin 2023 "
       "(Belgique)",
     .name_ja = "opendata.brussel.be - Pandémie COVID-19 : statistiques hospitalisations / traitement arrêtées au 27 juin 2023 (Belgique)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -757,7 +757,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_4492EFCA8C", .name = "opendata.brussel.be - Aires de jeux et espaces sportifs publics "
       "gérés par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Aires de jeux et espaces sportifs publics gérés par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -777,7 +777,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F3A02531F2", .name = "opendata.brussel.be - Commerces recensés par hub.brussels situés "
       "sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Commerces recensés par hub.brussels situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -912,7 +912,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_A1520361CE", .name = "opendata.brussel.be - Capteurs de flux vélos et trottinettes "
       "gérés par Bruxelles Mobilité",
     .name_ja = "opendata.brussel.be - Capteurs de flux vélos et trottinettes gérés par Bruxelles Mobilité",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1066,7 +1066,7 @@ static const hp_source HP3B67_ODS[] = {
       "événementiels recensés par Visit.Brussels sur le territoire de "
       "la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Lieux culturels, touristiques et événementiels recensés par Visit.Brussels sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1086,7 +1086,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_FD77F3F49D", .name = "opendata.brussel.be - Bureaux de police de la zone Bruxelles "
       "CAPITALE Ixelles",
     .name_ja = "opendata.brussel.be - Bureaux de police de la zone Bruxelles CAPITALE Ixelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_safety", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1105,7 +1105,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F8935F2737", .name = "opendata.brussel.be - Places de parking pour vélos recensées par "
       "parking.brussels (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour vélos recensées par parking.brussels (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1142,7 +1142,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_77572C450C", .name = "opendata.brussel.be - Lieux culturels situés sur le territoire "
       "de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Lieux culturels situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1199,7 +1199,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EAB9A7B246", .name = "opendata.brussel.be - Théâtres situés sur le territoire de la "
       "Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Théâtres situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1238,7 +1238,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_5BBC62C787", .name = "opendata.brussel.be - Arbres remarquables situés sur le "
       "territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Arbres remarquables situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1275,7 +1275,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_2D0E1DCBCA", .name = "opendata.brussel.be - Bureaux de vote de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Bureaux de vote de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1294,7 +1294,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_43DE30F512", .name = "opendata.brussel.be - Places de parking pour livraison recensées "
       "par Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour livraison recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1335,7 +1335,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EBB4CB9BDF", .name = "opendata.brussel.be - Gares, arrêts de train et départs en temps "
       "réel en Région de Bruxelles-Capitale",
     .name_ja = "opendata.brussel.be - Gares, arrêts de train et départs en temps réel en Région de Bruxelles-Capitale",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1355,7 +1355,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_AE2D26C91B", .name = "opendata.brussel.be - Logements passifs et basse énergie de la "
       "Régie Foncière de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Logements passifs et basse énergie de la Régie Foncière de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_energy_utilities", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1447,7 +1447,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_521DBA5933", .name = "opendata.brussel.be - Fontaines ou pièces d'eau situées le long "
       "des voiries régionales en Région de Bruxelles-Capitale",
     .name_ja = "opendata.brussel.be - Fontaines ou pièces d'eau situées le long des voiries régionales en Région de Bruxelles-Capitale",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1524,7 +1524,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EEDB906FF9", .name = "opendata.brussel.be - Panneaux d'affichage électoral de la Ville "
       "de Bruxelles",
     .name_ja = "opendata.brussel.be - Panneaux d'affichage électoral de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1545,7 +1545,7 @@ static const hp_source HP3B67_ODS[] = {
       "vélos et vélos cargo gérés par Cycloparking (Région de "
       "Bruxelles-Capitale)",
     .name_ja = "opendata.brussel.be - Places de parking et boxes sécurisés pour vélos et vélos cargo gérés par Cycloparking (Région de Bruxelles-Capitale)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1731,7 +1731,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_ADFE6A17D1", .name = "opendata.brussel.be - Commerce du réseau \"Chiens admis - Dog "
       "friendly Place\" de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Commerce du réseau \"Chiens admis - Dog friendly Place\" de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1751,7 +1751,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C13AA83D3C", .name = "opendata.brussel.be - Œuvres du Parcours Street Art de la Ville "
       "de Bruxelles",
     .name_ja = "opendata.brussel.be - Œuvres du Parcours Street Art de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1771,7 +1771,7 @@ static const hp_source HP3B67_ODS[] = {
       "par Bruxelles Environnement et par Bruxelles Mobilité sur le "
       "territoire de la Ville de B",
     .name_ja = "opendata.brussel.be - Arbres gérés par la Ville de Bruxelles, par Bruxelles Environnement et par Bruxelles Mobilité sur le territoire de la Ville de B",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1787,7 +1787,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C23B3C5A23", .name = "opendata.brussel.be - Places de parking pour PMR recensées par "
       "Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour PMR recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1827,7 +1827,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_46095F72BB", .name = "opendata.brussel.be - Places de parking pour autocars recensées "
       "par Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour autocars recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1937,7 +1937,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2FFE3F18E4", .name = "opendata.brussel.be - Dropzones pour cyclopartage en flotte "
       "libre gérées par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Dropzones pour cyclopartage en flotte libre gérées par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1956,7 +1956,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EEF91B5005", .name = "opendata.brussel.be - Résultats des élections communales à la "
       "Ville de Bruxelles depuis 1976",
     .name_ja = "opendata.brussel.be - Résultats des élections communales à la Ville de Bruxelles depuis 1976",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1996,7 +1996,7 @@ static const hp_source HP3B67_ODS[] = {
       "projection situés sur le territoire de la Ville de Bruxelles "
       "(source ODWB)",
     .name_ja = "opendata.brussel.be - Salles de cinéma et autres lieux de projection situés sur le territoire de la Ville de Bruxelles (source ODWB)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2017,7 +2017,7 @@ static const hp_source HP3B67_ODS[] = {
       "particules fines PM10 (qualité de l'air en temps réel en Région "
       "de Bruxelles-Capitale)",
     .name_ja = "opendata.brussel.be - Concentration moyenne horaire de particules fines PM10 (qualité de l'air en temps réel en Région de Bruxelles-Capitale)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2037,7 +2037,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_89CAF260E7", .name = "opendata.brussel.be - Concentration moyenne horaire d’ozone O3 "
       "(qualité de l'air en Région de Bruxelles-Capitale)",
     .name_ja = "opendata.brussel.be - Concentration moyenne horaire d’ozone O3 (qualité de l'air en Région de Bruxelles-Capitale)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2057,7 +2057,7 @@ static const hp_source HP3B67_ODS[] = {
       "particules fines PM2.5 (qualité de l'air en Région de "
       "Bruxelles-Capitale)",
     .name_ja = "opendata.brussel.be - Concentration moyenne horaire de particules fines PM2.5 (qualité de l'air en Région de Bruxelles-Capitale)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2136,7 +2136,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C76D75FB67", .name = "opendata.brussel.be - ​Gebruikers van de Nederlandstalige "
       "bibliotheken",
     .name_ja = "opendata.brussel.be - ​Gebruikers van de Nederlandstalige bibliotheken",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2156,7 +2156,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_A469D17D89", .name = "opendata.brussel.be - Recycleries, ressourceries et Repair "
       "Café’s situés sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Recycleries, ressourceries et Repair Café’s situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2229,7 +2229,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_B14321E5C0", .name = "opendata.brussel.be - ​Uitleningen en raadplegingen in de "
       "Nederlandstalige bibliotheken",
     .name_ja = "opendata.brussel.be - ​Uitleningen en raadplegingen in de Nederlandstalige bibliotheken",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2249,7 +2249,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F7805F792F", .name = "opendata.brussel.be - Chemins piétons et forestiers cyclables "
       "recensés par Bruxelles Mobilité",
     .name_ja = "opendata.brussel.be - Chemins piétons et forestiers cyclables recensés par Bruxelles Mobilité",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2288,7 +2288,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_76348381E6", .name = "opendata.brussel.be - Patrimoine artistique de voiries "
       "régionales - Monuments",
     .name_ja = "opendata.brussel.be - Patrimoine artistique de voiries régionales - Monuments",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2421,7 +2421,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_53C47CE85D", .name = "opendata.brussel.be - Déchets",
     .name_ja = "opendata.brussel.be - Déchets",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2457,7 +2457,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DCF9E11CFE", .name = "opendata.brussel.be - Maisons médicales / centres de soins de "
       "santé situés sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Maisons médicales / centres de soins de santé situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2476,7 +2476,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_9B8B00A3CC", .name = "opendata.brussel.be - Nombre d'élèves dans les écoles gérées par "
       "la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Nombre d'élèves dans les écoles gérées par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_education", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2497,7 +2497,7 @@ static const hp_source HP3B67_ODS[] = {
       "néerlandophones situés sur le territoire de la Ville de "
       "Bruxelles",
     .name_ja = "opendata.brussel.be - Centres culturels francophones et néerlandophones situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2517,7 +2517,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_9C7AC4093C", .name = "opendata.brussel.be - Places de parking pour motos recensées par "
       "Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour motos recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2536,7 +2536,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_6F9758887E", .name = "opendata.brussel.be - Pharmacies",
     .name_ja = "opendata.brussel.be - Pharmacies",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2652,7 +2652,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_5355920AB8", .name = "opendata.brussel.be - Pompes à vélo et bornes de réparations "
       "publiques recensées par Bruxelles Mobilité",
     .name_ja = "opendata.brussel.be - Pompes à vélo et bornes de réparations publiques recensées par Bruxelles Mobilité",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2671,7 +2671,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E3771C2452", .name = "opendata.brussel.be - Monuments commémoratifs de la guerre de "
       "1914-1918",
     .name_ja = "opendata.brussel.be - Monuments commémoratifs de la guerre de 1914-1918",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2804,7 +2804,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DF386D7069", .name = "opendata.brussel.be - Arrêts de bus, tram et métro des sociétés "
       "de transport public sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Arrêts de bus, tram et métro des sociétés de transport public sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2821,7 +2821,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_0A1AD6D805", .name = "opendata.brussel.be - Aménagements cyclables recensés par "
       "Bruxelles Mobilité",
     .name_ja = "opendata.brussel.be - Aménagements cyclables recensés par Bruxelles Mobilité",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2841,7 +2841,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D14A3BB0F2", .name = "opendata.brussel.be - Capteurs de qualité de l'air en Belgique "
       "(IRCELINE)",
     .name_ja = "opendata.brussel.be - Capteurs de qualité de l'air en Belgique (IRCELINE)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2860,7 +2860,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F668517A4A", .name = "opendata.brussel.be - Infrastructures sportives gérées par la "
       "Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Infrastructures sportives gérées par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2896,7 +2896,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_6ECBD668E5", .name = "opendata.brussel.be - Voiries régionales sur le territoire de la "
       "Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Voiries régionales sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2932,7 +2932,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_03964FF9F6", .name = "opendata.brussel.be - Bibliothèques publiques francophones "
       "situées sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Bibliothèques publiques francophones situées sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3083,7 +3083,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_BF018651C4", .name = "opendata.brussel.be - Parkings publics",
     .name_ja = "opendata.brussel.be - Parkings publics",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3102,7 +3102,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_19711510C6", .name = "opendata.brussel.be - Bibliothèques publiques néerlandophones "
       "situées sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Bibliothèques publiques néerlandophones situées sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3141,7 +3141,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_73E5EE664A", .name = "opendata.brussel.be - Places de parking pour poids-lourds "
       "recensées par Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour poids-lourds recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3198,7 +3198,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2F765D0A7F", .name = "opendata.brussel.be - Places de parking réservées recensées par "
       "Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking réservées recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3365,7 +3365,7 @@ static const hp_source HP3B67_ODS[] = {
       "subventionnées par l’ONE et situées sur le territoire de la "
       "Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Écoles de devoirs francophones subventionnées par l’ONE et situées sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_education", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3404,7 +3404,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_59A007ED50", .name = "opendata.brussel.be - Capteurs de bruit en Région de "
       "Bruxelles-Capitale (Bruxelles Environnement)",
     .name_ja = "opendata.brussel.be - Capteurs de bruit en Région de Bruxelles-Capitale (Bruxelles Environnement)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3443,7 +3443,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_BFA0735F60", .name = "opendata.brussel.be - Espaces sportifs publics situés sur le "
       "territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Espaces sportifs publics situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3521,7 +3521,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_AB82D10F53", .name = "opendata.brussel.be - Places de parking pour taxis recensées par "
       "Bruxelles Mobilité (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Places de parking pour taxis recensées par Bruxelles Mobilité (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3560,7 +3560,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_933A9562CD", .name = "opendata.brussel.be - Pandémie COVID-19 : statistiques mondiales "
       "arrêtées au 31 mars 2023",
     .name_ja = "opendata.brussel.be - Pandémie COVID-19 : statistiques mondiales arrêtées au 31 mars 2023",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3577,7 +3577,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_74DCC27FB8", .name = "opendata.brussel.be - Piste cyclable marquée (PCM) recensées par "
       "Bruxelles Mobilité",
     .name_ja = "opendata.brussel.be - Piste cyclable marquée (PCM) recensées par Bruxelles Mobilité",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3595,7 +3595,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_5AD1BD5186", .name = "opendata.brussel.be - Musées de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Musées de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3725,7 +3725,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_B7EAD8148F", .name = "www.data.brisbane.qld.gov.au - Flood Study — Cubberla Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Cubberla Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3744,7 +3744,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_684713A347", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2014–2015",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2014–2015",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3782,7 +3782,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DCB88B0C29", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2013–2014",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2013–2014",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3802,7 +3802,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EC6D596D13", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2016–2017",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2016–2017",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3822,7 +3822,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_29B5CA5EB2", .name = "www.data.brisbane.qld.gov.au - [Superseded] Flood Study — Lota "
       "Creek — Oct 2014",
     .name_ja = "www.data.brisbane.qld.gov.au - [Superseded] Flood Study — Lota Creek — Oct 2014",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3841,7 +3841,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C239D60B4A", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Airport Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Airport Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3879,7 +3879,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DAC1C1967C", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Enoggera Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Enoggera Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3952,7 +3952,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_587CA3FAE4", .name = "www.data.brisbane.qld.gov.au - Flood Study — Wolston Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Wolston Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3971,7 +3971,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_8D7A850087", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2022–2023",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2022–2023",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3991,7 +3991,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_3A670410A3", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Upper Bulimba Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Upper Bulimba Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4011,7 +4011,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_5C3D6B02FA", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2018–2019",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2018–2019",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4049,7 +4049,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_82D754E156", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Middle Bulimba Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Middle Bulimba Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4088,7 +4088,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_4E3DB0DC45", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air "
       "quality corridor overlay — Tunnel ventilation stack buffer",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air quality corridor overlay — Tunnel ventilation stack buffer",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4128,7 +4128,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E246D22892", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Neighbourhood "
       "Plan indicative precinct",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Neighbourhood Plan indicative precinct",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4188,7 +4188,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_B85832E241", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air "
       "quality corridor overlay — Tunnel ventilation stack",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air quality corridor overlay — Tunnel ventilation stack",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4228,7 +4228,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_CC5BE883DA", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Critical "
       "infrastructure and movement network overlay — Routes",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Critical infrastructure and movement network overlay — Routes",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4269,7 +4269,7 @@ static const hp_source HP3B67_ODS[] = {
       "overlay — Bird and bat strike zone and Public safety — Bird and "
       "bat strike zone",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Airport environs overlay — Bird and bat strike zone and Public safety — Bird and bat strike zone",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4289,7 +4289,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C6C4038879", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Pullen Pullen Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Pullen Pullen Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4310,7 +4310,7 @@ static const hp_source HP3B67_ODS[] = {
       "Active and Public Transport — Future — Ferry terminal — new and "
       "upgrade",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Active and Public Transport — Future — Ferry terminal — new and upgrade",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4350,7 +4350,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_9DA57A2164", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air "
       "quality corridor overlay — Transport air quality corridor A",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air quality corridor overlay — Transport air quality corridor A",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4390,7 +4390,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EBC9F4FBA9", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — Service "
       "catchments — Transport (road) network",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — Service catchments — Transport (road) network",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4465,7 +4465,7 @@ static const hp_source HP3B67_ODS[] = {
       "infrastructure corridors and substations — Major sub-surface "
       "transport infrastructure — Clem",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Regional infrastructure corridors and substations — Major sub-surface transport infrastructure — Clem",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4503,7 +4503,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_35A6D304F4", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2024–2025",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2024–2025",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4523,7 +4523,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_32D4B4AD20", .name = "www.data.brisbane.qld.gov.au - Employment Projection Model — "
       "Industry employment by usual resident employment",
     .name_ja = "www.data.brisbane.qld.gov.au - Employment Projection Model — Industry employment by usual resident employment",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4539,7 +4539,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_9035587BB9", .name = "www.data.brisbane.qld.gov.au - e-mobility trip numbers",
     .name_ja = "www.data.brisbane.qld.gov.au - e-mobility trip numbers",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4558,7 +4558,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_6F4B5C3FB2", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Lower Bulimba Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Lower Bulimba Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4597,7 +4597,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_FD8DBDDD8C", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Waterway "
       "corridors overlay — Brisbane River corridor section boundary",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Waterway corridors overlay — Brisbane River corridor section boundary",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4655,7 +4655,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_49EC6F95E2", .name = "www.data.brisbane.qld.gov.au - Flood Study — Cabbage Tree Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Cabbage Tree Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4709,7 +4709,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E3E91EDB09", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — LTIP — Community "
       "purposes network overlay — Park point — specific location",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LTIP — Community purposes network overlay — Park point — specific location",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4747,7 +4747,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D957503E01", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2015–2016",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2015–2016",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4767,7 +4767,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_6C2E321C3C", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2021–2022",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2021–2022",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4805,7 +4805,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_181E92B196", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2023–2024",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2023–2024",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4843,7 +4843,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_8C48338B7F", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Road hierarchy "
       "overlay — Primary freight route",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Road hierarchy overlay — Primary freight route",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4862,7 +4862,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_ABE1D4AB0A", .name = "www.data.brisbane.qld.gov.au - Flood Study — Perrin Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Perrin Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4880,7 +4880,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_21F41DAD40", .name = "www.data.brisbane.qld.gov.au - Electoral boundaries — Federal",
     .name_ja = "www.data.brisbane.qld.gov.au - Electoral boundaries — Federal",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4899,7 +4899,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_CD2267437A", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Bicycle network "
       "overlay",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Bicycle network overlay",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4917,7 +4917,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_215C05E4D7", .name = "www.data.brisbane.qld.gov.au - Park — Bookings — Historical",
     .name_ja = "www.data.brisbane.qld.gov.au - Park — Bookings — Historical",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4933,7 +4933,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_04C5A78777", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air "
       "quality corridor overlay — High volume intersection",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air quality corridor overlay — High volume intersection",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4953,7 +4953,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C7DE64D5A5", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air "
       "quality corridor overlay — Transport routes",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport air quality corridor overlay — Transport routes",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4972,7 +4972,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_4F66ED31D6", .name = "www.data.brisbane.qld.gov.au - Flood Study — Brighton Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Brighton Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4992,7 +4992,7 @@ static const hp_source HP3B67_ODS[] = {
       "areas overlay — Matters of state environmental significance "
       "(MSES) — areas",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Biodiversity areas overlay — Matters of state environmental significance (MSES) — areas",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5051,7 +5051,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_812C71AD17", .name = "www.data.brisbane.qld.gov.au - Grants — Recipients",
     .name_ja = "www.data.brisbane.qld.gov.au - Grants — Recipients",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5108,7 +5108,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_A85FD5CA7D", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Airport environs "
       "overlay — Aviation facilities — Airport boundary",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Airport environs overlay — Aviation facilities — Airport boundary",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5128,7 +5128,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_4841A39DD5", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Wolston Sandy Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Wolston Sandy Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5148,7 +5148,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_75E22DDF05", .name = "www.data.brisbane.qld.gov.au - Flood — Awareness — Area "
       "Identified for Review — Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood — Awareness — Area Identified for Review — Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5168,7 +5168,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_07BBF9D23A", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport noise "
       "corridor overlay — State controlled road centreline",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport noise corridor overlay — State controlled road centreline",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5188,7 +5188,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D9A1DE4528", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Industrial "
       "amenity overlay",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Industrial amenity overlay",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5207,7 +5207,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_617074D3F2", .name = "www.data.brisbane.qld.gov.au - Street — Tree — Landscape "
       "character precincts",
     .name_ja = "www.data.brisbane.qld.gov.au - Street — Tree — Landscape character precincts",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5246,7 +5246,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_6199E8BF42", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Norman Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Norman Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5266,7 +5266,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_48AA47FDA1", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Biodiversity "
       "areas overlay — Biodiversity areas",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Biodiversity areas overlay — Biodiversity areas",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5283,7 +5283,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_8C865BA4BB", .name = "www.data.brisbane.qld.gov.au - Flood Study — Toowong Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Toowong Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5321,7 +5321,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_B8728CBE96", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Significant "
       "landscape tree overlay",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Significant landscape tree overlay",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5379,7 +5379,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2DF92E8F71", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Neighbourhood "
       "Plan sub-precincts",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Neighbourhood Plan sub-precincts",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5415,7 +5415,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_C5C9EEDA51", .name = "www.data.brisbane.qld.gov.au - Bikeway counts",
     .name_ja = "www.data.brisbane.qld.gov.au - Bikeway counts",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5433,7 +5433,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_4CAE4AD6E5", .name = "www.data.brisbane.qld.gov.au - Electoral boundaries — State",
     .name_ja = "www.data.brisbane.qld.gov.au - Electoral boundaries — State",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5453,7 +5453,7 @@ static const hp_source HP3B67_ODS[] = {
       "overlay — Procedures for Air Navigation Services — Aircraft "
       "Operations Surfaces — bou",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Airport environs overlay — Procedures for Air Navigation Services — Aircraft Operations Surfaces — bou",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5472,7 +5472,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_677E4B0029", .name = "www.data.brisbane.qld.gov.au - Flood Study — Hemmant Lytton",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Hemmant Lytton",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5491,7 +5491,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D2CAEEF44E", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Road hierarchy "
       "overlay — Road hierarchy",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Road hierarchy overlay — Road hierarchy",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5507,7 +5507,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_BF6FB0AF7C", .name = "www.data.brisbane.qld.gov.au - Flood Study — Albany Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Albany Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5525,7 +5525,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_B55BB8FB9E", .name = "www.data.brisbane.qld.gov.au - Property boundaries — Holding",
     .name_ja = "www.data.brisbane.qld.gov.au - Property boundaries — Holding",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_geo", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5544,7 +5544,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_CB51B34797", .name = "www.data.brisbane.qld.gov.au - Flood — Awareness — Historic — "
       "Brisbane River and Creek Floods — Feb–2022",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood — Awareness — Historic — Brisbane River and Creek Floods — Feb–2022",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5680,7 +5680,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2D38E3FDEC", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2012–2013",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2012–2013",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5701,7 +5701,7 @@ static const hp_source HP3B67_ODS[] = {
       "Parks and Community Facilities — Future — Park upgrade — "
       "specific location",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Parks and Community Facilities — Future — Park upgrade — specific location",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5720,7 +5720,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_E7983412E1", .name = "www.data.brisbane.qld.gov.au - Library Checkouts — 2023",
     .name_ja = "www.data.brisbane.qld.gov.au - Library Checkouts — 2023",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5737,7 +5737,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_FC94941D8E", .name = "www.data.brisbane.qld.gov.au - Flood — Awareness — River",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood — Awareness — River",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5775,7 +5775,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F340ADDDA3", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Flood overlay — "
       "Creek/waterway flood planning area",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Flood overlay — Creek/waterway flood planning area",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5794,7 +5794,7 @@ static const hp_source HP3B67_ODS[] = {
       "Parks and Community Facilities — Future — Park acquisition and "
       "embellishment — specific",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Parks and Community Facilities — Future — Park acquisition and embellishment — specific",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5813,7 +5813,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_30FA657F2B", .name = "www.data.brisbane.qld.gov.au - Parking — Sign locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Parking — Sign locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5864,7 +5864,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_0EC1755D9B", .name = "www.data.brisbane.qld.gov.au - Waste and recycling — Resource "
       "Recovery Centre locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Waste and recycling — Resource Recovery Centre locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5882,7 +5882,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_264CCAAC11", .name = "www.data.brisbane.qld.gov.au - Library Checkouts — 2025",
     .name_ja = "www.data.brisbane.qld.gov.au - Library Checkouts — 2025",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5900,7 +5900,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_23CC9CA99D", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — "
       "Parks and Community Facilities — Existing — Trunk park",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Parks and Community Facilities — Existing — Trunk park",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5920,7 +5920,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_A6EF645FD2", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Airport environs "
       "overlay — Australian Noise Exposure Forecast (ANEF)",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Airport environs overlay — Australian Noise Exposure Forecast (ANEF)",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5939,7 +5939,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_E50F4C0DCD", .name = "www.data.brisbane.qld.gov.au - Community Recycling Hub locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Community Recycling Hub locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6011,7 +6011,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_9C07BD4DD0", .name = "www.data.brisbane.qld.gov.au - Events — Museum of Brisbane",
     .name_ja = "www.data.brisbane.qld.gov.au - Events — Museum of Brisbane",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6029,7 +6029,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_823D812D8C", .name = "www.data.brisbane.qld.gov.au - Sealed Plan boundaries",
     .name_ja = "www.data.brisbane.qld.gov.au - Sealed Plan boundaries",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_geo", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6066,7 +6066,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_02536BBAFC", .name = "www.data.brisbane.qld.gov.au - Street — Tree — Species",
     .name_ja = "www.data.brisbane.qld.gov.au - Street — Tree — Species",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6085,7 +6085,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D30F3DA428", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — "
       "Active and Public Transport — Future — Bikeway",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Active and Public Transport — Future — Bikeway",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6104,7 +6104,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_A69BF1990F", .name = "www.data.brisbane.qld.gov.au - Flood Study — Kedron Brook",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Kedron Brook",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6160,7 +6160,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_29662A11EC", .name = "www.data.brisbane.qld.gov.au - Events — Business",
     .name_ja = "www.data.brisbane.qld.gov.au - Events — Business",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6179,7 +6179,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_EB11C43470", .name = "www.data.brisbane.qld.gov.au - Traffic Management — Camera "
       "locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Traffic Management — Camera locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6198,7 +6198,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E6C4863D1D", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — City core and "
       "City frame parking area boundary",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — City core and City frame parking area boundary",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6217,7 +6217,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_297E5081DC", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — "
       "Active and Public Transport — Future — Green bridge",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Active and Public Transport — Future — Green bridge",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6237,7 +6237,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2B1DD894C5", .name = "www.data.brisbane.qld.gov.au - Flood — Awareness — Area "
       "Identified for Review — Overland Flow",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood — Awareness — Area Identified for Review — Overland Flow",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6257,7 +6257,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_B650F48347", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport noise "
       "corridor overlay",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport noise corridor overlay",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6274,7 +6274,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_FA40DE08C0", .name = "www.data.brisbane.qld.gov.au - Parking — Occupancy forecasting — "
       "2023–2024",
     .name_ja = "www.data.brisbane.qld.gov.au - Parking — Occupancy forecasting — 2023–2024",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6331,7 +6331,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E1436920F8", .name = "www.data.brisbane.qld.gov.au - Parking — Disability Permit "
       "Parking locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Parking — Disability Permit Parking locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6349,7 +6349,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_79CAD82D84", .name = "www.data.brisbane.qld.gov.au - Public Art Collection",
     .name_ja = "www.data.brisbane.qld.gov.au - Public Art Collection",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6401,7 +6401,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_68A3858CFA", .name = "www.data.brisbane.qld.gov.au - Parking — Meter locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Parking — Meter locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6419,7 +6419,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_80A34E4872", .name = "www.data.brisbane.qld.gov.au - Library Checkouts — 2015–2019",
     .name_ja = "www.data.brisbane.qld.gov.au - Library Checkouts — 2015–2019",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6456,7 +6456,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D06FA1C3BC", .name = "www.data.brisbane.qld.gov.au - Waste Collection Days — "
       "Collection days",
     .name_ja = "www.data.brisbane.qld.gov.au - Waste Collection Days — Collection days",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6471,7 +6471,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_3CE62873A4", .name = "www.data.brisbane.qld.gov.au - Suburb Boundaries",
     .name_ja = "www.data.brisbane.qld.gov.au - Suburb Boundaries",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_geo", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6490,7 +6490,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_8118BB52D9", .name = "www.data.brisbane.qld.gov.au - Road height restrictions — "
       "Brisbane City Council",
     .name_ja = "www.data.brisbane.qld.gov.au - Road height restrictions — Brisbane City Council",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6508,7 +6508,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_3AED076283", .name = "www.data.brisbane.qld.gov.au - Library Checkouts — 2024",
     .name_ja = "www.data.brisbane.qld.gov.au - Library Checkouts — 2024",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6526,7 +6526,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F8018EBC81", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — "
       "Transport — Future — Road intersection project",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — LGIP — PFTI — Transport — Future — Road intersection project",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6545,7 +6545,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_B7EA7B08AA", .name = "www.data.brisbane.qld.gov.au - Library Checkouts — 2020–2022",
     .name_ja = "www.data.brisbane.qld.gov.au - Library Checkouts — 2020–2022",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6563,7 +6563,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_1C7FDE2EB5", .name = "www.data.brisbane.qld.gov.au - Flood — Awareness — Brisbane "
       "River, Creek and Storm Tide — 1 Percent Annual Chance",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood — Awareness — Brisbane River, Creek and Storm Tide — 1 Percent Annual Chance",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6582,7 +6582,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_4CB2CFF7C2", .name = "www.data.brisbane.qld.gov.au - Bike repair stations",
     .name_ja = "www.data.brisbane.qld.gov.au - Bike repair stations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6618,7 +6618,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_F2BB943C8B", .name = "www.data.brisbane.qld.gov.au - Parking — Clearways",
     .name_ja = "www.data.brisbane.qld.gov.au - Parking — Clearways",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6636,7 +6636,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_1DBA696599", .name = "www.data.brisbane.qld.gov.au - Bus Stop locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Bus Stop locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6674,7 +6674,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_4265A6471E", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Heritage overlay "
       "— State heritage area",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Heritage overlay — State heritage area",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6748,7 +6748,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_3277B26247", .name = "www.data.brisbane.qld.gov.au - Detail Plan areas — Sewer",
     .name_ja = "www.data.brisbane.qld.gov.au - Detail Plan areas — Sewer",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_energy_utilities", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6767,7 +6767,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_33B685CBC4", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport noise "
       "corridor overlay — Brisbane road centreline",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Transport noise corridor overlay — Brisbane road centreline",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6804,7 +6804,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_1079E16196", .name = "www.data.brisbane.qld.gov.au - City Plan 2014 — Zoning overlay",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Zoning overlay",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_geo", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6860,7 +6860,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_F1B1DF3A54", .name = "www.data.brisbane.qld.gov.au - Grants — Program summary",
     .name_ja = "www.data.brisbane.qld.gov.au - Grants — Program summary",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6879,7 +6879,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C90AA10776", .name = "www.data.brisbane.qld.gov.au - Parking — Commercial Vehicle "
       "Loading zones",
     .name_ja = "www.data.brisbane.qld.gov.au - Parking — Commercial Vehicle Loading zones",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6898,7 +6898,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2D4B0A8669", .name = "www.data.brisbane.qld.gov.au - Traffic Management — Signal "
       "locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Traffic Management — Signal locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6917,7 +6917,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_3BA9380AB6", .name = "www.data.brisbane.qld.gov.au - Brisbane Food Trucks and Coffee "
       "Carts — Vehicles",
     .name_ja = "www.data.brisbane.qld.gov.au - Brisbane Food Trucks and Coffee Carts — Vehicles",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_transport", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6936,7 +6936,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_8368D10872", .name = "www.data.brisbane.qld.gov.au - Park — Drinking Fountain Tap "
       "locations",
     .name_ja = "www.data.brisbane.qld.gov.au - Park — Drinking Fountain Tap locations",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7047,7 +7047,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_523D7273CC", .name = "www.data.brisbane.qld.gov.au - Flood Study — Nundah Creek",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Nundah Creek",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7066,7 +7066,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_65ABC24848", .name = "www.data.brisbane.qld.gov.au - [Superseded] Flood Study — "
       "Bulimba Creek — Oct 2014",
     .name_ja = "www.data.brisbane.qld.gov.au - [Superseded] Flood Study — Bulimba Creek — Oct 2014",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7086,7 +7086,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C9C09C8A0B", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Tingalpa Res East Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Tingalpa Res East Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7106,7 +7106,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_C2EE0CCC6A", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Jindalee Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Jindalee Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7126,7 +7126,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_246A71F4E5", .name = "www.data.brisbane.qld.gov.au - [Superseded] Flood Study — Kedron "
       "Brook — Sep 2014",
     .name_ja = "www.data.brisbane.qld.gov.au - [Superseded] Flood Study — Kedron Brook — Sep 2014",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7146,7 +7146,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_B0BD8D531F", .name = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — "
       "Enterococci monitoring results — 2019–2020",
     .name_ja = "www.data.brisbane.qld.gov.au - Waterway health — Recreational — Enterococci monitoring results — 2019–2020",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7166,7 +7166,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2A89DA5B8E", .name = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland "
       "Flow — Tingalpa Res West Sub-Model",
     .name_ja = "www.data.brisbane.qld.gov.au - Flood Study — Citywide Overland Flow — Tingalpa Res West Sub-Model",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

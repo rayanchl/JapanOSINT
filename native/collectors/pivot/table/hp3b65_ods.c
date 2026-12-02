@@ -45,7 +45,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F3F2B5070B", .name = "data.nimes-metropole.fr - Elections cantonales 2011 à Nîmes - "
       "Canton 04 - Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2011 à Nîmes - Canton 04 - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -68,7 +68,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7D038E239D", .name = "data.ballarat.vic.gov.au - Solar Radiation Observations Archive "
       "2020-2023",
     .name_ja = "data.ballarat.vic.gov.au - Solar Radiation Observations Archive 2020-2023",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -131,7 +131,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4321FD4EBF", .name = "data.meudon.fr - Annuaire des professionnels de santé AMELI",
     .name_ja = "data.meudon.fr - Annuaire des professionnels de santé AMELI",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -152,7 +152,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8ECD916FBE", .name = "cachan.opendatasoft.com - Menus de la restauration scolaire - "
       "Année 2018",
     .name_ja = "cachan.opendatasoft.com - Menus de la restauration scolaire - Année 2018",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -218,7 +218,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_01067443CA", .name = "opendata.isere.fr - Etude eau changement climatique : stations "
       "explore2",
     .name_ja = "opendata.isere.fr - Etude eau changement climatique : stations explore2",
-    .category = "open-data", .portal = "https://opendata.isere.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.isere.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -500,7 +500,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_618C1F411D", .name = "www.data.grandchambord.fr - Compteur vélo Lac de Loire - Pays "
       "des châteaux",
     .name_ja = "www.data.grandchambord.fr - Compteur vélo Lac de Loire - Pays des châteaux",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -541,7 +541,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E09B7CF133", .name = "sevres-seineouest.opendatasoft.com - Patrimoine sévrien",
     .name_ja = "sevres-seineouest.opendatasoft.com - Patrimoine sévrien",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -648,7 +648,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_25DCD4A761", .name = "e-redes.opendatasoft.com - Electrical Power Quality - Continuous "
       "Phenomena",
     .name_ja = "e-redes.opendatasoft.com - Electrical Power Quality - Continuous Phenomena",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -665,7 +665,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9C51D67A21", .name = "dati.arpae.it - Energia - Impianti geotermici 2022",
     .name_ja = "dati.arpae.it - Energia - Impianti geotermici 2022",
-    .category = "open-data", .portal = "https://dati.arpae.it/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://dati.arpae.it/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -683,7 +683,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_847ADA97A1", .name = "opendata.roumoiseine.fr - Datagouv - Base des lieux et des "
       "équipements culturels",
     .name_ja = "opendata.roumoiseine.fr - Datagouv - Base des lieux et des équipements culturels",
-    .category = "open-data", .portal = "https://opendata.roumoiseine.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.roumoiseine.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -727,7 +727,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AD71514366", .name = "data.mairie-ris-orangis.fr - CCAS- DELIBERATIONS DES CONSEILS D "
       "ADMINISTRATION 2021",
     .name_ja = "data.mairie-ris-orangis.fr - CCAS- DELIBERATIONS DES CONSEILS D ADMINISTRATION 2021",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -750,7 +750,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EC25C84665", .name = "saint-louis-agglo.opendatasoft.com - SLA - services jeunesse et "
       "sports",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - services jeunesse et sports",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -793,7 +793,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_02DCC9D1EC", .name = "opendata.clermont-ferrand.fr - Recettes des écoles - Ville de "
       "Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Recettes des écoles - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -814,7 +814,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2A99949163", .name = "data.saint-maur.com - Arbres Fruitiers",
     .name_ja = "data.saint-maur.com - Arbres Fruitiers",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -855,7 +855,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1F6796BBCC", .name = "data.larochesuryon.fr - Résultats du premier tour des élections "
       "municipales de 2026 à la Roche-sur-Yon",
     .name_ja = "data.larochesuryon.fr - Résultats du premier tour des élections municipales de 2026 à la Roche-sur-Yon",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -877,7 +877,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7A9808853E", .name = "observatoire-climat.toulouse-metropole.fr - Production de "
       "déchets",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Production de déchets",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -897,7 +897,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_357ED21C85", .name = "queensland.opendatasoft.com - The Queensland Heritage Register",
     .name_ja = "queensland.opendatasoft.com - The Queensland Heritage Register",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -943,7 +943,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_096C41F5CB", .name = "vanves-seineouest.opendatasoft.com - Élections municipales 2026 "
       "- Taux de participation",
     .name_ja = "vanves-seineouest.opendatasoft.com - Élections municipales 2026 - Taux de participation",
-    .category = "open-data", .portal = "https://vanves-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://vanves-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -983,7 +983,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2355DB643C", .name = "data.normandie.education.gouv.fr - Lieux culturels en Normandie",
     .name_ja = "data.normandie.education.gouv.fr - Lieux culturels en Normandie",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1004,7 +1004,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0D19D029E5", .name = "nandy-grandparissud.opendatasoft.com - Deliberations 2023 "
       "commune de Nandy",
     .name_ja = "nandy-grandparissud.opendatasoft.com - Deliberations 2023 commune de Nandy",
-    .category = "open-data", .portal = "https://nandy-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://nandy-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1046,7 +1046,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F88EC8DE39", .name = "opendata.mons.be - Haies et alignement d'arbres remarquables de "
       "la ville de Mons",
     .name_ja = "opendata.mons.be - Haies et alignement d'arbres remarquables de la ville de Mons",
-    .category = "open-data", .portal = "https://opendata.mons.be/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.mons.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1198,7 +1198,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7E2FCDB46F", .name = "data.ameli.fr - Risques professionnels : causes des accidents de "
       "trajet par secteur d’activité (NAF 1 et NAF 5)",
     .name_ja = "data.ameli.fr - Risques professionnels : causes des accidents de trajet par secteur d’activité (NAF 1 et NAF 5)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1218,7 +1218,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1BB7E9DED3", .name = "vendome-catv41-centrevaldeloire.opendatasoft.com - Bornes de "
       "recharges de véhicules éléctriques - CA Territoires Vendômois",
     .name_ja = "vendome-catv41-centrevaldeloire.opendatasoft.com - Bornes de recharges de véhicules éléctriques - CA Territoires Vendômois",
-    .category = "open-data", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1240,7 +1240,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FA0CE38115", .name = "data.hawkesbury.nsw.gov.au - Library Performance (Hawkesbury "
       "City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Library Performance (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1359,7 +1359,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BA98E3B85C", .name = "tourisme62.opendatasoft.com - Pas-de-Calais - Données "
       "Touristiques",
     .name_ja = "tourisme62.opendatasoft.com - Pas-de-Calais - Données Touristiques",
-    .category = "open-data", .portal = "https://tourisme62.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://tourisme62.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1376,7 +1376,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_623EAAEC0A", .name = "www.opendata56.fr - Compte administratif 2016",
     .name_ja = "www.opendata56.fr - Compte administratif 2016",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1454,7 +1454,7 @@ static const hp_source HP3B65_ODS[] = {
       "présidentielles 2022 - Résultats du second tour - "
       "Evry-Courcouronnes",
     .name_ja = "evrycourcouronnes-grandparissud.opendatasoft.com - Elections présidentielles 2022 - Résultats du second tour - Evry-Courcouronnes",
-    .category = "open-data", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1478,7 +1478,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5CA8027514", .name = "data.grand-est.education.gouv.fr - Indicateurs de valeurs "
       "ajoutées des lycées - Académie de Strasbourg",
     .name_ja = "data.grand-est.education.gouv.fr - Indicateurs de valeurs ajoutées des lycées - Académie de Strasbourg",
-    .category = "open-data", .portal = "https://data.grand-est.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.grand-est.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1573,7 +1573,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5DCF0A2235", .name = "mannheim.opendatasoft.com - Ergebnisse der Wahlen des "
       "Europäischen Parlaments 1979-2014",
     .name_ja = "mannheim.opendatasoft.com - Ergebnisse der Wahlen des Europäischen Parlaments 1979-2014",
-    .category = "open-data", .portal = "https://mannheim.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://mannheim.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1617,7 +1617,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_790694B50C", .name = "babel.opendatasoft.com - [OSM-FR] Écoles de conduite (non "
       "maintenu)",
     .name_ja = "babel.opendatasoft.com - [OSM-FR] Écoles de conduite (non maintenu)",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1906,7 +1906,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0B77E3A8FD", .name = "donnees.hydroquebec.com - Vegetation control planning "
       "(distribution system) - Shapefile",
     .name_ja = "donnees.hydroquebec.com - Vegetation control planning (distribution system) - Shapefile",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1927,7 +1927,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A4A6CDDFC9", .name = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2023",
     .name_ja = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2023",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2078,7 +2078,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_FBC8ED8D73", .name = "opendata.townofmorrisville.org - Financial Budget Status",
     .name_ja = "opendata.townofmorrisville.org - Financial Budget Status",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2115,7 +2115,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2D8C319C44", .name = "data.cumberland.nsw.gov.au - Economic Spend Data Guildford "
       "(Historical)",
     .name_ja = "data.cumberland.nsw.gov.au - Economic Spend Data Guildford (Historical)",
-    .category = "open-data", .portal = "https://data.cumberland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.cumberland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2154,7 +2154,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CE89C81BA5", .name = "data.wpcouncils.nsw.gov.au - Western Parkland Councils suburbs "
       "boundaries",
     .name_ja = "data.wpcouncils.nsw.gov.au - Western Parkland Councils suburbs boundaries",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2173,7 +2173,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_437E00531A", .name = "data.agglo-montargoise.fr - Subventions - 2023",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2023",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2216,7 +2216,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DE4E5371E4", .name = "data.biarritz.fr - Stationnement vélo (arceaux) - Ville de "
       "Biarritz",
     .name_ja = "data.biarritz.fr - Stationnement vélo (arceaux) - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2363,7 +2363,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_18387410B4", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - ZONAGE - "
       "Contour des communes - Zone PNR - Zone montagne",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - ZONAGE - Contour des communes - Zone PNR - Zone montagne",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2425,7 +2425,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AED914B3E2", .name = "goldcoast.opendatasoft.com - Gold Coast Annual Budget",
     .name_ja = "goldcoast.opendatasoft.com - Gold Coast Annual Budget",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2447,7 +2447,7 @@ static const hp_source HP3B65_ODS[] = {
       "cyclables du territoire de la CC Autour de Chenonceaux Bléré-Val "
       "de Cher",
     .name_ja = "data.cc-autourdechenonceaux.fr - Pôle Attractivité - Boucles cyclables du territoire de la CC Autour de Chenonceaux Bléré-Val de Cher",
-    .category = "open-data", .portal = "https://data.cc-autourdechenonceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.cc-autourdechenonceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2531,7 +2531,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C3CCD4E25F", .name = "opendata.srd-energies.fr - Évolution des énergies renouvelables "
       "raccordées au réseau SRD - depuis 2008",
     .name_ja = "opendata.srd-energies.fr - Évolution des énergies renouvelables raccordées au réseau SRD - depuis 2008",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2591,7 +2591,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AC480D4DEB", .name = "codefortulsa.opendatasoft.com - Street and Bridge Projects",
     .name_ja = "codefortulsa.opendatasoft.com - Street and Bridge Projects",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2652,7 +2652,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5AC4E5CDA3", .name = "data.wollondilly.nsw.gov.au - Wollondilly Ward Boundary",
     .name_ja = "data.wollondilly.nsw.gov.au - Wollondilly Ward Boundary",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2799,7 +2799,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A50A95439F", .name = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - "
       "Subventions de la commune de Saint-Jean-De-Luz, 2020",
     .name_ja = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - Subventions de la commune de Saint-Jean-De-Luz, 2020",
-    .category = "open-data", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2890,7 +2890,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E82026B885", .name = "observatoire.commandepublique-grandest.fr - Référentiel "
       "Entreprise Attributaire des Acheteurs Région Grand Est",
     .name_ja = "observatoire.commandepublique-grandest.fr - Référentiel Entreprise Attributaire des Acheteurs Région Grand Est",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2990,7 +2990,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5A0C612FA9", .name = "data.coudray-montceaux.fr - Délibérations 29 mars 2018",
     .name_ja = "data.coudray-montceaux.fr - Délibérations 29 mars 2018",
-    .category = "open-data", .portal = "https://data.coudray-montceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.coudray-montceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3070,7 +3070,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_94BC45F62D", .name = "datavaccin-covid.ameli.fr - Données vaccination par lieu de "
       "vaccination",
     .name_ja = "datavaccin-covid.ameli.fr - Données vaccination par lieu de vaccination",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3154,7 +3154,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D9561ABEB0", .name = "data.4cps.fr - Tracé des tournées ordures ménagères et "
       "recyclables",
     .name_ja = "data.4cps.fr - Tracé des tournées ordures ménagères et recyclables",
-    .category = "open-data", .portal = "https://data.4cps.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.4cps.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3176,7 +3176,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EF94315913", .name = "nsw-bayside.opendatasoft.com - BOM Weather Observations - Sydney "
       "Airport",
     .name_ja = "nsw-bayside.opendatasoft.com - BOM Weather Observations - Sydney Airport",
-    .category = "open-data", .portal = "https://nsw-bayside.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://nsw-bayside.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3235,7 +3235,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0F26FA38E5", .name = "www.data.grigny91.fr - Etablissements scolaires Grigny",
     .name_ja = "www.data.grigny91.fr - Etablissements scolaires Grigny",
-    .category = "open-data", .portal = "https://www.data.grigny91.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://www.data.grigny91.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3355,7 +3355,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_428021D70E", .name = "francedigitale.opendatasoft.com - Donneees Mapping Retail "
       "Version excel",
     .name_ja = "francedigitale.opendatasoft.com - Donneees Mapping Retail Version excel",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3559,7 +3559,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4018BED053", .name = "data.te44.fr - Bornes de recharge pour véhicules électriques",
     .name_ja = "data.te44.fr - Bornes de recharge pour véhicules électriques",
-    .category = "open-data", .portal = "https://data.te44.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.te44.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3679,7 +3679,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E90D1A699E", .name = "foundation-s-climateaction-healthresilience.opendatasoft.com - "
       "Climate Action & Health Resilience - Research Partners",
     .name_ja = "foundation-s-climateaction-healthresilience.opendatasoft.com - Climate Action & Health Resilience - Research Partners",
-    .category = "open-data", .portal = "https://foundation-s-climateaction-healthresilience.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://foundation-s-climateaction-healthresilience.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3702,7 +3702,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3FF68E0CC7", .name = "foundation-s-mychildmatters.opendatasoft.com - Publications "
       "Library",
     .name_ja = "foundation-s-mychildmatters.opendatasoft.com - Publications Library",
-    .category = "open-data", .portal = "https://foundation-s-mychildmatters.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://foundation-s-mychildmatters.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3822,7 +3822,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6CFF3619B6", .name = "interco-hubvisory.opendatasoft.com - Présence Eolienne Lorraine",
     .name_ja = "interco-hubvisory.opendatasoft.com - Présence Eolienne Lorraine",
-    .category = "open-data", .portal = "https://interco-hubvisory.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://interco-hubvisory.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3900,7 +3900,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DA3228724C", .name = "anruopendata.opendatasoft.com - Contrats PNRU",
     .name_ja = "anruopendata.opendatasoft.com - Contrats PNRU",
-    .category = "open-data", .portal = "https://anruopendata.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://anruopendata.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3960,7 +3960,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_515B5FD57F", .name = "corbeil-essonnes-grandparissud.opendatasoft.com - Carte des "
       "bureaux de vote",
     .name_ja = "corbeil-essonnes-grandparissud.opendatasoft.com - Carte des bureaux de vote",
-    .category = "open-data", .portal = "https://corbeil-essonnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://corbeil-essonnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4078,7 +4078,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_946CB2C627", .name = "urrugne-opendatapaysbasque.opendatasoft.com - Etablissements "
       "Scolaires de la ville d'Urrugne",
     .name_ja = "urrugne-opendatapaysbasque.opendatasoft.com - Etablissements Scolaires de la ville d'Urrugne",
-    .category = "open-data", .portal = "https://urrugne-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://urrugne-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4218,7 +4218,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0DBB95F1AB", .name = "demo-intodq2.opendatasoft.com - Decentrale opwekgegevens 2024 "
       "Kleinverbruik Zon",
     .name_ja = "demo-intodq2.opendatasoft.com - Decentrale opwekgegevens 2024 Kleinverbruik Zon",
-    .category = "open-data", .portal = "https://demo-intodq2.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://demo-intodq2.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4351,7 +4351,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_53FB7BCCB9", .name = "geelong-demo-victoria.opendatasoft.com - Trees",
     .name_ja = "geelong-demo-victoria.opendatasoft.com - Trees",
-    .category = "open-data", .portal = "https://geelong-demo-victoria.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://geelong-demo-victoria.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4509,7 +4509,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B8A3A7ACC4", .name = "data.nimes-metropole.fr - Elections cantonales 2004 à Nîmes - "
       "Canton 04 - Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2004 à Nîmes - Canton 04 - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4590,7 +4590,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4F7ECEB064", .name = "data.meudon.fr - Collection du Musée d'Art et d'Histoire - Base "
       "Joconde",
     .name_ja = "data.meudon.fr - Collection du Musée d'Art et d'Histoire - Base Joconde",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4612,7 +4612,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9F14AA3A3C", .name = "cachan.opendatasoft.com - Subventions versées aux associations "
       "de 2016 à 2019",
     .name_ja = "cachan.opendatasoft.com - Subventions versées aux associations de 2016 à 2019",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4634,7 +4634,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_125053791E", .name = "open.urssaf.fr - Effectifs salariés et masse salariale "
       "trimestriels du secteur privé, par région x secteur NA28i",
     .name_ja = "open.urssaf.fr - Effectifs salariés et masse salariale trimestriels du secteur privé, par région x secteur NA28i",
-    .category = "open-data", .portal = "https://open.urssaf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://open.urssaf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4653,7 +4653,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4F88CCAA41", .name = "opendata.noisylegrand.fr - Pistes cyclables départementales",
     .name_ja = "opendata.noisylegrand.fr - Pistes cyclables départementales",
-    .category = "open-data", .portal = "https://opendata.noisylegrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.noisylegrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4674,7 +4674,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D52B1E62AF", .name = "opendata.isere.fr - Etude eau changement climatique : données "
       "débit",
     .name_ja = "opendata.isere.fr - Etude eau changement climatique : données débit",
-    .category = "open-data", .portal = "https://opendata.isere.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.isere.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4692,7 +4692,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_35F0932250", .name = "data.lamayenne.fr - Annuaire de l'éducation en Mayenne (Traité)",
     .name_ja = "data.lamayenne.fr - Annuaire de l'éducation en Mayenne (Traité)",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4753,7 +4753,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CAB457C8EB", .name = "data.moissy-cramayel.fr - DELIBERATIONS 2026",
     .name_ja = "data.moissy-cramayel.fr - DELIBERATIONS 2026",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4793,7 +4793,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2E9CB2D493", .name = "lisses-grandparissud.opendatasoft.com - Délibérations (Lisses)",
     .name_ja = "lisses-grandparissud.opendatasoft.com - Délibérations (Lisses)",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4813,7 +4813,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6E68B304D3", .name = "data.stmalo-agglomeration.fr - Hébergements touristiques",
     .name_ja = "data.stmalo-agglomeration.fr - Hébergements touristiques",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4832,7 +4832,7 @@ static const hp_source HP3B65_ODS[] = {
       "élections municipales du 22 mars 2026 à Boulogne-Billancourt, "
       "2nd tour",
     .name_ja = "boulognebillancourt-seineouest.opendatasoft.com - Résultats des élections municipales du 22 mars 2026 à Boulogne-Billancourt, 2nd tour",
-    .category = "open-data", .portal = "https://boulognebillancourt-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://boulognebillancourt-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4872,7 +4872,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6C198C53D0", .name = "opendata.cc-coeurdefrance.fr - Déchetteries situées sur le "
       "territoire de Coeur de France",
     .name_ja = "opendata.cc-coeurdefrance.fr - Déchetteries situées sur le territoire de Coeur de France",
-    .category = "open-data", .portal = "https://opendata.cc-coeurdefrance.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.cc-coeurdefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5022,7 +5022,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9689615057", .name = "data.seinesaintdenis.fr - Indice d'éloignement des collèges en "
       "Seine-Saint-Denis depuis 2022",
     .name_ja = "data.seinesaintdenis.fr - Indice d'éloignement des collèges en Seine-Saint-Denis depuis 2022",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5045,7 +5045,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1545CEB3C1", .name = "chaville-seineouest.opendatasoft.com - Élections législatives "
       "1er tour 2024 - Participation",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections législatives 1er tour 2024 - Participation",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5067,7 +5067,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_01B679F169", .name = "data.ccrm41.fr - Points d'apport volontaire des déchets de verre "
       "(Colonnes aérienne) de la CC Romorantinais et Monestois",
     .name_ja = "data.ccrm41.fr - Points d'apport volontaire des déchets de verre (Colonnes aérienne) de la CC Romorantinais et Monestois",
-    .category = "open-data", .portal = "https://data.ccrm41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.ccrm41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5089,7 +5089,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B6A1163719", .name = "data.villedavray.fr - Résultats des élections municipales 2026",
     .name_ja = "data.villedavray.fr - Résultats des élections municipales 2026",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5174,7 +5174,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EFBC53F0B8", .name = "zabal-agriculture.opendata-paysbasque.fr - Culture Biologique - "
       "2007 à 2022",
     .name_ja = "zabal-agriculture.opendata-paysbasque.fr - Culture Biologique - 2007 à 2022",
-    .category = "open-data", .portal = "https://zabal-agriculture.opendata-paysbasque.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://zabal-agriculture.opendata-paysbasque.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5194,7 +5194,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_491C0F3EA8", .name = "data.mairie-ris-orangis.fr - DELIBERATIONS 2021",
     .name_ja = "data.mairie-ris-orangis.fr - DELIBERATIONS 2021",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5261,7 +5261,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_887A59D3B0", .name = "opendata.clermont-ferrand.fr - Résultats des élections "
       "municipales à partir de 2014 – Ville de Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Résultats des élections municipales à partir de 2014 – Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5283,7 +5283,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1A283D7807", .name = "data.saint-maur.com - Subventions Associations Sportives 2020",
     .name_ja = "data.saint-maur.com - Subventions Associations Sportives 2020",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5303,7 +5303,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5A7DF13C85", .name = "data.ville-cesson.fr - Délibérations commune de Cesson",
     .name_ja = "data.ville-cesson.fr - Délibérations commune de Cesson",
-    .category = "open-data", .portal = "https://data.ville-cesson.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.ville-cesson.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5367,7 +5367,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C1F55AE842", .name = "queensland.opendatasoft.com - Local Government Library Grant "
       "Funding 2023-2024",
     .name_ja = "queensland.opendatasoft.com - Local Government Library Grant Funding 2023-2024",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5454,7 +5454,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F250176763", .name = "data.normandie.education.gouv.fr - Le sport scolaire dans "
       "l'académie",
     .name_ja = "data.normandie.education.gouv.fr - Le sport scolaire dans l'académie",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5472,7 +5472,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D5246CAB1E", .name = "nandy-grandparissud.opendatasoft.com - Délibérations Conseils "
       "municipaux - 2018",
     .name_ja = "nandy-grandparissud.opendatasoft.com - Délibérations Conseils municipaux - 2018",
-    .category = "open-data", .portal = "https://nandy-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://nandy-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5510,7 +5510,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0539A6B0F6", .name = "opendata.mons.be - Commerces Zéro Déchet",
     .name_ja = "opendata.mons.be - Commerces Zéro Déchet",
-    .category = "open-data", .portal = "https://opendata.mons.be/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.mons.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5629,7 +5629,7 @@ static const hp_source HP3B65_ODS[] = {
       "professionnelles par groupe et secteur d’activité (NAF 1 et NAF "
       "5)",
     .name_ja = "data.ameli.fr - Risques professionnels : maladies professionnelles par groupe et secteur d’activité (NAF 1 et NAF 5)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5671,7 +5671,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AEF7991B19", .name = "data.hawkesbury.nsw.gov.au - Water Quality Manual Sampling "
       "(Hawkesbury LGA)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Water Quality Manual Sampling (Hawkesbury LGA)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5708,7 +5708,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EA6F85AD7A", .name = "opendata.doubs.fr - Budget primitif 2018 - Recettes",
     .name_ja = "opendata.doubs.fr - Budget primitif 2018 - Recettes",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5729,7 +5729,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6D1BD37A88", .name = "data.unedic.org - Indicateurs de suivi du Contrat de "
       "sécurisation professionnelle (CSP) - Cohorte",
     .name_ja = "data.unedic.org - Indicateurs de suivi du Contrat de sécurisation professionnelle (CSP) - Cohorte",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5828,7 +5828,7 @@ static const hp_source HP3B65_ODS[] = {
       "ouvertures/fermetures établissements/entreprises CAPB 20/10/2023 "
       "- sans SCI - PLUI",
     .name_ja = "dataeko-opendatapaysbasque.opendatasoft.com - Bilan ouvertures/fermetures établissements/entreprises CAPB 20/10/2023 - sans SCI - PLUI",
-    .category = "open-data", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5851,7 +5851,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9C761A5B8D", .name = "data.unesco.org - Early Childhood Care and Education",
     .name_ja = "data.unesco.org - Early Childhood Care and Education",
-    .category = "open-data", .portal = "https://data.unesco.org/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.unesco.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5976,7 +5976,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3FA4666431", .name = "www.datamidsouth.org - Memphis Area Transit Authority (MATA) "
       "Routes",
     .name_ja = "www.datamidsouth.org - Memphis Area Transit Authority (MATA) Routes",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6074,7 +6074,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C759B89860", .name = "data.maitland.nsw.gov.au - Hunter River Health Check",
     .name_ja = "data.maitland.nsw.gov.au - Hunter River Health Check",
-    .category = "open-data", .portal = "https://data.maitland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.maitland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6137,7 +6137,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8C112110F4", .name = "www.datastro.eu - NASA Fireball and Bolide Reports / Rapports de "
       "météores et boules de feu par la NASA",
     .name_ja = "www.datastro.eu - NASA Fireball and Bolide Reports / Rapports de météores et boules de feu par la NASA",
-    .category = "open-data", .portal = "https://www.datastro.eu/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://www.datastro.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6217,7 +6217,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A03D136169", .name = "valenciennesmetro.opendatasoft.com - Opération programmée "
       "d'amélioration de l'habitat (OPAH)",
     .name_ja = "valenciennesmetro.opendatasoft.com - Opération programmée d'amélioration de l'habitat (OPAH)",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6240,7 +6240,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A531A9ECFF", .name = "opendata.rcrc.gov.sa - Noor Riyadh Festival statistics "
       "(2021-2024)",
     .name_ja = "opendata.rcrc.gov.sa - Noor Riyadh Festival statistics (2021-2024)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6425,7 +6425,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5537CE8690", .name = "nihr.opendatasoft.com - NIHR Health and Social Care Delivery "
       "Research (HSDR) Rapid and National Evaluation Teams Dataset",
     .name_ja = "nihr.opendatasoft.com - NIHR Health and Social Care Delivery Research (HSDR) Rapid and National Evaluation Teams Dataset",
-    .category = "open-data", .portal = "https://nihr.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://nihr.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6486,7 +6486,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8D238F0253", .name = "opendata.townofmorrisville.org - Recycling Data",
     .name_ja = "opendata.townofmorrisville.org - Recycling Data",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6506,7 +6506,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BC4762BE09", .name = "smart.darwin.nt.gov.au - Capital Expenditure",
     .name_ja = "smart.darwin.nt.gov.au - Capital Expenditure",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6566,7 +6566,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E19339B08D", .name = "data.wpcouncils.nsw.gov.au - Sydney Water Temperature & Humidity "
       "- 30mn aggregation (2022)",
     .name_ja = "data.wpcouncils.nsw.gov.au - Sydney Water Temperature & Humidity - 30mn aggregation (2022)",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6587,7 +6587,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DEF1821AA7", .name = "data.agglo-montargoise.fr - Subventions - 2019",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2019",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6608,7 +6608,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0C948736AF", .name = "data.departement41.fr - Bâtiments des collèges du département du "
       "Loir-et-Cher - Surfaces",
     .name_ja = "data.departement41.fr - Bâtiments des collèges du département du Loir-et-Cher - Surfaces",
-    .category = "open-data", .portal = "https://data.departement41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.departement41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6651,7 +6651,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2AB6F42586", .name = "ccphva.opendatasoft.com - Présidentielles 2022 - 2nd tour par "
       "bureau de vote - CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Présidentielles 2022 - 2nd tour par bureau de vote - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6691,7 +6691,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DB64B7FD4E", .name = "epn-agglo.opendatasoft.com - Collecte des déchets jours fériés",
     .name_ja = "epn-agglo.opendatasoft.com - Collecte des déchets jours fériés",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6753,7 +6753,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8F2C7F317F", .name = "data.liverpool.nsw.gov.au - Liverpool CBD Car Park Map",
     .name_ja = "data.liverpool.nsw.gov.au - Liverpool CBD Car Park Map",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6774,7 +6774,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D39A18B2AE", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - ZONAGE - "
       "Contour des communes - Echelle CAPB - zone OT",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - ZONAGE - Contour des communes - Echelle CAPB - zone OT",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6918,7 +6918,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_456E93B7B9", .name = "opendata.saemes.fr - Réservations parkings Saemes",
     .name_ja = "opendata.saemes.fr - Réservations parkings Saemes",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6940,7 +6940,7 @@ static const hp_source HP3B65_ODS[] = {
       "installations d'énergies renouvelables raccordées au réseau SRD "
       "- par maille IRIS",
     .name_ja = "opendata.srd-energies.fr - Énergie produite par les installations d'énergies renouvelables raccordées au réseau SRD - par maille IRIS",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6963,7 +6963,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_446A49525F", .name = "data.longbeach.gov - Climate Change Inventory",
     .name_ja = "data.longbeach.gov - Climate Change Inventory",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6999,7 +6999,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_FE6D787D18", .name = "codefortulsa.opendatasoft.com - Historical Preservation Zoning",
     .name_ja = "codefortulsa.opendatasoft.com - Historical Preservation Zoning",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7118,7 +7118,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B0976714EF", .name = "data.bmcc.nsw.gov.au - Mount Victoria Weather Station",
     .name_ja = "data.bmcc.nsw.gov.au - Mount Victoria Weather Station",
-    .category = "open-data", .portal = "https://data.bmcc.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.bmcc.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7200,7 +7200,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3CE164F539", .name = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - "
       "SUBVENTIONS 2019",
     .name_ja = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - SUBVENTIONS 2019",
-    .category = "open-data", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7221,7 +7221,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_00D6262239", .name = "bayonne-opendatapaysbasque.opendatasoft.com - Bayonne - 2018 - "
       "Données essentielles des conventions de subvention",
     .name_ja = "bayonne-opendatapaysbasque.opendatasoft.com - Bayonne - 2018 - Données essentielles des conventions de subvention",
-    .category = "open-data", .portal = "https://bayonne-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://bayonne-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7266,7 +7266,7 @@ static const hp_source HP3B65_ODS[] = {
       "santé libéraux en Seine-Saint-Denis : montants des honoraires "
       "par catégorie",
     .name_ja = "odds-cd93seinesaintdenis.opendatasoft.com - Professionnels de santé libéraux en Seine-Saint-Denis : montants des honoraires par catégorie",
-    .category = "open-data", .portal = "https://odds-cd93seinesaintdenis.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://odds-cd93seinesaintdenis.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7309,7 +7309,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1E3994C616", .name = "birdz.opendatasoft.com - BD Carthage - Sous-secteurs "
       "hydrographiques",
     .name_ja = "birdz.opendatasoft.com - BD Carthage - Sous-secteurs hydrographiques",
-    .category = "open-data", .portal = "https://birdz.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://birdz.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7375,7 +7375,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_41CC3DC7A1", .name = "sports-sgsocialgouv.opendatasoft.com - [COPIE2] Savoir rouler à "
       "vélo contact - copie",
     .name_ja = "sports-sgsocialgouv.opendatasoft.com - [COPIE2] Savoir rouler à vélo contact - copie",
-    .category = "open-data", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7393,7 +7393,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F1AF12F3AC", .name = "data.coudray-montceaux.fr - Délibérations 24 mai 2018",
     .name_ja = "data.coudray-montceaux.fr - Délibérations 24 mai 2018",
-    .category = "open-data", .portal = "https://data.coudray-montceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.coudray-montceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7436,7 +7436,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C725DEF6E3", .name = "data.ville-lieusaint.fr - Effectifs écoles élémentaires "
       "2019-2020-Ville de Lieusaint",
     .name_ja = "data.ville-lieusaint.fr - Effectifs écoles élémentaires 2019-2020-Ville de Lieusaint",
-    .category = "open-data", .portal = "https://data.ville-lieusaint.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.ville-lieusaint.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7479,7 +7479,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9368E63E21", .name = "datavaccin-covid.ameli.fr - Données de vaccination par indice de "
       "défavorisation et tranche d'âge",
     .name_ja = "datavaccin-covid.ameli.fr - Données de vaccination par indice de défavorisation et tranche d'âge",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7578,7 +7578,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4BC19E221A", .name = "nsw-bayside.opendatasoft.com - Tide Data Realtime",
     .name_ja = "nsw-bayside.opendatasoft.com - Tide Data Realtime",
-    .category = "open-data", .portal = "https://nsw-bayside.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://nsw-bayside.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7631,7 +7631,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_167B2C6DD8", .name = "www.data.grigny91.fr - Délibérations Grigny",
     .name_ja = "www.data.grigny91.fr - Délibérations Grigny",
-    .category = "open-data", .portal = "https://www.data.grigny91.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.data.grigny91.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7789,7 +7789,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0304CF01FE", .name = "francedigitale.opendatasoft.com - Données Mapping Retail - "
       "SUM_Salaries",
     .name_ja = "francedigitale.opendatasoft.com - Données Mapping Retail - SUM_Salaries",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7989,7 +7989,7 @@ static const hp_source HP3B65_ODS[] = {
       "pour véhicules électriques et hybrides rechargeables de "
       "Territoire d'énergie Loire-Atl",
     .name_ja = "data.te44.fr - Schéma directeur des infrastructures de recharge pour véhicules électriques et hybrides rechargeables de Territoire d'énergie Loire-Atl",
-    .category = "open-data", .portal = "https://data.te44.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.te44.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8110,7 +8110,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2A1252A6DF", .name = "foundation-s-climateaction-healthresilience.opendatasoft.com - "
       "Climate Action & Health Resilience - Program Overview",
     .name_ja = "foundation-s-climateaction-healthresilience.opendatasoft.com - Climate Action & Health Resilience - Program Overview",
-    .category = "open-data", .portal = "https://foundation-s-climateaction-healthresilience.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://foundation-s-climateaction-healthresilience.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8352,7 +8352,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9AA8E96C5E", .name = "anruopendata.opendatasoft.com - Contrats NPNRU",
     .name_ja = "anruopendata.opendatasoft.com - Contrats NPNRU",
-    .category = "open-data", .portal = "https://anruopendata.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://anruopendata.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8564,7 +8564,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8C8F9D1E73", .name = "linc.osbm.nc.gov - Educational Attainment by Sex (B15002)",
     .name_ja = "linc.osbm.nc.gov - Educational Attainment by Sex (B15002)",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8582,7 +8582,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4B2463F62C", .name = "data.nimes-metropole.fr - Election présidentielle 2012 à Nîmes - "
       "Tour 1",
     .name_ja = "data.nimes-metropole.fr - Election présidentielle 2012 à Nîmes - Tour 1",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8662,7 +8662,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1FE88F370D", .name = "data.meudon.fr - Élections municipales 2026 - Résultats du 1er "
       "tour par bureau de vote",
     .name_ja = "data.meudon.fr - Élections municipales 2026 - Résultats du 1er tour par bureau de vote",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8682,7 +8682,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9D8E80DF61", .name = "cachan.opendatasoft.com - Arrêtés commerces 2025",
     .name_ja = "cachan.opendatasoft.com - Arrêtés commerces 2025",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8724,7 +8724,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8BEABADA80", .name = "opendata.noisylegrand.fr - Nombre de fonctions médicales et "
       "paramédicales à Noisy-le-Grand (base permanente des équipements)",
     .name_ja = "opendata.noisylegrand.fr - Nombre de fonctions médicales et paramédicales à Noisy-le-Grand (base permanente des équipements)",
-    .category = "open-data", .portal = "https://opendata.noisylegrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://opendata.noisylegrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8746,7 +8746,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6916743207", .name = "opendata.isere.fr - Etude eau changement climatique : masse eau",
     .name_ja = "opendata.isere.fr - Etude eau changement climatique : masse eau",
-    .category = "open-data", .portal = "https://opendata.isere.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.isere.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8768,7 +8768,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F1A8A0A93E", .name = "data.lamayenne.fr - Idéo (ONISEP) - Structures d'enseignement "
       "supérieur en Mayenne",
     .name_ja = "data.lamayenne.fr - Idéo (ONISEP) - Structures d'enseignement supérieur en Mayenne",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8790,7 +8790,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6611213E0A", .name = "data.le64.fr - Lignes de bus des Pyrénées-Atlantiques",
     .name_ja = "data.le64.fr - Lignes de bus des Pyrénées-Atlantiques",
-    .category = "open-data", .portal = "https://data.le64.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.le64.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8830,7 +8830,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_78214DD67D", .name = "data.moissy-cramayel.fr - délibérations 2022",
     .name_ja = "data.moissy-cramayel.fr - délibérations 2022",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8869,7 +8869,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_815B83A6CE", .name = "lisses-grandparissud.opendatasoft.com - 2022 - Délibérations "
       "Caisse des écoles - Lisses - consolidé",
     .name_ja = "lisses-grandparissud.opendatasoft.com - 2022 - Délibérations Caisse des écoles - Lisses - consolidé",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8935,7 +8935,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AA51E24393", .name = "data.townofcary.org - CASSI in Cary's Bond Park Rider Survey",
     .name_ja = "data.townofcary.org - CASSI in Cary's Bond Park Rider Survey",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8957,7 +8957,7 @@ static const hp_source HP3B65_ODS[] = {
       "Sanitaire 2020-2022 dans le Communauté de Communes Cœur de "
       "France",
     .name_ja = "opendata.cc-coeurdefrance.fr - Emissions de Polluants à Effet Sanitaire 2020-2022 dans le Communauté de Communes Cœur de France",
-    .category = "open-data", .portal = "https://opendata.cc-coeurdefrance.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.cc-coeurdefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8999,7 +8999,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_831BD4B5DD", .name = "data.sarthe.fr - Les subventions accordées par le Département de "
       "la Sarthe depuis 2020",
     .name_ja = "data.sarthe.fr - Les subventions accordées par le Département de la Sarthe depuis 2020",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9073,7 +9073,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E35B604311", .name = "sevres-seineouest.opendatasoft.com - Bureaux de vote",
     .name_ja = "sevres-seineouest.opendatasoft.com - Bureaux de vote",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9115,7 +9115,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FD86B13C63", .name = "chaville-seineouest.opendatasoft.com - Élections européennes "
       "2024 - Résultats",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections européennes 2024 - Résultats",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9136,7 +9136,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_62FB425354", .name = "data.ccrm41.fr - Hébergements touristiques - CC Romorantinais et "
       "Monestois",
     .name_ja = "data.ccrm41.fr - Hébergements touristiques - CC Romorantinais et Monestois",
-    .category = "open-data", .portal = "https://data.ccrm41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.ccrm41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9158,7 +9158,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DEEF6F067F", .name = "data.villedavray.fr - Participation aupremier tour des élections "
       "régionales du 20 juin 2021 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Participation aupremier tour des élections régionales du 20 juin 2021 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9179,7 +9179,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2B52C656BD", .name = "e-redes.opendatasoft.com - Customers by Power Capacity Bands",
     .name_ja = "e-redes.opendatasoft.com - Customers by Power Capacity Bands",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9263,7 +9263,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3FE7DE161D", .name = "data.mairie-ris-orangis.fr - Délibérations CCAS",
     .name_ja = "data.mairie-ris-orangis.fr - Délibérations CCAS",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9284,7 +9284,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E4B19891E8", .name = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées "
       "par Saint-Louis Agglomération en 2023",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées par Saint-Louis Agglomération en 2023",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9371,7 +9371,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F2B429397A", .name = "data.larochesuryon.fr - Départs des sentiers de randonnée de La "
       "Roche-sur-Yon Agglomération",
     .name_ja = "data.larochesuryon.fr - Départs des sentiers de randonnée de La Roche-sur-Yon Agglomération",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9414,7 +9414,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_66429B2F1A", .name = "queensland.opendatasoft.com - All Abilities Playground",
     .name_ja = "queensland.opendatasoft.com - All Abilities Playground",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9456,7 +9456,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7E4F87D1C8", .name = "vanves-seineouest.opendatasoft.com - Élections municipales 2026 "
       "- Résultats du 1er tour par bureau de vote",
     .name_ja = "vanves-seineouest.opendatasoft.com - Élections municipales 2026 - Résultats du 1er tour par bureau de vote",
-    .category = "open-data", .portal = "https://vanves-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://vanves-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9498,7 +9498,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_49AD941264", .name = "data.normandie.education.gouv.fr - Les enseignements de "
       "spécialité en classe de 1ère générale",
     .name_ja = "data.normandie.education.gouv.fr - Les enseignements de spécialité en classe de 1ère générale",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9633,7 +9633,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EBBBAC492A", .name = "www.e-zybw.be - Quantité de déchets collectés en Brabant wallon",
     .name_ja = "www.e-zybw.be - Quantité de déchets collectés en Brabant wallon",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9671,7 +9671,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_19BD35FEED", .name = "vendome-catv41-centrevaldeloire.opendatasoft.com - Point "
       "d'intérêt touristique (Datatourisme) - CA Territoires Vendômois",
     .name_ja = "vendome-catv41-centrevaldeloire.opendatasoft.com - Point d'intérêt touristique (Datatourisme) - CA Territoires Vendômois",
-    .category = "open-data", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9691,7 +9691,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_984F4A5B14", .name = "data.hawkesbury.nsw.gov.au - Fleet Electric Vehicle Charging "
       "Usage (Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Fleet Electric Vehicle Charging Usage (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9810,7 +9810,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0C2CAD971D", .name = "www.opendata56.fr - Compte administratif 2018",
     .name_ja = "www.opendata56.fr - Compte administratif 2018",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9988,7 +9988,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D5C96A575B", .name = "www.datamidsouth.org - Memphis Area Transit Authority (MATA) "
       "Stops",
     .name_ja = "www.datamidsouth.org - Memphis Area Transit Authority (MATA) Stops",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10028,7 +10028,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8A68228B4E", .name = "gpge.opendatasoft.com - Alignement d'arbres",
     .name_ja = "gpge.opendatasoft.com - Alignement d'arbres",
-    .category = "open-data", .portal = "https://gpge.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://gpge.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10049,7 +10049,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8D1726106C", .name = "babel.opendatasoft.com - Hébergements touristiques (export "
       "OpenStreetMap France)",
     .name_ja = "babel.opendatasoft.com - Hébergements touristiques (export OpenStreetMap France)",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10169,7 +10169,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AB3B73F050", .name = "equipements.sports.gouv.fr - Equipements scolaires non "
       "mutualisés",
     .name_ja = "equipements.sports.gouv.fr - Equipements scolaires non mutualisés",
-    .category = "open-data", .portal = "https://equipements.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://equipements.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10207,7 +10207,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DF09A5E72E", .name = "cinow.opendatasoft.com - Campus Kindergarten Readiness",
     .name_ja = "cinow.opendatasoft.com - Campus Kindergarten Readiness",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10268,7 +10268,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1711300329", .name = "gpseo.opendatasoft.com - Plan Local d'Urbanisme intercommunal - "
       "Zonage PLUI",
     .name_ja = "gpseo.opendatasoft.com - Plan Local d'Urbanisme intercommunal - Zonage PLUI",
-    .category = "open-data", .portal = "https://gpseo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://gpseo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10311,7 +10311,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C76B5686FC", .name = "www.opendata-paysbasque.fr - Bureaux de votes 2026 en Pays "
       "basque",
     .name_ja = "www.opendata-paysbasque.fr - Bureaux de votes 2026 en Pays basque",
-    .category = "open-data", .portal = "https://www.opendata-paysbasque.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.opendata-paysbasque.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10333,7 +10333,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AD90BA00B9", .name = "donnees.hydroquebec.com - History of electricity consumption "
       "data in Québec by industry sector (AR, year)",
     .name_ja = "donnees.hydroquebec.com - History of electricity consumption data in Québec by industry sector (AR, year)",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10375,7 +10375,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_70BDC3364C", .name = "data.grandparisgrandest.fr - Alignement d'arbres",
     .name_ja = "data.grandparisgrandest.fr - Alignement d'arbres",
-    .category = "open-data", .portal = "https://data.grandparisgrandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.grandparisgrandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10432,7 +10432,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_237FF32A2D", .name = "nihr.opendatasoft.com - NIHR Public Health Portfolio "
       "(Infrastructure Supported Projects) Dataset",
     .name_ja = "nihr.opendatasoft.com - NIHR Public Health Portfolio (Infrastructure Supported Projects) Dataset",
-    .category = "open-data", .portal = "https://nihr.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://nihr.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10474,7 +10474,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1B4AC1E911", .name = "data.idelis.fr - Fichier des données théoriques du réseau IDELIS "
       "au format GTFS",
     .name_ja = "data.idelis.fr - Fichier des données théoriques du réseau IDELIS au format GTFS",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10497,7 +10497,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B4E79D274D", .name = "opendata.townofmorrisville.org - Solar Environmental Benefits "
       "Overview",
     .name_ja = "opendata.townofmorrisville.org - Solar Environmental Benefits Overview",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10535,7 +10535,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9D12D6589D", .name = "data.cumberland.nsw.gov.au - Guildford Laneway - real time buses",
     .name_ja = "data.cumberland.nsw.gov.au - Guildford Laneway - real time buses",
-    .category = "open-data", .portal = "https://data.cumberland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.cumberland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10556,7 +10556,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_746FC4FD9C", .name = "gemeente-intodq2.opendatasoft.com - Openbare Bibliotheken",
     .name_ja = "gemeente-intodq2.opendatasoft.com - Openbare Bibliotheken",
-    .category = "open-data", .portal = "https://gemeente-intodq2.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://gemeente-intodq2.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10577,7 +10577,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2157AA3362", .name = "data.wpcouncils.nsw.gov.au - Sydney Water Temperature Humidity - "
       "Current Readings",
     .name_ja = "data.wpcouncils.nsw.gov.au - Sydney Water Temperature Humidity - Current Readings",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10598,7 +10598,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A1910A570A", .name = "data.agglo-montargoise.fr - Subventions - 2018",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2018",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10619,7 +10619,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F618184C9E", .name = "data.departement41.fr - Espaces naturels sensibles en "
       "Loir-et-Cher-Parcelles",
     .name_ja = "data.departement41.fr - Espaces naturels sensibles en Loir-et-Cher-Parcelles",
-    .category = "open-data", .portal = "https://data.departement41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.departement41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10642,7 +10642,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1979C56280", .name = "data.biarritz.fr - Places de stationnement \"zone bleue\" - "
       "Ville de Biarritz",
     .name_ja = "data.biarritz.fr - Places de stationnement \"zone bleue\" - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10663,7 +10663,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_813C743066", .name = "ccphva.opendatasoft.com - Elections municipales 2020 - Résultats "
       "du 1er tour - CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Elections municipales 2020 - Résultats du 1er tour - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10701,7 +10701,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_63BD179706", .name = "epn-agglo.opendatasoft.com - Plan Vélo",
     .name_ja = "epn-agglo.opendatasoft.com - Plan Vélo",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10757,7 +10757,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0E448559DF", .name = "data.liverpool.nsw.gov.au - Waste collection zones - Liverpool",
     .name_ja = "data.liverpool.nsw.gov.au - Waste collection zones - Liverpool",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10860,7 +10860,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5866FCFD80", .name = "data.cc-autourdechenonceaux.fr - Pôle Vie Quotidienne - Lignes "
       "bus et cars RÉMI",
     .name_ja = "data.cc-autourdechenonceaux.fr - Pôle Vie Quotidienne - Lignes bus et cars RÉMI",
-    .category = "open-data", .portal = "https://data.cc-autourdechenonceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.cc-autourdechenonceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10924,7 +10924,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E1A6AAFF3C", .name = "opendata.saemes.fr - Données Saemes pour base nationale des "
       "lieux de stationnement Data.gouv",
     .name_ja = "opendata.saemes.fr - Données Saemes pour base nationale des lieux de stationnement Data.gouv",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10948,7 +10948,7 @@ static const hp_source HP3B65_ODS[] = {
       "installations d'énergies renouvelables raccordées au réseau SRD "
       "- par maille IRIS",
     .name_ja = "opendata.srd-energies.fr - Puissance de raccordement des installations d'énergies renouvelables raccordées au réseau SRD - par maille IRIS",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10971,7 +10971,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C24FEF422B", .name = "data.longbeach.gov - Climate Change Actions",
     .name_ja = "data.longbeach.gov - Climate Change Actions",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11011,7 +11011,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C953DD4209", .name = "codefortulsa.opendatasoft.com - Zoning Information",
     .name_ja = "codefortulsa.opendatasoft.com - Zoning Information",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11071,7 +11071,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6B7E02D752", .name = "data.wollondilly.nsw.gov.au - Sensor: People Counter, "
       "Wollondilly Library Picton",
     .name_ja = "data.wollondilly.nsw.gov.au - Sensor: People Counter, Wollondilly Library Picton",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11089,7 +11089,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_16EBCB62D7", .name = "data.cceg.fr - Subventions ville de Grandchamp_des_Fontaines",
     .name_ja = "data.cceg.fr - Subventions ville de Grandchamp_des_Fontaines",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11208,7 +11208,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EDC179BF4C", .name = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - "
       "SUBVENTIONS 2022",
     .name_ja = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - SUBVENTIONS 2022",
-    .category = "open-data", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11294,7 +11294,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7C01C7179C", .name = "observatoire.commandepublique-grandest.fr - Référentiel "
       "Entreprise Attributaire",
     .name_ja = "observatoire.commandepublique-grandest.fr - Référentiel Entreprise Attributaire",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11335,7 +11335,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9227E05A07", .name = "prc.digitalwallonia.be - Ecole Numérique Conseillers",
     .name_ja = "prc.digitalwallonia.be - Ecole Numérique Conseillers",
-    .category = "open-data", .portal = "https://prc.digitalwallonia.be/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://prc.digitalwallonia.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11356,7 +11356,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C1B5C356C3", .name = "sports-sgsocialgouv.opendatasoft.com - Savoir rouler à vélo "
       "contact",
     .name_ja = "sports-sgsocialgouv.opendatasoft.com - Savoir rouler à vélo contact",
-    .category = "open-data", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11373,7 +11373,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8A9370E7DC", .name = "data.coudray-montceaux.fr - Délibérations 8 mars 2018",
     .name_ja = "data.coudray-montceaux.fr - Délibérations 8 mars 2018",
-    .category = "open-data", .portal = "https://data.coudray-montceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.coudray-montceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11417,7 +11417,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_48501EFC67", .name = "data.ville-lieusaint.fr - Dénombrement des arbres de Lieusaint",
     .name_ja = "data.ville-lieusaint.fr - Dénombrement des arbres de Lieusaint",
-    .category = "open-data", .portal = "https://data.ville-lieusaint.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.ville-lieusaint.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11458,7 +11458,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4E50D0A139", .name = "datavaccin-covid.ameli.fr - Données vaccination par EPCI",
     .name_ja = "datavaccin-covid.ameli.fr - Données vaccination par EPCI",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11494,7 +11494,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5FEB089E91", .name = "data.saint-pierre-du-perray.fr - Délibérations 2025 STPDP",
     .name_ja = "data.saint-pierre-du-perray.fr - Délibérations 2025 STPDP",
-    .category = "open-data", .portal = "https://data.saint-pierre-du-perray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.saint-pierre-du-perray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11534,7 +11534,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0B68CD5CE0", .name = "data.4cps.fr - Collecte des ordures ménagères et recyclables",
     .name_ja = "data.4cps.fr - Collecte des ordures ménagères et recyclables",
-    .category = "open-data", .portal = "https://data.4cps.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.4cps.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11554,7 +11554,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C86A940545", .name = "nsw-bayside.opendatasoft.com - BOM Weather Forecast - Sydney",
     .name_ja = "nsw-bayside.opendatasoft.com - BOM Weather Forecast - Sydney",
-    .category = "open-data", .portal = "https://nsw-bayside.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://nsw-bayside.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11648,7 +11648,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_81D2247392", .name = "juleslesmart.opendatasoft.com - Données climatiques - Maroc",
     .name_ja = "juleslesmart.opendatasoft.com - Données climatiques - Maroc",
-    .category = "open-data", .portal = "https://juleslesmart.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://juleslesmart.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11714,7 +11714,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_61A3EDA1D0", .name = "opendata.tpg.ch - Collisions TPG avec tiers",
     .name_ja = "opendata.tpg.ch - Collisions TPG avec tiers",
-    .category = "open-data", .portal = "https://opendata.tpg.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://opendata.tpg.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11751,7 +11751,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DBE4EE83BD", .name = "francedigitale.opendatasoft.com - Données Mapping Retail - "
       "SUM_Region",
     .name_ja = "francedigitale.opendatasoft.com - Données Mapping Retail - SUM_Region",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11849,7 +11849,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DD39323B3F", .name = "data.savigny-le-temple.fr - commerces-covid19-savigny-le-temple",
     .name_ja = "data.savigny-le-temple.fr - commerces-covid19-savigny-le-temple",
-    .category = "open-data", .portal = "https://data.savigny-le-temple.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.savigny-le-temple.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11870,7 +11870,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B1A039D4D6", .name = "opendata.stb.gov - Monthly Employment Data",
     .name_ja = "opendata.stb.gov - Monthly Employment Data",
-    .category = "open-data", .portal = "https://opendata.stb.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://opendata.stb.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11949,7 +11949,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B875A7F713", .name = "data.te44.fr - Délibérations de Territoire d'énergie "
       "Loire-Atlantique",
     .name_ja = "data.te44.fr - Délibérations de Territoire d'énergie Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.te44.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.te44.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11991,7 +11991,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_32155EB13B", .name = "environnement-test-digitalwallonia.opendatasoft.com - Biens "
       "patrimoine mondial UNESCO - Zones tampon",
     .name_ja = "environnement-test-digitalwallonia.opendatasoft.com - Biens patrimoine mondial UNESCO - Zones tampon",
-    .category = "open-data", .portal = "https://environnement-test-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://environnement-test-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12034,7 +12034,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_82D759CD06", .name = "tne34.opendatasoft.com - "
       "fr-en-academie-montpellier-lycees-labellises-numerique-2021-2022",
     .name_ja = "tne34.opendatasoft.com - fr-en-academie-montpellier-lycees-labellises-numerique-2021-2022",
-    .category = "open-data", .portal = "https://tne34.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne34.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12118,7 +12118,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CEA820F169", .name = "data.fairfieldcity.nsw.gov.au - Parks Moisture Data",
     .name_ja = "data.fairfieldcity.nsw.gov.au - Parks Moisture Data",
-    .category = "open-data", .portal = "https://data.fairfieldcity.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.fairfieldcity.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12190,7 +12190,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_692AE8CE2D", .name = "interco-hubvisory.opendatasoft.com - Patrimoine Culturel Lorrain",
     .name_ja = "interco-hubvisory.opendatasoft.com - Patrimoine Culturel Lorrain",
-    .category = "open-data", .portal = "https://interco-hubvisory.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://interco-hubvisory.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12382,7 +12382,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CB7EFA24BA", .name = "stb.opendatasoft.com - Monthly Employment Data",
     .name_ja = "stb.opendatasoft.com - Monthly Employment Data",
-    .category = "open-data", .portal = "https://stb.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://stb.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12423,7 +12423,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_998D9DE731", .name = "data.nimes-metropole.fr - Elections à Nîmes - infographie - "
       "Privé",
     .name_ja = "data.nimes-metropole.fr - Elections à Nîmes - infographie - Privé",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12444,7 +12444,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C7EEB2D638", .name = "data.ballarat.vic.gov.au - Libraries",
     .name_ja = "data.ballarat.vic.gov.au - Libraries",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12563,7 +12563,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_68639407CA", .name = "opendata.noisylegrand.fr - Statistiques de subventions d’achat "
       "de vélo",
     .name_ja = "opendata.noisylegrand.fr - Statistiques de subventions d’achat de vélo",
-    .category = "open-data", .portal = "https://opendata.noisylegrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.noisylegrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12585,7 +12585,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4E6D0806B8", .name = "opendata.isere.fr - Immeubles protégés au titre des Monuments "
       "Historiques",
     .name_ja = "opendata.isere.fr - Immeubles protégés au titre des Monuments Historiques",
-    .category = "open-data", .portal = "https://opendata.isere.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.isere.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12607,7 +12607,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E301C36760", .name = "data.lamayenne.fr - Nombre de clubs en Mayenne de 2016 à 2025",
     .name_ja = "data.lamayenne.fr - Nombre de clubs en Mayenne de 2016 à 2025",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12705,7 +12705,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_94D5F2488F", .name = "lisses-grandparissud.opendatasoft.com - Délibérations du CCAS "
       "2023",
     .name_ja = "lisses-grandparissud.opendatasoft.com - Délibérations du CCAS 2023",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12769,7 +12769,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0875245422", .name = "data.townofcary.org - Greenway Trails Existing and Proposed",
     .name_ja = "data.townofcary.org - Greenway Trails Existing and Proposed",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12898,7 +12898,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B75E08464C", .name = "data.occitanie.education.gouv.fr - Numécole : données usages "
       "déclarés par école et par an -Données fictives-",
     .name_ja = "data.occitanie.education.gouv.fr - Numécole : données usages déclarés par école et par an -Données fictives-",
-    .category = "open-data", .portal = "https://data.occitanie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.occitanie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12940,7 +12940,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3520607724", .name = "data.seinesaintdenis.fr - Aménagements cyclables simplifiés",
     .name_ja = "data.seinesaintdenis.fr - Aménagements cyclables simplifiés",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12960,7 +12960,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A5D86D2846", .name = "chaville-seineouest.opendatasoft.com - Bureaux de vote",
     .name_ja = "chaville-seineouest.opendatasoft.com - Bureaux de vote",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13001,7 +13001,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_486206F3BD", .name = "data.villedavray.fr - Résultats des élections européennes du 9 "
       "juin 2024 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Résultats des élections européennes du 9 juin 2024 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13023,7 +13023,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2F7A7A6EEE", .name = "e-redes.opendatasoft.com - Hourly Consumption of Electric "
       "Mobility (Viana do Castelo, Vila Real and Viseu)",
     .name_ja = "e-redes.opendatasoft.com - Hourly Consumption of Electric Mobility (Viana do Castelo, Vila Real and Viseu)",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13110,7 +13110,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BE0CC9BB35", .name = "data.mairie-ris-orangis.fr - Délibérations Conseils municipaux",
     .name_ja = "data.mairie-ris-orangis.fr - Délibérations Conseils municipaux",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13132,7 +13132,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BD85B45770", .name = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées "
       "par Saint-Louis Agglomération en 2020",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées par Saint-Louis Agglomération en 2020",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13199,7 +13199,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_75DD450F8A", .name = "data.saint-maur.com - Equipements sportifs en libre accès",
     .name_ja = "data.saint-maur.com - Equipements sportifs en libre accès",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13220,7 +13220,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F6716F4D2A", .name = "data.larochesuryon.fr - Plateaux sportifs de la Ville de La "
       "Roche-sur-Yon",
     .name_ja = "data.larochesuryon.fr - Plateaux sportifs de la Ville de La Roche-sur-Yon",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13265,7 +13265,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_89F416D29C", .name = "queensland.opendatasoft.com - Historical cadastral map series "
       "for Queensland",
     .name_ja = "queensland.opendatasoft.com - Historical cadastral map series for Queensland",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13312,7 +13312,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_29FE26C9E9", .name = "vanves-seineouest.opendatasoft.com - Bureaux de vote - Vanves",
     .name_ja = "vanves-seineouest.opendatasoft.com - Bureaux de vote - Vanves",
-    .category = "open-data", .portal = "https://vanves-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://vanves-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13332,7 +13332,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9ACEE5F3C6", .name = "data.sbb.ch - Bridges",
     .name_ja = "data.sbb.ch - Bridges",
-    .category = "open-data", .portal = "https://data.sbb.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.sbb.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13412,7 +13412,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FD709569DB", .name = "aix-en-provence.opendatasoft.com - Statistiques Bibliotheque "
       "Mejanes 2018",
     .name_ja = "aix-en-provence.opendatasoft.com - Statistiques Bibliotheque Mejanes 2018",
-    .category = "open-data", .portal = "https://aix-en-provence.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://aix-en-provence.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13521,7 +13521,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_69AC359482", .name = "data.ameli.fr - Risques professionnels : entreprises et salariés "
       "par taille d’entreprise et secteur d’activité (NAF 1 et NAF 5)",
     .name_ja = "data.ameli.fr - Risques professionnels : entreprises et salariés par taille d’entreprise et secteur d’activité (NAF 1 et NAF 5)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13541,7 +13541,7 @@ static const hp_source HP3B65_ODS[] = {
       "Fréquentations en nuitées par catégorie d'hébergement "
       "touristique et par commune (2023) - CA Territ",
     .name_ja = "vendome-catv41-centrevaldeloire.opendatasoft.com - Fréquentations en nuitées par catégorie d'hébergement touristique et par commune (2023) - CA Territ",
-    .category = "open-data", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13645,7 +13645,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E28CB0C2BC", .name = "data.anr.fr - Liste des mots clés des projets liés à la "
       "thématique Sport & JO",
     .name_ja = "data.anr.fr - Liste des mots clés des projets liés à la thématique Sport & JO",
-    .category = "open-data", .portal = "https://data.anr.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.anr.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13771,7 +13771,7 @@ static const hp_source HP3B65_ODS[] = {
       "législatives 2022 - Résultats du second tour - "
       "Evry-Courcouronnes",
     .name_ja = "evrycourcouronnes-grandparissud.opendatasoft.com - Elections législatives 2022 - Résultats du second tour - Evry-Courcouronnes",
-    .category = "open-data", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13812,7 +13812,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_66D7790F49", .name = "data.sports.gouv.fr - Etablissements sportifs par commune (2023)",
     .name_ja = "data.sports.gouv.fr - Etablissements sportifs par commune (2023)",
-    .category = "open-data", .portal = "https://data.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13871,7 +13871,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CCF334A206", .name = "www.datamidsouth.org - Memphis Jurisdiction Boundary",
     .name_ja = "www.datamidsouth.org - Memphis Jurisdiction Boundary",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14096,7 +14096,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C2389549FA", .name = "valenciennesmetro.opendatasoft.com - Parcelles cadastrales",
     .name_ja = "valenciennesmetro.opendatasoft.com - Parcelles cadastrales",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14115,7 +14115,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D48DB04DE0", .name = "opendata.rcrc.gov.sa - Residential in land use by housing type "
       "and sub-municipality (2019)",
     .name_ja = "opendata.rcrc.gov.sa - Residential in land use by housing type and sub-municipality (2019)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14158,7 +14158,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0B687E315E", .name = "tne25.opendatasoft.com - Historique des effectifs élèves dans "
       "les écoles et EPLE de la RA BFC",
     .name_ja = "tne25.opendatasoft.com - Historique des effectifs élèves dans les écoles et EPLE de la RA BFC",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14181,7 +14181,7 @@ static const hp_source HP3B65_ODS[] = {
       "2020 en Pays Basque - 1er tour - Communes de moins de 1000 "
       "habitants",
     .name_ja = "www.opendata-paysbasque.fr - Résultats des élections municipales 2020 en Pays Basque - 1er tour - Communes de moins de 1000 habitants",
-    .category = "open-data", .portal = "https://www.opendata-paysbasque.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.opendata-paysbasque.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14205,7 +14205,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9AB9CAC535", .name = "donnees.hydroquebec.com - Flows and natural inflows at "
       "Hydro-Québec facilities",
     .name_ja = "donnees.hydroquebec.com - Flows and natural inflows at Hydro-Québec facilities",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14222,7 +14222,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_92F11CCDC6", .name = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2026",
     .name_ja = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2026",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14358,7 +14358,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3C3DF29DC9", .name = "opendata.townofmorrisville.org - Fire Incidents (2020 - December "
       "31, 2025)",
     .name_ja = "opendata.townofmorrisville.org - Fire Incidents (2020 - December 31, 2025)",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14378,7 +14378,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_178F67A6A0", .name = "smart.darwin.nt.gov.au - Sponsorships & Grants Data",
     .name_ja = "smart.darwin.nt.gov.au - Sponsorships & Grants Data",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14395,7 +14395,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2B8F7322A7", .name = "data.cumberland.nsw.gov.au - Weather Sensors (Real-time)",
     .name_ja = "data.cumberland.nsw.gov.au - Weather Sensors (Real-time)",
-    .category = "open-data", .portal = "https://data.cumberland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.cumberland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14436,7 +14436,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4C9A5CD223", .name = "data.wpcouncils.nsw.gov.au - Sydney Water Temperature & Humidity "
       "- 30mn aggregation",
     .name_ja = "data.wpcouncils.nsw.gov.au - Sydney Water Temperature & Humidity - 30mn aggregation",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14454,7 +14454,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_59F58891F8", .name = "data.agglo-montargoise.fr - Subventions - 2021",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2021",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14496,7 +14496,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_56FB6D7B86", .name = "data.biarritz.fr - Bureaux de vote - Ville de Biarritz",
     .name_ja = "data.biarritz.fr - Bureaux de vote - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14517,7 +14517,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FB5B623AF5", .name = "ccphva.opendatasoft.com - Energie : Production de l'énergie "
       "renouvelable - CCPHVA (2005-2022)",
     .name_ja = "ccphva.opendatasoft.com - Energie : Production de l'énergie renouvelable - CCPHVA (2005-2022)",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14639,7 +14639,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_150FFA64C1", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & "
       "Emploi - Tourisme - DPAE secteur tourisme",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & Emploi - Tourisme - DPAE secteur tourisme",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14679,7 +14679,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_833CD186C8", .name = "data.camden.nsw.gov.au - Camden Council Solar Energy Generation",
     .name_ja = "data.camden.nsw.gov.au - Camden Council Solar Energy Generation",
-    .category = "open-data", .portal = "https://data.camden.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.camden.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14781,7 +14781,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9A933D58A7", .name = "opendata.saemes.fr - N° SIRET des parkings",
     .name_ja = "opendata.saemes.fr - N° SIRET des parkings",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14819,7 +14819,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5460F8C1AE", .name = "data.longbeach.gov - Climate Change Municipal Inventory",
     .name_ja = "data.longbeach.gov - Climate Change Municipal Inventory",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15036,7 +15036,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3E089D3C2C", .name = "data.lakemac.com.au - Business Survey Data 2021",
     .name_ja = "data.lakemac.com.au - Business Survey Data 2021",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15057,7 +15057,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C976D84BB1", .name = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - "
       "SUBVENTIONS 2020",
     .name_ja = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - SUBVENTIONS 2020",
-    .category = "open-data", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15078,7 +15078,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C5F6A4E7AE", .name = "bayonne-opendatapaysbasque.opendatasoft.com - résultat des "
       "élections 2020 - Bayonne - 2eme tour",
     .name_ja = "bayonne-opendatapaysbasque.opendatasoft.com - résultat des élections 2020 - Bayonne - 2eme tour",
-    .category = "open-data", .portal = "https://bayonne-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://bayonne-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15141,7 +15141,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B59F05C7C3", .name = "observatoire.commandepublique-grandest.fr - Chiffres Clés 2023 "
       "Entreprises Grand Est",
     .name_ja = "observatoire.commandepublique-grandest.fr - Chiffres Clés 2023 Entreprises Grand Est",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15216,7 +15216,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CBBAAE6DB2", .name = "sports-sgsocialgouv.opendatasoft.com - [COPIE] Savoir rouler à "
       "vélo contact - copie",
     .name_ja = "sports-sgsocialgouv.opendatasoft.com - [COPIE] Savoir rouler à vélo contact - copie",
-    .category = "open-data", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15234,7 +15234,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_52DCD40312", .name = "data.coudray-montceaux.fr - Délibérations 24 septembre 2018",
     .name_ja = "data.coudray-montceaux.fr - Délibérations 24 septembre 2018",
-    .category = "open-data", .portal = "https://data.coudray-montceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.coudray-montceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15277,7 +15277,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3DC82FBAEB", .name = "data.ville-lieusaint.fr - Effectifs écoles maternelles "
       "2019-2020-Ville de Lieusaint",
     .name_ja = "data.ville-lieusaint.fr - Effectifs écoles maternelles 2019-2020-Ville de Lieusaint",
-    .category = "open-data", .portal = "https://data.ville-lieusaint.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.ville-lieusaint.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15299,7 +15299,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5E66B326AC", .name = "pacificspatial.opendatasoft.com - 国土数値情報 学校データ",
     .name_ja = "pacificspatial.opendatasoft.com - 国土数値情報 学校データ",
-    .category = "open-data", .portal = "https://pacificspatial.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://pacificspatial.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15318,7 +15318,7 @@ static const hp_source HP3B65_ODS[] = {
       "d'injecteur, hors centres de vaccination et établissements de "
       "santé",
     .name_ja = "datavaccin-covid.ameli.fr - Données vaccination par catégorie d'injecteur, hors centres de vaccination et établissements de santé",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15416,7 +15416,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F9A53AEAFB", .name = "nsw-bayside.opendatasoft.com - Flood Monitoring Realtime",
     .name_ja = "nsw-bayside.opendatasoft.com - Flood Monitoring Realtime",
-    .category = "open-data", .portal = "https://nsw-bayside.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://nsw-bayside.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15475,7 +15475,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D533ED535C", .name = "www.data.grigny91.fr - calendrier scolaire - zone C",
     .name_ja = "www.data.grigny91.fr - calendrier scolaire - zone C",
-    .category = "open-data", .portal = "https://www.data.grigny91.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://www.data.grigny91.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15616,7 +15616,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7E8D73FBCF", .name = "francedigitale.opendatasoft.com - Données Mapping Retail - "
       "SUM_Cas",
     .name_ja = "francedigitale.opendatasoft.com - Données Mapping Retail - SUM_Cas",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15678,7 +15678,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4D521B9F90", .name = "d4w-digitalwallonia.opendatasoft.com - DW4Edu Cadastre INCOR22",
     .name_ja = "d4w-digitalwallonia.opendatasoft.com - DW4Edu Cadastre INCOR22",
-    .category = "open-data", .portal = "https://d4w-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://d4w-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15697,7 +15697,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_705B045205", .name = "newexp-troussos.opendatasoft.com - photos-patrimoine",
     .name_ja = "newexp-troussos.opendatasoft.com - photos-patrimoine",
-    .category = "open-data", .portal = "https://newexp-troussos.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://newexp-troussos.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15736,7 +15736,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3599498C4A", .name = "opendata.stb.gov - EP 787 Rail Service Data",
     .name_ja = "opendata.stb.gov - EP 787 Rail Service Data",
-    .category = "open-data", .portal = "https://opendata.stb.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.stb.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15757,7 +15757,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F2A4C3CD0C", .name = "data.campbelltown.nsw.gov.au - Waste Bin Collection Zones - "
       "Campbelltown",
     .name_ja = "data.campbelltown.nsw.gov.au - Waste Bin Collection Zones - Campbelltown",
-    .category = "open-data", .portal = "https://data.campbelltown.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.campbelltown.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15777,7 +15777,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2CA8EF7525", .name = "leko.apps.birdz.com - Patrimoine Leko",
     .name_ja = "leko.apps.birdz.com - Patrimoine Leko",
-    .category = "open-data", .portal = "https://leko.apps.birdz.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://leko.apps.birdz.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15818,7 +15818,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2A8458AAE4", .name = "data.te44.fr - Luminaires d’éclairage public de Territoire "
       "d'énergie Loire-Atlantique",
     .name_ja = "data.te44.fr - Luminaires d’éclairage public de Territoire d'énergie Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.te44.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.te44.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15876,7 +15876,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_51B7D461E9", .name = "tne34.opendatasoft.com - Budget_TNE34",
     .name_ja = "tne34.opendatasoft.com - Budget_TNE34",
-    .category = "open-data", .portal = "https://tne34.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://tne34.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15998,7 +15998,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_26D23CBCA6", .name = "opendata.portphillip.vic.gov.au - Solar Energy Generation",
     .name_ja = "opendata.portphillip.vic.gov.au - Solar Energy Generation",
-    .category = "open-data", .portal = "https://opendata.portphillip.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.portphillip.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16096,7 +16096,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D2F6ED974A", .name = "stb.opendatasoft.com - EP 787 Rail Service Data",
     .name_ja = "stb.opendatasoft.com - EP 787 Rail Service Data",
-    .category = "open-data", .portal = "https://stb.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://stb.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16137,7 +16137,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E5CFA1A196", .name = "data.nimes-metropole.fr - Elections cantonales 2011 à Nîmes - "
       "Canton 05 - Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2011 à Nîmes - Canton 05 - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16223,7 +16223,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0CA9BF4D36", .name = "data.meudon.fr - Élections legislatives 2024 - Résultats du 2e "
       "tour par bureau de vote",
     .name_ja = "data.meudon.fr - Élections legislatives 2024 - Résultats du 2e tour par bureau de vote",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16245,7 +16245,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_28511DE536", .name = "cachan.opendatasoft.com - Repas servis dans les écoles et "
       "accueils de loisirs",
     .name_ja = "cachan.opendatasoft.com - Repas servis dans les écoles et accueils de loisirs",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16291,7 +16291,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C5F8AEABF7", .name = "opendata.noisylegrand.fr - Démarches de sensibilisation à "
       "l’Atlas de la Biodiversité Communale",
     .name_ja = "opendata.noisylegrand.fr - Démarches de sensibilisation à l’Atlas de la Biodiversité Communale",
-    .category = "open-data", .portal = "https://opendata.noisylegrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.noisylegrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16334,7 +16334,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D6DA71C7F3", .name = "data.lamayenne.fr - Nombre de licenciés Fédérations Scolaires en "
       "Mayenne de 2018 à 2025",
     .name_ja = "data.lamayenne.fr - Nombre de licenciés Fédérations Scolaires en Mayenne de 2018 à 2025",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16397,7 +16397,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F80EB3BBC0", .name = "data.moissy-cramayel.fr - DELIBERATIONS 2025",
     .name_ja = "data.moissy-cramayel.fr - DELIBERATIONS 2025",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16436,7 +16436,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A269AF651A", .name = "lisses-grandparissud.opendatasoft.com - 2022 - Délibérations "
       "municipales - Lisses",
     .name_ja = "lisses-grandparissud.opendatasoft.com - 2022 - Délibérations municipales - Lisses",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16502,7 +16502,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_79A7B88CCB", .name = "data.townofcary.org - Voting Precincts",
     .name_ja = "data.townofcary.org - Voting Precincts",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16585,7 +16585,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_475116BA75", .name = "data.gers.fr - Circuits vélo",
     .name_ja = "data.gers.fr - Circuits vélo",
-    .category = "open-data", .portal = "https://data.gers.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.gers.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16650,7 +16650,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0CBFF512FB", .name = "sevres-seineouest.opendatasoft.com - Élections municipales 2026 "
       "- Résultats du 2ème tour par bureau de vote",
     .name_ja = "sevres-seineouest.opendatasoft.com - Élections municipales 2026 - Résultats du 2ème tour par bureau de vote",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16694,7 +16694,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8357C779BB", .name = "chaville-seineouest.opendatasoft.com - Élections législatives "
       "1er tour 2024 - Résultats",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections législatives 1er tour 2024 - Résultats",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16738,7 +16738,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3E8688F0F1", .name = "data.villedavray.fr - Participation au second tour des élections "
       "départementales du 27 juin 2021 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Participation au second tour des élections départementales du 27 juin 2021 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16760,7 +16760,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_07B66A2217", .name = "e-redes.opendatasoft.com - Hourly Consumption of Electric "
       "Mobility (Coimbra, Évora, Faro, Guarda and Leiria)",
     .name_ja = "e-redes.opendatasoft.com - Hourly Consumption of Electric Mobility (Coimbra, Évora, Faro, Guarda and Leiria)",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16845,7 +16845,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_50D8BEEA0E", .name = "data.mairie-ris-orangis.fr - Délibérations communicables Conseil "
       "d'Administration -année 2022",
     .name_ja = "data.mairie-ris-orangis.fr - Délibérations communicables Conseil d'Administration -année 2022",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16951,7 +16951,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C437604035", .name = "data.larochesuryon.fr - Zonage du règlement de publicité de la "
       "Ville de La Roche-sur-Yon",
     .name_ja = "data.larochesuryon.fr - Zonage du règlement de publicité de la Ville de La Roche-sur-Yon",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16996,7 +16996,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C91F72012C", .name = "queensland.opendatasoft.com - Queensland Urban Utilities - Sewer "
       "Gravity Main",
     .name_ja = "queensland.opendatasoft.com - Queensland Urban Utilities - Sewer Gravity Main",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17015,7 +17015,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3D7240A7A9", .name = "data.val2c.fr - Evolution des tonnages par flux de déchets - "
       "SMIEEOM Val de Cher",
     .name_ja = "data.val2c.fr - Evolution des tonnages par flux de déchets - SMIEEOM Val de Cher",
-    .category = "open-data", .portal = "https://data.val2c.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.val2c.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17038,7 +17038,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_98B5640AD5", .name = "vanves-seineouest.opendatasoft.com - Ville de Vanves - Part des "
       "véhicules à faibles émissions dans le renouvellement du parc",
     .name_ja = "vanves-seineouest.opendatasoft.com - Ville de Vanves - Part des véhicules à faibles émissions dans le renouvellement du parc",
-    .category = "open-data", .portal = "https://vanves-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://vanves-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17151,7 +17151,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0EDC1094F3", .name = "data.ville-bondoufle.fr - Délibérations de Bondoufle - format "
       "SCDL",
     .name_ja = "data.ville-bondoufle.fr - Délibérations de Bondoufle - format SCDL",
-    .category = "open-data", .portal = "https://data.ville-bondoufle.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.ville-bondoufle.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17276,7 +17276,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6C6EC16E16", .name = "data.hawkesbury.nsw.gov.au - Electricity and Gas - Origin from "
       "January 2023 (Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Electricity and Gas - Origin from January 2023 (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17334,7 +17334,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5EC2193B3A", .name = "data.unedic.org - Dépenses et recettes de l'Assurance chômage",
     .name_ja = "data.unedic.org - Dépenses et recettes de l'Assurance chômage",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17395,7 +17395,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CC7D243D8C", .name = "www.opendata56.fr - Liste des délibérations du conseil municipal "
       "de Saint-Avé de 2008 à 2017",
     .name_ja = "www.opendata56.fr - Liste des délibérations du conseil municipal de Saint-Avé de 2008 à 2017",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17824,7 +17824,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E9C203947B", .name = "opendata.rcrc.gov.sa - Births and newborns by age group and "
       "governorate (2022)",
     .name_ja = "opendata.rcrc.gov.sa - Births and newborns by age group and governorate (2022)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17870,7 +17870,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_805642E361", .name = "donnees.hydroquebec.com - Estimate of direct GHG emissions "
       "associated with electricity use in Québec",
     .name_ja = "donnees.hydroquebec.com - Estimate of direct GHG emissions associated with electricity use in Québec",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17891,7 +17891,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A5856FC90E", .name = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2024",
     .name_ja = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2024",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17971,7 +17971,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0E49D614AD", .name = "nihr.opendatasoft.com - NIHR Women's Health Curated Portfolio "
       "Dataset",
     .name_ja = "nihr.opendatasoft.com - NIHR Women's Health Curated Portfolio Dataset",
-    .category = "open-data", .portal = "https://nihr.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://nihr.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18033,7 +18033,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E439991364", .name = "opendata.townofmorrisville.org - [ToM] Current Land Use - "
       "September 2020",
     .name_ja = "opendata.townofmorrisville.org - [ToM] Current Land Use - September 2020",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18106,7 +18106,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_96F86D98F9", .name = "data.wpcouncils.nsw.gov.au - Pollutants and Air Quality data",
     .name_ja = "data.wpcouncils.nsw.gov.au - Pollutants and Air Quality data",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18124,7 +18124,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CFAF576C1D", .name = "data.agglo-montargoise.fr - Délibérations - Mandature 2026/2033",
     .name_ja = "data.agglo-montargoise.fr - Délibérations - Mandature 2026/2033",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18185,7 +18185,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E4F71805A1", .name = "ccphva.opendatasoft.com - Régionales 2021 - 2nd tour - par "
       "bureau de vote - CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Régionales 2021 - 2nd tour - par bureau de vote - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18207,7 +18207,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1A22AD870A", .name = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des "
       "implantations d'enseignement supérieur en FWB",
     .name_ja = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des implantations d'enseignement supérieur en FWB",
-    .category = "open-data", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18228,7 +18228,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_FFF1736221", .name = "epn-agglo.opendatasoft.com - Horaires Bibliothèques",
     .name_ja = "epn-agglo.opendatasoft.com - Horaires Bibliothèques",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18309,7 +18309,7 @@ static const hp_source HP3B65_ODS[] = {
       "Emploi - Nombre d'entreprises par grands secteurs et "
       "sous-secteurs touristique",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & Emploi - Nombre d'entreprises par grands secteurs et sous-secteurs touristique",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18348,7 +18348,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F22AD64D6C", .name = "data.camden.nsw.gov.au - Waste Collection Zones - Camden",
     .name_ja = "data.camden.nsw.gov.au - Waste Collection Zones - Camden",
-    .category = "open-data", .portal = "https://data.camden.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.camden.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18390,7 +18390,7 @@ static const hp_source HP3B65_ODS[] = {
       "à vélos du territoire de la CC Autour de Chenonceaux Bléré-Val "
       "de Cher",
     .name_ja = "data.cc-autourdechenonceaux.fr - Pôle Infrastructure - Parkings à vélos du territoire de la CC Autour de Chenonceaux Bléré-Val de Cher",
-    .category = "open-data", .portal = "https://data.cc-autourdechenonceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.cc-autourdechenonceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18412,7 +18412,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_960945621D", .name = "codeforcary.opendatasoft.com - Police Incidents Cary",
     .name_ja = "codeforcary.opendatasoft.com - Police Incidents Cary",
-    .category = "open-data", .portal = "https://codeforcary.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://codeforcary.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18449,7 +18449,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_317DD53CFF", .name = "opendata.saemes.fr - Places parking vélos",
     .name_ja = "opendata.saemes.fr - Places parking vélos",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18470,7 +18470,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4CB528CECB", .name = "opendata.srd-energies.fr - Énergies renouvelables raccordées sur "
       "le réseau SRD - par maille IRIS",
     .name_ja = "opendata.srd-energies.fr - Énergies renouvelables raccordées sur le réseau SRD - par maille IRIS",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18532,7 +18532,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D0149E15EA", .name = "codefortulsa.opendatasoft.com - Parks and Recreation Features",
     .name_ja = "codefortulsa.opendatasoft.com - Parks and Recreation Features",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18594,7 +18594,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7A233B146E", .name = "data.wollondilly.nsw.gov.au - Sensor: RV Waste Deposit Usage, "
       "Walton Street",
     .name_ja = "data.wollondilly.nsw.gov.au - Sensor: RV Waste Deposit Usage, Walton Street",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18690,7 +18690,7 @@ static const hp_source HP3B65_ODS[] = {
       "reports de cotisations Urssaf (TI), France entière x secteur "
       "NA88",
     .name_ja = "acoss.opendatasoft.com - Mesures exceptionnelles Covid-19 : reports de cotisations Urssaf (TI), France entière x secteur NA88",
-    .category = "open-data", .portal = "https://acoss.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://acoss.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18709,7 +18709,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6F10FD40C6", .name = "data.lakemac.com.au - Business Survey Data 2018",
     .name_ja = "data.lakemac.com.au - Business Survey Data 2018",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18730,7 +18730,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9280509B99", .name = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - "
       "SUBVENTIONS 2021",
     .name_ja = "saint-jean-de-luz-opendatapaysbasque.opendatasoft.com - SUBVENTIONS 2021",
-    .category = "open-data", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-jean-de-luz-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18793,7 +18793,7 @@ static const hp_source HP3B65_ODS[] = {
       "santé libéraux en Seine-Saint-Denis : effectif par type "
       "d’exercice libéral",
     .name_ja = "odds-cd93seinesaintdenis.opendatasoft.com - Professionnels de santé libéraux en Seine-Saint-Denis : effectif par type d’exercice libéral",
-    .category = "open-data", .portal = "https://odds-cd93seinesaintdenis.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://odds-cd93seinesaintdenis.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18894,7 +18894,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7D0ACEAD83", .name = "sports-sgsocialgouv.opendatasoft.com - Pass'sports - "
       "Associations volontaires",
     .name_ja = "sports-sgsocialgouv.opendatasoft.com - Pass'sports - Associations volontaires",
-    .category = "open-data", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18912,7 +18912,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_FE6F68151B", .name = "data.coudray-montceaux.fr - Délibérations 25 juin 2018",
     .name_ja = "data.coudray-montceaux.fr - Délibérations 25 juin 2018",
-    .category = "open-data", .portal = "https://data.coudray-montceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.coudray-montceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19018,7 +19018,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_90547BE012", .name = "data.corangamite.vic.gov.au - Corangamite Shire Street and Park "
       "Trees",
     .name_ja = "data.corangamite.vic.gov.au - Corangamite Shire Street and Park Trees",
-    .category = "open-data", .portal = "https://data.corangamite.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.corangamite.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19039,7 +19039,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9F4CC8EC06", .name = "data.saint-pierre-du-perray.fr - Délibérations 2026 STPDP",
     .name_ja = "data.saint-pierre-du-perray.fr - Délibérations 2026 STPDP",
-    .category = "open-data", .portal = "https://data.saint-pierre-du-perray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.saint-pierre-du-perray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19100,7 +19100,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_72BC79A8A1", .name = "nsw-bayside.opendatasoft.com - Tide Data Realtime - Latest "
       "Observation Only",
     .name_ja = "nsw-bayside.opendatasoft.com - Tide Data Realtime - Latest Observation Only",
-    .category = "open-data", .portal = "https://nsw-bayside.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://nsw-bayside.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19121,7 +19121,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DA7A80ACCE", .name = "aigc.opendatasoft.com - Weather statistics – Hourly",
     .name_ja = "aigc.opendatasoft.com - Weather statistics – Hourly",
-    .category = "open-data", .portal = "https://aigc.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://aigc.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19412,7 +19412,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0102AA8E77", .name = "opendata.stb.gov - Employment Data Discontinued (EP 770)",
     .name_ja = "opendata.stb.gov - Employment Data Discontinued (EP 770)",
-    .category = "open-data", .portal = "https://opendata.stb.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://opendata.stb.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19475,7 +19475,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_56B2A55243", .name = "data.te44.fr - Listes des instances de Territoire d'énergie "
       "Loire-Atlantique",
     .name_ja = "data.te44.fr - Listes des instances de Territoire d'énergie Loire-Atlantique",
-    .category = "open-data", .portal = "https://data.te44.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.te44.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19538,7 +19538,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E77A368F02", .name = "tne34.opendatasoft.com - "
       "fr-en-academie-montpellier-total-positionnement-campagne-Lycee-2021-2022",
     .name_ja = "tne34.opendatasoft.com - fr-en-academie-montpellier-total-positionnement-campagne-Lycee-2021-2022",
-    .category = "open-data", .portal = "https://tne34.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne34.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19637,7 +19637,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_FA8647C94D", .name = "stb.opendatasoft.com - Employment Data Discontinued (EP 770)",
     .name_ja = "stb.opendatasoft.com - Employment Data Discontinued (EP 770)",
-    .category = "open-data", .portal = "https://stb.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://stb.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19654,7 +19654,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_005D030F10", .name = "linc.osbm.nc.gov - State Comparisons - COVID-19",
     .name_ja = "linc.osbm.nc.gov - State Comparisons - COVID-19",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19675,7 +19675,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C9E99BAAE4", .name = "data.nimes-metropole.fr - Elections municipales 2020 à Nîmes - "
       "Participation",
     .name_ja = "data.nimes-metropole.fr - Elections municipales 2020 à Nîmes - Participation",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19786,7 +19786,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C33AC10425", .name = "open.urssaf.fr - Mesures exceptionnelles Covid-19 : reports de "
       "cotisations Urssaf (TI), France entière x secteur NA88",
     .name_ja = "open.urssaf.fr - Mesures exceptionnelles Covid-19 : reports de cotisations Urssaf (TI), France entière x secteur NA88",
-    .category = "open-data", .portal = "https://open.urssaf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://open.urssaf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19848,7 +19848,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8B1D750B7A", .name = "data.lamayenne.fr - Nombre de défaillances d'entreprises en "
       "Mayenne depuis l'année 1990",
     .name_ja = "data.lamayenne.fr - Nombre de défaillances d'entreprises en Mayenne depuis l'année 1990",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20030,7 +20030,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_74BAE943BE", .name = "data.townofcary.org - Low Emission and EV Vehicle Registration "
       "Data",
     .name_ja = "data.townofcary.org - Low Emission and EV Vehicle Registration Data",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20134,7 +20134,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_296211FBBD", .name = "www.data.grandchambord.fr - Compteur vélo Muides-sur-Loire - "
       "Pays des châteaux",
     .name_ja = "www.data.grandchambord.fr - Compteur vélo Muides-sur-Loire - Pays des châteaux",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20179,7 +20179,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_55B3282A72", .name = "sevres-seineouest.opendatasoft.com - Élections municipales 2026 "
       "- Résultats du 1er tour par bureau de vote",
     .name_ja = "sevres-seineouest.opendatasoft.com - Élections municipales 2026 - Résultats du 1er tour par bureau de vote",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20202,7 +20202,7 @@ static const hp_source HP3B65_ODS[] = {
       "Seine-Saint-Denis (2019-2024) : indicateurs de santé par "
       "établissement",
     .name_ja = "data.seinesaintdenis.fr - Données de suivi des nouveau-nés en Seine-Saint-Denis (2019-2024) : indicateurs de santé par établissement",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20226,7 +20226,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_04968BA184", .name = "chaville-seineouest.opendatasoft.com - Élections législatives "
       "2ème tour 2024 - Résultats",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections législatives 2ème tour 2024 - Résultats",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20268,7 +20268,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6D7D9C31C8", .name = "e-redes.opendatasoft.com - New grid connections associated with "
       "electric mobility",
     .name_ja = "e-redes.opendatasoft.com - New grid connections associated with electric mobility",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20290,7 +20290,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F2B3B7FBC6", .name = "dati.arpae.it - Meteo - Pericolosità idraulica direttiva "
       "alluvioni",
     .name_ja = "dati.arpae.it - Meteo - Pericolosità idraulica direttiva alluvioni",
-    .category = "open-data", .portal = "https://dati.arpae.it/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://dati.arpae.it/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20355,7 +20355,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3C46D633F7", .name = "data.mairie-ris-orangis.fr - Délibérations communicables du "
       "Conseil d'Administration du CCAS -Année 2023",
     .name_ja = "data.mairie-ris-orangis.fr - Délibérations communicables du Conseil d'Administration du CCAS -Année 2023",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20441,7 +20441,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_492D4DBD56", .name = "data.saint-maur.com - Subventions Associations Sportives 2022",
     .name_ja = "data.saint-maur.com - Subventions Associations Sportives 2022",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20484,7 +20484,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8FA0B58EE4", .name = "observatoire-climat.toulouse-metropole.fr - Primes « vélo »",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Primes « vélo »",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20504,7 +20504,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_16CB033ECC", .name = "queensland.opendatasoft.com - Indigenous Land Use Agreements",
     .name_ja = "queensland.opendatasoft.com - Indigenous Land Use Agreements",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20525,7 +20525,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1023DA8C4E", .name = "data.val2c.fr - Données sur les productions locales d'énergie "
       "renouvelable - 2016 - CC VAL2C",
     .name_ja = "data.val2c.fr - Données sur les productions locales d'énergie renouvelable - 2016 - CC VAL2C",
-    .category = "open-data", .portal = "https://data.val2c.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.val2c.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20587,7 +20587,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5F3E1EB694", .name = "data.normandie.education.gouv.fr - Données financières des "
       "établissements publics locaux d’enseignement (EPLE)",
     .name_ja = "data.normandie.education.gouv.fr - Données financières des établissements publics locaux d’enseignement (EPLE)",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20609,7 +20609,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E057BF50E1", .name = "data.gr.ch - Implants da sport CISIN e CISIC en il Grischun",
     .name_ja = "data.gr.ch - Implants da sport CISIN e CISIC en il Grischun",
-    .category = "open-data", .portal = "https://data.gr.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.gr.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20685,7 +20685,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C9AFB638E1", .name = "data.eurelien.fr - Circuits de randonnée pédestre en "
       "Eure-et-Loir",
     .name_ja = "data.eurelien.fr - Circuits de randonnée pédestre en Eure-et-Loir",
-    .category = "open-data", .portal = "https://data.eurelien.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.eurelien.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20770,7 +20770,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A18E3872FB", .name = "data.hawkesbury.nsw.gov.au - Gas - From June 2005 to Nov 2022 "
       "(Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Gas - From June 2005 to Nov 2022 (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20810,7 +20810,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_345C48294A", .name = "opendata.doubs.fr - Délibérations 2024",
     .name_ja = "opendata.doubs.fr - Délibérations 2024",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20831,7 +20831,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_969270B294", .name = "data.unedic.org - Indicateurs de suivi de l'Assurance chômage - "
       "total France",
     .name_ja = "data.unedic.org - Indicateurs de suivi de l'Assurance chômage - total France",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20913,7 +20913,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_82F65A32F7", .name = "data.combs-la-ville.fr - Délibérations Conseils municipaux - "
       "2023",
     .name_ja = "data.combs-la-ville.fr - Délibérations Conseils municipaux - 2023",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20976,7 +20976,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FC3531DB2F", .name = "evrycourcouronnes-grandparissud.opendatasoft.com - Espaces de "
       "stationnement trottinettes électriques Pony",
     .name_ja = "evrycourcouronnes-grandparissud.opendatasoft.com - Espaces de stationnement trottinettes électriques Pony",
-    .category = "open-data", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21078,7 +21078,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_922F1FDFDB", .name = "www.datamidsouth.org - County Boundaries - Memphis Metropolitan "
       "Statistical Area (MSA)",
     .name_ja = "www.datamidsouth.org - County Boundaries - Memphis Metropolitan Statistical Area (MSA)",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21185,7 +21185,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D2A27558F0", .name = "data.maitland.nsw.gov.au - Maitland LGA Boundary",
     .name_ja = "data.maitland.nsw.gov.au - Maitland LGA Boundary",
-    .category = "open-data", .portal = "https://data.maitland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.maitland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21318,7 +21318,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D32E569D55", .name = "valenciennesmetro.opendatasoft.com - Déchetteries",
     .name_ja = "valenciennesmetro.opendatasoft.com - Déchetteries",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21339,7 +21339,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_331E2B0EFE", .name = "opendata.rcrc.gov.sa - Main occupation from land use by sector "
       "and sub-municipality (2019)",
     .name_ja = "opendata.rcrc.gov.sa - Main occupation from land use by sector and sub-municipality (2019)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21384,7 +21384,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_41B7218A06", .name = "tne25.opendatasoft.com - Table de correspondance INSEE et "
       "Education Nationale pour le Doubs",
     .name_ja = "tne25.opendatasoft.com - Table de correspondance INSEE et Education Nationale pour le Doubs",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21424,7 +21424,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_288CF66E86", .name = "donnees.hydroquebec.com - Electricity imports and exports per "
       "market (including wheel-through energy)",
     .name_ja = "donnees.hydroquebec.com - Electricity imports and exports per market (including wheel-through energy)",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21445,7 +21445,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1F6BBCBA8C", .name = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2022",
     .name_ja = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2022",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21592,7 +21592,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_37428377DC", .name = "opendata.townofmorrisville.org - Zoning - August 2023",
     .name_ja = "opendata.townofmorrisville.org - Zoning - August 2023",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21609,7 +21609,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5669BE34CA", .name = "smart.darwin.nt.gov.au - Water Quality Monitoring Register",
     .name_ja = "smart.darwin.nt.gov.au - Water Quality Monitoring Register",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21669,7 +21669,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C17CDFB3A1", .name = "data.wpcouncils.nsw.gov.au - Local weather data from "
       "environmental sensors",
     .name_ja = "data.wpcouncils.nsw.gov.au - Local weather data from environmental sensors",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21688,7 +21688,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7D9E0FC6B7", .name = "data.agglo-montargoise.fr - Subventions 2024",
     .name_ja = "data.agglo-montargoise.fr - Subventions 2024",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21774,7 +21774,7 @@ static const hp_source HP3B65_ODS[] = {
       "bibliothèques de l'enseignement supérieur en Fédération "
       "Wallonie-Bruxelles",
     .name_ja = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des bibliothèques de l'enseignement supérieur en Fédération Wallonie-Bruxelles",
-    .category = "open-data", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21793,7 +21793,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F3153C9319", .name = "epn-agglo.opendatasoft.com - Horaires déchèteries",
     .name_ja = "epn-agglo.opendatasoft.com - Horaires déchèteries",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21877,7 +21877,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CB4CA82AE9", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Randonnée - "
       "Localisation des sentiers GR et PLR",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Randonnée - Localisation des sentiers GR et PLR",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21897,7 +21897,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BC320EBBD5", .name = "demography.osbm.nc.gov - Municipal Boundaries",
     .name_ja = "demography.osbm.nc.gov - Municipal Boundaries",
-    .category = "open-data", .portal = "https://demography.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://demography.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22044,7 +22044,7 @@ static const hp_source HP3B65_ODS[] = {
       "consommateurs raccordés au réseau SRD - par maille IRIS et par "
       "segment",
     .name_ja = "opendata.srd-energies.fr - Énergie consommée par les clients consommateurs raccordés au réseau SRD - par maille IRIS et par segment",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22159,7 +22159,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F6E283D26A", .name = "data.wollondilly.nsw.gov.au - Open Spaces: Parks & Sportsgrounds",
     .name_ja = "data.wollondilly.nsw.gov.au - Open Spaces: Parks & Sportsgrounds",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22221,7 +22221,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_85F23B121B", .name = "data.bmcc.nsw.gov.au - Ward boundaries",
     .name_ja = "data.bmcc.nsw.gov.au - Ward boundaries",
-    .category = "open-data", .portal = "https://data.bmcc.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.bmcc.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22242,7 +22242,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E54016C244", .name = "data.maugescommunaute.fr - Collecte des déchets - Beaupréau - "
       "adresses du périmètre de collecte - Mauges Communauté",
     .name_ja = "data.maugescommunaute.fr - Collecte des déchets - Beaupréau - adresses du périmètre de collecte - Mauges Communauté",
-    .category = "open-data", .portal = "https://data.maugescommunaute.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.maugescommunaute.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22265,7 +22265,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5EBD842998", .name = "acoss.opendatasoft.com - Salariés des particuliers employeurs en "
       "2023",
     .name_ja = "acoss.opendatasoft.com - Salariés des particuliers employeurs en 2023",
-    .category = "open-data", .portal = "https://acoss.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://acoss.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22286,7 +22286,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_544FD48867", .name = "data.lakemac.com.au - Cycling Routes Way-Finding Map",
     .name_ja = "data.lakemac.com.au - Cycling Routes Way-Finding Map",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22375,7 +22375,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C120B5FBFE", .name = "observatoire.commandepublique-grandest.fr - Référentiel "
       "Entreprise Complet (Attributaires + Sous-traitants)",
     .name_ja = "observatoire.commandepublique-grandest.fr - Référentiel Entreprise Complet (Attributaires + Sous-traitants)",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22516,7 +22516,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B8F5518955", .name = "data.ville-lieusaint.fr - Commerces-Covid19-Lieusaint",
     .name_ja = "data.ville-lieusaint.fr - Commerces-Covid19-Lieusaint",
-    .category = "open-data", .portal = "https://data.ville-lieusaint.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.ville-lieusaint.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22553,7 +22553,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_48A834CBAF", .name = "datavaccin-covid.ameli.fr - Données vaccination par pathologie "
       "et département / région",
     .name_ja = "datavaccin-covid.ameli.fr - Données vaccination par pathologie et département / région",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22654,7 +22654,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_54D7628A99", .name = "nsw-bayside.opendatasoft.com - Flood Monitoring Historical",
     .name_ja = "nsw-bayside.opendatasoft.com - Flood Monitoring Historical",
-    .category = "open-data", .portal = "https://nsw-bayside.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://nsw-bayside.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22836,7 +22836,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6F056BBD1C", .name = "francedigitale.opendatasoft.com - Data Mapping Industrie",
     .name_ja = "francedigitale.opendatasoft.com - Data Mapping Industrie",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22898,7 +22898,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_900A1E81BD", .name = "data.savigny-le-temple.fr - Délibérations_2019",
     .name_ja = "data.savigny-le-temple.fr - Délibérations_2019",
-    .category = "open-data", .portal = "https://data.savigny-le-temple.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.savigny-le-temple.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22918,7 +22918,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DB331315BE", .name = "opendata.stb.gov - EP 724 Rail Service Data",
     .name_ja = "opendata.stb.gov - EP 724 Rail Service Data",
-    .category = "open-data", .portal = "https://opendata.stb.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.stb.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23018,7 +23018,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8E20A76AE8", .name = "stb.opendatasoft.com - EP 724 Rail Service Data",
     .name_ja = "stb.opendatasoft.com - EP 724 Rail Service Data",
-    .category = "open-data", .portal = "https://stb.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://stb.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23038,7 +23038,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_750C437B55", .name = "linc.osbm.nc.gov - State Comparisons - Environment, Recreation "
       "and Resources",
     .name_ja = "linc.osbm.nc.gov - State Comparisons - Environment, Recreation and Resources",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23057,7 +23057,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E23CE6D36F", .name = "data.nimes-metropole.fr - Elections législatives 2002 à Nîmes - "
       "Circonscrition 01 - Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections législatives 2002 à Nîmes - Circonscrition 01 - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23079,7 +23079,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8F0E7FABFD", .name = "data.ballarat.vic.gov.au - Sports Reserves",
     .name_ja = "data.ballarat.vic.gov.au - Sports Reserves",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23178,7 +23178,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_199A0E9CEF", .name = "open.urssaf.fr - Salariés des particuliers employeurs en 2023",
     .name_ja = "open.urssaf.fr - Salariés des particuliers employeurs en 2023",
-    .category = "open-data", .portal = "https://open.urssaf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://open.urssaf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23263,7 +23263,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E596445744", .name = "data.le64.fr - Mobilier urbain vélo",
     .name_ja = "data.le64.fr - Mobilier urbain vélo",
-    .category = "open-data", .portal = "https://data.le64.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.le64.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23303,7 +23303,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BCA9B29F9D", .name = "opendata.liege.be - Les hôtels à insectes",
     .name_ja = "opendata.liege.be - Les hôtels à insectes",
-    .category = "open-data", .portal = "https://opendata.liege.be/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.liege.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23323,7 +23323,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A015F3AAC5", .name = "data.moissy-cramayel.fr - Délibérations 2019",
     .name_ja = "data.moissy-cramayel.fr - Délibérations 2019",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23427,7 +23427,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B2D981DA1F", .name = "data.townofcary.org - Parks and Recreation Features",
     .name_ja = "data.townofcary.org - Parks and Recreation Features",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23470,7 +23470,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E10C7A81A1", .name = "data.tco.re - Liste des Territoires d'industrie et des communes "
       "concernées sur le Territoire de l'Ouest",
     .name_ja = "data.tco.re - Liste des Territoires d'industrie et des communes concernées sur le Territoire de l'Ouest",
-    .category = "open-data", .portal = "https://data.tco.re/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.tco.re/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23532,7 +23532,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_92F9C4F66B", .name = "www.data.grandchambord.fr - Circuit randonnée - CC Grand "
       "Chambord",
     .name_ja = "www.data.grandchambord.fr - Circuit randonnée - CC Grand Chambord",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23594,7 +23594,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F160BB06CF", .name = "data.seinesaintdenis.fr - Arbres d'alignement sous gestion "
       "départementale",
     .name_ja = "data.seinesaintdenis.fr - Arbres d'alignement sous gestion départementale",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23613,7 +23613,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_27EC1E46AB", .name = "chaville-seineouest.opendatasoft.com - Élections municipales 2e "
       "tour 2026 - Résultats",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections municipales 2e tour 2026 - Résultats",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23634,7 +23634,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1D78ED541A", .name = "data.villedavray.fr - Secteurs de vote depuis juin 2024",
     .name_ja = "data.villedavray.fr - Secteurs de vote depuis juin 2024",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23817,7 +23817,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_47331C06C5", .name = "data.saint-maur.com - Subventions Associations Sportives 2025",
     .name_ja = "data.saint-maur.com - Subventions Associations Sportives 2025",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23838,7 +23838,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F8DB961149", .name = "data.larochesuryon.fr - Zonage du règlement des enseignes de la "
       "Ville de La Roche-sur-Yon",
     .name_ja = "data.larochesuryon.fr - Zonage du règlement des enseignes de la Ville de La Roche-sur-Yon",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24000,7 +24000,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BC128FF5FB", .name = "aix-en-provence.opendatasoft.com - Liste des bureaux de vote",
     .name_ja = "aix-en-provence.opendatasoft.com - Liste des bureaux de vote",
-    .category = "open-data", .portal = "https://aix-en-provence.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://aix-en-provence.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24084,7 +24084,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5333EC5345", .name = "data.ameli.fr - Professionnels de santé libéraux : patientèle "
       "par territoire (département, région)",
     .name_ja = "data.ameli.fr - Professionnels de santé libéraux : patientèle par territoire (département, région)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24122,7 +24122,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D0523B209D", .name = "data.hawkesbury.nsw.gov.au - Waste Guide Material Search "
       "(Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Waste Guide Material Search (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24143,7 +24143,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4C4800672F", .name = "dadesobertes.fgc.cat - GTFS_zip",
     .name_ja = "dadesobertes.fgc.cat - GTFS_zip",
-    .category = "open-data", .portal = "https://dadesobertes.fgc.cat/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://dadesobertes.fgc.cat/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24161,7 +24161,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3F1D98F04A", .name = "opendata.doubs.fr - Conventions de subvention",
     .name_ja = "opendata.doubs.fr - Conventions de subvention",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24178,7 +24178,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E5A3675032", .name = "data.unedic.org - Indicateurs de suivi du Contrat de "
       "sécurisation professionnelle (CSP) - En cours",
     .name_ja = "data.unedic.org - Indicateurs de suivi du Contrat de sécurisation professionnelle (CSP) - En cours",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24251,7 +24251,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BE3138DFB2", .name = "data.combs-la-ville.fr - Délibérations Conseils municipaux - "
       "2019",
     .name_ja = "data.combs-la-ville.fr - Délibérations Conseils municipaux - 2019",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24330,7 +24330,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_83B77F5C00", .name = "data.grand-est.education.gouv.fr - Écoles bilingues - Académie "
       "de Strasbourg",
     .name_ja = "data.grand-est.education.gouv.fr - Écoles bilingues - Académie de Strasbourg",
-    .category = "open-data", .portal = "https://data.grand-est.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.grand-est.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24473,7 +24473,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4CE1140DAA", .name = "babel.opendatasoft.com - [OSM-FR] Bibliothèques",
     .name_ja = "babel.opendatasoft.com - [OSM-FR] Bibliothèques",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24494,7 +24494,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_568E90D491", .name = "enseignement-agricole.opendatasoft.com - RefEA : Les sections "
       "européennes dans l'enseignement agricole de l'année",
     .name_ja = "enseignement-agricole.opendatasoft.com - RefEA : Les sections européennes dans l'enseignement agricole de l'année",
-    .category = "open-data", .portal = "https://enseignement-agricole.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://enseignement-agricole.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24634,7 +24634,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4243159608", .name = "cinow.opendatasoft.com - Bexar County School Districts 2026",
     .name_ja = "cinow.opendatasoft.com - Bexar County School Districts 2026",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24720,7 +24720,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_694C119909", .name = "tne25.opendatasoft.com - Contours géographiques des Réseaux "
       "d'Éducation du Doubs",
     .name_ja = "tne25.opendatasoft.com - Contours géographiques des Réseaux d'Éducation du Doubs",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24764,7 +24764,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_25849EB1DB", .name = "donnees.hydroquebec.com - Vegetation control planning in "
       "rights-of-way (transmission system) - Shapefile",
     .name_ja = "donnees.hydroquebec.com - Vegetation control planning in rights-of-way (transmission system) - Shapefile",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24843,7 +24843,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EF045A2271", .name = "data.pays-de-la-loire.education.gouv.fr - Déploiement de ePrimo "
       "dans les écoles de l'académie de Nantes",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Déploiement de ePrimo dans les écoles de l'académie de Nantes",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24929,7 +24929,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EC12630D55", .name = "opendata.townofmorrisville.org - Future Land Use - August 2023",
     .name_ja = "opendata.townofmorrisville.org - Future Land Use - August 2023",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24946,7 +24946,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_57BE134412", .name = "smart.darwin.nt.gov.au - Total Economy",
     .name_ja = "smart.darwin.nt.gov.au - Total Economy",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25021,7 +25021,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5B65CFFF1F", .name = "data.agglo-montargoise.fr - Subventions - 2022",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2022",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25082,7 +25082,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C4AFB185DB", .name = "ccphva.opendatasoft.com - Fichier consolidé des Bornes de "
       "Recharge pour Véhicules Electriques (IRVE)",
     .name_ja = "ccphva.opendatasoft.com - Fichier consolidé des Bornes de Recharge pour Véhicules Electriques (IRVE)",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25122,7 +25122,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AFA7392A71", .name = "epn-agglo.opendatasoft.com - Horaires dépose déchets verts",
     .name_ja = "epn-agglo.opendatasoft.com - Horaires dépose déchets verts",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25205,7 +25205,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B76E5BE7DA", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Gouvernance "
       "- Bureaux d'Accueil Touristique",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Gouvernance - Bureaux d'Accueil Touristique",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25265,7 +25265,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D2E0B3BDBA", .name = "goldcoast.opendatasoft.com - Goald Coast crime stats - rate "
       "aggregated",
     .name_ja = "goldcoast.opendatasoft.com - Goald Coast crime stats - rate aggregated",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25330,7 +25330,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_411593878C", .name = "data.twisto.fr - Liste des bornes maintenance vélo",
     .name_ja = "data.twisto.fr - Liste des bornes maintenance vélo",
-    .category = "open-data", .portal = "https://data.twisto.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.twisto.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25350,7 +25350,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B3F2EA2922", .name = "opendata.saemes.fr - Référentiel parkings Saemes",
     .name_ja = "opendata.saemes.fr - Référentiel parkings Saemes",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25371,7 +25371,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_45868D146E", .name = "opendata.srd-energies.fr - Panorama des énergies renouvelables "
       "raccordées sur le réseau SRD - par filière",
     .name_ja = "opendata.srd-energies.fr - Panorama des énergies renouvelables raccordées sur le réseau SRD - par filière",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25488,7 +25488,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7DD17ED858", .name = "data.wollondilly.nsw.gov.au - Open Spaces: Playgrounds",
     .name_ja = "data.wollondilly.nsw.gov.au - Open Spaces: Playgrounds",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25614,7 +25614,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_519A15E540", .name = "data.lakemac.com.au - Weather Station ATM41 (Realtime)",
     .name_ja = "data.lakemac.com.au - Weather Station ATM41 (Realtime)",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25737,7 +25737,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2E3F0BE9EF", .name = "prc.digitalwallonia.be - PRE (Périmètre de reconnaissance "
       "économique)-SHAPE",
     .name_ja = "prc.digitalwallonia.be - PRE (Périmètre de reconnaissance économique)-SHAPE",
-    .category = "open-data", .portal = "https://prc.digitalwallonia.be/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://prc.digitalwallonia.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25778,7 +25778,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_ACCF9C33A7", .name = "data.coudray-montceaux.fr - Délibérations 1er Février 2018",
     .name_ja = "data.coudray-montceaux.fr - Délibérations 1er Février 2018",
-    .category = "open-data", .portal = "https://data.coudray-montceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.coudray-montceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25817,7 +25817,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DCDFFE09E1", .name = "data.ville-lieusaint.fr - Sommaire des délibérations du conseil "
       "municipal de la ville de Lieusaint depuis 2018",
     .name_ja = "data.ville-lieusaint.fr - Sommaire des délibérations du conseil municipal de la ville de Lieusaint depuis 2018",
-    .category = "open-data", .portal = "https://data.ville-lieusaint.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.ville-lieusaint.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25859,7 +25859,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_55D981FDB0", .name = "datavaccin-covid.ameli.fr - Données vaccination par commune "
       "(Lyon, Marseille, Paris)",
     .name_ja = "datavaccin-covid.ameli.fr - Données vaccination par commune (Lyon, Marseille, Paris)",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25876,7 +25876,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3D0B9A918A", .name = "data.corangamite.vic.gov.au - Corangamite Shire Boundary",
     .name_ja = "data.corangamite.vic.gov.au - Corangamite Shire Boundary",
-    .category = "open-data", .portal = "https://data.corangamite.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.corangamite.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25896,7 +25896,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B5BB6FCAAB", .name = "data.saint-pierre-du-perray.fr - DELIBERATIONS 2020",
     .name_ja = "data.saint-pierre-du-perray.fr - DELIBERATIONS 2020",
-    .category = "open-data", .portal = "https://data.saint-pierre-du-perray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.saint-pierre-du-perray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25956,7 +25956,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_610AB40469", .name = "aigc.opendatasoft.com - CO2 Emissions from Consumption of Coal",
     .name_ja = "aigc.opendatasoft.com - CO2 Emissions from Consumption of Coal",
-    .category = "open-data", .portal = "https://aigc.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://aigc.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26113,7 +26113,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2B2F736076", .name = "francedigitale.opendatasoft.com - Mapping des startups de l'AURA "
       "2026",
     .name_ja = "francedigitale.opendatasoft.com - Mapping des startups de l'AURA 2026",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26134,7 +26134,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_83630A26BC", .name = "opendata.stb.gov - EP 724 Grain Shuttle Train Turns Data",
     .name_ja = "opendata.stb.gov - EP 724 Grain Shuttle Train Turns Data",
-    .category = "open-data", .portal = "https://opendata.stb.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.stb.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26190,7 +26190,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2F8246F0A6", .name = "stb.opendatasoft.com - EP 724 Grain Shuttle Train Turns Data",
     .name_ja = "stb.opendatasoft.com - EP 724 Grain Shuttle Train Turns Data",
-    .category = "open-data", .portal = "https://stb.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://stb.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26207,7 +26207,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7BE3ED4BE7", .name = "linc.osbm.nc.gov - 2020 County Business Patterns",
     .name_ja = "linc.osbm.nc.gov - 2020 County Business Patterns",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26225,7 +26225,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EC550B8F8B", .name = "data.nimes-metropole.fr - Elections cantonales 2004 à Nîmes - "
       "Canton 05 - Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2004 à Nîmes - Canton 05 - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26247,7 +26247,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7F710E6580", .name = "data.ballarat.vic.gov.au - Active to School",
     .name_ja = "data.ballarat.vic.gov.au - Active to School",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26268,7 +26268,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BC98FE32AF", .name = "opendata.westofengland-ca.gov.uk - LNRS grants for nature "
       "recovery",
     .name_ja = "opendata.westofengland-ca.gov.uk - LNRS grants for nature recovery",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26393,7 +26393,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_724EB10002", .name = "opendata.isere.fr - Prestation de Compensation du Handicap en "
       "Isère par commune depuis 2016",
     .name_ja = "opendata.isere.fr - Prestation de Compensation du Handicap en Isère par commune depuis 2016",
-    .category = "open-data", .portal = "https://opendata.isere.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://opendata.isere.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26436,7 +26436,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8AD07F2F32", .name = "data.le64.fr - Budget participatif de 2021",
     .name_ja = "data.le64.fr - Budget participatif de 2021",
-    .category = "open-data", .portal = "https://data.le64.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.le64.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26456,7 +26456,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_966C19431E", .name = "opendata.liege.be - Les parkings moto",
     .name_ja = "opendata.liege.be - Les parkings moto",
-    .category = "open-data", .portal = "https://opendata.liege.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.liege.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26476,7 +26476,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_86A377B221", .name = "data.moissy-cramayel.fr - DELIBERATIONS 2023",
     .name_ja = "data.moissy-cramayel.fr - DELIBERATIONS 2023",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26518,7 +26518,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3C3FB2A052", .name = "lisses-grandparissud.opendatasoft.com - 2023 - Délibérations "
       "municipales - Lisses",
     .name_ja = "lisses-grandparissud.opendatasoft.com - 2023 - Délibérations municipales - Lisses",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26540,7 +26540,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AD6DBBDF2C", .name = "data.stmalo-agglomeration.fr - Résultats des élections "
       "législatives 2017",
     .name_ja = "data.stmalo-agglomeration.fr - Résultats des élections législatives 2017",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26643,7 +26643,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D54347BECC", .name = "data.sarthe.fr - Le périmètre des Espaces Naturels Sensibles "
       "(E.N.S) de la Sarthe",
     .name_ja = "data.sarthe.fr - Le périmètre des Espaces Naturels Sensibles (E.N.S) de la Sarthe",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26713,7 +26713,7 @@ static const hp_source HP3B65_ODS[] = {
       "choisis en terminale dans l'académie de Montpellier (avec détail "
       "des langues)",
     .name_ja = "data.occitanie.education.gouv.fr - Enseignements de spécialités choisis en terminale dans l'académie de Montpellier (avec détail des langues)",
-    .category = "open-data", .portal = "https://data.occitanie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.occitanie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26753,7 +26753,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5901585B51", .name = "data.seinesaintdenis.fr - Taux de chômage localisés au 4ᵉ "
       "trimestre 2025 : comparaisons départementales",
     .name_ja = "data.seinesaintdenis.fr - Taux de chômage localisés au 4ᵉ trimestre 2025 : comparaisons départementales",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26776,7 +26776,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9049BDE088", .name = "chaville-seineouest.opendatasoft.com - Secteurs des bureaux de "
       "vote",
     .name_ja = "chaville-seineouest.opendatasoft.com - Secteurs des bureaux de vote",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26797,7 +26797,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2A54DE86AC", .name = "data.villedavray.fr - Participation aux élections municipales du "
       "15 mars 2020 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Participation aux élections municipales du 15 mars 2020 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26820,7 +26820,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0B0CEB3224", .name = "e-redes.opendatasoft.com - Electricity Consumption by "
       "Municipality by Tariff Period",
     .name_ja = "e-redes.opendatasoft.com - Electricity Consumption by Municipality by Tariff Period",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26901,7 +26901,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BB04E673F2", .name = "data.mairie-ris-orangis.fr - CCAS - CA DELIBERATIONS 2020",
     .name_ja = "data.mairie-ris-orangis.fr - CCAS - CA DELIBERATIONS 2020",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27020,7 +27020,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8F49A161AC", .name = "observatoire-climat.toulouse-metropole.fr - Carte du bruit "
       "ferroviaire (LN)",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Carte du bruit ferroviaire (LN)",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27041,7 +27041,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3CA7C76287", .name = "queensland.opendatasoft.com - Local government area divisional "
       "boundaries - Queensland - 2024",
     .name_ja = "queensland.opendatasoft.com - Local government area divisional boundaries - Queensland - 2024",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27210,7 +27210,7 @@ static const hp_source HP3B65_ODS[] = {
       "du réemploi, de la réutilisation ou intégrant des matières "
       "recyclées (loi AGEC)",
     .name_ja = "data.eurelien.fr - Déclarations d'acquisitions de produits issus du réemploi, de la réutilisation ou intégrant des matières recyclées (loi AGEC)",
-    .category = "open-data", .portal = "https://data.eurelien.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.eurelien.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27248,7 +27248,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3DCDDF0390", .name = "data.ameli.fr - Risques professionnels : entreprises et salariés "
       "par région administrative et secteur d’activité (NAF 1 et NAF 5)",
     .name_ja = "data.ameli.fr - Risques professionnels : entreprises et salariés par région administrative et secteur d’activité (NAF 1 et NAF 5)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27293,7 +27293,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9075BBB9F3", .name = "data.hawkesbury.nsw.gov.au - Gas - Origin Energy from June 2024 "
       "(Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Gas - Origin Energy from June 2024 (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27334,7 +27334,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_357372E09D", .name = "opendata.doubs.fr - Maillage Cyclable - Points-Noeuds (Points)",
     .name_ja = "opendata.doubs.fr - Maillage Cyclable - Points-Noeuds (Points)",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27355,7 +27355,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9CA4D3C467", .name = "data.unedic.org - Baromètre de la perception du chômage et de "
       "l'emploi",
     .name_ja = "data.unedic.org - Baromètre de la perception du chômage et de l'emploi",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27375,7 +27375,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D1CC09280F", .name = "data.anr.fr - Liste des projets liés à la thématique Sport & JO",
     .name_ja = "data.anr.fr - Liste des projets liés à la thématique Sport & JO",
-    .category = "open-data", .portal = "https://data.anr.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.anr.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27396,7 +27396,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_733BDFCA7A", .name = "data-autonomie.cnsa.fr - [Transpose] - Programmation et suivi "
       "des habitats inclusifs par département",
     .name_ja = "data-autonomie.cnsa.fr - [Transpose] - Programmation et suivi des habitats inclusifs par département",
-    .category = "open-data", .portal = "https://data-autonomie.cnsa.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data-autonomie.cnsa.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27438,7 +27438,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EB34F5873F", .name = "data.combs-la-ville.fr - Délibérations Conseils municipaux - "
       "2020",
     .name_ja = "data.combs-la-ville.fr - Délibérations Conseils municipaux - 2020",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27523,7 +27523,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EF06224651", .name = "data.grand-est.education.gouv.fr - Langues et cultures "
       "européennes et LLC - Académie de Strasbourg",
     .name_ja = "data.grand-est.education.gouv.fr - Langues et cultures européennes et LLC - Académie de Strasbourg",
-    .category = "open-data", .portal = "https://data.grand-est.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.grand-est.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27600,7 +27600,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_514854B6CD", .name = "www.datamidsouth.org - Station Locations - Memphis Police "
       "Department",
     .name_ja = "www.datamidsouth.org - Station Locations - Memphis Police Department",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27688,7 +27688,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3BB7A0F5E0", .name = "enseignement-agricole.opendatasoft.com - RefEA : L'offre de "
       "formation globale (scolaire, apprentissage, continue)",
     .name_ja = "enseignement-agricole.opendatasoft.com - RefEA : L'offre de formation globale (scolaire, apprentissage, continue)",
-    .category = "open-data", .portal = "https://enseignement-agricole.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://enseignement-agricole.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27706,7 +27706,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_69711CB699", .name = "data.maitland.nsw.gov.au - Maitland Water Quality Monitoring",
     .name_ja = "data.maitland.nsw.gov.au - Maitland Water Quality Monitoring",
-    .category = "open-data", .portal = "https://data.maitland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.maitland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27824,7 +27824,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CA06CC3E3B", .name = "cinow.opendatasoft.com - Bexar County Districts Student "
       "Enrollment",
     .name_ja = "cinow.opendatasoft.com - Bexar County Districts Student Enrollment",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27846,7 +27846,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_13C191749F", .name = "valenciennesmetro.opendatasoft.com - Communes de Valenciennes "
       "Métropole",
     .name_ja = "valenciennesmetro.opendatasoft.com - Communes de Valenciennes Métropole",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27868,7 +27868,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5290AC98EB", .name = "opendata.rcrc.gov.sa - Air quality stations and their locations "
       "by classification in Riyadh (2025)",
     .name_ja = "opendata.rcrc.gov.sa - Air quality stations and their locations by classification in Riyadh (2025)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27910,7 +27910,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6EACCA8216", .name = "tne25.opendatasoft.com - Coordonnées des circonscriptions "
       "scolaires du Doubs",
     .name_ja = "tne25.opendatasoft.com - Coordonnées des circonscriptions scolaires du Doubs",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27955,7 +27955,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1AB4A61F73", .name = "donnees.hydroquebec.com - History of electricity demand in "
       "Québec",
     .name_ja = "donnees.hydroquebec.com - History of electricity demand in Québec",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28017,7 +28017,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_019BFEA1E7", .name = "opendata.fluvius.be - Netbeheerder en gas energie-inhoud per "
       "gemeente",
     .name_ja = "opendata.fluvius.be - Netbeheerder en gas energie-inhoud per gemeente",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28039,7 +28039,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F54B72C7BD", .name = "data.pays-de-la-loire.education.gouv.fr - Options et spécialités "
       "dans les lycées de l'académie de Nantes",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Options et spécialités dans les lycées de l'académie de Nantes",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28195,7 +28195,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9826F1F028", .name = "data.wpcouncils.nsw.gov.au - Waste collection zones - all "
       "councils",
     .name_ja = "data.wpcouncils.nsw.gov.au - Waste collection zones - all councils",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28212,7 +28212,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B37EEAC781", .name = "data.agglo-montargoise.fr - Subventions - 2020",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2020",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28233,7 +28233,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C0004BFB35", .name = "data.departement41.fr - Plan départemental des itinéraires de "
       "promenade et de randonnée (PDIPR)",
     .name_ja = "data.departement41.fr - Plan départemental des itinéraires de promenade et de randonnée (PDIPR)",
-    .category = "open-data", .portal = "https://data.departement41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.departement41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28252,7 +28252,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2CCC6EDA33", .name = "data.biarritz.fr - Points d’arrêt et stationnement des cars de "
       "tourisme - Ville de Biarritz",
     .name_ja = "data.biarritz.fr - Points d’arrêt et stationnement des cars de tourisme - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28275,7 +28275,7 @@ static const hp_source HP3B65_ODS[] = {
       "Pollution de l'air selon la catégorie d'énergie consommée - "
       "CCPHVA (1990-2022)",
     .name_ja = "ccphva.opendatasoft.com - Qualité de l'air : Invent'Air - Pollution de l'air selon la catégorie d'énergie consommée - CCPHVA (1990-2022)",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28355,7 +28355,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4DC37B5AC2", .name = "data.liverpool.nsw.gov.au - Liverpool Recycling Data",
     .name_ja = "data.liverpool.nsw.gov.au - Liverpool Recycling Data",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28376,7 +28376,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_95B1932E2E", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Zonage - "
       "Contour des communes - Echelle CAPB - zone OT - Geo Point",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Zonage - Contour des communes - Echelle CAPB - zone OT - Geo Point",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28415,7 +28415,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_97FCDC6CD7", .name = "data.camden.nsw.gov.au - Nepean River Recreational Water Quality "
       "Data",
     .name_ja = "data.camden.nsw.gov.au - Nepean River Recreational Water Quality Data",
-    .category = "open-data", .portal = "https://data.camden.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.camden.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28438,7 +28438,7 @@ static const hp_source HP3B65_ODS[] = {
       "Délibérations 2020-2026 de la CC Autour de Chenonceaux Bléré-Val "
       "de Cher",
     .name_ja = "data.cc-autourdechenonceaux.fr - Fonction Support - Délibérations 2020-2026 de la CC Autour de Chenonceaux Bléré-Val de Cher",
-    .category = "open-data", .portal = "https://data.cc-autourdechenonceaux.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.cc-autourdechenonceaux.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28461,7 +28461,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_818651D9CB", .name = "codeforcary.opendatasoft.com - Cary LCP Boundaries - Google "
       "Fiber",
     .name_ja = "codeforcary.opendatasoft.com - Cary LCP Boundaries - Google Fiber",
-    .category = "open-data", .portal = "https://codeforcary.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://codeforcary.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28481,7 +28481,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5AB7FC1C2E", .name = "data.twisto.fr - Caen La Mer - Réseau Twisto - GTFS & SIRI",
     .name_ja = "data.twisto.fr - Caen La Mer - Réseau Twisto - GTFS & SIRI",
-    .category = "open-data", .portal = "https://data.twisto.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.twisto.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28501,7 +28501,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8143EF3E97", .name = "opendata.saemes.fr - Points recharges électriques parkings",
     .name_ja = "opendata.saemes.fr - Points recharges électriques parkings",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28523,7 +28523,7 @@ static const hp_source HP3B65_ODS[] = {
       "d'énergies renouvelables raccordées au réseau SRD - par maille "
       "IRIS",
     .name_ja = "opendata.srd-energies.fr - Nombre d'installations de production d'énergies renouvelables raccordées au réseau SRD - par maille IRIS",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28644,7 +28644,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_82D02060FD", .name = "data.wollondilly.nsw.gov.au - Facilities: Halls, Centres & "
       "Sportsgrounds",
     .name_ja = "data.wollondilly.nsw.gov.au - Facilities: Halls, Centres & Sportsgrounds",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28664,7 +28664,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_457F378F12", .name = "data.cceg.fr - Pistes-cyclables de Grandchamp des Fontaines",
     .name_ja = "data.cceg.fr - Pistes-cyclables de Grandchamp des Fontaines",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28684,7 +28684,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F1D335FB10", .name = "data.intodq2.com - Enexis Opwekdata Wind/Zon Grootverbruikers",
     .name_ja = "data.intodq2.com - Enexis Opwekdata Wind/Zon Grootverbruikers",
-    .category = "open-data", .portal = "https://data.intodq2.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.intodq2.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28724,7 +28724,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1F46D6A212", .name = "data.maugescommunaute.fr - Déchèteries - Mauges Communauté",
     .name_ja = "data.maugescommunaute.fr - Déchèteries - Mauges Communauté",
-    .category = "open-data", .portal = "https://data.maugescommunaute.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.maugescommunaute.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29046,7 +29046,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5228A44F77", .name = "sedif.opendatasoft.com - Solidarité internationale - subventions "
       "accordées depuis 2020",
     .name_ja = "sedif.opendatasoft.com - Solidarité internationale - subventions accordées depuis 2020",
-    .category = "open-data", .portal = "https://sedif.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://sedif.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29168,7 +29168,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_08A72E6A9F", .name = "francedigitale.opendatasoft.com - Données Mapping Retail - "
       "SUM_Defis",
     .name_ja = "francedigitale.opendatasoft.com - Données Mapping Retail - SUM_Defis",
-    .category = "open-data", .portal = "https://francedigitale.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://francedigitale.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29189,7 +29189,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7F83543F7C", .name = "tne34.opendatasoft.com - "
       "fr-en-academie-montpellier-total-positionnement-campagne-Collège-2021-2022",
     .name_ja = "tne34.opendatasoft.com - fr-en-academie-montpellier-total-positionnement-campagne-Collège-2021-2022",
-    .category = "open-data", .portal = "https://tne34.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne34.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29226,7 +29226,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9ED9537BF5", .name = "linc.osbm.nc.gov - State Comparisons - Business and Industry",
     .name_ja = "linc.osbm.nc.gov - State Comparisons - Business and Industry",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29244,7 +29244,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FF7C22C437", .name = "data.nimes-metropole.fr - Elections cantonales 2001 à Nîmes - "
       "Canton 06 - Tour 1",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2001 à Nîmes - Canton 06 - Tour 1",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29266,7 +29266,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6DE16FECBF", .name = "data.ballarat.vic.gov.au - Administrative Areas",
     .name_ja = "data.ballarat.vic.gov.au - Administrative Areas",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29327,7 +29327,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E67ACF2878", .name = "data.meudon.fr - Résultats des élections européennes 2024",
     .name_ja = "data.meudon.fr - Résultats des élections européennes 2024",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29347,7 +29347,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B45C674FB2", .name = "cachan.opendatasoft.com - Pharmacies de Cachan",
     .name_ja = "cachan.opendatasoft.com - Pharmacies de Cachan",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29476,7 +29476,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9D39337639", .name = "northernpowergrid.opendatasoft.com - Whole Electricity System "
       "Co-ordination Register",
     .name_ja = "northernpowergrid.opendatasoft.com - Whole Electricity System Co-ordination Register",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29556,7 +29556,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DD9D57F83A", .name = "lisses-grandparissud.opendatasoft.com - Délibération du CCAS "
       "2025",
     .name_ja = "lisses-grandparissud.opendatasoft.com - Délibération du CCAS 2025",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29640,7 +29640,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_32DD5DD6F3", .name = "opendata.cc-coeurdefrance.fr - Hébergement touristique dans la "
       "Communauté de Communes Cœur de France",
     .name_ja = "opendata.cc-coeurdefrance.fr - Hébergement touristique dans la Communauté de Communes Cœur de France",
-    .category = "open-data", .portal = "https://opendata.cc-coeurdefrance.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.cc-coeurdefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29685,7 +29685,7 @@ static const hp_source HP3B65_ODS[] = {
       "du réemploi, de la réutilisation ou intégrant des matières "
       "recyclées du Conseil départ",
     .name_ja = "data.sarthe.fr - La déclaration de l'acquisition de biens issus du réemploi, de la réutilisation ou intégrant des matières recyclées du Conseil départ",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29728,7 +29728,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_75238D304B", .name = "www.data.grandchambord.fr - Liste des entreprises RGE - "
       "Département Loir-et-Cher",
     .name_ja = "www.data.grandchambord.fr - Liste des entreprises RGE - Département Loir-et-Cher",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29815,7 +29815,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0FD9E8C3B5", .name = "chaville-seineouest.opendatasoft.com - Etablissements culturels",
     .name_ja = "chaville-seineouest.opendatasoft.com - Etablissements culturels",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29836,7 +29836,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7B0EBDF5CE", .name = "data.villedavray.fr - Résultats du second tour des élections "
       "régionales du 27 juin 2021 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Résultats du second tour des élections régionales du 27 juin 2021 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29858,7 +29858,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B03AAE6E83", .name = "e-redes.opendatasoft.com - Number of active energy contracts by "
       "meter type",
     .name_ja = "e-redes.opendatasoft.com - Number of active energy contracts by meter type",
-    .category = "open-data", .portal = "https://e-redes.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://e-redes.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29936,7 +29936,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_163C9B6A42", .name = "data.mairie-ris-orangis.fr - Conseils Municipaux 2022",
     .name_ja = "data.mairie-ris-orangis.fr - Conseils Municipaux 2022",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29957,7 +29957,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C7540BF63A", .name = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées "
       "par Saint-Louis Agglomération en 2025",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées par Saint-Louis Agglomération en 2025",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30002,7 +30002,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_510107D585", .name = "opendata.clermont-ferrand.fr - Emplacement des panneaux "
       "d'affichage éléctoral - Ville de Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Emplacement des panneaux d'affichage éléctoral - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30065,7 +30065,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_34A552DE51", .name = "observatoire-climat.toulouse-metropole.fr - Production "
       "d‘énergies renouvelables",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Production d‘énergies renouvelables",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30087,7 +30087,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E6B9055C71", .name = "queensland.opendatasoft.com - Births Registered QLD 1857-2023",
     .name_ja = "queensland.opendatasoft.com - Births Registered QLD 1857-2023",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30193,7 +30193,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EC216F0101", .name = "opendata.mons.be - Zones de stationnement par tarification",
     .name_ja = "opendata.mons.be - Zones de stationnement par tarification",
-    .category = "open-data", .portal = "https://opendata.mons.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.mons.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30271,7 +30271,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D1C4035D8F", .name = "www.e-zybw.be - Ventes de biens immobiliers par commune selon la "
       "nature du bien dans le plan cadastral (2010-2017)",
     .name_ja = "www.e-zybw.be - Ventes de biens immobiliers par commune selon la nature du bien dans le plan cadastral (2010-2017)",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30337,7 +30337,7 @@ static const hp_source HP3B65_ODS[] = {
       "Sampling (NSW Government Beachwatch Partnership Program) "
       "(Hawkesbury LGA)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Recreational Water Quality Manual Sampling (NSW Government Beachwatch Partnership Program) (Hawkesbury LGA)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30381,7 +30381,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3B7950B19C", .name = "opendata.doubs.fr - Communes du Doubs",
     .name_ja = "opendata.doubs.fr - Communes du Doubs",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30402,7 +30402,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F71E8C4CCA", .name = "data.unedic.org - Indicateurs de suivi du Contrat de "
       "sécurisation professionnelle (CSP)",
     .name_ja = "data.unedic.org - Indicateurs de suivi du Contrat de sécurisation professionnelle (CSP)",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30423,7 +30423,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_958E0445AE", .name = "data.anr.fr - Liste des partenaires des projets liés à la "
       "thématique Sport & JO",
     .name_ja = "data.anr.fr - Liste des partenaires des projets liés à la thématique Sport & JO",
-    .category = "open-data", .portal = "https://data.anr.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.anr.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30486,7 +30486,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_13E66B58CA", .name = "data.combs-la-ville.fr - Délibérations Conseils municipaux - "
       "2022",
     .name_ja = "data.combs-la-ville.fr - Délibérations Conseils municipaux - 2022",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30508,7 +30508,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_101DE98965", .name = "dataeko-opendatapaysbasque.opendatasoft.com - "
       "Déplacements_domicile_travail_CAPB Localisation GPS Habitat 2020",
     .name_ja = "dataeko-opendatapaysbasque.opendatasoft.com - Déplacements_domicile_travail_CAPB Localisation GPS Habitat 2020",
-    .category = "open-data", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30529,7 +30529,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D18861FFE8", .name = "data.unesco.org - National Cultural Heritage Laws",
     .name_ja = "data.unesco.org - National Cultural Heritage Laws",
-    .category = "open-data", .portal = "https://data.unesco.org/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.unesco.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30571,7 +30571,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_EAA676462E", .name = "data.grand-est.education.gouv.fr - Effectifs d'élèves dans les "
       "lycées du Grand-Est par formation",
     .name_ja = "data.grand-est.education.gouv.fr - Effectifs d'élèves dans les lycées du Grand-Est par formation",
-    .category = "open-data", .portal = "https://data.grand-est.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.grand-est.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30629,7 +30629,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9C580FECDC", .name = "atih.opendatasoft.com - HAD - Caractéristique des patients "
       "hospitalisés",
     .name_ja = "atih.opendatasoft.com - HAD - Caractéristique des patients hospitalisés",
-    .category = "open-data", .portal = "https://atih.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://atih.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30855,7 +30855,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C4BF780036", .name = "cinow.opendatasoft.com - TX School Districts 2026",
     .name_ja = "cinow.opendatasoft.com - TX School Districts 2026",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30876,7 +30876,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6CA44856A9", .name = "valenciennesmetro.opendatasoft.com - Zonages du PLUi de "
       "Valenciennes Métropole",
     .name_ja = "valenciennesmetro.opendatasoft.com - Zonages du PLUi de Valenciennes Métropole",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30941,7 +30941,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5413429D19", .name = "tne25.opendatasoft.com - Coordonnées des coordonnateurs des "
       "réseaux d'éducation du Doubs",
     .name_ja = "tne25.opendatasoft.com - Coordonnées des coordonnateurs des réseaux d'éducation du Doubs",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31004,7 +31004,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2EB371D11A", .name = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2021",
     .name_ja = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2021",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31047,7 +31047,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_78772455E3", .name = "opendata.fluvius.be - Energiedelen in Vlaanderen per gemeente",
     .name_ja = "opendata.fluvius.be - Energiedelen in Vlaanderen per gemeente",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31223,7 +31223,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1E8DAB7B78", .name = "data.wpcouncils.nsw.gov.au - Western Parkland Administrative "
       "Boundaries Theme - Suburb",
     .name_ja = "data.wpcouncils.nsw.gov.au - Western Parkland Administrative Boundaries Theme - Suburb",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31244,7 +31244,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E4F741A6CB", .name = "data.agglo-montargoise.fr - Délibérations - Mandature 2014/2020",
     .name_ja = "data.agglo-montargoise.fr - Délibérations - Mandature 2014/2020",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31303,7 +31303,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B939CA07B8", .name = "ccphva.opendatasoft.com - Qualité de l'air : Invent'Air - "
       "Pollution de l'air liée ou non à l'énergie - CCPHVA (1990-2022)",
     .name_ja = "ccphva.opendatasoft.com - Qualité de l'air : Invent'Air - Pollution de l'air liée ou non à l'énergie - CCPHVA (1990-2022)",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31322,7 +31322,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_03D2C3524C", .name = "ares-digitalwallonia.opendatasoft.com - ARES - Inscriptions dans "
       "l'enseignement supérieur hors universitaire (Version condensée)",
     .name_ja = "ares-digitalwallonia.opendatasoft.com - ARES - Inscriptions dans l'enseignement supérieur hors universitaire (Version condensée)",
-    .category = "open-data", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31341,7 +31341,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B38FF8C592", .name = "epn-agglo.opendatasoft.com - Collecte des déchets",
     .name_ja = "epn-agglo.opendatasoft.com - Collecte des déchets",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31404,7 +31404,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_28EFDF2FFE", .name = "data.liverpool.nsw.gov.au - Parking Occupancy Level",
     .name_ja = "data.liverpool.nsw.gov.au - Parking Occupancy Level",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31423,7 +31423,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B1F43F0575", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Offre - "
       "Activités touristiques - 2025",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Offre - Activités touristiques - 2025",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31474,7 +31474,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_82516FB994", .name = "goldcoast.opendatasoft.com - Gold Coast Road Closure",
     .name_ja = "goldcoast.opendatasoft.com - Gold Coast Road Closure",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31556,7 +31556,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EF5E8E1133", .name = "opendata.saemes.fr - Places parking motos",
     .name_ja = "opendata.saemes.fr - Places parking motos",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31633,7 +31633,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B3124E025C", .name = "codefortulsa.opendatasoft.com - Improve Our Tulsa - Parks "
       "Projects",
     .name_ja = "codefortulsa.opendatasoft.com - Improve Our Tulsa - Parks Projects",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31654,7 +31654,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_51141C5CEA", .name = "data-essentiel.atih.sante.fr - HAD - Caractéristique des "
       "patients hospitalisés",
     .name_ja = "data-essentiel.atih.sante.fr - HAD - Caractéristique des patients hospitalisés",
-    .category = "open-data", .portal = "https://data-essentiel.atih.sante.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data-essentiel.atih.sante.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31693,7 +31693,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4C2272131F", .name = "data.wollondilly.nsw.gov.au - Waste: Weekly Pickup",
     .name_ja = "data.wollondilly.nsw.gov.au - Waste: Weekly Pickup",
-    .category = "open-data", .portal = "https://data.wollondilly.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.wollondilly.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31713,7 +31713,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_18AF2F2A93", .name = "data.cceg.fr - Budget 2023 ville de Grandchamp_des_Fontaines",
     .name_ja = "data.cceg.fr - Budget 2023 ville de Grandchamp_des_Fontaines",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31812,7 +31812,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F3265D240A", .name = "data.lakemac.com.au - Complete Cycle Routes Planning Map",
     .name_ja = "data.lakemac.com.au - Complete Cycle Routes Planning Map",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31855,7 +31855,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5905A05E63", .name = "observatoire.commandepublique-grandest.fr - Liste des "
       "entreprises de l'ESS (Toutes Régions)",
     .name_ja = "observatoire.commandepublique-grandest.fr - Liste des entreprises de l'ESS (Toutes Régions)",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31877,7 +31877,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_47417BA04D", .name = "birdz.opendatasoft.com - BD Carthage - Secteurs hydrographiques",
     .name_ja = "birdz.opendatasoft.com - BD Carthage - Secteurs hydrographiques",
-    .category = "open-data", .portal = "https://birdz.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://birdz.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31937,7 +31937,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D8D9FB8472", .name = "sports-sgsocialgouv.opendatasoft.com - Savoir rouler à vélo "
       "interventions",
     .name_ja = "sports-sgsocialgouv.opendatasoft.com - Savoir rouler à vélo interventions",
-    .category = "open-data", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://sports-sgsocialgouv.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31978,7 +31978,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1200D5BAD2", .name = "pacificspatial.opendatasoft.com - 国土数値情報 鉄道データ（路線データ）",
     .name_ja = "pacificspatial.opendatasoft.com - 国土数値情報 鉄道データ（路線データ）",
-    .category = "open-data", .portal = "https://pacificspatial.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://pacificspatial.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31995,7 +31995,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A6D7EE3375", .name = "datavaccin-covid.ameli.fr - Données vaccination par tranche "
       "d'âge, type de vaccin et département / région",
     .name_ja = "datavaccin-covid.ameli.fr - Données vaccination par tranche d'âge, type de vaccin et département / région",
-    .category = "open-data", .portal = "https://datavaccin-covid.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://datavaccin-covid.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32016,7 +32016,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7A15EBABC8", .name = "data.corangamite.vic.gov.au - All waste list",
     .name_ja = "data.corangamite.vic.gov.au - All waste list",
-    .category = "open-data", .portal = "https://data.corangamite.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.corangamite.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32077,7 +32077,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0E494AEDE8", .name = "data.4cps.fr - Entreprises au sein des zones d'activités de la "
       "4CPS",
     .name_ja = "data.4cps.fr - Entreprises au sein des zones d'activités de la 4CPS",
-    .category = "open-data", .portal = "https://data.4cps.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.4cps.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32121,7 +32121,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B394D426CC", .name = "tne34.opendatasoft.com - "
       "fr-en-herault-etablissements-scolaires-TNE34",
     .name_ja = "tne34.opendatasoft.com - fr-en-herault-etablissements-scolaires-TNE34",
-    .category = "open-data", .portal = "https://tne34.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne34.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32162,7 +32162,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1C6FC1391A", .name = "linc.osbm.nc.gov - US BEA Personal Income by SIC Industry",
     .name_ja = "linc.osbm.nc.gov - US BEA Personal Income by SIC Industry",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32181,7 +32181,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B7BBBF5B61", .name = "data.nimes-metropole.fr - Elections cantonales 2015 à Nîmes - "
       "Canton 12 - Tour 1",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2015 à Nîmes - Canton 12 - Tour 1",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32203,7 +32203,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5DCD4ADF76", .name = "data.ballarat.vic.gov.au - Exceptional Tree Register",
     .name_ja = "data.ballarat.vic.gov.au - Exceptional Tree Register",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32223,7 +32223,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_84BCC89206", .name = "opendata.westofengland-ca.gov.uk - Gas consumption",
     .name_ja = "opendata.westofengland-ca.gov.uk - Gas consumption",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32262,7 +32262,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3F12A78F19", .name = "data.meudon.fr - Budget participatif : boîtes à livres",
     .name_ja = "data.meudon.fr - Budget participatif : boîtes à livres",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32283,7 +32283,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_68311D7946", .name = "cachan.opendatasoft.com - Résultats des elections "
       "presidentielles 2022 1er tour",
     .name_ja = "cachan.opendatasoft.com - Résultats des elections presidentielles 2022 1er tour",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32402,7 +32402,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_96E6AEABA2", .name = "northernpowergrid.opendatasoft.com - Combined Authority "
       "Boundaries",
     .name_ja = "northernpowergrid.opendatasoft.com - Combined Authority Boundaries",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32422,7 +32422,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3608556A6F", .name = "opendata.liege.be - Cambio Véhicules partagés",
     .name_ja = "opendata.liege.be - Cambio Véhicules partagés",
-    .category = "open-data", .portal = "https://opendata.liege.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.liege.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32480,7 +32480,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6D78A35928", .name = "lisses-grandparissud.opendatasoft.com - 2025 - Délibérations "
       "municipales - Lisses",
     .name_ja = "lisses-grandparissud.opendatasoft.com - 2025 - Délibérations municipales - Lisses",
-    .category = "open-data", .portal = "https://lisses-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://lisses-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32539,7 +32539,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6109F4F761", .name = "data.townofcary.org - Residential Boundaries",
     .name_ja = "data.townofcary.org - Residential Boundaries",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32600,7 +32600,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1D147B15BF", .name = "data.sarthe.fr - Les organismes du tourisme en Sarthe",
     .name_ja = "data.sarthe.fr - Les organismes du tourisme en Sarthe",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32640,7 +32640,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F2B7DC3CEE", .name = "www.data.grandchambord.fr - Équipements sportifs - PVD Bracieux",
     .name_ja = "www.data.grandchambord.fr - Équipements sportifs - PVD Bracieux",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32682,7 +32682,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_55BC24BA26", .name = "sevres-seineouest.opendatasoft.com - Commerces",
     .name_ja = "sevres-seineouest.opendatasoft.com - Commerces",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32699,7 +32699,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3E5E9E049B", .name = "data.seinesaintdenis.fr - Collèges de Seine-Saint-Denis",
     .name_ja = "data.seinesaintdenis.fr - Collèges de Seine-Saint-Denis",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32740,7 +32740,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_66E098031A", .name = "data.villedavray.fr - Résultats du second tour des élections "
       "départementales du 27 juin 2021 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Résultats du second tour des élections départementales du 27 juin 2021 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32778,7 +32778,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5F6CADC65B", .name = "dati.arpae.it - Air – Regional zones for air quality improvement",
     .name_ja = "dati.arpae.it - Air – Regional zones for air quality improvement",
-    .category = "open-data", .portal = "https://dati.arpae.it/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://dati.arpae.it/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32862,7 +32862,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_775B6AA719", .name = "saint-louis-agglo.opendatasoft.com - SLA - Attribution aux "
       "particuliers de la prime vélo par commune depuis 2019",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Attribution aux particuliers de la prime vélo par commune depuis 2019",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32902,7 +32902,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FECB781FD1", .name = "opendata.clermont-ferrand.fr - Réseaux interurbains dans le Puy "
       "de Dôme (GTFS STOP) - Ville de Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Réseaux interurbains dans le Puy de Dôme (GTFS STOP) - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32966,7 +32966,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_575C96A736", .name = "observatoire-climat.toulouse-metropole.fr - Consommation "
       "d'énergie -pour visualisation par habitant",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Consommation d'énergie -pour visualisation par habitant",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32988,7 +32988,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_252B3FBFB4", .name = "queensland.opendatasoft.com - Queensland Boundaries - Local "
       "government areas",
     .name_ja = "queensland.opendatasoft.com - Queensland Boundaries - Local government areas",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33029,7 +33029,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8AB6A25243", .name = "data.sbb.ch - SBB’s route network",
     .name_ja = "data.sbb.ch - SBB’s route network",
-    .category = "open-data", .portal = "https://data.sbb.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.sbb.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33049,7 +33049,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0B1905F64C", .name = "data.normandie.education.gouv.fr - Données du tableau de bord "
       "des collèges",
     .name_ja = "data.normandie.education.gouv.fr - Données du tableau de bord des collèges",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33087,7 +33087,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C4F918D347", .name = "opendata.mons.be - Stationnements vélos",
     .name_ja = "opendata.mons.be - Stationnements vélos",
-    .category = "open-data", .portal = "https://opendata.mons.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.mons.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33166,7 +33166,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B9DEB0E08E", .name = "www.e-zybw.be - Jours de collectes de déchets par rue",
     .name_ja = "www.e-zybw.be - Jours de collectes de déchets par rue",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33203,7 +33203,7 @@ static const hp_source HP3B65_ODS[] = {
       "en nuitées par catégorie d'hébergement touristique et par "
       "commune (2024)",
     .name_ja = "vendome-catv41-centrevaldeloire.opendatasoft.com - Fréquentation en nuitées par catégorie d'hébergement touristique et par commune (2024)",
-    .category = "open-data", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://vendome-catv41-centrevaldeloire.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33227,7 +33227,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3910B7AA66", .name = "data.hawkesbury.nsw.gov.au - Solar Energy Generation (Hawkesbury "
       "City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Solar Energy Generation (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33347,7 +33347,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1C8702FF8D", .name = "www.opendata56.fr - Subventions - Ville de Lorient",
     .name_ja = "www.opendata56.fr - Subventions - Ville de Lorient",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33451,7 +33451,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_10E138E0C8", .name = "data.grand-est.education.gouv.fr - Les dispositifs sportifs dans "
       "l'académie de Strasbourg",
     .name_ja = "data.grand-est.education.gouv.fr - Les dispositifs sportifs dans l'académie de Strasbourg",
-    .category = "open-data", .portal = "https://data.grand-est.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.grand-est.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33603,7 +33603,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_70C4B4339F", .name = "data.maitland.nsw.gov.au - Hunter Water Quality Form Responses",
     .name_ja = "data.maitland.nsw.gov.au - Hunter Water Quality Form Responses",
-    .category = "open-data", .portal = "https://data.maitland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.maitland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33704,7 +33704,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E81ECB2DA1", .name = "data.dares.travail-emploi.gouv.fr - Temps partiel - Nombre de "
       "salariés et caractéristiques (annuelles)",
     .name_ja = "data.dares.travail-emploi.gouv.fr - Temps partiel - Nombre de salariés et caractéristiques (annuelles)",
-    .category = "open-data", .portal = "https://data.dares.travail-emploi.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.dares.travail-emploi.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33722,7 +33722,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C8BE307363", .name = "cinow.opendatasoft.com - Bexar County SSAs Shapefile",
     .name_ja = "cinow.opendatasoft.com - Bexar County SSAs Shapefile",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33786,7 +33786,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_ABAD6258EE", .name = "gpseo.opendatasoft.com - Délibérations Conseil Communautaire de "
       "2016 à 2025",
     .name_ja = "gpseo.opendatasoft.com - Délibérations Conseil Communautaire de 2016 à 2025",
-    .category = "open-data", .portal = "https://gpseo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://gpseo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33808,7 +33808,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C807CE8686", .name = "tne25.opendatasoft.com - Contours des réseaux d'éducation de "
       "l'académie de Besançon",
     .name_ja = "tne25.opendatasoft.com - Contours des réseaux d'éducation de l'académie de Besançon",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33830,7 +33830,7 @@ static const hp_source HP3B65_ODS[] = {
       "2020 en Pays Basque - 1er tour - Communes de plus de 1000 "
       "habitants",
     .name_ja = "www.opendata-paysbasque.fr - Résultats des élections municipales 2020 en Pays Basque - 1er tour - Communes de plus de 1000 habitants",
-    .category = "open-data", .portal = "https://www.opendata-paysbasque.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.opendata-paysbasque.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33850,7 +33850,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AE2CE2C88F", .name = "donnees.hydroquebec.com - History of electricity generation and "
       "consumption data in Québec - Proxy",
     .name_ja = "donnees.hydroquebec.com - History of electricity generation and consumption data in Québec - Proxy",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33928,7 +33928,7 @@ static const hp_source HP3B65_ODS[] = {
       "langues dans les écoles et établissements de l'académie de "
       "Nantes",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Offre de formations en langues dans les écoles et établissements de l'académie de Nantes",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33986,7 +33986,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F933C37A26", .name = "data.idelis.fr - Liste des points d'arrêt de bus du réseau "
       "IDELIS",
     .name_ja = "data.idelis.fr - Liste des points d'arrêt de bus du réseau IDELIS",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34029,7 +34029,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5E4FA6C095", .name = "smart.darwin.nt.gov.au - Gardens for Wildlife by Suburbs",
     .name_ja = "smart.darwin.nt.gov.au - Gardens for Wildlife by Suburbs",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34090,7 +34090,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_473472A05E", .name = "data.wpcouncils.nsw.gov.au - Western Sydney Parklands health "
       "practitioners 20-23",
     .name_ja = "data.wpcouncils.nsw.gov.au - Western Sydney Parklands health practitioners 20-23",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34135,7 +34135,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_219D92CD95", .name = "data.departement41.fr - Plan départemental des espaces, sites et "
       "itinéraires du Loir-et-Cher (PDESI)",
     .name_ja = "data.departement41.fr - Plan départemental des espaces, sites et itinéraires du Loir-et-Cher (PDESI)",
-    .category = "open-data", .portal = "https://data.departement41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.departement41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34178,7 +34178,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7D2915394E", .name = "ccphva.opendatasoft.com - Européennes 2019 - par bureau de vote "
       "- CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Européennes 2019 - par bureau de vote - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34201,7 +34201,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FDCC1EE802", .name = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des "
       "bassins Enseignement qualifiant-Formation Emploi (EFE)",
     .name_ja = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des bassins Enseignement qualifiant-Formation Emploi (EFE)",
-    .category = "open-data", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34219,7 +34219,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_ED34E314DD", .name = "epn-agglo.opendatasoft.com - Horaire déchèterie mobile",
     .name_ja = "epn-agglo.opendatasoft.com - Horaire déchèterie mobile",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34283,7 +34283,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CF821BF4F8", .name = "data.liverpool.nsw.gov.au - Devices, people and vehicles "
       "counting - Liverpool",
     .name_ja = "data.liverpool.nsw.gov.au - Devices, people and vehicles counting - Liverpool",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34302,7 +34302,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_812A8F1CF1", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Offre - "
       "Activités touristiques - 2024",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Offre - Activités touristiques - 2024",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34400,7 +34400,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_725B9C0F40", .name = "data.twisto.fr - Liste des lignes de bus et tramway",
     .name_ja = "data.twisto.fr - Liste des lignes de bus et tramway",
-    .category = "open-data", .portal = "https://data.twisto.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.twisto.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34421,7 +34421,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8630011E95", .name = "opendata.saemes.fr - Liste horodateurs stationnement voirie "
       "Saemes",
     .name_ja = "opendata.saemes.fr - Liste horodateurs stationnement voirie Saemes",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34460,7 +34460,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_124BD7F7FC", .name = "data.longbeach.gov - Police Stop Data (RIPA) V2",
     .name_ja = "data.longbeach.gov - Police Stop Data (RIPA) V2",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34570,7 +34570,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1C89FCA345", .name = "data.cceg.fr - Délibérations ville de Grandchamp-des-Fontaines",
     .name_ja = "data.cceg.fr - Délibérations ville de Grandchamp-des-Fontaines",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34611,7 +34611,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4D1123FE63", .name = "data.bmcc.nsw.gov.au - Blue Mountains waste collection zones",
     .name_ja = "data.bmcc.nsw.gov.au - Blue Mountains waste collection zones",
-    .category = "open-data", .portal = "https://data.bmcc.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.bmcc.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34717,7 +34717,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_32C0BCA57E", .name = "observatoire.commandepublique-grandest.fr - EGALIM Résultats de "
       "campagnes de télédéclaration des cantines",
     .name_ja = "observatoire.commandepublique-grandest.fr - EGALIM Résultats de campagnes de télédéclaration des cantines",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34738,7 +34738,7 @@ static const hp_source HP3B65_ODS[] = {
       "consommateurs raccordés au réseau SOREGIES - par maille IRIS et "
       "par segment",
     .name_ja = "opendata.soregies.fr - Énergie consommée par les clients Gaz consommateurs raccordés au réseau SOREGIES - par maille IRIS et par segment",
-    .category = "open-data", .portal = "https://opendata.soregies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.soregies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34821,7 +34821,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E03796B5EB", .name = "pacificspatial.opendatasoft.com - 国土数値情報 鉄道データ（駅データ）",
     .name_ja = "pacificspatial.opendatasoft.com - 国土数値情報 鉄道データ（駅データ）",
-    .category = "open-data", .portal = "https://pacificspatial.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://pacificspatial.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34939,7 +34939,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_797EE54974", .name = "linc.osbm.nc.gov - Geographic Mobility in the Past Year by Race",
     .name_ja = "linc.osbm.nc.gov - Geographic Mobility in the Past Year by Race",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34958,7 +34958,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CA60BAD918", .name = "data.nimes-metropole.fr - Elections régionales 2015 à Nîmes - "
       "Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections régionales 2015 à Nîmes - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34979,7 +34979,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3DDB86F99D", .name = "data.ballarat.vic.gov.au - Council Emissions",
     .name_ja = "data.ballarat.vic.gov.au - Council Emissions",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35000,7 +35000,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9622ED013B", .name = "opendata.westofengland-ca.gov.uk - LNRS Mapped measures: "
       "Floodplain reconnection and larger river restoration",
     .name_ja = "opendata.westofengland-ca.gov.uk - LNRS Mapped measures: Floodplain reconnection and larger river restoration",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35104,7 +35104,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_AE8C399710", .name = "opendata.noisylegrand.fr - Les services de santé (chiffres selon "
       "la base permanente des équipements)",
     .name_ja = "opendata.noisylegrand.fr - Les services de santé (chiffres selon la base permanente des équipements)",
-    .category = "open-data", .portal = "https://opendata.noisylegrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://opendata.noisylegrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35147,7 +35147,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CDFD97D06B", .name = "data.lamayenne.fr - Zone de réemploi des déchets déposés dans "
       "les déchèteries de la Mayenne",
     .name_ja = "data.lamayenne.fr - Zone de réemploi des déchets déposés dans les déchèteries de la Mayenne",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35203,7 +35203,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5DD453B1C4", .name = "opendata.liege.be - Micromobilité – Emplacements de "
       "stationnement dédiés",
     .name_ja = "opendata.liege.be - Micromobilité – Emplacements de stationnement dédiés",
-    .category = "open-data", .portal = "https://opendata.liege.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.liege.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35327,7 +35327,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FBAA30707B", .name = "data.townofcary.org - CASSI in Cary's Bond Park Usage (Days of "
       "Week with Highest Ridership)",
     .name_ja = "data.townofcary.org - CASSI in Cary's Bond Park Usage (Days of Week with Highest Ridership)",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35368,7 +35368,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3EC25BA5BD", .name = "data.tco.re - ligne et arret bus urbain semto",
     .name_ja = "data.tco.re - ligne et arret bus urbain semto",
-    .category = "open-data", .portal = "https://data.tco.re/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.tco.re/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35425,7 +35425,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A82AB93678", .name = "www.data.grandchambord.fr - Agriculteurs circuit court - CC "
       "Grand Chambord",
     .name_ja = "www.data.grandchambord.fr - Agriculteurs circuit court - CC Grand Chambord",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35488,7 +35488,7 @@ static const hp_source HP3B65_ODS[] = {
       "Seine-Saint-Denis (2019-2024) : Indicateurs de santé par "
       "établissement",
     .name_ja = "data.seinesaintdenis.fr - Données de suivi des accouchements en Seine-Saint-Denis (2019-2024) : Indicateurs de santé par établissement",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35532,7 +35532,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_68333F3892", .name = "data.villedavray.fr - Résultats des élections législatives 2022 "
       "- 1er tour",
     .name_ja = "data.villedavray.fr - Résultats des élections législatives 2022 - 1er tour",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35638,7 +35638,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0A7F6C49E0", .name = "data.mairie-ris-orangis.fr - Conseil Municipal du 15.02.2022",
     .name_ja = "data.mairie-ris-orangis.fr - Conseil Municipal du 15.02.2022",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35703,7 +35703,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_79D865E936", .name = "opendata.clermont-ferrand.fr - Budget 2023 - Ville de "
       "Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Budget 2023 - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35764,7 +35764,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_68AAADE719", .name = "observatoire-climat.toulouse-metropole.fr - Suivi des passages à "
       "vélo - moyenne journalière",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Suivi des passages à vélo - moyenne journalière",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35786,7 +35786,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B038BBE233", .name = "queensland.opendatasoft.com - Translink Train T Code Route "
       "Mapping",
     .name_ja = "queensland.opendatasoft.com - Translink Train T Code Route Mapping",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35843,7 +35843,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C5602BD74F", .name = "data.normandie.education.gouv.fr - Masse Salariale moyenne par "
       "types d'établissements scolaires",
     .name_ja = "data.normandie.education.gouv.fr - Masse Salariale moyenne par types d'établissements scolaires",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35961,7 +35961,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7D5A81109A", .name = "www.e-zybw.be - Réseau cyclable en Brabant wallon (linéaire)",
     .name_ja = "www.e-zybw.be - Réseau cyclable en Brabant wallon (linéaire)",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36084,7 +36084,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5BA7EDB390", .name = "data.unedic.org - Indicateurs de suivi du Contrat de "
       "sécurisation professionnelle (CSP) - taux de reste à recouvrer",
     .name_ja = "data.unedic.org - Indicateurs de suivi du Contrat de sécurisation professionnelle (CSP) - taux de reste à recouvrer",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36185,7 +36185,7 @@ static const hp_source HP3B65_ODS[] = {
       "ouvertures/fermetures établissements/entreprises CAPB 20/10/2023 "
       "- plui",
     .name_ja = "dataeko-opendatapaysbasque.opendatasoft.com - Bilan ouvertures/fermetures établissements/entreprises CAPB 20/10/2023 - plui",
-    .category = "open-data", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36227,7 +36227,7 @@ static const hp_source HP3B65_ODS[] = {
       "présidentielles 2022 - Résultats du premier tour - "
       "Evry-Courcouronnes",
     .name_ja = "evrycourcouronnes-grandparissud.opendatasoft.com - Elections présidentielles 2022 - Résultats du premier tour - Evry-Courcouronnes",
-    .category = "open-data", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36309,7 +36309,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_82CAA03056", .name = "atih.opendatasoft.com - MCO - Hospitalisations en France pour "
       "les 5 dernières années",
     .name_ja = "atih.opendatasoft.com - MCO - Hospitalisations en France pour les 5 dernières années",
-    .category = "open-data", .portal = "https://atih.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://atih.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36390,7 +36390,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F136D1DD68", .name = "babel.opendatasoft.com - [OSM] World airports",
     .name_ja = "babel.opendatasoft.com - [OSM] World airports",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36429,7 +36429,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_87F7D21E29", .name = "data.maitland.nsw.gov.au - Local Weather Stations data",
     .name_ja = "data.maitland.nsw.gov.au - Local Weather Stations data",
-    .category = "open-data", .portal = "https://data.maitland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.maitland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36550,7 +36550,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_33BA61A55A", .name = "cinow.opendatasoft.com - Census Tract Shapefiles",
     .name_ja = "cinow.opendatasoft.com - Census Tract Shapefiles",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36610,7 +36610,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_12F5EA3541", .name = "gpseo.opendatasoft.com - Aménagements cyclables",
     .name_ja = "gpseo.opendatasoft.com - Aménagements cyclables",
-    .category = "open-data", .portal = "https://gpseo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://gpseo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36667,7 +36667,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8C2E5587FD", .name = "donnees.hydroquebec.com - Weather data history",
     .name_ja = "donnees.hydroquebec.com - Weather data history",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36748,7 +36748,7 @@ static const hp_source HP3B65_ODS[] = {
       "scolaires et dispositifs sport-études dans les établissements de "
       "l'académie de Nantes",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Sections sportives scolaires et dispositifs sport-études dans les établissements de l'académie de Nantes",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36770,7 +36770,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_50447D663C", .name = "nihr.opendatasoft.com - NIHR Rare Diseases Research Landscape "
       "Project Dataset",
     .name_ja = "nihr.opendatasoft.com - NIHR Rare Diseases Research Landscape Project Dataset",
-    .category = "open-data", .portal = "https://nihr.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://nihr.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36814,7 +36814,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CE53828306", .name = "data.idelis.fr - Stations vélo en libre service IdeCycle",
     .name_ja = "data.idelis.fr - Stations vélo en libre service IdeCycle",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36854,7 +36854,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BD2CA9FAE4", .name = "smart.darwin.nt.gov.au - Tree Canopy Cover",
     .name_ja = "smart.darwin.nt.gov.au - Tree Canopy Cover",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36875,7 +36875,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5DCB54349F", .name = "gemeente-intodq2.opendatasoft.com - Sport en speeltoestellen "
       "Haarlem",
     .name_ja = "gemeente-intodq2.opendatasoft.com - Sport en speeltoestellen Haarlem",
-    .category = "open-data", .portal = "https://gemeente-intodq2.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://gemeente-intodq2.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36918,7 +36918,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6D6BA25C8C", .name = "data.agglo-montargoise.fr - Infrastructures de recharge pour "
       "véhicules électriques (IRVE)",
     .name_ja = "data.agglo-montargoise.fr - Infrastructures de recharge pour véhicules électriques (IRVE)",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36962,7 +36962,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9207446DCD", .name = "data.biarritz.fr - Places de stationnement réservées aux "
       "personnes à mobilité réduite (PMR) – Ville de Biarritz",
     .name_ja = "data.biarritz.fr - Places de stationnement réservées aux personnes à mobilité réduite (PMR) – Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36984,7 +36984,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F9B8F25AA7", .name = "ccphva.opendatasoft.com - Elections municipales 2020 - Résultats "
       "du 2ème tour - CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Elections municipales 2020 - Résultats du 2ème tour - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37065,7 +37065,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5B046ED622", .name = "data.liverpool.nsw.gov.au - Parking Movements data - Historical",
     .name_ja = "data.liverpool.nsw.gov.au - Parking Movements data - Historical",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37084,7 +37084,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DEA345A0F3", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & "
       "Emploi - Tourisme - Entreprises du secteur touristique",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & Emploi - Tourisme - Entreprises du secteur touristique",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37145,7 +37145,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3743285677", .name = "goldcoast.opendatasoft.com - Library Visitors 2013-14",
     .name_ja = "goldcoast.opendatasoft.com - Library Visitors 2013-14",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37183,7 +37183,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A9EE7E1872", .name = "data.twisto.fr - Liste des parkings relais",
     .name_ja = "data.twisto.fr - Liste des parkings relais",
-    .category = "open-data", .portal = "https://data.twisto.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.twisto.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37204,7 +37204,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E07D10CEE9", .name = "opendata.saemes.fr - Accessibilité et personnes à mobilité "
       "réduite",
     .name_ja = "opendata.saemes.fr - Accessibilité et personnes à mobilité réduite",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37227,7 +37227,7 @@ static const hp_source HP3B65_ODS[] = {
       "production d'énergies renouvelables en attente de raccordement "
       "sur le réseau SRD - par",
     .name_ja = "opendata.srd-energies.fr - File d'attente des installations de production d'énergies renouvelables en attente de raccordement sur le réseau SRD - par",
-    .category = "open-data", .portal = "https://opendata.srd-energies.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.srd-energies.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37250,7 +37250,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_092B73DA85", .name = "data.longbeach.gov - Tree Inventory",
     .name_ja = "data.longbeach.gov - Tree Inventory",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37310,7 +37310,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E2229C1661", .name = "data-essentiel.atih.sante.fr - MCO - Hospitalisations en France "
       "pour les 5 dernières années",
     .name_ja = "data-essentiel.atih.sante.fr - MCO - Hospitalisations en France pour les 5 dernières années",
-    .category = "open-data", .portal = "https://data-essentiel.atih.sante.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data-essentiel.atih.sante.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37379,7 +37379,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_ED26856A74", .name = "data.bmcc.nsw.gov.au - Blue Mountains Trees",
     .name_ja = "data.bmcc.nsw.gov.au - Blue Mountains Trees",
-    .category = "open-data", .portal = "https://data.bmcc.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.bmcc.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37444,7 +37444,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6F07642DD2", .name = "data.lakemac.com.au - Pedestrian and Cyclist Smart Meters 1 "
       "November 2020 - 26 September 2021",
     .name_ja = "data.lakemac.com.au - Pedestrian and Cyclist Smart Meters 1 November 2020 - 26 September 2021",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37484,7 +37484,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1E50DB67BB", .name = "observatoire.commandepublique-grandest.fr - Liste des "
       "entreprises RGE",
     .name_ja = "observatoire.commandepublique-grandest.fr - Liste des entreprises RGE",
-    .category = "open-data", .portal = "https://observatoire.commandepublique-grandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://observatoire.commandepublique-grandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37545,7 +37545,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_598D3E05F1", .name = "pacificspatial.opendatasoft.com - 国土数値情報 バスルートデータ",
     .name_ja = "pacificspatial.opendatasoft.com - 国土数値情報 バスルートデータ",
-    .category = "open-data", .portal = "https://pacificspatial.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://pacificspatial.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37565,7 +37565,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0416994BF6", .name = "data.corangamite.vic.gov.au - Camperdown Weather Station",
     .name_ja = "data.corangamite.vic.gov.au - Camperdown Weather Station",
-    .category = "open-data", .portal = "https://data.corangamite.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.corangamite.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37622,7 +37622,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CBD53910BA", .name = "linc.osbm.nc.gov - US BEA Employment by NAICS Industry",
     .name_ja = "linc.osbm.nc.gov - US BEA Employment by NAICS Industry",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37641,7 +37641,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_55687D2907", .name = "data.nimes-metropole.fr - Elections législatives 2017 à Nîmes - "
       "Circonscrition 03 - Tour 2",
     .name_ja = "data.nimes-metropole.fr - Elections législatives 2017 à Nîmes - Circonscrition 03 - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37663,7 +37663,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_179AC85F0C", .name = "data.ballarat.vic.gov.au - Kerbside Waste Properties",
     .name_ja = "data.ballarat.vic.gov.au - Kerbside Waste Properties",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37702,7 +37702,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B95BE655C0", .name = "data.chateauroux-metropole.fr - Localisation du patrimoine bâti "
       "- ville de Châteauroux",
     .name_ja = "data.chateauroux-metropole.fr - Localisation du patrimoine bâti - ville de Châteauroux",
-    .category = "open-data", .portal = "https://data.chateauroux-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.chateauroux-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37864,7 +37864,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F01538B495", .name = "opendata.liege.be - Piétonniers",
     .name_ja = "opendata.liege.be - Piétonniers",
-    .category = "open-data", .portal = "https://opendata.liege.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.liege.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37985,7 +37985,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_10FE301944", .name = "data.townofcary.org - Electric Vehicle Charging Stations",
     .name_ja = "data.townofcary.org - Electric Vehicle Charging Stations",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38004,7 +38004,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7ECA8EE158", .name = "opendata.cc-coeurdefrance.fr - Résultats des élections "
       "municipales 2020",
     .name_ja = "opendata.cc-coeurdefrance.fr - Résultats des élections municipales 2020",
-    .category = "open-data", .portal = "https://opendata.cc-coeurdefrance.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://opendata.cc-coeurdefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38151,7 +38151,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1E736E52EF", .name = "data.seinesaintdenis.fr - Indices de position sociale dans les "
       "collèges en Seine-Saint-Denis (2022-2023)",
     .name_ja = "data.seinesaintdenis.fr - Indices de position sociale dans les collèges en Seine-Saint-Denis (2022-2023)",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38174,7 +38174,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_55CB21629E", .name = "chaville-seineouest.opendatasoft.com - Élections législatives "
       "2ème tour 2024 - Participation",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections législatives 2ème tour 2024 - Participation",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38196,7 +38196,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BEAECCF18F", .name = "data.villedavray.fr - Résultats du premier tour des élections "
       "régionales du 20 juin 2021 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Résultats du premier tour des élections régionales du 20 juin 2021 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38300,7 +38300,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1BBF05BC04", .name = "data.mairie-ris-orangis.fr - CONSEIL MUNICIPAL DU 17/12/2020",
     .name_ja = "data.mairie-ris-orangis.fr - CONSEIL MUNICIPAL DU 17/12/2020",
-    .category = "open-data", .portal = "https://data.mairie-ris-orangis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.mairie-ris-orangis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38321,7 +38321,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5A596DFDE8", .name = "saint-louis-agglo.opendatasoft.com - SLA - Liste des accueils de "
       "loisirs (périscolaire & extrascolaire)",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Liste des accueils de loisirs (périscolaire & extrascolaire)",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38388,7 +38388,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0ACB9FE7D2", .name = "data.saint-maur.com - Subventions Associations Sportives 2024",
     .name_ja = "data.saint-maur.com - Subventions Associations Sportives 2024",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38431,7 +38431,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DFDF828645", .name = "observatoire-climat.toulouse-metropole.fr - Consommation "
       "d'énergie",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Consommation d'énergie",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38551,7 +38551,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F34102CD6C", .name = "aix-en-provence.opendatasoft.com - Etablissement Education",
     .name_ja = "aix-en-provence.opendatasoft.com - Etablissement Education",
-    .category = "open-data", .portal = "https://aix-en-provence.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://aix-en-provence.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38634,7 +38634,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5344C4CD59", .name = "data.ameli.fr - [Pour visualisation] Référentiel des professions "
       "de santé libérales",
     .name_ja = "data.ameli.fr - [Pour visualisation] Référentiel des professions de santé libérales",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38678,7 +38678,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B714CED6EB", .name = "data.hawkesbury.nsw.gov.au - Bin Collection Days (Hawkesbury "
       "City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Bin Collection Days (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38734,7 +38734,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5D145075DF", .name = "data.unedic.org - Indicateurs de suivi de l'Assurance chômage - "
       "par département",
     .name_ja = "data.unedic.org - Indicateurs de suivi de l'Assurance chômage - par département",
-    .category = "open-data", .portal = "https://data.unedic.org/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.unedic.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38841,7 +38841,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DDAF3CD838", .name = "dataeko-opendatapaysbasque.opendatasoft.com - Valeurs foncières "
       "CAPB terrains + locaux pro - 2021",
     .name_ja = "dataeko-opendatapaysbasque.opendatasoft.com - Valeurs foncières CAPB terrains + locaux pro - 2021",
-    .category = "open-data", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38859,7 +38859,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D9CADB31CC", .name = "data.unesco.org - Global CO2 Emissions",
     .name_ja = "data.unesco.org - Global CO2 Emissions",
-    .category = "open-data", .portal = "https://data.unesco.org/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.unesco.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38975,7 +38975,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_86F7C8E142", .name = "www.datamidsouth.org - Eviction Court Cases - Shelby County "
       "General Sessions Court",
     .name_ja = "www.datamidsouth.org - Eviction Court Cases - Shelby County General Sessions Court",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39015,7 +39015,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_515F7C9F44", .name = "gpge.opendatasoft.com - Diplôme - Formation à l'IRIS en 2021",
     .name_ja = "gpge.opendatasoft.com - Diplôme - Formation à l'IRIS en 2021",
-    .category = "open-data", .portal = "https://gpge.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://gpge.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39036,7 +39036,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_47D98EC424", .name = "babel.opendatasoft.com - [OSM-FR] Stations de recharge de "
       "véhicules électriques (non maintenu)",
     .name_ja = "babel.opendatasoft.com - [OSM-FR] Stations de recharge de véhicules électriques (non maintenu)",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39213,7 +39213,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CB81272514", .name = "valenciennesmetro.opendatasoft.com - Lignes de Tram",
     .name_ja = "valenciennesmetro.opendatasoft.com - Lignes de Tram",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39319,7 +39319,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2145832C5A", .name = "donnees.hydroquebec.com - Sources of electricity generated in "
       "Québec",
     .name_ja = "donnees.hydroquebec.com - Sources of electricity generated in Québec",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39360,7 +39360,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D07FFA372C", .name = "data.grandparisgrandest.fr - Diplôme - Formation à l'IRIS en "
       "2021",
     .name_ja = "data.grandparisgrandest.fr - Diplôme - Formation à l'IRIS en 2021",
-    .category = "open-data", .portal = "https://data.grandparisgrandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.grandparisgrandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39461,7 +39461,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4685B9D250", .name = "data.idelis.fr - Liste des véhicules du parc IDELIS",
     .name_ja = "data.idelis.fr - Liste des véhicules du parc IDELIS",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39481,7 +39481,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DD9E4E2ACA", .name = "opendata.townofmorrisville.org - Airport Overlay Districts",
     .name_ja = "opendata.townofmorrisville.org - Airport Overlay Districts",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39501,7 +39501,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_80B40C3AF5", .name = "smart.darwin.nt.gov.au - Tree Planting by Program",
     .name_ja = "smart.darwin.nt.gov.au - Tree Planting by Program",
-    .category = "open-data", .portal = "https://smart.darwin.nt.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://smart.darwin.nt.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39538,7 +39538,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7C06EC8626", .name = "data.wpcouncils.nsw.gov.au - Ward boundaries",
     .name_ja = "data.wpcouncils.nsw.gov.au - Ward boundaries",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39558,7 +39558,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_935B0A7719", .name = "data.agglo-montargoise.fr - Délibérations - Mandature 2020/2026",
     .name_ja = "data.agglo-montargoise.fr - Délibérations - Mandature 2020/2026",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39579,7 +39579,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C35C459FBA", .name = "data.departement41.fr - Offices de tourisme et bureaux "
       "d’information touristique",
     .name_ja = "data.departement41.fr - Offices de tourisme et bureaux d’information touristique",
-    .category = "open-data", .portal = "https://data.departement41.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.departement41.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39601,7 +39601,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7A3695D5BF", .name = "data.biarritz.fr - Itinéraires vélo - Ville de Biarritz",
     .name_ja = "data.biarritz.fr - Itinéraires vélo - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39622,7 +39622,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_11176DB125", .name = "ccphva.opendatasoft.com - Législatives 2022 - 1er tour - par "
       "bureau de vote - CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Législatives 2022 - 1er tour - par bureau de vote - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39703,7 +39703,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_630C04B3B7", .name = "data.liverpool.nsw.gov.au - Air Quality historical data - "
       "Liverpool CBD",
     .name_ja = "data.liverpool.nsw.gov.au - Air Quality historical data - Liverpool CBD",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39722,7 +39722,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DE90C0012F", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Mobilité - "
       "Géovélo Pays Basque 2024",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Mobilité - Géovélo Pays Basque 2024",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39780,7 +39780,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E92A8B268F", .name = "goldcoast.opendatasoft.com - Gold Coast Bike Rack",
     .name_ja = "goldcoast.opendatasoft.com - Gold Coast Bike Rack",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39840,7 +39840,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B0F3CC3605", .name = "opendata.saemes.fr - Référentiel stationnement voirie Saemes",
     .name_ja = "opendata.saemes.fr - Référentiel stationnement voirie Saemes",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39919,7 +39919,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_083A7B660C", .name = "codefortulsa.opendatasoft.com - Parks and Recreation Areas",
     .name_ja = "codefortulsa.opendatasoft.com - Parks and Recreation Areas",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39979,7 +39979,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B9F2B4CC94", .name = "data.cceg.fr - Budget 2024 ville de Grandchamp_des_Fontaines",
     .name_ja = "data.cceg.fr - Budget 2024 ville de Grandchamp_des_Fontaines",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39997,7 +39997,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_866B29F25D", .name = "data.intodq2.com - BAG adressen met energielabel A of beter",
     .name_ja = "data.intodq2.com - BAG adressen met energielabel A of beter",
-    .category = "open-data", .portal = "https://data.intodq2.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.intodq2.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40061,7 +40061,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5173E8573D", .name = "acoss.opendatasoft.com - Aide exceptionnelle « CPSTI RCI "
       "COVID-19 »",
     .name_ja = "acoss.opendatasoft.com - Aide exceptionnelle « CPSTI RCI COVID-19 »",
-    .category = "open-data", .portal = "https://acoss.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://acoss.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40081,7 +40081,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AAB65910C0", .name = "data.lakemac.com.au - Principal Pedestrian Network Map",
     .name_ja = "data.lakemac.com.au - Principal Pedestrian Network Map",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40249,7 +40249,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_13297313EB", .name = "data.nimes-metropole.fr - Election présidentielle 2002 à Nîmes - "
       "Tour 2",
     .name_ja = "data.nimes-metropole.fr - Election présidentielle 2002 à Nîmes - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40291,7 +40291,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3B0AD079EB", .name = "opendata.westofengland-ca.gov.uk - Surface water quality "
       "monitoring sites Bristol",
     .name_ja = "opendata.westofengland-ca.gov.uk - Surface water quality monitoring sites Bristol",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40369,7 +40369,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_ACEE9B33DB", .name = "open.urssaf.fr - Aide exceptionnelle « CPSTI RCI COVID-19 »",
     .name_ja = "open.urssaf.fr - Aide exceptionnelle « CPSTI RCI COVID-19 »",
-    .category = "open-data", .portal = "https://open.urssaf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://open.urssaf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40433,7 +40433,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_876E4525C2", .name = "data.lamayenne.fr - Création d'entreprise en Mayenne, par forme "
       "légale et par type d'activité, depuis 2012 (INSEE - MELODI)",
     .name_ja = "data.lamayenne.fr - Création d'entreprise en Mayenne, par forme légale et par type d'activité, depuis 2012 (INSEE - MELODI)",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40455,7 +40455,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5FAA98D16C", .name = "data.le64.fr - Parking à moins de 100m d'un arrêt de bus",
     .name_ja = "data.le64.fr - Parking à moins de 100m d'un arrêt de bus",
-    .category = "open-data", .portal = "https://data.le64.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.le64.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40495,7 +40495,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EE28E5050D", .name = "data.moissy-cramayel.fr - Subventions versées aux associations",
     .name_ja = "data.moissy-cramayel.fr - Subventions versées aux associations",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40560,7 +40560,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C712AB14BC", .name = "data.stmalo-agglomeration.fr - Fréquentation de l'Office du "
       "Tourisme",
     .name_ja = "data.stmalo-agglomeration.fr - Fréquentation de l'Office du Tourisme",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40640,7 +40640,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6B3E4EF01F", .name = "data.tco.re - Liste des établissements scolaires du Territoire "
       "de l'Ouest - publik",
     .name_ja = "data.tco.re - Liste des établissements scolaires du Territoire de l'Ouest - publik",
-    .category = "open-data", .portal = "https://data.tco.re/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.tco.re/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40663,7 +40663,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0CB7B43A39", .name = "data.sarthe.fr - Les établissements pour adultes en situation de "
       "handicap en Sarthe",
     .name_ja = "data.sarthe.fr - Les établissements pour adultes en situation de handicap en Sarthe",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40705,7 +40705,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_26E4332F8A", .name = "www.data.grandchambord.fr - Budget Participatif - PVD Bracieux",
     .name_ja = "www.data.grandchambord.fr - Budget Participatif - PVD Bracieux",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40726,7 +40726,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E13EF73EEC", .name = "data.occitanie.education.gouv.fr - Label numérique lycées "
       "Occitanie",
     .name_ja = "data.occitanie.education.gouv.fr - Label numérique lycées Occitanie",
-    .category = "open-data", .portal = "https://data.occitanie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.occitanie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40748,7 +40748,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_597711EBBB", .name = "sevres-seineouest.opendatasoft.com - Elections municipales 2020 "
       "- Lieux de votes",
     .name_ja = "sevres-seineouest.opendatasoft.com - Elections municipales 2020 - Lieux de votes",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40808,7 +40808,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_605E64143A", .name = "data.villedavray.fr - Places de stationnement roses",
     .name_ja = "data.villedavray.fr - Places de stationnement roses",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40911,7 +40911,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_908FBB2846", .name = "saint-louis-agglo.opendatasoft.com - SLA - Sites de dépôt des "
       "déchets verts",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Sites de dépôt des déchets verts",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40951,7 +40951,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_80A919A2EC", .name = "opendata.clermont-ferrand.fr - Immeubles protégés au titre des "
       "Monuments Historiques - Ville de Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Immeubles protégés au titre des Monuments Historiques - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40994,7 +40994,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_31712A1F2F", .name = "data.larochesuryon.fr - Aménagements cyclables à La "
       "Roche-sur-Yon Agglomération",
     .name_ja = "data.larochesuryon.fr - Aménagements cyclables à La Roche-sur-Yon Agglomération",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41017,7 +41017,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CAC2AF5565", .name = "observatoire-climat.toulouse-metropole.fr - Primes « véhicule + "
       "propre »",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Primes « véhicule + propre »",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41038,7 +41038,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4307C58D24", .name = "queensland.opendatasoft.com - Business Discount Directory for "
       "Senior and Carer Cardholders",
     .name_ja = "queensland.opendatasoft.com - Business Discount Directory for Senior and Carer Cardholders",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41120,7 +41120,7 @@ static const hp_source HP3B65_ODS[] = {
       "vischnanca grischuna, sectur economic ed unitad d'observaziun, "
       "dapi l'onn 2011",
     .name_ja = "data.gr.ch - Lieus da lavur e persunas occupadas tenor onn, vischnanca grischuna, sectur economic ed unitad d'observaziun, dapi l'onn 2011",
-    .category = "open-data", .portal = "https://data.gr.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.gr.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41159,7 +41159,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_63AFB62A50", .name = "aix-en-provence.opendatasoft.com - Espaces Culturels",
     .name_ja = "aix-en-provence.opendatasoft.com - Espaces Culturels",
-    .category = "open-data", .portal = "https://aix-en-provence.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://aix-en-provence.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41244,7 +41244,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DB8D77DDE4", .name = "data.ameli.fr - Professionnels de santé libéraux : effectif par "
       "type d’exercice libéral et par territoire (département, région)",
     .name_ja = "data.ameli.fr - Professionnels de santé libéraux : effectif par type d’exercice libéral et par territoire (département, région)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41284,7 +41284,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E48FF73279", .name = "data.hawkesbury.nsw.gov.au - Fleet Fuel (Hawkesbury City "
       "Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Fleet Fuel (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41301,7 +41301,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_511FFAE40A", .name = "dadesobertes.fgc.cat - Viatges GTFS_trips",
     .name_ja = "dadesobertes.fgc.cat - Viatges GTFS_trips",
-    .category = "open-data", .portal = "https://dadesobertes.fgc.cat/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://dadesobertes.fgc.cat/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41318,7 +41318,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3B6D520AD1", .name = "opendata.doubs.fr - Annuaire des associations et clubs proposant "
       "une activité parasportive",
     .name_ja = "opendata.doubs.fr - Annuaire des associations et clubs proposant une activité parasportive",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41498,7 +41498,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7E0F5F9E18", .name = "data.sports.gouv.fr - Pass'Sports par département et région en "
       "2024",
     .name_ja = "data.sports.gouv.fr - Pass'Sports par département et région en 2024",
-    .category = "open-data", .portal = "https://data.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41556,7 +41556,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_41D9E442C1", .name = "www.datamidsouth.org - City Council Super Districts - Memphis",
     .name_ja = "www.datamidsouth.org - City Council Super Districts - Memphis",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41619,7 +41619,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_78AF822030", .name = "babel.opendatasoft.com - [OSM-FR] Écoles",
     .name_ja = "babel.opendatasoft.com - [OSM-FR] Écoles",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41736,7 +41736,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_21A936635F", .name = "equipements.sports.gouv.fr - Data ES - Recensement des "
       "équipements sportifs et lieux de pratique (Complet)",
     .name_ja = "equipements.sports.gouv.fr - Data ES - Recensement des équipements sportifs et lieux de pratique (Complet)",
-    .category = "open-data", .portal = "https://equipements.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://equipements.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41818,7 +41818,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7A6C3D9FAB", .name = "opendata.rcrc.gov.sa - Bus line stations in Riyadh by bus line, "
       "direction and shelter type (2024)",
     .name_ja = "opendata.rcrc.gov.sa - Bus line stations in Riyadh by bus line, direction and shelter type (2024)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41840,7 +41840,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F447291047", .name = "gpseo.opendatasoft.com - Stationnements vélo GPS&O",
     .name_ja = "gpseo.opendatasoft.com - Stationnements vélo GPS&O",
-    .category = "open-data", .portal = "https://gpseo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://gpseo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41901,7 +41901,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8BA5913FDF", .name = "donnees.hydroquebec.com - Flows, water levels and Hydro-Québec "
       "weather data",
     .name_ja = "donnees.hydroquebec.com - Flows, water levels and Hydro-Québec weather data",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41918,7 +41918,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AA604B6073", .name = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2025",
     .name_ja = "data.etiolles.fr - Conseils municipaux - Procès-verbaux 2025",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -41978,7 +41978,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9CDA5CB4AD", .name = "nihr.opendatasoft.com - NIHR Open Data Award HRCS Health "
       "Categories Coding and Apportionment Dataset",
     .name_ja = "nihr.opendatasoft.com - NIHR Open Data Award HRCS Health Categories Coding and Apportionment Dataset",
-    .category = "open-data", .portal = "https://nihr.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://nihr.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42103,7 +42103,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B326AD0BA7", .name = "data.wpcouncils.nsw.gov.au - Bicycle Network",
     .name_ja = "data.wpcouncils.nsw.gov.au - Bicycle Network",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42119,7 +42119,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7903F7CEDB", .name = "data.agglo-montargoise.fr - Subventions - 2017",
     .name_ja = "data.agglo-montargoise.fr - Subventions - 2017",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42160,7 +42160,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_671DAEDA3D", .name = "data.biarritz.fr - Station de réparation vélo - Ville de "
       "Biarritz",
     .name_ja = "data.biarritz.fr - Station de réparation vélo - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42224,7 +42224,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0B049F5613", .name = "opendata.grdf.fr - Indicateurs de correction climatique sur le "
       "réseau GRDF",
     .name_ja = "opendata.grdf.fr - Indicateurs de correction climatique sur le réseau GRDF",
-    .category = "open-data", .portal = "https://opendata.grdf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.grdf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42265,7 +42265,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_79204F3FF6", .name = "data.liverpool.nsw.gov.au - Smart Parking Data - Realtime",
     .name_ja = "data.liverpool.nsw.gov.au - Smart Parking Data - Realtime",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42286,7 +42286,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B2627CA914", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - "
       "Fréquentation touristique - Retombée économique",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Fréquentation touristique - Retombée économique",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42349,7 +42349,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3E5A07DE54", .name = "goldcoast.opendatasoft.com - Gold Coast local heritage register",
     .name_ja = "goldcoast.opendatasoft.com - Gold Coast local heritage register",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42405,7 +42405,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_697C1F4B45", .name = "opendata.saemes.fr - Horaires ouverture parkings",
     .name_ja = "opendata.saemes.fr - Horaires ouverture parkings",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42443,7 +42443,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A94582BBBA", .name = "data.longbeach.gov - City Council Districts",
     .name_ja = "data.longbeach.gov - City Council Districts",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42480,7 +42480,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D08A3D01E3", .name = "codefortulsa.opendatasoft.com - Traffic Collisions",
     .name_ja = "codefortulsa.opendatasoft.com - Traffic Collisions",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42535,7 +42535,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_22990FE4BC", .name = "data.cceg.fr - Budget 2025 ville de Grandchamp_des_Fontaines",
     .name_ja = "data.cceg.fr - Budget 2025 ville de Grandchamp_des_Fontaines",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42553,7 +42553,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D5FBA531DA", .name = "data.intodq2.com - Enexis Opwekdata Zon Kleinverbruikers",
     .name_ja = "data.intodq2.com - Enexis Opwekdata Zon Kleinverbruikers",
-    .category = "open-data", .portal = "https://data.intodq2.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.intodq2.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42591,7 +42591,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_581753C6AF", .name = "data.maugescommunaute.fr - Délibérations du Bureau et du Conseil "
       "communautaire de Mauges Communauté",
     .name_ja = "data.maugescommunaute.fr - Délibérations du Bureau et du Conseil communautaire de Mauges Communauté",
-    .category = "open-data", .portal = "https://data.maugescommunaute.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.maugescommunaute.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42615,7 +42615,7 @@ static const hp_source HP3B65_ODS[] = {
       "l'ensemble des employeurs du secteur privé, par tranche de "
       "taille d'entreprise",
     .name_ja = "acoss.opendatasoft.com - Exonérations de cotisations sociales de l'ensemble des employeurs du secteur privé, par tranche de taille d'entreprise",
-    .category = "open-data", .portal = "https://acoss.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://acoss.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42751,7 +42751,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8933DB6637", .name = "linc.osbm.nc.gov - US BEA Personal Income by NAICS Industry",
     .name_ja = "linc.osbm.nc.gov - US BEA Personal Income by NAICS Industry",
-    .category = "open-data", .portal = "https://linc.osbm.nc.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://linc.osbm.nc.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42769,7 +42769,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D5AF9EA099", .name = "data.nimes-metropole.fr - Election présidentielle 2012 à Nîmes - "
       "Tour 2",
     .name_ja = "data.nimes-metropole.fr - Election présidentielle 2012 à Nîmes - Tour 2",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42790,7 +42790,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6EC12B4CC8", .name = "data.ballarat.vic.gov.au - Local Workers Occupation by Industry",
     .name_ja = "data.ballarat.vic.gov.au - Local Workers Occupation by Industry",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42852,7 +42852,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_07AFA9BE67", .name = "data.meudon.fr - Collèges & Lycées",
     .name_ja = "data.meudon.fr - Collèges & Lycées",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42871,7 +42871,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A01442F7A5", .name = "cachan.opendatasoft.com - Achat de Véhicules Propres 2021 - 2022",
     .name_ja = "cachan.opendatasoft.com - Achat de Véhicules Propres 2021 - 2022",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42893,7 +42893,7 @@ static const hp_source HP3B65_ODS[] = {
       "l'ensemble des employeurs du secteur privé, par tranche de "
       "taille d'entreprise",
     .name_ja = "open.urssaf.fr - Exonérations de cotisations sociales de l'ensemble des employeurs du secteur privé, par tranche de taille d'entreprise",
-    .category = "open-data", .portal = "https://open.urssaf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://open.urssaf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43016,7 +43016,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EE464FFC90", .name = "data.moissy-cramayel.fr - Délibérations 2018",
     .name_ja = "data.moissy-cramayel.fr - Délibérations 2018",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43078,7 +43078,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_292E75EB0B", .name = "data.stmalo-agglomeration.fr - Indice IQA de la qualité de l'air",
     .name_ja = "data.stmalo-agglomeration.fr - Indice IQA de la qualité de l'air",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43120,7 +43120,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BEE3B4149F", .name = "data.townofcary.org - Food Waste Recycling Participation",
     .name_ja = "data.townofcary.org - Food Waste Recycling Participation",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43181,7 +43181,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4017F8BD9D", .name = "data.sarthe.fr - Les établissements d'accueil pour enfants en "
       "situation de handicap en Sarthe",
     .name_ja = "data.sarthe.fr - Les établissements d'accueil pour enfants en situation de handicap en Sarthe",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43224,7 +43224,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FEE651C8A7", .name = "www.data.grandchambord.fr - Résultats du 1er tour des élections "
       "municipales 2020 - CC Grand Chambord",
     .name_ja = "www.data.grandchambord.fr - Résultats du 1er tour des élections municipales 2020 - CC Grand Chambord",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43248,7 +43248,7 @@ static const hp_source HP3B65_ODS[] = {
       "d'Occitanie qui ont déclaré au moins un média scolaire numérique "
       "dans l'établissement",
     .name_ja = "data.occitanie.education.gouv.fr - Liste des collèges et lycées d'Occitanie qui ont déclaré au moins un média scolaire numérique dans l'établissement",
-    .category = "open-data", .portal = "https://data.occitanie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.occitanie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43272,7 +43272,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BDBCDE524E", .name = "sevres-seineouest.opendatasoft.com - Elections municipales 2020 "
       "- Résultats du 1er tour par bureau de vote",
     .name_ja = "sevres-seineouest.opendatasoft.com - Elections municipales 2020 - Résultats du 1er tour par bureau de vote",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43294,7 +43294,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CD1E155843", .name = "data.seinesaintdenis.fr - Indices de position sociale des lycées "
       "de Seine-Saint-Denis (à partir de 2023)",
     .name_ja = "data.seinesaintdenis.fr - Indices de position sociale des lycées de Seine-Saint-Denis (à partir de 2023)",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43314,7 +43314,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E1D6B197E8", .name = "chaville-seineouest.opendatasoft.com - Élections municipales 1er "
       "tour 2026 - Résultats",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections municipales 1er tour 2026 - Résultats",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43336,7 +43336,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CF2BAF2E1E", .name = "data.villedavray.fr - Participation au premier tour des "
       "élections départementales du 20 juin 2021 à Ville-d'Avray",
     .name_ja = "data.villedavray.fr - Participation au premier tour des élections départementales du 20 juin 2021 à Ville-d'Avray",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43464,7 +43464,7 @@ static const hp_source HP3B65_ODS[] = {
       "opleidingsverstrekkers en opleidingen gevolgd met het Vlaams "
       "opleidingsverlof per schooljaar",
     .name_ja = "opendata.wewis.vlaanderen.be - VOV05 - Profiel van opleidingsverstrekkers en opleidingen gevolgd met het Vlaams opleidingsverlof per schooljaar",
-    .category = "open-data", .portal = "https://opendata.wewis.vlaanderen.be/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://opendata.wewis.vlaanderen.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43483,7 +43483,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CB849DBC5D", .name = "opendata.clermont-ferrand.fr - Délibérations votées - Ville de "
       "Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Délibérations votées - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43506,7 +43506,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_ED4E3412F0", .name = "data.saint-maur.com - Subventions Associations Sportives 2024 - "
       "Répartition",
     .name_ja = "data.saint-maur.com - Subventions Associations Sportives 2024 - Répartition",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43552,7 +43552,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_49003DD4C9", .name = "observatoire-climat.toulouse-metropole.fr - Carte du bruit "
       "aérien (LDEN)",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Carte du bruit aérien (LDEN)",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43572,7 +43572,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_56D3C42F7E", .name = "queensland.opendatasoft.com - Fire Stations - Urban",
     .name_ja = "queensland.opendatasoft.com - Fire Stations - Urban",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43690,7 +43690,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_55DB17B3F7", .name = "aix-en-provence.opendatasoft.com - Liste des délibérations (Aix "
       "en Provence)",
     .name_ja = "aix-en-provence.opendatasoft.com - Liste des délibérations (Aix en Provence)",
-    .category = "open-data", .portal = "https://aix-en-provence.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://aix-en-provence.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43769,7 +43769,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_FCF3A3774F", .name = "data.ameli.fr - Professionnels de santé libéraux : effectif par "
       "secteur conventionnel et par territoire (département, région)",
     .name_ja = "data.ameli.fr - Professionnels de santé libéraux : effectif par secteur conventionnel et par territoire (département, région)",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43787,7 +43787,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_095303F3B2", .name = "data.hawkesbury.nsw.gov.au - Electric Vehicle (EV) Registration "
       "Totals (Hawkesbury LGA)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Electric Vehicle (EV) Registration Totals (Hawkesbury LGA)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43830,7 +43830,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0CC9F922BF", .name = "opendata.doubs.fr - Routes départementales",
     .name_ja = "opendata.doubs.fr - Routes départementales",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43911,7 +43911,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_563ED8542C", .name = "data.combs-la-ville.fr - Subventions supérieures à 23k € "
       "attribuées depuis 2017",
     .name_ja = "data.combs-la-ville.fr - Subventions supérieures à 23k € attribuées depuis 2017",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43955,7 +43955,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F800A282FA", .name = "data.unesco.org - Demographic, Economic and Background Data (UIS "
       "Inputs)",
     .name_ja = "data.unesco.org - Demographic, Economic and Background Data (UIS Inputs)",
-    .category = "open-data", .portal = "https://data.unesco.org/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.unesco.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43974,7 +43974,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E0A1018922", .name = "evrycourcouronnes-grandparissud.opendatasoft.com - "
       "Confinement/Commerces de proximité ouverts Évry-Courcouronnes",
     .name_ja = "evrycourcouronnes-grandparissud.opendatasoft.com - Confinement/Commerces de proximité ouverts Évry-Courcouronnes",
-    .category = "open-data", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44014,7 +44014,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_05B2F26035", .name = "data.sports.gouv.fr - Diplômés et taux d'insertion "
       "professionnelle BPJEPS Sport",
     .name_ja = "data.sports.gouv.fr - Diplômés et taux d'insertion professionnelle BPJEPS Sport",
-    .category = "open-data", .portal = "https://data.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44074,7 +44074,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3CF0089726", .name = "www.datamidsouth.org - Traffic Citations - Memphis Police "
       "Department",
     .name_ja = "www.datamidsouth.org - Traffic Citations - Memphis Police Department",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44148,7 +44148,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A8A37D2B29", .name = "enseignement-agricole.opendatasoft.com - RefEA : Les langues "
       "vivantes dans l'enseignement agricole",
     .name_ja = "enseignement-agricole.opendatasoft.com - RefEA : Les langues vivantes dans l'enseignement agricole",
-    .category = "open-data", .portal = "https://enseignement-agricole.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://enseignement-agricole.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44295,7 +44295,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_44E9783BAE", .name = "cinow.opendatasoft.com - Kindergarten Readiness - Bexar County "
       "Campus Level",
     .name_ja = "cinow.opendatasoft.com - Kindergarten Readiness - Bexar County Campus Level",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44333,7 +44333,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_674E75136C", .name = "opendata.rcrc.gov.sa - Metro stations in Riyadh by metro line "
       "and station type (2026)",
     .name_ja = "opendata.rcrc.gov.sa - Metro stations in Riyadh by metro line and station type (2026)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44356,7 +44356,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C713E751C5", .name = "tne25.opendatasoft.com - Table des écoles de la région "
       "académique Bourgogne Franche-Comté - Rentrée 2026",
     .name_ja = "tne25.opendatasoft.com - Table des écoles de la région académique Bourgogne Franche-Comté - Rentrée 2026",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44396,7 +44396,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_472E8D86C3", .name = "donnees.hydroquebec.com - Electricity demand in Québec",
     .name_ja = "donnees.hydroquebec.com - Electricity demand in Québec",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44453,7 +44453,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DF5AF6FA4E", .name = "opendata.fluvius.be - Gedeelde volumes energiedelen",
     .name_ja = "opendata.fluvius.be - Gedeelde volumes energiedelen",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44509,7 +44509,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_458E2BBDB2", .name = "data.idelis.fr - Liste des points de ventes de titres de "
       "transport du réseau IDELIS",
     .name_ja = "data.idelis.fr - Liste des points de ventes de titres de transport du réseau IDELIS",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44532,7 +44532,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7B1A5633DE", .name = "opendata.townofmorrisville.org - Police Incidents (through Nov. "
       "2, 2026)",
     .name_ja = "opendata.townofmorrisville.org - Police Incidents (through Nov. 2, 2026)",
-    .category = "open-data", .portal = "https://opendata.townofmorrisville.org/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://opendata.townofmorrisville.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44571,7 +44571,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7DA5724956", .name = "data.agglo-montargoise.fr - Subventions depuis 2017",
     .name_ja = "data.agglo-montargoise.fr - Subventions depuis 2017",
-    .category = "open-data", .portal = "https://data.agglo-montargoise.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.agglo-montargoise.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44632,7 +44632,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B6C48C59FC", .name = "ccphva.opendatasoft.com - Tonnage de déchets produit - CCPHVA",
     .name_ja = "ccphva.opendatasoft.com - Tonnage de déchets produit - CCPHVA",
-    .category = "open-data", .portal = "https://ccphva.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://ccphva.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44736,7 +44736,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6899321153", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Randonnée - "
       "PLR - Détails",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Randonnée - PLR - Détails",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44840,7 +44840,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3928A49353", .name = "opendata.saemes.fr - Parkings équipés de paiement sans contact",
     .name_ja = "opendata.saemes.fr - Parkings équipés de paiement sans contact",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44879,7 +44879,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7F6626649E", .name = "data.longbeach.gov - LBPD Criminal Incident Data",
     .name_ja = "data.longbeach.gov - LBPD Criminal Incident Data",
-    .category = "open-data", .portal = "https://data.longbeach.gov/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://data.longbeach.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44973,7 +44973,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_324779FA82", .name = "data.cceg.fr - Délibérations de la CC Erdre et Gesvres",
     .name_ja = "data.cceg.fr - Délibérations de la CC Erdre et Gesvres",
-    .category = "open-data", .portal = "https://data.cceg.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.cceg.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45189,7 +45189,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6430F52D85", .name = "data.nimes-metropole.fr - Elections cantonales 2011 à Nîmes - "
       "Canton 03 - Tour 1",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2011 à Nîmes - Canton 03 - Tour 1",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45231,7 +45231,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_88FD2B5D5D", .name = "opendata.westofengland-ca.gov.uk - Air Pollution Sensor Data",
     .name_ja = "opendata.westofengland-ca.gov.uk - Air Pollution Sensor Data",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45286,7 +45286,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D0BB299783", .name = "cachan.opendatasoft.com - Délibérations 2023",
     .name_ja = "cachan.opendatasoft.com - Délibérations 2023",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45371,7 +45371,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_6109C82420", .name = "data.lamayenne.fr - Niveau de diplôme de la population de 15 ans "
       "et plus en Mayenne, par genre (INSEE - MELODI)",
     .name_ja = "data.lamayenne.fr - Niveau de diplôme de la population de 15 ans et plus en Mayenne, par genre (INSEE - MELODI)",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45536,7 +45536,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7BA6B3F023", .name = "data.townofcary.org - Air Quality Annual Summary",
     .name_ja = "data.townofcary.org - Air Quality Annual Summary",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45641,7 +45641,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_50B15A44C9", .name = "www.data.grandchambord.fr - Activités culturelles & loisirs - CC "
       "Grand Chambord",
     .name_ja = "www.data.grandchambord.fr - Activités culturelles & loisirs - CC Grand Chambord",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45686,7 +45686,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0C431E23EF", .name = "sevres-seineouest.opendatasoft.com - Annuaire des professionnels "
       "de santé AMELI",
     .name_ja = "sevres-seineouest.opendatasoft.com - Annuaire des professionnels de santé AMELI",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45708,7 +45708,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A19CA00665", .name = "data.seinesaintdenis.fr - Offre de langues dans les collèges et "
       "lycées de Seine-Saint-Denis",
     .name_ja = "data.seinesaintdenis.fr - Offre de langues dans les collèges et lycées de Seine-Saint-Denis",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45731,7 +45731,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_867868982F", .name = "chaville-seineouest.opendatasoft.com - Élections européennes "
       "2024 - Participation",
     .name_ja = "chaville-seineouest.opendatasoft.com - Élections européennes 2024 - Participation",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45753,7 +45753,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4D29F93652", .name = "data.villedavray.fr - Résultats des élections législatives 2024 "
       "- 2nd tour",
     .name_ja = "data.villedavray.fr - Résultats des élections législatives 2024 - 2nd tour",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45832,7 +45832,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C3F66F76B3", .name = "zabal-agriculture.opendata-paysbasque.fr - Culture Bio 2019",
     .name_ja = "zabal-agriculture.opendata-paysbasque.fr - Culture Bio 2019",
-    .category = "open-data", .portal = "https://zabal-agriculture.opendata-paysbasque.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://zabal-agriculture.opendata-paysbasque.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45916,7 +45916,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4D508EFBDB", .name = "data.saint-maur.com - Qualité de l’air – mesures issues de "
       "capteurs (NO₂, PM10, PM2.5) – Saint-Maur-des-Fossés – 2022-2025",
     .name_ja = "data.saint-maur.com - Qualité de l’air – mesures issues de capteurs (NO₂, PM10, PM2.5) – Saint-Maur-des-Fossés – 2022-2025",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45937,7 +45937,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0E54114FF2", .name = "data.larochesuryon.fr - Liste des subventions publiques "
       "attribuées par la Ville et l'Agglomération de La Roche-sur-Yon",
     .name_ja = "data.larochesuryon.fr - Liste des subventions publiques attribuées par la Ville et l'Agglomération de La Roche-sur-Yon",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45977,7 +45977,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_77473B3382", .name = "queensland.opendatasoft.com - Local Government Comparative - "
       "Rate Revenue",
     .name_ja = "queensland.opendatasoft.com - Local Government Comparative - Rate Revenue",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45998,7 +45998,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_391663D150", .name = "data.val2c.fr - Déchetteries - SMIEEOM Val de Cher",
     .name_ja = "data.val2c.fr - Déchetteries - SMIEEOM Val de Cher",
-    .category = "open-data", .portal = "https://data.val2c.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.val2c.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46035,7 +46035,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_07D89EDECC", .name = "data.normandie.education.gouv.fr - Fond de carte : "
       "Circonscriptions d'inspection de l'éducation nationale (IEN)",
     .name_ja = "data.normandie.education.gouv.fr - Fond de carte : Circonscriptions d'inspection de l'éducation nationale (IEN)",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46057,7 +46057,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1D1F54E2BB", .name = "data.gr.ch - Arrivadas e pernottaziuns en hotels ed en manaschis "
       "da cura tenor categoria da stailas, dapi l'onn 1992",
     .name_ja = "data.gr.ch - Arrivadas e pernottaziuns en hotels ed en manaschis da cura tenor categoria da stailas, dapi l'onn 1992",
-    .category = "open-data", .portal = "https://data.gr.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.gr.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46098,7 +46098,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D8B7D4634A", .name = "aix-en-provence.opendatasoft.com - Liste subventions "
       "associations 2020",
     .name_ja = "aix-en-provence.opendatasoft.com - Liste subventions associations 2020",
-    .category = "open-data", .portal = "https://aix-en-provence.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://aix-en-provence.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46140,7 +46140,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7FE4260D3F", .name = "data.eurelien.fr - Perche à vélo",
     .name_ja = "data.eurelien.fr - Perche à vélo",
-    .category = "open-data", .portal = "https://data.eurelien.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.eurelien.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46160,7 +46160,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_079BF5301F", .name = "www.e-zybw.be - Activités économiques",
     .name_ja = "www.e-zybw.be - Activités économiques",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46197,7 +46197,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_643A3DE55B", .name = "data.hawkesbury.nsw.gov.au - Carbon/Emission inventory - "
       "Electricity, Gas, Fuel etc (Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Carbon/Emission inventory - Electricity, Gas, Fuel etc (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46215,7 +46215,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E1D2CAF8F5", .name = "dadesobertes.fgc.cat - Predicció meteorològica del dia per "
       "parades",
     .name_ja = "dadesobertes.fgc.cat - Predicció meteorològica del dia per parades",
-    .category = "open-data", .portal = "https://dadesobertes.fgc.cat/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://dadesobertes.fgc.cat/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46308,7 +46308,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8C084CB704", .name = "data.combs-la-ville.fr - Parkings vélo à Combs-la-Ville",
     .name_ja = "data.combs-la-ville.fr - Parkings vélo à Combs-la-Ville",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46409,7 +46409,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_238D364F14", .name = "data.sports.gouv.fr - sections-sportives-scolaires",
     .name_ja = "data.sports.gouv.fr - sections-sportives-scolaires",
-    .category = "open-data", .portal = "https://data.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46462,7 +46462,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_27737D475A", .name = "www.datamidsouth.org - ZIP Code Boundaries - Shelby County",
     .name_ja = "www.datamidsouth.org - ZIP Code Boundaries - Shelby County",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46503,7 +46503,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D359C1C4AF", .name = "gpge.opendatasoft.com - Déchèteries du territoire",
     .name_ja = "gpge.opendatasoft.com - Déchèteries du territoire",
-    .category = "open-data", .portal = "https://gpge.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://gpge.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46545,7 +46545,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8DC4E437CF", .name = "enseignement-agricole.opendatasoft.com - Fichier des "
       "établissements de l'enseignement agricole",
     .name_ja = "enseignement-agricole.opendatasoft.com - Fichier des établissements de l'enseignement agricole",
-    .category = "open-data", .portal = "https://enseignement-agricole.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://enseignement-agricole.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46628,7 +46628,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_601D72873F", .name = "www.datastro.eu - NASA Airborne Science Instruments / "
       "Instruments scientifiques aéroportés de la NASA",
     .name_ja = "www.datastro.eu - NASA Airborne Science Instruments / Instruments scientifiques aéroportés de la NASA",
-    .category = "open-data", .portal = "https://www.datastro.eu/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.datastro.eu/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46649,7 +46649,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BE12F57DC1", .name = "equipements.sports.gouv.fr - Ville Active et Sportive 2025",
     .name_ja = "equipements.sports.gouv.fr - Ville Active et Sportive 2025",
-    .category = "open-data", .portal = "https://equipements.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://equipements.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46688,7 +46688,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8B6891EB78", .name = "cinow.opendatasoft.com - TX District Student Enrollment",
     .name_ja = "cinow.opendatasoft.com - TX District Student Enrollment",
-    .category = "open-data", .portal = "https://cinow.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://cinow.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46709,7 +46709,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_162D2177DF", .name = "valenciennesmetro.opendatasoft.com - Zones d'activités "
       "économiques (ZAE)",
     .name_ja = "valenciennesmetro.opendatasoft.com - Zones d'activités économiques (ZAE)",
-    .category = "open-data", .portal = "https://valenciennesmetro.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://valenciennesmetro.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46753,7 +46753,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B29E6D8AA0", .name = "gpseo.opendatasoft.com - Aires de stationnement",
     .name_ja = "gpseo.opendatasoft.com - Aires de stationnement",
-    .category = "open-data", .portal = "https://gpseo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://gpseo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46814,7 +46814,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_278F039BFF", .name = "data.grandparisgrandest.fr - Déchèteries du territoire",
     .name_ja = "data.grandparisgrandest.fr - Déchèteries du territoire",
-    .category = "open-data", .portal = "https://data.grandparisgrandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.grandparisgrandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46834,7 +46834,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B1348CCAD5", .name = "opendata.fluvius.be - Energiedelen in Vlaanderen",
     .name_ja = "opendata.fluvius.be - Energiedelen in Vlaanderen",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46854,7 +46854,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_76F3074D83", .name = "nihr.opendatasoft.com - Integrated Care Boards Boundaries",
     .name_ja = "nihr.opendatasoft.com - Integrated Care Boards Boundaries",
-    .category = "open-data", .portal = "https://nihr.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://nihr.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46895,7 +46895,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A685779FF4", .name = "data.idelis.fr - Fichier des données théoriques du réseau "
       "SCOLARIS au format GTFS",
     .name_ja = "data.idelis.fr - Fichier des données théoriques du réseau SCOLARIS au format GTFS",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46934,7 +46934,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5B8D648E3A", .name = "data.wpcouncils.nsw.gov.au - LGA Boundaries",
     .name_ja = "data.wpcouncils.nsw.gov.au - LGA Boundaries",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47059,7 +47059,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_43FDC13833", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & "
       "Emploi - Évolution des emplois salariés liés au tourisme",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & Emploi - Évolution des emplois salariés liés au tourisme",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47081,7 +47081,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6BFE4C4B6F", .name = "data.camden.nsw.gov.au - Heritage Items",
     .name_ja = "data.camden.nsw.gov.au - Heritage Items",
-    .category = "open-data", .portal = "https://data.camden.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.camden.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47101,7 +47101,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0FCC0B9B26", .name = "goldcoast.opendatasoft.com - Gold Coast contracts",
     .name_ja = "goldcoast.opendatasoft.com - Gold Coast contracts",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47158,7 +47158,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_BAD42FB346", .name = "opendata.saemes.fr - Parkings Saemes équipés de défibrillateurs",
     .name_ja = "opendata.saemes.fr - Parkings Saemes équipés de défibrillateurs",
-    .category = "open-data", .portal = "https://opendata.saemes.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.saemes.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47234,7 +47234,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0B7C193FB2", .name = "codefortulsa.opendatasoft.com - Crime Data",
     .name_ja = "codefortulsa.opendatasoft.com - Crime Data",
-    .category = "open-data", .portal = "https://codefortulsa.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://codefortulsa.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47352,7 +47352,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EE4991BE21", .name = "data.lakemac.com.au - Principal Bicycle Network",
     .name_ja = "data.lakemac.com.au - Principal Bicycle Network",
-    .category = "open-data", .portal = "https://data.lakemac.com.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.lakemac.com.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47454,7 +47454,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D64FAAEEA5", .name = "data.nimes-metropole.fr - Elections à Nîmes - Participation",
     .name_ja = "data.nimes-metropole.fr - Elections à Nîmes - Participation",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47471,7 +47471,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_67F22E42D8", .name = "data.ballarat.vic.gov.au - Schools",
     .name_ja = "data.ballarat.vic.gov.au - Schools",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47492,7 +47492,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4F26F57C77", .name = "opendata.westofengland-ca.gov.uk - LNRS Mapped measures: River "
       "buffers and floodplain",
     .name_ja = "opendata.westofengland-ca.gov.uk - LNRS Mapped measures: River buffers and floodplain",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47668,7 +47668,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_890C825D53", .name = "opendata.liege.be - Toilettes accessibles aux personnes à "
       "mobilité réduite",
     .name_ja = "opendata.liege.be - Toilettes accessibles aux personnes à mobilité réduite",
-    .category = "open-data", .portal = "https://opendata.liege.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.liege.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47687,7 +47687,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_3F31A6EC65", .name = "data.moissy-cramayel.fr - Délibérations 2020",
     .name_ja = "data.moissy-cramayel.fr - Délibérations 2020",
-    .category = "open-data", .portal = "https://data.moissy-cramayel.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.moissy-cramayel.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47707,7 +47707,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8D3ED3B122", .name = "data.ofgl.fr - Nomenclatures budgétaires 2012-2026",
     .name_ja = "data.ofgl.fr - Nomenclatures budgétaires 2012-2026",
-    .category = "open-data", .portal = "https://data.ofgl.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.ofgl.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47770,7 +47770,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_78FFE6831E", .name = "boulognebillancourt-seineouest.opendatasoft.com - Etablissements "
       "liés aux Handicaps",
     .name_ja = "boulognebillancourt-seineouest.opendatasoft.com - Etablissements liés aux Handicaps",
-    .category = "open-data", .portal = "https://boulognebillancourt-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://boulognebillancourt-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47791,7 +47791,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_90248A762B", .name = "data.townofcary.org - CASSI in Cary's Bond Park Disengagement",
     .name_ja = "data.townofcary.org - CASSI in Cary's Bond Park Disengagement",
-    .category = "open-data", .portal = "https://data.townofcary.org/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.townofcary.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47812,7 +47812,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4C80BA155A", .name = "opendata.cc-coeurdefrance.fr - Parcelles bios 2018-2024 dans la "
       "Communauté de Communes Cœur de France",
     .name_ja = "opendata.cc-coeurdefrance.fr - Parcelles bios 2018-2024 dans la Communauté de Communes Cœur de France",
-    .category = "open-data", .portal = "https://opendata.cc-coeurdefrance.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.cc-coeurdefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47829,7 +47829,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AF4698B89A", .name = "data.tco.re - Les déchèteries du Territoire de l'Ouest",
     .name_ja = "data.tco.re - Les déchèteries du Territoire de l'Ouest",
-    .category = "open-data", .portal = "https://data.tco.re/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.tco.re/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47932,7 +47932,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_DFE3774E43", .name = "sevres-seineouest.opendatasoft.com - Lignes de bus",
     .name_ja = "sevres-seineouest.opendatasoft.com - Lignes de bus",
-    .category = "open-data", .portal = "https://sevres-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://sevres-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47953,7 +47953,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_30850EE1E1", .name = "data.seinesaintdenis.fr - Indices de position sociale des "
       "collèges en Seine-Saint-Denis (2016-2021)",
     .name_ja = "data.seinesaintdenis.fr - Indices de position sociale des collèges en Seine-Saint-Denis (2016-2021)",
-    .category = "open-data", .portal = "https://data.seinesaintdenis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.seinesaintdenis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47998,7 +47998,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F980248AAA", .name = "data.villedavray.fr - Résultats des élections législatives 2022 "
       "- 2nd tour",
     .name_ja = "data.villedavray.fr - Résultats des élections législatives 2022 - 2nd tour",
-    .category = "open-data", .portal = "https://data.villedavray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.villedavray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48063,7 +48063,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_34710028FB", .name = "opendata.roumoiseine.fr - Lignes de bus Nomad car à Roumois "
       "Seine",
     .name_ja = "opendata.roumoiseine.fr - Lignes de bus Nomad car à Roumois Seine",
-    .category = "open-data", .portal = "https://opendata.roumoiseine.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.roumoiseine.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48107,7 +48107,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1EA4A74039", .name = "saint-louis-agglo.opendatasoft.com - SLA - Bibliothèques & "
       "médiathèques",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Bibliothèques & médiathèques",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48150,7 +48150,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0475FA0C39", .name = "opendata.clermont-ferrand.fr - Bilan des Émissions de Gaz à "
       "Effet de Serre (BEGES) - Ville de Clermont-Ferrand",
     .name_ja = "opendata.clermont-ferrand.fr - Bilan des Émissions de Gaz à Effet de Serre (BEGES) - Ville de Clermont-Ferrand",
-    .category = "open-data", .portal = "https://opendata.clermont-ferrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.clermont-ferrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48171,7 +48171,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_49049054B5", .name = "data.saint-maur.com - Subventions Associations Sportives 2021",
     .name_ja = "data.saint-maur.com - Subventions Associations Sportives 2021",
-    .category = "open-data", .portal = "https://data.saint-maur.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.saint-maur.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48192,7 +48192,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8B603D00A5", .name = "data.larochesuryon.fr - Points d'intérêt des itinéraires piétons "
       "de la Ville de La Roche-sur-Yon",
     .name_ja = "data.larochesuryon.fr - Points d'intérêt des itinéraires piétons de la Ville de La Roche-sur-Yon",
-    .category = "open-data", .portal = "https://data.larochesuryon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.larochesuryon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48256,7 +48256,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BA9E5FE5EC", .name = "data.val2c.fr - Liste des écoles de musique intercommunales - CC "
       "VAL2C",
     .name_ja = "data.val2c.fr - Liste des écoles de musique intercommunales - CC VAL2C",
-    .category = "open-data", .portal = "https://data.val2c.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.val2c.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48317,7 +48317,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B1F688F9C4", .name = "data.gr.ch - Producziun d'energia en il chantun Grischun",
     .name_ja = "data.gr.ch - Producziun d'energia en il chantun Grischun",
-    .category = "open-data", .portal = "https://data.gr.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.gr.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48419,7 +48419,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_20A36FB582", .name = "www.e-zybw.be - Brabant wallon - Voiries",
     .name_ja = "www.e-zybw.be - Brabant wallon - Voiries",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48440,7 +48440,7 @@ static const hp_source HP3B65_ODS[] = {
       "d'un assistant médical par territoire (département, région) - "
       "PAR ANNÉE",
     .name_ja = "data.ameli.fr - Accès aux soins : dispositif d'aide à l'emploi d'un assistant médical par territoire (département, région) - PAR ANNÉE",
-    .category = "open-data", .portal = "https://data.ameli.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_health", .portal = "https://data.ameli.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48462,7 +48462,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4933F2E58B", .name = "data.hawkesbury.nsw.gov.au - Fuel Report - Heavy Fleet and "
       "Passenger Fleet (Hawkesbury City Council)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Fuel Report - Heavy Fleet and Passenger Fleet (Hawkesbury City Council)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48501,7 +48501,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_7EC2CF1EEE", .name = "opendata.doubs.fr - Délibérations 2021",
     .name_ja = "opendata.doubs.fr - Délibérations 2021",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48561,7 +48561,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_8D8AE86580", .name = "www.opendata56.fr - Découpage électoral - Ville de Saint-Avé",
     .name_ja = "www.opendata56.fr - Découpage électoral - Ville de Saint-Avé",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48582,7 +48582,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5DC599E671", .name = "data.combs-la-ville.fr - Délibérations Conseils municipaux - "
       "2024",
     .name_ja = "data.combs-la-ville.fr - Délibérations Conseils municipaux - 2024",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48683,7 +48683,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_632AE5D15A", .name = "data.sports.gouv.fr - sections-excellence-sportive",
     .name_ja = "data.sports.gouv.fr - sections-excellence-sportive",
-    .category = "open-data", .portal = "https://data.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48743,7 +48743,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F043EE7B65", .name = "www.datamidsouth.org - Downtown Memphis Commission Boundaries",
     .name_ja = "www.datamidsouth.org - Downtown Memphis Commission Boundaries",
-    .category = "open-data", .portal = "https://www.datamidsouth.org/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://www.datamidsouth.org/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48785,7 +48785,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6AC0F568F6", .name = "gpge.opendatasoft.com - Zonage PLUi",
     .name_ja = "gpge.opendatasoft.com - Zonage PLUi",
-    .category = "open-data", .portal = "https://gpge.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://gpge.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48805,7 +48805,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F4B70218A2", .name = "babel.opendatasoft.com - [OSM-FR] Arbres",
     .name_ja = "babel.opendatasoft.com - [OSM-FR] Arbres",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48822,7 +48822,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_9F1C4F3D43", .name = "enseignement-agricole.opendatasoft.com - RefEA : Les sections "
       "sportives dans l'enseignement agricole",
     .name_ja = "enseignement-agricole.opendatasoft.com - RefEA : Les sections sportives dans l'enseignement agricole",
-    .category = "open-data", .portal = "https://enseignement-agricole.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://enseignement-agricole.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48928,7 +48928,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0B27F1B2D4", .name = "equipements.sports.gouv.fr - Annuaire de l'éducation",
     .name_ja = "equipements.sports.gouv.fr - Annuaire de l'éducation",
-    .category = "open-data", .portal = "https://equipements.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://equipements.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49007,7 +49007,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_664F95DA47", .name = "opendata.rcrc.gov.sa - Bus lines by direction in Riyadh (2024)",
     .name_ja = "opendata.rcrc.gov.sa - Bus lines by direction in Riyadh (2024)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49048,7 +49048,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C2E2BE9F79", .name = "tne25.opendatasoft.com - Effectifs par niveaux pour les écoles "
       "de la Région académique Bourgogne Franche-Comté",
     .name_ja = "tne25.opendatasoft.com - Effectifs par niveaux pour les écoles de la Région académique Bourgogne Franche-Comté",
-    .category = "open-data", .portal = "https://tne25.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://tne25.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49067,7 +49067,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8E15A1A8C9", .name = "donnees.hydroquebec.com - History of electricity consumption "
       "data in Québec by industry sector (AR, month)",
     .name_ja = "donnees.hydroquebec.com - History of electricity consumption data in Québec by industry sector (AR, month)",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49087,7 +49087,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0424D3CDE9", .name = "data.grandparisgrandest.fr - Zonage PLUi",
     .name_ja = "data.grandparisgrandest.fr - Zonage PLUi",
-    .category = "open-data", .portal = "https://data.grandparisgrandest.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.grandparisgrandest.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49170,7 +49170,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_44A707A187", .name = "data.idelis.fr - Tracés des lignes de bus au format Shape",
     .name_ja = "data.idelis.fr - Tracés des lignes de bus au format Shape",
-    .category = "open-data", .portal = "https://data.idelis.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.idelis.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49209,7 +49209,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3FE4DDE984", .name = "data.biarritz.fr - Localisation des parkings pour deux-roues "
       "motorisés - Ville de Biarritz",
     .name_ja = "data.biarritz.fr - Localisation des parkings pour deux-roues motorisés - Ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49231,7 +49231,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_144F063C5C", .name = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des "
       "établissements d'enseignement supérieur en FWB",
     .name_ja = "ares-digitalwallonia.opendatasoft.com - ARES - Référentiel des établissements d'enseignement supérieur en FWB",
-    .category = "open-data", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://ares-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49272,7 +49272,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_68E22CAC23", .name = "data.liverpool.nsw.gov.au - Business Directory",
     .name_ja = "data.liverpool.nsw.gov.au - Business Directory",
-    .category = "open-data", .portal = "https://data.liverpool.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.liverpool.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49333,7 +49333,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0B1C304BC6", .name = "goldcoast.opendatasoft.com - Gold Coast crime stats (number of "
       "crimes)",
     .name_ja = "goldcoast.opendatasoft.com - Gold Coast crime stats (number of crimes)",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49353,7 +49353,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1C77DDEE47", .name = "data.twisto.fr - Agence mobilités Twisto",
     .name_ja = "data.twisto.fr - Agence mobilités Twisto",
-    .category = "open-data", .portal = "https://data.twisto.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.twisto.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49571,7 +49571,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_544EF1DBB6", .name = "data.nimes-metropole.fr - Elections cantonales 2004 à Nîmes - "
       "Canton 05 - Tour 1",
     .name_ja = "data.nimes-metropole.fr - Elections cantonales 2004 à Nîmes - Canton 05 - Tour 1",
-    .category = "open-data", .portal = "https://data.nimes-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.nimes-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49593,7 +49593,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_036A509178", .name = "data.ballarat.vic.gov.au - Industry Sector Analysis",
     .name_ja = "data.ballarat.vic.gov.au - Industry Sector Analysis",
-    .category = "open-data", .portal = "https://data.ballarat.vic.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.ballarat.vic.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49614,7 +49614,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_19C25F79B3", .name = "opendata.westofengland-ca.gov.uk - LNRS Species by Biodiversity "
       "Priority",
     .name_ja = "opendata.westofengland-ca.gov.uk - LNRS Species by Biodiversity Priority",
-    .category = "open-data", .portal = "https://opendata.westofengland-ca.gov.uk/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://opendata.westofengland-ca.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49654,7 +49654,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C110F8DBC5", .name = "data.meudon.fr - Sectorisation scolaire - Adresse",
     .name_ja = "data.meudon.fr - Sectorisation scolaire - Adresse",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49674,7 +49674,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D177A6F73C", .name = "cachan.opendatasoft.com - Arrêtés voirie 2024 Juillet-Décembre",
     .name_ja = "cachan.opendatasoft.com - Arrêtés voirie 2024 Juillet-Décembre",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49715,7 +49715,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F03C2ED655", .name = "opendata.noisylegrand.fr - Stationnement Payant",
     .name_ja = "opendata.noisylegrand.fr - Stationnement Payant",
-    .category = "open-data", .portal = "https://opendata.noisylegrand.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.noisylegrand.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49873,7 +49873,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B431F64429", .name = "data.stmalo-agglomeration.fr - Emplacement des bureaux de vote "
       "(Saint-Malo)",
     .name_ja = "data.stmalo-agglomeration.fr - Emplacement des bureaux de vote (Saint-Malo)",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49977,7 +49977,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4F29AA8099", .name = "data.sarthe.fr - Les commerces affiliés chèques CAP en Sarthe",
     .name_ja = "data.sarthe.fr - Les commerces affiliés chèques CAP en Sarthe",
-    .category = "open-data", .portal = "https://data.sarthe.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://data.sarthe.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50018,7 +50018,7 @@ static const hp_source HP3B65_ODS[] = {
       "énergétiquement dans le cadre de l'OPAH (Opération Programmée "
       "d'Amélioration de l'Habitat), pa",
     .name_ja = "www.data.grandchambord.fr - Nombre de logements rénovés énergétiquement dans le cadre de l'OPAH (Opération Programmée d'Amélioration de l'Habitat), pa",
-    .category = "open-data", .portal = "https://www.data.grandchambord.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://www.data.grandchambord.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50100,7 +50100,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_EC348B5BE4", .name = "chaville-seineouest.opendatasoft.com - Equipements Sportifs",
     .name_ja = "chaville-seineouest.opendatasoft.com - Equipements Sportifs",
-    .category = "open-data", .portal = "https://chaville-seineouest.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://chaville-seineouest.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50184,7 +50184,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1E3BA040CD", .name = "opendata.roumoiseine.fr - INSEE – Créations d’entreprises au "
       "niveau communal par secteur d’activité (A10) et forme juridique",
     .name_ja = "opendata.roumoiseine.fr - INSEE – Créations d’entreprises au niveau communal par secteur d’activité (A10) et forme juridique",
-    .category = "open-data", .portal = "https://opendata.roumoiseine.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://opendata.roumoiseine.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50226,7 +50226,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3432A502F3", .name = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées "
       "par Saint-Louis Agglomération en 2022",
     .name_ja = "saint-louis-agglo.opendatasoft.com - SLA - Subventions allouées par Saint-Louis Agglomération en 2022",
-    .category = "open-data", .portal = "https://saint-louis-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saint-louis-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50346,7 +50346,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BB9FE9D177", .name = "queensland.opendatasoft.com - Queensland Police station "
       "locations",
     .name_ja = "queensland.opendatasoft.com - Queensland Police station locations",
-    .category = "open-data", .portal = "https://queensland.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://queensland.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50390,7 +50390,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_4E72F9FDB3", .name = "data.sbb.ch - Annual formation transport periods",
     .name_ja = "data.sbb.ch - Annual formation transport periods",
-    .category = "open-data", .portal = "https://data.sbb.ch/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.sbb.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50407,7 +50407,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0F03611DBB", .name = "data.normandie.education.gouv.fr - Fond de carte : Aires Collège",
     .name_ja = "data.normandie.education.gouv.fr - Fond de carte : Aires Collège",
-    .category = "open-data", .portal = "https://data.normandie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.normandie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50448,7 +50448,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CAE9BD5A9B", .name = "opendata.mons.be - L'Art habite la Ville : plus de 100 œuvres à "
       "découvrir à Mons !",
     .name_ja = "opendata.mons.be - L'Art habite la Ville : plus de 100 œuvres à découvrir à Mons !",
-    .category = "open-data", .portal = "https://opendata.mons.be/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://opendata.mons.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50508,7 +50508,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0FB5DAE690", .name = "data.eurelien.fr - Part des véhicules à faibles émissions dans "
       "le renouvellement d'un parc",
     .name_ja = "data.eurelien.fr - Part des véhicules à faibles émissions dans le renouvellement d'un parc",
-    .category = "open-data", .portal = "https://data.eurelien.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.eurelien.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50571,7 +50571,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_ABEFC199DF", .name = "data.hawkesbury.nsw.gov.au - Solar PV Installations by Size "
       "(Hawkesbury LGA)",
     .name_ja = "data.hawkesbury.nsw.gov.au - Solar PV Installations by Size (Hawkesbury LGA)",
-    .category = "open-data", .portal = "https://data.hawkesbury.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.hawkesbury.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50615,7 +50615,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_FFE5F75501", .name = "opendata.doubs.fr - Planches du cadastre napoléonien",
     .name_ja = "opendata.doubs.fr - Planches du cadastre napoléonien",
-    .category = "open-data", .portal = "https://opendata.doubs.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://opendata.doubs.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50695,7 +50695,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5B260B0955", .name = "data.combs-la-ville.fr - Délibérations Conseils municipaux - "
       "2021",
     .name_ja = "data.combs-la-ville.fr - Délibérations Conseils municipaux - 2021",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50717,7 +50717,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_10FBE5DF82", .name = "dataeko-opendatapaysbasque.opendatasoft.com - Entreprise ESS au "
       "Pays Basque",
     .name_ja = "dataeko-opendatapaysbasque.opendatasoft.com - Entreprise ESS au Pays Basque",
-    .category = "open-data", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://dataeko-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50759,7 +50759,7 @@ static const hp_source HP3B65_ODS[] = {
       "législatives 2022 - Résultats du premier tour - "
       "Evry-Courcouronnes",
     .name_ja = "evrycourcouronnes-grandparissud.opendatasoft.com - Elections législatives 2022 - Résultats du premier tour - Evry-Courcouronnes",
-    .category = "open-data", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://evrycourcouronnes-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50920,7 +50920,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_D7B1EF7D50", .name = "babel.opendatasoft.com - [OSM-FR] Arrêts de transport public "
       "(non maintenu)",
     .name_ja = "babel.opendatasoft.com - [OSM-FR] Arrêts de transport public (non maintenu)",
-    .category = "open-data", .portal = "https://babel.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://babel.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50957,7 +50957,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_0BED4EF610", .name = "data.maitland.nsw.gov.au - Maitland Council Waste Tracking",
     .name_ja = "data.maitland.nsw.gov.au - Maitland Council Waste Tracking",
-    .category = "open-data", .portal = "https://data.maitland.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_environment", .portal = "https://data.maitland.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51039,7 +51039,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_AC680B347E", .name = "equipements.sports.gouv.fr - Sites Héritages JOP 2024",
     .name_ja = "equipements.sports.gouv.fr - Sites Héritages JOP 2024",
-    .category = "open-data", .portal = "https://equipements.sports.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://equipements.sports.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51119,7 +51119,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A5B91B7885", .name = "opendata.rcrc.gov.sa - Metro lines in Riyadh (2025)",
     .name_ja = "opendata.rcrc.gov.sa - Metro lines in Riyadh (2025)",
-    .category = "open-data", .portal = "https://opendata.rcrc.gov.sa/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://opendata.rcrc.gov.sa/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51201,7 +51201,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7A1E01244E", .name = "donnees.hydroquebec.com - Electricity consumption of customers "
       "taking part in a local demand response program",
     .name_ja = "donnees.hydroquebec.com - Electricity consumption of customers taking part in a local demand response program",
-    .category = "open-data", .portal = "https://donnees.hydroquebec.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://donnees.hydroquebec.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51339,7 +51339,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CE07285259", .name = "data.wpcouncils.nsw.gov.au - The Parks EV Charging Stations",
     .name_ja = "data.wpcouncils.nsw.gov.au - The Parks EV Charging Stations",
-    .category = "open-data", .portal = "https://data.wpcouncils.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://data.wpcouncils.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51360,7 +51360,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F01CAC2C92", .name = "data.biarritz.fr - Niveau d'accessibilité des trottoirs pour les "
       "personnes à mobilité réduite – Centre-ville de Biarritz",
     .name_ja = "data.biarritz.fr - Niveau d'accessibilité des trottoirs pour les personnes à mobilité réduite – Centre-ville de Biarritz",
-    .category = "open-data", .portal = "https://data.biarritz.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.biarritz.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51424,7 +51424,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DBB689049A", .name = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & "
       "Emploi - Nombre d'entreprises liée au tourisme - Évolution",
     .name_ja = "begi-tourisme-opendatapaysbasque.opendatasoft.com - Économie & Emploi - Nombre d'entreprises liée au tourisme - Évolution",
-    .category = "open-data", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://begi-tourisme-opendatapaysbasque.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51445,7 +51445,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2B9AE46F14", .name = "data.camden.nsw.gov.au - Camden LGA Boundary",
     .name_ja = "data.camden.nsw.gov.au - Camden LGA Boundary",
-    .category = "open-data", .portal = "https://data.camden.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://data.camden.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51465,7 +51465,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_6C0BD1CD5A", .name = "goldcoast.opendatasoft.com - Goald Coast crime stats (rate)",
     .name_ja = "goldcoast.opendatasoft.com - Goald Coast crime stats (rate)",
-    .category = "open-data", .portal = "https://goldcoast.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_safety", .portal = "https://goldcoast.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51485,7 +51485,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_D4A3D05249", .name = "data.twisto.fr - Accessibilité aux stations de bus et tramway",
     .name_ja = "data.twisto.fr - Accessibilité aux stations de bus et tramway",
-    .category = "open-data", .portal = "https://data.twisto.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.twisto.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51587,7 +51587,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_154C4B588D", .name = "nienetworks.opendatasoft.com - NIE Networks - Assets - Sites - "
       "Grid Supply Points",
     .name_ja = "nienetworks.opendatasoft.com - NIE Networks - Assets - Sites - Grid Supply Points",
-    .category = "open-data", .portal = "https://nienetworks.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://nienetworks.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51628,7 +51628,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2065D65BAC", .name = "ssentransmission.opendatasoft.com - SSEN Transmission Pole Grid",
     .name_ja = "ssentransmission.opendatasoft.com - SSEN Transmission Pole Grid",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51648,7 +51648,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2086170601", .name = "ssentransmission.opendatasoft.com - ETYS 24 (2024/25) – SSEN "
       "Transmission – Reactive Compensation Equipment",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 24 (2024/25) – SSEN Transmission – Reactive Compensation Equipment",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51691,7 +51691,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2A269C702A", .name = "nienetworks.opendatasoft.com - NIE Networks - Assets - Sites - "
       "Grid Bulk and Primary Sites",
     .name_ja = "nienetworks.opendatasoft.com - NIE Networks - Assets - Sites - Grid Bulk and Primary Sites",
-    .category = "open-data", .portal = "https://nienetworks.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_geo", .portal = "https://nienetworks.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51735,7 +51735,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_32A9BF7751", .name = "northernpowergrid.opendatasoft.com - Northern Gas Networks "
       "Distribution Mains",
     .name_ja = "northernpowergrid.opendatasoft.com - Northern Gas Networks Distribution Mains",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51983,7 +51983,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_7DD77C99D8", .name = "ssentransmission.opendatasoft.com - ETYS 23 (2024/25 to 2031/32) "
       "– SSEN Transmission – Reactive Compensation Equipment Changes",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 23 (2024/25 to 2031/32) – SSEN Transmission – Reactive Compensation Equipment Changes",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52278,7 +52278,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_B5EC104A45", .name = "ssentransmission.opendatasoft.com - ETYS 22 (2023/24 to 2031/32) "
       "– SSEN Transmission – Reactive Compensation Equipment Changes",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 22 (2023/24 to 2031/32) – SSEN Transmission – Reactive Compensation Equipment Changes",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52301,7 +52301,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_BA8BF4CD52", .name = "nienetworks.opendatasoft.com - NIE Networks - Assets - Power "
       "Flow Controllers",
     .name_ja = "nienetworks.opendatasoft.com - NIE Networks - Assets - Power Flow Controllers",
-    .category = "open-data", .portal = "https://nienetworks.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://nienetworks.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
