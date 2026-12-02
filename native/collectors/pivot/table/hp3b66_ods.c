@@ -24,7 +24,7 @@
 static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_554B71BC94", .name = "opendata.cangt.fr - Registre des cantines - CANGT",
     .name_ja = "opendata.cangt.fr - Registre des cantines - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_health", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42,7 +42,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_E6DA678C2E", .name = "opendata.cangt.fr - Annuaire des déchèteries du territoire de la "
       "CANGT",
     .name_ja = "opendata.cangt.fr - Annuaire des déchèteries du territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_environment", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -78,7 +78,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_A11BEBDD87", .name = "opendata.cangt.fr - Arrêts du réseau de transport urbain TUNGT",
     .name_ja = "opendata.cangt.fr - Arrêts du réseau de transport urbain TUNGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_transport", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -115,7 +115,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_F1B5908205", .name = "opendata.cangt.fr - Lignes et arrêts du réseau de transport "
       "urbain TUNGT",
     .name_ja = "opendata.cangt.fr - Lignes et arrêts du réseau de transport urbain TUNGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_transport", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -133,7 +133,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_9974169894", .name = "opendata.cangt.fr - Lignes du réseau de transport urbain TUNGT",
     .name_ja = "opendata.cangt.fr - Lignes du réseau de transport urbain TUNGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_transport", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -184,7 +184,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_800FDFD5E3", .name = "opendata.cangt.fr - Annuaire Santé : Liste et localisation des "
       "professionnels de santé sur le territoire de la CANGT",
     .name_ja = "opendata.cangt.fr - Annuaire Santé : Liste et localisation des professionnels de santé sur le territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_health", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -305,7 +305,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_58221AF566", .name = "opendata.cangt.fr - Subventions versées - CANGT",
     .name_ja = "opendata.cangt.fr - Subventions versées - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_budget", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -341,7 +341,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_E3BCCA0229", .name = "opendata.cangt.fr - Délibérations Communautaires - CANGT",
     .name_ja = "opendata.cangt.fr - Délibérations Communautaires - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_government", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -359,7 +359,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_B1B2EBEEE8", .name = "opendata.cangt.fr - Indice quotidien de qualité de l’air pour "
       "l'année en cours à J+1 pour la Guadeloupe",
     .name_ja = "opendata.cangt.fr - Indice quotidien de qualité de l’air pour l'année en cours à J+1 pour la Guadeloupe",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_environment", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -468,7 +468,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_C4B37C7ED1", .name = "opendata.cangt.fr - Recensement des équipements sportifs sur le "
       "territoire de la CANGT",
     .name_ja = "opendata.cangt.fr - Recensement des équipements sportifs sur le territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_culture", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -507,7 +507,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_3734A30DBE", .name = "opendata.cangt.fr - Points d'intérêt touristiques du territoire "
       "de la CANGT",
     .name_ja = "opendata.cangt.fr - Points d'intérêt touristiques du territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_culture", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
