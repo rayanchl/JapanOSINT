@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
-  buildCatalog, groupByCategory, classifyLayerData, truncationNotice, CATEGORY_ORDER,
+  buildCatalog, groupByCategory, classifyLayerData, truncationNotice,
 } from '../layerCatalog.js';
 import { LAYER_DEFINITIONS } from '../layerDefinitions.js';
 
@@ -99,9 +99,46 @@ describe('groupByCategory', () => {
     expect(cats).toContain('xenobiology');
     expect(cats).toContain('uncategorised');
     expect(groups.find(([cat]) => cat === 'xenobiology')[1]).toEqual(['b', 'c']);
-    // known categories first, in CATEGORY_ORDER, unknown appended after
     expect(cats.indexOf('crime')).toBeLessThan(cats.indexOf('xenobiology'));
-    expect(CATEGORY_ORDER).toContain('crime');
+  });
+
+  it('orders categories by first appearance in the server response, not by a client list', () => {
+    // Deliberately not alphabetical and not the old hardcoded order
+    // (crime, safety, seismic, …): the server's order is the only order.
+    const server = [
+      { id: 'z1', name: 'Z1', category: 'weather', modality: 'point' },
+      { id: 'c1', name: 'C1', category: 'Crime', modality: 'point' },
+      { id: 'z2', name: 'Z2', category: 'Weather', modality: 'point' },
+      { id: 'n1', name: 'N1', category: 'never-heard-of', modality: null },
+      { id: 's1', name: 'S1', category: 'seismic', modality: 'point' },
+    ];
+    const groups = groupByCategory(buildCatalog(server, {}));
+    expect(groups.map(([cat]) => cat)).toEqual(['weather', 'crime', 'never-heard-of', 'seismic']);
+    expect(groups[0][1]).toEqual(['z1', 'z2']);   // case-insensitive: one group
+  });
+
+  it('a client definition does not move its server category; client-only categories come last', () => {
+    const server = [
+      { id: 'b', name: 'B', category: 'beta', modality: 'point' },
+      { id: 'a', name: 'A', category: 'alpha', modality: 'point' },
+    ];
+    // The client table lists `a` first and has a layer the server never sent.
+    const defs = {
+      localOnly: { name: 'Local', category: 'client-thing' },
+      clientA: { name: 'A', endpoint: '/api/data/a', category: 'ignored' },
+      hiddenB: { name: 'B', endpoint: '/api/data/b', hidden: true },
+      other: { name: 'Other', category: 'alpha' },
+    };
+    const groups = groupByCategory(buildCatalog(server, defs));
+    // beta has only a hidden entry, so it is not listed; alpha keeps the
+    // server's position ahead of the client-only category.
+    expect(groups.map(([cat]) => cat)).toEqual(['alpha', 'client-thing']);
+    expect(groups[0][1]).toEqual(['clientA', 'other']);
+  });
+
+  it('with no server answer the order is the catalogue\'s own first-seen order', () => {
+    const groups = groupByCategory(buildCatalog(null, { x: { category: 'zeta' }, y: { category: 'alpha' }, z: { category: 'Zeta' } }));
+    expect(groups).toEqual([['zeta', ['x', 'z']], ['alpha', ['y']]]);
   });
 
   it('every server category in the real capture is grouped', () => {

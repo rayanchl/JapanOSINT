@@ -43,15 +43,10 @@ struct SavedTab: View {
         }
     }
 
-    /// NOTE: this view does NOT own a `NavigationStack`, exactly like
-    /// `CameraDiscoveryView`. Saved is no longer a phone tab — it is pushed
-    /// from Console (`ConsoleHub`'s `navigationDestination`) and is a sidebar
-    /// detail on iPad, so both of those already supply a stack. Adding another
-    /// one here nests a NavigationStack inside a `navigationDestination`, which
-    /// SwiftUI does not support: the title/search chrome binds to the inner
-    /// stack while the outer stack still owns the path, and the two fight over
-    /// the same update. Callers that have no stack of their own (the iPad
-    /// sidebar detail) wrap it — see `RootView.detailView`.
+    /// NOTE: this view does NOT own a `NavigationStack`. It is the "Saved"
+    /// segment of the Cases tab, and `CasesHub` supplies the stack. Adding
+    /// another one here would nest two stacks: the title/search chrome binds
+    /// to the inner one while the outer one still owns the path.
     var body: some View {
         Group {
             switch mode {

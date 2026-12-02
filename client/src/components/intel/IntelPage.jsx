@@ -1,134 +1,38 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useRecordSearch } from '../../api/searchHistory.js';
-import { LuPlay, LuRefreshCw } from 'react-icons/lu';
+import { LuBellPlus, LuChartPie } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
-import { usePagedList } from '../../hooks/usePagedList.js';
-import RunControl, { runSource, isEntityPivot, useCanRun } from '../sources/RunControl.jsx';
-import { searchPath } from '../../utils/sourceFormat.js';
+import { useAuthOptional } from '../../auth/AuthContext.jsx';
+import { canWriteWorkspace } from '../../auth/roles.js';
+import { saveAsAlertPath } from '../../utils/saveAsAlert.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
-import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, SectionLabel, cx, toast } from '../ui/kit.jsx';
+import { Page, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, SectionLabel } from '../ui/kit.jsx';
 import IntelItemRow from './IntelItemRow.jsx';
-import { relativeTime } from '../../utils/time.js';
 
-/** Intel tab — Sources · Search · Recent (iOS `IntelTab` + `CrossSourceSearchView`). */
+/**
+ * Intel tab — Search · Recent (iOS `IntelTab` + `CrossSourceSearchView`):
+ * the stored items across every source. The source catalogue is not browsed
+ * here — that is Console › Sources, which this page links to; a source's own
+ * item list (`/intel/sources/:id`) is reached from there.
+ */
 export default function IntelPage() {
   const [params, setParams] = useSearchParams();
-  const view = params.get('view') || 'sources';
+  // Anything but `recent` is the search — including `view=sources`, the
+  // catalogue tab this page used to open on, still found in old links.
+  const view = params.get('view') === 'recent' ? 'recent' : 'search';
   const setView = (v) => { const p = new URLSearchParams(params); p.set('view', v); setParams(p, { replace: true }); };
   return (
-    <Page title="Intel" subtitle="Everything the collectors stored, per source and across all of them." wide
-      actions={<Segmented value={view} onChange={setView} size="md" options={[{ value: 'sources', label: 'Sources' }, { value: 'search', label: 'Search' }, { value: 'recent', label: 'Recent' }]} />}>
-      {view === 'sources' && <SourcesView />}
+    <Page title="Intel" subtitle="Everything the collectors stored, searched across all sources." wide
+      actions={(
+        <>
+          <Link to="/console/sources" className="inline-flex items-center gap-1 text-xs text-accent hover:underline whitespace-nowrap"><LuChartPie size={13} /> Browse sources</Link>
+          <Segmented value={view} onChange={setView} size="md" options={[{ value: 'search', label: 'Search' }, { value: 'recent', label: 'Recent' }]} />
+        </>
+      )}>
       {view === 'search' && <SearchView />}
       {view === 'recent' && <RecentView />}
     </Page>
-  );
-}
-
-/* ---------------------------------------------------------------- sources */
-
-function SourcesView() {
-  const [q, setQ] = useState('');
-  const [qApplied, setQApplied] = useState('');
-  const [cat, setCat] = useState('');
-  const [withItems, setWithItems] = useState(true);
-  const [sort, setSort] = useState('items');
-
-  // The server searches, sorts and pages the registry (GET /api/sources/search);
-  // this screen used to download every source with its aggregates and sort
-  // them in the browser.
-  const path = useMemo(() => searchPath({
-    q: qApplied, category: cat, has_items: withItems,
-    sort, desc: sort !== 'name',
-  }), [qApplied, cat, withItems, sort]);
-  const list = usePagedList(path, { pageSize: 50 });
-  const rows = list.rows;
-  const cats = list.meta?.facets?.categories;
-  const canRun = useCanRun();
-
-  return (
-    <div className="space-y-3">
-      <form onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }} className="flex flex-wrap items-center gap-2">
-        <Input className="flex-1 min-w-[180px]" aria-label="Search sources" placeholder="search sources (id, name, 日本語, category) — Enter to search" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Button type="submit">Search</Button>
-        <Select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category">
-          <option value="">all categories{cats?.total > cats?.shown ? ` (top ${cats.shown} of ${cats.total})` : ''}</option>
-          {cat && !(cats?.values || []).some((v) => v.key === cat) && <option value={cat}>{cat}</option>}
-          {(cats?.values || []).map((v) => <option key={v.key} value={v.key}>{v.key} ({v.count})</option>)}
-        </Select>
-        <Segmented value={sort} onChange={setSort} options={[{ value: 'items', label: 'most items' }, { value: 'fetched', label: 'last fetched' }, { value: 'name', label: 'name' }]} />
-        <Toggle on={withItems} onChange={setWithItems} label="with items only" />
-        <Button size="sm" onClick={() => list.reload()} title="Reload" aria-label="Reload sources"><LuRefreshCw size={12} /></Button>
-      </form>
-      {list.loading && rows.length === 0 && <LoadingState label="Searching sources…" />}
-      {list.error && <ErrorNotice error={list.error} title="Could not list intel sources" onRetry={list.reload} />}
-      {!list.error && list.loaded && (
-        <div className="flex items-center justify-between">
-          <BoundNote shown={rows.length} total={list.total} more={list.hasMore} noun="sources" />
-          <span className="font-mono text-[11px] text-osint-muted">registry {list.meta?.registry_total ?? '—'}</span>
-        </div>
-      )}
-      {!list.loading && !list.error && list.loaded && rows.length === 0 && (
-        <EmptyState title="No source matches these filters.">{withItems ? 'Sources with zero stored items are hidden — toggle "with items only".' : ''}</EmptyState>
-      )}
-      <ul className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-        {rows.map((s) => (
-          <li key={s.id}>
-            <Card padded={false}>
-              <div className="flex items-stretch">
-                <Link to={`/intel/sources/${encodeURIComponent(s.id)}`} className="flex-1 min-w-0 p-3 hover:bg-white/5 rounded-l-[10px]">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-sm text-osint-text truncate">{s.name || s.id}</span>
-                    {s.name_ja && s.name_ja !== s.name && <span className="text-xs text-osint-muted truncate">{s.name_ja}</span>}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] font-mono text-osint-muted">
-                    <span className="truncate max-w-[200px]">{s.id}</span>
-                    {s.category && <Pill>{s.category}</Pill>}
-                    {s.category === 'breach' && <Pill tone="danger">operator-gated</Pill>}
-                    {isEntityPivot(s) && <Pill tone="cyan" mono={false}>entity pivot</Pill>}
-                  </div>
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[11px] font-mono">
-                    <span className="text-accent">{(s.item_count || 0).toLocaleString()} items</span>
-                    {s.geocoded > 0 && <span className="text-osint-muted">{s.geocoded.toLocaleString()} geocoded</span>}
-                    <span className="text-osint-muted" title={s.last_fetched || 'never fetched'}>fetched {relativeTime(s.last_fetched)}</span>
-                  </div>
-                  {s.description && <div className="text-[11px] text-osint-muted mt-1 line-clamp-2">{s.description}</div>}
-                </Link>
-                {!isEntityPivot(s) && s.category !== 'breach' && (canRun
-                  ? <RowRunButton source={s} onDone={() => list.reload({ silent: true })} />
-                  : null)}
-              </div>
-              {isEntityPivot(s) && s.category !== 'breach' && (
-                <div className="border-t border-osint-border px-3 py-2">
-                  <RunControl source={s} compact onDone={() => list.reload({ silent: true })} />
-                </div>
-              )}
-            </Card>
-          </li>
-        ))}
-      </ul>
-      {rows.length > 0 && <PagedFooter shown={rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="sources" />}
-    </div>
-  );
-}
-
-/* The icon-only Run button of a scheduled-feed card (a pivot gets the entity
- * form instead, see RunControl). */
-function RowRunButton({ source, onDone }) {
-  const [busy, setBusy] = useState(false);
-  const go = async () => {
-    setBusy(true);
-    const r = await runSource(source.id, { kind: source.kind, is_entity_pivot: source.is_entity_pivot });
-    setBusy(false);
-    toast(`${source.id}: ${r.message}`, { tone: r.tone, ttl: 5000 });
-    if (r.ok) onDone?.();
-  };
-  return (
-    <button type="button" onClick={go} disabled={busy} title="Run this collector now" aria-label={`Run ${source.id} now`}
-      className="px-3 border-l border-osint-border text-osint-muted hover:text-accent disabled:opacity-40 rounded-r-[10px]">
-      <LuPlay size={14} className={cx(busy && 'animate-pulse')} />
-    </button>
   );
 }
 
@@ -136,6 +40,9 @@ function RowRunButton({ source, onDone }) {
 
 function SearchView() {
   const [params, setParams] = useSearchParams();
+  // Creating a rule needs analyst or above (alertsapi.c); a viewer is not
+  // offered a button whose editor the server would refuse.
+  const canAlert = canWriteWorkspace(useAuthOptional()?.role);
   const mode = params.get('mode') || 'fts';
   const q = params.get('q') || '';
   const [draft, setDraft] = useState(q);
@@ -195,6 +102,13 @@ function SearchView() {
           * back to the full-text filter without one (meta.q_mode "fts"). */}
         <Input className="flex-1 min-w-[200px]" aria-label="Search query" placeholder={mode === 'semantic' ? 'describe what you are looking for…' : mode === 'near' ? 'optional: rank the radius by meaning (kanji or romaji)…' : 'search every stored item (kanji or romaji)…'} value={draft} onChange={(e) => setDraft(e.target.value)} />
         <Button type="submit" variant="primary">Search</Button>
+        {/* The committed query as a new alert rule: full-text → an FTS rule,
+          * semantic → a "describe it in words" rule. Nearby has no rule form. */}
+        {canAlert && mode !== 'near' && q && (
+          <Link to={saveAsAlertPath(mode === 'semantic' ? { mode: 'llm', nl_query: q } : { mode: 'fts', q })} title="Open the alert editor pre-filled with this query">
+            <Button><LuBellPlus size={13} /> Save as alert</Button>
+          </Link>
+        )}
       </form>
       {mode === 'fts' && q && <FtsResults q={q} sort={sort} view={view} />}
       {mode === 'semantic' && q && <SemanticResults q={q} semMode={semMode} filters={{ source: semSource, record_type: semType, since: semSince, bbox: semBbox }} />}

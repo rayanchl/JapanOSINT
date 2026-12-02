@@ -7,16 +7,37 @@ import Combine
 @MainActor
 final class LayerRegistry: ObservableObject {
     @Published private(set) var layers: [LayerDef] = []
+    /// Category labels in the order `/api/layers` first mentions each one —
+    /// the server's own taxonomy order (`core/layers.def`). `layers` is
+    /// re-sorted alphabetically for lookup and caching, which loses that
+    /// order, so it is captured from the decoded array before the sort.
+    @Published private(set) var categoryOrder: [String] = []
     @Published private(set) var isLoading = false
     @Published private(set) var lastError: String?
 
     private let cacheKey = "layerRegistryCache.v1"
+    private let categoryOrderKey = "layerRegistryCategoryOrder.v1"
 
     init() {
         if let data = UserDefaults.standard.data(forKey: cacheKey),
            let cached = try? JSONDecoder().decode([LayerDef].self, from: data) {
             layers = cached
+            // A cache written before the order was stored has none: fall back
+            // to the order the cached layers are in until the first reload.
+            categoryOrder = UserDefaults.standard.stringArray(forKey: categoryOrderKey)
+                ?? Self.firstAppearance(of: cached)
         }
+    }
+
+    /// Each category label once, in the order it first appears.
+    private static func firstAppearance(of layers: [LayerDef]) -> [String] {
+        var seen = Set<String>()
+        var order: [String] = []
+        for l in layers where !seen.contains(l.categoryLabel) {
+            seen.insert(l.categoryLabel)
+            order.append(l.categoryLabel)
+        }
+        return order
     }
 
     func bootstrap(baseURL: String) async {
@@ -29,11 +50,15 @@ final class LayerRegistry: ObservableObject {
         lastError = nil
         defer { isLoading = false }
         do {
-            let fresh = try await api.layers().sorted { lhs, rhs in
+            let received = try await api.layers()
+            let order = Self.firstAppearance(of: received)
+            let fresh = received.sorted { lhs, rhs in
                 if lhs.categoryLabel == rhs.categoryLabel { return lhs.name < rhs.name }
                 return lhs.categoryLabel < rhs.categoryLabel
             }
             layers = fresh
+            categoryOrder = order
+            UserDefaults.standard.set(order, forKey: categoryOrderKey)
             if let data = try? JSONEncoder().encode(fresh) {
                 UserDefaults.standard.set(data, forKey: cacheKey)
             }

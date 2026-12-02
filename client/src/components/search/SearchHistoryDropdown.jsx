@@ -82,7 +82,7 @@ export default function SearchHistoryDropdown({ open, onRun, limit = 20, onClose
           <div className="text-osint-muted">Every member of this workspace sees every member&apos;s searches here, each with who ran it. Clearing removes only your own entries, and is not logged.</div>
         </div>
         <div className="ml-auto flex items-center gap-1">
-          <Link to="/console/saved-searches" className="text-[11px] text-osint-muted hover:text-accent whitespace-nowrap" onClick={onClose}>Manage</Link>
+          <Link to="/cases?tab=searches" className="text-[11px] text-osint-muted hover:text-accent whitespace-nowrap" onClick={onClose}>Manage</Link>
           <Button size="sm" variant="ghost" disabled={!rows.length || clearing} onClick={() => setConfirmClear(true)} title="Clear history"><LuTrash2 size={12} /></Button>
         </div>
       </div>

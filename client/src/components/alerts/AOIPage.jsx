@@ -93,7 +93,7 @@ export default function AOIPage() {
                 </div>
                 <div className="flex items-center gap-1 flex-wrap">
                   <Button size="sm" onClick={() => navigate(`/?aoi=${encodeURIComponent(a.id)}`)} title="Show on map"><LuMapPin size={12} /> Map</Button>
-                  {canWrite && <Link to={`/console/alerts?aoi=${encodeURIComponent(a.id)}`}><Button size="sm" title="Alert on this area"><LuBellRing size={12} /> Alert</Button></Link>}
+                  {canWrite && <Link to={`/console/alerts?tab=rules&aoi=${encodeURIComponent(a.id)}`}><Button size="sm" title="Alert on this area"><LuBellRing size={12} /> Alert</Button></Link>}
                   {canWrite && <Button size="sm" onClick={() => setRenaming(a)} title="Rename"><LuPencil size={12} /></Button>}
                   <CopyButton text={a.id} label="Copy id" />
                   {canWrite && <Button size="sm" variant="ghost" busy={busy === a.id} onClick={() => setConfirmDel(a)} title="Delete"><LuTrash2 size={12} /></Button>}

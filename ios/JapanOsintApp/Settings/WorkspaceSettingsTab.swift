@@ -14,7 +14,7 @@ struct WorkspaceSettingsTab: View {
 
     private var role: String? { auth.me?.tenant?.role }
     private var isOwner: Bool { role == "owner" }
-    /// Owner and admins manage members, permissions, and workspace queries.
+    /// Owner and admins manage members and permissions.
     private var canManage: Bool { role == "owner" || role == "admin" }
 
     var body: some View {
@@ -26,15 +26,10 @@ struct WorkspaceSettingsTab: View {
                     } label: {
                         Label("Members & permissions", systemImage: "person.2.fill")
                     }
-                    NavigationLink {
-                        WorkspaceQueryView()
-                    } label: {
-                        Label("Queries", systemImage: "magnifyingglass.circle.fill")
-                    }
                 } header: {
                     Text("Workspace")
                 } footer: {
-                    Text("Invite users by email and manage their roles, or build FTS / LLM-pipeline queries and save them as alerts.")
+                    Text("Invite users by email and manage their roles.")
                         .font(.caption2)
                 }
             }

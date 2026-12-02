@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The fourth tab. Hosts every admin / operations surface that used to be a
+/// The Console tab. Hosts every admin / operations surface that used to be a
 /// separate top-level tab. iOS's TabView truncates at 5 tabs into a generic
 /// "More" list — collapsing here keeps each destination styled and reachable.
 ///
@@ -18,7 +18,7 @@ struct ConsoleHub: View {
     @EnvironmentObject var inbox: AlertInboxModel
 
     /// The Workspace destination hosts owner/admin surfaces (members,
-    /// permissions, queries), so hide the row entirely for everyone else
+    /// permissions), so hide the row entirely for everyone else
     /// rather than show an empty screen.
     private var canManageWorkspace: Bool {
         let role = auth.me?.tenant?.role
@@ -43,12 +43,12 @@ struct ConsoleHub: View {
                     row(.cameras, icon: "video.fill",
                         title: "Camera discovery",
                         subtitle: "Probe public webcams")
-                    row(.inbox, icon: "tray.full.fill",
-                        title: "Inbox",
-                        subtitle: "Everything the workspace’s rules matched")
+                    // Inbox, Rules and Timeline are segments of this one
+                    // screen (`AlertsHub`); the row carries the unread count.
                     row(.alerts, icon: "bell.badge.fill",
                         title: "Alerts",
-                        subtitle: "Rules, channels, history")
+                        subtitle: "Inbox, rules, timeline")
+                        .badge(inbox.unreadCount)
                     row(.aoi, icon: "map.circle.fill",
                         title: "Areas of interest",
                         subtitle: "Saved geofences for alert rules")
@@ -58,21 +58,8 @@ struct ConsoleHub: View {
                     row(.breachMonitors, icon: "shield.lefthalf.filled",
                         title: "Breach monitors",
                         subtitle: "Watch an address or domain")
-                    row(.savedSearches, icon: "bookmark.fill",
-                        title: "Saved searches",
-                        subtitle: "Re-run and turn into alerts")
                 } header: {
                     sectionLabel("Discovery")
-                }
-
-                // Saved gave up its phone tab slot to Cases; it is still a
-                // first-class sidebar row on iPad, and reachable here.
-                Section {
-                    row(.saved, icon: "star.fill",
-                        title: "Saved",
-                        subtitle: "Bookmarked map features")
-                } header: {
-                    sectionLabel("Workspace")
                 }
 
                 Section {
@@ -82,7 +69,7 @@ struct ConsoleHub: View {
                     if canManageWorkspace {
                         row(.workspace, icon: "person.2.badge.key.fill",
                             title: "Workspace",
-                            subtitle: "Members, permissions, queries")
+                            subtitle: "Members, permissions")
                     }
                     row(.settings, icon: "gearshape.fill",
                         title: "Settings",
@@ -121,16 +108,13 @@ struct ConsoleHub: View {
         case .cameras:    CameraDiscoveryTab()
         case .followLog:  FollowLogTab()
         case .apiKeys:    ApiKeysTab()
-        case .alerts:     AlertsTab()
+        case .alerts:     AlertsHub(inbox: inbox)
         case .settings:   SettingsTab()
         case .workspace:  WorkspaceSettingsTab()
         case .admin:      AdminPanel()
-        case .saved:      SavedTab()
-        case .inbox:      AlertInboxView(model: inbox)
         case .aoi:        AOIListView()
         case .watchlists: WatchlistsView()
         case .breachMonitors: BreachMonitorsView()
-        case .savedSearches:  SavedSearchesView()
         }
     }
 

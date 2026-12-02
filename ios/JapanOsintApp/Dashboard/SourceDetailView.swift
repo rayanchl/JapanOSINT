@@ -20,8 +20,15 @@ struct SourceDetailView: View {
 
     @EnvironmentObject var nav: MapNavigation
     @EnvironmentObject var apiClient: APIClient
+    @EnvironmentObject var auth: AuthSession
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+
+    /// Schedule-mode edit (operators only). `pendingMode` is the optimistic
+    /// value shown while the PUT is in flight.
+    @State private var savingMode = false
+    @State private var pendingMode: String?
+    @State private var modeError: String?
 
     @State private var detail: SourceDetailEnvelope?
     @State private var statusRow: StatusRow?
@@ -404,6 +411,12 @@ struct SourceDetailView: View {
             kv("Runs", s?.runInterval.map { SourceFormat.interval($0) } ?? "—")
             kv("Next due", nextDueText)
             kv("Mode", s?.schedule_mode ?? "—")
+            // The one place an operator switches a source between map cron
+            // and search only (this replaced Admin › Source scheduling, a
+            // separate searchable list that edited nothing else).
+            if auth.isPlatformAdmin, s != nil {
+                scheduleModePicker(current: s?.schedule_mode ?? "map_cron")
+            }
             kv("Failures in a row", s?.consecutiveFailures.map(String.init) ?? "—")
             kv("Empty runs in a row", s?.consecutiveEmpties.map(String.init) ?? "—")
             if s?.backedOff == true {
@@ -592,6 +605,46 @@ struct SourceDetailView: View {
                 kv("Pacing", "\(Int(gap)) ms between requests to \(p.host ?? "the host")")
             }
         }
+    }
+
+    /// Map cron — the scheduler runs the source periodically so its map layer
+    /// is pre-populated. Search only — it is not cron'd and is grabbed live
+    /// when a search needs it. A source that was never set is map cron (the
+    /// server's default). Writes `PUT /api/sources/:id/schedule`.
+    private func scheduleModePicker(current: String) -> some View {
+        let binding = Binding<String>(
+            get: { pendingMode ?? current },
+            set: { newMode in Task { await setScheduleMode(newMode, previous: current) } }
+        )
+        return VStack(alignment: .leading, spacing: 6) {
+            Picker("", selection: binding) {
+                Text("Map cron").tag("map_cron")
+                Text("Search only").tag("search_only")
+            }
+            .pickerStyle(.segmented)
+            .disabled(savingMode)
+            if let modeError {
+                Text(modeError).font(.caption2).foregroundStyle(theme.danger)
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(theme.surfaceElevated)
+    }
+
+    private func setScheduleMode(_ newMode: String, previous: String) async {
+        guard previous != newMode, !savingMode else { return }
+        pendingMode = newMode                    // optimistic
+        savingMode = true
+        do {
+            _ = try await apiClient.api.setSourceSchedule(sourceId, mode: newMode)
+            modeError = nil
+            await loadAll(quiet: true)
+        } catch {
+            modeError = "Save failed: \(error.localizedDescription)"
+        }
+        pendingMode = nil                        // the reloaded detail (or, on failure, the old mode) shows
+        savingMode = false
     }
 
     // MARK: - Loading
