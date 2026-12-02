@@ -7,7 +7,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, cx } from '../ui/kit.jsx';
 import SourcesPanel from '../panels/SourcesPanel.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
-import RunControl, { isPivotKind } from './RunControl.jsx';
+import RunControl, { isEntityPivot } from './RunControl.jsx';
 import { relativeTime } from '../../utils/time.js';
 import CadenceCard from './CadenceCard.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
@@ -145,7 +145,7 @@ function PivotFinder() {
                   <Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-sm text-osint-text hover:text-accent">{r.name || r.id}</Link>
                   <div className="font-mono text-[10px] text-osint-muted truncate">{r.id} · {r.kind}{r.category ? ` · ${r.category}` : ''}{(r.entity_types || []).length ? ` · for ${r.entity_types.join(', ')}` : ''}</div>
                 </div>
-                {isPivotKind(r.kind) && <RunControl source={{ id: r.id, kind: r.kind }} compact />}
+                {isEntityPivot(r) && <RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact />}
               </li>
             ))}
           </ul>
@@ -212,6 +212,7 @@ export default function SourcesListPage() {
         <Typeahead label="Collector" value={filters.collector} clearLabel="all collectors" placeholder="all collectors — type to search" className="w-[220px]"
           onChange={(v) => set({ collector: v })}
           pathFor={(t) => `/api/collectors${t ? `?q=${encodeURIComponent(t)}` : ''}`}
+          note={(j) => { const n = Array.isArray(j?.data) ? j.data.length : 0; const t = j?.meta?.total ?? n; return n > 30 ? `showing 30 of ${fmtCount(t)} collectors — type to narrow` : null; }}
           pick={(j) => (Array.isArray(j?.data) ? j.data : []).slice(0, 30).map((c) => ({ value: c.key, label: c.label || c.key, sub: `${c.key}${c.sources != null ? ` · ${fmtCount(c.sources)} sources` : ''}` }))} />
         <FacetSelect label="all categories" value={filters.category} onChange={(v) => set({ category: v })} facet={facets?.categories} />
         <FacetSelect label="all engines" value={filters.engine} onChange={(v) => set({ engine: v })} facet={facets?.engines} />

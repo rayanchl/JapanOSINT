@@ -4,7 +4,7 @@ import { useRecordSearch } from '../../api/searchHistory.js';
 import { LuPlay, LuRefreshCw } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
-import RunControl, { runSource, isPivotKind, useCanRun } from '../sources/RunControl.jsx';
+import RunControl, { runSource, isEntityPivot, useCanRun } from '../sources/RunControl.jsx';
 import { searchPath } from '../../utils/sourceFormat.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
 import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, SectionLabel, cx, toast } from '../ui/kit.jsx';
@@ -86,7 +86,7 @@ function SourcesView() {
                     <span className="truncate max-w-[200px]">{s.id}</span>
                     {s.category && <Pill>{s.category}</Pill>}
                     {s.category === 'breach' && <Pill tone="danger">operator-gated</Pill>}
-                    {isPivotKind(s.kind) && <Pill tone="cyan" mono={false}>entity pivot</Pill>}
+                    {isEntityPivot(s) && <Pill tone="cyan" mono={false}>entity pivot</Pill>}
                   </div>
                   <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[11px] font-mono">
                     <span className="text-accent">{(s.item_count || 0).toLocaleString()} items</span>
@@ -95,11 +95,11 @@ function SourcesView() {
                   </div>
                   {s.description && <div className="text-[11px] text-osint-muted mt-1 line-clamp-2">{s.description}</div>}
                 </Link>
-                {!isPivotKind(s.kind) && s.kind !== 'internal' && s.category !== 'breach' && (canRun
+                {!isEntityPivot(s) && s.category !== 'breach' && (canRun
                   ? <RowRunButton source={s} onDone={() => list.reload({ silent: true })} />
                   : null)}
               </div>
-              {isPivotKind(s.kind) && s.category !== 'breach' && (
+              {isEntityPivot(s) && s.category !== 'breach' && (
                 <div className="border-t border-osint-border px-3 py-2">
                   <RunControl source={s} compact onDone={() => list.reload({ silent: true })} />
                 </div>
@@ -119,7 +119,7 @@ function RowRunButton({ source, onDone }) {
   const [busy, setBusy] = useState(false);
   const go = async () => {
     setBusy(true);
-    const r = await runSource(source.id, { kind: source.kind });
+    const r = await runSource(source.id, { kind: source.kind, is_entity_pivot: source.is_entity_pivot });
     setBusy(false);
     toast(`${source.id}: ${r.message}`, { tone: r.tone, ttl: 5000 });
     if (r.ok) onDone?.();

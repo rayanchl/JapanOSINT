@@ -311,6 +311,11 @@ export function MapLayerNote({ layerId, geocoded }) {
   return <span>no layer resolved by the server (it has {fmtCount(geocoded)} geocoded records)</span>;
 }
 
+/* Where a missing credential is set (the Keys page, App.jsx route). */
+function KeysLink() {
+  return <Link to="/console/api-keys" className="text-accent hover:underline">set it on the Keys page</Link>;
+}
+
 export default function SourceDetailPage() {
   const { id } = useParams();
   const detail = useApi(`/api/sources/${encodeURIComponent(id)}/detail`);
@@ -373,7 +378,7 @@ export default function SourceDetailPage() {
       actions={<div className="flex gap-2">
         {reg.url && isSafeUrl(reg.url) && <a href={reg.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><LuExternalLink size={12} /> upstream</a>}
         <Link to={`/intel/sources/${encodeURIComponent(reg.id)}`} className="inline-flex items-center text-xs text-osint-muted hover:text-accent">stored items →</Link>
-        <RunControl source={{ id: reg.id, kind: reg.kind }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
+        <RunControl source={{ id: reg.id, kind: reg.kind, is_entity_pivot: reg.is_entity_pivot }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
       </div>}
     >
       {reg.description && <p className="text-xs text-osint-muted -mt-2">{reg.description}</p>}
@@ -566,7 +571,7 @@ export default function SourceDetailPage() {
               ['not working', <Pill key="v" tone="danger">{st.health.state}</Pill>],
               st.health.http_status && ['upstream answered', `HTTP ${st.health.http_status}${st.health.body_parsed === false ? ' · the body did not parse' : ''}`],
               st.health.outcome && ['the engine read it as', st.health.outcome],
-              st.health.credentials_required?.length && ['needs a credential', st.health.credentials_required.join(', ')],
+              st.health.credentials_required?.length && ['needs a credential', <span key="c">{st.health.credentials_required.join(', ')} · <KeysLink /></span>],
               st.health.note && ['what happened', st.health.note],
               st.health.remedy && ['remedy', st.health.remedy],
               st.health.since && ['recorded', when(st.health.since)],
@@ -580,7 +585,7 @@ export default function SourceDetailPage() {
             ['last run', st.records_last_run != null ? `${fmtCount(st.records_last_run)} records in ${st.response_time_ms ?? '?'} ms` : NOT_MEASURED],
             st.error_message && ['last error', st.error_message],
             ['trust', st.trust?.rated ? `grade ${st.trust.grade} · reliability ${fmtPct(st.trust.reliability)} · success ${fmtPct(st.trust.success_rate)} · freshness ${fmtPct(st.trust.freshness)} · anomalies ${fmtCount(st.trust.anomalies_30d)} in 30 d` : 'unrated — no runs in the trust window'],
-            ['credential', d.credentials?.requiresKey == null ? 'no credential table entry' : d.credentials.requiresKey ? (d.credentials.configured ? `configured (${(d.credentials.envVars || []).map((v) => v.name).join(', ')})` : `MISSING: ${(d.credentials.missingVars || []).join(', ')}`) : 'none required'],
+            ['credential', d.credentials?.requiresKey == null ? 'no credential table entry' : d.credentials.requiresKey ? (d.credentials.configured ? `configured (${(d.credentials.envVars || []).map((v) => v.name).join(', ')})` : <span key="m">{`MISSING: ${(d.credentials.missingVars || []).join(', ')}`} · <KeysLink /></span>) : 'none required'],
             ['quarantined', sch.quarantined ? 'yes (health)' : 'no'],
           ].filter(Boolean)} />
         </Card>

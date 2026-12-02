@@ -544,7 +544,7 @@ function SourcePipelineSheet({ sourceId, onClose }) {
   const { data: p, error, loading, reload } = useApi(sourceId ? `/api/admin/maintenance/source/${encodeURIComponent(sourceId)}` : null, { deps: [sourceId] });
   const src = useApi(sourceId ? `/api/sources/${encodeURIComponent(sourceId)}` : null, { deps: [sourceId] });
   // The source's kind decides how it is run (RunControl): pivots need an entity,
-  // pods cannot be run at all. Read from the same detail route the source pages use.
+  // pods run for an operator with none. Read from the same detail route the source pages use.
   const kindInfo = useApi(sourceId ? `/api/sources/${encodeURIComponent(sourceId)}/detail` : null, { deps: [sourceId] });
   const [busy, setBusy] = useState(new Set());
   const [actError, setActError] = useState(null);
@@ -570,7 +570,7 @@ function SourcePipelineSheet({ sourceId, onClose }) {
       <div className="space-y-4">
         <div className="flex flex-wrap gap-2">
           {kindInfo.data?.registry?.kind
-            ? <RunControl compact label="Re-run collector" source={{ id: sourceId, kind: kindInfo.data.registry.kind }} onDone={() => { reload({ silent: true }); src.reload({ silent: true }); }} />
+            ? <RunControl compact label="Re-run collector" source={{ id: sourceId, kind: kindInfo.data.registry.kind, is_entity_pivot: kindInfo.data.registry.is_entity_pivot }} onDone={() => { reload({ silent: true }); src.reload({ silent: true }); }} />
             : <span className="text-[10px] text-osint-muted">{kindInfo.loading ? 'checking how this source is run…' : 'Run is unavailable: the source kind could not be read.'}</span>}
           {s?.quarantine?.active && <Button size="sm" busy={busy.has('q')} onClick={() => act('q', () => api.post(`/api/admin/sources/${encodeURIComponent(sourceId)}/unquarantine`), 'Quarantine cleared')}><LuLockOpen size={12} /> Clear quarantine</Button>}
           <Button size="sm" variant="ghost" onClick={() => { reload(); src.reload(); }}><LuRefreshCw size={12} /> Refresh</Button>

@@ -561,6 +561,8 @@ static cJSON *row_json(const reg_ent *e, const snapshot *s, long long now) {
   add_str_or_null(o, "type", (m && m->type) ? m->type : d->type);
   cJSON_AddStringToObject(o, "engine", engine_of(d));
   cJSON_AddStringToObject(o, "kind", e->kind);
+  /* the ONE rule httpd.c's run gate applies (an entity is accepted only here) */
+  cJSON_AddBoolToObject(o, "is_entity_pivot", registry_is_entity_pivot(d));
   cJSON_AddNumberToObject(o, "interval", d->update_interval_sec);
   add_str_or_null(o, "url", (m && m->url) ? m->url : d->url);
   add_str_or_null(o, "host", e->host);
@@ -1508,6 +1510,8 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   add_str_or_null(reg, "type", (m && m->type) ? m->type : d->type);
   cJSON_AddStringToObject(reg, "engine", engine_of(d));
   cJSON_AddStringToObject(reg, "kind", e ? e->kind : derive_kind(d));
+  /* the ONE rule httpd.c's run gate applies (an entity is accepted only here) */
+  cJSON_AddBoolToObject(reg, "is_entity_pivot", registry_is_entity_pivot(d));
   /* the DECLARED source kind (feed|pivot|pod|probe, source.h); additive */
   cJSON_AddStringToObject(reg, "sourceKind", source_def_kind_name(source_def_kind_of(d)));
   cJSON_AddNumberToObject(reg, "interval", d->update_interval_sec);
