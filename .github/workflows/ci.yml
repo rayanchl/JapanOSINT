@@ -230,16 +230,12 @@ jobs:
         working-directory: native
         run: make registry-floor
 
-      # Gated on the strict set, reported everywhere else. audit-sources is a
-      # heuristic scan for discarded data (docs/SOURCE_EXHAUSTIVENESS.md). Any
-      # finding in the strict set — the hp tables (collectors/pivot/table/
-      # hp*_*.c) and the generated deep-record tables (collectors/feed/
-      # generated/hp1[0-9]_*.c) — exits 1 and fails this job. Findings in the
-      # rest of the tree are printed (they were once 146 that no CI run ever
-      # showed) but do not change the exit status; the tree is held at zero by
-      # review, and a deliberate exception carries an `exhaustive-ok:` marker
-      # on the flagged line.
-      - name: Exhaustive-use audit (strict set gated)
+      # audit-sources is a heuristic scan for discarded data
+      # (docs/SOURCE_EXHAUSTIVENESS.md). ANY finding anywhere in the scanned
+      # tree exits 1 and fails this job; the strict-set summary line (hp
+      # tables and generated hp1x tables) is still printed. A deliberate
+      # exception carries an `exhaustive-ok:` marker on the flagged line.
+      - name: Exhaustive-use audit (whole tree gated)
         working-directory: native
         run: make audit-sources
 
