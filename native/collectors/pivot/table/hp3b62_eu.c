@@ -26835,7 +26835,7 @@ static const hp_source HP3B62_EU[] = {
 
   { .id = "JO62_EUGIS_799E6F5A03", .name = "IDE.SEVILLA Ayuntamiento de Sevilla — APP_Mercados",
     .name_ja = "IDE.SEVILLA Ayuntamiento de Sevilla — APP_Mercados",
-    .category = "geospatial", .collector = "eu_gis_culture_recreation", .portal = "https://services1.arcgis.com",
+    .category = "geospatial", .collector = "eu_gis_economy_business", .portal = "https://services1.arcgis.com",
     .record_type = "gis-feature",
     .tags = "\"arcgis\",\"europe\",\"government\",\"gis\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
