@@ -50,7 +50,11 @@ PAGE_PARAM = re.compile(
 # refetch one document and emit duplicates. So a from/start whose value parses
 # as a date or an epoch is a time window, not an offset, and is not a finding.
 TIMESTAMPY = re.compile(
-    r"^(\d{9,13}|\d{4}-\d{2}-\d{2}([T ].*)?|-?\d+[dhwmy]|now(-.*)?)$", re.I)
+    r"^(\d{9,13}|\d{4}-\d{2}-\d{2}([T ].*)?|-?\d+[dhwmy]|now(-.*)?"
+    # The engine's own date tokens ({date-5d}, {date-7d:%Y%m01}, {ago:N},
+    # {wstart}/{wend}) expand to an instant: a start= that carries one is a
+    # time window by construction (EIDA WFCatalog, NASA POWER).
+    r"|\{(date|ago|wstart|wend)[^}]*\})$", re.I)
 SIZE_PARAM = re.compile(
     r"[?&](limit|per_page|per-page|pageSize|page_size|rows|size|count|"
     r"maxrecords|maxCountItem|resultsPerPage|retmax|\$limit|"
@@ -103,12 +107,56 @@ def declares_exception(o):
     return None
 
 
+C_ID = re.compile(r'\.id\s*=\s*"([A-Za-z0-9_]+)"')
+C_PAGING = re.compile(r'\.(page_param|next_path|page_walk)\s*=\s*[^0,\s]')
+C_OK = re.compile(r'exhaustive-ok|pagination-ok|pagination_ok')
+
+
+def shipped_paging(root):
+    """-> {row id: how the SHIPPED C row declares paging}, for every hpengine
+    table row under `root` (native/collectors) that declares any.
+
+    CLAUDE.md: after a beat ships, the C is the maintained copy and the manifest
+    is a probe record. Reading only the manifest flagged 44 rows whose C already
+    pages (World Bank `page_param`, ...) -- 'fixed in the table' and 'still
+    broken' looked identical. A row present in the C is judged by the C; a row
+    with no C row (a staged batch) is still judged by its manifest."""
+    found = {}
+    for dp, _dn, fns in os.walk(root):
+        for fn in fns:
+            if not fn.endswith(".c"):
+                continue
+            try:
+                t = io.open(os.path.join(dp, fn), encoding="utf-8",
+                            errors="replace").read()
+            except OSError:
+                continue
+            ms = list(C_ID.finditer(t))
+            for k, m in enumerate(ms):
+                end = ms[k + 1].start() if k + 1 < len(ms) else len(t)
+                blk = t[m.start():end]
+                if "{page}" in blk or "{offset" in blk:
+                    found[m.group(1)] = "{page}/{offset} token"
+                    continue
+                g = C_PAGING.search(blk)
+                if g:
+                    found[m.group(1)] = g.group(1)
+                elif C_OK.search(blk):
+                    found[m.group(1)] = "exhaustive-ok marker"
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("manifests", nargs="+")
     ap.add_argument("--results", help="verified TSV, enables the items==size check")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--collectors",
+                    default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         "..", "collectors"),
+                    help="shipped C tree; a row it declares paged is not flagged")
     a = ap.parse_args()
+    shipped = shipped_paging(a.collectors)
 
     items = {}
     if a.results:
@@ -116,7 +164,7 @@ def main():
             if rec.get("items", "").isdigit():
                 items[rec["id"]] = int(rec["items"])
 
-    n = flagged = excepted = ambiguous = 0
+    n = flagged = excepted = ambiguous = shipped_ok = 0
     rs, malformed = rows(a.manifests)
     for at, nf in malformed:
         print("%-38s %-26s %d fields, want %d — NOT CHECKED"
@@ -133,6 +181,9 @@ def main():
             continue
         if declares_exception(o):
             excepted += 1
+            continue
+        if r["id"] in shipped:
+            shipped_ok += 1
             continue
         url = urllib.parse.unquote(r["url"])
         why = None
@@ -156,7 +207,8 @@ def main():
                 print("%-38s %-26s %s" % (r["_at"], r["id"], why))
 
     print("\n%d of %d rows declare no pagination but look paged"
-          "  (%d declared pagination_ok)" % (flagged, n, excepted))
+          "  (%d declared pagination_ok, %d paged in the shipped C)"
+          % (flagged, n, excepted, shipped_ok))
     if ambiguous or malformed:
         print("    NOT CHECKED: %d row(s) with an ambiguous opt, %d malformed "
               "line(s) — unexamined, not clean." % (ambiguous, len(malformed)))
