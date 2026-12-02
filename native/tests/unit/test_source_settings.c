@@ -1,7 +1,7 @@
 /* test_source_settings.c — the per-source operator knobs, and the four ways a
  * setting must refuse to be what it is not.
  *
- * `ods-public-geonames` needs a response-body ceiling above the 64 MB default
+ * `ods-public-geonames` needed a response-body ceiling above the former 64 MB default
  * (171,176 records in a ~111 MB export it cannot page). That started as a
  * #define in the collector; it is now an operator setting, which means the
  * value arrives from a database and every read has to distrust it. Pinned:
@@ -83,7 +83,7 @@ int main(void) {
 
   /* ---- 2a. a value outside the declared range is refused on WRITE ------ */
   assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
-                             "1048576", 1, "unit") == -2);   /* below the min */
+                             "1048575", 1, "unit") == -2);   /* below the 1 MB min */
   assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
                              "1073741824", 1, "unit") == -2); /* 1 GB, > max */
   /* A number with a tail is not a number: "64x" must not read as 64. */
@@ -93,6 +93,15 @@ int main(void) {
   assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, NULL, 1, "unit") == -2);
   /* None of those wrote anything. */
   { long v = 0; int en = 0; assert(stored(&db, &v, &en) == 0); }
+  /* The ceiling is a limit now (off by default): a small bound is allowed, and
+   * 64 MB is no longer the floor. */
+  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
+                             "1048576", 1, "unit") == 0);
+  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 0) == 1048576);
+  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
+                             "33554432", 1, "unit") == 0);
+  { long v = 0; int en = 0; assert(stored(&db, &v, &en) == 1 && v == 33554432); }
+  exec_ok(&db, "DELETE FROM source_settings WHERE source_id='" SID "';");
 
   /* ---- the happy path -------------------------------------------------- */
   assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, big, 1,

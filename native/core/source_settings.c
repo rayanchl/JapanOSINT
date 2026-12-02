@@ -16,10 +16,10 @@
  * the setting is absent or disabled, and a one-line explanation the settings
  * page shows so an operator is not guessing what they are changing.
  *
- * `lo` is a real floor, not decoration: a body ceiling below the 64 MB default
- * would be a setting that makes a source fetch LESS while reading as an
- * allowance, so the minimum is the default itself. Lowering the global bound is
- * $JO_HTTP_MAX_BODY's job and it still wins over anything here. */
+ * `lo` is a real floor, not decoration. The body ceiling is a LIMIT, off by
+ * default (no default ceiling since 2026-11-29), so the smallest bound an
+ * operator may set is 1 MB: anything lower is a typo, not a policy. An explicit
+ * $JO_HTTP_MAX_BODY still caps every source and wins over anything here. */
 typedef struct {
   const char *key;
   long lo, hi, def;
@@ -31,7 +31,7 @@ typedef struct {
 #define MB (1024L * 1024L)
 
 static const srcset_key KEYS[] = {
-  { SRCSET_BODY_CEILING, 64 * MB, 512 * MB, 0, "bytes",
+  { SRCSET_BODY_CEILING, 1 * MB, 512 * MB, 0, "bytes",
     "Response size limit",
     "How large a single response body this source may hold in memory. "
     "There is no limit by default (0); enable this to bound one source "

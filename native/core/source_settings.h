@@ -1,11 +1,11 @@
 /* core/source_settings.{c,h} — per-source operator knobs, whitelisted.
  *
- * WHY THIS EXISTS. `ods-public-geonames` needs a response-body ceiling above
- * the 64 MB default in core/httpclient.c: GeoNames cities with population
- * >= 1,000 is 171,176 records, the ODS records API refuses offset+limit past
- * 10,000, and the only complete answer is a ~111 MB exports/jsonl file.
- * Measured 2026-10-20: with the allowance the row stores 171,176; without it,
- * 10,000 and a truncation notice.
+ * WHY THIS EXISTS. It began as an allowance: `ods-public-geonames` needed a
+ * response-body ceiling above the then 64 MB default in core/httpclient.c
+ * (GeoNames cities with population >= 1,000 is 171,176 records in a ~111 MB
+ * exports/jsonl file the ODS records API cannot page; measured 2026-10-20).
+ * Since 2026-11-29 there is no default ceiling, so the key is now a LIMIT, off
+ * by default (0), for bounding one source (1 MB to 512 MB).
  *
  * That was first written as a #define in the collector, which is the wrong
  * place for it twice over. A ceiling is a DEPLOYMENT decision — how much
@@ -26,13 +26,11 @@
  * re-enabling it does not start from a default guess. A disabled row resolves
  * exactly as an absent one.
  *
- * WHAT A SETTING CANNOT DO. It cannot lower a bound below what the code would
- * have used anyway (the resolver returns the default on anything it refuses),
- * and the body ceiling it raises is still enforced on the DECOMPRESSED stream
- * in httpclient's on_data(), so a generous allowance does not make a gzip bomb
- * reachable — it only decides how large an HONEST body may be. An operator who
- * sets $JO_HTTP_MAX_BODY explicitly still caps everything: see body_ceiling()
- * in core/httpclient.c. */
+ * WHAT A SETTING CANNOT DO. The resolver returns the default on anything out
+ * of range, and the body ceiling is enforced on the DECOMPRESSED stream in
+ * httpclient's on_data(), so a generous value does not make a gzip bomb
+ * reachable. An operator who sets $JO_HTTP_MAX_BODY explicitly still caps
+ * everything: see body_ceiling() in core/httpclient.c. */
 #ifndef JO_SOURCE_SETTINGS_H
 #define JO_SOURCE_SETTINGS_H
 
