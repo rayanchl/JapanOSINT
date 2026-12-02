@@ -1326,6 +1326,10 @@ static int g_cap_ids_has(const char *id) {
   return 0;
 }
 
+static const char *hp_ws_resolver(void *ctx, const char *name) {
+  (void)ctx; return !strcmp(name, "HP_TEST_KEY") ? "wskey" : NULL;
+}
+
 int main(void) {
   printf("hpengine test\n");
 
@@ -6182,6 +6186,18 @@ int main(void) {
   rc = run_source("T_RECJAR", NULL);
   ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && cap_count("t-recjar", NULL) == 2,
      "63e control: a real record-jar body still stores its records");
+
+  /* 63f. L2: a row's key_env resolves through the one credential reader, so a
+   *      workspace key installed as the per-thread resolver (the `lazy`
+   *      dispatch path) reaches an hp row. Env is unset: only the resolver has it. */
+  fx_reset();
+  unsetenv("HP_TEST_KEY");
+  fx_add("/k?q=", 200, "{\"a\":[{\"name\":\"n\"}]}");
+  jo_env_resolver_set(hp_ws_resolver, NULL);
+  rc = run_source("T_KEYED", "acme");
+  jo_env_resolver_set(NULL, NULL);
+  ok(g_ncalls == 1 && strstr(g_last_hdrs, "Authorization: Basic d3NrZXk6") != NULL,
+     "63f: an hp row's key_env is read through jo_getenv (resolver key used, env unset)");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

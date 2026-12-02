@@ -5008,7 +5008,13 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     /* A workspace's own key first, when the dispatcher handed one down for
      * this pivot (hp_run_key_set, 2026-11-12), else the environment. */
     key = hp_run_key_for(s->key_env);
-    if (!key) key = getenv(s->key_env);
+    /* Then the one credential reader: the per-thread resolver (a `lazy`
+     * workspace dispatch) and only then the environment. A raw getenv here
+     * meant a workspace key on that path never arrived. hp_run_key_set stays
+     * because core/osint_dispatch.c (not lib/) sets it on the non-lazy path
+     * and its call site is outside this change; it is a thin override ahead of
+     * jo_getenv, not a second reader of the environment. */
+    if (!key) key = jo_getenv(s->key_env);
     if (!key || !*key) {
       /* NOT a bare `return 0` with a log line. That is the invisible nothing
        * house rule 1 names: fetch_log status='ok' records=0, /api/status green,
