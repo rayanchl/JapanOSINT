@@ -78,7 +78,7 @@ History: `docs/history/rule2-exhaustiveness-and-paging.md`.
 
 - Converting a scheduled row to a pivot needs `interval = 0` plus a `{q` token; no collector relabel. `registry_is_entity_pivot()` in `native/registry.c` is the one rule (dispatcher and `service_vec` share it).
 - `make registry-floor` fails on `NEVER-RUNS` and `KIND-MISMATCH` rows. What a source IS is the explicit `.kind` (`SOURCE_KIND_FEED|PIVOT|POD|PROBE`, read only via `source_def_kind_of()`); never test the collector's `_` prefix for behaviour (pods and `PORT_SCANNER` declare POD/PROBE; a `_` collector must match).
-- CONFLICT(main vs branch): main documents the `_` prefix as the convention exempting pods from `NEVER-RUNS` and the cadence policy; this branch's `.kind` rule stands.
+- `.kind` (never the collector's `_` spelling) decides: `source_never_runs`, `registry_is_entity_pivot` and the cadence exemption read it; `_` is read only by the KIND-MISMATCH check (`native/registry.c`).
 - `registry.c` prints `NEVER-RUNS` through `source_never_runs()`; it is not a collector-label test (the `osint` label is gone).
 - Check: `python3 native/tools/audit_batch_reachable.py docs/candidate-sources-batch*.txt`.
 - `osint_lookup()` resolves a unique case-fold match; an ambiguous fold is refused. Dispatch resolves a misspelling to the nearest entity pivot only.
@@ -174,7 +174,7 @@ History: `docs/history/engine-row-authoring-history.md`, `docs/history/batches-a
 - A new beat's group goes in `native/tools/gen_collectors_def.py` (OVERRIDES/KEYWORDS/CATEGORY_GROUP), never hand-edited in `core/collectors.def`; `make collectors-def` then rebuild.
 - Every UA/contact decision lives in `core/host_agents.def` (one line per host: `HA_NOCOLLECTOR`, `HA_CONTACT`, `HA_RCORP`, `HA_COMPAT`, `HA_BROWSER`, `HA_SEC`); `./bin/japanosint --host-agents` prints it; the probe reads the same file. Admit a browser profile only after bisecting; no URL in a header (lint reads it as an endpoint).
 - **SEC contact is a credential, `SEC_CONTACT`** (or `$SEC_CONTACT_UA` full string, which wins): `HA_SEC` is a template filled by `http_contact_ua()`; set via `PUT /api/keys/SEC_CONTACT` (an `@` address, no CR/LF). Unset, no request goes to an SEC host: `http_request()` refuses with `http_credential_refusal()` and a `collector-status-notice` (`GATED`). No personal address belongs in the tree.
-- CONFLICT(main vs branch): main keeps the owner's address in the `HA_SEC` line of `core/host_agents.def` and lets `$SEC_CONTACT_UA` replace it; this branch's credential rule above stands. Main's measured fact stays: SEC refuses an agent with no `@` address, enforced per path.
+- `HA_SEC` in `core/host_agents.def` is a `%CONTACT%` template with no address in the tree; `http_contact_ua()` fills it from `$SEC_CONTACT_UA`, else `SEC_CONTACT`, and unset refuses before any request. SEC answers 403 to an agent with no `@` address (`http_contact_check`).
 - Two branches that each pass their gates can fail the other's on merge (twins, `-Woverride-init`): run every gate on the merged TREE and rebuild a merged table from clean. Commit and push a merge or a pass as soon as it builds and passes; uncommitted work is lost with the container.
 - Main's batch 69 (Japanese WordPress by publisher) took the number; ours renumbers to 70. A WordPress collection can hold only "Hello world!": `tools/wp_title_scan.py`, a hit is read, not acted on. Classify a beat by what the publisher says it is (`tools/classify_staged_hosts.py`).
 - A similarity cut-off needs labelled pairs: `tools/threshold_label.py` is the labelling page; do not guess a value.
@@ -229,9 +229,9 @@ Every source declares `update_interval_sec`; one operator policy (`core/cadence.
 
 - `sched_row_interval()` is the one composition: per-source override (`core/source_interval.{c,h}`, `/api/sources/:id/interval`, settings key `interval_sec`) > `cadence_apply(sched_state_base(...))` (measured freshness inside, policy outside). Entity pivots (interval 0) are never touched.
 - Rows with `adaptive_interval=1` are re-bucketed from the newest `published_at` after a run that worked; a refused fetch changes nothing.
-- `sched_next_due()` is the one next-due function; `./bin/japanosint --schedule` prints it. Maintenance pods (kind POD) are exempt from the policy. A row the queue has no room for stays due. Real-time feeds (`wolfx-eew`, `jma-tsunami`) are held at the policy until given their own interval.
-- CONFLICT(main vs branch): main (2026-11-14, owner) exempts real-time rows from the policy: `cadence_exempt_reason()` exempts category `transport` and any declared interval under 3600 s, and `CAD_REALTIME_SEC` (300 s) rows get `SCHED_RT_RESERVE` (64) queue slots. The line above is this branch's; reconcile against the merged `core/cadence.c`.
-- CONFLICT(main vs branch): main's `JO_SCHED_WORKERS` default is 40 (ceiling 128, owner 2026-11-16; shipped as 24 before); this branch's is 96 (clamp 1-256, measured 2026-11-29). The branch value stands above.
+- `sched_next_due()` is the one next-due function; `./bin/japanosint --schedule` prints it. Maintenance pods (kind POD) are exempt from the policy. A row the queue has no room for stays due.
+- `cadence_exempt_reason()` (`core/cadence.c`) exempts pods, category `transport` and any declared interval under 3600 s (`CAD_DEFAULT_REALTIME_SEC`, key `sched.realtime_max_sec`), so `wolfx-eew` and `jma-tsunami` run at their own interval; rows declaring under 300 s (`SCHED_FRONT_SEC`) also get the 64 front-of-queue slots (`SCHED_RT_RESERVE`, `core/scheduler.c`).
+- `JO_SCHED_WORKERS` is read once in `core/scheduler.c`: default 96, clamp 1-256.
 - Main's other scheduler rules: `sched_walk_index` strides the registry so one host's rows do not fill the queue; `sched_clock_step` shifts the plan on a wall-clock step; a restart does not refetch rows less than one interval old.
 
 History: `docs/history/cadence-and-scheduling.md`.
@@ -249,7 +249,7 @@ History: `docs/history/cadence-and-scheduling.md`.
 - Tenancy: OSINT records are one shared corpus (tenant `legacy`); what a workspace authors is readable by its members, edits stay with the author, nothing crosses workspaces; case VIEWERs read only. Search history records committed searches only, never per keystroke.
 - Infra audit guarantees (SSRF/hostgate, `core/netjail.c`, bounded LLM lanes, hash-chained audit log): `docs/history/infra-audit.md`.
 - CORS is an explicit allow-list: `JO_CORS_ORIGINS`; unset sends no CORS header.
-- CONFLICT(main vs branch): main says collectors read credentials only through `jo_getenv()`/`jo_env()` with a thread-local resolver (`jo_env_resolver_set`, `lib/joenv.c`, workspace keys, lazy private tenant + `ws:` uid); this branch's one reader is `lib/joenv` `jo_env_*`. Keep one API when the two joenv.c files are reconciled; a direct `getenv` of a credential is a workspace key that never arrives.
+- Collectors read credentials through `jo_getenv()`/`jo_env()` (`lib/joenv.c`: thread-local workspace resolver, then the environment); hpengine rows use `hp_run_key_for`, then `getenv`. A direct `getenv` of a credential is a workspace key that never arrives; the deliberate ones are process-level (Supabase/JWT/break-glass, `SEC_CONTACT`).
 - Source pages: `/api/sources/:id/detail` carries `sched`; main's `fetch_log.bytes_fetched` and ` bytes=N requests=M` run line, `--list-sources`, `--collector-census` and `make collectors-def` stay.
 
 History: `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
