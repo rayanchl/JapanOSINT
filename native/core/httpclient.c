@@ -125,14 +125,11 @@ static size_t max_body_bytes(void) {
 /* A ceiling for ONE request on THIS thread, set by http_request_max() and
  * cleared when that call returns. 0 means "use the default above".
  *
- * Why a per-call ceiling exists at all: the 64 MB default is a security bound
- * on an upstream we do not control, and a handful of rows legitimately need
- * more. `ods-public-geonames` is the measured case — GeoNames cities with
- * population >= 1,000 is 171,176 records, the ODS records API refuses
- * offset+limit past 10,000, and the only complete answer is the ~111 MB
- * /exports/jsonl file. Raising the DEFAULT to reach it would lift the bomb
- * guard for all 48,343 sources to serve one; this raises it for that one row,
- * for that one fetch.
+ * Why a per-call ceiling exists at all: there is no default ceiling (see the
+ * header block above), so a caller whose URL an upstream or a tenant chose
+ * (media, camera stills, webhooks) bounds its own read here, and a row that
+ * knows its answer is one large file (`ods-public-geonames`, the ~111 MB
+ * /exports/jsonl file) states how large.
  *
  * It is thread-local for the same reason g_last_te is: eight scheduler workers
  * are inside http_request() at once, and a process-wide variable would let one
@@ -949,7 +946,7 @@ char *http_optional_key_url(const char *url) {
       !url_has_param(url, "mailto"))
     out = url_add_param(url, "mailto", mail);
   if (openalex) {
-    const char *key = getenv("OPENALEX_API_KEY");
+    const char *key = jo_getenv("OPENALEX_API_KEY");   /* a workspace key first (lib/joenv.c) */
     const char *cur = out ? out : url;
     if (optional_value_ok(key, 0) && !url_has_param(cur, "api_key")) {
       char *k = url_add_param(cur, "api_key", key);
@@ -1356,8 +1353,8 @@ int http_request(http_client *c, const char *method, const char *url,
 
 /* http_request() with a body ceiling for this one call. See
  * g_body_ceiling_once above for why this is per-call and thread-local rather
- * than a bigger default. max_body of 0 means "the default", so a caller that
- * does not care is identical to calling http_request() directly.
+ * than a bigger default. max_body of 0 means "no per-call ceiling", so a caller
+ * that does not care is identical to calling http_request() directly.
  *
  * The ceiling is restored on EVERY exit path, including the retry loop's and
  * every early refusal, because it is restored here rather than inside

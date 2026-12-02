@@ -849,8 +849,8 @@ char *keysapi_breakglass(db_handle *db, const char *body,
  * THIS IS THE LINE THAT MADE THE FEATURE WORK. `PUT /api/keys/:name` writes
  * data/api-keys.json, and resolved_env() below reads it back — so /api/keys and
  * /api/status happily reported `set: true` for a key the collectors could never
- * see. Collectors resolve through jo_env(), which is a plain getenv (see
- * lib/jocore.h), and main.c only ever loaded .env. A user could type a Shodan
+ * see. Collectors resolve through jo_env() -> jo_getenv(), which falls back to
+ * the process environment (lib/joenv.c), and main.c only ever loaded .env. A user could type a Shodan
  * key into the app, watch the dashboard confirm it, and watch the collector log
  * "gated (no SHODAN_API_KEY)" on the next tick, with nothing anywhere
  * reconciling the two.

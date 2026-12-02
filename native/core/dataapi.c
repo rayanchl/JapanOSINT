@@ -62,6 +62,7 @@
 #include "dataapi.h"
 #include "../lib/jocore.h"
 #include "collcache.h"
+#include "scheduler.h"          /* sched_body_ceiling_for */
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
 #include "../source.h"
 #include "../third_party/sqlite3.h"
@@ -694,7 +695,13 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
    * run. Collectors needing those degrade to rc<0 → empty (handled below) —
    * no fabricated behaviour. */
   ctx.http = http_client_new();
+  /* The operator's per-source body ceiling, as the scheduler and the pivot
+   * dispatcher bind it: an on-demand layer run used to get only the global
+   * $JO_HTTP_MAX_BODY, so `http_body_ceiling_bytes` was ignored here. */
+  ctx.body_ceiling = sched_body_ceiling_for(db, id);
+  size_t prev_ceiling = http_run_body_ceiling_set(ctx.body_ceiling);
   int rc = def->run(&ctx, &cap);
+  http_run_body_ceiling_set(prev_ceiling);
   if (ctx.http) http_client_free(ctx.http);
 
   /* allSettled semantics (lib/unified.c): a rejected run contributes nothing.
