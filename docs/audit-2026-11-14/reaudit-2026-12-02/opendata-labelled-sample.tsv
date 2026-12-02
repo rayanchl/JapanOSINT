@@ -1,0 +1,304 @@
+# 300 rows drawn at random (random.Random(20261202).shuffle over the 23,247 rows of the 12 portal tables,
+# files in the order of tools/split_beats_by_theme.py OD_TABLES), labelled by hand on 2026-12-02 from name,
+# description and URL. Subjects: the OD_SUBJECTS of tools/split_beats_by_theme.py, or `unclear`.
+id	table	name	label
+JO65_CKANDS_551922041A	hp3b65_ckands	ckan.publishing.service.gov.uk - Dispensed Items by GP and Pharmacy, January 2021	health
+JO67_CKANDS_CF6455A794	hp3b67_ckands	data.chhs.ca.gov - California Measles Activity by Week, 2026 - current	health
+JO66_CKANDS_F0525C3AE1	hp3b66_ckands	dadosabertos.go.gov.br - Arrecadação - 2010	budget
+JO67_SOCRATA_68E383B114	hp3b67_socrata	opendata.howardcountymd.gov - 2025 MIHU Fee In Lieu	unclear
+JO65_CKANDS_4D7E390ADD	hp3b65_ckands	catalog.city.utsunomiya.tochigi.jp - 町丁別人口（令和8年8月末）	unclear
+JO66_SOCRATA_CE35229CE0	hp3b66_socrata	fortlauderdale.data.socrata.com - FLPD Police District	safety
+JO65_EUODS_544FD48867	hp3b65_ods	data.lakemac.com.au - Cycling Routes Way-Finding Map	transport
+JO65_CKANDS_8423A2CF32	hp3b65_ckands	data.milwaukee.gov - Parcel Tax - MPROP 2022	geo
+JO65_CKANDS_209EF519B1	hp3b65_ckands	ckan.pf-sapporo.jp - 札幌市円山動物園の入場者数（2026年5月1日～2026年5月31日）	culture
+JO67_SOCRATA_595482E979	hp3b67_socrata	data.ramseycountymn.gov - MDH County Vaccine Data	health
+JO64_EUODS_FFEE40B3C5	hp3b64_ods	opendata.umea.se — Microsoft Teams-aktiviteter efter aktivitetstyp	unclear
+JO66_SOCRATA_06C371987F	hp3b66_socrata	usc.data.socrata.com - SNAP Acceptance (LA)	health
+JO66_SOCRATA_C1FD14A23E	hp3b66_socrata	data.auburnwa.gov - Crimes	safety
+JO64_EUODS_09FBE0CF7F	hp3b64_ods	data.drees.solidarites-sante.gouv.fr — Graphique-ER-Suicide-Complet	health
+JO66_SOCRATA_8EAF51CF65	hp3b66_socrata	datahub.usac.org - Lifeline Disbursements	unclear
+JO67_SOCRATA_0FD93F84A5	hp3b67_socrata	data.ct.gov - COVID-19 case rate per 100,000 population and percent test positivity in the last 14 days by town - ARCHIVE	health
+JO67_SOCRATA_3C2D22B7FB	hp3b67_socrata	datahub.smcgov.org - Public WiFi Measure K	energy_utilities
+JO67_CKANDS_E49489FE38	hp3b67_ckands	admin.opendatani.gov.uk - Translink Bus Stop List valid as of 29th Nov 2017	transport
+JO63_EUODS_AFBB970076	hp3b63_euods	public.opendatasoft.com — Aides aux entreprises dans le cadre de l'épidémie de COVID-19 en France	economy
+JO66_SOCRATA_959DFD90A8	hp3b66_socrata	data.orcities.org - Annual Financial Reports (ACFR) 2020	budget
+JO66_SOCRATA_5271FA9C86	hp3b66_socrata	data.kingcounty.gov - Precincts	government
+JO64_CKANDS_3E3A09133C	hp3b64_ckands	gifu-opendata.pref.gifu.lg.jp - 本町3丁目商店街：時間帯別通行車両台数・人数（20210627〜20231129）	transport
+JO65_CKANDS_DAE0E92C7C	hp3b65_ckands	www.offenesdatenportal.de - Leistungen nach Einrichtungsort und Geschlecht 2025	unclear
+JO64_EUODS_EDDE6461A5	hp3b64_ods	data.peclet.com.au — CO2 measures - Cape Grim (Tasmania) 1976 to 2024	environment
+JO66_SOCRATA_901EEE1BE3	hp3b66_socrata	data.kingcounty.gov - August 2017 Primary - Election Night eCanvass	government
+JO65_EUODS_B879EBC416	hp3b65_ods	epn-agglo.opendatasoft.com - Listes des communes EPN	unclear
+JO65_EUODS_3C3FB2A052	hp3b65_ods	lisses-grandparissud.opendatasoft.com - 2023 - Délibérations municipales - Lisses	government
+JO67_SOCRATA_EE621CA812	hp3b67_socrata	data.nj.gov - Sandy DOT Master Data	unclear
+JO65_EUODS_B8F5518955	hp3b65_ods	data.ville-lieusaint.fr - Commerces-Covid19-Lieusaint	economy
+JO66_SOCRATA_AA3009F1A5	hp3b66_socrata	dashboard.plano.gov - Parks and Recreation Attendance Data	culture
+JO67_SOCRATA_2975104C2D	hp3b67_socrata	data.cityofchicago.org - FOIA Request Log - Police	safety
+JO64_CKANDS_8CFD48A533	hp3b64_ckands	datos.mininterior.gob.ar - Trámites de Radicación resueltos favorablemente - Año 2021	government
+JO66_SOCRATA_5B1CBE25F1	hp3b66_socrata	healthdata.nj.gov - Homicide death rate among 15-19 year old males (per 100,000 persons), New Jersey, by year: Beginning 2009-2011	health
+JO66_SOCRATA_A9C9DD17FD	hp3b66_socrata	data.fultoncountyga.gov - Juvenile Court: Cases Filed	safety
+JO64_CKANDS_E9B1EC1D73	hp3b64_ckands	datosretc.mma.gob.cl - Generación de residuos peligrosos 2013	environment
+JO66_SOCRATA_E866329C08	hp3b66_socrata	data.everettwa.gov - Water Quality Index	environment
+JO66_SOCRATA_6A85FA835A	hp3b66_socrata	data.cincinnati-oh.gov - Cincinnati 311 (Non-Emergency) Service Requests	government
+JO64_CKANDS_CF1AD1EB64	hp3b64_ckands	dados.recife.pe.gov.br - Distrito 01	unclear
+JO64_EUODS_4A920F6EB5	hp3b64_ods	opendata.umea.se — Stadsdelsområden i Umeå	geo
+JO65_EUODS_7364E7BD74	hp3b65_ods	data.sports.gouv.fr - Part de la pratique régulière par PCS détaillées	culture
+JO66_CKANDS_795A363AA4	hp3b66_ckands	catalog.city.kobe.lg.jp - 都道府県・政令市別の転出入数_2022年	unclear
+JO67_SOCRATA_F59DF62930	hp3b67_socrata	data.bloomington.in.gov - Indiana COVID data	health
+JO63_EUODS_946F0BAC10	hp3b63_euods	data.nantesmetropole.fr — Projet des forêts urbaines de Nantes Métropole	environment
+JO67_SOCRATA_7EEF050E70	hp3b67_socrata	opendata.howardcountymd.gov - Recreation and Parks Program Totals: Winter2024	culture
+JO64_EUODS_0D5331DD3E	hp3b64_ods	data.cannes.com — Compte administratif 2018	budget
+JO67_SOCRATA_216EE25333	hp3b67_socrata	albany.data.socrata.com - Albany Ledger Datasync	budget
+JO64_CKANDS_C8580B71AA	hp3b64_ckands	data.smartdublin.ie - Pitchcall - for distribution 261002	unclear
+JO66_SOCRATA_EBF257D1DC	hp3b66_socrata	opendata.howardcountymd.gov - Office of Consumer Protection Permits And Licenses	economy
+JO67_SOCRATA_97A02CB605	hp3b67_socrata	gnb.socrata.com - 1:250,000 Grid / Grille 1:250,000	geo
+JO67_SOCRATA_0B1B1F2409	hp3b67_socrata	www.data.act.gov.au - Register of ACT Veterinary Premises (Historical Archive)	health
+JO63_EUODS_B7DC790526	hp3b63_euods	data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-2 (second tour)	government
+JO65_EUODS_8414F7FD2A	hp3b65_ods	data.biarritz.fr - Toilettes publiques - Ville de Biarritz	unclear
+JO65_CKANDS_F2ACD6FC5C	hp3b65_ckands	catalog.data.metro.tokyo.lg.jp - 第６表 東京都区部消費者物価品目別価格指数	economy
+JO67_SOCRATA_4A07EAAE1A	hp3b67_socrata	data.oregon.gov - Group 6060: Ancillary Services	budget
+JO67_SOCRATA_4255DC13ED	hp3b67_socrata	data.winnipeg.ca - Lane Closure	transport
+JO67_SOCRATA_2A798D2CB9	hp3b67_socrata	data.cambridgema.gov - Workforce By Industry: 2001 - Present	economy
+JO67_SOCRATA_C9F6FADA33	hp3b67_socrata	data.honolulu.gov - Adopted FY21 Budget	budget
+JO67_SOCRATA_DE292C9134	hp3b67_socrata	goochlandva.data.socrata.com - Goochland Shapes - Voting Precincts	government
+JO67_CKANHOST_55AA0C8DE9	hp3b67_ckanhost	data.neolaiacampus.eu - CKAN dataset catalogue (NEOLAiA European Alliance Opendata)	unclear
+JO63_EUODS_57687784F0	hp3b63_euods	opendata.aude.fr — Communes de l'Aude	geo
+JO65_CKANDS_CD9FF86EC1	hp3b65_ckands	dati.comune.milano.it - ds370_presenze_per_regione_2018.csv	culture
+JO63_EUODS_66D499F25B	hp3b63_euods	data.loire-atlantique.fr — Clubs en Loire-Atlantique de la Fédération sportive et culturelle de France	culture
+JO66_SOCRATA_54DD2EBAEB	hp3b66_socrata	data.cityoforlando.net - BEWES Building Data	unclear
+JO65_EUODS_AE8C399710	hp3b65_ods	opendata.noisylegrand.fr - Les services de santé (chiffres selon la base permanente des équipements)	health
+JO66_SOCRATA_44B5C0ADCC	hp3b66_socrata	www.transparentrichmond.org - Stop Data Demographics	safety
+JO63_EUODS_DEA319F617	hp3b63_euods	opendata.aude.fr — Gestion de trafic, routes avec barrières	transport
+JO65_EUODS_5A596DFDE8	hp3b65_ods	saint-louis-agglo.opendatasoft.com - SLA - Liste des accueils de loisirs (périscolaire & extrascolaire)	education
+JO67_SOCRATA_A88544FCB2	hp3b67_socrata	carsoncity.data.socrata.com - OLD Carson City - Revenue	budget
+JO66_SOCRATA_4BD12A5507	hp3b66_socrata	data.wcad.org - Abstracts	unclear
+JO65_CKANDS_A07B78F2E7	hp3b65_ckands	opendata.com.pk - education-indicators-for-pakistan-1.csv	education
+JO67_SOCRATA_C50439026E	hp3b67_socrata	data.cambridgema.gov - Cambridge Property Database FY2016-FY2026	geo
+JO64_CKANDS_C1AFC4DADD	hp3b64_ckands	discover.data.vic.gov.au - CSV	unclear
+JO67_CKANDS_56354BF04C	hp3b67_ckands	opendata.transport.nsw.gov.au - Opal Tap on and Tap off Time & Location Monday 16 November 2020 to Sunday 22 November 2020	transport
+JO67_SOCRATA_2DDCE2A121	hp3b67_socrata	datahub.smcgov.org - Health_6240B_% Infants Served by WIC_FHS23-24	health
+JO63_EUODS_E4B5970794	hp3b63_euods	data.loire-atlantique.fr — Aide ménagère pour les personnes handicapées en Loire-Atlantique	health
+JO66_SOCRATA_5E4580602A	hp3b66_socrata	ptsd-va.data.socrata.com - Secondary Studies	unclear
+JO66_CKANDS_A2DC505D48	hp3b66_ckands	data.city.fukuyama.hiroshima.jp - （７）非メタン炭化水素.csv	environment
+JO64_CKANDS_19285E7A65	hp3b64_ckands	admin.opendata.az - “Uşaq Hüquqlarının Müdafiəsi üzrə komissiya” haqqında məlumat	government
+JO65_EUODS_E416DA784F	hp3b65_ods	data.assuranceretraite.fr - Montant global de la retraite au 31 décembre par type de droit	unclear
+JO66_SOCRATA_CDAE105FA6	hp3b66_socrata	data.everettwa.gov - ET Transit Center 2024 Customer Activity	transport
+JO65_CKANDS_B0D907E5D5	hp3b65_ckands	data.city.fukuyama.hiroshima.jp - 2026年5月新規食品営業許可施設一覧.xlsx	health
+JO67_SOCRATA_03E6D555A7	hp3b67_socrata	datahub.austintexas.gov - Austin Pool Schedule	culture
+JO66_SOCRATA_D00199DE9A	hp3b66_socrata	ptsd-va.data.socrata.com - Suicide and Self-harm Dichotomous Outcomes - Within Arms	health
+JO64_CKANDS_6A65E1625A	hp3b64_ckands	ckan0.cf.opendata.inter.prod-toronto.ca - short-term-rental-registrations-data	unclear
+JO64_CKANDS_0116362F25	hp3b64_ckands	dadesobertes.gva.es - Índice de concentración-diversificación HHI de las Exportaciones e Importaciones de productos por comunidad autónoma	economy
+JO67_CKANDS_3D9C44ABF5	hp3b67_ckands	data.qld.gov.au - 2027 — Kingfisher Bay Jetty tide gauge predicted high/low data	environment
+JO66_CKANDS_082BF5DABE	hp3b66_ckands	dadesobertes.gva.es - Conjuntos de datos - número de visitas	unclear
+JO65_CKANDS_4006B4EF61	hp3b65_ckands	opendata.city.minato.tokyo.jp - 薬局廃止休止一覧2023年度	health
+JO67_CKANDS_9D353807D3	hp3b67_ckands	data.neolaiacampus.eu - UJA Dataset Degress_23-34.csv	unclear
+JO66_CKANDS_8D8CE5AD5C	hp3b66_ckands	admin.opendata.az - Mehmanxana (hotel) və mehmanxana tipli obyektlərin əsas göstəriciləri - CSV (3–6 ay ərzində silinəcək)	culture
+JO67_SOCRATA_934A75F548	hp3b67_socrata	data.montgomerycountymd.gov - Montgomery College Enrollment Data	education
+JO66_SOCRATA_05FF68D191	hp3b66_socrata	fusioncenter.nhit.org - CMS COVID-19 Nursing Home Data	health
+JO66_SOCRATA_DEE4EEB632	hp3b66_socrata	data.weho.org - West Hollywood Visual Survey of Properties Subject to the Seismic Retrofit Ordinances	unclear
+JO66_CKANDS_1A42726E19	hp3b66_ckands	gifu-opendata.pref.gifu.lg.jp - 食品営業届出施設一覧表（令和7年3月31日現在）	health
+JO66_CKANDS_97935E0F1A	hp3b66_ckands	ckan.hoda.jp - 012220_population_202406.xlsx	unclear
+JO67_SOCRATA_28087045E1	hp3b67_socrata	fusioncenter.nhit.org - test API data from healthdata	unclear
+JO63_EUODS_7ADEBDFD6B	hp3b63_euods	data.nantesmetropole.fr — Elections départementales 2021 dans le canton Nantes-6 (second tour)	government
+JO66_SOCRATA_8B70BC5AC2	hp3b66_socrata	corstat.coronaca.gov - CorStat - Budget to Actual RV	budget
+JO63_EUODS_3906ED4098	hp3b63_euods	data.nantesmetropole.fr — Transports en commun TAN - Tarifs 2019/2020	transport
+JO67_SOCRATA_0E3A725F21	hp3b67_socrata	data.montgomeryschoolsmd.org - MCPS School Level ESOL and FARMS	education
+JO67_SOCRATA_3E7AE3C0CB	hp3b67_socrata	data.cityofchicago.org - Vacant and Abandoned Buildings - Violations	unclear
+JO66_SOCRATA_238F8A7DC8	hp3b66_socrata	educationtocareer.data.mass.gov - Where Residents Go to School (Sending)	education
+JO65_EUODS_DA7A80ACCE	hp3b65_ods	aigc.opendatasoft.com - Weather statistics – Hourly	environment
+JO66_CKANDS_52993CE616	hp3b66_ckands	dadesobertes.gva.es - Datos ERTE resueltos 2026-08-07	economy
+JO67_CKANDS_D6F189D4FD	hp3b67_ckands	data.qld.gov.au - Colmslie	unclear
+JO67_SOCRATA_870790DF2C	hp3b67_socrata	performance.princegeorgescountymd.gov - 170- FY19 Proposed, Performance Metrics Obj 5.1	unclear
+JO64_EUODS_2BDE8C3B1C	hp3b64_ods	openenergyhub.ornl.gov — weather.gov - alerts	environment
+JO67_SOCRATA_03351B82F4	hp3b67_socrata	data.montgomerycountymd.gov - Department of Alcohol Beverage Services (ABS) Licensee Data	economy
+JO64_CKANDS_C61324AC0E	hp3b64_ckands	dadosabertos.bndes.gov.br - Operações de exportação pós-embarque - serviços de engenharia	economy
+JO66_SOCRATA_0987493F3D	hp3b66_socrata	data.energystar.gov - ENERGY STAR Certified Boilers	energy_utilities
+JO67_SOCRATA_C9FDE17169	hp3b67_socrata	data.mmcp.ms.gov - AGO_OpenData.DBO.HarrisonCounty_Subdivisions	geo
+JO64_EUODS_F29582E644	hp3b64_ods	data.maine-et-loire.fr — Compte administratif du budget annexe du Département de Maine-et-Loire : Village Saint-Exupéry	budget
+JO65_CKANDS_450E2C93A6	hp3b65_ckands	opendata.ugr.es - estudiantes-matriculados-en-grado-nuevo-ingreso-2018-19.csv	education
+JO64_CKANDS_71CAC004F0	hp3b64_ckands	data.smartdublin.ie - Playing Pitches DCC	culture
+JO66_CKANDS_5A893C451F	hp3b66_ckands	dadosabertos.bndes.gov.br - Por UF - Desembolsos	economy
+JO66_CKANDS_E866845CDE	hp3b66_ckands	energydata.info - GEP Climate Secenario Specs	environment
+JO64_EUODS_D0A39CCDE4	hp3b64_ods	data.saintnazaireagglo.fr — Ycéo - Lignes de transport collectif (GTFS)	transport
+JO65_EUODS_47331C06C5	hp3b65_ods	data.saint-maur.com - Subventions Associations Sportives 2025	budget
+JO63_EUODS_24EA7158F1	hp3b63_euods	data.laregion.fr — Bassins de mobilité en Occitanie	transport
+JO65_CKANDS_D9B1DF88E1	hp3b65_ckands	catalogue.data.wa.gov.au - Pome Fruit Residue Estimate	health
+JO67_SOCRATA_26CE81FED1	hp3b67_socrata	data.ramseycountymn.gov - Assessor Valuation by Jurisdiction All Properties 2020-2021	economy
+JO65_CKANDS_3FEB6C80ED	hp3b65_ckands	data.wprdc.org - 2026 Property Sales Transactions	economy
+JO64_CKANDS_AA94CD0338	hp3b64_ckands	admin.opendata.dk - Transaktioner 2016	unclear
+JO65_EUODS_6109C82420	hp3b65_ods	data.lamayenne.fr - Niveau de diplôme de la population de 15 ans et plus en Mayenne, par genre (INSEE - MELODI)	education
+JO67_CKANDS_3E1F5BCC4D	hp3b67_ckands	opendata.transport.nsw.gov.au - Sculpture by the Sea 2017 - Road Closures	transport
+JO66_CKANDS_833D46B898	hp3b66_ckands	transparenz.karlsruhe.de - Sonderpädagogische Bildungs- und Beratungszentren (SBBZ - Sonder-/Förderschulen)	education
+JO65_EUODS_32C0BCA57E	hp3b65_ods	observatoire.commandepublique-grandest.fr - EGALIM Résultats de campagnes de télédéclaration des cantines	health
+JO64_CKANDS_DF41B9B45D	hp3b64_ckands	opendata.com.pk - Provincial Number of Government Employees by grade and sex.csv	government
+JO66_SOCRATA_74DD6C95E7	hp3b66_socrata	data.macoupincountyil.gov - Animal Control Monthly Board Reports	unclear
+JO67_SOCRATA_E12C494C47	hp3b67_socrata	citydata.mesaaz.gov - Community Services Volunteer Program Hours	unclear
+JO63_EUODS_3C1418C9CB	hp3b63_euods	data.strasbourg.eu — Signalisation horizontale	transport
+JO66_SOCRATA_0BBAE263E1	hp3b66_socrata	data.somervillema.gov - Winter Warming Center Neighbor Feedback Survey Responses	unclear
+JO66_CKANDS_87079B6818	hp3b66_ckands	data.data4citizen.jp - 2023	unclear
+JO67_SOCRATA_C71CE5C1E6	hp3b67_socrata	impact.stlouisco.com - *********TEST********Foster Safe And Secure Nhoods Goal 1 Dataset Completed	unclear
+JO67_SOCRATA_EDCFA0443A	hp3b67_socrata	performance.cityofdavenportiowa.com - Investigated Nuisance Calls	unclear
+JO67_SOCRATA_460826CC7A	hp3b67_socrata	data.norfolk.gov - Permits and Inspections	unclear
+JO67_SOCRATA_9E0ABD8371	hp3b67_socrata	data.kingcounty.gov - November 2022 General Election Final Precinct Results	government
+JO67_ODS_03964FF9F6	hp3b67_ods	opendata.brussel.be - Bibliothèques publiques francophones situées sur le territoire de la Ville de Bruxelles	culture
+JO67_CKANDS_EF1267513A	hp3b67_ckands	admin.opendatani.gov.uk - GP Prescribing Northern Ireland, April 2020	health
+JO63_EUODS_95296A1A58	hp3b63_euods	data.iledefrance.fr — Apprentissage - effectifs par niveau et par année 2006-2013	education
+JO64_EUODS_C063B1D8AF	hp3b64_ods	data.bourgesplus.fr — Ecoles Maternelles - Bourges Plus	education
+JO66_SOCRATA_884AF961D9	hp3b66_socrata	data.energystar.gov - ENERGY STAR Certified Uninterruptible Power Supplies	energy_utilities
+JO67_SOCRATA_83D28AABED	hp3b67_socrata	boulderco.data.socrata.com - City Limits	geo
+JO66_CKANDS_83AEAFB95A	hp3b66_ckands	discover.data.vic.gov.au - All Schools FTE Enrolments - Feb 2008	education
+JO64_EUODS_B38760AD6A	hp3b64_ods	opendata.umea.se — Farligt avfall	environment
+JO67_SOCRATA_192834B443	hp3b67_socrata	data.cambridgema.gov - Housing Stock and Residential Properties by Neighborhood	unclear
+JO66_SOCRATA_9E8F28A395	hp3b66_socrata	healthdata.nj.gov - Percent of Local Health Departments that Achieve Voluntary National Accreditation, New Jersey, by year: Beginning 2012	health
+JO66_SOCRATA_2A2707712E	hp3b66_socrata	controllerdata.lacity.org - Appropriations, Expenditures and Revenues	budget
+JO66_SOCRATA_24320CD735	hp3b66_socrata	corstat.coronaca.gov - Corona Capital Projects	budget
+JO67_SOCRATA_C8351D45A7	hp3b67_socrata	data.princegeorgescountymd.gov - Spending Information for FY 2017	budget
+JO66_SOCRATA_2C65201915	hp3b66_socrata	performance.smcgov.org - Restaurant Health Inspections	health
+JO64_CKANDS_2BC1C0579A	hp3b64_ckands	www.opendata.nhs.scot - Weekly Admissions by Health Board (COVID-19, Flu and RSV)	health
+JO64_EUODS_2C15A576FD	hp3b64_ods	data.teo-paysdelaloire.fr — Stations de mesures piézométriques	environment
+JO65_CKANDS_D4CB128615	hp3b65_ckands	data.renfe.com - Volumen de Viajeros por Franja Horaria (Murcia AM)	transport
+JO64_EUODS_6F5A7E73CD	hp3b64_ods	www.herault-data.fr — Toilettes publiques de l'Hérault	unclear
+JO67_CKANDS_4ED5236E4A	hp3b67_ckands	data.chhs.ca.gov - 2018-2019 FY Hospital Annual Selected File (May 2021 Extract)	health
+JO64_EUODS_56612DB416	hp3b64_ods	data.drees.solidarites-sante.gouv.fr — Les comptes de la santé - Répartition par financeur	health
+JO67_SOCRATA_2042DD70B6	hp3b67_socrata	data.vermont.gov - Rack Prices - Heating Fuel Prices	energy_utilities
+JO66_SOCRATA_1E69897B22	hp3b66_socrata	datahub.usac.org - Cybersecurity Pilot FCC Form 470 Tool Data	unclear
+JO66_CKANDS_10D60CD93F	hp3b66_ckands	data.sanjoseca.gov - Employee Compensation 2018	budget
+JO66_SOCRATA_C5D0344654	hp3b66_socrata	data.datacenterresearch.org - Means Of Transportation to Work	transport
+JO66_SOCRATA_B3AA9C85E2	hp3b66_socrata	data.macoupincountyil.gov - Circuit Clerk Book A Index	unclear
+JO66_SOCRATA_127A3E6020	hp3b66_socrata	fusioncenter.nhit.org - CMS Accountable Care Organizations	health
+JO67_SOCRATA_6BDB82B8F1	hp3b67_socrata	citydata.mesaaz.gov - Business Services - Purchases Against Contracts	budget
+JO63_EUODS_614CAD0B43	hp3b63_euods	data.loire-atlantique.fr — Budgets primitifs et décisions modificatives du budget annexe du Département de Loire-Atlantique : Grand Patrimoine	budget
+JO67_SOCRATA_A0A85045B2	hp3b67_socrata	gnb.socrata.com - Annual generating capacity by type of electricity generation in New Brunswick / Capacité de production annuelle par type de producti	energy_utilities
+JO65_CKANDS_0433476EFF	hp3b65_ckands	catalogodatos.gub.uy - Precipitación y temperaturas extremas. INIA La Estanzuela - 1989	environment
+JO66_SOCRATA_D1C076B940	hp3b66_socrata	data.macoupincountyil.gov - Yearly Court Case Filing Statistics	safety
+JO66_SOCRATA_A56A8531E4	hp3b66_socrata	data.fultoncountyga.gov - Fulton County Population by Age and Sex, 2019	unclear
+JO66_SOCRATA_8447D39ED7	hp3b66_socrata	gnb.socrata.com - NB Top 20 Popular Baby Names 1980-2018 / Les 20 noms de bébé populaire au N.-B. 1980-2018	unclear
+JO65_EUODS_F1D335FB10	hp3b65_ods	data.intodq2.com - Enexis Opwekdata Wind/Zon Grootverbruikers	energy_utilities
+JO66_SOCRATA_A9AE7AF2E1	hp3b66_socrata	data.bayareametro.gov - Vital Signs: Transit Ridership – by Bay Area	transport
+JO67_SOCRATA_EE895DC910	hp3b67_socrata	data.montgomerycountymd.gov - Fiscal Year 2013 Budget	budget
+JO65_CKANDS_59C475C9CA	hp3b65_ckands	opendata.ugr.es - estudiantes-matriculados-en-grado-2022-23.csv	education
+JO66_SOCRATA_DA8DD94097	hp3b66_socrata	data.marincounty.gov - Unclaimed Checks	unclear
+JO66_CKANDS_3F57683E35	hp3b66_ckands	dadesobertes.gva.es - Datos ERTE solicitados 2026-08-06	economy
+JO67_SOCRATA_BE9A886B42	hp3b67_socrata	data.pa.gov - COVID-19 Federal Pharmacy Partners Long Term Care Facility Vaccine Clinics Current Health	health
+JO65_CKANDS_B6A5FBE265	hp3b65_ckands	acikveri.bizizmir.com - 2002 ve 2006 Yılları Arası Acil Başvuru Bilgileri	health
+JO67_SOCRATA_D1B671B114	hp3b67_socrata	performance.cityofdavenportiowa.com - Total Monthly Part I Crimes	safety
+JO64_CKANDS_CA4CEF814B	hp3b64_ckands	opendata.com.pk - yellow_pages_pak_6.csv	economy
+JO67_SOCRATA_8B51035945	hp3b67_socrata	opendata.fcgov.com - Support Fort Collins Business during COVID-19	economy
+JO65_CKANDS_B83639D37A	hp3b65_ckands	opendata.muenchen.de - Tageswerte Wetter 2024	environment
+JO65_CKANDS_1E16B94569	hp3b65_ckands	datos.transporte.gob.ar - Diccionario de datos	unclear
+JO66_SOCRATA_56475B3B0F	hp3b66_socrata	data.bayareametro.gov - Vital Signs: Fatalities From Crashes - Bay Area (2022) DRAFT	safety
+JO66_SOCRATA_E76D837650	hp3b66_socrata	internal.open.piercecountywa.gov - Demographic Birth and Death by County WA	health
+JO63_EUODS_09D17280A5	hp3b63_euods	data.toulouse-metropole.fr — Installations sportives de la ville de Toulouse	culture
+JO67_SOCRATA_53F78D9148	hp3b67_socrata	sharefulton.fultoncountyga.gov - CARES: Business Loan Awards Detail	economy
+JO67_SOCRATA_F06524EEF7	hp3b67_socrata	www.data.act.gov.au - Historic death index	health
+JO67_SOCRATA_AC7E9872DE	hp3b67_socrata	cityofchesapeake.data.socrata.com - ESRI-City Facilities	unclear
+JO63_EUODS_4E6847F1E9	hp3b63_euods	data.loire-atlantique.fr — Familles agréées pour l'adoption en Loire-Atlantique	unclear
+JO67_SOCRATA_9BA8B96D87	hp3b67_socrata	healthdata.nj.gov - Pneumoconiosis death rate among persons aged 15 years and older (per 1,000,000 NJ residents), New Jersey, by year: Beginning 2010	health
+JO65_EUODS_9A41C76947	hp3b65_ods	data.sports.gouv.fr - data-es-par-commune-type-equip	culture
+JO66_CKANDS_8DF5585F5D	hp3b66_ckands	dati.comune.milano.it - ds218_storico_italiani_struttura_presenze.csv	culture
+JO64_CKANDS_004AC2A9EE	hp3b64_ckands	data.wprdc.org - Violations (GeoJSON)	unclear
+JO67_SOCRATA_A38719EB40	hp3b67_socrata	datacatalog.cookcountyil.gov - Comptroller - Annual Salaries - 2013	budget
+JO64_EUODS_50D1C0489C	hp3b64_ods	odisse.santepubliquefrance.fr — Pesticides : exposition professionnelle aux insecticides (Canton)	health
+JO67_CKANDS_33AB0C9CD5	hp3b67_ckands	opendata.transport.nsw.gov.au - TZP24 ERP by LGA 2021-2066	unclear
+JO67_SOCRATA_3788B544D5	hp3b67_socrata	opendata.fcgov.com - Support Fort Collins Business during COVID-19 Product Options search data	economy
+JO65_EUODS_BC2EEEEC2E	hp3b65_ods	bli.huwise.com - offre-formation-globale	education
+JO64_CKANDS_B884D9AD07	hp3b64_ckands	opendata.comune.bari.it - NIC Aprile 2026	unclear
+JO65_CKANDS_BE0DF322B3	hp3b65_ckands	dati.comune.milano.it - ds370_presenze_mensili_regioni_2024.csv	culture
+JO64_CKANDS_F85894775B	hp3b64_ckands	www.opendata.nhs.scot - Flu - Scotland	health
+JO63_EUODS_7B74C1E8C2	hp3b63_euods	data.rennesmetropole.fr — Sites d'embauche des équipes de la Direction de la Voirie en charge de la propreté des voies publiques de Rennes	unclear
+JO66_CKANDS_8798864B60	hp3b66_ckands	data.gov.lv - ekspluatacijas_lietu_dokumenti_f9185aff1fe3d2a6773d24e52fdbfef6e0632b576bd41df06f3b8e15b8dcdf79	unclear
+JO64_EUODS_E6ECFA1634	hp3b64_ods	opendata.umea.se — Energiförbrukning i Geografiska området 113001 (Carlslund)	energy_utilities
+JO65_CKANDS_D2C7CBD6CF	hp3b65_ckands	data.opendevelopmentcambodia.net - Forest cover loss from fire	environment
+JO67_SOCRATA_06136D1A36	hp3b67_socrata	performance.fultoncountyga.gov - Ryan White Performance Measures	health
+JO67_SOCRATA_240F296177	hp3b67_socrata	data.ny.gov - Adult Arrests 18 and Older by County: Beginning 1970	safety
+JO67_SOCRATA_59E916D5A2	hp3b67_socrata	datahub.austintexas.gov - Real-Time Fire Incidents	safety
+JO63_EUODS_3007B591A4	hp3b63_euods	data.iledefrance.fr — Arbres remarquables - 2014	environment
+JO65_CKANDS_5BD75C8926	hp3b65_ckands	ckan.pref.akita.lg.jp - 都市計画事業費	budget
+JO66_SOCRATA_6C6CE7B674	hp3b66_socrata	bythenumbers.sco.ca.gov - Cities that filed late or failed to file FY 2021-22 FTRs	budget
+JO67_SOCRATA_2FCD98AA25	hp3b67_socrata	impact.stlouisco.com - Student Homelessness	education
+JO67_CKANDS_0714E5EDE2	hp3b67_ckands	dados.portoalegre.rs.gov.br - ITBI - Imunidades e Benefícios Fiscais 2025	budget
+JO64_CKANDS_7CBB5EDEE7	hp3b64_ckands	data.milwaukee.gov - CSV	unclear
+JO67_SOCRATA_732AE23598	hp3b67_socrata	health.data.ny.gov - Nursing Home Quality Initiative: Beginning 2012	health
+JO66_CKANDS_26047D31A4	hp3b66_ckands	data.bodik.jp - オープンデータ一覧（Excel版）	unclear
+JO67_CKANDS_E7CD01C272	hp3b67_ckands	data.qld.gov.au - Initiative list	unclear
+JO67_SOCRATA_C53D385C5A	hp3b67_socrata	data.montgomerycountymd.gov - Electrical Building Permits	unclear
+JO65_CKANDS_BD0CBAD049	hp3b65_ckands	dadosabertos.go.gov.br - Arrecadação - Janeiro/2026	budget
+JO65_CKANDS_B578671352	hp3b65_ckands	catalog.data.metro.tokyo.lg.jp - 東京都の人口（推計）（補正）令和8年9月1日現在	unclear
+JO63_EUODS_8692A76D80	hp3b63_euods	data.rennesmetropole.fr — BP 2013 - Ville de Rennes - Budget Annexes	budget
+JO65_CKANDS_62D02363CD	hp3b65_ckands	datos.ose.com.uy - Metadatos – Roturas en la red de agua potable	energy_utilities
+JO65_CKANDS_E4998C0D95	hp3b65_ckands	ckan.pref.akita.lg.jp - ④転入・転出区分、年齢階級、男女別回答者数_秋田県出身者（2019(令和元)年～2025(令和7)年）	unclear
+JO64_CKANDS_0A3395C933	hp3b64_ckands	dati.comune.milano.it - DS920_20261113-230126_sessionDownloadTraffic.csv	unclear
+JO65_EUODS_CA06CC3E3B	hp3b65_ods	cinow.opendatasoft.com - Bexar County Districts Student Enrollment	education
+JO67_SOCRATA_A442BB3897	hp3b67_socrata	data.cityofchicago.org - Libraries - Locations, Contact Information, and Usual Hours of Operation	culture
+JO67_SOCRATA_FCFD9C4221	hp3b67_socrata	data.oaklandca.gov - All license plate reader data (ALPR) 4/1/14 thru 5/31/14	safety
+JO65_CKANDS_ECB0EBF2AE	hp3b65_ckands	datosabiertos.malaga.eu - CSV Sistema Referencia EPSG 4326	geo
+JO65_CKANDS_D5DCF8E433	hp3b65_ckands	opendata.aragon.es - Sistema de cultivo	health
+JO66_CKANDS_B207B0EE80	hp3b66_ckands	www.opendata.nhs.scot - Deaths	health
+JO65_EUODS_9BAF79520B	hp3b65_ods	data.idelis.fr - Grilles des Horaires à l'arrêt IDELIS	transport
+JO66_CKANDS_F33C3402F1	hp3b66_ckands	datosretc.mma.gob.cl - 2014: Generación municipal de residuos no peligrosos	environment
+JO63_EUODS_0BE84178B1	hp3b63_euods	public.opendatasoft.com — County Subdivisions - Vintage/Millésimé - United States of America	geo
+JO63_EUODS_C6E7B2668B	hp3b63_euods	data.rennesmetropole.fr — Massifs floraux du jardin du Thabor	environment
+JO67_SOCRATA_20CC2B95B9	hp3b67_socrata	data.novascotia.ca - Nova Scotia Topographic Database - Digital Terrain Model (DTM)	geo
+JO67_SOCRATA_1B43A7EEAA	hp3b67_socrata	integration-kcmo.data.socrata.com - Zoning	geo
+JO67_SOCRATA_10EA611B62	hp3b67_socrata	albany.data.socrata.com - Albany Operating Budget	budget
+JO65_EUODS_3318F816BC	hp3b65_ods	data.grand-est.education.gouv.fr - Sections internationales - Académie de Strasbourg	education
+JO66_SOCRATA_934C218892	hp3b66_socrata	data.dumfriesva.gov - Average Customer Service Transaction Time	unclear
+JO65_EUODS_E32C709DD0	hp3b65_ods	odds-cd93seinesaintdenis.opendatasoft.com - RSA - Répartition des allocataires selon le type de RSA [Communal]	unclear
+JO66_SOCRATA_8CA7E39654	hp3b66_socrata	cthru.data.socrata.com - Quasi Government Payroll	budget
+JO65_EUODS_CB7EFA24BA	hp3b65_ods	stb.opendatasoft.com - Monthly Employment Data	economy
+JO66_CKANDS_D46C52577D	hp3b66_ckands	admin.opendata.dk - Pr. kvartal - ult. marts 2021	unclear
+JO66_SOCRATA_F916CE35C9	hp3b66_socrata	transparencyarchive.michigan.gov - FY2014 Renaissance Zone Annual Report - Geo Renaissance Zone - Company Specific Subzones	economy
+JO64_EUODS_BD7ED5DCDE	hp3b64_ods	open-data.dortmund.de — Haushalte nach Haushaltstyp seit 2016	unclear
+JO64_EUODS_F49C19CBC0	hp3b64_ods	www.herault-data.fr — Plan départemental des espaces sites et itinéraires	culture
+JO65_EUODS_CCC7845B83	hp3b65_ods	boulognebillancourt-seineouest.opendatasoft.com - Résultats des élections municipales du 22 mars 2026 à Boulogne-Billancourt, 2nd tour	government
+JO66_SOCRATA_AB70948ED8	hp3b66_socrata	data.macoupincountyil.gov - Early, Mail and Grace Period Voting	government
+JO64_CKANDS_DAFBBFD3DD	hp3b64_ckands	opencom.no - Historisk-innbyggere Folkeregisterdata Stavanger.csv	unclear
+JO66_CKANDS_F8CA107CC3	hp3b66_ckands	www.opendata.nhs.scot - Timing of 6-8 Week Review	health
+JO67_CKANDS_05455307EF	hp3b67_ckands	opendata.gov.je - Relative low income by tenure and household type	unclear
+JO65_CKANDS_D3047E0D9E	hp3b65_ckands	data.smartdublin.ie - 2024 Cycle Counts Dublin City	transport
+JO65_EUODS_3E616D3A2B	hp3b65_ods	equipements.sports.gouv.fr - INSEE Communes 2026	geo
+JO66_SOCRATA_5D663DC92B	hp3b66_socrata	performance.fultoncountyga.gov - County Advance Voting Summary	government
+JO66_CKANDS_5E437FEFCE	hp3b66_ckands	datosretc.mma.gob.cl - 2017: Generación municipal de residuos no peligrosos	environment
+JO65_CKANDS_1777BA3CE5	hp3b65_ckands	data.city.fukuyama.hiroshima.jp - 2026年6月新規更新食品営業許可施設一覧.xlsx	health
+JO67_SOCRATA_A2FC2240F2	hp3b67_socrata	data.ny.gov - Lottery Mega Millions Winning Numbers: Beginning 2002	unclear
+JO64_EUODS_9F7D1E0019	hp3b64_ods	data.haute-garonne.fr — ENS - Ferme de Solamoure - Photos	environment
+JO63_EUODS_38F8093D64	hp3b63_euods	data.issy.com — Lieux de vote 2024	government
+JO66_SOCRATA_FE2C72E0A1	hp3b66_socrata	usc.data.socrata.com - Student Proficiency (LA)	education
+JO65_EUODS_2696DD0FB6	hp3b65_ods	cinow.opendatasoft.com - 2024-2025 Mock_File_Agency_1_Demographics	unclear
+JO66_SOCRATA_B37523DCF7	hp3b66_socrata	healthdata.tn.gov - Nashville Air Quality	environment
+JO65_CKANDS_E98D1E6BA3	hp3b65_ckands	data.kyivcity.gov.ua - GTFSStatic	transport
+JO67_SOCRATA_AB01BDAEC6	hp3b67_socrata	data.honolulu.gov - Fiscal Year 2024 Detail Operating Expenditures - Budget and Actual (Draft subject to Audit) 10.30.24	budget
+JO64_CKANDS_682B3C9946	hp3b64_ckands	datos.mininterior.gob.ar - Ingresos y egresos al país - Año 2023	unclear
+JO64_EUODS_AF91CFFC21	hp3b64_ods	www.karudata.com — EMC²: Modes de transport et utilisation des véhicules par individu et secteur de tirage	transport
+JO65_CKANDS_1EEC71826A	hp3b65_ckands	ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2002	unclear
+JO65_EUODS_163C9B6A42	hp3b65_ods	data.mairie-ris-orangis.fr - Conseils Municipaux 2022	government
+JO66_SOCRATA_DEB505E822	hp3b66_socrata	mi-treasury.data.socrata.com - FY2016 Michigan Film And Digital Media Production - Approved Certificate Of Completion Requests	economy
+JO66_CKANDS_166740A7E0	hp3b66_ckands	data.city.sendai.jp - 推計人口及び人口動態_令和8年7月1日時点	unclear
+JO67_SOCRATA_D7029B4317	hp3b67_socrata	impact.stlouisco.com - Budget Office Data	budget
+JO64_EUODS_497B8FA903	hp3b64_ods	data.bourgesplus.fr — Demande de valeurs foncières 2021 - Bourges Plus	economy
+JO67_SOCRATA_8282297AB0	hp3b67_socrata	data.norfolk.gov - MyNorfolk	government
+JO65_EUODS_CF2BAF2E1E	hp3b65_ods	data.villedavray.fr - Participation au premier tour des élections départementales du 20 juin 2021 à Ville-d'Avray	government
+JO67_CKANDS_32C1C195D3	hp3b67_ckands	data.chhs.ca.gov - COVID-19 Vaccines By Demographics by County - Data Dictionary	health
+JO67_SOCRATA_7C6CFF3DA0	hp3b67_socrata	data.mmcp.ms.gov - Continuous Pathway	unclear
+JO65_EUODS_0FCC0B9B26	hp3b65_ods	goldcoast.opendatasoft.com - Gold Coast contracts	budget
+JO64_CKANDS_2A9AED25D4	hp3b64_ckands	api.neso.energy - Upcoming Trades	energy_utilities
+JO66_CKANDS_927BBBB0EF	hp3b66_ckands	data.smartdublin.ie - Data ESRI KBC Dublin current conditions	unclear
+JO64_CKANDS_1C834EDEEF	hp3b64_ckands	data.wprdc.org - [old format] Hourly Air Quality Data (historical archive)	environment
+JO67_CKANDS_539FCD7A4E	hp3b67_ckands	data.chhs.ca.gov - 2017 CY Hospital Annual Selected File (October 2019 Extract)	health
+JO67_CKANDS_F19ABEA898	hp3b67_ckands	admin.opendatani.gov.uk - GP Prescribing Northern Ireland, June 2018	health
+JO67_CKANDS_7C67AC0594	hp3b67_ckands	admin.opendatani.gov.uk - Dispensed Items by GP and Pharmacy, June 2019	health
+JO66_CKANDS_F19AD116F9	hp3b66_ckands	data.sanjoseca.gov - SB272_Systems List	unclear
+JO63_EUODS_BFE83EB81F	hp3b63_euods	data.strasbourg.eu — Lignes de tram	transport
+JO66_CKANDS_A3E986C4BE	hp3b66_ckands	data.ca.gov - 1/1/2021 Vehicle Fuel Type Count by Zip Code	transport
+JO63_EUODS_5EEFB009D1	hp3b63_euods	data.toulouse-metropole.fr — Comptage piétons - 2006 / 2019	transport
+JO67_CKANDS_542F8E3C4E	hp3b67_ckands	admin.opendatani.gov.uk - Dispensed Items by GP and Phamacy, July 2019	health
+JO66_SOCRATA_88662F8B29	hp3b66_socrata	www.transparentrichmond.org - Richmond Area Cars by Type	transport
+JO66_SOCRATA_B77D52649E	hp3b66_socrata	datahub.smcgov.org - School locations	education
+JO66_CKANDS_C9D9392B6F	hp3b66_ckands	ckan.pf-sapporo.jp - 人口動態（住民基本台帳人口）令和8年（2026年）10月中	unclear
+JO67_CKANDS_74118038B0	hp3b67_ckands	data.santamonica.gov - SLE_1_Wages.csv	economy
+JO64_CKANDS_0AC62E3405	hp3b64_ckands	www.datosabiertos.gob.pa - IPHE – Actos Públicos enero 2026	government
+JO67_SOCRATA_D851009062	hp3b67_socrata	performance.smcgov.org - Income By Education (Median individual annual earnings)	unclear
+JO66_CKANDS_D266E0A324	hp3b66_ckands	data.sanantonio.gov - Excel	unclear
+JO67_SOCRATA_DF70C64D7B	hp3b67_socrata	data.cityofnewyork.us - DOB NOW: Build – Job Application Filings	unclear
+JO64_CKANDS_DB5E65705C	hp3b64_ckands	data.corkcity.ie - Cork City Libraries.csv	culture
+JO66_SOCRATA_6215331A2A	hp3b66_socrata	data.fultoncountyga.gov - Superior Court Case Assignments	safety
+JO66_SOCRATA_49D9717D9C	hp3b66_socrata	data.oce.pr.gov - Prórrogas	unclear

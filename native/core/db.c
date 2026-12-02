@@ -413,28 +413,54 @@ static long long db_gate_now(void) {
   return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
 }
 static _Atomic int g_wgate_waiters;
+/* The busy handler runs INSIDE sqlite, holding the connection's own mutex. It
+ * must not block on g_wgate there: the sink takes g_wgate and then the
+ * connection mutex, the handler would take them the other way round, and
+ * ThreadSanitizer reports the inversion (CI 2026-12-02; a deadlock the moment
+ * two threads share one connection). So waiters sleep on a separate condition
+ * that db_writer_leave signals; g_wwait is never held while taking either of
+ * the other two locks. */
+static pthread_mutex_t g_wwait = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t g_wleft = PTHREAD_COND_INITIALIZER;
+static int g_wheld;                 /* a gated writer is inside (under g_wwait) */
+static unsigned long g_wgen;        /* bumped on every leave (under g_wwait) */
 void db_writer_enter(void) {
   atomic_fetch_add(&g_wgate_waiters, 1);
   pthread_mutex_lock(&g_wgate);
   atomic_fetch_sub(&g_wgate_waiters, 1);
   t_wgate_held = 1;
+  pthread_mutex_lock(&g_wwait); g_wheld = 1; pthread_mutex_unlock(&g_wwait);
 }
 /* How many bulk writers are queued behind the gate right now. Optional work
  * that needs the writer (near-duplicate fingerprints) reads this and stands
  * aside when it is non-zero: storing a record outranks clustering it. */
 int db_writer_waiters(void) { return atomic_load(&g_wgate_waiters); }
-void db_writer_leave(void) { t_wgate_held = 0; pthread_mutex_unlock(&g_wgate); }
+void db_writer_leave(void) {
+  pthread_mutex_lock(&g_wwait);
+  g_wheld = 0; g_wgen++;
+  pthread_cond_broadcast(&g_wleft);
+  pthread_mutex_unlock(&g_wwait);
+  t_wgate_held = 0; pthread_mutex_unlock(&g_wgate);
+}
 static int db_gate_busy(void *ctx, int count) {
   long limit = (long)(size_t)ctx;
   long long now = db_gate_now();
   if (count == 0) t_busy_t0 = now;
-  if (now - t_busy_t0 >= limit) return 0;                 /* give up: SQLITE_BUSY */
+  long long left = limit - (now - t_busy_t0);
+  if (left <= 0) return 0;                                /* give up: SQLITE_BUSY */
   if (t_wgate_held) { usleep(1000); return 1; }           /* we are the queued writer; the holder is a small one */
-  if (pthread_mutex_trylock(&g_wgate) == 0) {             /* nobody behind the gate holds it */
-    pthread_mutex_unlock(&g_wgate); usleep(2000); return 1;
+  pthread_mutex_lock(&g_wwait);
+  if (!g_wheld) {                                         /* nobody behind the gate holds it */
+    pthread_mutex_unlock(&g_wwait); usleep(2000); return 1;
   }
-  pthread_mutex_lock(&g_wgate);                           /* sleep until the gated writer commits */
-  pthread_mutex_unlock(&g_wgate);
+  /* Sleep until the gated writer commits, or our own limit runs out. */
+  unsigned long gen = g_wgen;
+  struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts);
+  ts.tv_sec += left / 1000; ts.tv_nsec += (left % 1000) * 1000000L;
+  if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+  while (g_wheld && g_wgen == gen)
+    if (pthread_cond_timedwait(&g_wleft, &g_wwait, &ts) != 0) break;
+  pthread_mutex_unlock(&g_wwait);
   return 1;
 }
 void db_set_busy_ms(sqlite3 *h, long ms) {
