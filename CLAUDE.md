@@ -5,13 +5,12 @@ Rules and pointers only. Dated measurement history lives in `docs/history/`
 contradicts this file, this file is current. Both core rules are one idea: what
 we display is exactly what we actually obtained.
 
-**Registered source count: 105,228** (measured 2026-11-23, `make source-count`; the `geojson-file` test fixture is now behind `JO_TEST_PODS`).
+**Registered source count: 111,255** (measured 2026-12-02, `make source-count` on the merge with main at 9586c7f3; main reads 111,256 because this branch keeps the `geojson-file` test fixture behind `JO_TEST_PODS`).
 That number is dated; `make source-count` and `native/tools/registry-floor.txt`
 (plus `source-floor.txt`) are authoritative. A count is a reading of one tree:
 measure after every merge and re-record both floors (`make source-floor-record
 registry-floor-record`), never add arithmetic. Ledger: `docs/SOURCE_COUNT_LEDGER.md`,
 history `docs/history/source-count-ledger-notes.md`.
-Re-measure after the 2026-11-29 merge with main: main's own reading was 110,168 to 110,255 depending on the pass (ledger notes), this tree's 105,228 predates the merge. Do not add the two.
 
 ## 1. Never fabricate data
 
