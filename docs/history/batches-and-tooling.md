@@ -655,3 +655,73 @@ says why.
 
 <!-- main hunk (diff 2668c4660) -->
 | `tools/audit_batch_emit.py` | rule 4 below: runs each MANIFEST row through the real binary and reads back `emitted N of M`. `--timeout S` moves the kill line; a run that hits it is **`SLOW`**, carrying its partial counts — unmeasured, not failed. **`--file-limit MB` is the OTHER kill line** (2026-11-12): it caps a run's writes through `tools/jo_ulimit.py`'s measured block size, a run that hits it is **`SIZE_CAPPED`**, and the verdict is necessary rather than cosmetic — this tool reads no database, so such a kill used to fall through to the FATAL `NO_RUN_LINE` and blame the batch for a limit the tool imposed. Each run gets a scratch DB from a warm template (it used to write the developer's live DB), and it exits non-zero on UNREGISTERED, UNPARSEABLE, NO_RUN_LINE or when nothing was measured |
+
+
+## Added on main 2026-12-01 (merged 2026-12-04, verbatim added lines)
+
+**The registered count is 111,604** (2026-12-01, `make source-count` on the
+merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
+that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
+reading of the endpoint `CA_BUSINESS_REGISTRIES` now reads
+(`docs/removed-sources-2026-12-01-duplicate.tsv`). Five open items were closed
+in that pass:
+
+* **The 382 staged Japanese WordPress rows were classified BY HAND**, from each
+  of the 97 hosts' own WordPress site name and homepage title
+  (`hp3b69_jpstaged.c`, the hand rows in `docs/batch69-host-classes.tsv`). 346
+  are registered, each naming its publisher's batch-69 collector; 74 sit under
+  the residue collector `hp3b69_jpother` where the host names a body but not
+  its type. 36 are rejected: 8 taken-over or spam domains, 3 shops, 6
+  placeholder `posts` collections. Engine reading: 334 store records; 15 on
+  three hosts failed twice and are kept marked down (rule 1b). The 3 worldwide
+  feeds are registered in `hp3b69_wwstaged.c`.
+* **Overpass `remark` is read** (`overpass_doc_runtime_error`, lib/overpass.c,
+  `test_overpass_remark.c`). A failed query answers HTTP 200 with
+  `"remark": "runtime error: Query timed out in \"query\" at line 1 after 2
+  seconds."` or `"runtime error: Query ran out of memory …"` and an empty
+  `elements` (wording measured on maps.mail.ru, Overpass API 0.7.62.4); a
+  syntax error is an HTTP 400 HTML page. Only a remark beginning
+  `runtime error` is a failure. maps.mail.ru is the fifth mirror: the only one
+  that answers from this container, it flaps (504 on two reads of three), and
+  it served the engine end to end (`national-parks`, 14 records) with
+  `JO_OVERPASS_TOTAL_MS` raised so the walk reached it — the default 300 s
+  budget is spent on the four mirrors before it when they time out.
+* **`CA_BUSINESS_REGISTRIES` is re-pointed, not re-keyed.** Its host
+  `searchapi.mrasservice.ca` is gone from public DNS, so the suspected
+  comma-for-plus key was never measurable there. The successor is
+  `ised-isde.canada.ca/cbr/srch/api/v1/search`: `q=` is required, `page` is
+  1-based (14 other paging spellings return page 1), results past 400 are
+  refused with HTTP 400, and `MRAS_ID` is 146 distinct of 146 over five pages.
+  Engine: 15 of 15 for one company, an honest empty for an impossible name,
+  356 of a declared 408,143 with the truncation notice for a broad word.
+* **`id_keys = "$record"`** (lib/hpengine.c, `hptest` 63–63f) keys a record on
+  a hash of its own fields, skipping names beginning `:` (the platform's) or
+  `_` (the engine's) and `detail.`. It is for a register with no identifier on
+  a platform that re-mints its row id on every dataset replace. 29 Socrata rows
+  carry it; all 18 with a same-day direct count store exactly their
+  distinct-record count (`docs/socrata-record-key-2026-12-01.tsv`). The trade:
+  byte-identical rows store once, and a row the publisher revises arrives as a
+  new record. Two VJSON rows are unchanged, the token being hpengine's. **The
+  token was wrong twice before it was right, and only the engine reading
+  against an independent count showed either**: the in-page guard's content
+  suffix hashes the row id, so identical rows were still kept apart (28,329
+  stored for 24,889 distinct); and a plain sum of FNV field hashes let a +1 in
+  one figure cancel a −1 in another (83,609 stored for 97,258 distinct). **A
+  new key is checked against the distinct count of the data, not against its
+  own fixtures.**
+* **Scheduler workers**: see the reading under "Infrastructure audit".
+
+**Main's count was 111,256** (2026-12-01, `make source-count` on the
+
+  heartbeat's `deferred=N` on the real host before raising it further. **Re-measured
+  2026-12-01 above the default** (fresh database, 240 s each, ramp off,
+  110,959 sources): 40 workers 423 runs (1.76/s, median run 2.7 s), 64 536
+  (2.23/s, 3.1 s), 96 619 (2.58/s, 4.4 s). Throughput rises well under
+  linearly, **and write batches are now refused with "database is locked": 7
+  at 40 workers, 30 at 64, 67 at 96** — each a batch of up to 64 records not
+  stored, disclosed as `EMIT-FAILED` on the run line. The November reading saw
+  none at 40, so this is a second reading that disagrees, not a settled fact.
+  The default stays 40: more workers buy little here and cost stored records.
+  The 6 h policy's ~5 runs/s was not reached at any setting from this
+  container. A boot ramp (`JO_SCHED_RAMP_SEC`, 900 s) instead of a stampede,

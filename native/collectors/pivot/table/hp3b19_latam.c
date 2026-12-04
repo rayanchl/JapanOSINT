@@ -929,7 +929,7 @@ static const hp_source HP3B19_LATAM[] = {
      * onto one value. Socrata's own row id is exact; the pinned order also makes
      * offset paging deterministic. Verified live: 1,000 distinct on page 1 and
      * 2,000 distinct across pages 1-2. */
-    .id_keys = ":id",
+    .id_keys = "$record",   /* was ":id" until 2026-12-01: this dataset is replaced wholesale, so every row id is re-minted on each refresh and the whole dataset was stored again; no publisher key reaches the distinct-record ceiling (docs/socrata-semantic-keys-2026-11-16.tsv), so the key is a hash of the record's own fields. Byte-identical rows store once; a row the publisher revises arrives as a new record. */
     .title_keys = "nombre_proveedor",
     .description = "Every offer submitted electronically through SECOP II: the offer "
       "reference, the date it was registered, the process it belongs "

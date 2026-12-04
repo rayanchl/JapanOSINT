@@ -742,10 +742,18 @@ static const hp_source T[] = {
     .array_path = "items", .id_keys = "id", .title_keys = "name",
     .record_type = "t-bigid", .free_tier = 1, .description = "d" },
 
-  /* 63: a record-jar row (RFC-style "%%"-separated key: value stanzas). */
+  /* 64: a record-jar row (RFC-style "%%"-separated key: value stanzas). */
   { .id = "T_RECJAR", .name = "record jar", .url = "https://x.test/jar.txt", .interval = 3600,
     .mode = HP_RECJAR, .id_keys = "Id", .title_keys = "Name",
     .record_type = "t-recjar", .free_tier = 1, .description = "d" },
+  /* `$record`: a register with no identifier on a platform that mints a new
+   * row id for every row on each refresh (Socrata's `:id`). */
+  { .id = "T_RECKEY", .name = "record-hash key", .url = "https://x.test/rk", .interval = 3600,
+    .array_path = ".", .id_keys = "$record", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+  { .id = "T_RECKEY_OFF", .name = "same body keyed on the row id", .url = "https://x.test/rk",
+    .interval = 3600, .array_path = ".", .id_keys = ":id", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
 
   /* `comma` is the obvious spelling of the default and nothing accepted it:
    * the engine took the first character of an unrecognised value, so 87 rows
@@ -6133,7 +6141,7 @@ int main(void) {
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
 
-  /* 63. The table and record-jar sub-modes run the ONE refusal test.
+  /* 64. The table and record-jar sub-modes run the ONE refusal test.
    *     hp_run_table returned 0 on "no table" and hp_run_recjar never looked at
    *     its body, so a wall / rate-limit / maintenance page served as 200 ended
    *     as records=0 rc=0 with no collector-fetch-failure. */
@@ -6146,7 +6154,7 @@ int main(void) {
   { const cap *nt = NULL;
     ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
        strstr(nt->props, "BOT-WALL") != NULL,
-       "63a: a table row whose 200 is a bot wall discloses the wall");
+       "64a: a table row whose 200 is a bot wall discloses the wall");
     (void)rc; }
   fx_reset();
   fx_add("/reg/list.html", 200,
@@ -6157,7 +6165,7 @@ int main(void) {
   { const cap *nt = NULL;
     ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
        strstr(nt->props, "RATE-LIMIT") != NULL,
-       "63b: a table row whose 200 is a rate-limit page discloses the limiter");
+       "64b: a table row whose 200 is a rate-limit page discloses the limiter");
     (void)rc; }
   /* control: an ordinary page with no table and no refusal words is an honest
    * empty, not a failed fetch. */
@@ -6168,7 +6176,7 @@ int main(void) {
   g_ncap = 0;
   rc = run_source("T_TABLE", "");
   ok(cap_count("collector-fetch-failure", NULL) == 0 && g_ncap == 0,
-     "63c control: a table page with no table and no refusal wording is an honest empty");
+     "64c control: a table page with no table and no refusal wording is an honest empty");
   fx_reset();
   fx_add("/jar.txt", 200,
          "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
@@ -6178,16 +6186,16 @@ int main(void) {
   { const cap *nt = NULL;
     ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
        strstr(nt->props, "BOT-WALL") != NULL,
-       "63d: a record-jar row whose 200 is a bot wall discloses the wall");
+       "64d: a record-jar row whose 200 is a bot wall discloses the wall");
     (void)rc; }
   fx_reset();
   fx_add("/jar.txt", 200, "Id: 1\nName: alpha\n%%\nId: 2\nName: beta\n");
   g_ncap = 0;
   rc = run_source("T_RECJAR", NULL);
   ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && cap_count("t-recjar", NULL) == 2,
-     "63e control: a real record-jar body still stores its records");
+     "64e control: a real record-jar body still stores its records");
 
-  /* 63f. L2: a row's key_env resolves through the one credential reader, so a
+  /* 64f. L2: a row's key_env resolves through the one credential reader, so a
    *      workspace key installed as the per-thread resolver (the `lazy`
    *      dispatch path) reaches an hp row. Env is unset: only the resolver has it. */
   fx_reset();
@@ -6197,7 +6205,63 @@ int main(void) {
   rc = run_source("T_KEYED", "acme");
   jo_env_resolver_set(NULL, NULL);
   ok(g_ncalls == 1 && strstr(g_last_hdrs, "Authorization: Basic d3NrZXk6") != NULL,
-     "63f: an hp row's key_env is read through jo_getenv (resolver key used, env unset)");
+     "64f: an hp row's key_env is read through jo_getenv (resolver key used, env unset)");
+  /* 63. `$record` keys a record on its own fields, not on the platform's row
+   *     id. The same two rows are served twice with different `:id`s and a
+   *     different column order (a wholesale dataset replace): the keys must
+   *     not move. A changed field must move its key. */
+  { char k1[2][256], k2[2][256];
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-bbbb\",\"name\":\"Brix\",\"amount\":20}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63: two different records get two different $record keys");
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k1[i], sizeof k1[i], "%s", g_cap[i].key);
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"amount\":10,\"name\":\"Acme\",\":id\":\"row-cccc\"},"
+           "{\":id\":\"row-dddd\",\"name\":\"Brix\",\"amount\":21}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k2[i], sizeof k2[i], "%s", g_cap[i].key);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(k1[0], k2[0]),
+       "63b: a new :id and a new column order leave the $record key unchanged");
+    ok(g_ncap == 2 && strcmp(k1[1], k2[1]) != 0,
+       "63c: a changed field changes the $record key");
+    /* 63e. Two rows identical but for :id, in ONE page, are one record: the
+     *      in-page guard's content suffix (which hashes :id) must not apply. */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-1\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-2\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(g_cap[0].key, g_cap[1].key) && !strcmp(g_cap[0].key, k1[0]),
+       "63e: rows identical but for :id share one $record key, with no content suffix");
+    /* 63f. Two records whose figures differ by +1 in one column and -1 in
+     *      another are two records. An unmixed sum of FNV field hashes gave
+     *      them one key (Oakland Form 460: 83,609 stored of 97,258 distinct). */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"name\":\"Acme\",\"amount\":\"11\",\"total\":\"20\"},"
+           "{\"name\":\"Acme\",\"amount\":\"10\",\"total\":\"21\"}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63f: offsetting last-digit changes in two fields do not cancel in the key");
+    /* 63d. THE CONTROL: the same two bodies keyed on :id re-key the unchanged
+     *      record, which is the defect the token exists for. */
+    char c1[256] = "", c2[256] = "";
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c1, sizeof c1, "%s", g_cap[0].key);
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-cccc\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c2, sizeof c2, "%s", g_cap[0].key);
+    ok(*c1 && *c2 && strcmp(c1, c2) != 0,
+       "63d: keyed on :id the unchanged record is re-keyed (the control)");
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;
