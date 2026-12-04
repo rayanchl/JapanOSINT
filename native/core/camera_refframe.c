@@ -15,6 +15,7 @@
 #include <string.h>
 #include <time.h>
 #include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 #define RF_HOSTS_MAX 64              /* distinct hosts tracked per tick      */
 
@@ -262,10 +263,7 @@ int camera_refframe_tick(db_handle *db, http_client *http, volatile int *cancel)
   if (!stopped && n < walk) cursor = 0;
   vecindex_meta_set_long(db, vs, "refframe_cursor", (long)cursor);
   char tick[400], now[32];
-  time_t tt = time(NULL);
-  struct tm tm;
-  gmtime_r(&tt, &tm);
-  strftime(now, sizeof now, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_now_s(now, sizeof now);
   snprintf(tick, sizeof tick,
            "{\"at\":\"%s\",\"walked\":%ld,\"due\":%ld,\"fetched\":%ld,\"failed\":%ld,"
            "\"not_preserved\":%ld,\"not_indexable\":%ld,\"no_feed\":%ld,"

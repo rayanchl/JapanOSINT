@@ -19,6 +19,7 @@
 #include <time.h>
 #include <pthread.h>
 #include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 /* first balanced {...} → cJSON (== JS extractJson). */
 static cJSON *extract_json(const char *raw) {
@@ -1068,8 +1069,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   char title[320];
   snprintf(title, sizeof title, "OSINT search: %s", query);
   char nowiso[32];
-  time_t tt = time(NULL); struct tm g; gmtime_r(&tt, &g);
-  strftime(nowiso, sizeof nowiso, "%Y-%m-%dT%H:%M:%SZ", &g);
+  jo_iso_now_s(nowiso, sizeof nowiso);
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "query", query);
   cJSON_AddStringToObject(props, "phase", "completed");

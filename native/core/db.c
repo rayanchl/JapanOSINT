@@ -28,6 +28,7 @@ int sqlite3_vec_init(sqlite3 *db, char **pzErrMsg, const sqlite3_api_routines *p
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include "../lib/joclock.h"
 
 /* JO_REPO_ROOT is -D'd by the Makefile to the JapanOSINT repo root so the
  * binary finds the DB + schema without args; JO_DB / JO_SCHEMA env override. */
@@ -408,10 +409,7 @@ static void vec_register(void) {
 static pthread_mutex_t g_wgate = PTHREAD_MUTEX_INITIALIZER;
 static __thread int t_wgate_held;
 static __thread long long t_busy_t0;
-static long long db_gate_now(void) {
-  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
-  return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
-}
+static long long db_gate_now(void) { return jo_mono_ms(); }
 static _Atomic int g_wgate_waiters;
 /* The busy handler runs INSIDE sqlite, holding the connection's own mutex. It
  * must not block on g_wgate there: the sink takes g_wgate and then the
@@ -477,10 +475,7 @@ long db_busy_ms_get(sqlite3 *h) {
 }
 
 typedef struct { long limit_ms; long long tw; char first[140]; int in_txn; long nstmt; } db_trace_ctx;
-static long long db_trace_now(void) {
-  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
-  return (long long)t.tv_sec * 1000LL + t.tv_nsec / 1000000L;
-}
+static long long db_trace_now(void) { return jo_mono_ms(); }
 static int db_slow_trace(unsigned mask, void *ctx, void *p, void *x) {
   (void)mask;
   db_trace_ctx *c = (db_trace_ctx *)ctx;
@@ -644,14 +639,180 @@ static void ensure_parent_dir(const char *path) {
 static void alert_events_unique_migrate(db_handle *db);   /* below db_open */
 static void anomaly_verdict_migrate(db_handle *db);       /* below db_open */
 
-/* Schema version stamped into `PRAGMA user_version` (audit OPS-05). Bump it
- * when a change to schema.sql or the boot migrations below is one an OLDER
- * binary must not run against (a column it does not know, a re-keyed table).
- * It is a gate, not a migration list: migrations remain the idempotent
- * ensure_column() and the *_migrate() passes. A database stamped by a NEWER binary is
- * refused at open, before any statement touches it. 0 = a database from before
- * stamping existed, which is stamped on its first successful open. */
-#define JO_SCHEMA_VERSION 1
+/* ORDERED MIGRATIONS (audit OPS-05). `PRAGMA user_version` is the number of
+ * the last migration this file has had applied; JO_SCHEMA_VERSION is the
+ * number of the last one in the table below. db_open() runs, in order, every
+ * migration whose version is above the file's, each in ONE transaction that
+ * also stamps its own version (so a failed one rolls back and leaves the old
+ * number, and the next boot retries it). A file stamped by a NEWER binary is
+ * refused at open, before any statement touches it.
+ *
+ * To change the schema in a way an older binary must not run against: append
+ * a row (next number, never renumber, never edit a shipped row's effect) and
+ * bump JO_SCHEMA_VERSION. Every migration must be idempotent: a database
+ * stamped 1 before this table existed has had SOME of the column adds applied
+ * by earlier binaries and not others, and a fresh database (version 0) runs
+ * the whole table over the schema.sql it was just given. ensure_column()
+ * probes table_info, which is what makes that safe.
+ *
+ *   own_txn = 0  the runner wraps fn in BEGIN IMMEDIATE ... COMMIT.
+ *   own_txn = 1  fn manages its own transaction (it needs writable_schema or
+ *                a temp table across COMMIT); the runner stamps afterwards.
+ *
+ * What stays OUTSIDE the table: alert_events_unique_migrate() and
+ * anomaly_verdict_migrate() (self-guarded repairs of an index and a CHECK
+ * that a deployed database can lack at ANY version: tests drop the index at
+ * the current version and expect the next open to rebuild it), and the
+ * per-module *_migrate()/ensure_schema() passes below (translate, media, FTS, ...). They are not versioned steps:
+ * they run on every boot, are cheap when there is nothing to do, and several
+ * create indexes over columns migration 2 adds. ALTER TABLE ADD COLUMN calls
+ * in OTHER modules (collector_ttl, entity_stats, tenantapi, station_merges,
+ * vecindex) are likewise still ad hoc. */
+#define JO_SCHEMA_VERSION 2
+
+typedef struct {
+  int version;
+  const char *name;
+  int own_txn;
+  void (*fn)(db_handle *db);
+} db_migration;
+
+/* 2: every column added to a schema.sql table after the table was first
+ * created. The statements are the ones db_open() used to run inline on every
+ * boot, in the same order. */
+static void mig_boot_columns(db_handle *db) {
+  ensure_column(db, "sources", "schedule_mode",
+    "TEXT NOT NULL DEFAULT 'map_cron' "
+    "CHECK(schedule_mode IN ('map_cron','search_only'))");
+
+  /* Where a collector stopped reading, so a collection larger than one run's
+   * page budget is read over a cycle rather than from page 1 forever
+   * (source.h's resume_in / resume_out, core/scheduler.c's resume load/store).
+   * One row per scheduled source already exists here; this is one more column
+   * on it, not a table of its own. */
+  ensure_column(db, "source_sched_state", "resume_token", "TEXT");
+  /* The cadence an adaptive row re-measured from its newest stored item
+   * (source_def.adaptive_interval, core/scheduler.c sched_freshness_measure).
+   * NULL = not measured / undated rows: the declared interval stands. */
+  ensure_column(db, "source_sched_state", "freshness_interval", "INTEGER");
+
+  /* Notification inbox (roadmap item 11): read/unread state per event. */
+  ensure_column(db, "alert_events", "read_at", "TEXT");
+  /* The rule's name, stamped when the rule is deleted: events outlive their
+   * rule (they are the inbox's history), and the inbox/export still name it. */
+  ensure_column(db, "alert_events", "rule_name", "TEXT");
+
+  /* Correlation scoring (roadmap item 22): significance over co-mention
+   * edges. NULL until the stats pod has run, and NULL for pairs below the
+   * support floor — a missing score is "not enough evidence", not zero. */
+  ensure_column(db, "entity_relationships", "pmi",      "REAL");
+  ensure_column(db, "entity_relationships", "lift",     "REAL");
+  ensure_column(db, "entity_relationships", "co_count", "INTEGER");
+  ensure_column(db, "entity_relationships", "stats_at", "TEXT");
+
+  /* Breach exposure monitoring (roadmap item 24): the email host, so a domain
+   * monitor is an index seek instead of an unindexable LIKE '%@host' scan over
+   * the whole corpus. The INDEX on this column is created by
+   * breach_monitor_migrate(), not schema.sql — schema.sql runs above this
+   * block, so it would reference a column that does not exist yet. */
+  ensure_column(db, "breach_items", "value_domain", "TEXT");
+
+  /* House rule 4b, "emitting is not storing either". fetch_log.records_fetched
+   * counts emit() CALLS; this counts the DISTINCT rows those calls left
+   * behind. They differ whenever a source's records key onto each other in the
+   * sink's uid — ECDC_RESPIRATORY emitted 12,648 and stored 31 — and until
+   * this column existed there was nowhere to see that except by eye, in one
+   * run, on stderr.
+   *
+   * NO DEFAULT, deliberately. Every fetch_log row written before this
+   * migration is NULL here, and NULL is the truth about them: the number was
+   * not measured. A `DEFAULT 0` would backfill the entire history with a
+   * measurement nobody took and make every archived run look like total loss.
+   * A NEGATIVE value is a floor, not a count — see fetch_log_set_stored() in
+   * core/scheduler.c. */
+  ensure_column(db, "fetch_log", "stored", "INTEGER");
+  /* transfer size of the run (every response body, retries included); NULL
+   * on rows written before the column existed = not measured */
+  ensure_column(db, "fetch_log", "bytes_fetched", "INTEGER");
+
+  /* Evidence capture (roadmap 17) is per-source OPT-IN and defaults OFF. 415
+   * sources on schedules down to 60s would fill a disk in days otherwise, and
+   * the hot-path check fails closed if this column is missing. */
+  ensure_column(db, "sources", "capture_evidence", "INTEGER NOT NULL DEFAULT 0");
+
+  /* Content change detection (roadmap 26). watch_content is tri-state:
+   * NULL = use the source type's default, 0 = never, 1 = always. Its index is
+   * created inside content_change_ensure_schema() for the same reason as
+   * above — the column does not exist when schema.sql runs. */
+  ensure_column(db, "sources", "watch_content", "INTEGER");
+  /* DERIVED labels, never renames (core/source_category.h): `category` stays
+   * what the source declared; these say which of source.h's 31 categories it
+   * belongs to and how that was decided ('declared' | 'derived'). */
+  ensure_column(db, "sources", "category_canonical", "TEXT");
+  ensure_column(db, "sources", "category_provenance", "TEXT");
+  ensure_column(db, "sources", "category_confidence", "REAL");
+  /* What a pivot can be asked about (core/source_card.h: a SC_ET_* mask
+   * derived from its declaration) and the facts it was derived from. NULL on
+   * a non-pivot; 0 with NULL provenance on an unlabelled pivot. */
+  ensure_column(db, "sources", "entity_types", "INTEGER");
+  ensure_column(db, "sources", "entity_types_provenance", "TEXT");
+  /* The workspace run list names each run's query (searchapi_runs). */
+  ensure_column(db, "search_run_owners", "query", "TEXT");
+
+  /* Media analysis (roadmap 27). media_migrate() owns the rest, including the
+   * one index that references the column added just above. */
+  ensure_column(db, "intel_items", "media_scanned_at", "TEXT");
+
+  /* Camera stills (roadmap 28). Cameras are intel_items rows
+   * ("camera-discovery|<uid>") — there is no separate cameras table — so the
+   * opt-in flag lives there. camera_stills_migrate() owns the partial index
+   * over it, for the usual schema.sql-ordering reason. */
+  ensure_column(db, "intel_items", "capture_stills", "INTEGER NOT NULL DEFAULT 0");
+
+  /* The sink's unchanged-re-fetch path (core/intel.c, UNCHANGED RE-FETCH):
+   * content_hash is the 128-bit digest of what the upsert writes, compared on
+   * the next fetch of the same uid; last_seen_at is the one column a re-fetch
+   * of unchanged content still moves. Unindexed on purpose — that is what
+   * makes the write cheap. NULL on every row written before the column existed,
+   * which just means its first re-fetch is a full write, as before. */
+  ensure_column(db, "intel_items", "content_hash", "BLOB");
+  ensure_column(db, "intel_items", "last_seen_at", "TEXT");
+}
+
+static const db_migration DB_MIGRATIONS[] = {
+  { 2, "boot-columns",             0, mig_boot_columns },
+};
+
+/* Run the migrations above `from`. 0 = every one applied and stamped. */
+static int db_run_migrations(db_handle *db, int from) {
+  for (size_t i = 0; i < sizeof DB_MIGRATIONS / sizeof DB_MIGRATIONS[0]; i++) {
+    const db_migration *m = &DB_MIGRATIONS[i];
+    if (m->version <= from) continue;
+    char pv[48], *err = NULL;
+    snprintf(pv, sizeof pv, "PRAGMA user_version=%d;", m->version);
+    if (!m->own_txn) {
+      if (sqlite3_exec(db->h, "BEGIN IMMEDIATE;", NULL, NULL, &err) != SQLITE_OK) goto fail;
+      m->fn(db);
+      if (sqlite3_exec(db->h, pv, NULL, NULL, &err) != SQLITE_OK ||
+          sqlite3_exec(db->h, "COMMIT;", NULL, NULL, &err) != SQLITE_OK) {
+        sqlite3_exec(db->h, "ROLLBACK;", NULL, NULL, NULL);
+        goto fail;
+      }
+    } else {
+      m->fn(db);
+      if (sqlite3_exec(db->h, pv, NULL, NULL, &err) != SQLITE_OK) goto fail;
+    }
+    fprintf(stderr, "[db] schema version %d -> %d (%s)\n", from, m->version, m->name);
+    from = m->version;
+    continue;
+fail:
+    fprintf(stderr, "[db] migration %d (%s) failed: %s\n", m->version, m->name,
+            err ? err : sqlite3_errmsg(db->h));
+    sqlite3_free(err);
+    return 1;
+  }
+  return 0;
+}
 
 static int db_user_version(db_handle *db) {
   sqlite3_stmt *st = NULL;
@@ -712,69 +873,17 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
    * SQLite has no "ADD COLUMN IF NOT EXISTS", and schema.sql re-runs on every
    * boot, so a bare ALTER would error on the second start. ensure_column()
    * probes table_info first — this is THE way to add a column in this
-   * codebase; do not append it to the generated schema.sql instead, because
+   * codebase, inside a numbered migration (DB_MIGRATIONS above); do not
+   * append it to the generated schema.sql instead, because
    * CREATE TABLE IF NOT EXISTS silently skips an existing table and the
    * column would never appear on any deployed database. */
-  ensure_column(db, "sources", "schedule_mode",
-    "TEXT NOT NULL DEFAULT 'map_cron' "
-    "CHECK(schedule_mode IN ('map_cron','search_only'))");
-
-  /* Where a collector stopped reading, so a collection larger than one run's
-   * page budget is read over a cycle rather than from page 1 forever
-   * (source.h's resume_in / resume_out, core/scheduler.c's resume load/store).
-   * One row per scheduled source already exists here; this is one more column
-   * on it, not a table of its own. */
-  ensure_column(db, "source_sched_state", "resume_token", "TEXT");
-  /* The cadence an adaptive row re-measured from its newest stored item
-   * (source_def.adaptive_interval, core/scheduler.c sched_freshness_measure).
-   * NULL = not measured / undated rows: the declared interval stands. */
-  ensure_column(db, "source_sched_state", "freshness_interval", "INTEGER");
-
-  /* Notification inbox (roadmap item 11): read/unread state per event. */
-  ensure_column(db, "alert_events", "read_at", "TEXT");
-  /* The rule's name, stamped when the rule is deleted: events outlive their
-   * rule (they are the inbox's history), and the inbox/export still name it. */
-  ensure_column(db, "alert_events", "rule_name", "TEXT");
+  if (db_run_migrations(db, file_ver < 0 ? 0 : file_ver) != 0) {
+    sqlite3_close_v2(db->h);
+    db->h = NULL;
+    return 1;
+  }
   alert_events_unique_migrate(db);
   anomaly_verdict_migrate(db);
-
-  /* Correlation scoring (roadmap item 22): significance over co-mention
-   * edges. NULL until the stats pod has run, and NULL for pairs below the
-   * support floor — a missing score is "not enough evidence", not zero. */
-  ensure_column(db, "entity_relationships", "pmi",      "REAL");
-  ensure_column(db, "entity_relationships", "lift",     "REAL");
-  ensure_column(db, "entity_relationships", "co_count", "INTEGER");
-  ensure_column(db, "entity_relationships", "stats_at", "TEXT");
-
-  /* Breach exposure monitoring (roadmap item 24): the email host, so a domain
-   * monitor is an index seek instead of an unindexable LIKE '%@host' scan over
-   * the whole corpus. The INDEX on this column is created by
-   * breach_monitor_migrate(), not schema.sql — schema.sql runs above this
-   * block, so it would reference a column that does not exist yet. */
-  ensure_column(db, "breach_items", "value_domain", "TEXT");
-
-  /* House rule 4b, "emitting is not storing either". fetch_log.records_fetched
-   * counts emit() CALLS; this counts the DISTINCT rows those calls left
-   * behind. They differ whenever a source's records key onto each other in the
-   * sink's uid — ECDC_RESPIRATORY emitted 12,648 and stored 31 — and until
-   * this column existed there was nowhere to see that except by eye, in one
-   * run, on stderr.
-   *
-   * NO DEFAULT, deliberately. Every fetch_log row written before this
-   * migration is NULL here, and NULL is the truth about them: the number was
-   * not measured. A `DEFAULT 0` would backfill the entire history with a
-   * measurement nobody took and make every archived run look like total loss.
-   * A NEGATIVE value is a floor, not a count — see fetch_log_set_stored() in
-   * core/scheduler.c. */
-  ensure_column(db, "fetch_log", "stored", "INTEGER");
-  /* transfer size of the run (every response body, retries included); NULL
-   * on rows written before the column existed = not measured */
-  ensure_column(db, "fetch_log", "bytes_fetched", "INTEGER");
-
-  /* Evidence capture (roadmap 17) is per-source OPT-IN and defaults OFF. 415
-   * sources on schedules down to 60s would fill a disk in days otherwise, and
-   * the hot-path check fails closed if this column is missing. */
-  ensure_column(db, "sources", "capture_evidence", "INTEGER NOT NULL DEFAULT 0");
 
   /* Translation (roadmap 29) owns its own migration: its pending-scan partial
    * index references title_en/translated_at/translate_failed, which do not
@@ -799,47 +908,9 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
    * idx_intel_items_cluster and its partial backfill index both reference
    * columns added below, so they cannot live in schema.sql either. */
   simhash_ensure_schema(db);
-
-  /* Content change detection (roadmap 26). watch_content is tri-state:
-   * NULL = use the source type's default, 0 = never, 1 = always. Its index is
-   * created inside content_change_ensure_schema() for the same reason as
-   * above — the column does not exist when schema.sql runs. */
-  ensure_column(db, "sources", "watch_content", "INTEGER");
-  /* DERIVED labels, never renames (core/source_category.h): `category` stays
-   * what the source declared; these say which of source.h's 31 categories it
-   * belongs to and how that was decided ('declared' | 'derived'). */
-  ensure_column(db, "sources", "category_canonical", "TEXT");
-  ensure_column(db, "sources", "category_provenance", "TEXT");
-  ensure_column(db, "sources", "category_confidence", "REAL");
-  /* What a pivot can be asked about (core/source_card.h: a SC_ET_* mask
-   * derived from its declaration) and the facts it was derived from. NULL on
-   * a non-pivot; 0 with NULL provenance on an unlabelled pivot. */
-  ensure_column(db, "sources", "entity_types", "INTEGER");
-  ensure_column(db, "sources", "entity_types_provenance", "TEXT");
-  /* The workspace run list names each run's query (searchapi_runs). */
-  ensure_column(db, "search_run_owners", "query", "TEXT");
   content_change_ensure_schema(db);
-
-  /* Media analysis (roadmap 27). media_migrate() owns the rest, including the
-   * one index that references the column added just above. */
-  ensure_column(db, "intel_items", "media_scanned_at", "TEXT");
   media_migrate(db);
-
-  /* Camera stills (roadmap 28). Cameras are intel_items rows
-   * ("camera-discovery|<uid>") — there is no separate cameras table — so the
-   * opt-in flag lives there. camera_stills_migrate() owns the partial index
-   * over it, for the usual schema.sql-ordering reason. */
-  ensure_column(db, "intel_items", "capture_stills", "INTEGER NOT NULL DEFAULT 0");
   camera_stills_migrate(db);
-
-  /* The sink's unchanged-re-fetch path (core/intel.c, UNCHANGED RE-FETCH):
-   * content_hash is the 128-bit digest of what the upsert writes, compared on
-   * the next fetch of the same uid; last_seen_at is the one column a re-fetch
-   * of unchanged content still moves. Unindexed on purpose — that is what
-   * makes the write cheap. NULL on every row written before the column existed,
-   * which just means its first re-fetch is a full write, as before. */
-  ensure_column(db, "intel_items", "content_hash", "BLOB");
-  ensure_column(db, "intel_items", "last_seen_at", "TEXT");
 
   /* Stories and novelty from the embedding pod's post-batch hook (core/
    * story.h): intel_items.story_id (separate from simhash's cluster_id) and
@@ -872,17 +943,6 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
    * boot cost stays bounded on a large corpus instead of growing with it. */
   sqlite3_exec(db->h, "PRAGMA analysis_limit=1000;", NULL, NULL, NULL);
   sqlite3_exec(db->h, "PRAGMA optimize;", NULL, NULL, NULL);
-
-  /* Every migration above succeeded (each failure path returned). Stamp now,
-   * never earlier, so a half-migrated file keeps its old version. */
-  if (file_ver != JO_SCHEMA_VERSION) {
-    char pv[48];
-    snprintf(pv, sizeof pv, "PRAGMA user_version=%d;", JO_SCHEMA_VERSION);
-    if (sqlite3_exec(db->h, pv, NULL, NULL, NULL) == SQLITE_OK)
-      fprintf(stderr, "[db] schema version %d -> %d\n", file_ver, JO_SCHEMA_VERSION);
-    else
-      fprintf(stderr, "[db] could not stamp schema version: %s\n", sqlite3_errmsg(db->h));
-  }
 
   fprintf(stderr, "[db] opened %s, schema applied (%d objects)\n",
           dbp, db_object_count(db));

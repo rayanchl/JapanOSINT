@@ -227,14 +227,7 @@ char *embed_bound_text(const char *text) {
 
 /* The shape of intel_items.fetched_at (core/intel.c iso_now). */
 static void iso_ms(char *buf, size_t n, long long ms) {
-  time_t t = (time_t)(ms / 1000);
-  struct tm tm;
-  gmtime_r(&t, &tm);
-  snprintf(buf, n, "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ",
-           (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
-           (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
-           (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u,
-           (unsigned)(ms % 1000) % 1000u);
+  jo_iso_fmt((time_t)(ms / 1000), (int)((ms % 1000 + 1000) % 1000), buf, n);
 }
 
 /* Parse "YYYY-MM-DDTHH:MM:SS[.mmm]Z" to epoch ms; -1 if it is not that. */

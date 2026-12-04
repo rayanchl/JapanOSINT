@@ -28,6 +28,7 @@
 #include <string.h>
 #include <time.h>
 #include "lib/joenv.h"
+#include "../../lib/joclock.h"
 
 #define BODY_CAP 2000
 
@@ -239,10 +240,7 @@ static int memory_sync(db_handle *db, http_client *http) {
   if (n > 0) {
     llm_client llm = { .http = http, .base_url = base, .interactive = 0 };
     char now[32];
-    time_t t = time(NULL);
-    struct tm tm;
-    gmtime_r(&t, &tm);
-    strftime(now, sizeof now, "%Y-%m-%dT%H:%M:%S.000Z", &tm);
+    jo_iso_now_ms0(now, sizeof now);
     vecindex_stats st = {0};
     rc = vecindex_sync(db, &anomaly_vec_spec, &llm, model, it, n, 32, now, now, &st);
     if (st.embedded)

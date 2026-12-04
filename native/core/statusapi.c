@@ -24,6 +24,7 @@
 #include <sys/time.h>
 #include <pthread.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
+#include "../lib/joclock.h"
 
 static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
@@ -275,8 +276,7 @@ static sched_t *load_sched(db_handle *db, int *out_n) {
 }
 
 static void iso_epoch(long long t, char *buf, size_t n) {
-  time_t tt = (time_t)t; struct tm tm; gmtime_r(&tt, &tm);
-  strftime(buf, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_epoch_s((time_t)t, buf, n);
 }
 
 /* The `sched` object on a status row. Two quarantines are reported side by
