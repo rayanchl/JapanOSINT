@@ -95,7 +95,8 @@ static const hp_source HP3_CORP[] = {
     .record_type = "company-record",
     .tags = "\"corporate\",\"norway\",\"registry\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.brreg.no/enhetsregisteret/api/enheter?navn={q}&size=100",
+    .url = "https://data.brreg.no/enhetsregisteret/api/enheter?navn={q}&size=100&sort=organisasjonsnummer,asc",
+    .page_param = "page", .page_zero_based = 1,
     .array_path = "_embedded.enheter",
     .description = "The Norwegian central coordinating register: organisation "
       "number, name, legal form, industry code, registered and business "
@@ -200,6 +201,7 @@ static const hp_source HP3_CORP[] = {
     .tags = "\"crypto\",\"blockchain\",\"bitcoin\",\"wallet\"",
     .mode = HP_JSON, .want = HP_BTC, .free_tier = 1,
     .url = "https://blockchain.info/rawaddr/{q}?limit=50",
+    .page_walk = 1,
     .id_keys = "hash",
     .title_keys = "hash",
     .description = "The complete on-chain history of a Bitcoin address: total "
