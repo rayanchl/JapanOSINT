@@ -2177,12 +2177,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/open_ccam/records?limit=100&offset=0&order_by=acte_ccam_phase%2Cnb_actes%2Ccom_code",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/open_ccam/exports/json",   /* whole dataset in one request: 1040939 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset 'open_ccam' ('Open CCAM') on the European "
       "open-data portal hub.huwise.com (portal's own dataset). Records "
@@ -3981,12 +3979,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/comptes-des-collectivites/records?limit=100&offset=0&order_by=depcom%2Cpopulation%2Cproduits_total",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/comptes-des-collectivites/exports/json",   /* whole dataset in one request: 697516 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "commune",
     .description = "OpenDataSoft dataset 'comptes-des-collectivites' ('Comptes des "
       "Collectivités') on the European open-data portal hub.huwise.com "
@@ -4729,12 +4725,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/estadisticas-web-dispositivos-historico-xi-legislatura/records?limit=100&offset=0&order_by=idsite%2Cdispositivo_label%2Cfecha",
-    .array_path = "results",
+    .url = "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/estadisticas-web-dispositivos-historico-xi-legislatura/exports/json",   /* whole dataset in one request: 256224 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "dispositivo_label,vista",
     .id_keys = "idsite+dispositivo_label+fecha",
     .description = "OpenDataSoft dataset "
@@ -6256,12 +6250,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_debits-futurs-statistiques-stations-pdl/records?limit=100&offset=0&order_by=resultat%2Ccode_territoire%2Ccode_point",
-    .array_path = "results",
+    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_debits-futurs-statistiques-stations-pdl/exports/json",   /* whole dataset in one request: 1233000 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "'837810944_debits-futurs-statistiques-stations-pdl' "
@@ -8299,12 +8291,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/poblacion-de-referencia-2020/records?limit=100&offset=0&order_by=edad%2Czona_basica_de_salud_codigo%2Csexo",
-    .array_path = "results",
+    .url = "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/poblacion-de-referencia-2020/exports/json",   /* whole dataset in one request: 49656 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "edad+zona_basica_de_salud_codigo+sexo",
     .description = "OpenDataSoft dataset 'poblacion-de-referencia-2020' ('Población "
@@ -8472,12 +8462,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/electionref-france-resultats-regionales-bureau-vote-millesime/records?limit=100&offset=0&order_by=id_bureau%2Ccom_code_scrutin%2Cvoix",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/electionref-france-resultats-regionales-bureau-vote-millesime/exports/json",   /* whole dataset in one request: 1724728 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "'electionref-france-resultats-regionales-bureau-vote-millesime' "
@@ -12460,12 +12448,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://transparencia.sns.gov.pt/api/explore/v2.1/catalog/datasets/contagem-dos-dias-de-ausencia-ao-trabalho-segundo-o-motivo-de-ausencia/records?limit=100&offset=0&order_by=entidade%2Ctipologia_de_ausencia%2Ctempo",
-    .array_path = "results",
+    .url = "https://transparencia.sns.gov.pt/api/explore/v2.1/catalog/datasets/contagem-dos-dias-de-ausencia-ao-trabalho-segundo-o-motivo-de-ausencia/exports/json",   /* whole dataset in one request: 120614 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "entidade+tipologia_de_ausencia+tempo",
     .description = "OpenDataSoft dataset "
@@ -13892,12 +13878,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/demographyref-france-pop-active-sexe-activite-commune-millesime/records?limit=100&offset=0&order_by=value%2Cvariable_code",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/demographyref-france-pop-active-sexe-activite-commune-millesime/exports/json",   /* whole dataset in one request: 1375704 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "variable_label,variable_code",
     .description = "OpenDataSoft dataset "
       "'demographyref-france-pop-active-sexe-activite-commune-millesime' "
@@ -14347,12 +14331,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cityofsalinas.opendatasoft.com/api/explore/v2.1/catalog/datasets/parcels/records?limit=100&offset=0&order_by=name",
-    .array_path = "results",
+    .url = "https://cityofsalinas.opendatasoft.com/api/explore/v2.1/catalog/datasets/parcels/exports/json",   /* whole dataset in one request: 29905 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "name",
     .description = "OpenDataSoft dataset 'parcels' ('Parcels') on the European "
@@ -14634,12 +14616,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/subvenciones-covid19/records?limit=100&offset=0&order_by=indice",
-    .array_path = "results",
+    .url = "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/subvenciones-covid19/exports/json",   /* whole dataset in one request: 36354 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "indice",
     .description = "OpenDataSoft dataset 'subvenciones-covid19' ('Subvenciones "
@@ -15169,12 +15149,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.peclet.com.au/api/explore/v2.1/catalog/datasets/address-western-parklands/records?limit=100&offset=0&order_by=unique_id",
-    .array_path = "results",
+    .url = "https://data.peclet.com.au/api/explore/v2.1/catalog/datasets/address-western-parklands/exports/json",   /* whole dataset in one request: 561087 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "address,unique_id",
     .id_keys = "unique_id",
     .description = "OpenDataSoft dataset 'address-western-parklands' ('Addresses - "
@@ -16997,12 +16975,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/waldeggtrail/records?limit=100&offset=0&order_by=datum%2Cid",
-    .array_path = "results",
+    .url = "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/waldeggtrail/exports/json",   /* whole dataset in one request: 35040 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "datum+id",
     .description = "OpenDataSoft dataset 'waldeggtrail' ('Mountainbikezählungen "
@@ -24012,12 +23988,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/buildingref-france-dpe-logements-neufs/records?limit=100&offset=0&order_by=numero_dpe",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/buildingref-france-dpe-logements-neufs/exports/json",   /* whole dataset in one request: 1465649 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom_commune_ban,nom_rue_ban,nom_residence,etiquette_dpe_libelle",
     .id_keys = "numero_dpe",
     .description = "OpenDataSoft dataset 'buildingref-france-dpe-logements-neufs' "
@@ -25368,12 +25342,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_rare_comp_omr_national/records?limit=100&offset=0",
-    .array_path = "results",
+    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_rare_comp_omr_national/exports/json",   /* whole dataset in one request: 70028 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset '837810944_rare_comp_omr_national' ('[RARE] "
       "Organisation nationale de la compétence Collecte des Ordures "
@@ -29339,12 +29311,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/vegetation-fine-2019-3m/records?limit=100&offset=0&order_by=id",
-    .array_path = "results",
+    .url = "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/vegetation-fine-2019-3m/exports/json",   /* whole dataset in one request: 485472 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "id",
     .description = "OpenDataSoft dataset 'vegetation-fine-2019-3m' ('Végétation fine "
@@ -31378,12 +31348,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.82amenagement.fr/api/explore/v2.1/catalog/datasets/consommation-d-espace-naturels-agricoles-et-forestiers-du-1er-janvier-2009-au-1er-janvier-2024/records?limit=100&offset=0&order_by=idcom",
-    .array_path = "results",
+    .url = "https://data.82amenagement.fr/api/explore/v2.1/catalog/datasets/consommation-d-espace-naturels-agricoles-et-forestiers-du-1er-janvier-2009-au-1er-janvier-2024/exports/json",   /* whole dataset in one request: 34905 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "idcomtxt,epci24txt",
     .id_keys = "idcom",
     .description = "OpenDataSoft dataset "
@@ -31552,12 +31520,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.peclet.com.au/api/explore/v2.1/catalog/datasets/abs-2021-census-of-population-and-housing-selected-person-characteristics-by-sex/records?limit=100&offset=0&order_by=persons%2Csub_category%2Cscc_code",
-    .array_path = "results",
+    .url = "https://data.peclet.com.au/api/explore/v2.1/catalog/datasets/abs-2021-census-of-population-and-housing-selected-person-characteristics-by-sex/exports/json",   /* whole dataset in one request: 457926 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "sub_category,category",
     .description = "OpenDataSoft dataset "
       "'abs-2021-census-of-population-and-housing-selected-person-characteristics-by-sex' "
@@ -36646,12 +36612,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/elections-france-presidentielles-2022-1er-tour-par-bureau-de-vote/records?limit=100&offset=0&order_by=com_code%2Cvoix_exp",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/elections-france-presidentielles-2022-1er-tour-par-bureau-de-vote/exports/json",   /* whole dataset in one request: 836376 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "'elections-france-presidentielles-2022-1er-tour-par-bureau-de-vote' "
@@ -38448,12 +38412,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/electionref-france-resultats-municipales-bureau-vote-millesime/records?limit=100&offset=0&order_by=id_bureau%2Cvoix%2Ccom_arm_code",
-    .array_path = "results",
+    .url = "https://hub.huwise.com/api/explore/v2.1/catalog/datasets/electionref-france-resultats-municipales-bureau-vote-millesime/exports/json",   /* whole dataset in one request: 1571204 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "'electionref-france-resultats-municipales-bureau-vote-millesime' "
@@ -41622,12 +41584,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_residences-principales-par-chauffage-pdl/records?limit=100&offset=0",
-    .array_path = "results",
+    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_residences-principales-par-chauffage-pdl/exports/json",   /* whole dataset in one request: 1013211 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "'837810944_residences-principales-par-chauffage-pdl' "
@@ -43976,12 +43936,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.82amenagement.fr/api/explore/v2.1/catalog/datasets/cadastre-parcelles/records?limit=100&offset=0&order_by=id",
-    .array_path = "results",
+    .url = "https://data.82amenagement.fr/api/explore/v2.1/catalog/datasets/cadastre-parcelles/exports/json",   /* whole dataset in one request: 672312 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "id",
     .id_keys = "id",
     .description = "OpenDataSoft dataset 'cadastre-parcelles' ('Cadastre - "
@@ -46552,12 +46510,10 @@ static const hp_source HP3B64_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openenergyhub.ornl.gov/api/explore/v2.1/catalog/datasets/maryland-outage-data-zip-code/records?limit=100&offset=0&order_by=uid",
-    .array_path = "results",
+    .url = "https://openenergyhub.ornl.gov/api/explore/v2.1/catalog/datasets/maryland-outage-data-zip-code/exports/json",   /* whole dataset in one request: 250000 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "uid",
     .id_keys = "uid",
     .description = "OpenDataSoft dataset 'maryland-outage-data-zip-code' ('Maryland "

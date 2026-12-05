@@ -1910,12 +1910,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://donnees.hydroquebec.com/api/explore/v2.1/catalog/datasets/calendrier-travaux-degagement-distribution-shap/records?limit=100&offset=0&order_by=poste_lign%2Ctravaux",
-    .array_path = "results",
+    .url = "https://donnees.hydroquebec.com/api/explore/v2.1/catalog/datasets/calendrier-travaux-degagement-distribution-shap/exports/json",   /* whole dataset in one request: 649019 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "calendrier-travaux-degagement-distribution-shap (Vegetation "
@@ -2389,12 +2387,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-sex-age-groups/records?limit=100&offset=0&order_by=total%2Cage65plus%2Cage45to64",
-    .array_path = "results",
+    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-sex-age-groups/exports/json",   /* whole dataset in one request: 54668 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "region",
     .description = "OpenDataSoft dataset "
       "population-projections-by-race-sex-age-groups (Population "
@@ -6800,12 +6796,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-age-groups/records?limit=100&offset=0&order_by=age25to34%2Cage0to17%2Ctotal",
-    .array_path = "results",
+    .url = "https://demography.osbm.nc.gov/api/explore/v2.1/catalog/datasets/population-projections-by-race-age-groups/exports/json",   /* whole dataset in one request: 22234 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "region",
     .description = "OpenDataSoft dataset population-projections-by-race-age-groups "
       "(Population Projections by Race & Age Groups) on "
@@ -7752,12 +7746,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.tpg.ch/api/explore/v2.1/catalog/datasets/montees-journalieres-par-arret-par-ligne-2019/records?limit=100&offset=0&order_by=arret_code_long%2Cligne%2Cjour_semaine",
-    .array_path = "results",
+    .url = "https://opendata.tpg.ch/api/explore/v2.1/catalog/datasets/montees-journalieres-par-arret-par-ligne-2019/exports/json",   /* whole dataset in one request: 1165600 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "ligne_type_act,horaire_type,arret_code_long,arret",
     .description = "OpenDataSoft dataset "
       "montees-journalieres-par-arret-par-ligne-2019 (Fréquentation "
@@ -9183,12 +9175,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/clientes-por-escalao-de-potencia/records?limit=100&offset=0&order_by=segmento_de_potencia_contratada%2Cfre_code%2Ccon_code",
-    .array_path = "results",
+    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/clientes-por-escalao-de-potencia/exports/json",   /* whole dataset in one request: 2346803 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "fre_name,con_name,dis_name",
     .description = "OpenDataSoft dataset clientes-por-escalao-de-potencia (Customers "
       "by Power Capacity Bands) on e-redes.opendatasoft.com (portal's "
@@ -11462,12 +11452,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets/donnees-de-vaccination-par-epci/records?limit=100&offset=0&order_by=taux_cumu_1_inj%2Csemaine_injection",
-    .array_path = "results",
+    .url = "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets/donnees-de-vaccination-par-epci/exports/json",   /* whole dataset in one request: 932681 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "libelle_classe_age,libelle_epci",
     .description = "OpenDataSoft dataset donnees-de-vaccination-par-epci (Données "
       "vaccination par EPCI) on datavaccin-covid.ameli.fr (portal's own "
@@ -11697,12 +11685,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.endeavourenergy.com.au/api/explore/v2.1/catalog/datasets/distribution-substation-available-capacity/records?limit=100&offset=0&order_by=objectid",
-    .array_path = "results",
+    .url = "https://data.endeavourenergy.com.au/api/explore/v2.1/catalog/datasets/distribution-substation-available-capacity/exports/json",   /* whole dataset in one request: 29574 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "dsub_name",
     .id_keys = "objectid",
     .description = "OpenDataSoft dataset distribution-substation-available-capacity "
@@ -11914,12 +11900,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://leko.apps.birdz.com/api/explore/v2.1/catalog/datasets/leko-bilan-especes-prd/records?limit=100&offset=0&order_by=nightstart%2Cnomfr%2Ccode_espece",
-    .array_path = "results",
+    .url = "https://leko.apps.birdz.com/api/explore/v2.1/catalog/datasets/leko-bilan-especes-prd/exports/json",   /* whole dataset in one request: 734312 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom_point_de_mesure,type_contact,pays,region",
     .description = "OpenDataSoft dataset leko-bilan-especes-prd (Leko - bilan "
       "especes - prd) on leko.apps.birdz.com (portal's own dataset). "
@@ -12231,12 +12215,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/records?limit=100&offset=0&order_by=fichierdecontenu_inf_fic_nom",
-    .array_path = "results",
+    .url = "https://info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/exports/json",   /* whole dataset in one request: 541861 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "fichierdecontenu_inf_fic_nom,identificationsociete_iso_nom_soc,code_isin_nom_sc,name_cac40",
     .id_keys = "fichierdecontenu_inf_fic_nom",
     .description = "OpenDataSoft dataset flux-amf-new-prod (Flux AMF (NEW PROD)) on "
@@ -12288,12 +12270,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://basedoc-mineae.opendatasoft.com/api/explore/v2.1/catalog/datasets/basedoc_pho_doc_images/records?limit=100&offset=0&order_by=doc_ref",
-    .array_path = "results",
+    .url = "https://basedoc-mineae.opendatasoft.com/api/explore/v2.1/catalog/datasets/basedoc_pho_doc_images/exports/json",   /* whole dataset in one request: 151278 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "doc_titre,mae_type,mae_ref,img_ref",
     .id_keys = "doc_ref",
     .description = "OpenDataSoft dataset basedoc_pho_doc_images (Base images) on "
@@ -12327,12 +12307,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://info-financiere.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/records?limit=100&offset=0&order_by=fichierdecontenu_inf_fic_nom",
-    .array_path = "results",
+    .url = "https://info-financiere.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/exports/json",   /* whole dataset in one request: 541861 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "fichierdecontenu_inf_fic_nom,identificationsociete_iso_nom_soc,code_isin_nom_sc,name_cac40",
     .id_keys = "fichierdecontenu_inf_fic_nom",
     .description = "OpenDataSoft dataset flux-amf-new-prod (Flux AMF (NEW PROD)) on "
@@ -12366,12 +12344,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://basedoc.diplomatie.gouv.fr/api/explore/v2.1/catalog/datasets/basedoc_pho_doc_images/records?limit=100&offset=0&order_by=doc_ref",
-    .array_path = "results",
+    .url = "https://basedoc.diplomatie.gouv.fr/api/explore/v2.1/catalog/datasets/basedoc_pho_doc_images/exports/json",   /* whole dataset in one request: 151278 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "doc_titre,mae_type,mae_ref,img_ref",
     .id_keys = "doc_ref",
     .description = "OpenDataSoft dataset basedoc_pho_doc_images (Base images) on "
@@ -13027,12 +13003,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/consumo_horario_mobilidade_eletrica_16_a_18/records?limit=100&offset=0&order_by=datahora%2Ccodigo_freguesia",
-    .array_path = "results",
+    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/consumo_horario_mobilidade_eletrica_16_a_18/exports/json",   /* whole dataset in one request: 1363768 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "group_name",
     .id_keys = "datahora+codigo_freguesia",
     .description = "OpenDataSoft dataset consumo_horario_mobilidade_eletrica_16_a_18 "
@@ -16764,12 +16738,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/consumo_horario_mobilidade_eletrica_6_a_10/records?limit=100&offset=0&order_by=datahora%2Ccodigo_fregesia",
-    .array_path = "results",
+    .url = "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets/consumo_horario_mobilidade_eletrica_6_a_10/exports/json",   /* whole dataset in one request: 2131785 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "group_name",
     .id_keys = "datahora+codigo_fregesia",
     .description = "OpenDataSoft dataset consumo_horario_mobilidade_eletrica_6_a_10 "
@@ -17935,12 +17907,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets/1_03-verbruiksgegevens-op-straatniveau/records?limit=100&offset=0&order_by=straat%2Caantal_toegangspunten%2Choofdgemeente",
-    .array_path = "results",
+    .url = "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets/1_03-verbruiksgegevens-op-straatniveau/exports/json",   /* whole dataset in one request: 1078602 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "straat",
     .description = "OpenDataSoft dataset 1_03-verbruiksgegevens-op-straatniveau "
       "(Verbruiksgegevens per straat) on opendata.fluvius.be (portal's "
@@ -21490,12 +21460,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets/1_20-lijst-van-decentrale-productie-installaties-gekoppeld-aan-het-distributiene/records?limit=100&offset=0&order_by=counter",
-    .array_path = "results",
+    .url = "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets/1_20-lijst-van-decentrale-productie-installaties-gekoppeld-aan-het-distributiene/exports/json",   /* whole dataset in one request: 1139531 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "type",
     .id_keys = "counter",
     .description = "OpenDataSoft dataset "
@@ -22922,12 +22890,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data/records?limit=100&offset=0&order_by=sub_measure%2Cmeasure_name_analytics%2Cdata_element_num",
-    .array_path = "results",
+    .url = "https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data/exports/json",   /* whole dataset in one request: 1493014 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "measure_name_analytics,measure_name_full,railroad_name,railroad_name_submitted",
     .description = "OpenDataSoft dataset ep724-public-data (EP 724 Rail Service "
       "Data) on opendata.stb.gov (portal's own dataset). Records API "
@@ -23022,12 +22988,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://stb.opendatasoft.com/api/explore/v2.1/catalog/datasets/ep724-public-data/records?limit=100&offset=0&order_by=sub_measure%2Cmeasure_name_analytics%2Cdata_element_num",
-    .array_path = "results",
+    .url = "https://stb.opendatasoft.com/api/explore/v2.1/catalog/datasets/ep724-public-data/exports/json",   /* whole dataset in one request: 1493014 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "measure_name_analytics,measure_name_full,railroad_name,railroad_name_submitted",
     .description = "OpenDataSoft dataset ep724-public-data (EP 724 Rail Service "
       "Data) on stb.opendatasoft.com (portal's own dataset). Records "
@@ -27749,12 +27713,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://redes-spain.opendatasoft.com/api/explore/v2.1/catalog/datasets/1-consumo-horario-por-codigo-postal-5-digitos-begasa/records?limit=100&offset=0&order_by=cp%2Ccodigo_municipio%2Chora",
-    .array_path = "results",
+    .url = "https://redes-spain.opendatasoft.com/api/explore/v2.1/catalog/datasets/1-consumo-horario-por-codigo-postal-5-digitos-begasa/exports/json",   /* whole dataset in one request: 2457238 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "muni_name,pro_name",
     .description = "OpenDataSoft dataset "
       "1-consumo-horario-por-codigo-postal-5-digitos-begasa (Consumo "
@@ -29879,12 +29841,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://dati.arpae.it/api/explore/v2.1/catalog/datasets/acqua-chimismo-sotterranee/records?limit=100&offset=0&order_by=valore%2Cdata%2Ccodice_rer",
-    .array_path = "results",
+    .url = "https://dati.arpae.it/api/explore/v2.1/catalog/datasets/acqua-chimismo-sotterranee/exports/json",   /* whole dataset in one request: 1420869 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nome_gwb_2021_2027,comune",
     .description = "OpenDataSoft dataset acqua-chimismo-sotterranee (Acqua – "
       "chimismo acque sotterranee 2010-2025) on dati.arpae.it (portal's "
@@ -31859,12 +31819,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/liste-des-entreprises-de-l-ess-toutes-regions/records?limit=100&offset=0&order_by=ndegsiren",
-    .array_path = "results",
+    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/liste-des-entreprises-de-l-ess-toutes-regions/exports/json",   /* whole dataset in one request: 1262807 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom_ou_raison_sociale_de_l_entreprise,libelle_de_la_commune_de_l_etablissement,departement_de_l_etablissement,region_de_l_etablissement",
     .id_keys = "ndegsiren",
     .description = "OpenDataSoft dataset "
@@ -31999,12 +31957,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets/donnees-vaccination-par-tranche-dage-type-de-vaccin-et-departement/records?limit=100&offset=0&order_by=population_insee%2Cclasse_age%2Ctype_vaccin",
-    .array_path = "results",
+    .url = "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets/donnees-vaccination-par-tranche-dage-type-de-vaccin-et-departement/exports/json",   /* whole dataset in one request: 1047492 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "libelle_classe_age,libelle_region,libelle_departement,type_vaccin",
     .description = "OpenDataSoft dataset "
       "donnees-vaccination-par-tranche-dage-type-de-vaccin-et-departement "
@@ -36671,12 +36627,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://donnees.hydroquebec.com/api/explore/v2.1/catalog/datasets/historique-donnees-meteo/records?limit=100&offset=0&order_by=t%2Cpsta%2Cstation",
-    .array_path = "results",
+    .url = "https://donnees.hydroquebec.com/api/explore/v2.1/catalog/datasets/historique-donnees-meteo/exports/json",   /* whole dataset in one request: 2326547 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "station",
     .description = "OpenDataSoft dataset historique-donnees-meteo (Weather data "
       "history) on donnees.hydroquebec.com (portal's own dataset). "
@@ -40126,12 +40080,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/donnees-essentielles-de-la-commande-publique-arrete-du-22-12-2022-marches/records?limit=100&offset=0&order_by=fid%2Cid%2Ctitulaire_id_1",
-    .array_path = "results",
+    .url = "https://observatoire.commandepublique-grandest.fr/api/explore/v2.1/catalog/datasets/donnees-essentielles-de-la-commande-publique-arrete-du-22-12-2022-marches/exports/json",   /* whole dataset in one request: 752620 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "intitule_officiel_par_code_cpv,objet,fid,epcientrepriseattributaire",
     .description = "OpenDataSoft dataset "
       "donnees-essentielles-de-la-commande-publique-arrete-du-22-12-2022-marches "
@@ -50741,12 +50693,10 @@ static const hp_source HP3B65_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.unesco.org/api/explore/v2.1/catalog/datasets/doc001/records?limit=100&offset=0&order_by=uuid",
-    .array_path = "results",
+    .url = "https://data.unesco.org/api/explore/v2.1/catalog/datasets/doc001/exports/json",   /* whole dataset in one request: 296493 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .id_keys = "uuid",
     .description = "OpenDataSoft dataset doc001 (UNESDOC Catalogue) on "

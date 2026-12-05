@@ -5529,12 +5529,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/property-boundaries-holding/records?limit=100&offset=0&order_by=objectid",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/property-boundaries-holding/exports/json",   /* whole dataset in one request: 579629 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "feat_name,alias_name,shire_name,locality",
     .id_keys = "objectid",
     .description = "OpenDataSoft dataset property-boundaries-holding on "
@@ -5724,12 +5722,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2023/records?limit=100&offset=0&order_by=item_id%2Ctitle%2Cauthor",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2023/exports/json",   /* whole dataset in one request: 568440 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,label,naam",
     .description = "OpenDataSoft dataset library-checkouts-2023 on "
       "www.data.brisbane.qld.gov.au, a portal new to the tree in batch "
@@ -5886,12 +5882,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2025/records?limit=100&offset=0&order_by=item_id%2Ctitle%2Ccall_number",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2025/exports/json",   /* whole dataset in one request: 545282 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,label,naam",
     .description = "OpenDataSoft dataset library-checkouts-2025 on "
       "www.data.brisbane.qld.gov.au, a portal new to the tree in batch "
@@ -6278,12 +6272,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/parking-occupancy-forecasting-2023-2024/records?limit=100&offset=0&order_by=date%2Chour%2Cmobile_zone",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/parking-occupancy-forecasting-2023-2024/exports/json",   /* whole dataset in one request: 2938421 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,label,naam",
     .id_keys = "date+hour+mobile_zone",
     .description = "OpenDataSoft dataset parking-occupancy-forecasting-2023-2024 on "
@@ -6423,12 +6415,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-branch-date-2015-2019/records?limit=100&offset=0&order_by=item_id%2Cauthor%2Ccheckout_library",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-branch-date-2015-2019/exports/json",   /* whole dataset in one request: 2947633 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,label,naam",
     .description = "OpenDataSoft dataset library-checkouts-branch-date-2015-2019 on "
       "www.data.brisbane.qld.gov.au, a portal new to the tree in batch "
@@ -6512,12 +6502,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2024/records?limit=100&offset=0&order_by=item_id%2Ctitle%2Ccall_number",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2024/exports/json",   /* whole dataset in one request: 579911 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,label,naam",
     .description = "OpenDataSoft dataset library-checkouts-2024 on "
       "www.data.brisbane.qld.gov.au, a portal new to the tree in batch "
@@ -6549,12 +6537,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2020-2022/records?limit=100&offset=0&order_by=item_id%2Ctitle%2Ccall_number",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/library-checkouts-2020-2022/exports/json",   /* whole dataset in one request: 1750469 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom,name,libelle,titre,title,label,naam",
     .description = "OpenDataSoft dataset library-checkouts-2020-2022 on "
       "www.data.brisbane.qld.gov.au, a portal new to the tree in batch "
@@ -6994,12 +6980,10 @@ static const hp_source HP3B67_ODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/telemetry-sensors-rainfall-and-stream-heights-observations/records?limit=100&offset=0&order_by=gauge%2Cmeasured_text",
-    .array_path = "results",
+    .url = "https://www.data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/telemetry-sensors-rainfall-and-stream-heights-observations/exports/json",   /* whole dataset in one request: 77126 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "location_name,location_name_description,location_id_description,sensor_type",
     .id_keys = "gauge+measured_text",
     .description = "OpenDataSoft dataset "

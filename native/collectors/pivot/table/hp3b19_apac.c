@@ -1022,12 +1022,10 @@ static const hp_source HP3B19_APAC[] = {
     .record_type = "sensor-reading",
     .tags = "\"australia\",\"melbourne\",\"pedestrian\",\"sensors\",\"city\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-monthly-counts-per-hour/records?limit=100",
-    .array_path = "results",
+    .url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-monthly-counts-per-hour/exports/json",   /* whole dataset in one request: 1633094 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 86400,
-    .page_param = "offset",
     .page_resume = 1,   /* 1,625,615 records, measured 2026-10-12: read over a cycle, 100 pages a run */
-    .page_size = 100,
     .description = "Hourly pedestrian counts by sensor location across central "
       "Melbourne with sensor id, sensor description, date, hour and "
       "count, a long-running urban activity measurement series" },
@@ -1338,17 +1336,15 @@ static const hp_source HP3B19_APAC[] = {
     /* order_by pins the offset walk: an ODS records endpoint with no ORDER
      * BY serves pages in undefined order, and 60 of 1,000 rows re-surfaced on
      * a later page (2026-09-05 sweep). Fields verified live; 66,356 rows. */
-    .url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/cafes-and-restaurants-with-seating-capacity/records?limit=100&order_by=census_year,property_id,trading_name,seating_type",
-    .array_path = "results",
+    .url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/cafes-and-restaurants-with-seating-capacity/exports/json",   /* whole dataset in one request: 66356 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     /* With no id_keys the engine keyed on the title, trading_name, which is a
      * business recurring every census year (2,000 walked rows, 1,182 distinct
      * names; sweep 1,000 emitted / 993 stored). The row is exactly the tuple
      * the url already orders by: 2,000 of 2,000 distinct, 2026-09-15. */
     .id_keys = "census_year+property_id+trading_name+seating_type",
     .interval = 86400,
-    .page_param = "offset",
     .page_resume = 1,   /* 66,356 records, measured 2026-10-12: read over a cycle, 100 pages a run */
-    .page_size = 100,
     .title_keys = "trading_name",
     .description = "Every registered cafe, restaurant and bar in the City of "
       "Melbourne with trading name, business address, property and "
