@@ -694,7 +694,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "voterName,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource a203fe11-6235-4a50-b10e-fe9f6a95aba8 "
       "(votings.csv) from dataset Дані про електронні петиції, у тому "
       "числі осіб, що їх підписали, та результати розгляду on "
@@ -1245,7 +1245,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "desgname,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 7b0ff70c-1d71-4107-8bf4-f71aed96bcde "
       "(Case Details) from dataset Analysis of CALPRA cases (2015 - "
       "2023) on justicehub.in. datastore_search API, offset paging, "
@@ -20194,7 +20194,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Business Name,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource d5fc1a74-cffe-4a66-b0f8-2ea824815664 "
       "(yellow_pages_pak_12.csv) from dataset Yellow Pages of Pakistan "
       "on opendata.com.pk. datastore_search API, offset paging, each "
@@ -24416,7 +24416,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Variable Name,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 961a55c4-9fed-428c-9fbd-394248410ac7 "
       "(Data Dictionary) from dataset Cases disposed by the Chief "
       "Commissioner of Persons with Disabilities (CCPD) (Jan - Dec, "
@@ -25852,7 +25852,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Variable,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 254c36e1-a065-466c-837e-df0f8adc6da1 "
       "(Data Dictionary) from dataset Victim Compensation Data from "
       "Years 2016-2022 on justicehub.in. datastore_search API, offset "
@@ -35780,7 +35780,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of Parties,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 4a9281f6-5e6e-4c64-9fae-ce8db78e8c0b "
       "(CauseList Dataset) from dataset Cause Lists from the National "
       "Companies Law Tribunal (NCLT) Feb 2018 - Jan 2020 on "
@@ -38637,7 +38637,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 0e5974a1-d66d-40f8-85a4-750adc470f26 "
       "(Metadata) from dataset Union budget data for Grants-in-aid to "
       "Union Territory Governments - Police (2016-17 to 2022-23) on "
@@ -40972,7 +40972,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "razao_social,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource d446ae3e-5ef8-47e4-bfe8-fbb51fbea20d "
       "(Desembolsos via Renda Variável) from dataset Renda Variável on "
       "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
@@ -41352,7 +41352,7 @@ static const hp_source HP3B64_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "nome_proj,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource ed69dbee-4eda-4831-9492-d41ea27ba8d9 "
       "(Fichas projetos) from dataset Mobilidade Brasil on "
       "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "

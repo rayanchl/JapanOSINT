@@ -1866,7 +1866,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 806596d0-11a5-4681-8441-1b9e2c73b103 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -4123,7 +4123,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource b0efe01b-56b2-45ff-a086-28cb2aca49bc "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -6422,7 +6422,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 92091235-84bb-4075-b442-e12c2b3b6eef "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -8698,7 +8698,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource fd3f3c8f-af43-4b9a-8e7f-530e47688475 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -10938,7 +10938,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource d25c85f6-02e5-4618-ba1c-5c2f22c86565 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -13176,7 +13176,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource e2085f0d-88f6-4ea2-8cb0-4396d8a59d07 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -15451,7 +15451,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource b85fbe83-25cc-48b0-8b04-b805bb582271 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -17779,7 +17779,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource d6f0b796-115a-49f4-88ae-07138204a837 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -20139,7 +20139,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource af2d441e-ec19-4c40-8d99-5fafef749c28 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -22529,7 +22529,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource e37128b8-c7f7-4a89-875e-908c817c56b6 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -24852,7 +24852,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 5c9d90ee-5d63-4246-b3bd-7c1d50dab104 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -27160,7 +27160,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 7721d5e4-1702-4f0d-bbc9-17fa7d432cf6 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -29454,7 +29454,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 3e5ff383-7ae1-4adb-84ee-3850955efe50 "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -30619,7 +30619,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 62cdd9eb-5966-4d2d-8dd4-7b525f2fcb4b "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -32950,7 +32950,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 940ae518-0b12-4e18-a907-f26ba1d50c4c "
       "(Metadata) on justicehub.in. datastore_search API, offset "
       "paging, deepest pass (to 400/portal)." },
@@ -33962,7 +33962,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "nome_agente_financeiro,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 560c3c9c-5442-4c1e-8f08-be57b3610e97 "
       "(Por instituição financeira credenciada - Desembolsos MPME) on "
       "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
@@ -34186,7 +34186,7 @@ static const hp_source HP3B66_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "nome_agente_financeiro,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 1e196e7e-b046-40ce-8898-824c3c807dc7 "
       "(Por quantidade de operações por instituição financeira - "
       "Desembolsos MPME) on dadosabertos.bndes.gov.br. datastore_search "

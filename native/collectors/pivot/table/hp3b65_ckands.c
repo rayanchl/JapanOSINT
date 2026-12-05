@@ -928,7 +928,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 523dca63-53b1-463d-b0ac-34832381ea95 "
       "(Metadata) from dataset Union budget data for Grants-in-aid to "
       "State Governments - Police (2016-17 to 2022-23) on "
@@ -3541,7 +3541,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 52e49c77-4540-432d-be27-b58730248464 "
       "(Metadata) from dataset Union budget data for Capital Outlay - "
       "Border Infrastructure and Management (2016-17 to 2022-23) on "
@@ -6196,7 +6196,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 4fb6038c-c81b-4678-b9ff-9299c1f00f52 "
       "(Metadata) from dataset Union budget data for Border Check Post "
       "(2016-17 to 2022-23) on justicehub.in. datastore_search API, "
@@ -8838,7 +8838,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 862b1fae-f6ea-4c17-ad9a-dd9d5898cbbb "
       "(Metadata) from dataset Union budget data for Indian Cyber Crime "
       "coordination center (2019-20 to 2022-23) on justicehub.in. "
@@ -11481,7 +11481,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource e0e45bdf-b5de-4b2f-b129-9abe92365c06 "
       "(Metadata) from dataset Union budget data for SRE and Special "
       "Infrastructure Scheme for LWE Areas (2016-17 to 2022-23) on "
@@ -14170,7 +14170,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 62d1efdf-66fa-42fc-8bc5-f1af1a4348e7 "
       "(Metadata) from dataset Union budget data for Special Protection "
       "Group (2016-17 to 2022-23) on justicehub.in. datastore_search "
@@ -16831,7 +16831,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 2104d7e6-8bc5-46eb-b5d1-8d4c13db3a23 "
       "(Metadata) from dataset Union budget data for Shashastra Seema "
       "Bal (2016-17 to 2022-23) on justicehub.in. datastore_search API, "
@@ -19508,7 +19508,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource aeaa567f-9348-4da6-93b4-1a6d7bda27a5 "
       "(Metadata) from dataset Union budget data for Research (2016-17 "
       "to 2022-23) on justicehub.in. datastore_search API, offset "
@@ -22212,7 +22212,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 04620a19-8fa4-44e5-97bd-6170c9f88949 "
       "(Metadata) from dataset Union budget data for Infrastructure - "
       "Delhi Police (2016-17 to 2022-23) on justicehub.in. "
@@ -24950,7 +24950,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource d5f129a5-bf9e-4591-8864-c67b809514f9 "
       "(Metadata) from dataset Union budget data for Building Projects "
       "of CAPFs and Central Police Organisations (2016-17 to 2022-23) "
@@ -27645,7 +27645,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 04d3e611-c969-42d9-a92b-2f41f2c8cb5a "
       "(Metadata) from dataset Union budget data for National Security "
       "Guard (2016-17 to 2022-23) on justicehub.in. datastore_search "
@@ -30340,7 +30340,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 236dde81-9794-45fd-8087-44b77cc279b9 "
       "(Metadata) from dataset Union budget data for National "
       "Intelligence Grid (2016-17 to 2022-23) on justicehub.in. "
@@ -33020,7 +33020,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 67d35987-81f8-4ce7-8218-85e72b556220 "
       "(Metadata) from dataset Union budget data for Modernisation of "
       "State Police Forces and CCTNS (2016-17 to 2022-23) on "
@@ -35677,7 +35677,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 88e16989-9964-4c1d-a941-6ffd9969cf7f "
       "(Metadata) from dataset Union budget data for Intelligence "
       "Bureau (2016-17 to 2022-23) on justicehub.in. datastore_search "
@@ -38258,7 +38258,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "Name of the Scheme,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 1591cce3-6831-4095-b74d-96c20c06f90b "
       "(Metadata) from dataset Union budget data for Indo-Tibetan "
       "Border Police (2016-17 to 2022-23) on justicehub.in. "
@@ -38373,7 +38373,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "razao_social_do_fornecedor,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 989d3d06-e372-437d-ae29-6f1cb8f8be18 "
       "(Licitações) from dataset Licitações on "
       "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
@@ -38392,7 +38392,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "nome_item,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 7c1cc25f-f6a8-45c6-8c21-7377fdbcd167 "
       "(Itens financiáveis) from dataset Itens financiáveis on "
       "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
@@ -38411,7 +38411,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "razao_social,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 532c7024-471f-424a-b1a0-475302507c33 "
       "(Instituições credenciadas) from dataset Instituições "
       "credenciadas on dadosabertos.bndes.gov.br. datastore_search API, "
@@ -38723,7 +38723,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "nome_completo,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource 297d195e-b2be-41b9-a34e-0b7d45d8bacb "
       "(Empregados Terceirizados no BNDES) from dataset Empregados "
       "Terceirizados no BNDES on dadosabertos.bndes.gov.br. "
@@ -38804,7 +38804,7 @@ static const hp_source HP3B65_CKANDS[] = {
     .page_param = "offset",
     .page_size = 100,
     .timeout_ms = 40000,
-    .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
+    .title_keys = "nomeservidor,_id"   /* measured 2026-12-05 on 100 rows: this column is the record's name; the generic list matched nothing */,
     .description = "CKAN datastore resource d117404f-092b-435d-a229-dc72c9b27dad "
       "(Despesas viagens) from dataset Despesas viagens on "
       "dadosabertos.bndes.gov.br. datastore_search API, offset paging, "
