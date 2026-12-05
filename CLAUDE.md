@@ -4416,38 +4416,27 @@ underneath them that older notes in this file predate:
   offering a form and then refusing it with 403. Reads are plain-auth; writes
   are operator-gated and audited (`source.setting.put`).
 
-  **THERE IS NO DEFAULT RESPONSE CEILING since 2026-11-30** (the owner's
-  decision). The 64 MB default described below refused every dataset whose
-  complete answer is one large export. `core/httpclient.c` still counts the
-  decompressed stream, so `$JO_HTTP_MAX_BODY` bounds a deployment, this
-  per-source key bounds one source (it is a LIMIT now, off by default), and a
-  caller's own `http_request_max()` value still applies. What is given up: with
-  nothing set, one upstream can make one worker hold as much as it sends. A
-  transfer a ceiling aborts sets `body_ceiling_hit` on the fetch-failure
-  record, so the note no longer blames the network. The history below is the
-  record of the old default.
-
-  The one key it ships with is **`http_body_ceiling_bytes`**, which raises
-  `core/httpclient.c`'s 64 MB response ceiling for ONE source. That ceiling is
-  a security bound — `CURLOPT_ACCEPT_ENCODING ""` means libcurl inflates
-  before we see a byte, so a small gzip bomb expands without limit — and it
-  fails CLOSED (the transfer aborts, body NULL), which is why
-  `ods-public-geonames` needed it: 171,176 records in a ~111 MB
-  `exports/jsonl` the ODS records API refuses to page past 10,000. Measured
-  2026-10-20: 10,000 → **171,176 stored**, `stored == emitted`, 111,298,693
-  bytes. How much memory one run may hold is a decision about the machine it
-  runs on, so it belongs to the operator and not to a `#define` in a
-  collector. `http_request_max()` carries it per call, thread-local and
-  restored on return so it never widens another worker's fetch, it is still
-  enforced on the decompressed stream, and **an explicit `$JO_HTTP_MAX_BODY`
-  clamps it** — an operator who lowers the ceiling to bound a small deployment
-  is not overruled by a collector. It reaches the collector on
-  `source_ctx.body_ceiling` (0 = the default), for the reason `resume_in`/
-  `resume_out` do: `lib/` and the collectors hold no database code.
+  **THERE IS NO RESPONSE-SIZE LIMIT AT ALL since 2026-12-02** (the owner's
+  decision: "remove all limitation of response size"). The history: a 64 MB
+  default in `core/httpclient.c` that failed closed on every dataset whose
+  complete answer is one large export; then (2026-11-30) no default, with
+  `$JO_HTTP_MAX_BODY`, a per-source `http_body_ceiling_bytes` setting and a
+  per-call `http_request_max()` as opt-in limits. All of it is removed: the
+  env var, the setting key (a stored row under that name is an unknown key and
+  is ignored), `http_request_max`, `feed_get_text_max`,
+  `source_ctx.body_ceiling`, the `body_ceiling_hit` field and the fixed caps in
+  the GeoNames and IRVE collectors. What is given up: libcurl inflates before
+  we see a byte, so one upstream can make one worker hold as much as it sends;
+  the only bounds left are the request timeout and the machine's memory. NOT
+  touched, because they are not responses from a source: the inbound API body
+  limit (`JO_MAX_BODY_BYTES`), uploads, the camera proxy and ffmpeg frame
+  sizes, and the ZIP/XLSX inflate ceilings that also guard uploaded files
+  (`JO_ZIP_MAX_OUT`, `JO_XLSX_MAX_BYTES`, `JO_XLSX_MAX_CELLS`). The settings
+  page now holds `interval_sec` alone.
 
   `tests/unit/test_source_settings.c` pins the unknown key, the out-of-range
   write AND read, disabled-is-not-unset, and a setting for a source nobody
-  registers; the client's `sourcePages.test.jsx` pins that the page states the
+  registers (with a key of the test's own, `SRCSET_TEST_KEYS`); the client's `sourcePages.test.jsx` pins that the page states the
   server's bounds rather than its own, reads a disabled knob as the default,
   and disables the controls for a non-operator.
 
