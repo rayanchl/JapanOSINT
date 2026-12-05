@@ -224,6 +224,7 @@ def sample_for(piv, typ):
     """-> (entity, basis). `basis` says which fact chose it, so a reader can
     tell a call that tested the row from one that tested this table."""
     want = piv["want"]
+    digit_token = bool(re.search(r"\{q[dc]\}", piv.get("url") or ""))
     if typ != "unlabelled":
         for fact in piv["provenance"].split(","):
             kind, _, val = fact.partition(":")
@@ -232,6 +233,10 @@ def sample_for(piv, typ):
                 if want_ok(want, e):
                     return e, "param:" + val
         e = TYPE_SAMPLE[typ]
+        # the type's sample is a NAME and the URL takes the entity's digits
+        # (`?regon={qd}`): the name expands to nothing and the row is skipped
+        if digit_token and not any(c.isdigit() for c in e):
+            return WANT_SAMPLE["numeric"], "token:qd"
         if want_ok(want, e):
             return e, "type"
         return WANT_SAMPLE.get(want, e), "want:" + want
@@ -239,7 +244,7 @@ def sample_for(piv, typ):
         return WANT_SAMPLE[want], "want:" + want
     # an unlabelled row whose URL takes the entity's DIGITS ({qd}, {qc}): a
     # word expands to nothing and the engine skips the row unasked
-    if re.search(r"\{q[dc]\}", piv.get("url") or ""):
+    if digit_token:
         return WANT_SAMPLE["numeric"], "token:qd"
     for rx, e in ID_HINTS:
         if rx.search(piv["id"]):
@@ -721,6 +726,17 @@ def cmd_run(a):
         plan = [p for p in plan if shard_of(p, n) == i - 1]
     if a.limit:
         plan = plan[:a.limit]
+    if a.resume and a.redo_stale and os.path.exists(a.out):
+        asked = {(p["id"], p["type"]): p["entity"] for p in plan}
+        keep = [r for r in load(a.out)
+                if asked.get((r.get("id"), r.get("type")), r.get("entity")) == r.get("entity")]
+        n_all = sum(1 for _ in open(a.out, encoding="utf-8"))
+        with open(a.out + ".tmp", "w", encoding="utf-8") as fh:
+            for r in keep:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        os.replace(a.out + ".tmp", a.out)
+        sys.stderr.write("redo-stale: dropped %d recorded line(s) whose sample changed\n"
+                         % (n_all - len(keep)))
     seen = done_keys(a.out) if a.resume else set()
     todo = [p for p in plan if (p["id"], p["type"]) not in seen]
     sys.stderr.write("pivot sweep: %d pivots, %d (pivot,type) calls in the registry; "
@@ -888,8 +904,29 @@ def cmd_rejudge(a):
 
 
 # ── summary ───────────────────────────────────────────────────────────────
+TSV_COLS = ["id", "type", "entity", "basis", "verdict", "flags", "records", "notices",
+            "stored", "hosts", "hosts_ok", "secs", "key_env", "sanitizer_at", "error"]
+
+
+def write_tsv(recs, path):
+    """One row per call — the sweep as a table for docs/, without the rows."""
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\t".join(TSV_COLS) + "\n")
+        for r in sorted(recs, key=lambda r: (r["id"], r["type"])):
+            dp = r.get("dispatch") or {}
+            san = sorted({"%s@%s" % (s["kind"], s.get("at")) for s in r.get("sanitizer") or []})
+            row = [r["id"], r["type"], r["entity"], r.get("basis", ""), r.get("verdict", ""),
+                   ",".join(r.get("flags") or []), dp.get("records", ""),
+                   dp.get("notices", ""), (r.get("stored") or {}).get("records", ""),
+                   dp.get("hosts", ""), dp.get("hosts_ok", ""), r.get("secs", ""),
+                   r.get("key_env") or "", ";".join(san), dp.get("error") or ""]
+            fh.write("\t".join(str(x).replace("\t", " ") for x in row) + "\n")
+
+
 def cmd_summary(a):
     recs = reclass(load(a.sweep))
+    if a.tsv:
+        write_tsv(recs, a.tsv)
     by = collections.Counter(r.get("verdict") for r in recs)
     pivots = {r["id"] for r in recs}
     print("%d calls over %d pivots" % (len(recs), len(pivots)))
@@ -975,6 +1012,9 @@ def self_test():
     check("param beats type", sample_for(piv, "vessel"), ("9074729", "param:imo"))
     piv = {"id": "X", "want": "numeric", "provenance": "param:company"}
     check("gate beats a name", sample_for(piv, "company"), ("320193", "want:numeric"))
+    piv = {"id": "X", "want": "any", "provenance": "param:regon",
+           "url": "https://x.example/api?regon={qd}"}
+    check("a name for a digit token", sample_for(piv, "company"), ("320193", "token:qd"))
     piv = {"id": "X_BY_ORG", "want": "any", "provenance": "",
            "url": "https://x.example/api/org/{qd}/nets"}
     check("digit token", sample_for(piv, "unlabelled"), ("320193", "token:qd"))
@@ -1131,6 +1171,9 @@ def main():
                    help="JO_PAGE_MAX for each call (0 = the row's own ceiling)")
     p.add_argument("--leaks", action="store_true", help="detect_leaks=1 (noisy)")
     p.add_argument("--quiet", action="store_true")
+    p.add_argument("--redo-stale", action="store_true",
+                   help="with --resume: call again any (id,type) whose recorded entity "
+                        "is not the one today's plan would ask (a changed sample table)")
     p = sub.add_parser("rejudge", help="replay a recorded sweep offline")
     p.add_argument("sweep")
     p.add_argument("--bin", required=True, help="any current build; it runs no source")
@@ -1140,6 +1183,7 @@ def main():
     p = sub.add_parser("summary", help="outcome classes and findings")
     p.add_argument("sweep")
     p.add_argument("--max-list", type=int, default=40)
+    p.add_argument("--tsv", help="also write one row per call to this file")
     a = ap.parse_args()
     return {"plan": cmd_plan, "run": cmd_run, "rejudge": cmd_rejudge,
             "summary": cmd_summary}[a.cmd](a)
