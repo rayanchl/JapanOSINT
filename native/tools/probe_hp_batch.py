@@ -263,7 +263,11 @@ def row_body(r, entity=None, shift=0):
     body = o.get("post_body")
     if not body:
         return None, {}
-    body = TOKEN_RE.sub(lambda m: entity if entity is not None else PROBE_ENTITY, body)
+    # The row's own `probe_entity` when it declares one (gen_hp_batch.py
+    # DOC_OPTS): a body template has no `probe` field to carry a real entity,
+    # and a fixed word proves nothing about an API keyed on package names.
+    dflt = o.get("probe_entity") or PROBE_ENTITY
+    body = TOKEN_RE.sub(lambda m: entity if entity is not None else dflt, body)
     body = expand_runtime(body, r, shift)
     ct = o.get("content_type") or "Content-Type: application/json"
     name, _, val = ct.partition(":")
