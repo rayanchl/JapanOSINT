@@ -1022,10 +1022,12 @@ static const hp_source HP3B19_APAC[] = {
     .record_type = "sensor-reading",
     .tags = "\"australia\",\"melbourne\",\"pedestrian\",\"sensors\",\"city\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-monthly-counts-per-hour/exports/json",   /* whole dataset in one request: 1633094 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
-    .array_path = ".",
+    .url = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/pedestrian-counting-system-monthly-counts-per-hour/records?limit=100",
+    .array_path = "results",
     .interval = 86400,
+    .page_param = "offset",
     .page_resume = 1,   /* 1,625,615 records, measured 2026-10-12: read over a cycle, 100 pages a run */
+    .page_size = 100,
     .description = "Hourly pedestrian counts by sensor location across central "
       "Melbourne with sensor id, sensor description, date, hour and "
       "count, a long-running urban activity measurement series" },
