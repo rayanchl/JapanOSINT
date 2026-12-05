@@ -98,13 +98,13 @@ a{color:var(--accent)}
 <main>
 
 <section id="summary">
-  <p class="meta">rayanchl/JapanOSINT · branch claude/peaceful-ritchie-i7e0hj · audited 2026-11-14 · merged with main and re-audited 2026-12-02</p>
+  <p class="meta">rayanchl/JapanOSINT · branch claude/peaceful-ritchie-i7e0hj · audited 2026-11-14 · merged with main and re-audited 2026-12-02 · last verified 2026-12-05</p>
   <h1>JapanOSINT codebase audit</h1>
   <p class="lede">Nine parallel reviewers read the server, engines, web client, iOS app and tooling; the binary was built, every static gate was run, and a stratified sample of live sources was run through the real engine. The registry and the engines are in good shape. The scheduler, the clients and a handful of authorization paths are not sized or gated for the 85,767 sources the tree now holds.</p>
   <div class="facts">
-    <div><b>111,255</b><span>registered sources now (85,767 at the audit; main merged twice since)</span></div>
-    <div><b>893</b><span>collectors in 23 groups (654 before the per-row split)</span></div>
-    <div><b>109,003</b><span>feeds, 2,232 pivots, 19 pods, 1 probe (now an explicit kind)</span></div>
+    <div><b>111,603</b><span>registered sources now (85,767 at the audit; main merged four times since)</span></div>
+    <div><b>894</b><span>collectors in 23 groups (654 before the per-row split)</span></div>
+    <div><b>109,352</b><span>feeds, 2,231 pivots, 19 pods, 1 probe (now an explicit kind)</span></div>
     <div><b id="f-total">–</b><span>issues listed below</span></div>
     <div><b id="f-ch">–</b><span>critical or high with no fix yet</span></div>
     <div><b>15 / 15</b><span>gates pass; every one of 146 modules has a test</span></div>
@@ -594,7 +594,7 @@ const ISS=[
 ["RA-13","low",1,"Re-audit: second copies in the engine libraries (URL parameter helpers, a page-number list, eight private clock helpers, five functions with no caller, two key lists cut silently)","lib/hpengine.c; lib/pagewalk.c; lib/*","One of each; dead functions removed.",1],
 ["RA-14","low",1,"Re-audit: 12 collectors were filed under a group their rows contradict; the open-data group (25,798 rows) is a platform bucket","tools/gen_collectors_def.py; tools/split_beats_by_theme.py","12 regrouped by what most rows are; the 12 dataset-per-row portal collectors split per row by subject.","12 regrouped. 8,667 of the 23,247 portal rows (37%) now sit under a subject (health 1,449, transport 1,191, budget 1,188, government 1,001 and seven more), by title rules that scored 0.9 or better on a 300-row hand-labelled sample and about 0.95 on an independent read of 150 placed rows. The other 14,580 state no subject the rules can read and stay in their portal collector."],
 ["RA-15","low",1,"Re-audit: one row's description said its upstream was retired (rule 1b keeps status out of descriptions)","collectors/sources/wifi_networks_mls.c","Description says what the source is; the fact is in docs/down-sources.tsv.",1],
-["RA-16","low",1,"Re-audit: the CI pagination step is report-only and its text was stale","ci.yml","Text updated to the measured number.","still report-only: 187 of 99,164 rows are flagged and not triaged, so it cannot gate yet."],
+["RA-16","low",1,"Re-audit: the CI pagination step is report-only and its text was stale","ci.yml","Triaged to zero and made gating: flagged rows are paged in the C, marked with a measured reason, or named in a dated ledger.","The step gates. 20 WFS layers that read 1,000 features of a larger layer now sort on a measured unique attribute and store their full declared total (271,730 features across the 20, against 20,000). 7 rows whose upstream did not answer from the build container are not fixed: they are named in docs/pagination-unmeasured.tsv and printed on every run; a ledger line expires after 60 days."],
 ["RA-18","medium",1,"Re-audit: the discard audit printed five findings outside the strict file set and still exited 0; two were real (a bare ASN validated only its first 8 prefixes in silence; a 60-file cap dropped fresh volcanic-ash bulletins)","tests/audit_source_exhaustiveness.py; collectors/sources/cyi_rpki_validity.c; geoeo_vaac_ash.c","The gate fails on any finding. The ASN row states validated N of M; the file cap is gone; two bounds already disclosed in-band are marked; one was a scanner false positive.",1],
 ["RA-17","low",1,"Re-audit: iOS has no screens for collector TTLs, station merges and the report template that main added (web has all three)","ios/JapanOsintApp/Console, Settings","Three screens added and compiled by the CI Xcode build; not exercised against a running server.",1],
 ];
