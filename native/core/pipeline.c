@@ -636,6 +636,236 @@ static void round_menu_free(round_menu *m) {
   m->menu = m->schema = NULL;
 }
 
+/* ── what can be decided without a model, decided without one ───────────
+ *
+ * The analysis model is asked two questions at once — what is in the query,
+ * and which pivots suit it — and its JSON used to go straight to dispatch:
+ * no check that a value OCCURS in the query, no check that a value typed
+ * "ip" parses as one, and nothing stopping an IP being sent to a WHOIS or a
+ * people search. None of that needs judgement. In order:
+ *
+ *  1. GROUNDING. An entity whose value does not occur in the query (lower-
+ *     cased, whitespace and "-()" ignored — route_value_in_text) is dropped
+ *     as invented. Not one of the 76 routing examples the model is taught
+ *     from has such an entity (pinned by tests/unit/test_route_types.c), so
+ *     this refuses nothing the prompt asks for. House rule 2 is about never
+ *     discarding DATA; a value the query does not contain is not data, it is
+ *     the model's guess — and a pivot run on it would attribute somebody
+ *     else's records to this search (rule 4d).
+ *  2. The same value twice is folded, its services unioned.
+ *  3. A query that is ONE shaped entity is that entity; whatever the model
+ *     split it into is folded back, keeping the pivots it chose.
+ *  4. An authoritative shape (email, ip, cve, asn, subnet, mac, coordinates)
+ *     sets the type. domain and url only swap with each other: `john.smith`
+ *     is a valid hostname and a perfectly good username.
+ *  5. A pivot is not dispatched for a shaped entity its label does not take
+ *     (route_pivot_accepts: hpengine's own gate, then the labels). Only when
+ *     the entity's type IS its shape's — otherwise the label would be judging
+ *     the model's guess — and only for a LABELLED pivot; the 1,934 unlabelled
+ *     ones are never refused. An entity left with nothing gets the pivots its
+ *     type is primary for.
+ *
+ * Names, companies and free words have no shape and are left entirely to the
+ * model: there is no test for "is this a person", and inventing one would
+ * discard real entities.
+ *
+ * EVERY change is put on the run record through `note` (a stage NOTICE: said,
+ * visible in stage_errors, and not `degraded` — a model's stray entity being
+ * caught is the run working, not failing). `note` gets (code, detail, user).
+ * `rec` is the analysis' recommended_services, which the pipeline uses for an
+ * entity that names none; a shaped entity's copy is materialised so the same
+ * gate covers it. Mutates `ents` in place. */
+typedef void (*recon_note_fn)(const char *code, const char *detail, void *user);
+#define RECON_ASSIGN_MAX 4
+
+static const char *ent_str(const cJSON *e, const char *k) {
+  const cJSON *v = cJSON_GetObjectItem(e, k);
+  return (v && cJSON_IsString(v) && v->valuestring) ? v->valuestring : "";
+}
+static void ent_set_str(cJSON *e, const char *k, const char *v) {
+  if (cJSON_GetObjectItem(e, k)) cJSON_ReplaceItemInObject(e, k, cJSON_CreateString(v));
+  else cJSON_AddStringToObject(e, k, v);
+}
+static cJSON *ent_services(cJSON *e, int create) {
+  cJSON *sv = cJSON_GetObjectItem(e, "services");
+  if (sv && !cJSON_IsArray(sv)) { cJSON_DeleteItemFromObject(e, "services"); sv = NULL; }
+  if (!sv && create) sv = cJSON_AddArrayToObject(e, "services");
+  return sv;
+}
+static void svc_union(cJSON *into, const cJSON *from) {
+  const cJSON *s;
+  if (!into || !from || !cJSON_IsArray(from)) return;
+  cJSON_ArrayForEach(s, from) {
+    if (!cJSON_IsString(s)) continue;
+    int dup = 0;
+    const cJSON *h;
+    cJSON_ArrayForEach(h, into)
+      if (cJSON_IsString(h) && !strcmp(h->valuestring, s->valuestring)) { dup = 1; break; }
+    if (!dup) cJSON_AddItemToArray(into, cJSON_CreateString(s->valuestring));
+  }
+}
+/* Same entity: equal once case, whitespace and "-()" are ignored. */
+static int ent_same_value(const char *a, const char *b) {
+  return a && b && *a && *b && route_value_in_text(a, b) && route_value_in_text(b, a);
+}
+
+static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
+                               recon_note_fn note, void *user) {
+  if (!query || !ents || !cJSON_IsArray(ents)) return;
+  char d[640];
+
+  /* 1. grounding */
+  for (int i = cJSON_GetArraySize(ents) - 1; i >= 0; i--) {
+    cJSON *e = cJSON_GetArrayItem(ents, i);
+    const char *v = ent_str(e, "value");
+    if (*v && route_value_in_text(v, query)) continue;
+    snprintf(d, sizeof d,
+      "the analysis model returned the entity \"%.120s\" (%.24s), which does "
+      "not occur in the query; it was dropped as invented and no pivot was "
+      "dispatched on it", v, ent_str(e, "type"));
+    if (note) note("entity_not_in_query", d, user);
+    cJSON_DeleteItemFromArray(ents, i);
+  }
+
+  /* 2. the same value twice */
+  for (int i = 0; i < cJSON_GetArraySize(ents); i++) {
+    cJSON *a = cJSON_GetArrayItem(ents, i);
+    for (int j = cJSON_GetArraySize(ents) - 1; j > i; j--) {
+      cJSON *b = cJSON_GetArrayItem(ents, j);
+      if (!ent_same_value(ent_str(a, "value"), ent_str(b, "value"))) continue;
+      if (ent_services(b, 0)) svc_union(ent_services(a, 1), ent_services(b, 0));
+      snprintf(d, sizeof d,
+        "the analysis model returned \"%.120s\" twice (as %.24s and %.24s); "
+        "the two were folded into one entity with the pivots of both",
+        ent_str(a, "value"), ent_str(a, "type"), ent_str(b, "type"));
+      if (note) note("entity_duplicate_folded", d, user);
+      cJSON_DeleteItemFromArray(ents, j);
+    }
+  }
+
+  /* 3. a query that is one shaped entity */
+  const char *whole = route_shape_type(query);
+  if (whole) {
+    const char *qs = query;
+    while (isspace((unsigned char)*qs)) qs++;
+    size_t ql = strlen(qs);
+    while (ql > 0 && isspace((unsigned char)qs[ql - 1])) ql--;
+    char *qv = strndup(qs, ql);
+    int ne = cJSON_GetArraySize(ents);
+    cJSON *first = ne ? cJSON_GetArrayItem(ents, 0) : NULL;
+    int already = ne == 1 && qv && ent_same_value(ent_str(first, "value"), qv);
+    if (!already && qv && ne > 0) {
+      cJSON *one = cJSON_CreateObject();
+      cJSON_AddStringToObject(one, "value", qv);
+      cJSON_AddStringToObject(one, "type", whole);
+      cJSON_AddStringToObject(one, "confidence", "high");
+      cJSON *sv = cJSON_AddArrayToObject(one, "services");
+      for (int i = 0; i < ne; i++) {
+        cJSON *es = ent_services(cJSON_GetArrayItem(ents, i), 0);
+        svc_union(sv, es && cJSON_GetArraySize(es) > 0 ? es : rec);
+      }
+      snprintf(d, sizeof d,
+        "the query is a single %s by shape; the %d entit%s the analysis model "
+        "split it into %s folded back into \"%.120s\", keeping the pivots "
+        "chosen", whole, ne, ne == 1 ? "y" : "ies", ne == 1 ? "was" : "were", qv);
+      if (note) note("entities_folded_to_query", d, user);
+      while (cJSON_GetArraySize(ents) > 0) cJSON_DeleteItemFromArray(ents, 0);
+      cJSON_AddItemToArray(ents, one);
+    }
+    free(qv);
+  }
+
+  for (int i = 0; i < cJSON_GetArraySize(ents); i++) {
+    cJSON *e = cJSON_GetArrayItem(ents, i);
+    const char *shape = route_shape_type(ent_str(e, "value"));
+    if (!shape) continue;                       /* a name, a word: the model's */
+
+    /* 4. type by shape */
+    char had[32];
+    snprintf(had, sizeof had, "%s", ent_str(e, "type"));
+    int swap = route_shape_authoritative(shape) ||
+               (!strcmp(shape, "domain") && !strcmp(had, "url")) ||
+               (!strcmp(shape, "url") && !strcmp(had, "domain"));
+    if (swap && strcmp(had, shape)) {
+      snprintf(d, sizeof d,
+        "the analysis model typed \"%.120s\" as %s; by shape it is %s %s, and "
+        "that type was used", ent_str(e, "value"), had[0] ? had : "(nothing)",
+        strchr("aeiou", shape[0]) ? "an" : "a", shape);
+      if (note) note("entity_type_set_by_shape", d, user);
+      ent_set_str(e, "type", shape);
+    }
+    const char *v = ent_str(e, "value");
+
+    /* 5. pivots against their labels — only when the type is the shape's */
+    if (strcmp(ent_str(e, "type"), shape)) continue;
+    cJSON *sv = ent_services(e, 1);
+    if (cJSON_GetArraySize(sv) == 0) svc_union(sv, rec);
+    char refused[400] = "";
+    size_t rl = 0;
+    int nref = 0;
+    for (int j = cJSON_GetArraySize(sv) - 1; j >= 0; j--) {
+      cJSON *sj = cJSON_GetArrayItem(sv, j);
+      if (!cJSON_IsString(sj)) continue;
+      char why[200];
+      if (route_pivot_accepts(sj->valuestring, shape, v, why, sizeof why) != 0) continue;
+      if (rl < sizeof refused - 1) {
+        rl += (size_t)snprintf(refused + rl, sizeof refused - rl, "%s%s (%s)",
+                               nref ? "; " : "", sj->valuestring, why);
+        if (rl >= sizeof refused) rl = sizeof refused - 1;
+      }
+      nref++;
+      cJSON_DeleteItemFromArray(sv, j);
+    }
+    if (nref) {
+      snprintf(d, sizeof d,
+        "\"%.80s\" is %s %s and was NOT sent to %d pivot%s the analysis model "
+        "chose for it: %s", v, strchr("aeiou", shape[0]) ? "an" : "a", shape,
+        nref, nref == 1 ? "" : "s", refused);
+      if (note) note("pivot_refused_for_entity_type", d, user);
+    }
+    if (cJSON_GetArraySize(sv) == 0) {
+      const char **prim = NULL;
+      int np = 0, nall = route_pivots_for(shape, &prim, &np), added = 0;
+      char names[240] = "";
+      size_t nl = 0;
+      for (int j = 0; j < np && j < nall && added < RECON_ASSIGN_MAX; j++) {
+        cJSON_AddItemToArray(sv, cJSON_CreateString(prim[j]));
+        if (nl < sizeof names - 1) {
+          nl += (size_t)snprintf(names + nl, sizeof names - nl, "%s%s",
+                                 added ? ", " : "", prim[j]);
+          if (nl >= sizeof names) nl = sizeof names - 1;
+        }
+        added++;
+      }
+      free((void *)prim);
+      if (added) {
+        snprintf(d, sizeof d,
+          "\"%.80s\" (%s) was left with no pivot that takes it, so it was "
+          "given the first %d its type is primary for: %s — chosen by rule, "
+          "not by the analysis model", v, shape, added, names);
+        if (note) note("pivots_assigned_by_entity_type", d, user);
+      }
+    }
+  }
+}
+
+/* PHASE-2 GROUNDING. A follow-up round is shown the results so far and asked
+ * what to pivot on next; the entity it names went straight to dispatch and
+ * into the entity graph as `pivot_discovered` — with no check that it came
+ * from those results at all. It must occur in the text the round was SHOWN
+ * (`shown`: the bounded results view, exactly the bytes in the prompt) or in
+ * the original query (re-pivoting a query entity on another service is a
+ * legitimate chain). Same normalisation as phase 1, so the model tidying
+ * "+1 (415) 555-0132" into "+14155550132" or lower-casing a hostname still
+ * matches; a substring matches too, so the registrable domain out of a URL in
+ * the results is grounded. What it cannot ground is a value the model
+ * composed, which is the point. */
+static int chain_entity_grounded(const char *value, const char *shown,
+                                 const char *query) {
+  if (!value || !*value) return 0;
+  return route_value_in_text(value, shown) || route_value_in_text(value, query);
+}
+
 /* What the phase-1 menu may spend, in bytes: 90% of what the server's context
  * leaves after the prompt's own fixed part, which is MEASURED by building the
  * prompt once with an empty catalogue (see the note at the call site). 0 when
@@ -788,6 +1018,11 @@ char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
   svcs = osint_services_list_bounded(cat);
   if (svcs && ids && n) *n = osint_service_ids_first(cat->shown, ids);
   return svcs;
+}
+
+static void recon_note_progress(const char *code, const char *detail, void *user) {
+  progress_stage_note((osint_request *)user, "analysis", code, detail);
+  fprintf(stderr, "[pipeline] analysis %s: %s\n", code, detail);
 }
 
 void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
@@ -957,6 +1192,11 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   int chain_reason = analysis &&
     cJSON_IsTrue(cJSON_GetObjectItem(analysis, "chain_reason"));
 
+  /* Deterministic checks BEFORE anything reads the entities — the progress
+   * record, the task list, the round menus, the entity graph and the stored
+   * run row all take them from `qents`, so an invented entity dropped here
+   * reaches none of them. See reconcile_entities(). */
+  if (qents) reconcile_entities(query, qents, rec, recon_note_progress, rp);
   int ne = qents ? cJSON_GetArraySize(qents) : 0;
   if (ne > 0) {
     const char **vals = malloc(sizeof(char *) * ne);
@@ -1038,7 +1278,8 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     round_menu_build(&rm, db, llm, request_id, round, query, rj, qents,
                      discovered);
     char *p2 = prompt_phase2(query, rj, rm.menu ? rm.menu : "");
-    free(rj);
+    /* rj is kept: it is what this round was SHOWN, and what an entity the
+     * round proposes has to be found in (chain_entity_grounded). */
     char *m2 = prompt_to_messages(p2);
     free(p2);
     { char stage[32], d[400];
@@ -1085,6 +1326,18 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
         const char *cety = (cet && cJSON_IsString(cet)) ? cet->valuestring : "unknown";
         cJSON *cs = cJSON_GetObjectItem(c, "source_service");
         const char *csrc = (cs && cJSON_IsString(cs)) ? cs->valuestring : "phase2";
+        if (cev && !chain_entity_grounded(cev, rj, query)) {
+          char stage[32], d[400];
+          snprintf(stage, sizeof stage, "followup_round_%d", round);
+          snprintf(d, sizeof d,
+            "the model proposed pivoting on \"%.120s\" (%.24s), which occurs "
+            "neither in the results this round was shown nor in the query; it "
+            "was dropped as invented — not dispatched, and not recorded as "
+            "discovered", cev, cety);
+          progress_stage_note(rp, stage, "chained_entity_not_in_results", d);
+          fprintf(stderr, "[pipeline] %s %s: %s\n", request_id, stage, d);
+          continue;
+        }
         progress_add_discovered(rp, cev ? cev : "", cety, csrc);
         if (cev) {
           cJSON *de = cJSON_CreateObject();
@@ -1110,6 +1363,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
       }
     }
     strset_free(&rexec);
+    free(rj);
     if (rtasks.n == 0) { tasklist_free(&rtasks); cJSON_Delete(ph2); break; }
     assign_services(rp, &rtasks);
     run_tasks(rp, db, llm, &sink, &rtasks, results, run_tenant);

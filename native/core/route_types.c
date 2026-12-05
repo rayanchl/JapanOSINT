@@ -518,10 +518,10 @@ static const struct { const char *id, *types; } RT_TABLE[] = {
   { "WHALE_ALERT", "crypto" },
   /* person */
   { "PERSON_SEARCH", "person" },
-  { "SANCTIONS_CHECK", "person,company|*" },
+  { "SANCTIONS_CHECK", "person|company,*" },
   { "PEP_CHECK", "person|company" },
-  { "WATCHLIST_CHECK_NEW", "person,company|*" },
-  { "OPENSANCTIONS", "person,company|*" },
+  { "WATCHLIST_CHECK_NEW", "person|company,*" },
+  { "OPENSANCTIONS", "person|company,*" },
   { "COURT_RECORDS", "|person,company,*" },
   { "LEGAL_SEARCH", "|person,company,*" },
   { "CRIMINAL_RECORDS", "|person" },
