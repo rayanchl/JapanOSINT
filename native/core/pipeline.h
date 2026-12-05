@@ -24,6 +24,30 @@ void osint_pipeline_run(db_handle *db, llm_client *llm,
                         const char *request_id, const char *query,
                         int max_rounds);
 
+#include "osint_dispatch.h"
+
+/* How osint_phase1_menu() chose what it listed. */
+typedef struct {
+  int semantic;        /* 1: the service index ranked it; 0: registry order */
+} osint_menu_info;
+
+/* The service menu the phase-1 analysis model is shown for `query`, cut to
+ * `max_bytes` (0 = no measured budget), with the ids on it in `ids`/`n`
+ * (service_vec_free_ids). The pipeline calls this; so does `japanosint
+ * --route-eval`, which is the point of it being one function. `cat`, `ids`,
+ * `n` and `info` may each be NULL. Caller frees the text. Embeds the query
+ * when an embedding server is configured: call it off the event loop. */
+char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
+                        osint_catalogue_note *cat, char ***ids, int *n,
+                        osint_menu_info *info);
+
+/* The byte budget osint_pipeline_run() gives that menu for a server whose
+ * usable context is `ctx_chars` (llm_ctx_chars); 0 when ctx_chars is 0.
+ * `fsblock` is the few-shot block the prompt will carry (NULL = all of them);
+ * *preamble_out (may be NULL) receives the measured fixed part. */
+long osint_phase1_menu_budget(size_t ctx_chars, const char *query,
+                              const char *fsblock, size_t *preamble_out);
+
 /* Suggestions path (port of getSuggestions): returns a malloc'd JSON array
  * string of ≤9 strings (or "[]"). Caller frees. Uses the exact-response cache
  * (core/llmcache.h) on `db` when JO_LLM_CACHE_TTL_SEC is set; `db` NULL = no

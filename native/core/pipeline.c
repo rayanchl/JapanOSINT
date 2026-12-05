@@ -635,6 +635,71 @@ static void round_menu_free(round_menu *m) {
   m->menu = m->schema = NULL;
 }
 
+/* What the phase-1 menu may spend, in bytes: 90% of what the server's context
+ * leaves after the prompt's own fixed part, which is MEASURED by building the
+ * prompt once with an empty catalogue (see the note at the call site). 0 when
+ * the context is unknown — the menu then keeps its own default. Never below
+ * 2048: a menu that short is useless, but the bounded-catalogue notice says
+ * so honestly. Shared with `japanosint --route-eval`, so the menu it scores
+ * is cut where a real search's would be. */
+long osint_phase1_menu_budget(size_t ctx_chars, const char *query,
+                              const char *fsblock, size_t *preamble_out) {
+  if (preamble_out) *preamble_out = 0;
+  if (ctx_chars == 0) return 0;
+  char *probe = prompt_analysis_with(query, "", fsblock);
+  size_t preamble = probe ? strlen(probe) : 0;
+  free(probe);
+  if (preamble_out) *preamble_out = preamble;
+  /* 90% of what is left, so a tokenizer that does slightly worse than the
+   * pessimistic bytes-per-token estimate still fits. */
+  long room = (long)ctx_chars - (long)preamble;
+  long allow = room > 0 ? (room * 9) / 10 : 0;
+  return allow < 2048 ? 2048 : allow;
+}
+
+/* ── the phase-1 menu ────────────────────────────────────────────────────
+ *
+ * ONE function builds the menu the analysis model is shown, and returns the
+ * ids on it, so the pipeline and `japanosint --route-eval` (main.c) cannot
+ * measure two different things. It used to be inline in osint_pipeline_run(),
+ * where the only way to learn what a query was offered was to run a search
+ * and read the model's prompt.
+ *
+ * Route by RELEVANCE when an embedding index is available, else by registry
+ * order. The registry-order path has to truncate at the prompt budget; the
+ * semantic path lists the K closest services WITH their descriptions instead,
+ * cut to the same budget. It returns NULL whenever it cannot do that honestly
+ * (no JO_EMBED_URL, no index, embed failure, model/dim mismatch), and this
+ * falls straight back. See core/service_vec.h.
+ *
+ * `max_bytes` 0 = no measured budget (the registry-order path then uses its
+ * own default). `ids`/`n` receive exactly the ids listed, whichever path
+ * listed them (service_vec_free_ids). */
+char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
+                        osint_catalogue_note *cat, char ***ids, int *n,
+                        osint_menu_info *info) {
+  osint_catalogue_note local;
+  osint_menu_info linfo;
+  if (!cat) cat = &local;
+  if (!info) info = &linfo;
+  memset(cat, 0, sizeof *cat);
+  memset(info, 0, sizeof *info);
+  if (ids) *ids = NULL;
+  if (n) *n = 0;
+  char *svcs = service_vec_catalogue_bounded(db, query, 0, max_bytes, cat, ids, n);
+  if (svcs) {
+    info->semantic = 1;
+    return svcs;
+  }
+  if (ids) *ids = NULL;
+  if (n) *n = 0;
+  memset(cat, 0, sizeof *cat);
+  if (max_bytes > 0) osint_set_catalogue_budget((int)max_bytes);
+  svcs = osint_services_list_bounded(cat);
+  if (svcs && ids && n) *n = osint_service_ids_first(cat->shown, ids);
+  return svcs;
+}
+
 void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
                         const char *request_id, const char *query,
                         int max_rounds) {
@@ -699,47 +764,16 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     progress_stage_note(rp, "analysis", "fewshot_examples_selected", d);
     fprintf(stderr, "[pipeline] %s %s\n", request_id, d);
   }
-  long allow = 0;
   size_t ctx_chars = llm_ctx_chars(llm, 2048);     /* 2048 reserved for the answer */
   size_t preamble = 0;
-  if (ctx_chars > 0) {
-    char *probe = prompt_analysis_with(query, "", fsblock);
-    preamble = probe ? strlen(probe) : 0;
-    free(probe);
-    /* 90% of what is left, so a tokenizer that does slightly worse than the
-     * pessimistic bytes-per-token estimate still fits. */
-    long room = (long)ctx_chars - (long)preamble;
-    allow = room > 0 ? (room * 9) / 10 : 0;
-    if (allow < 2048) allow = 2048;                /* a menu this short is
-                                                    * useless, but the notice
-                                                    * below says so honestly */
-  }
-  /* Route by RELEVANCE when an embedding index is available, else by registry
-   * order as before. The registry-order path has to truncate at the prompt
-   * budget, and registry order is link order — so it drops the hand-written
-   * entity services (DNS_RECORDS, DOMAIN_WHOIS, IP_GEOLOCATION) that register
-   * last and are usually the ones wanted. The semantic path lists the K
-   * closest services WITH their descriptions instead, cut to the same budget.
-   * It returns NULL whenever it cannot do that honestly (no JO_EMBED_URL, no
-   * index, embed failure, model/dim mismatch), and this falls straight back.
-   * See core/service_vec.h. */
-  char *svcs = service_vec_catalogue_bounded(db, query, 0, (size_t)allow, &cat,
-                                             &sem_ids, &sem_n);
-  if (svcs && allow > 0)
-    fprintf(stderr, "[pipeline] %s semantic catalogue %zu bytes of a %ld-byte "
-                    "budget (server ctx ~%zu bytes, preamble %zu measured)\n",
-            request_id, strlen(svcs), allow, ctx_chars, preamble);
-  if (!svcs) {
-    sem_n = 0;
-    memset(&cat, 0, sizeof cat);
-    if (allow > 0) {
-      osint_set_catalogue_budget((int)allow);
-      fprintf(stderr, "[pipeline] %s catalogue budget %ld bytes "
-                      "(server ctx ~%zu bytes, preamble %zu measured)\n",
-              request_id, allow, ctx_chars, preamble);
-    }
-    svcs = osint_services_list_bounded(&cat);
-  }
+  long allow = osint_phase1_menu_budget(ctx_chars, query, fsblock, &preamble);
+  osint_menu_info minfo;
+  char *svcs = osint_phase1_menu(db, query, (size_t)allow, &cat, &sem_ids,
+                                 &sem_n, &minfo);
+  fprintf(stderr, "[pipeline] %s %s catalogue %zu bytes of a %ld-byte budget "
+                  "(server ctx ~%zu bytes, preamble %zu measured)\n",
+          request_id, minfo.semantic ? "semantic" : "registry-order",
+          svcs ? strlen(svcs) : (size_t)0, allow, ctx_chars, preamble);
   char *p1 = prompt_analysis_with(query, svcs ? svcs : "", fsblock);
   free(fsblock);
   /* The size of the request we are about to make, on the record. The analysis
@@ -760,7 +794,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * confident statement about a measurement that never happened. */
   if (cat.total > 0 && (cat.truncated || !cat.descriptions)) {
     char d[320];
-    if (sem_n > 0)
+    if (minfo.semantic)
       /* Still a subset, so still disclosed — but say HOW it was chosen. "the
        * 60 closest to your query" and "the first 60 in registry order" are
        * both bounded views and a reader must not have to guess which one
@@ -983,7 +1017,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     cJSON_Delete(ph2);
   }
   free(svcs);
-  service_vec_free_ids(sem_ids, sem_n);   /* no-op when the fallback path ran */
+  service_vec_free_ids(sem_ids, sem_n);
 
   /* ── Aggregate + complete ──────────────────────────────────────────── */
   progress_set_phase(rp, "aggregating", 90);
