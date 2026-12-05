@@ -630,17 +630,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=d8ee90cd-c611-4221-9033-84141c58894d&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=d8ee90cd-c611-4221-9033-84141c58894d&limit=32000",   /* one request: the table held 1067 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,provincia_nombre,_id",
     .description = "CKAN datastore resource d8ee90cd-c611-4221-9033-84141c58894d "
       "(Recursos humanos 2018) on datos.jus.gob.ar. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
+      "API, read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_C03E62B666", .name = "datos.magyp.gob.ar - Mercado interno 2024",
     .name_ja = "datos.magyp.gob.ar - Mercado interno 2024",
@@ -1692,17 +1690,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=26cdfcdc-4dc0-4852-bd08-b3a8863a2627&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=26cdfcdc-4dc0-4852-bd08-b3a8863a2627&limit=32000",   /* one request: the table held 32 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,provincia_nombre,_id",
     .description = "CKAN datastore resource 26cdfcdc-4dc0-4852-bd08-b3a8863a2627 "
       "(Recursos humanos 2022) on datos.jus.gob.ar. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
+      "API, read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_6ADF5DE151", .name = "datos.magyp.gob.ar - Exportaciones 2025 - Enero a Abril",
     .name_ja = "datos.magyp.gob.ar - Exportaciones 2025 - Enero a Abril",
@@ -1710,17 +1706,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=be779a10-42a3-4e0a-9d1a-7df1486b69c3&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=be779a10-42a3-4e0a-9d1a-7df1486b69c3&limit=32000",   /* one request: the table held 22520 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "producto,_id",
     .description = "CKAN datastore resource be779a10-42a3-4e0a-9d1a-7df1486b69c3 "
       "(Exportaciones 2025 - Enero a Abril) on datos.magyp.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_8797B0D56A", .name = "datos.ose.com.uy - Facturación y consumo – septiembre 2020",
@@ -2812,17 +2806,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3be2c2af-3791-469f-9f34-65a9553f2ca3&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=3be2c2af-3791-469f-9f34-65a9553f2ca3&limit=32000",   /* one request: the table held 3054 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "circunscripcion_descripcion,unidad_descripcion,provincia_nombre,_id",
     .description = "CKAN datastore resource 3be2c2af-3791-469f-9f34-65a9553f2ca3 "
       "(Datos estructurales 2017) on datos.jus.gob.ar. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
+      "API, read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_981AC1990C", .name = "datos.magyp.gob.ar - Desembarque de captura de especies "
       "marítimas 1989 - 1999",
@@ -3949,17 +3941,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=cf858a4f-0035-4a0e-bbbf-ada54491ad5e&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=cf858a4f-0035-4a0e-bbbf-ada54491ad5e&limit=32000",   /* one request: the table held 1597 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "organismo_origen,_id",
     .description = "CKAN datastore resource cf858a4f-0035-4a0e-bbbf-ada54491ad5e "
       "(Seguimiento de hechos de violencia institucional - 202003) on "
-      "datos.jus.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.jus.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_555A240B0E", .name = "datos.magyp.gob.ar - Desembarque de captura de especies "
@@ -5128,17 +5118,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=77a15b4a-71e1-4b81-9732-ae0b6863c8cc&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=77a15b4a-71e1-4b81-9732-ae0b6863c8cc&limit=32000",   /* one request: the table held 3040 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "flota,_id",
     .description = "CKAN datastore resource 77a15b4a-71e1-4b81-9732-ae0b6863c8cc "
       "(Desembarque de captura de especies marítimas 2019) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_2096DBA4E8", .name = "datos.ose.com.uy - Facturación y consumo – diciembre 2020",
@@ -6262,17 +6250,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=906a1daf-cb0c-4765-98d4-40b0f8caf48b&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.jus.gob.ar/api/3/action/datastore_search?resource_id=906a1daf-cb0c-4765-98d4-40b0f8caf48b&limit=32000",   /* one request: the table held 94 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia_nombre,localidad_nombre,_id",
     .description = "CKAN datastore resource 906a1daf-cb0c-4765-98d4-40b0f8caf48b "
       "(Centros de Acceso a Justicia (CAJ)) on datos.jus.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_4A145C1781", .name = "datos.magyp.gob.ar - Serie de tiempo",
@@ -6281,17 +6267,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=1e46bdfc-ffe4-4569-ba6e-f532a8ff7e22&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=1e46bdfc-ffe4-4569-ba6e-f532a8ff7e22&limit=32000",   /* one request: the table held 119 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 1e46bdfc-ffe4-4569-ba6e-f532a8ff7e22 "
       "(Serie de tiempo) on datos.magyp.gob.ar. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
+      "read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_59EE493141", .name = "datos.ose.com.uy - Facturación y consumo – enero 2021",
     .name_ja = "datos.ose.com.uy - Facturación y consumo – enero 2021",
@@ -8555,17 +8539,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b94765de-e305-459c-bcbf-23e823b708e4&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b94765de-e305-459c-bcbf-23e823b708e4&limit=32000",   /* one request: the table held 844 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "salido_de,_id",
     .description = "CKAN datastore resource b94765de-e305-459c-bcbf-23e823b708e4 "
       "(Movimientos camélidos 2013 a 2018) on datos.magyp.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_99FF154A32", .name = "datos.ose.com.uy - Facturación y consumo – marzo 2021",
@@ -9659,17 +9641,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=90352cfa-0a17-48ce-b583-4f0f3314a597&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=90352cfa-0a17-48ce-b583-4f0f3314a597&limit=32000",   /* one request: the table held 1982 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "salido_de,_id",
     .description = "CKAN datastore resource 90352cfa-0a17-48ce-b583-4f0f3314a597 "
       "(Movimientos material reproducción animal 2013 a 2018) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_768B8DB751", .name = "datos.ose.com.uy - Facturación y consumo – abril 2021",
@@ -10800,17 +10780,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=1b920477-8112-4e12-bc2c-94b564f04183&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=1b920477-8112-4e12-bc2c-94b564f04183&limit=32000",   /* one request: the table held 5864 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource 1b920477-8112-4e12-bc2c-94b564f04183 "
       "(Existencias bovinos) on datos.magyp.gob.ar. datastore_search "
-      "API, offset paging, deepest pass (to 400/portal)." },
+      "API, read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_3AB4F519D4", .name = "datos.ose.com.uy - Facturación y consumo – mayo 2021",
     .name_ja = "datos.ose.com.uy - Facturación y consumo – mayo 2021",
@@ -11940,17 +11918,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=52e72aec-4ab6-4d60-8c95-47de21e46eec&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=52e72aec-4ab6-4d60-8c95-47de21e46eec&limit=32000",   /* one request: the table held 12 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 52e72aec-4ab6-4d60-8c95-47de21e46eec "
       "(Serie de tiempo) on datos.magyp.gob.ar. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
+      "read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_1A19DF793C", .name = "datos.ose.com.uy - Facturación y consumo – junio 2021",
     .name_ja = "datos.ose.com.uy - Facturación y consumo – junio 2021",
@@ -13040,13 +13016,11 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e0aae169-edfa-48b1-8cd1-bdfd7bad7350&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=e0aae169-edfa-48b1-8cd1-bdfd7bad7350&limit=32000",   /* one request: the table held 23 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource e0aae169-edfa-48b1-8cd1-bdfd7bad7350 "
       "(Maquinaria contratada exclusivamente por provincia y EAPs - "
@@ -14178,13 +14152,11 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=0234f691-f49f-4df6-8cbc-0955c775d336&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=0234f691-f49f-4df6-8cbc-0955c775d336&limit=32000",   /* one request: the table held 23 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource 0234f691-f49f-4df6-8cbc-0955c775d336 "
       "(Maquinaria contratada exclusivamente por provincia y hectáreas "
@@ -15320,18 +15292,16 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ff49c3dd-5dfe-4d7e-a3de-a4504cd4a0b4&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=ff49c3dd-5dfe-4d7e-a3de-a4504cd4a0b4&limit=32000",   /* one request: the table held 23 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource ff49c3dd-5dfe-4d7e-a3de-a4504cd4a0b4 "
       "(Maquinaria contratada para combinaciones de labores por "
       "provincia y EAPs - CNA-02) on datos.magyp.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_A7F0462AF3", .name = "datos.ose.com.uy - Facturación y consumo – septiembre 2021",
@@ -16500,18 +16470,16 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=0e6cde49-48d9-48e1-bcb3-cd5dfae89941&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=0e6cde49-48d9-48e1-bcb3-cd5dfae89941&limit=32000",   /* one request: the table held 23 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource 0e6cde49-48d9-48e1-bcb3-cd5dfae89941 "
       "(Maquinaria contratada para combinaciones de labores por "
       "provincia y hectáreas - CNA-02) on datos.magyp.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_01BCA7C010", .name = "datos.ose.com.uy - Facturación y consumo – octubre 2021",
@@ -17655,13 +17623,11 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=59a7f183-5735-4fc7-ad2d-f15d768f31bc&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=59a7f183-5735-4fc7-ad2d-f15d768f31bc&limit=32000",   /* one request: the table held 1956 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource 59a7f183-5735-4fc7-ad2d-f15d768f31bc "
       "(Recuento de Células Somáticas desde Enero del 2018 hasta la "
@@ -18826,13 +18792,11 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=a05ee41a-7a2b-4b22-972f-429079d0b826&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=a05ee41a-7a2b-4b22-972f-429079d0b826&limit=32000",   /* one request: the table held 2102 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "provincia,_id",
     .description = "CKAN datastore resource a05ee41a-7a2b-4b22-972f-429079d0b826 "
       "(Unidades Formadoras de Colonias desde Enero del 2018 a la "
@@ -21171,17 +21135,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=d952a566-d401-4524-80a4-f115664d0c17&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=d952a566-d401-4524-80a4-f115664d0c17&limit=32000",   /* one request: the table held 14 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "descripcion,_id",
     .description = "CKAN datastore resource d952a566-d401-4524-80a4-f115664d0c17 "
       "(Referencias tasa de ruralidad por radio censal) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_330B65FACB", .name = "datos.ose.com.uy - Facturación y consumo – marzo 2022",
@@ -22391,13 +22353,11 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=332f7c55-f8b3-4f57-9097-191aeebe9c1d&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=332f7c55-f8b3-4f57-9097-191aeebe9c1d&limit=32000",   /* one request: the table held 153 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "estado,_id",
     .description = "CKAN datastore resource 332f7c55-f8b3-4f57-9097-191aeebe9c1d "
       "(Warrants) on datos.magyp.gob.ar. datastore_search API, offset "
@@ -23584,17 +23544,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=84976af9-af2d-4759-87c3-0fb02ee7d8ec&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=84976af9-af2d-4759-87c3-0fb02ee7d8ec&limit=32000",   /* one request: the table held 126 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 84976af9-af2d-4759-87c3-0fb02ee7d8ec "
       "(Faena Aviar) on datos.magyp.gob.ar. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
+      "read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_F57F756291", .name = "datos.ose.com.uy - Facturación y consumo – mayo 2022",
     .name_ja = "datos.ose.com.uy - Facturación y consumo – mayo 2022",
@@ -24738,17 +24696,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=782dde03-ffa9-4438-a798-1f30178442fa&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=782dde03-ffa9-4438-a798-1f30178442fa&limit=32000",   /* one request: the table held 21 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "cultivo_nombre,provincia_nombre,departamento_nombre,_id",
     .description = "CKAN datastore resource 782dde03-ffa9-4438-a798-1f30178442fa "
       "(Olivo - superficie plantada) on datos.magyp.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_B77D673FFD", .name = "datos.ose.com.uy - Facturación y consumo – julio 2022",
@@ -25895,17 +25851,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b1cca22c-d1b6-4816-95da-c8349be7278d&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=b1cca22c-d1b6-4816-95da-c8349be7278d&limit=32000",   /* one request: the table held 70 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource b1cca22c-d1b6-4816-95da-c8349be7278d "
       "(Lácteos - Producción nacional de leche por mes y por año) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_36AF6C2076", .name = "datos.ose.com.uy - Facturación y consumo – enero 2023",
@@ -27048,17 +27002,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=4820c10d-f4c1-4ede-83b3-e0334cbb1e32&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=4820c10d-f4c1-4ede-83b3-e0334cbb1e32&limit=32000",   /* one request: the table held 126 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 4820c10d-f4c1-4ede-83b3-e0334cbb1e32 "
       "(Producción de Carne Aviar) on datos.magyp.gob.ar. "
-      "datastore_search API, offset paging, deepest pass (to "
+      "datastore_search API, read whole in one request, deepest pass (to "
       "400/portal)." },
 
   { .id = "JO66_CKANDS_F3F49788C9", .name = "datos.ose.com.uy - Facturación y consumo – febrero 2023",
@@ -28203,17 +28155,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=24571505-bee3-447c-8c2c-8aabd9515508&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=24571505-bee3-447c-8c2c-8aabd9515508&limit=32000",   /* one request: the table held 125 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 24571505-bee3-447c-8c2c-8aabd9515508 "
       "(Consumo de Carne Aviar - Serie de Tiempo) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_419E8C9335", .name = "datos.ose.com.uy - Facturación y consumo – marzo 2023",
@@ -30509,17 +30459,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=bfc98626-8b3b-4259-9f96-af3518ff4160&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=bfc98626-8b3b-4259-9f96-af3518ff4160&limit=32000",   /* one request: the table held 2564 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource bfc98626-8b3b-4259-9f96-af3518ff4160 "
       "(Precio diario en el mercado de Londres - Contrato N°5) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_AAC90A72DA", .name = "datos.ose.com.uy - Facturación y consumo – mayo 2023",
@@ -31669,17 +31617,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=113adb0c-a202-4468-8ded-1035ac70656e&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=113adb0c-a202-4468-8ded-1035ac70656e&limit=32000",   /* one request: the table held 2633 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 113adb0c-a202-4468-8ded-1035ac70656e "
       "(Precio diario en el mercado de New York - Contrato N° 11) on "
-      "datos.magyp.gob.ar. datastore_search API, offset paging, deepest "
+      "datos.magyp.gob.ar. datastore_search API, read whole in one request, deepest "
       "pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_AA7D4F9B8B", .name = "datos.ose.com.uy - Facturación y consumo – junio 2023",
@@ -32828,17 +32774,15 @@ static const hp_source HP3B66_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2507ae92-75e6-4cbd-97f0-5c65f4da9963&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://datos.magyp.gob.ar/api/3/action/datastore_search?resource_id=2507ae92-75e6-4cbd-97f0-5c65f4da9963&limit=32000",   /* one request: the table held 2025 rows on 2026-12-05 and publishes no _id, so an offset walk had no order to stand on; CKAN serves up to 32,000 rows a request (measured whole on this host) */
     .array_path = "result.records",
-    .id_keys = "_id",
+    .id_keys = "$record",   /* the records carry no _id (measured 2026-12-05); keyed on a hash of the row's own fields */
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 180000,
     .title_keys = "name,title,nom,nombre,nome,bezeichnung,libelle,label,_id",
     .description = "CKAN datastore resource 2507ae92-75e6-4cbd-97f0-5c65f4da9963 "
       "(Serie de tiempo) on datos.magyp.gob.ar. datastore_search API, "
-      "offset paging, deepest pass (to 400/portal)." },
+      "read whole in one request, deepest pass (to 400/portal)." },
 
   { .id = "JO66_CKANDS_E600328B94", .name = "datos.ose.com.uy - Facturación y consumo – julio 2023",
     .name_ja = "datos.ose.com.uy - Facturación y consumo – julio 2023",
