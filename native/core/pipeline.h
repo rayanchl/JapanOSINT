@@ -29,6 +29,11 @@ void osint_pipeline_run(db_handle *db, llm_client *llm,
 /* How osint_phase1_menu() chose what it listed. */
 typedef struct {
   int semantic;        /* 1: the service index ranked it; 0: registry order */
+  int typed;           /* entries listed because they take the type the query
+                        * shows (core/route_types.h); 0 on the registry path */
+  char types[96];      /* "ip" / "person, company or username"; "" = none    */
+  int bare;            /* the query IS the entity                            */
+  int guessed;         /* the types are a guess from plain words, not a shape */
 } osint_menu_info;
 
 /* The service menu the phase-1 analysis model is shown for `query`, cut to

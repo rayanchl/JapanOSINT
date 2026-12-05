@@ -182,6 +182,34 @@ char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
                                      osint_catalogue_note *note,
                                      char ***out_ids, int *out_n);
 
+/* TYPE-FIRST (2026-12-04). The pivots a query's SHAPE says it needs, handed
+ * in by the caller (core/pipeline.c builds the list from core/route_types.h;
+ * this module knows vectors, not entity types). */
+typedef struct {
+  const char *const *ids;   /* typed candidates; the first n_primary are the
+                             * ones the type is primary for                  */
+  int n, n_primary;
+  int share_num, share_den; /* at most k*num/den of the menu is typed        */
+  int by_similarity;        /* 1: order each segment by rank for the query (an
+                             * entity in a sentence); 0: keep the caller's
+                             * order (the query IS the entity — its similarity
+                             * to a card is noise)                            */
+  const char *why;          /* "ip, by shape" — goes into the in-band
+                             * disclosure verbatim                           */
+} service_vec_typed;
+
+/* service_vec_catalogue_bounded() with a typed share: typed candidates and
+ * similarity hits interleaved at the share (so a budget cut keeps the ratio),
+ * each id once. The in-band bound states BOTH selection rules and how many
+ * entries each produced; *out_typed (may be NULL) is that typed count.
+ * `typed` NULL, empty or with a zero share is exactly
+ * service_vec_catalogue_bounded(). Same NULL-means-fall-back contract. */
+char *service_vec_catalogue_typed(db_handle *db, const char *query, int k,
+                                  size_t max_bytes,
+                                  const service_vec_typed *typed,
+                                  osint_catalogue_note *note,
+                                  char ***out_ids, int *out_n, int *out_typed);
+
 /* Free what service_vec_catalogue() returned through out_ids/out_n. */
 void service_vec_free_ids(char **ids, int n);
 

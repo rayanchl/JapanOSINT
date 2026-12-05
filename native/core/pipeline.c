@@ -4,6 +4,7 @@
 #include "progress.h"
 #include "osint_dispatch.h"
 #include "service_vec.h"
+#include "route_types.h"
 #include "prompt_rank.h"
 #include "fewshot.h"
 #include "llmcache.h"
@@ -675,6 +676,56 @@ long osint_phase1_menu_budget(size_t ctx_chars, const char *query,
  * `max_bytes` 0 = no measured budget (the registry-order path then uses its
  * own default). `ids`/`n` receive exactly the ids listed, whichever path
  * listed them (service_vec_free_ids). */
+/* JO_ROUTE_TYPED=0 turns the type-first share off (the menu is then pure
+ * similarity, as before 2026-12-04) — for the A/B `--route-eval` prints and
+ * as the way back if a deployment's labels turn out wrong. */
+static int route_typed_enabled(void) {
+  const char *e = getenv("JO_ROUTE_TYPED");
+  return !(e && e[0] == '0' && e[1] == 0);
+}
+
+/* The pivots labelled for the types the query shows, ONE PER TYPE IN TURN —
+ * so "John Smith" (a person? a company? an account?) is offered some of each
+ * rather than twenty people-search engines — the ones each type is primary
+ * for first, then the ones that merely accept it. Returns the count; *out is
+ * malloc'd (the strings are the registry's). */
+static int menu_typed_candidates(const route_query *rq, const char ***out,
+                                 int *n_primary) {
+  *out = NULL; *n_primary = 0;
+  const char **lists[ROUTE_QTYPES_MAX] = {0};
+  int ln[ROUTE_QTYPES_MAX] = {0}, lp[ROUTE_QTYPES_MAX] = {0}, total = 0;
+  for (int t = 0; t < rq->count; t++) {
+    ln[t] = route_pivots_for(rq->types[t], &lists[t], &lp[t]);
+    total += ln[t];
+  }
+  const char **ids = total ? calloc((size_t)total, sizeof *ids) : NULL;
+  int k = 0;
+  for (int pass = 0; ids && pass < 2; pass++) {
+    int cur[ROUTE_QTYPES_MAX], progressed = 1;
+    for (int t = 0; t < rq->count; t++) cur[t] = pass ? lp[t] : 0;
+    while (progressed) {
+      progressed = 0;
+      for (int t = 0; t < rq->count; t++) {
+        int end = pass ? ln[t] : lp[t];
+        while (cur[t] < end) {
+          const char *id = lists[t][cur[t]++];
+          int dup = 0;
+          for (int j = 0; j < k && !dup; j++) dup = !strcmp(ids[j], id);
+          if (dup) continue;
+          ids[k++] = id;
+          progressed = 1;
+          break;
+        }
+      }
+    }
+    if (pass == 0) *n_primary = k;
+  }
+  for (int t = 0; t < rq->count; t++) free((void *)lists[t]);
+  if (!k) { free(ids); return 0; }
+  *out = ids;
+  return k;
+}
+
 char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
                         osint_catalogue_note *cat, char ***ids, int *n,
                         osint_menu_info *info) {
@@ -686,11 +737,50 @@ char *osint_phase1_menu(db_handle *db, const char *query, size_t max_bytes,
   memset(info, 0, sizeof *info);
   if (ids) *ids = NULL;
   if (n) *n = 0;
-  char *svcs = service_vec_catalogue_bounded(db, query, 0, max_bytes, cat, ids, n);
+
+  /* TYPE FIRST (2026-12-04). What the query's shape shows decides most of the
+   * menu; the rest stays similarity, so the words around an entity still
+   * count. A GUESSED type (a short run of plain words: a name, probably) gets
+   * a third of the menu, a shape two thirds. See core/route_types.h for why,
+   * and docs/routing-eval-2026-12-04.md for what it measured. */
+  route_query rq;
+  route_query_types(route_typed_enabled() ? query : NULL, &rq);
+  const char **cand = NULL;
+  int ncand = 0, nprim = 0;
+  if (rq.count > 0) ncand = menu_typed_candidates(&rq, &cand, &nprim);
+  size_t wl = 0;
+  for (int t = 0; t < rq.count && wl < sizeof info->types - 1; t++) {
+    wl += (size_t)snprintf(info->types + wl, sizeof info->types - wl, "%s%s",
+                           t ? (t == rq.count - 1 ? " or " : ", ") : "",
+                           rq.types[t]);
+    if (wl >= sizeof info->types) wl = sizeof info->types - 1;
+  }
+  info->bare = rq.bare;
+  info->guessed = rq.guessed;
+  char why[200];
+  snprintf(why, sizeof why, "%s%s", info->types,
+           rq.guessed ? " — guessed: a short run of plain words has no shape"
+                      : ", by shape");
+  service_vec_typed typed = {
+    .ids = cand, .n = ncand, .n_primary = nprim,
+    .share_num = rq.guessed ? 1 : 2, .share_den = 3,
+    .by_similarity = !rq.bare, .why = why };
+
+  int ntyped = 0;
+  char *svcs = service_vec_catalogue_typed(db, query, 0, max_bytes,
+                                           ncand > 0 ? &typed : NULL, cat, ids,
+                                           n, &ntyped);
+  free((void *)cand);
   if (svcs) {
     info->semantic = 1;
+    info->typed = ntyped;
     return svcs;
   }
+  /* Registry order. NOT typed, and it does not need to be for a pivot to be
+   * OFFERED: this path lists hand-written pivots first and falls back to bare
+   * ids, and measured 2026-12-04 at a 16,384-token context it listed a mean
+   * of 642 ids — every pivot docs/routing-eval.tsv expects, 63 of 63. What it
+   * lacks is descriptions, which a typed head could restore; not done. */
   if (ids) *ids = NULL;
   if (n) *n = 0;
   memset(cat, 0, sizeof *cat);
@@ -793,12 +883,23 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * that it was bounded — reporting "shown 0 of 0 services" would be a
    * confident statement about a measurement that never happened. */
   if (cat.total > 0 && (cat.truncated || !cat.descriptions)) {
-    char d[320];
+    char d[480];
     if (minfo.semantic)
       /* Still a subset, so still disclosed — but say HOW it was chosen. "the
        * 60 closest to your query" and "the first 60 in registry order" are
        * both bounded views and a reader must not have to guess which one
        * produced the answer. */
+      if (minfo.typed > 0)
+        snprintf(d, sizeof d,
+          "the analysis model was shown %d of %d registered entity-pivot "
+          "services, with their descriptions: %d because they are labelled "
+          "as taking the entity type the query shows (%s%s), the other %d "
+          "selected by embedding similarity to the query; routing was chosen "
+          "from that subset",
+          cat.shown, cat.total, minfo.typed, minfo.types,
+          minfo.guessed ? " — a guess from a short run of plain words" : "",
+          cat.shown - minfo.typed);
+      else
       snprintf(d, sizeof d,
         "the analysis model was shown %d of %d registered entity-pivot "
         "services, selected by embedding similarity to this query (not "
