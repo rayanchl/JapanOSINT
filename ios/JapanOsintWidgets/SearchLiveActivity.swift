@@ -10,7 +10,7 @@ import SwiftUI
 // The Live Activity is the same content state on the Lock Screen.
 //
 // `SearchActivityAttributes` lives in
-// ios/JapanOsintApp/Widgets/SearchActivityAttributes.swift and needs
+// ios/Shared/SearchActivityAttributes.swift and needs
 // membership in BOTH targets — the app requests/updates the activity, this
 // file only renders it. The Widget type itself stays extension-only.
 //

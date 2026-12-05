@@ -527,13 +527,27 @@ jobs:
       # provided run destination because no scheme was passed" and builds with
       # SDKROOT=auto, so this step compiled macOS twice and iOS never. The
       # project has one target (JapanOsintApp); its scheme is that target.
+      # The app target depends on JapanOsintWidgets and JapanOsintShare
+      # (ios/EXTENSIONS.md), so building this scheme compiles both extensions
+      # and embeds them in the .app under PlugIns/. Both are unsigned here.
       - name: Build (iOS)
         run: |
           xcodebuild -project ios/JapanOsintApp.xcodeproj \
             -scheme JapanOsintApp \
             -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd-ios" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -quiet build
+
+      # -quiet hides which targets built, so assert the extensions exist:
+      # a build that silently dropped them must not read as green.
+      - name: Extensions are embedded (iOS)
+        run: |
+          app=$(find "$RUNNER_TEMP/dd-ios/Build/Products" -maxdepth 2 -name JapanOsintApp.app | head -1)
+          echo "app: $app"
+          ls "$app/PlugIns"
+          test -d "$app/PlugIns/JapanOsintWidgets.appex"
+          test -d "$app/PlugIns/JapanOsintShare.appex"
 
       # Simulator SDK as well: a different slice (x86_64/arm64 simulator) with
       # its own availability checks, still unsigned.

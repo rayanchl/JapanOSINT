@@ -6,9 +6,9 @@ import WidgetKit
 // ─────────────────────────────────────────────────────────────────────────────
 // The App Group bridge between the app and the widget extension (roadmap 35).
 //
-// THIS FILE MUST HAVE TARGET MEMBERSHIP IN BOTH the app and the widget
-// extension. It is the only shared file; everything else is one side or the
-// other. See docs/ios-extensions-plan.md.
+// THIS FILE IS A MEMBER OF THE APP, THE WIDGET EXTENSION AND THE SHARE
+// EXTENSION (ios/Shared is a synchronized group attached to all three).
+// See ios/EXTENSIONS.md and docs/ios-extensions-plan.md.
 //
 // Why a snapshot file instead of the widget fetching for itself: a widget
 // extension cannot reach the Keychain-backed bearer token, and it is killed
@@ -33,11 +33,11 @@ enum AppGroup {
     private static let warnUnavailable: Void = {
         print("""
         [AppGroup] "\(AppGroup.identifier)" is not available to this process. \
-        The App Groups capability is not wired into the Xcode project yet \
-        (CODE_SIGN_ENTITLEMENTS appears nowhere in project.pbxproj), so the \
-        widget snapshot, the share queue and background refresh are all \
-        disabled rather than writing into a nil container. \
-        See ios/EXTENSION_TARGETS_TODO.md.
+        The App Groups entitlement is not applied to this binary (an unsigned \
+        build, a build without the group registered on the developer portal, \
+        or macOS), so the widget snapshot, the share queue and background \
+        refresh are all disabled rather than writing into a nil container. \
+        See ios/EXTENSIONS.md.
         """)
     }()
 
@@ -116,8 +116,8 @@ enum SharedSnapshot {
             // Nil means the App Group is not configured for this target.
             // `AppGroup.containerURL` has already logged that, once, with the
             // remedy. This used to `assertionFailure`, which trapped every
-            // debug launch for a condition that is currently the *expected*
-            // state of the project — see ios/EXTENSION_TARGETS_TODO.md.
+            // debug launch for a condition that is the *expected* state of an
+            // unsigned build — see ios/EXTENSIONS.md.
             return
         }
         do {
