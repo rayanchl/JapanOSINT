@@ -280,7 +280,7 @@ def _encode_url(url):
         q(p.fragment, safe="/%:@!$&'()*+,;=~-._?")))
 
 
-def request(url, headers=None, timeout=25, body=None, max_bytes=64 * 1024 * 1024,
+def request(url, headers=None, timeout=25, body=None, max_bytes=None,
             pacer=PACER, method=None, mode=None, engine=True):
     """GET/POST `url` -> (status, content_type, body_bytes, response_headers).
 
@@ -301,12 +301,15 @@ def request(url, headers=None, timeout=25, body=None, max_bytes=64 * 1024 * 1024
             pacer.throttled(host, e.code, e.headers.get("Retry-After"))
         raise
     with cm as resp:
-        raw = resp.read(max_bytes + 1)
+        # No default bound (2026-12-02): the engine has had none since
+        # 2026-11-30, and a tool that refuses a body the engine reads reports a
+        # working row as dead. A caller that samples passes its own max_bytes.
+        raw = resp.read() if max_bytes is None else resp.read(max_bytes + 1)
         raw = decode_content(raw, resp.headers.get("Content-Encoding"))
         return resp.status, resp.headers.get("Content-Type", ""), raw, resp.headers
 
 
-def fetch_any(url, headers=None, timeout=25, body=None, max_bytes=64 * 1024 * 1024,
+def fetch_any(url, headers=None, timeout=25, body=None, max_bytes=None,
               pacer=PACER, mode=None, engine=True):
     """Like request(), but never raises: -> (status, content_type, body, err).
     An HTTP error carries its status and (decoded) body; a transport failure
@@ -317,7 +320,8 @@ def fetch_any(url, headers=None, timeout=25, body=None, max_bytes=64 * 1024 * 10
         return st, ct, raw, ""
     except urllib.error.HTTPError as e:
         try:
-            raw = decode_content(e.read(max_bytes + 1), e.headers.get("Content-Encoding"))
+            raw = decode_content(e.read() if max_bytes is None else e.read(max_bytes + 1),
+                                 e.headers.get("Content-Encoding"))
         except Exception:
             raw = b""
         return e.code, e.headers.get("Content-Type", "") if e.headers else "", raw, str(e.reason)

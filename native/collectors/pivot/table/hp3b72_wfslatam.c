@@ -36,13 +36,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.nom_corto,id",
     .description = "WFS 2.0 feature type 'idecor:delca_equipa' ('Del Campillo: "
       "Equipamiento') served by IDECOR (Córdoba province, Argentina) "
       "(idecor-ws.mapascordoba.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 32 features on 2026-12-01, 4 properties (name, link, "
+      "declared 32 features on 2026-12-02, 4 properties (name, link, "
       "tipo, nom_corto), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -62,13 +62,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.name2,id",
     .description = "WFS 2.0 feature type 'idecor:delca_equipa_pto' ('Del Campillo: "
       "Equipamientos punto') served by IDECOR (Córdoba province, "
       "Argentina) (idecor-ws.mapascordoba.gob.ar). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 14 features on 2026-12-01, 3 properties (name, "
+      "server declared 14 features on 2026-12-02, 3 properties (name, "
       "tipo, name2), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -87,13 +87,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_cat_m,id",
     .description = "WFS 2.0 feature type 'idecor:parcelas_bv' ('Bell Ville: "
       "Parcelas') served by IDECOR (Córdoba province, Argentina) "
       "(idecor-ws.mapascordoba.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by fid. "
-      "The server declared 17,005 features on 2026-12-01, 11 properties "
+      "The server declared 17,005 features on 2026-12-02, 11 properties "
       "(fid, nro_parcel, m2_sup, nro_manzan, circunscri, seccion, zona, "
       "observacio, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -112,13 +112,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nomencmuni,id",
     .description = "WFS 2.0 feature type 'idecor:ccaroya_parcelas' ('Colonia Caroya: "
       "Parcelas') served by IDECOR (Córdoba province, Argentina) "
       "(idecor-ws.mapascordoba.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 10,545 features on 2026-12-01, 17 properties (id, key, "
+      "declared 10,545 features on 2026-12-02, 17 properties (id, key, "
       "key_2, nomenclatu, cuenta, tipo_par, estado, nomencmuni, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -139,13 +139,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'idecor:mineria_minas' ('Catastro Minero: "
       "Minas') served by IDECOR (Córdoba province, Argentina) "
       "(idecor-ws.mapascordoba.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 551 features on 2026-12-01, 2 properties (nombre, "
+      "declared 551 features on 2026-12-02, 2 properties (nombre, "
       "minas_mensuradas), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
 
@@ -163,13 +163,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.nom_corto,id",
     .description = "WFS 2.0 feature type 'idecor:delca_ejes' ('Del Campillo: Ejes de "
       "calles') served by IDECOR (Córdoba province, Argentina) "
       "(idecor-ws.mapascordoba.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 323 features on 2026-12-01, 10 properties (fid3, "
+      "declared 323 features on 2026-12-02, 10 properties (fid3, "
       "osm_id, name, highway, estado, 1, desde, hasta, ...), geometry "
       "LineString. Enumerated from the server's own GetCapabilities." },
 
@@ -187,13 +187,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'idecor:mineria_pertenencias_mineras' "
       "('Catastro Minero: Pertenencias Mineras') served by IDECOR "
       "(Córdoba province, Argentina) (idecor-ws.mapascordoba.gob.ar). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 294 features on 2026-12-01, 3 "
+      "startIndex. The server declared 294 features on 2026-12-02, 3 "
       "properties (expediente, nombre, minerales), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -211,14 +211,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_depart,properties.nom_arrond,id",
     .description = "WFS 2.0 feature type "
       "'donnees_administratives:limite_sect_communale' "
       "('limite_sect_communale') served by HaitiData (Haiti GeoNode) "
       "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 723 features "
-      "on 2026-12-01, 10 properties (id_depart, id_arrond, id_comm, "
+      "on 2026-12-02, 10 properties (id_depart, id_arrond, id_comm, "
       "id_seccomm, ord_seccom, nom_depart, nom_arrond, nom_comm, ...), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -230,20 +230,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ht\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_de_base%3Azone_agglomeration_2010&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_de_base%3Azone_agglomeration_2010&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ville,id",
     .description = "WFS 2.0 feature type 'donnees_de_base:zone_agglomeration_2010' "
       "('zone_agglomeration_2010') served by HaitiData (Haiti GeoNode) "
-      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 531 features "
-      "on 2026-12-01, 9 properties (objectid_1, nom_ville, agglomerat, "
+      "on 2026-12-02, 9 properties (objectid_1, nom_ville, agglomerat, "
       "id_dep, id_com, commune, code, id_depart, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -254,20 +254,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ht\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives%3Alimite_commune&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives%3Alimite_commune&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_comm,id",
     .description = "WFS 2.0 feature type 'donnees_administratives:limite_commune' "
       "('limite_commune') served by HaitiData (Haiti GeoNode) "
-      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 294 features "
-      "on 2026-12-01, 4 properties (objectid_1, id_depart, id_comm, "
+      "on 2026-12-02, 4 properties (objectid_1, id_depart, id_comm, "
       "nom_comm), geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -278,21 +278,21 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ht\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives%3Alimite_arrondissement&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives%3Alimite_arrondissement&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_depart,properties.nom_arrond,id",
     .description = "WFS 2.0 feature type "
       "'donnees_administratives:limite_arrondissement' "
       "('limite_arrondissement') served by HaitiData (Haiti GeoNode) "
-      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 20 features "
-      "a page by startIndex. The server declared 198 features on "
-      "2026-12-01, 5 properties (objectid, id_depart, nom_depart, "
+      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
+      "features a page by startIndex. The server declared 198 features "
+      "on 2026-12-02, 5 properties (objectid, id_depart, nom_depart, "
       "id_arrond, nom_arrond), geometry Polygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -303,21 +303,21 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ht\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives%3Alimite_departement&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives%3Alimite_departement&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_depart,id",
     .description = "WFS 2.0 feature type "
       "'donnees_administratives:limite_departement' "
       "('limite_departement') served by HaitiData (Haiti GeoNode) "
-      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 167 features "
-      "on 2026-12-01, 3 properties (objectid_1, id_depart, nom_depart), "
+      "on 2026-12-02, 3 properties (objectid_1, id_depart, nom_depart), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -328,23 +328,23 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ht\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_de_base%3Abassin_versant_srtm_mai_2014&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_de_base%3Abassin_versant_srtm_mai_2014&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_bv,id",
     .description = "WFS 2.0 feature type "
       "'donnees_de_base:bassin_versant_srtm_mai_2014' "
       "('bassin_versant_srtm_mai_2014') served by HaitiData (Haiti "
-      "GeoNode) (haitidata.org). GetFeature as GeoJSON in EPSG:4326, 20 "
-      "features a page by startIndex. The server declared 31 features "
-      "on 2026-12-01, 5 properties (objectid, zone_i, zone_ii, code_bv, "
-      "nom_bv), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "GeoNode) (haitidata.org). GetFeature as GeoJSON in EPSG:4326, "
+      "200 features a page by startIndex. The server declared 31 "
+      "features on 2026-12-02, 5 properties (objectid, zone_i, zone_ii, "
+      "code_bv, nom_bv), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_08F6276DDF", .name = "HaitiData (Haiti GeoNode) — aires_protegees "
       "[donnees_thematique:aires_protegees]",
@@ -353,20 +353,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ht\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_thematique%3Aaires_protegees&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://haitidata.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_thematique%3Aaires_protegees&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'donnees_thematique:aires_protegees' "
       "('aires_protegees') served by HaitiData (Haiti GeoNode) "
-      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 20 features "
-      "a page by startIndex. The server declared 22 features on "
-      "2026-12-01, 6 properties (objectid, nom, surf, ha, code_area, "
+      "(haitidata.org). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "features a page by startIndex. The server declared 22 features "
+      "on 2026-12-02, 6 properties (objectid, nom, surf, ha, code_area, "
       "codes), geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -378,27 +378,24 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"mx\",\"education\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_educacion_por_municipio_inegi_iter_2020&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_educacion_por_municipio_inegi_iter_2020&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 63,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ent,properties.nom_mun,id",
     .description = "WFS 2.0 feature type "
       "'geonode:variables_de_educacion_por_municipio_inegi_iter_2020' "
       "('Variables de Educación por municipio, INEGI-ITER 2020') served "
       "by IDEGeo CentroGeo (Mexico) (idegeo.centrogeo.org.mx). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex, read over a cycle of 63 pages a run. The server "
-      "declared 2,469 features on 2026-12-01, 48 properties (ogc_fid, "
-      "fid, cve_ent, nom_ent, cve_mun, nom_mun, p3a5_noa, p3a5_noa_f, "
-      "...), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
+      "startIndex. The server declared 2,469 features on 2026-12-02, 48 "
+      "properties (ogc_fid, fid, cve_ent, nom_ent, cve_mun, nom_mun, "
+      "p3a5_noa, p3a5_noa_f, ...), geometry MultiPolygon. Enumerated "
+      "from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_40EF489CD1", .name = "IDEGeo CentroGeo (Mexico) — Variables de Servicios de Salud por "
       "municipio, INEGI-ITER 2020 "
@@ -408,27 +405,24 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"mx\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_servicios_de_salud_por_municipio_inegi_iter_2020&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_servicios_de_salud_por_municipio_inegi_iter_2020&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 64,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ent,properties.nom_mun,id",
     .description = "WFS 2.0 feature type "
       "'geonode:variables_de_servicios_de_salud_por_municipio_inegi_iter_2020' "
       "('Variables de Servicios de Salud por municipio, INEGI-ITER "
       "2020') served by IDEGeo CentroGeo (Mexico) "
       "(idegeo.centrogeo.org.mx). GetFeature as GeoJSON in EPSG:4326, "
-      "20 features a page by startIndex, read over a cycle of 64 pages "
-      "a run. The server declared 2,469 features on 2026-12-01, 16 "
-      "properties (ogc_fid, fid, cve_ent, nom_ent, cve_mun, nom_mun, "
-      "psinder, pder_ss, ...), geometry MultiPolygon. Enumerated from "
-      "the server's own GetCapabilities." },
+      "500 features a page by startIndex. The server declared 2,469 "
+      "features on 2026-12-02, 16 properties (ogc_fid, fid, cve_ent, "
+      "nom_ent, cve_mun, nom_mun, psinder, pder_ss, ...), geometry "
+      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_73090BD28E", .name = "IDEGeo CentroGeo (Mexico) — Personal ocupado total (H001A) del "
       "sector minería (21)_ INEGI-CE 2024 "
@@ -438,27 +432,24 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"mx\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Apersonal_ocupado_total_h001a_del_sector_mineria_21_inegi_ce_20&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Apersonal_ocupado_total_h001a_del_sector_mineria_21_inegi_ce_20&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 60,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geonode:personal_ocupado_total_h001a_del_sector_mineria_21_inegi_ce_20' "
       "('Personal ocupado total (H001A) del sector minería (21)_ "
       "INEGI-CE 2024') served by IDEGeo CentroGeo (Mexico) "
       "(idegeo.centrogeo.org.mx). GetFeature as GeoJSON in EPSG:4326, "
-      "20 features a page by startIndex, read over a cycle of 60 pages "
-      "a run. The server declared 2,478 features on 2026-12-01, 105 "
-      "properties (ogc_fid, fid, cvegeo, cve_ent, cve_mun, nomgeo, "
-      "sector, ue, ...), geometry MultiPolygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "500 features a page by startIndex. The server declared 2,478 "
+      "features on 2026-12-02, 105 properties (ogc_fid, fid, cvegeo, "
+      "cve_ent, cve_mun, nomgeo, sector, ue, ...), geometry "
+      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_F441AA7E3F", .name = "IDEGeo CentroGeo (Mexico) — Centrales de compresión de gas "
       "natural [geonode:centrales_de_compresion_gw]",
@@ -474,13 +465,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'geonode:centrales_de_compresion_gw' "
       "('Centrales de compresión de gas natural') served by IDEGeo "
       "CentroGeo (Mexico) (idegeo.centrogeo.org.mx). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 24 features on 2026-12-01, 2 properties (fid, "
+      "server declared 24 features on 2026-12-02, 2 properties (fid, "
       "estaciones), geometry MultiPoint. Enumerated from the server's "
       "own GetCapabilities." },
 
@@ -492,27 +483,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"mx\",\"education\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_educacion_por_localidad_inegi_iter_2020&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_educacion_por_localidad_inegi_iter_2020&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 70,
+    .page_max = 63,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ent,properties.nom_mun,id",
     .description = "WFS 2.0 feature type "
       "'geonode:variables_de_educacion_por_localidad_inegi_iter_2020' "
       "('Variables de Educación por localidad, INEGI-ITER 2020') served "
       "by IDEGeo CentroGeo (Mexico) (idegeo.centrogeo.org.mx). "
-      "GetFeature as GeoJSON in EPSG:4326, 200 features a page by "
-      "startIndex, ordered by fid, read over a cycle of 70 pages a run. "
-      "The server declared 50,308 features on 2026-12-01, 54 properties "
-      "(ogc_fid, fid, cve_ent, nom_ent, cve_mun, nom_mun, cve_loc, "
-      "nom_loc, ...), geometry MultiPolygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex, ordered by fid. The server declared 50,308 features "
+      "on 2026-12-02, 54 properties (ogc_fid, fid, cve_ent, nom_ent, "
+      "cve_mun, nom_mun, cve_loc, nom_loc, ...), geometry MultiPolygon. "
+      "Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_59BF511B82", .name = "IDEGeo CentroGeo (Mexico) — Variables de Servicios de Salud por "
       "localidad, INEGI-ITER 2020 "
@@ -522,27 +511,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"mx\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_servicios_de_salud_por_localidad_inegi_iter_2020&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Avariables_de_servicios_de_salud_por_localidad_inegi_iter_2020&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 40,
+    .page_max = 63,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ent,properties.nom_mun,id",
     .description = "WFS 2.0 feature type "
       "'geonode:variables_de_servicios_de_salud_por_localidad_inegi_iter_2020' "
       "('Variables de Servicios de Salud por localidad, INEGI-ITER "
       "2020') served by IDEGeo CentroGeo (Mexico) "
       "(idegeo.centrogeo.org.mx). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex, read over a cycle of 40 pages "
-      "a run. The server declared 50,308 features on 2026-12-01, 22 "
-      "properties (ogc_fid, fid, cve_ent, nom_ent, cve_mun, nom_mun, "
-      "cve_loc, nom_loc, ...), geometry MultiPolygon. Enumerated from "
-      "the server's own GetCapabilities." },
+      "1000 features a page by startIndex. The server declared 50,308 "
+      "features on 2026-12-02, 22 properties (ogc_fid, fid, cve_ent, "
+      "nom_ent, cve_mun, nom_mun, cve_loc, nom_loc, ...), geometry "
+      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_16CC3E250D", .name = "IDEGeo CentroGeo (Mexico) — Total de delitos, SESNSP 2025 "
       "[geonode:total_de_delitos_sesnsp_2025]",
@@ -551,25 +538,23 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"mx\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atotal_de_delitos_sesnsp_2025&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://idegeo.centrogeo.org.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atotal_de_delitos_sesnsp_2025&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 61,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ent,id",
     .description = "WFS 2.0 feature type 'geonode:total_de_delitos_sesnsp_2025' "
       "('Total de delitos, SESNSP 2025') served by IDEGeo CentroGeo "
       "(Mexico) (idegeo.centrogeo.org.mx). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 61 pages a run. The server declared 2,478 features on "
-      "2026-12-01, 60 properties (ogc_fid, cvegeo, cve_ent, nomgeo, "
-      "trim1_2015, trim2_2015, trim3_2015, trim4_2015, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "EPSG:4326, 500 features a page by startIndex. The server "
+      "declared 2,478 features on 2026-12-02, 60 properties (ogc_fid, "
+      "cvegeo, cve_ent, nomgeo, trim1_2015, trim2_2015, trim3_2015, "
+      "trim4_2015, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_6C0AADDD6E", .name = "MIDES Uruguay (social development ministry) — centros_de_salud "
       "[IDE:Centros_de_salud_UY]",
@@ -587,13 +572,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,properties.descripcion,id",
     .description = "WFS 2.0 feature type 'IDE:Centros_de_salud_UY' "
       "('centros_de_salud') served by MIDES Uruguay (social development "
       "ministry) (mapas.mides.gub.uy). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 48 features on 2026-12-01, 35 properties (id, "
+      "declared 48 features on 2026-12-02, 35 properties (id, "
       "descripcion, coddepto, departamento, codloc, localidad, idcalle, "
       "calle, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -605,20 +590,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"uy\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://mapas.mides.gub.uy/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=IDE%3ASieteZonas&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://mapas.mides.gub.uy/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=IDE%3ASieteZonas&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'IDE:SieteZonas' ('sietezonas') served by "
       "MIDES Uruguay (social development ministry) "
-      "(mapas.mides.gub.uy). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(mapas.mides.gub.uy). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 13 features "
-      "on 2026-12-01, 5 properties (prioritari, zona_p, sum_area, "
+      "on 2026-12-02, 5 properties (prioritari, zona_p, sum_area, "
       "first_dept, first_nomb), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
 
@@ -638,13 +623,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,properties.descripcion,id",
     .description = "WFS 2.0 feature type 'IDE:Hospitales_UY' ('hospitales') served "
       "by MIDES Uruguay (social development ministry) "
       "(mapas.mides.gub.uy). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 44 features "
-      "on 2026-12-01, 35 properties (id, descripcion, coddepto, "
+      "on 2026-12-02, 35 properties (id, descripcion, coddepto, "
       "departamento, codloc, localidad, idcalle, calle, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -664,13 +649,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'IDE:Centros_auxiliares_UY' "
       "('centros_auxiliares') served by MIDES Uruguay (social "
       "development ministry) (mapas.mides.gub.uy). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 33 features on 2026-12-01, 26 properties "
+      "server declared 33 features on 2026-12-02, 26 properties "
       "(coddepto, seccion, codloc, nombre, ue, calle, esquina, "
       "telefono, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -688,13 +673,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'INECenso:Localidades_pt' ('localidades') "
       "served by MIDES Uruguay (social development ministry) "
       "(mapas.mides.gub.uy). GetFeature as GeoJSON in EPSG:4326, one "
       "request of up to 1000 features, which holds the whole type. The "
-      "server declared 652 features on 2026-12-01, 10 properties (id, "
+      "server declared 652 features on 2026-12-02, 10 properties (id, "
       "DEPTO, CODLOC, NOMDEPTO, NOMLOC, viv_tot_23, pob_tot_23, "
       "pob_tot_hom_23, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -713,13 +698,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOMBRE,properties.DESCRIPTOR,id",
     .description = "WFS 2.0 feature type 'IDE:Carreteras Uruguay' ('Carreteras "
       "Uruguay') served by MIDES Uruguay (social development ministry) "
       "(mapas.mides.gub.uy). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by ULCAMI_ID. The server "
-      "declared 8,411 features on 2026-12-01, 12 properties (FNODE_, "
+      "declared 8,411 features on 2026-12-02, 12 properties (FNODE_, "
       "TNODE_, LPOLY_, RPOLY_, LENGTH, ULCAMI_, ULCAMI_ID, MAP, ...), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -740,13 +725,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,properties.nom_corto,id",
     .description = "WFS 2.0 feature type 'IDE:anep_escuelas_ceip_2015_ei' "
       "('anep_escuelas_ceip_2015_ei') served by MIDES Uruguay (social "
       "development ministry) (mapas.mides.gub.uy). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 989 features on 2026-12-01, 10 properties "
+      "server declared 989 features on 2026-12-02, 10 properties "
       "(subsistema, coddepto, nomdepto, codloc, nombloc, nombre, "
       "nom_corto, direccion, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -762,13 +747,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'fiscalizacion:fiscalizacion' "
       "('fiscalizacion') served by IGM Ecuador (military geographic "
       "institute) (www.geoportaligm.gob.ec). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 20 features, which holds the "
-      "whole type. The server declared 19 features on 2026-12-01, 12 "
+      "whole type. The server declared 19 features on 2026-12-02, 12 "
       "properties (id, area, num_cont, uctt, ucont_igm, uinst_sol, "
       "uanio, ugeo_reg, ...), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -780,26 +765,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-cerrado-nb%3Aresidual&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-cerrado-nb%3Aresidual&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 49,
+    .page_max = 88,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-cerrado-nb:residual' ('Residual "
       "deforestation in the Cerrado Biome') served by INPE "
       "TerraBrasilis (Brazil deforestation monitoring) "
       "(terrabrasilis.dpi.inpe.br). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex, ordered by fid, read over a "
-      "cycle of 49 pages a run. The server declared 70,234 features on "
-      "2026-12-01, 17 properties (fid, state, path_row, main_class, "
-      "class_name, def_cloud, julian_day, year, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "1000 features a page by startIndex, ordered by fid. The server "
+      "declared 70,234 features on 2026-12-02, 17 properties (fid, "
+      "state, path_row, main_class, class_name, def_cloud, julian_day, "
+      "year, ...), geometry MultiPolygon. Enumerated from the server's "
+      "own GetCapabilities." },
 
   { .id = "JO72_WFS_DED33CF84F", .name = "INPE TerraBrasilis (Brazil deforestation monitoring) — Residual "
       "deforestation in the Mata Atlântica Biome "
@@ -809,26 +793,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-mata-atlantica-nb%3Aresidual&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-mata-atlantica-nb%3Aresidual&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 52,
+    .page_max = 181,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-mata-atlantica-nb:residual' "
       "('Residual deforestation in the Mata Atlântica Biome') served by "
       "INPE TerraBrasilis (Brazil deforestation monitoring) "
       "(terrabrasilis.dpi.inpe.br). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex, ordered by fid, read over a "
-      "cycle of 52 pages a run. The server declared 144,365 features on "
-      "2026-12-01, 15 properties (fid, state, path_row, main_class, "
-      "class_name, def_cloud, julian_day, image_date, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "1000 features a page by startIndex, ordered by fid. The server "
+      "declared 144,365 features on 2026-12-02, 15 properties (fid, "
+      "state, path_row, main_class, class_name, def_cloud, julian_day, "
+      "image_date, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_C36A2EF9C5", .name = "INPE TerraBrasilis (Brazil deforestation monitoring) — Residual "
       "deforestation in the Amazon Biome "
@@ -838,26 +821,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-amazon-nb%3Aresidual_biome&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-amazon-nb%3Aresidual_biome&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 69,
+    .page_max = 71,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-amazon-nb:residual_biome' "
       "('Residual deforestation in the Amazon Biome') served by INPE "
       "TerraBrasilis (Brazil deforestation monitoring) "
       "(terrabrasilis.dpi.inpe.br). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex, ordered by fid, read over a "
-      "cycle of 69 pages a run. The server declared 56,390 features on "
-      "2026-12-01, 18 properties (fid, state, path_row, main_class, "
-      "class_name, def_cloud, julian_day, year, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "1000 features a page by startIndex, ordered by fid. The server "
+      "declared 56,390 features on 2026-12-02, 18 properties (fid, "
+      "state, path_row, main_class, class_name, def_cloud, julian_day, "
+      "year, ...), geometry MultiPolygon. Enumerated from the server's "
+      "own GetCapabilities." },
 
   { .id = "JO72_WFS_4580CB2E60", .name = "INPE TerraBrasilis (Brazil deforestation monitoring) — Residual "
       "deforestation in the Pampa Biome [prodes-pampa-nb:residual]",
@@ -874,14 +856,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-pampa-nb:residual' ('Residual "
       "deforestation in the Pampa Biome') served by INPE TerraBrasilis "
       "(Brazil deforestation monitoring) (terrabrasilis.dpi.inpe.br). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by fid. The server declared 34,594 features "
-      "on 2026-12-01, 17 properties (fid, state, path_row, main_class, "
+      "on 2026-12-02, 17 properties (fid, state, path_row, main_class, "
       "class_name, def_cloud, julian_day, image_date, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -901,14 +883,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-caatinga-nb:residual' ('Residual "
       "deforestation in the Caatinga Biome') served by INPE "
       "TerraBrasilis (Brazil deforestation monitoring) "
       "(terrabrasilis.dpi.inpe.br). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex, ordered by fid. The server "
-      "declared 20,756 features on 2026-12-01, 15 properties (fid, "
+      "declared 20,756 features on 2026-12-02, 15 properties (fid, "
       "state, path_row, main_class, class_name, def_cloud, julian_day, "
       "image_date, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -928,14 +910,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-pantanal-nb:residual' ('Residual "
       "deforestation in the Pantanal Biome') served by INPE "
       "TerraBrasilis (Brazil deforestation monitoring) "
       "(terrabrasilis.dpi.inpe.br). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex, ordered by fid. The server "
-      "declared 2,976 features on 2026-12-01, 17 properties (fid, "
+      "declared 2,976 features on 2026-12-02, 17 properties (fid, "
       "state, path_row, main_class, class_name, def_cloud, julian_day, "
       "image_date, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -948,24 +930,24 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-cerrado-nb%3Ahydrography&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-cerrado-nb%3Ahydrography&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 57,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.class_name,id",
     .description = "WFS 2.0 feature type 'prodes-cerrado-nb:hydrography' "
       "('Hydrographic data of the Cerrado Biome') served by INPE "
       "TerraBrasilis (Brazil deforestation monitoring) "
       "(terrabrasilis.dpi.inpe.br). GetFeature as GeoJSON in EPSG:4326, "
-      "100 features a page by startIndex, ordered by fid, read over a "
-      "cycle of 57 pages a run. The server declared 1,768,855 features "
-      "on 2026-12-01, 17 properties (fid, state, main_class, "
+      "1000 features a page by startIndex, ordered by fid, read over a "
+      "cycle of 200 pages a run. The server declared 1,768,855 features "
+      "on 2026-12-02, 17 properties (fid, state, main_class, "
       "class_name, satellite, sensor, source, area_km, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -985,13 +967,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'serv_logisticos_ferroviarios:aeropuertos' "
       "('aeropuertos') served by MTOP Uruguay (transport and public "
       "works ministry) (geoservicios.mtop.gub.uy). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 15 features on 2026-12-01, 10 properties "
+      "server declared 15 features on 2026-12-02, 10 properties "
       "(nombre, ambito, dominio, aduana, migracion, sanidad, mgap, "
       "pista_hab, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1008,7 +990,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geoportal_busquedas:departamentos_localidades' "
@@ -1016,7 +998,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
       "and public works ministry) (geoservicios.mtop.gub.uy). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 1000 "
       "features, which holds the whole type. The server declared 502 "
-      "features on 2026-12-01, 2 properties (localidadc, departamen), "
+      "features on 2026-12-02, 2 properties (localidadc, departamen), "
       "geometry none. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_046C2EDFA8", .name = "MTOP Uruguay (transport and public works ministry) — Localidades "
@@ -1032,14 +1014,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_loc,id",
     .description = "WFS 2.0 feature type 'geoportal_capas_base:cosiplan_loc' "
       "('Localidades') served by MTOP Uruguay (transport and public "
       "works ministry) (geoservicios.mtop.gub.uy). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 1000 features, which "
       "holds the whole type. The server declared 615 features on "
-      "2026-12-01, 4 properties (gid, tipo, nom_loc, departamento), "
+      "2026-12-02, 4 properties (gid, tipo, nom_loc, departamento), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -1059,13 +1041,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_linea,properties.descriptor,id",
     .description = "WFS 2.0 feature type 'serv_logisticos_ferroviarios:afe_puentes' "
       "('Puentes') served by MTOP Uruguay (transport and public works "
       "ministry) (geoservicios.mtop.gub.uy). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 279 features on 2026-12-01, 10 properties (id, "
+      "declared 279 features on 2026-12-02, 10 properties (id, "
       "construcci, nom_linea, tipo, progresiva, num_tramos, km, "
       "curso_agua, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1087,14 +1069,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_linea,properties.nom_estaci,id",
     .description = "WFS 2.0 feature type "
       "'adicional_afe:cosiplan_estaciones_ferroviarias' ('Estaciones "
       "ferroviarias CDP') served by MTOP Uruguay (transport and public "
       "works ministry) (geoservicios.mtop.gub.uy). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 105 features on 2026-12-01, 13 properties (id, "
+      "server declared 105 features on 2026-12-02, 13 properties (id, "
       "estado, nom_linea, tipo, nom_estaci, km, cant_desvi, desv_habil, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1115,14 +1097,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_linea,properties.nom_estaci,id",
     .description = "WFS 2.0 feature type "
       "'serv_logisticos_ferroviarios:afe_estaciones' ('Estaciones y "
       "Casillas') served by MTOP Uruguay (transport and public works "
       "ministry) (geoservicios.mtop.gub.uy). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 105 features on 2026-12-01, 13 properties (id, estado, "
+      "declared 105 features on 2026-12-02, 13 properties (id, estado, "
       "nom_linea, tipo, nom_estaci, km, cant_desvi, desv_habil, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1143,14 +1125,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_est,id",
     .description = "WFS 2.0 feature type "
       "'inf_tte_ttelog_ferroviario:afe_estaciones_inactivas' "
       "('Estaciones inactivas') served by MTOP Uruguay (transport and "
       "public works ministry) (geoservicios.mtop.gub.uy). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 49 features on 2026-12-01, 1 properties "
+      "server declared 49 features on 2026-12-02, 1 properties "
       "(nom_est), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -1170,13 +1152,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:puntos_de_transporte_aereo_GB001' "
       "('Aeródromo') served by IGN Argentina (national geographic "
       "institute) (wms.ign.gob.ar). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex, ordered by gid. The server "
-      "declared 884 features on 2026-12-01, 9 properties (gid, entidad, "
+      "declared 884 features on 2026-12-02, 9 properties (gid, entidad, "
       "fna, gna, nam, fun, atv, fdc, ...), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -1196,13 +1178,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:infraestructura_de_transporte_AQ125' "
       "('Estación de ómnibus') served by IGN Argentina (national "
       "geographic institute) (wms.ign.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 639 features on 2026-12-01, 8 properties (gid, entidad, "
+      "declared 639 features on 2026-12-02, 8 properties (gid, entidad, "
       "objeto, fna, gna, nam, fdc, sag), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -1222,13 +1204,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:infraestructura_de_transporte_AQ170' "
       "('Estación de servicio') served by IGN Argentina (national "
       "geographic institute) (wms.ign.gob.ar). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 5,383 features on 2026-12-01, 9 properties (gid, "
+      "declared 5,383 features on 2026-12-02, 9 properties (gid, "
       "entidad, objeto, fna, gna, nam, fun, fdc, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1248,14 +1230,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'ign:puntos_de_transporte_ferroviario_AN070' ('Estación de "
       "ferrocarril') served by IGN Argentina (national geographic "
       "institute) (wms.ign.gob.ar). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex, ordered by gid. The server "
-      "declared 2,672 features on 2026-12-01, 8 properties (gid, "
+      "declared 2,672 features on 2026-12-02, 8 properties (gid, "
       "entidad, fna, gna, nam, fun, fdc, sag), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1275,14 +1257,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'ign:estructuras_operativas_y_defensivas_090102' ('Cuartel de "
       "bomberos') served by IGN Argentina (national geographic "
       "institute) (wms.ign.gob.ar). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 1,081 "
-      "features on 2026-12-01, 8 properties (gid, entidad, objeto, fna, "
+      "features on 2026-12-02, 8 properties (gid, entidad, objeto, fna, "
       "gna, nam, fdc, sag), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1302,14 +1284,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'ign:puntos_de_asentamientos_y_edificios_AL201' ('Sitio de "
       "interés') served by IGN Argentina (national geographic "
       "institute) (wms.ign.gob.ar). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex, ordered by gid. The server "
-      "declared 1,076 features on 2026-12-01, 8 properties (gid, "
+      "declared 1,076 features on 2026-12-02, 8 properties (gid, "
       "entidad, objeto, fna, gna, nam, fdc, sag), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1327,13 +1309,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:lineas_de_transporte_aereo_GB055' "
       "('Pista') served by IGN Argentina (national geographic "
       "institute) (wms.ign.gob.ar). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 1,065 "
-      "features on 2026-12-01, 7 properties (gid, entidad, objeto, fun, "
+      "features on 2026-12-02, 7 properties (gid, entidad, objeto, fun, "
       "rst, fdc, sag), geometry MultiLineString. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1350,7 +1332,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'CGEO:vw_LogTrans2024_Lig_Fer_Minerio' "
       "('Fluxos Ferroviários de Minério de Ferro 2023 - Carga total "
@@ -1358,7 +1340,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
       "by IBGE Brazil (national statistics and geography) "
       "(geoservicos.ibge.gov.br). GetFeature as GeoJSON in EPSG:4326, "
       "one request of up to 1000 features, which holds the whole type. "
-      "The server declared 87 features on 2026-12-01, 18 properties "
+      "The server declared 87 features on 2026-12-02, 18 properties "
       "(id, objectid, id_bid_mun, id_bid_fer, cd_mun_a, rot_mun_a, "
       "cod_tf_a, rot_tf_a, ...), geometry MultiLineString. Enumerated "
       "from the server's own GetCapabilities." },
@@ -1378,7 +1360,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'CGEO:vw_LogTrans2024_Term_Fer_Minerio' "
       "('Fluxos Ferroviários de Minério de Ferro 2023 - Carga total "
@@ -1386,7 +1368,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
       "(national statistics and geography) (geoservicos.ibge.gov.br). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 1000 "
       "features, which holds the whole type. The server declared 51 "
-      "features on 2026-12-01, 11 properties (id, objectid, uf, cd_mun, "
+      "features on 2026-12-02, 11 properties (id, objectid, uf, cd_mun, "
       "rot_mun, cod_tf, rot_tf, nm_merc_antt, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1404,14 +1386,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'CGEO:LogTrans2024_Term_Fer_Carvao' ('Carga "
       "de Carvão Mineral transportada por Terminais Ferroviários') "
       "served by IBGE Brazil (national statistics and geography) "
       "(geoservicos.ibge.gov.br). GetFeature as GeoJSON in EPSG:4326, "
       "one request of up to 1000 features, which holds the whole type. "
-      "The server declared 16 features on 2026-12-01, 11 properties "
+      "The server declared 16 features on 2026-12-02, 11 properties "
       "(id, objectid, uf, cd_mun, rot_mun, cod_tf, rot_tf, "
       "nm_merc_antt, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1428,14 +1410,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'CGEO:LogTrans2024_Lig_Fer_Carvao' ('Carga "
       "de Carvão Mineral transportada por ligação entre Terminais "
       "Ferroviários') served by IBGE Brazil (national statistics and "
       "geography) (geoservicos.ibge.gov.br). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 12 features on 2026-12-01, 18 "
+      "whole type. The server declared 12 features on 2026-12-02, 18 "
       "properties (id, objectid, id_bid_mun, id_bid_fer, cd_mun_a, "
       "rot_mun_a, cod_tf_a, rot_tf_a, ...), geometry MultiLineString. "
       "Enumerated from the server's own GetCapabilities." },
@@ -1457,14 +1439,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'CCAR:BC250_2025_aer_pista_ponto_pouso_p' "
       "('BC250_2025 Pista ou Ponto de Pouso (Ponto)') served by IBGE "
       "Brazil (national statistics and geography) "
       "(geoservicos.ibge.gov.br). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 3,492 "
-      "features on 2026-12-01, 11 properties (nome, "
+      "features on 2026-12-02, 11 properties (nome, "
       "geometriaaproximada, tipopista, revestimento, usopista, "
       "homologacao, operacional, situacaofisica, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -1484,14 +1466,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'CCAR:BC250_2025_aer_pista_ponto_pouso_l' "
       "('BC250_2025 Pista ou Ponto de Pouso (Linha)') served by IBGE "
       "Brazil (national statistics and geography) "
       "(geoservicos.ibge.gov.br). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 2,830 "
-      "features on 2026-12-01, 11 properties (nome, "
+      "features on 2026-12-02, 11 properties (nome, "
       "geometriaaproximada, tipopista, revestimento, usopista, "
       "homologacao, operacional, situacaofisica, ...), geometry "
       "LineString. Enumerated from the server's own GetCapabilities." },
@@ -1504,20 +1486,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_fer_trecho_ferroviario_l&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_fer_trecho_ferroviario_l&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'CCAR:BC250_2025_fer_trecho_ferroviario_l' "
       "('BC250_2025 Trecho Ferroviário (Linha)') served by IBGE Brazil "
       "(national statistics and geography) (geoservicos.ibge.gov.br). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex. The server declared 500 features on 2026-12-01, 15 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 500 features on 2026-12-02, 15 "
       "properties (nome, geometriaaproximada, codtrechoferrov, "
       "posicaorelativa, tipotrechoferrov, bitola, eletrificada, "
       "nrlinhas, ...), geometry LineString. Enumerated from the "
@@ -1530,21 +1512,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"do\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Adistritos_municipales&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Adistritos_municipales&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 25,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:distritos_municipales' ('Distritos "
       "Municipales de la República Dominicana') served by IDE-RD "
       "(Dominican Republic) (geoportal.iderd.gob.do). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex. The "
-      "server declared 393 features on 2026-12-01, 3 properties "
+      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
+      "server declared 393 features on 2026-12-02, 3 properties "
       "(provincia, municipio, distrito), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1555,21 +1536,22 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"do\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Amunicipios&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Amunicipios&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:municipios' ('Municipios de la "
       "República Dominicana') served by IDE-RD (Dominican Republic) "
-      "(geoportal.iderd.gob.do). GetFeature as GeoJSON in EPSG:4326, 20 "
-      "features a page by startIndex. The server declared 158 features "
-      "on 2026-12-01, 2 properties (provincia, municipio), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "(geoportal.iderd.gob.do). GetFeature as GeoJSON in EPSG:4326, "
+      "200 features a page by startIndex. The server declared 158 "
+      "features on 2026-12-02, 2 properties (provincia, municipio), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_3EE2E5C585", .name = "IDE-RD (Dominican Republic) — Provincias de la República "
       "Dominicana [ign:provincias]",
@@ -1578,21 +1560,22 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"do\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aprovincias&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aprovincias&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 100,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ign:provincias' ('Provincias de la "
       "República Dominicana') served by IDE-RD (Dominican Republic) "
-      "(geoportal.iderd.gob.do). GetFeature as GeoJSON in EPSG:4326, 20 "
-      "features a page by startIndex. The server declared 32 features "
-      "on 2026-12-01, 2 properties (region, provincia), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "(geoportal.iderd.gob.do). GetFeature as GeoJSON in EPSG:4326, "
+      "100 features a page by startIndex. The server declared 32 "
+      "features on 2026-12-02, 2 properties (region, provincia), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_D2F7D3A0B9", .name = "GeoSampa (São Paulo city) — equipamento_policia_militar_v2 "
       "[geoportal:equipamento_policia_militar_v2]",
@@ -1610,13 +1593,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'geoportal:equipamento_policia_militar_v2' "
       "('equipamento_policia_militar_v2') served by GeoSampa (São Paulo "
       "city) (geoserver.geosampa.prefeitura.sp.gov.br). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 159 features on 2026-12-01, 23 properties "
+      "server declared 159 features on 2026-12-02, 23 properties "
       "(cd_identificador, cd_identificador_tema_equipamento, "
       "nm_tema_equipamento, cd_identificador_rede_equipamento, "
       "nm_rede_equipamento, tx_rede_equipamento, "
@@ -1631,22 +1614,22 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal%3Aequipamento_saude_hospital_v2&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal%3Aequipamento_saude_hospital_v2&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'geoportal:equipamento_saude_hospital_v2' "
       "('equipamento_saude_hospital_v2') served by GeoSampa (São Paulo "
       "city) (geoserver.geosampa.prefeitura.sp.gov.br). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 104 features on 2026-12-01, 23 properties "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 104 features on 2026-12-02, 23 properties "
       "(cd_identificador, cd_identificador_tema_equipamento, "
       "nm_tema_equipamento, cd_identificador_rede_equipamento, "
       "nm_rede_equipamento, tx_rede_equipamento, "
@@ -1670,14 +1653,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geoportal:equipamento_mercados_municipais_v2' "
       "('equipamento_mercados_municipais_v2') served by GeoSampa (São "
       "Paulo city) (geoserver.geosampa.prefeitura.sp.gov.br). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 16 features on 2026-12-01, 23 "
+      "startIndex. The server declared 16 features on 2026-12-02, 23 "
       "properties (cd_identificador, cd_identificador_tema_equipamento, "
       "nm_tema_equipamento, cd_identificador_rede_equipamento, "
       "nm_rede_equipamento, tx_rede_equipamento, "
@@ -1702,7 +1685,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geoportal:equipamento_educacao_infantil_rede_publica_v2' "
@@ -1710,7 +1693,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
       "GeoSampa (São Paulo city) "
       "(geoserver.geosampa.prefeitura.sp.gov.br). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 3,041 features on 2026-12-01, 23 properties "
+      "declared 3,041 features on 2026-12-02, 23 properties "
       "(cd_identificador, cd_identificador_tema_equipamento, "
       "nm_tema_equipamento, cd_identificador_rede_equipamento, "
       "nm_rede_equipamento, tx_rede_equipamento, "
@@ -1734,14 +1717,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geoportal:equipamento_educacao_rede_privada_v2' "
       "('equipamento_educacao_rede_privada_v2') served by GeoSampa (São "
       "Paulo city) (geoserver.geosampa.prefeitura.sp.gov.br). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 2,118 features on 2026-12-01, 23 "
+      "startIndex. The server declared 2,118 features on 2026-12-02, 23 "
       "properties (cd_identificador, cd_identificador_tema_equipamento, "
       "nm_tema_equipamento, cd_identificador_rede_equipamento, "
       "nm_rede_equipamento, tx_rede_equipamento, "
@@ -1765,14 +1748,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geoportal:equipamento_educacao_rede_publica_v2' "
       "('equipamento_educacao_rede_publica_v2') served by GeoSampa (São "
       "Paulo city) (geoserver.geosampa.prefeitura.sp.gov.br). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 1,597 features on 2026-12-01, 23 "
+      "startIndex. The server declared 1,597 features on 2026-12-02, 23 "
       "properties (cd_identificador, cd_identificador_tema_equipamento, "
       "nm_tema_equipamento, cd_identificador_rede_equipamento, "
       "nm_rede_equipamento, tx_rede_equipamento, "
@@ -1787,21 +1770,21 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal%3Aequipamento_saude_abrangencia_ubs&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal%3Aequipamento_saude_abrangencia_ubs&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'geoportal:equipamento_saude_abrangencia_ubs' "
       "('equipamento_saude_abrangencia_ubs') served by GeoSampa (São "
       "Paulo city) (geoserver.geosampa.prefeitura.sp.gov.br). "
-      "GetFeature as GeoJSON in EPSG:4326, 100 features a page by "
-      "startIndex. The server declared 487 features on 2026-12-01, 9 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 487 features on 2026-12-02, 9 "
       "properties (cd_identificador, cd_numero_cadastro_nacional, "
       "nm_unidade_basica_saude, qt_area, dt_carga, "
       "nm_supervisao_tecnica_saude, nm_identificacao_supervisao, "
@@ -1821,12 +1804,12 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'tiger:tiger_roads' ('Manhattan (NY) "
       "roads') served by MMA Chile (ide.mma.gob.cl). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 8,333 features on 2026-12-01, 2 properties "
+      "server declared 8,333 features on 2026-12-02, 2 properties "
       "(CFCC, NAME), geometry MultiLineString. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1843,12 +1826,12 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.label,id",
     .description = "WFS 2.0 feature type 'sf:roads' ('Spearfish roads') served by "
       "MMA Chile (ide.mma.gob.cl). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 825 "
-      "features on 2026-12-01, 2 properties (cat, label), geometry "
+      "features on 2026-12-02, 2 properties (cat, label), geometry "
       "MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -1858,19 +1841,19 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"cl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ide.mma.gob.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=topp%3Astates&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ide.mma.gob.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=topp%3Astates&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.STATE_NAME,id",
     .description = "WFS 2.0 feature type 'topp:states' ('USA Population') served by "
       "MMA Chile (ide.mma.gob.cl). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex. The server declared 49 "
-      "features on 2026-12-01, 22 properties (STATE_NAME, STATE_FIPS, "
+      "1000 features a page by startIndex. The server declared 49 "
+      "features on 2026-12-02, 22 properties (STATE_NAME, STATE_FIPS, "
       "SUB_REGION, STATE_ABBR, LAND_KM, WATER_KM, PERSONS, FAMILIES, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1888,12 +1871,12 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'topp:tasmania_roads' ('Tasmania roads') "
       "served by MMA Chile (ide.mma.gob.cl). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 14 features on 2026-12-01, 1 properties (TYPE), "
+      "declared 14 features on 2026-12-02, 1 properties (TYPE), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -1910,12 +1893,12 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.sov0name,id",
     .description = "WFS 2.0 feature type 'ne:populated_places' ('Populated Places') "
       "served by MMA Chile (ide.mma.gob.cl). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 1,251 features on 2026-12-01, 31 properties (scalerank, "
+      "declared 1,251 features on 2026-12-02, 31 properties (scalerank, "
       "natscale, labelrank, featurecla, name, namepar, namealt, "
       "nameascii, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1926,19 +1909,19 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"cl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ide.mma.gob.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ne%3Acountries&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ide.mma.gob.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ne%3Acountries&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,properties.BRK_NAME,id",
     .description = "WFS 2.0 feature type 'ne:countries' ('Countries') served by MMA "
-      "Chile (ide.mma.gob.cl). GetFeature as GeoJSON in EPSG:4326, 100 "
+      "Chile (ide.mma.gob.cl). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 242 features "
-      "on 2026-12-01, 102 properties (featurecla, scalerank, LABELRANK, "
+      "on 2026-12-02, 102 properties (featurecla, scalerank, LABELRANK, "
       "SOVEREIGNT, SOV_A3, ADM0_DIF, LEVEL, TYPE, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -1948,19 +1931,19 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"cl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ide.mma.gob.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiger%3Apoly_landmarks&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ide.mma.gob.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiger%3Apoly_landmarks&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.LANAME,id",
     .description = "WFS 2.0 feature type 'tiger:poly_landmarks' ('Manhattan (NY) "
       "landmarks') served by MMA Chile (ide.mma.gob.cl). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 80 features on 2026-12-01, 3 properties (LAND, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 80 features on 2026-12-02, 3 properties (LAND, "
       "CFCC, LANAME), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1980,7 +1963,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOME,id",
     .description = "WFS 2.0 feature type "
       "'ide_bhgeo:ESCOLAS_MUNICIPAIS_ENSINO_FUNDAMENTAL' ('Escolas "
@@ -1988,7 +1971,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
       "Horizonte) IDE (bhmap.pbh.gov.br). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by "
       "ID_EQUIP_EDUCACAO. The server declared 180 features on "
-      "2026-12-01, 10 properties (ID_EQUIP_EDUCACAO, NOME, "
+      "2026-12-02, 10 properties (ID_EQUIP_EDUCACAO, NOME, "
       "DEPENDENCIA_ADM, CODIGO_INEP, TIPO_LOGRADOURO, LOGRADOURO, "
       "NUMERO, COMPLEMENTO, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2009,7 +1992,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOME,id",
     .description = "WFS 2.0 feature type "
       "'ide_bhgeo:ESCOLAS_MUNICIPAIS_EDUCACAO_INFANTIL' ('Escolas "
@@ -2017,7 +2000,7 @@ static const hp_source HP3B72_WFSLATAM[] = {
       "Horizonte) IDE (bhmap.pbh.gov.br). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by "
       "ID_EQUIP_EDUCACAO. The server declared 148 features on "
-      "2026-12-01, 10 properties (ID_EQUIP_EDUCACAO, NOME, "
+      "2026-12-02, 10 properties (ID_EQUIP_EDUCACAO, NOME, "
       "DEPENDENCIA_ADM, CODIGO_INEP, TIPO_LOGRADOURO, LOGRADOURO, "
       "NUMERO, COMPLEMENTO, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2029,27 +2012,26 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ide_bhgeo%3APROJETO_EDIFICACAO_LICENCIADO&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=ID_PROJETO_EDIFICACOES",
+    .url = "https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ide_bhgeo%3APROJETO_EDIFICACAO_LICENCIADO&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=ID_PROJETO_EDIFICACOES",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 72,
+    .page_max = 107,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.TITULO_PROJETO,id",
     .description = "WFS 2.0 feature type 'ide_bhgeo:PROJETO_EDIFICACAO_LICENCIADO' "
       "('Projeto Edificacao Licenciado') served by BHMap (Belo "
       "Horizonte) IDE (bhmap.pbh.gov.br). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex, ordered by "
-      "ID_PROJETO_EDIFICACOES, read over a cycle of 72 pages a run. The "
-      "server declared 85,563 features on 2026-12-01, 25 properties "
-      "(ID_PROJETO_EDIFICACOES, NUMERO_PROCESSO, NUM_REQUERIMENTO, "
-      "SITUACAO_REQUERIMENTO, TITULO_PROJETO, TIPO, SITUACAO_PROJETO, "
-      "NUM_ULTIMO_ALVARA, ...), geometry MultiPolygon. Enumerated from "
-      "the server's own GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex, ordered by "
+      "ID_PROJETO_EDIFICACOES. The server declared 85,563 features on "
+      "2026-12-02, 25 properties (ID_PROJETO_EDIFICACOES, "
+      "NUMERO_PROCESSO, NUM_REQUERIMENTO, SITUACAO_REQUERIMENTO, "
+      "TITULO_PROJETO, TIPO, SITUACAO_PROJETO, NUM_ULTIMO_ALVARA, ...), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_63F8757A31", .name = "BHMap (Belo Horizonte) IDE — Empresas de Outros Portes "
       "[ide_bhgeo:EMPRESAS_OUTROS_PORTES]",
@@ -2064,20 +2046,19 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 55,
+    .page_max = 103,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOME,properties.NOME_LOGRADOURO,id",
     .description = "WFS 2.0 feature type 'ide_bhgeo:EMPRESAS_OUTROS_PORTES' "
       "('Empresas de Outros Portes') served by BHMap (Belo Horizonte) "
       "IDE (bhmap.pbh.gov.br). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by "
-      "ID_ATIV_ECON_ESTABELECIMENTO, read over a cycle of 55 pages a "
-      "run. The server declared 82,970 features on 2026-12-01, 21 "
-      "properties (ID_ATIV_ECON_ESTABELECIMENTO, CNAE_PRINCIPAL, "
+      "ID_ATIV_ECON_ESTABELECIMENTO. The server declared 82,970 "
+      "features on 2026-12-02, 21 properties "
+      "(ID_ATIV_ECON_ESTABELECIMENTO, CNAE_PRINCIPAL, "
       "DESCRICAO_CNAE_PRINCIPAL, CNAE, DATA_INICIO_ATIVIDADE, "
       "NATUREZA_JURIDICA, PORTE_EMPRESA, AREA_UTILIZADA, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
@@ -2099,14 +2080,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOME,properties.NOME_LOGRADOURO,id",
     .description = "WFS 2.0 feature type 'ide_bhgeo:EMPRESA_PEQUENO_PORTE' ('Empresa "
       "de Pequeno Porte') served by BHMap (Belo Horizonte) IDE "
       "(bhmap.pbh.gov.br). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by "
       "ID_ATIV_ECON_ESTABELECIMENTO. The server declared 33,790 "
-      "features on 2026-12-01, 21 properties "
+      "features on 2026-12-02, 21 properties "
       "(ID_ATIV_ECON_ESTABELECIMENTO, CNAE_PRINCIPAL, "
       "DESCRICAO_CNAE_PRINCIPAL, CNAE, DATA_INICIO_ATIVIDADE, "
       "NATUREZA_JURIDICA, PORTE_EMPRESA, AREA_UTILIZADA, ...), geometry "
@@ -2128,13 +2109,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOME_MARCO_GEODESICO,id",
     .description = "WFS 2.0 feature type 'ide_bhgeo:REDE_MUNIC_REFERENCIA_CADASTRAL' "
       "('Rede Municipal de Referencia Cadastral') served by BHMap (Belo "
       "Horizonte) IDE (bhmap.pbh.gov.br). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by "
-      "ID_MARCG. The server declared 50 features on 2026-12-01, 9 "
+      "ID_MARCG. The server declared 50 features on 2026-12-02, 9 "
       "properties (ID_MARCG, NOME_MARCO_GEODESICO, EXECUCAO, "
       "DATA_ULTIMA_VISITA, MONOGRAFIA, UTM_NORTE, UTM_ESTE, "
       "ALTITUDE_GEO, ...), geometry Point. Enumerated from the server's "
@@ -2156,14 +2137,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOME,properties.NOME_LOGRADOURO,id",
     .description = "WFS 2.0 feature type "
       "'ide_bhgeo:FABRICACAO_EQUIPAMENTO_INFORMATICA' ('Fabricacao de "
       "Equipamento de Informatica') served by BHMap (Belo Horizonte) "
       "IDE (bhmap.pbh.gov.br). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 17 features "
-      "on 2026-12-01, 23 properties (ID_ATVECON, CNAE_PRINCIPAL, "
+      "on 2026-12-02, 23 properties (ID_ATVECON, CNAE_PRINCIPAL, "
       "DESCRICAO_CNAE, CNAE, NATUREZA_JURIDICA, PORTE_EMPRESA, "
       "AREA_UTILIZADA, IND_SIMPLES, ...), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
@@ -2185,14 +2166,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.toponimia,id",
     .description = "WFS 2.0 feature type 'geosgb:ocorrencias_recursos_minerais' "
       "('Ocorrências de Recursos Minerais') served by SGB/CPRM Brazil "
       "geological survey (geoservicos.sgb.gov.br). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
       "ordered by id_afloramento. The server declared 36,484 features "
-      "on 2026-12-01, 35 properties (id_afloramento, origem, "
+      "on 2026-12-02, 35 properties (id_afloramento, origem, "
       "metodo_geoposicionamento, toponimia, municipio, uf, geologo, "
       "data_cadastro, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2210,19 +2191,19 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 62,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.descricao,properties.toponimia,id",
     .description = "WFS 2.0 feature type 'geosgb:afloramentos' ('Afloramentos "
       "Geológicos - Brasil') served by SGB/CPRM Brazil geological "
       "survey (geoservicos.sgb.gov.br). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by "
-      "id_afloramento, read over a cycle of 62 pages a run. The server "
-      "declared 359,014 features on 2026-12-01, 19 properties "
+      "id_afloramento, read over a cycle of 200 pages a run. The server "
+      "declared 359,014 features on 2026-12-02, 19 properties "
       "(id_afloramento, origem, metodo_geoposicionamento, toponimia, "
       "municipio, uf, geologo, data_cadastro, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -2235,26 +2216,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gestao-territorial%3Ageodiversidade_1m&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gestao-territorial%3Ageodiversidade_1m&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 43,
+    .page_max = 72,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome_unida,id",
     .description = "WFS 2.0 feature type 'gestao-territorial:geodiversidade_1m' "
       "('Levantamento da Geodiversidade do Brasil - Escala "
       "1:1.000.000') served by SGB/CPRM Brazil geological survey "
-      "(geoservicos.sgb.gov.br). GetFeature as GeoJSON in EPSG:4326, 50 "
-      "features a page by startIndex, read over a cycle of 43 pages a "
-      "run. The server declared 57,218 features on 2026-12-01, 22 "
-      "properties (sigla_unid, nome_unida, litotipo1, litotipo2, "
-      "cod_dom, cod_unigeo, def_tec, cis_frat, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "(geoservicos.sgb.gov.br). GetFeature as GeoJSON in EPSG:4326, "
+      "1000 features a page by startIndex. The server declared 57,218 "
+      "features on 2026-12-02, 22 properties (sigla_unid, nome_unida, "
+      "litotipo1, litotipo2, cod_dom, cod_unigeo, def_tec, cis_frat, "
+      "...), geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_A45CFFD8BF", .name = "SGB/CPRM Brazil geological survey — Unidades Litoestratigráficas "
       "- Escala 1:100.000 [geosgb:litoestratigrafia_100k]",
@@ -2263,26 +2243,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosgb%3Alitoestratigrafia_100k&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosgb%3Alitoestratigrafia_100k&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 68,
+    .page_max = 78,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,properties.nome_pai,id",
     .description = "WFS 2.0 feature type 'geosgb:litoestratigrafia_100k' ('Unidades "
       "Litoestratigráficas - Escala 1:100.000') served by SGB/CPRM "
       "Brazil geological survey (geoservicos.sgb.gov.br). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex, read "
-      "over a cycle of 68 pages a run. The server declared 62,920 "
-      "features on 2026-12-01, 23 properties (sigla, hierarquia, nome, "
-      "ambiente_tectonico, sub_ambiente_tectonico, sigla_pai, nome_pai, "
-      "legenda, ...), geometry MultiPolygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 62,920 features on 2026-12-02, 23 properties "
+      "(sigla, hierarquia, nome, ambiente_tectonico, "
+      "sub_ambiente_tectonico, sigla_pai, nome_pai, legenda, ...), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_BA0749FE40", .name = "SGB/CPRM Brazil geological survey — Unidades Litoestratigráficas "
       "- Mapas Estaduais [geosgb:litoestratigrafia_estados]",
@@ -2291,26 +2270,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosgb%3Alitoestratigrafia_estados&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosgb%3Alitoestratigrafia_estados&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 41,
+    .page_max = 73,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,properties.nome_pai,id",
     .description = "WFS 2.0 feature type 'geosgb:litoestratigrafia_estados' "
       "('Unidades Litoestratigráficas - Mapas Estaduais') served by "
       "SGB/CPRM Brazil geological survey (geoservicos.sgb.gov.br). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex, read over a cycle of 41 pages a run. The server "
-      "declared 58,995 features on 2026-12-01, 23 properties (sigla, "
-      "hierarquia, nome, ambiente_tectonico, sub_ambiente_tectonico, "
-      "sigla_pai, nome_pai, legenda, ...), geometry MultiPolygon. "
-      "Enumerated from the server's own GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 58,995 features on 2026-12-02, "
+      "23 properties (sigla, hierarquia, nome, ambiente_tectonico, "
+      "sub_ambiente_tectonico, sigla_pai, nome_pai, legenda, ...), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_B4F78E3E3B", .name = "SGB/CPRM Brazil geological survey — Unidades Litoestratigráficas "
       "- Escala 1:1.000.000 [geosgb:litoestratigrafia_1m]",
@@ -2319,26 +2297,25 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosgb%3Alitoestratigrafia_1m&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosgb%3Alitoestratigrafia_1m&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 72,
+    .page_max = 58,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'geosgb:litoestratigrafia_1m' ('Unidades "
       "Litoestratigráficas - Escala 1:1.000.000') served by SGB/CPRM "
       "Brazil geological survey (geoservicos.sgb.gov.br). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex, read "
-      "over a cycle of 72 pages a run. The server declared 46,715 "
-      "features on 2026-12-01, 23 properties (sigla, hierarquia, nome, "
-      "ambiente_tectonico, sub_ambiente_tectonico, sigla_pai, nome_pai, "
-      "legenda, ...), geometry MultiPolygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 46,715 features on 2026-12-02, 23 properties "
+      "(sigla, hierarquia, nome, ambiente_tectonico, "
+      "sub_ambiente_tectonico, sigla_pai, nome_pai, legenda, ...), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_AD16D07693", .name = "SGB/CPRM Brazil geological survey — Domínios e Subdomínios "
       "Hidrogeológicos do Brasil - Escala 1:2.500.000 "
@@ -2348,23 +2325,22 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=hidrogeologia%3Adominios_hidrogeologicos_2_5m&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoservicos.sgb.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=hidrogeologia%3Adominios_hidrogeologicos_2_5m&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 30,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome_unida,id",
     .description = "WFS 2.0 feature type "
       "'hidrogeologia:dominios_hidrogeologicos_2_5m' ('Domínios e "
       "Subdomínios Hidrogeológicos do Brasil - Escala 1:2.500.000') "
       "served by SGB/CPRM Brazil geological survey "
       "(geoservicos.sgb.gov.br). GetFeature as GeoJSON in EPSG:4326, "
-      "100 features a page by startIndex. The server declared 2,352 "
-      "features on 2026-12-01, 10 properties (cod_unidad, sigla_unid, "
+      "200 features a page by startIndex. The server declared 2,352 "
+      "features on 2026-12-02, 10 properties (cod_unidad, sigla_unid, "
       "nome_unida, cod_dom, dom, sg_dom, cod_subdom, subdom, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2380,13 +2356,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,properties.nomeabrev,id",
     .description = "WFS 2.0 feature type 'publico:edif_saude_edgv' ('Edificação de "
       "Saúde Rondônia (ET-EDGV 3.0)') served by CENSIPAM Brazil "
       "(panorama.sipam.gov.br). GetFeature as GeoJSON in EPSG:4326, one "
       "request of up to 1000 features, which holds the whole type. The "
-      "server declared 88 features on 2026-12-01, 11 properties (gid, "
+      "server declared 88 features on 2026-12-02, 11 properties (gid, "
       "nome, nomeabrev, geometriaaproximada, operacional, "
       "situacaofisica, matconstr, alturaaproximada, ...), geometry "
       "MultiPoint. Enumerated from the server's own GetCapabilities." },
@@ -2402,13 +2378,13 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,properties.nomeabrev,id",
     .description = "WFS 2.0 feature type 'publico:edif_industrial_edgv' ('Edificação "
       "Industrial Rondônia (ET-EDGV 3.0)') served by CENSIPAM Brazil "
       "(panorama.sipam.gov.br). GetFeature as GeoJSON in EPSG:4326, one "
       "request of up to 1000 features, which holds the whole type. The "
-      "server declared 131 features on 2026-12-01, 11 properties (gid, "
+      "server declared 131 features on 2026-12-02, 11 properties (gid, "
       "nome, nomeabrev, geometriaaproximada, operacional, "
       "situacaofisica, matconstr, alturaaproximada, ...), geometry "
       "MultiPoint. Enumerated from the server's own GetCapabilities." },
@@ -2424,14 +2400,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,properties.nomeabrev,id",
     .description = "WFS 2.0 feature type 'publico:edif_constr_lazer_edgv' "
       "('Edificação ou Construção de Lazer Rondônia (ET-EDGV 3.0)') "
       "served by CENSIPAM Brazil (panorama.sipam.gov.br). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 1000 features, which "
       "holds the whole type. The server declared 90 features on "
-      "2026-12-01, 11 properties (gid, nome, nomeabrev, "
+      "2026-12-02, 11 properties (gid, nome, nomeabrev, "
       "geometriaaproximada, operacional, situacaofisica, matconstr, "
       "alturaaproximada, ...), geometry MultiPoint. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2450,14 +2426,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'painel_do_fogo:mv_alertas_goes_novos_eventos' ('Alertas GOES - "
       "Novos Eventos') served by CENSIPAM Brazil "
       "(panorama.sipam.gov.br). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 328 "
-      "features on 2026-12-01, 9 properties (dt_minima, dt_maxima, "
+      "features on 2026-12-02, 9 properties (dt_minima, dt_maxima, "
       "total_temp, total_area, total_power, n_recorrencia, acuracia, "
       "id_tipo_alerta, ...), geometry Polygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2476,14 +2452,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'painel_do_fogo:mv_alertas_goes_atividade_eventos' ('Alertas "
       "GOES - Atividade em Eventos') served by CENSIPAM Brazil "
       "(panorama.sipam.gov.br). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 135 "
-      "features on 2026-12-01, 7 properties (n_recorrencia, total_temp, "
+      "features on 2026-12-02, 7 properties (n_recorrencia, total_temp, "
       "total_area, total_power, id_deteccao, dt_minima, dt_maxima), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2495,25 +2471,22 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://panorama.sipam.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=painel_do_fogo%3Aotca_amazonia_indigenous_land&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://panorama.sipam.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=painel_do_fogo%3Aotca_amazonia_indigenous_land&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 26,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_es,id",
     .description = "WFS 2.0 feature type "
       "'painel_do_fogo:otca_amazonia_indigenous_land' ('Terra Indígena "
       "(OTCA)') served by CENSIPAM Brazil (panorama.sipam.gov.br). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex, read over a cycle of 26 pages a run. The server "
-      "declared 7,083 features on 2026-12-01, 3 properties (feature_id, "
-      "name_es, pais), geometry MultiPolygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 7,083 features on 2026-12-02, 3 "
+      "properties (feature_id, name_es, pais), geometry MultiPolygon. "
+      "Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_092F792150", .name = "CENSIPAM Brazil — ibge_bc250_lim_municipio_a "
       "[bases_auxiliares:ibge_bc250_lim_municipio_a]",
@@ -2522,26 +2495,23 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"br\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://panorama.sipam.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bases_auxiliares%3Aibge_bc250_lim_municipio_a&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://panorama.sipam.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bases_auxiliares%3Aibge_bc250_lim_municipio_a&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 36,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type "
       "'bases_auxiliares:ibge_bc250_lim_municipio_a' "
       "('ibge_bc250_lim_municipio_a') served by CENSIPAM Brazil "
-      "(panorama.sipam.gov.br). GetFeature as GeoJSON in EPSG:4326, 20 "
-      "features a page by startIndex, read over a cycle of 36 pages a "
-      "run. The server declared 5,571 features on 2026-12-01, 5 "
-      "properties (nome, geometriaaproximada, geocodigo, "
-      "anodereferencia, sg_uf), geometry MultiPolygon. Enumerated from "
-      "the server's own GetCapabilities." },
+      "(panorama.sipam.gov.br). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "features a page by startIndex. The server declared 5,571 "
+      "features on 2026-12-02, 5 properties (nome, geometriaaproximada, "
+      "geocodigo, anodereferencia, sg_uf), geometry MultiPolygon. "
+      "Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_A64B88C8B3", .name = "Intendencia de Montevideo — Recorrido de variante "
       "[imm:uptu_variante]",
@@ -2550,20 +2520,20 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"uy\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.montevideo.gub.uy/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=imm%3Auptu_variante&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.montevideo.gub.uy/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=imm%3Auptu_variante&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imm:uptu_variante' ('Recorrido de "
       "variante') served by Intendencia de Montevideo "
       "(geoserver.montevideo.gub.uy). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex. The server declared "
-      "727 features on 2026-12-01, 8 properties (cod_variante, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 727 features on 2026-12-02, 8 properties (cod_variante, "
       "desc_variante, cod_sublinea, ucrea, fcrea, uact, fact, "
       "idauditoria), geometry LineString. Enumerated from the server's "
       "own GetCapabilities." },
@@ -2579,14 +2549,14 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_calle,id",
     .description = "WFS 2.0 feature type 'imm:v_pm_tramos_vias_patrimoniales' "
       "('Tramos de vías patrimoniales de Ciudad Vieja') served by "
       "Intendencia de Montevideo (geoserver.montevideo.gub.uy). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 1000 "
       "features, which holds the whole type. The server declared 361 "
-      "features on 2026-12-01, 4 properties (nom_calle, cod_nombre_via, "
+      "features on 2026-12-02, 4 properties (nom_calle, cod_nombre_via, "
       "cod_tramo, nid), geometry LineString. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -2603,19 +2573,19 @@ static const hp_source HP3B72_WFSLATAM[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 182,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imm:osa_pacientes' ('Atencion "
       "Policlinicas') served by Intendencia de Montevideo "
       "(geoserver.montevideo.gub.uy). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
-      "of 182 pages a run. The server declared 294,256 features on "
-      "2026-12-01, 4 properties (cantidad, sexo, edad, pesomc), "
+      "of 200 pages a run. The server declared 294,256 features on "
+      "2026-12-02, 4 properties (cantidad, sexo, edad, pesomc), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 };

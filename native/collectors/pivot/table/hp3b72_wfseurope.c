@@ -29,25 +29,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=protectedareas%3Asssi&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=protectedareas%3Asssi&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 11,
+    .page_max = 20,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'protectedareas:sssi' ('Sites of Special "
       "Scientific Interest') served by NatureScot (ogc.nature.scot). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex, read over a cycle of 11 pages a run. The server "
-      "declared 15,877 features on 2026-12-01, 12 properties (NAME, "
-      "PA_CODE, STATUS, EUROPEAN_C, TYPE, SITE_HA, FEATURE_HA, UPDATED, "
-      "...), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 15,877 features on 2026-12-02, "
+      "12 properties (NAME, PA_CODE, STATUS, EUROPEAN_C, TYPE, SITE_HA, "
+      "FEATURE_HA, UPDATED, ...), geometry MultiPolygon. Enumerated "
+      "from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_5579CAEE97", .name = "NatureScot — Special Protection Areas [protectedareas:spa]",
     .name_ja = "NatureScot — Special Protection Areas [protectedareas:spa]",
@@ -62,12 +60,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'protectedareas:spa' ('Special Protection "
       "Areas') served by NatureScot (ogc.nature.scot). GetFeature as "
       "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 2,477 features on 2026-12-01, 12 properties "
+      "server declared 2,477 features on 2026-12-02, 12 properties "
       "(NAME, PA_CODE, STATUS, EUROPEAN_CODE, TYPE, SITE_HA, "
       "FEATURE_HA, UPDATED, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -86,13 +84,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'protectedareas:ramsar' ('RAMSAR Wetlands "
       "of International Importance') served by NatureScot "
       "(ogc.nature.scot). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 2,271 "
-      "features on 2026-12-01, 10 properties (NAME, PA_CODE, STATUS, "
+      "features on 2026-12-02, 10 properties (NAME, PA_CODE, STATUS, "
       "EUROPEAN_CODE, SITE_HA, FEATURE_HA, MPA_NETWORK, "
       "GEOGRAPHIC_LOCATION, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -104,20 +102,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=protectedareas%3Agcr&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=protectedareas%3Agcr&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'protectedareas:gcr' ('Geological "
       "Conservation Review Sites') served by NatureScot "
-      "(ogc.nature.scot). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(ogc.nature.scot). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 1,208 "
-      "features on 2026-12-01, 12 properties (NAME, PA_CODE, STATUS, "
+      "features on 2026-12-02, 12 properties (NAME, PA_CODE, STATUS, "
       "TYPE, GCR_NO, GCR_BLOCK, SITE_HA, FEATURE_HA, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -127,19 +125,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=protectedareas%3Abiogen&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=protectedareas%3Abiogen&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'protectedareas:biogen' ('Biogenetic "
       "Reserves') served by NatureScot (ogc.nature.scot). GetFeature as "
-      "GeoJSON in EPSG:4326, 100 features a page by startIndex. The "
-      "server declared 39 features on 2026-12-01, 4 properties (NAME, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 39 features on 2026-12-02, 4 properties (NAME, "
       "PA_CODE, STATUS, SITE_HA), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -157,14 +155,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DESCRIPTIO,id",
     .description = "WFS 2.0 feature type "
       "'landscape:eea_eurosion_sepa_flood_2010_wfs' ('EUrosion with "
       "SEPA Flood data (download)') served by NatureScot "
       "(ogc.nature.scot). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 13,984 "
-      "features on 2026-12-01, 21 properties (CLCESGCD, CLCNCD, CEMOV2, "
+      "features on 2026-12-02, 21 properties (CLCESGCD, CLCNCD, CEMOV2, "
       "CEMO, CEMODSEN, CEEVV2, CEEV, CEEVDS, ...), geometry "
       "MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -176,20 +174,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=scottishforestry%3AFGS_Tree_Health_Options&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ogc.nature.scot/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=scottishforestry%3AFGS_Tree_Health_Options&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.conservancy_name,id",
     .description = "WFS 2.0 feature type 'scottishforestry:FGS_Tree_Health_Options' "
       "('FGS Tree Health Options') served by NatureScot "
-      "(ogc.nature.scot). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(ogc.nature.scot). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 395 features "
-      "on 2026-12-01, 9 properties (case_ref, claim_year, fgs_option, "
+      "on 2026-12-02, 9 properties (case_ref, claim_year, fgs_option, "
       "option_code, approval_year, conservancy_name, area_ha, "
       "Shape_Length, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -201,20 +199,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.lounaistieto.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pohjois_savo%3Aerityisominaisuudet&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.lounaistieto.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pohjois_savo%3Aerityisominaisuudet&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type 'pohjois_savo:erityisominaisuudet' "
       "('Pohjois-Savon maakuntakaava: Erityisominaisuudet') served by "
       "Lounaistieto (Southwest Finland) (geoserver.lounaistieto.fi). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex. The server declared 682 features on 2026-12-01, 18 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 682 features on 2026-12-02, 18 "
       "properties (kpmerknro, nimi, mkmerk, hectares, kuntanro, merkid, "
       "kunta, mittakaava, ...), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -235,14 +233,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kaavanNimi,properties.kohteenNimi,id",
     .description = "WFS 2.0 feature type "
       "'koostetietovaranto:t_energiantuotanto_pisteet' "
       "('Ehergiatuotanto: pisteet') served by Lounaistieto (Southwest "
       "Finland) (geoserver.lounaistieto.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 219 features on 2026-12-01, 27 properties (OBJECTID, "
+      "declared 219 features on 2026-12-02, 27 properties (OBJECTID, "
       "mkLiittoTunnus, kaavaTunnus, kaavanNimi, kohdeTunnus, "
       "kohteenNimi, kaavaMerkL, merkLisati, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -258,14 +256,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_fi,properties.address,id",
     .description = "WFS 2.0 feature type 'virma:virma_ruokailu_yopyminen' ('Virma "
       "kohteet (ruokailu ja yöpyminen)') served by Lounaistieto "
       "(Southwest Finland) (geoserver.lounaistieto.fi). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 500 features, which "
       "holds the whole type. The server declared 187 features on "
-      "2026-12-01, 46 properties (gid, class1_fi, class1_se, class1_en, "
+      "2026-12-02, 46 properties (gid, class1_fi, class1_se, class1_en, "
       "class2_fi, class2_se, class2_en, name_fi, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -283,13 +281,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type 'vsl:ELLE_aineisto7_2018' ('ELLE "
       "kuntakiinteistöjen energiatiedot') served by Lounaistieto "
       "(Southwest Finland) (geoserver.lounaistieto.fi). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 126 features on 2026-12-01, 31 properties "
+      "server declared 126 features on 2026-12-02, 31 properties "
       "(kunta, osoite, nimi, käyttöta, käyt lkm, käyt aika, rakennettu, "
       "pohjapinta, ...), geometry MultiPoint. Enumerated from the "
       "server's own GetCapabilities." },
@@ -306,14 +304,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_fi,properties.name_se,id",
     .description = "WFS 2.0 feature type 'virma:virma_reitit_pyorailyreitti' "
       "('Varsinais-Suomen virkistysreitit: pyöräilyreitti') served by "
       "Lounaistieto (Southwest Finland) (geoserver.lounaistieto.fi). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 100 "
       "features, which holds the whole type. The server declared 52 "
-      "features on 2026-12-01, 42 properties (gid, class1_fi, "
+      "features on 2026-12-02, 42 properties (gid, class1_fi, "
       "class1_se, class1_en, class2_fi, class2_se, class2_en, name_fi, "
       "...), geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -325,20 +323,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.lounaistieto.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ymparisto%3Anannut_satamaraportit&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.lounaistieto.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ymparisto%3Anannut_satamaraportit&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type 'ymparisto:nannut_satamaraportit' ('Nannut "
       "satamaraportit 2000-2011') served by Lounaistieto (Southwest "
       "Finland) (geoserver.lounaistieto.fi). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 31 features on 2026-12-01, 11 properties (objectid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 31 features on 2026-12-02, 11 properties (objectid, "
       "julkaisuvu, aihe, nimi, shape_leng, shape_area, linkki, kuvaus, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -354,19 +352,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 100,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ymparisto:levat' ('Makrolevien "
       "esiintymistodennäköisyys Ormskärissä 2008') served by "
       "Lounaistieto (Southwest Finland) (geoserver.lounaistieto.fi). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex, ordered by id, read over a cycle of 100 pages a run. "
-      "The server declared 629,797 features on 2026-12-01, 3 properties "
+      "startIndex, ordered by id, read over a cycle of 200 pages a run. "
+      "The server declared 629,797 features on 2026-12-02, 3 properties "
       "(id, gridcode, esiintpros), geometry Polygon. Enumerated from "
       "the server's own GetCapabilities." },
 
@@ -377,26 +375,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Akaiteet&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Akaiteet&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 85,
+    .page_max = 168,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.infranimikkeisto_rakenteellinen_jarjestelmakokonaisuus,id",
     .description = "WFS 2.0 feature type 'tiestotiedot:kaiteet' ('Kaiteet') served "
       "by Väylävirasto (Finnish transport infrastructure agency) "
       "(avoinapi.vaylapilvi.fi). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex, read over a cycle of 85 pages "
-      "a run. The server declared 134,202 features on 2026-12-01, 68 "
-      "properties (internal_id, edellinen_oid, luotu, "
-      "lahdejarjestelman_id, paattyen, lahdejarjestelma, "
-      "muutoksen_lahde_id, oid, ...), geometry LineString. Enumerated "
-      "from the server's own GetCapabilities." },
+      "1000 features a page by startIndex. The server declared 134,202 "
+      "features on 2026-12-02, 68 properties (internal_id, "
+      "edellinen_oid, luotu, lahdejarjestelman_id, paattyen, "
+      "lahdejarjestelma, muutoksen_lahde_id, oid, ...), geometry "
+      "LineString. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_7634C0B158", .name = "Väylävirasto (Finnish transport infrastructure agency) — "
       "Tuntematon nopeusrajoitus (Digiroad (Ylläpito siirtynyt "
@@ -414,7 +410,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_fi,id",
     .description = "WFS 2.0 feature type 'digiroad:dr_tuntematon_nopeusrajoitus' "
       "('Tuntematon nopeusrajoitus (Digiroad (Ylläpito siirtynyt "
@@ -422,7 +418,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "18.9.2026))') served by Väylävirasto (Finnish transport "
       "infrastructure agency) (avoinapi.vaylapilvi.fi). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 10,598 features on 2026-12-01, 6 properties "
+      "server declared 10,598 features on 2026-12-02, 6 properties "
       "(fid, name_fi, municipality_code, administrative_class, link_id, "
       "last_modified), geometry LineString. Enumerated from the "
       "server's own GetCapabilities." },
@@ -434,23 +430,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Aportaalit&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Aportaalit&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 28,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.infranimikkeisto_rakenteellinen_jarjestelmakokonaisuus,id",
     .description = "WFS 2.0 feature type 'tiestotiedot:portaalit' ('Portaalit') "
       "served by Väylävirasto (Finnish transport infrastructure agency) "
       "(avoinapi.vaylapilvi.fi). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex. The server declared 4,544 "
-      "features on 2026-12-01, 63 properties (internal_id, "
+      "1000 features a page by startIndex. The server declared 4,544 "
+      "features on 2026-12-02, 63 properties (internal_id, "
       "edellinen_oid, luotu, lahdejarjestelman_id, paattyen, "
       "lahdejarjestelma, muutoksen_lahde_id, oid, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -462,22 +457,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Aportit&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Aportit&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.infranimikkeisto_rakenteellinen_jarjestelmakokonaisuus,id",
     .description = "WFS 2.0 feature type 'tiestotiedot:portit' ('Portit') served by "
       "Väylävirasto (Finnish transport infrastructure agency) "
       "(avoinapi.vaylapilvi.fi). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex. The server declared 675 "
-      "features on 2026-12-01, 58 properties (internal_id, "
+      "1000 features a page by startIndex. The server declared 675 "
+      "features on 2026-12-02, 58 properties (internal_id, "
       "edellinen_oid, luotu, lahdejarjestelman_id, paattyen, "
       "lahdejarjestelma, muutoksen_lahde_id, oid, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -489,22 +484,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Aportaat&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=tiestotiedot%3Aportaat&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.infranimikkeisto_rakenteellinen_jarjestelmakokonaisuus,id",
     .description = "WFS 2.0 feature type 'tiestotiedot:portaat' ('Portaat') served "
       "by Väylävirasto (Finnish transport infrastructure agency) "
       "(avoinapi.vaylapilvi.fi). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex. The server declared 316 "
-      "features on 2026-12-01, 55 properties (internal_id, "
+      "1000 features a page by startIndex. The server declared 316 "
+      "features on 2026-12-02, 55 properties (internal_id, "
       "edellinen_oid, luotu, lahdejarjestelman_id, paattyen, "
       "lahdejarjestelma, muutoksen_lahde_id, oid, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -518,22 +513,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=digiroad%3Adr_liikennemerkit_ajantasaisuus&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=digiroad%3Adr_liikennemerkit_ajantasaisuus&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.municipality_name,id",
     .description = "WFS 2.0 feature type 'digiroad:dr_liikennemerkit_ajantasaisuus' "
       "('Liikennemerkkien ajantasaisuus (Digiroad (Ylläpito siirtynyt "
       "Fintrafficille, Väyläviraston päivitykset päättyneet "
       "18.9.2026))') served by Väylävirasto (Finnish transport "
       "infrastructure agency) (avoinapi.vaylapilvi.fi). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex. The "
-      "server declared 294 features on 2026-12-01, 8 properties (fid, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 294 features on 2026-12-02, 8 properties (fid, "
       "municipality_code, municipality_name, traffic_sign_per_km, "
       "traffic_sign_timeliness_class, latest_traffic_sign_date, "
       "traffic_sign_verified_date, last_modified), geometry "
@@ -548,22 +543,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=digiroad%3Adr_liikennemerkit_kattavuus&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=digiroad%3Adr_liikennemerkit_kattavuus&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.municipality_name,id",
     .description = "WFS 2.0 feature type 'digiroad:dr_liikennemerkit_kattavuus' "
       "('Liikennemerkkien kattavuus (Digiroad (Ylläpito siirtynyt "
       "Fintrafficille, Väyläviraston päivitykset päättyneet "
       "18.9.2026))') served by Väylävirasto (Finnish transport "
       "infrastructure agency) (avoinapi.vaylapilvi.fi). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex. The "
-      "server declared 294 features on 2026-12-01, 8 properties (fid, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 294 features on 2026-12-02, 8 properties (fid, "
       "municipality_code, municipality_name, "
       "traffic_sign_coverage_class, traffic_sign_per_km, "
       "latest_traffic_sign_date, traffic_sign_verified_date, "
@@ -586,12 +581,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.katunimi,properties.katunimi_ruotsi,id",
     .description = "WFS 2.0 feature type 'indeksit:osoitteet' ('Osoitteet') served "
       "by City of Vantaa (gis.vantaa.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 47,443 features on 2026-12-01, 7 properties (katunimi, "
+      "declared 47,443 features on 2026-12-02, 7 properties (katunimi, "
       "katunimi_ruotsi, osoitenumero, osoitenumero_loppu, kirjain, "
       "osoiteteksti, osoiteteksti_ruotsi), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
@@ -609,13 +604,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kaavan_nimi,id",
     .description = "WFS 2.0 feature type 'kaava:asemakaavahakemisto' "
       "('Asemakaavahakemisto') served by City of Vantaa "
       "(gis.vantaa.fi). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 1,768 "
-      "features on 2026-12-01, 5 properties (kaavan_nimi, kaavanro, "
+      "features on 2026-12-02, 5 properties (kaavan_nimi, kaavanro, "
       "hyvaksymispvm, voimaantulopvm, linkki), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -625,19 +620,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=indeksit%3Akaupunginosat&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=indeksit%3Akaupunginosat&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kosanimi,id",
     .description = "WFS 2.0 feature type 'indeksit:kaupunginosat' "
       "('Kaupunginosajako') served by City of Vantaa (gis.vantaa.fi). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex. The server declared 61 features on 2026-12-01, 3 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 61 features on 2026-12-02, 3 "
       "properties (kosanimi, kosa_ruotsiksi, suuralue), geometry "
       "Polygon. Enumerated from the server's own GetCapabilities." },
 
@@ -647,19 +642,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=indeksit%3Apostinumeroalueet&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=indeksit%3Apostinumeroalueet&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type 'indeksit:postinumeroalueet' "
       "('Postinumeroalueet') served by City of Vantaa (gis.vantaa.fi). "
-      "GetFeature as GeoJSON in EPSG:4326, 200 features a page by "
-      "startIndex. The server declared 43 features on 2026-12-01, 6 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 43 features on 2026-12-02, 6 "
       "properties (kunta, kuntanro, nimi, postinumero, "
       "postitoimipaikka, pvm_versio), geometry Polygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -670,24 +665,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=indeksit%3Animistokohteet&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=indeksit%3Animistokohteet&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 62,
+    .page_max = 61,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'indeksit:nimistokohteet' "
       "('Nimistökohteet') served by City of Vantaa (gis.vantaa.fi). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex, read over a cycle of 62 pages a run. The server "
-      "declared 48,127 features on 2026-12-01, 7 properties (tyyppi, "
-      "text, luokka, alkup, rotation, priority, geom_type), geometry "
-      "Polygon. Enumerated from the server's own GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 48,127 features on 2026-12-02, 7 "
+      "properties (tyyppi, text, luokka, alkup, rotation, priority, "
+      "geom_type), geometry Polygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_F33B7FD342", .name = "City of Vantaa — Kiinteistöt [kiinteisto:kiinteisto]",
     .name_ja = "City of Vantaa — Kiinteistöt [kiinteisto:kiinteisto]",
@@ -703,12 +697,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'kiinteisto:kiinteisto' ('Kiinteistöt') "
       "served by City of Vantaa (gis.vantaa.fi). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 35,165 features on 2026-12-01, 6 properties (tunnus, "
+      "declared 35,165 features on 2026-12-02, 6 properties (tunnus, "
       "globalid, tyyppi, luokka, olotila, tunnuslyhyt), geometry "
       "Polygon. Enumerated from the server's own GetCapabilities." },
 
@@ -727,13 +721,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'liikenne:katujen_toiminnalliset_luokat' "
       "('Katujen toiminnalliset luokat') served by City of Vantaa "
       "(gis.vantaa.fi). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 21,853 "
-      "features on 2026-12-01, 2 properties (gml_id, luokka), geometry "
+      "features on 2026-12-02, 2 properties (gml_id, luokka), geometry "
       "LineString. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_41FC2E04EA", .name = "HSY (Helsinki region environmental services) — Pyöräilymatka "
@@ -743,20 +737,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Apyoraily_10min&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Apyoraily_10min&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'asuminen_ja_maankaytto:pyoraily_10min' "
       "('Pyöräilymatka asemalta 10 min') served by HSY (Helsinki region "
       "environmental services) (kartta.hsy.fi). GetFeature as GeoJSON "
-      "in EPSG:4326, 20 features a page by startIndex. The server "
-      "declared 83 features on 2026-12-01, 4 properties (asema, "
+      "in EPSG:4326, 500 features a page by startIndex. The server "
+      "declared 83 features on 2026-12-02, 4 properties (asema, "
       "kulkumuoto, etaisyys, pinta_ala), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -767,20 +761,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Apyoraily_5min&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Apyoraily_5min&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'asuminen_ja_maankaytto:pyoraily_5min' "
       "('Pyöräilymatka asemalta 5 min') served by HSY (Helsinki region "
       "environmental services) (kartta.hsy.fi). GetFeature as GeoJSON "
-      "in EPSG:4326, 50 features a page by startIndex. The server "
-      "declared 83 features on 2026-12-01, 4 properties (asema, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 83 features on 2026-12-02, 4 properties (asema, "
       "kulkumuoto, etaisyys, pinta_ala), geometry Polygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -797,13 +791,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type 'asuminen_ja_maankaytto:asemat_pisteina' "
       "('Juna- ja metroasemat pisteinä') served by HSY (Helsinki region "
       "environmental services) (kartta.hsy.fi). GetFeature as GeoJSON "
       "in EPSG:4326, one request of up to 1000 features, which holds "
-      "the whole type. The server declared 81 features on 2026-12-01, 4 "
+      "the whole type. The server declared 81 features on 2026-12-02, 4 "
       "properties (id, kunta, nimi, kulkumuoto), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -814,20 +808,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Akavely_10min&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Akavely_10min&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'asuminen_ja_maankaytto:kavely_10min' "
       "('Kävelymatka asemalta 10 min') served by HSY (Helsinki region "
       "environmental services) (kartta.hsy.fi). GetFeature as GeoJSON "
-      "in EPSG:4326, 100 features a page by startIndex. The server "
-      "declared 83 features on 2026-12-01, 4 properties (asema, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 83 features on 2026-12-02, 4 properties (asema, "
       "kulkumuoto, etaisyys, pinta_ala), geometry Polygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -838,20 +832,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Akavely_5min&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Akavely_5min&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'asuminen_ja_maankaytto:kavely_5min' "
       "('Kävelymatka asemalta 5 min') served by HSY (Helsinki region "
       "environmental services) (kartta.hsy.fi). GetFeature as GeoJSON "
-      "in EPSG:4326, 200 features a page by startIndex. The server "
-      "declared 83 features on 2026-12-01, 4 properties (asema, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 83 features on 2026-12-02, 4 properties (asema, "
       "kulkumuoto, etaisyys, pinta_ala), geometry Polygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -862,22 +856,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Averkostobufferi_1000m&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.hsy.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Averkostobufferi_1000m&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'asuminen_ja_maankaytto:verkostobufferi_1000m' ('Verkostobufferi "
       "1000m') served by HSY (Helsinki region environmental services) "
-      "(kartta.hsy.fi). GetFeature as GeoJSON in EPSG:4326, 50 features "
-      "a page by startIndex. The server declared 83 features on "
-      "2026-12-01, 3 properties (asema, etaisyys, pinta_ala), geometry "
-      "Polygon. Enumerated from the server's own GetCapabilities." },
+      "(kartta.hsy.fi). GetFeature as GeoJSON in EPSG:4326, 1000 "
+      "features a page by startIndex. The server declared 83 features "
+      "on 2026-12-02, 3 properties (asema, etaisyys, pinta_ala), "
+      "geometry Polygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_EBB5C60364", .name = "HSY (Helsinki region environmental services) — Ehdotetut "
       "asemakaavat 2012 2015 "
@@ -891,7 +886,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kaavanimi,id",
     .description = "WFS 2.0 feature type "
       "'asuminen_ja_maankaytto:ehdotetut_kaavat_mal_2012_15' "
@@ -899,7 +894,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "region environmental services) (kartta.hsy.fi). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 1000 features, which "
       "holds the whole type. The server declared 422 features on "
-      "2026-12-01, 10 properties (id, sijaintikunta, kaavatunnus, "
+      "2026-12-02, 10 properties (id, sijaintikunta, kaavatunnus, "
       "kaavanimi, nähtävilläolovuosi, nettokerrosala_kerrostalot, "
       "nettokerrosala_rivijaketjutalot, "
       "nettokerrosala_erillispientalot, ...), geometry MultiPolygon. "
@@ -921,13 +916,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'gk:waterlevels' ('German Water Levels') "
       "served by PEGELONLINE (German federal waterways) "
       "(www.pegelonline.wsv.de). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 550 "
-      "features on 2026-12-01, 13 properties (water, station, "
+      "features on 2026-12-02, 13 properties (water, station, "
       "station_id, station_ud, kilometer, date, value, unit, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -946,13 +941,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.adresse,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:ascend_gebaeude_gfi_wfs' ('ASCEND "
       "Gebäudeinfo GFI / building information') served by City of "
       "Munich (geoportal.muenchen.de). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 273 features on 2026-12-01, 24 properties (gebid, "
+      "declared 273 features on 2026-12-02, 24 properties (gebid, "
       "baugruppe, adresse, eigentuemer, nutzung, geschosse, baujahr, "
       "energieeffizienzklasse, ...), geometry Polygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -973,12 +968,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.address,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:wahlraumfinder_adressen' "
       "('Adressen') served by City of Munich (geoportal.muenchen.de). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 162,362 features on 2026-12-01, "
+      "startIndex. The server declared 162,362 features on 2026-12-02, "
       "4 properties (address, kommunalwahl, briefwahl, bundestagswahl), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -999,13 +994,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kontakt_name,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:raw_coworking_business_center' "
       "('Coworking Spaces') served by City of Munich "
       "(geoportal.muenchen.de). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 51 "
-      "features on 2026-12-01, 7 properties (unternehmen, anschrift, "
+      "features on 2026-12-02, 7 properties (unternehmen, anschrift, "
       "kontakt_name, telefon, mail, webseite, externe_beschreibung), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1026,13 +1021,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.marktname,properties.shortname,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:weihnachtsmaerkte_2026_en' "
       "('Christmas Markets Munich 2026') served by City of Munich "
       "(geoportal.muenchen.de). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 28 "
-      "features on 2026-12-01, 10 properties (marktname, ort, website, "
+      "features on 2026-12-02, 10 properties (marktname, ort, website, "
       "beschreibung, shortname, stadtbezirk, date, adress, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1053,13 +1048,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.strassenname,properties.sb_name,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:erlaeuterung_strassennamen' "
       "('Straßennamen') served by City of Munich "
       "(geoportal.muenchen.de). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 6,302 "
-      "features on 2026-12-01, 6 properties (strassenname, namenstyp, "
+      "features on 2026-12-02, 6 properties (strassenname, namenstyp, "
       "namenserlaeuterung, sb_name, jahr, benennungsdatum), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -1078,12 +1073,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.adresse,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:awm_container' ('Wertstoffinseln') "
       "served by City of Munich (geoportal.muenchen.de). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 867 features on 2026-12-01, 9 properties "
+      "server declared 867 features on 2026-12-02, 9 properties "
       "(altkleider, url_altkleider, lvp, url_lvp, glas_braun, "
       "glas_gruen, glas_weiss, url_glas, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -1104,13 +1099,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'gsm_wfs:raw_gewerbestandorte' ('Büro- und "
       "Gewerbeflächenangebote') served by City of Munich "
       "(geoportal.muenchen.de). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 675 "
-      "features on 2026-12-01, 18 properties (objekt, flaechennr, name, "
+      "features on 2026-12-02, 18 properties (objekt, flaechennr, name, "
       "ort, strasse_hnr, plz, typ, typ_list, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1131,14 +1126,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komm_navn,properties.pkt_navn,id",
     .description = "WFS 2.0 feature type "
       "'vp3_2endelig2025:vp3_2e2025_punkt_ferskdam_saml' "
       "('vp3_2endelig2025:vp3_2e2025_punkt_ferskdam_saml') served by "
       "MiljøGIS (Danish environment ministry) (wfs2-miljoegis.mim.dk). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 163 features on 2026-12-01, 21 "
+      "startIndex. The server declared 163 features on 2026-12-02, 21 "
       "properties (x_koord, y_koord, vandomr_id, aar, komm_nr, "
       "komm_navn, pkt_id, mst_id, ...), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -1160,14 +1155,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komm_navn,properties.pkt_navn,id",
     .description = "WFS 2.0 feature type "
       "'vp4basis2026:vp4_ba_26_punkt_ferskdam_saml' "
       "('vp4basis2026:vp4_ba_26_punkt_ferskdam_saml') served by "
       "MiljøGIS (Danish environment ministry) (wfs2-miljoegis.mim.dk). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 130 features on 2026-12-01, 17 "
+      "startIndex. The server declared 130 features on 2026-12-02, 17 "
       "properties (x_koord, y_koord, vandomr_id, aar, komm_nr, "
       "komm_navn, pkt_id, mst_id, ...), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -1189,13 +1184,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komm_navn,properties.pkt_navn,id",
     .description = "WFS 2.0 feature type 'vp4basis2026:vp4_ba_26_punkt_havdam_saml' "
       "('vp4basis2026:vp4_ba_26_punkt_havdam_saml') served by MiljøGIS "
       "(Danish environment ministry) (wfs2-miljoegis.mim.dk). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 27 features on 2026-12-01, 17 "
+      "startIndex. The server declared 27 features on 2026-12-02, 17 "
       "properties (x_koord, y_koord, vandomr_id, aar, komm_nr, "
       "komm_navn, pkt_id, mst_id, ...), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -1217,14 +1212,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komm_navn,properties.pkt_navn,id",
     .description = "WFS 2.0 feature type "
       "'vp3_2endelig2025:vp3_2e2025_punkt_havdam_saml' "
       "('vp3_2endelig2025:vp3_2e2025_punkt_havdam_saml') served by "
       "MiljøGIS (Danish environment ministry) (wfs2-miljoegis.mim.dk). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 27 features on 2026-12-01, 21 "
+      "startIndex. The server declared 27 features on 2026-12-02, 21 "
       "properties (x_koord, y_koord, vandomr_id, aar, komm_nr, "
       "komm_navn, pkt_id, mst_id, ...), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -1243,14 +1238,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.stednavn,properties.artsnavn,id",
     .description = "WFS 2.0 feature type "
       "'np2_2016:theme-np2_2016-artskort_damflagermus' ('NP2-2016 "
       "Damflagermus') served by MiljøGIS (Danish environment ministry) "
       "(wfs2-miljoegis.mim.dk). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 17 "
-      "features on 2026-12-01, 10 properties (artskode, stednavn, utmx, "
+      "features on 2026-12-02, 10 properties (artskode, stednavn, utmx, "
       "utmy, forekomst, uuid, dato, hab_nr, ...), geometry MultiPoint. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -1265,21 +1260,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 45,
+    .page_max = 200,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'natur:ais_par3' ('AIS beskyttet natur - "
       "historisk') served by MiljøGIS (Danish environment ministry) "
       "(wfs2-miljoegis.mim.dk). GetFeature as GeoJSON in EPSG:4326, "
-      "1000 features a page by startIndex, read over a cycle of 45 "
-      "pages a run. The server declared 186,628 features on 2026-12-01, "
-      "5 properties (a_type, area, perimeter, sourcethm, hectares), "
-      "geometry Polygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "1000 features a page by startIndex. The server declared 186,628 "
+      "features on 2026-12-02, 5 properties (a_type, area, perimeter, "
+      "sourcethm, hectares), geometry Polygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_016060D4AA", .name = "MiljøGIS (Danish environment ministry) — "
       "vp3_2endelig2025:vp3_2e2025_grv_maalestation_reg "
@@ -1298,14 +1291,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'vp3_2endelig2025:vp3_2e2025_grv_maalestation_reg' "
       "('vp3_2endelig2025:vp3_2e2025_grv_maalestation_reg') served by "
       "MiljøGIS (Danish environment ministry) (wfs2-miljoegis.mim.dk). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 13,050 features on 2026-12-01, "
+      "startIndex. The server declared 13,050 features on 2026-12-02, "
       "11 properties (ml_stat_id, mst_id, ml_stat_nv, gr_ov_id, ho_id, "
       "distr_id, link, medie, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -1320,21 +1313,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 56,
+    .page_max = 143,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ortsname,id",
     .description = "WFS 2.0 feature type 'vogis:adressen' ('adressen') served by "
       "VoGIS (Vorarlberg, Austria) (vogis.cnv.at). GetFeature as "
-      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, read "
-      "over a cycle of 56 pages a run. The server declared 114,713 "
-      "features on 2026-12-01, 25 properties (quelle, postleitza, "
-      "gemeinde, gkz, kg_nummer, strasse, hausnr, rechtswert, ...), "
-      "geometry MultiPoint. Enumerated from the server's own "
-      "GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 114,713 features on 2026-12-02, 25 properties "
+      "(quelle, postleitza, gemeinde, gkz, kg_nummer, strasse, hausnr, "
+      "rechtswert, ...), geometry MultiPoint. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_A5CAF748A7", .name = "VoGIS (Vorarlberg, Austria) — vowis_adressen "
       "[vogis:vowis_adressen]",
@@ -1347,21 +1338,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 55,
+    .page_max = 143,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ortsname,id",
     .description = "WFS 2.0 feature type 'vogis:vowis_adressen' ('vowis_adressen') "
       "served by VoGIS (Vorarlberg, Austria) (vogis.cnv.at). GetFeature "
-      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
-      "read over a cycle of 55 pages a run. The server declared 114,713 "
-      "features on 2026-12-01, 25 properties (quelle, postleitza, "
-      "gemeinde, gkz, kg_nummer, strasse, hausnr, rechtswert, ...), "
-      "geometry MultiPoint. Enumerated from the server's own "
-      "GetCapabilities." },
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 114,713 features on 2026-12-02, 25 properties "
+      "(quelle, postleitza, gemeinde, gkz, kg_nummer, strasse, hausnr, "
+      "rechtswert, ...), geometry MultiPoint. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_EA5CA1DB2D", .name = "VoGIS (Vorarlberg, Austria) — "
       "gewaessernetz2017_stationsinfo_viid "
@@ -1371,20 +1360,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://vogis.cnv.at/geoserver/vogis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis%3Agewaessernetz2017_stationsinfo_viid&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://vogis.cnv.at/geoserver/vogis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis%3Agewaessernetz2017_stationsinfo_viid&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.name_oek50,id",
     .description = "WFS 2.0 feature type 'vogis:gewaessernetz2017_stationsinfo_viid' "
       "('gewaessernetz2017_stationsinfo_viid') served by VoGIS "
       "(Vorarlberg, Austria) (vogis.cnv.at). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 6,178 features on 2026-12-01, 60 properties (bearbdat, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 6,178 features on 2026-12-02, 60 properties (bearbdat, "
       "bearbeiter, bearbdatl, bearb_land, bearbdatw, bearb_wlv, "
       "hydroid, kurzrid, ...), geometry MultiLineString. Enumerated "
       "from the server's own GetCapabilities." },
@@ -1405,13 +1394,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.kurzname,id",
     .description = "WFS 2.0 feature type 'vogis:schulen_vorarlberg' "
       "('schulen_vorarlberg') served by VoGIS (Vorarlberg, Austria) "
       "(vogis.cnv.at). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 298 features "
-      "on 2026-12-01, 18 properties (objectid, skz, typ, name, "
+      "on 2026-12-02, 18 properties (objectid, skz, typ, name, "
       "kurzname, strasse, plz, ort, ...), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -1422,19 +1411,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://vogis.cnv.at/geoserver/vogis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis%3Aberggebiet_1995&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://vogis.cnv.at/geoserver/vogis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis%3Aberggebiet_1995&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kgem_name,id",
     .description = "WFS 2.0 feature type 'vogis:berggebiet_1995' ('berggebiet_1995') "
       "served by VoGIS (Vorarlberg, Austria) (vogis.cnv.at). GetFeature "
-      "as GeoJSON in EPSG:4326, 50 features a page by startIndex. The "
-      "server declared 83 features on 2026-12-01, 3 properties (area, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 83 features on 2026-12-02, 3 properties (area, "
       "nummer, kgem_name), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1452,12 +1441,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'vogis:solardaecher' ('solardaecher') "
       "served by VoGIS (Vorarlberg, Austria) (vogis.cnv.at). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 70,984 features on 2026-12-01, 4 properties "
+      "server declared 70,984 features on 2026-12-02, 4 properties "
       "(typ, modulgrundflaeche, ausrichtung, neigung), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -1468,23 +1457,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://vogis.cnv.at/geoserver/vogis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis%3Anamengut_text&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://vogis.cnv.at/geoserver/vogis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis%3Anamengut_text&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 50,
+    .page_max = 56,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'vogis:namengut_text' ('namengut_text') "
       "served by VoGIS (Vorarlberg, Austria) (vogis.cnv.at). GetFeature "
-      "as GeoJSON in EPSG:4326, 100 features a page by startIndex, read "
-      "over a cycle of 50 pages a run. The server declared 44,179 "
-      "features on 2026-12-01, 2 properties (text, typ), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 44,179 features on 2026-12-02, 2 properties "
+      "(text, typ), geometry MultiPolygon. Enumerated from the server's "
+      "own GetCapabilities." },
 
   { .id = "JO72_WFS_D613237F8F", .name = "Estonian Environment Agency — Nimeobjekt - ühistransport "
       "[knr:knr_autotransport]",
@@ -1503,13 +1491,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ametlik_nimi,properties.esindusaadress,id",
     .description = "WFS 2.0 feature type 'knr:knr_autotransport' ('Nimeobjekt - "
       "ühistransport') served by Estonian Environment Agency "
       "(gsavalik.envir.ee). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 16,808 "
-      "features on 2026-12-01, 12 properties (nimeobjekti_id, "
+      "features on 2026-12-02, 12 properties (nimeobjekti_id, "
       "ametlik_nimi, mitteametlik_esinimi, mitteametlik_muunimi, olek, "
       "ryhma_id, nimeobjekt_liik, liigi_kood, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -1530,14 +1518,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.jkk_nimi,properties.kaitaja_nimi,id",
     .description = "WFS 2.0 feature type "
       "'keskkonnaportaal:jaatmekaitluskohad_arhiiv' ('Arhiveeritud "
       "jäätmekäitluskohad') served by Estonian Environment Agency "
       "(gsavalik.envir.ee). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 1,303 "
-      "features on 2026-12-01, 20 properties (kaitse_kood, jkk_nimi, "
+      "features on 2026-12-02, 20 properties (kaitse_kood, jkk_nimi, "
       "jkk_kood, aadress, kaitaja_nimi, kaitaja_kood, emtak_kood, "
       "emtak_nimi, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1558,13 +1546,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.jkk_nimi,properties.kaitaja_nimi,id",
     .description = "WFS 2.0 feature type 'keskkonnaportaal:jaatmekaitluskohad' "
       "('Jäätmekaitluskohad') served by Estonian Environment Agency "
       "(gsavalik.envir.ee). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 1,253 "
-      "features on 2026-12-01, 20 properties (kaitse_kood, jkk_nimi, "
+      "features on 2026-12-02, 20 properties (kaitse_kood, jkk_nimi, "
       "jkk_kood, aadress, kaitaja_nimi, kaitaja_kood, emtak_kood, "
       "emtak_nimi, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1576,20 +1564,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ee\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gsavalik.envir.ee/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=katri%3Ausage_give_mining_valid_contract&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://gsavalik.envir.ee/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=katri%3Ausage_give_mining_valid_contract&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'katri:usage_give_mining_valid_contract' "
       "('Rentimine kaevandamiseks - kehtiv leping') served by Estonian "
       "Environment Agency (gsavalik.envir.ee). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 478 features on 2026-12-01, 28 properties (fid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 478 features on 2026-12-02, 28 properties (fid, "
       "ruumikuju_id, lepingu_menetluse_kood, rkvr_objekti_kood, "
       "rkvr_objekti_liik, vara_valitseja, ruumikuju_seos, "
       "lepingu_staatus, ...), geometry Polygon. Enumerated from the "
@@ -1609,13 +1597,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'katri:usage_give_mining_expired_contract' "
       "('Rentimine kaevandamiseks - lõppenud leping') served by "
       "Estonian Environment Agency (gsavalik.envir.ee). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 199 features on 2026-12-01, 22 properties (fid, "
+      "server declared 199 features on 2026-12-02, 22 properties (fid, "
       "ruumikuju_id, lepingu_menetluse_kood, rkvr_objekti_kood, "
       "rkvr_objekti_liik, vara_valitseja, lepingu_staatus, "
       "lepingu_menetluse_liik, ...), geometry Polygon. Enumerated from "
@@ -1628,20 +1616,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ee\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gsavalik.envir.ee/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=katri%3Ausage_give_mining_action&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://gsavalik.envir.ee/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=katri%3Ausage_give_mining_action&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'katri:usage_give_mining_action' "
       "('Rentimine kaevandamiseks - töös') served by Estonian "
       "Environment Agency (gsavalik.envir.ee). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 21 features on 2026-12-01, 16 properties (fid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 21 features on 2026-12-02, 16 properties (fid, "
       "ruumikuju_id, lepingu_menetluse_kood, rkvr_objekti_kood, "
       "rkvr_objekti_liik, vara_valitseja, menetluse_seisund, "
       "lepingu_menetluse_liik, ...), geometry Polygon. Enumerated from "
@@ -1654,21 +1642,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ee\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gsavalik.envir.ee/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=keskkonnaportaal%3Amsr_eesvool&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://gsavalik.envir.ee/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=keskkonnaportaal%3Amsr_eesvool&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 35,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ehitise_nimi,properties.vnimi,id",
     .description = "WFS 2.0 feature type 'keskkonnaportaal:msr_eesvool' "
       "('Maaparandussüsteemide eesvoolud') served by Estonian "
       "Environment Agency (gsavalik.envir.ee). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 13,628 features on 2026-12-01, 15 properties (versioon, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 13,628 features on 2026-12-02, 15 properties (versioon, "
       "ms_kood, ehitise_kood, ehitise_nimi, ev_osa, kkr_kood, vnimi, "
       "nahtuse_liik, ...), geometry MultiLineString. Enumerated from "
       "the server's own GetCapabilities." },
@@ -1689,13 +1676,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.dossiernaam,id",
     .description = "WFS 2.0 feature type 'er:er_wrmtk_avi_2024' ('Warmtekaart 2024 - "
       "Afvalverbrandingsinstallaties') served by Mercator (Flemish "
       "environment department) (www.mercator.vlaanderen.be). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 15 features on 2026-12-01, 9 properties (id, "
+      "server declared 15 features on 2026-12-02, 9 properties (id, "
       "fid, installatie_id, dossiernaam, hoofdgemeente, "
       "technologie_code_label, vermogen_mwe, ind_afval, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
@@ -1708,22 +1695,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_pr_ele_zon&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_pr_ele_zon&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 57,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.secnaam,id",
     .description = "WFS 2.0 feature type 'er:er_heav_pr_ele_zon' ('Hernieuwbare "
       "Energieatlas Vlaanderen - Huidige energieproductie door "
       "fotovoltaïsche panelen') served by Mercator (Flemish environment "
       "department) (www.mercator.vlaanderen.be). GetFeature as GeoJSON "
-      "in EPSG:4326, 200 features a page by startIndex. The server "
-      "declared 9,182 features on 2026-12-01, 4 properties (id, codsec, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 9,182 features on 2026-12-02, 4 properties (id, codsec, "
       "secnaam, waarde), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1744,14 +1730,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,properties.straatnaam,id",
     .description = "WFS 2.0 feature type 'pf:pf_gpbv' ('GPBV-installaties in "
       "Vlaanderen in het kader van de Richtlijn Industriële Emissies "
       "(RIE)') served by Mercator (Flemish environment department) "
       "(www.mercator.vlaanderen.be). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 2,027 features on 2026-12-01, 13 properties (id, "
+      "declared 2,027 features on 2026-12-02, 13 properties (id, "
       "nummer, naam, type, gemeente, postcode, straatnaam, huisnummer, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1765,23 +1751,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_techpot_ele_bms&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_techpot_ele_bms&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 20,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'er:er_heav_techpot_ele_bms' ('Hernieuwbare "
       "Energieatlas Vlaanderen - Bijkomende potentiële "
       "elektriciteitsproductie vanuit specifieke biomassastromen - "
       "technisch scenario') served by Mercator (Flemish environment "
       "department) (www.mercator.vlaanderen.be). GetFeature as GeoJSON "
-      "in EPSG:4326, 20 features a page by startIndex. The server "
-      "declared 308 features on 2026-12-01, 4 properties (id, naam, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 308 features on 2026-12-02, 4 properties (id, naam, "
       "waarde, nisnr), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1794,25 +1779,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_techpot_wrm_bms&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_techpot_wrm_bms&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 20,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'er:er_heav_techpot_wrm_bms' ('Hernieuwbare "
       "Energieatlas Vlaanderen - Bijkomende potentiële warmteproductie "
       "vanuit specifieke biomassastromen - technisch scenario') served "
       "by Mercator (Flemish environment department) "
       "(www.mercator.vlaanderen.be). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "308 features on 2026-12-01, 4 properties (id, naam, waarde, "
-      "nisnr), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 308 features on 2026-12-02, 4 properties (id, naam, "
+      "waarde, nisnr), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_44A9C8F229", .name = "Mercator (Flemish environment department) — Hernieuwbare "
       "Energieatlas Vlaanderen - Huidige hernieuwbare warmteproductie "
@@ -1823,23 +1807,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_pr_wrm_tot&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.mercator.vlaanderen.be/raadpleegdienstenmercatorpubliek/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=er%3Aer_heav_pr_wrm_tot&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 20,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'er:er_heav_pr_wrm_tot' ('Hernieuwbare "
       "Energieatlas Vlaanderen - Huidige hernieuwbare warmteproductie "
       "vanuit zon, specifieke biomassastromen en grondgekoppelde "
       "warmtepompen') served by Mercator (Flemish environment "
       "department) (www.mercator.vlaanderen.be). GetFeature as GeoJSON "
-      "in EPSG:4326, 20 features a page by startIndex. The server "
-      "declared 308 features on 2026-12-01, 4 properties (id, naam, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 308 features on 2026-12-02, 4 properties (id, naam, "
       "waarde, nisnr), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -1859,13 +1842,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.straatnaam,properties.gemeentenaam,id",
     .description = "WFS 2.0 feature type 'er:er_wrmtk_ebo_rwrm_2024' ('Warmtekaart "
       "2024 - EBO bedrijven - restwarmtepotentieel') served by Mercator "
       "(Flemish environment department) (www.mercator.vlaanderen.be). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 272 features on 2026-12-01, 9 "
+      "startIndex. The server declared 272 features on 2026-12-02, 9 "
       "properties (id, fid, bedrijf, sector, straatnaam, huisnummer, "
       "postcode, gemeentenaam, ...), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -1882,20 +1865,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 82,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.layer_name,properties.name_fi,id",
     .description = "WFS 2.0 feature type "
       "'multi:forest_chip_logging_residues_broad_leaved_trees' "
       "('forest_chip_logging_residues_broad_leaved_trees') served by "
       "Luke (Natural Resources Institute Finland) (kartta.luke.fi). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex, read over a cycle of 82 pages a run. The server "
-      "declared 313,902 features on 2026-12-01, 6 properties "
+      "startIndex, read over a cycle of 200 pages a run. The server "
+      "declared 313,902 features on 2026-12-02, 6 properties "
       "(grid_type_id, attribute_id, layer_name, name_fi, year_id, "
       "value), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1912,19 +1895,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 84,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.layer_name,properties.name_fi,id",
     .description = "WFS 2.0 feature type 'multi:forest_chip_logging_residues_pine' "
       "('forest_chip_logging_residues_pine') served by Luke (Natural "
       "Resources Institute Finland) (kartta.luke.fi). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex, read "
-      "over a cycle of 84 pages a run. The server declared 314,089 "
-      "features on 2026-12-01, 7 properties (fid, grid_type_id, "
+      "over a cycle of 200 pages a run. The server declared 314,089 "
+      "features on 2026-12-02, 7 properties (fid, grid_type_id, "
       "attribute_id, layer_name, name_fi, year_id, value), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -1944,13 +1927,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.layer_name,properties.name_fi,id",
     .description = "WFS 2.0 feature type 'multi:waste_biodegradable_municipal' "
       "('waste_biodegradable_municipal') served by Luke (Natural "
       "Resources Institute Finland) (kartta.luke.fi). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 97,654 features on 2026-12-01, 7 properties "
+      "server declared 97,654 features on 2026-12-02, 7 properties "
       "(fid, grid_type_id, attribute_id, layer_name, name_fi, year_id, "
       "value), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1967,21 +1950,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 95,
+    .page_max = 122,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.layer_name,properties.name_fi,id",
     .description = "WFS 2.0 feature type 'multi:waste_other_biodegradable_municipal' "
       "('waste_other_biodegradable_municipal') served by Luke (Natural "
       "Resources Institute Finland) (kartta.luke.fi). GetFeature as "
-      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, read "
-      "over a cycle of 95 pages a run. The server declared 97,654 "
-      "features on 2026-12-01, 7 properties (fid, grid_type_id, "
-      "attribute_id, layer_name, name_fi, year_id, value), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 97,654 features on 2026-12-02, 7 properties "
+      "(fid, grid_type_id, attribute_id, layer_name, name_fi, year_id, "
+      "value), geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_62A5B68210", .name = "Luke (Natural Resources Institute Finland) — "
       "waste_biodegradable_municipal_n_ts "
@@ -1991,20 +1973,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.luke.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=multi%3Awaste_biodegradable_municipal_n_ts&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.luke.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=multi%3Awaste_biodegradable_municipal_n_ts&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.municipality_name,properties.layer_name,id",
     .description = "WFS 2.0 feature type 'multi:waste_biodegradable_municipal_n_ts' "
       "('waste_biodegradable_municipal_n_ts') served by Luke (Natural "
       "Resources Institute Finland) (kartta.luke.fi). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 308 features on 2026-12-01, 12 properties (fid, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 308 features on 2026-12-02, 12 properties (fid, "
       "attribute_id, nutrient_id, nutrient_type, wms_style, value, "
       "year_id, grid_type_id, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -2017,20 +1999,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.luke.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=multi%3Awaste_biodegradable_municipal_p_ts&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.luke.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=multi%3Awaste_biodegradable_municipal_p_ts&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.municipality_name,properties.layer_name,id",
     .description = "WFS 2.0 feature type 'multi:waste_biodegradable_municipal_p_ts' "
       "('waste_biodegradable_municipal_p_ts') served by Luke (Natural "
       "Resources Institute Finland) (kartta.luke.fi). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 308 features on 2026-12-01, 12 properties (fid, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 308 features on 2026-12-02, 12 properties (fid, "
       "attribute_id, nutrient_id, nutrient_type, wms_style, value, "
       "year_id, grid_type_id, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -2049,13 +2031,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.layer_name,properties.name_fi,id",
     .description = "WFS 2.0 feature type 'multi:waste_190604' ('waste_190604') "
       "served by Luke (Natural Resources Institute Finland) "
       "(kartta.luke.fi). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 30 features "
-      "on 2026-12-01, 6 properties (grid_type_id, attribute_id, "
+      "on 2026-12-02, 6 properties (grid_type_id, attribute_id, "
       "layer_name, name_fi, year_id, value), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -2070,20 +2052,18 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 46,
+    .page_max = 60,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.bt_naam,id",
     .description = "WFS 2.0 feature type 'ngr_d:PN26_BeheerGebiedAmbitie' "
       "('PN26_BeheerGebiedAmbitie') served by Provincie Gelderland "
       "(geoserver.gelderland.nl). GetFeature as GeoJSON in EPSG:4326, "
-      "1000 features a page by startIndex, read over a cycle of 46 "
-      "pages a run. The server declared 47,966 features on 2026-12-01, "
-      "13 properties (objectid, identificatie, begintijd, eindtijd, "
-      "statusnnn, beheertype, subsidiabel, "
+      "1000 features a page by startIndex. The server declared 47,966 "
+      "features on 2026-12-02, 13 properties (objectid, identificatie, "
+      "begintijd, eindtijd, statusnnn, beheertype, subsidiabel, "
       "indicatieveverhoudingbeheertype, ...), geometry Polygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -2094,20 +2074,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_niet_kansrijk&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_niet_kansrijk&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.objectnaam,id",
     .description = "WFS 2.0 feature type 'ngr_visie:POVI_Windenergie_niet_kansrijk' "
       "('POVI_Windenergie_niet_kansrijk') served by Provincie "
       "Gelderland (geoserver.gelderland.nl). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 4,580 features on 2026-12-01, 6 properties (objectid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 4,580 features on 2026-12-02, 6 properties (objectid, "
       "objectnaam, geo, imro, st_area_shape_, st_length_shape_), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2126,13 +2106,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.objectnaam,id",
     .description = "WFS 2.0 feature type 'ngr_visie:POVI_Windenergie_mogelijk' "
       "('POVI_Windenergie_mogelijk') served by Provincie Gelderland "
       "(geoserver.gelderland.nl). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 3,106 "
-      "features on 2026-12-01, 6 properties (objectid, objectnaam, geo, "
+      "features on 2026-12-02, 6 properties (objectid, objectnaam, geo, "
       "imro, st_area_shape_, st_length_shape_), geometry Polygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -2143,20 +2123,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_uitg&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_uitg&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.objectnaam,id",
     .description = "WFS 2.0 feature type 'ngr_visie:POVI_Windenergie_uitg' "
       "('POVI_Windenergie_uitg') served by Provincie Gelderland "
       "(geoserver.gelderland.nl). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex. The server declared 168 "
-      "features on 2026-12-01, 7 properties (objectid, imro, geo, "
+      "1000 features a page by startIndex. The server declared 168 "
+      "features on 2026-12-02, 7 properties (objectid, imro, geo, "
       "objectnaam, bron, st_area_shape_, st_length_shape_), geometry "
       "Polygon. Enumerated from the server's own GetCapabilities." },
 
@@ -2167,23 +2147,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_uitg_prov_bel&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_uitg_prov_bel&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.objectnaam,id",
     .description = "WFS 2.0 feature type 'ngr_visie:POVI_Windenergie_uitg_prov_bel' "
       "('POVI_Windenergie_uitg_prov_bel') served by Provincie "
       "Gelderland (geoserver.gelderland.nl). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "152 features on 2026-12-01, 7 properties (objectid, objectnaam, "
-      "bron_gegevens, geo, imro, st_area_shape_, st_length_shape_), "
-      "geometry Polygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 152 features on 2026-12-02, 7 properties (objectid, "
+      "objectnaam, bron_gegevens, geo, imro, st_area_shape_, "
+      "st_length_shape_), geometry Polygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_59113D5794", .name = "Provincie Gelderland — POVI_Windenergie_aandachtsgeb "
       "[ngr_visie:POVI_Windenergie_aandachtsgeb]",
@@ -2192,20 +2172,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_aandachtsgeb&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_visie%3APOVI_Windenergie_aandachtsgeb&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.objectnaam,id",
     .description = "WFS 2.0 feature type 'ngr_visie:POVI_Windenergie_aandachtsgeb' "
       "('POVI_Windenergie_aandachtsgeb') served by Provincie Gelderland "
       "(geoserver.gelderland.nl). GetFeature as GeoJSON in EPSG:4326, "
-      "200 features a page by startIndex. The server declared 126 "
-      "features on 2026-12-01, 6 properties (objectid, objectnaam, geo, "
+      "500 features a page by startIndex. The server declared 126 "
+      "features on 2026-12-02, 6 properties (objectid, objectnaam, geo, "
       "imro, st_area_shape_, st_length_shape_), geometry Polygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -2216,20 +2196,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_c%3ANa_SNL_monitoring_gebieden&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.gelderland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ngr_c%3ANa_SNL_monitoring_gebieden&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.gebiedsnaam,id",
     .description = "WFS 2.0 feature type 'ngr_c:Na_SNL_monitoring_gebieden' "
       "('Na_SNL_monitoring_gebieden') served by Provincie Gelderland "
       "(geoserver.gelderland.nl). GetFeature as GeoJSON in EPSG:4326, "
-      "20 features a page by startIndex. The server declared 117 "
-      "features on 2026-12-01, 6 properties (objectid, gebiedsnummer, "
+      "1000 features a page by startIndex. The server declared 117 "
+      "features on 2026-12-02, 6 properties (objectid, gebiedsnummer, "
       "gebiedsnaam, inventarisatie, st_area_shape_, st_length_shape_), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2248,13 +2228,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'dbu:noditrasporti' ('PPR06 - Nodi dei "
       "trasporti') served by Regione Sardegna "
       "(webgis.regione.sardegna.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 76 features on 2026-12-01, 5 properties (nome, "
+      "declared 76 features on 2026-12-02, 5 properties (nome, "
       "tipnodocod, tipnododes, note, bbox), geometry MultiPoint. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -2272,14 +2252,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'dbu:dbgt_10k_22_v05_02_sostegno_traliccio_plg' ('DBGT10K_22_v05 "
       "- 02 Sostegno Traliccio Plg') served by Regione Sardegna "
       "(webgis.regione.sardegna.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 12,065 features on 2026-12-01, 8 properties (classid, "
+      "declared 12,065 features on 2026-12-02, 8 properties (classid, "
       "quota, livello, impianto, shape_leng, shape_area, tipo, bbox), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2298,14 +2278,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'dbu:dbgt_10k_22_v05_02_sostegno_traliccio_pts' ('DBGT10K_22_v05 "
       "- 02 Sostegno Traliccio Pts') served by Regione Sardegna "
       "(webgis.regione.sardegna.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 934 features on 2026-12-01, 6 properties (classid, "
+      "declared 934 features on 2026-12-02, 6 properties (classid, "
       "quota, livello, impianto, tipo, bbox), geometry MultiPoint. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -2316,20 +2296,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"it\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://webgis.regione.sardegna.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dbu%3Aareeincendiateperim2014&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://webgis.regione.sardegna.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dbu%3Aareeincendiateperim2014&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.toponimo,id",
     .description = "WFS 2.0 feature type 'dbu:areeincendiateperim2014' ('CFVA - "
       "Perimetri dei soprassuoli percorsi dal fuoco - 2014') served by "
       "Regione Sardegna (webgis.regione.sardegna.it). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 1,790 features on 2026-12-01, 18 properties "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 1,790 features on 2026-12-02, 18 properties "
       "(base_fid, id_ince, istat, id_prov, provincia, stir, stazione, "
       "comune, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2348,13 +2328,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'dbu:dbgt_10k_22_v05_02_diga_plg' "
       "('DBGT10K_22_v05 - 02 Diga Plg') served by Regione Sardegna "
       "(webgis.regione.sardegna.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 1,096 features on 2026-12-01, 11 properties (quota, "
+      "declared 1,096 features on 2026-12-02, 11 properties (quota, "
       "subregid, zona, estrusione, classid, classifica, tipologia, "
       "nome, ...), geometry MultiPolygon. Enumerated from the server's "
       "own GetCapabilities." },
@@ -2373,13 +2353,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'dbu:beniidentitari' ('PPR06 - Beni "
       "identitari storico culturali puntuali ex artt. 5 e 9 N.T.A.') "
       "served by Regione Sardegna (webgis.regione.sardegna.it). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 342 features on 2026-12-01, 15 "
+      "startIndex. The server declared 342 features on 2026-12-02, 15 "
       "properties (nome, altradenom, categbc, tipobccod, tipobcdesc, "
       "sottotipbc, cronologia, localita, ...), geometry MultiPoint. "
       "Enumerated from the server's own GetCapabilities." },
@@ -2391,23 +2371,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"it\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://webgis.regione.sardegna.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dbu%3Aunitagestionalibase&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://webgis.regione.sardegna.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dbu%3Aunitagestionalibase&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'dbu:unitagestionalibase' ('Ente Foreste - "
       "Unità gestionali di base') served by Regione Sardegna "
       "(webgis.regione.sardegna.it). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "198 features on 2026-12-01, 10 properties (idfeature, nome, "
-      "ugbcod, sertercod, serterdes, distforcod, distfordes, comforcod, "
-      "...), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 198 features on 2026-12-02, 10 properties (idfeature, "
+      "nome, ugbcod, sertercod, serterdes, distforcod, distfordes, "
+      "comforcod, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_99526487AE", .name = "Land Niederösterreich open government data — NÖ Straßen (B und "
       "L) Straßengraph (Level 1) [OGD:IST_GIP_STATROUTKM_L1]",
@@ -2416,25 +2396,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3AIST_GIP_STATROUTKM_L1&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3AIST_GIP_STATROUTKM_L1&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 10,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.STR_NAME,id",
     .description = "WFS 2.0 feature type 'OGD:IST_GIP_STATROUTKM_L1' ('NÖ Straßen (B "
       "und L) Straßengraph (Level 1)') served by Land Niederösterreich "
       "open government data (sdi.noe.gv.at). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 10 pages a run. The server declared 4,590 features on "
-      "2026-12-01, 7 properties (ROUT_ID, STR_NAME, KM_ANF, KM_END, "
-      "ART, EMASST, LASTUPDATE), geometry MultiLineString. Enumerated "
-      "from the server's own GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 4,590 features on 2026-12-02, 7 properties (ROUT_ID, "
+      "STR_NAME, KM_ANF, KM_END, ART, EMASST, LASTUPDATE), geometry "
+      "MultiLineString. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_6302C67C87", .name = "Land Niederösterreich open government data — Regionale "
       "Raumordnungsprogramme - Eignungszonen für die Gewinnung "
@@ -2445,22 +2423,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_EZ&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_EZ&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.PGNAME,id",
     .description = "WFS 2.0 feature type 'OGD:RRU_REGROP_EZ' ('Regionale "
       "Raumordnungsprogramme - Eignungszonen für die Gewinnung "
       "mineralischer Rohstoffe (alle Arten - EZ) in Niederösterreich') "
       "served by Land Niederösterreich open government data "
-      "(sdi.noe.gv.at). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(sdi.noe.gv.at). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 78 features "
-      "on 2026-12-01, 15 properties (EZVOID, REGIONSNR, REGROP, EZNR, "
+      "on 2026-12-02, 15 properties (EZVOID, REGIONSNR, REGROP, EZNR, "
       "EZTYP, PGNR, PGNAME, PGNR2, ...), geometry Polygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -2473,24 +2451,25 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_EZ_SIG&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_EZ_SIG&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.PGNAME,id",
     .description = "WFS 2.0 feature type 'OGD:RRU_REGROP_EZ_SIG' ('Regionale "
       "Raumordnungsprogramme - Eignungszonen für die Gewinnung "
       "mineralischer Rohstoffe (alle Arten, Signaturen - EZ) in "
       "Niederösterreich') served by Land Niederösterreich open "
       "government data (sdi.noe.gv.at). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "78 features on 2026-12-01, 15 properties (EZVOID, REGIONSNR, "
-      "REGROP, EZNR, EZTYP, PGNR, PGNAME, PGNR2, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 78 features on 2026-12-02, 15 properties (EZVOID, "
+      "REGIONSNR, REGROP, EZNR, EZTYP, PGNR, PGNAME, PGNR2, ...), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_00F56CEB7C", .name = "Land Niederösterreich open government data — Regionale "
       "Raumordnungsprogramme - Eignungszonen für die Gewinnung "
@@ -2501,22 +2480,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_EZ_NR&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_EZ_NR&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.PGNAME,id",
     .description = "WFS 2.0 feature type 'OGD:RRU_REGROP_EZ_NR' ('Regionale "
       "Raumordnungsprogramme - Eignungszonen für die Gewinnung "
       "mineralischer Rohstoffe (alle Arten, Nummern - EZ_NR) in "
       "Niederösterreich') served by Land Niederösterreich open "
       "government data (sdi.noe.gv.at). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 74 features on 2026-12-01, 15 properties (EZVOID, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 74 features on 2026-12-02, 15 properties (EZVOID, "
       "REGIONSNR, REGROP, EZNR, EZTYP, PGNR, PGNAME, PGNR2, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2528,20 +2507,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_UNESCO_WORLD_HERITAGE&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_UNESCO_WORLD_HERITAGE&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,properties.DESCRIPTION,id",
     .description = "WFS 2.0 feature type 'OGD:RRU_UNESCO_WORLD_HERITAGE' ('UNESCO "
       "WORLD HERITAGE') served by Land Niederösterreich open government "
-      "data (sdi.noe.gv.at). GetFeature as GeoJSON in EPSG:4326, 50 "
+      "data (sdi.noe.gv.at). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 58 features "
-      "on 2026-12-01, 12 properties (OBJECTID, INTERNALID, NAME, "
+      "on 2026-12-02, 12 properties (OBJECTID, INTERNALID, NAME, "
       "LEGISLATIONTITLE, LEGISLATIONCODE, LEGALFOUNDATIONDATE, TYP, "
       "ZONENTYP, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -2564,7 +2543,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.PGNAME,id",
     .description = "WFS 2.0 feature type 'OGD:RRU_REGROP_STO' ('Regionale "
       "Raumordnungsprogramme - Standorte für die Gewinnung "
@@ -2572,7 +2551,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "in Niederösterreich') served by Land Niederösterreich open "
       "government data (sdi.noe.gv.at). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 43 features on 2026-12-01, 10 properties (STOVOID, "
+      "declared 43 features on 2026-12-02, 10 properties (STOVOID, "
       "REGIONSNR, REGROP, STONR, STOTYP, PGNR, PGNAME, MATERIAL, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2586,22 +2565,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_STO_NR&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARRU_REGROP_STO_NR&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.PGNAME,id",
     .description = "WFS 2.0 feature type 'OGD:RRU_REGROP_STO_NR' ('Regionale "
       "Raumordnungsprogramme - Standorte für die Gewinnung "
       "mineralischer Rohstoffe (mit Ausnahme von Sand und Kies, Nummern "
       "- STO_NR) in Niederösterreich') served by Land Niederösterreich "
       "open government data (sdi.noe.gv.at). GetFeature as GeoJSON in "
-      "EPSG:4326, 200 features a page by startIndex. The server "
-      "declared 43 features on 2026-12-01, 10 properties (STOVOID, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 43 features on 2026-12-02, 10 properties (STOVOID, "
       "REGIONSNR, REGROP, STONR, STOTYP, PGNR, PGNAME, MATERIAL, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2614,27 +2593,26 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_kulturhistoriskbevaringsvaerdi_aflyst&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=objekt_id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_kulturhistoriskbevaringsvaerdi_aflyst&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=objekt_id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 59,
+    .page_max = 83,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komnavn,properties.temanavn,id",
     .description = "WFS 2.0 feature type "
       "'pdk:theme_pdk_kulturhistoriskbevaringsvaerdi_aflyst' "
       "('theme_pdk_kulturhistoriskbevaringsvaerdi_aflyst') served by "
       "Plandata.dk (Danish planning register) (geoserver.plandata.dk). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex, ordered by objekt_id, read over a cycle of 59 pages "
-      "a run. The server declared 66,950 features on 2026-12-01, 31 "
-      "properties (uuid, objekt_id, komnr, komnavn, komplan_id, "
-      "komtil_id, plangrund, plannr, ...), geometry MultiPolygon. "
-      "Enumerated from the server's own GetCapabilities." },
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex, ordered by objekt_id. The server declared 66,950 "
+      "features on 2026-12-02, 31 properties (uuid, objekt_id, komnr, "
+      "komnavn, komplan_id, komtil_id, plangrund, plannr, ...), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_0F220203B8", .name = "Plandata.dk (Danish planning register) — "
       "theme_pdk_kulturhistoriskbevaringsvaerdi_vedtaget "
@@ -2644,23 +2622,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_kulturhistoriskbevaringsvaerdi_vedtaget&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=objekt_id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_kulturhistoriskbevaringsvaerdi_vedtaget&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=objekt_id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 70,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komnavn,properties.temanavn,id",
     .description = "WFS 2.0 feature type "
       "'pdk:theme_pdk_kulturhistoriskbevaringsvaerdi_vedtaget' "
       "('theme_pdk_kulturhistoriskbevaringsvaerdi_vedtaget') served by "
       "Plandata.dk (Danish planning register) (geoserver.plandata.dk). "
-      "GetFeature as GeoJSON in EPSG:4326, 200 features a page by "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by objekt_id. The server declared 11,043 "
-      "features on 2026-12-01, 30 properties (uuid, objekt_id, komnr, "
+      "features on 2026-12-02, 30 properties (uuid, objekt_id, komnr, "
       "komnavn, komplan_id, komtil_id, plangrund, plannr, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2673,20 +2650,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_lokalplan_vedtaget_solcelle&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_lokalplan_vedtaget_solcelle&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.plannavn,properties.kommunenavn,id",
     .description = "WFS 2.0 feature type 'pdk:theme_pdk_lokalplan_vedtaget_solcelle' "
       "('theme_pdk_lokalplan_vedtaget_solcelle') served by Plandata.dk "
       "(Danish planning register) (geoserver.plandata.dk). GetFeature "
-      "as GeoJSON in EPSG:4326, 50 features a page by startIndex, "
-      "ordered by id. The server declared 285 features on 2026-12-01, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by id. The server declared 285 features on 2026-12-02, "
       "328 properties (id, planid, komnr, objektkode, plantype, plannr, "
       "plannavn, anvgen, ...), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -2699,22 +2676,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_kulturhistoriskbevaringsvaerdi_forslag&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=objekt_id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_kulturhistoriskbevaringsvaerdi_forslag&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=objekt_id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.komnavn,properties.temanavn,id",
     .description = "WFS 2.0 feature type "
       "'pdk:theme_pdk_kulturhistoriskbevaringsvaerdi_forslag' "
       "('theme_pdk_kulturhistoriskbevaringsvaerdi_forslag') served by "
       "Plandata.dk (Danish planning register) (geoserver.plandata.dk). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by objekt_id. The server declared 178 "
-      "features on 2026-12-01, 30 properties (uuid, objekt_id, komnr, "
+      "features on 2026-12-02, 30 properties (uuid, objekt_id, komnr, "
       "komnavn, komplan_id, komtil_id, plangrund, plannr, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -2727,20 +2704,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_lokalplan_aflyst_solcelle&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_lokalplan_aflyst_solcelle&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.plannavn,properties.kommunenavn,id",
     .description = "WFS 2.0 feature type 'pdk:theme_pdk_lokalplan_aflyst_solcelle' "
       "('theme_pdk_lokalplan_aflyst_solcelle') served by Plandata.dk "
       "(Danish planning register) (geoserver.plandata.dk). GetFeature "
-      "as GeoJSON in EPSG:4326, 100 features a page by startIndex, "
-      "ordered by id. The server declared 37 features on 2026-12-01, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by id. The server declared 37 features on 2026-12-02, "
       "327 properties (id, planid, komnr, objektkode, plantype, plannr, "
       "plannavn, anvgen, ...), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -2753,20 +2730,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_lokalplan_forslag_solcelle&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_lokalplan_forslag_solcelle&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.plannavn,properties.kommunenavn,id",
     .description = "WFS 2.0 feature type 'pdk:theme_pdk_lokalplan_forslag_solcelle' "
       "('theme_pdk_lokalplan_forslag_solcelle') served by Plandata.dk "
       "(Danish planning register) (geoserver.plandata.dk). GetFeature "
-      "as GeoJSON in EPSG:4326, 100 features a page by startIndex, "
-      "ordered by id. The server declared 20 features on 2026-12-01, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by id. The server declared 20 features on 2026-12-02, "
       "326 properties (id, planid, komnr, objektkode, plantype, plannr, "
       "plannavn, anvgen, ...), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -2779,26 +2756,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_byggefelt_med_historik&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
+    .url = "https://geoserver.plandata.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk%3Atheme_pdk_byggefelt_med_historik&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 43,
+    .page_max = 107,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.lp_plannavn,properties.kommunenavn,id",
     .description = "WFS 2.0 feature type 'pdk:theme_pdk_byggefelt_med_historik' "
       "('theme_pdk_byggefelt_med_historik') served by Plandata.dk "
       "(Danish planning register) (geoserver.plandata.dk). GetFeature "
-      "as GeoJSON in EPSG:4326, 500 features a page by startIndex, "
-      "ordered by id, read over a cycle of 43 pages a run. The server "
-      "declared 85,897 features on 2026-12-01, 86 properties (id, "
-      "planid, lokplan_id, delnr, objektkode, plantype, komnr, "
-      "lp_plannr, ...), geometry MultiPolygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by id. The server declared 85,897 features on "
+      "2026-12-02, 86 properties (id, planid, lokplan_id, delnr, "
+      "objektkode, plantype, komnr, lp_plannr, ...), geometry "
+      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_7728BFDE99", .name = "Provincia autonoma di Trento — inqcampolongo2011a_5h_dsmf_315 "
       "[stem:inqcampolongo2011a_5h_dsmf_315]",
@@ -2814,13 +2789,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:inqcampolongo2011a_5h_dsmf_315' "
       "('inqcampolongo2011a_5h_dsmf_315') served by Provincia autonoma "
       "di Trento (siat.provincia.tn.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 400 features on 2026-12-01, 4 properties (x_min, y_min, "
+      "declared 400 features on 2026-12-02, 4 properties (x_min, y_min, "
       "n_tavola, location), geometry Polygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -2838,13 +2813,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:inqcampolongo2011a_5h_dsmf_asc' "
       "('inqcampolongo2011a_5h_dsmf_asc') served by Provincia autonoma "
       "di Trento (siat.provincia.tn.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 400 features on 2026-12-01, 4 properties (x_min, y_min, "
+      "declared 400 features on 2026-12-02, 4 properties (x_min, y_min, "
       "n_tavola, location), geometry Polygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -2862,13 +2837,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:inqcampolongo2011a_5h_dsmf_xyz' "
       "('inqcampolongo2011a_5h_dsmf_xyz') served by Provincia autonoma "
       "di Trento (siat.provincia.tn.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 400 features on 2026-12-01, 4 properties (x_min, y_min, "
+      "declared 400 features on 2026-12-02, 4 properties (x_min, y_min, "
       "n_tavola, location), geometry Polygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -2886,13 +2861,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:inqcampolongo2011a_5h_las' "
       "('inqcampolongo2011a_5h_las') served by Provincia autonoma di "
       "Trento (siat.provincia.tn.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 400 features on 2026-12-01, 4 properties (x_min, y_min, "
+      "declared 400 features on 2026-12-02, 4 properties (x_min, y_min, "
       "n_tavola, location), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -2910,13 +2885,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:inqcampolongo2011a_5h_laz' "
       "('inqcampolongo2011a_5h_laz') served by Provincia autonoma di "
       "Trento (siat.provincia.tn.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 400 features on 2026-12-01, 4 properties (x_min, y_min, "
+      "declared 400 features on 2026-12-02, 4 properties (x_min, y_min, "
       "n_tavola, location), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -2934,13 +2909,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:qu_campolongo_5h' "
       "('qu_campolongo_5h') served by Provincia autonoma di Trento "
       "(siat.provincia.tn.it). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 400 features "
-      "on 2026-12-01, 3 properties (x_min, y_min, n_tavola), geometry "
+      "on 2026-12-02, 3 properties (x_min, y_min, n_tavola), geometry "
       "Polygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_3FA79E4C29", .name = "Provincia autonoma di Trento — qu_campolongo_1k "
@@ -2957,13 +2932,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'stem:qu_campolongo_1k' "
       "('qu_campolongo_1k') served by Provincia autonoma di Trento "
       "(siat.provincia.tn.it). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 100 features "
-      "on 2026-12-01, 4 properties (x_min, y_min, n_tavola, text_1), "
+      "on 2026-12-02, 4 properties (x_min, y_min, n_tavola, text_1), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -2983,13 +2958,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Naam,id",
     .description = "WFS 2.0 feature type 'bodem_varia:bodemlocaties_curieuzeneuzen' "
       "('Curieuzeneuzen in de tuin') served by DOV (Flanders subsoil "
       "database) (www.dov.vlaanderen.be). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 7,200 features on 2026-12-01, 17 properties (Naam, "
+      "declared 7,200 features on 2026-12-02, 17 properties (Naam, "
       "Bodemlocatiefiche, Ga_naar_acties_voor_de_tijdsmeetreeksgrafiek, "
       "Van, Tot, jaar, min_T_bodem, max_T_bodem, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -3007,21 +2982,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 103,
+    .page_max = 146,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'gw_varia:verziltingskaart_2017_datapunten' "
       "('Verziltingskaart 2014/2017 - helikoptermetingen') served by "
       "DOV (Flanders subsoil database) (www.dov.vlaanderen.be). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex, read over a cycle of 103 pages a run. The server "
-      "declared 116,085 features on 2026-12-01, 6 properties (id, "
-      "X_mL72, Y_mL72, lijn, profiel, meer_info), geometry Point. "
-      "Enumerated from the server's own GetCapabilities." },
+      "startIndex. The server declared 116,085 features on 2026-12-02, "
+      "6 properties (id, X_mL72, Y_mL72, lijn, profiel, meer_info), "
+      "geometry Point. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_98480F0FA3", .name = "DOV (Flanders subsoil database) — Verziltingskaart 2014 - "
       "helikoptermetingen [gw_varia:verziltingskaart_2014_datapunten]",
@@ -3039,13 +3013,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'gw_varia:verziltingskaart_2014_datapunten' "
       "('Verziltingskaart 2014 - helikoptermetingen') served by DOV "
       "(Flanders subsoil database) (www.dov.vlaanderen.be). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 11,558 features on 2026-12-01, 5 properties (id, "
+      "server declared 11,558 features on 2026-12-02, 5 properties (id, "
       "X_mL72, Y_mL72, lijn, profiel), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
 
@@ -3056,28 +3030,26 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.dov.vlaanderen.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gw_meetnetten%3Ameetnetten&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.dov.vlaanderen.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gw_meetnetten%3Ameetnetten&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 56,
+    .page_max = 93,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.namen,id",
     .description = "WFS 2.0 feature type 'gw_meetnetten:meetnetten' "
       "('Grondwatermeetnetten') served by DOV (Flanders subsoil "
       "database) (www.dov.vlaanderen.be). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex, read over a cycle "
-      "of 56 pages a run. The server declared 74,098 features on "
-      "2026-12-01, 35 properties (GW_ID, putfiche, filternummer, "
-      "filterfiche, namen, filtergrafiek, putgrafiek, Aquifer_HCOVv1, "
-      "...), geometry Point. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 74,098 features on 2026-12-02, 35 properties (GW_ID, "
+      "putfiche, filternummer, filterfiche, namen, filtergrafiek, "
+      "putgrafiek, Aquifer_HCOVv1, ...), geometry Point. Enumerated "
+      "from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_E8E944C776", .name = "DOV (Flanders subsoil database) — Beheer instrument - Sensor "
       "[gw_meetnetten:instrument_sensor]",
@@ -3096,13 +3068,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.sensornaam,properties.instrumentnaam,id",
     .description = "WFS 2.0 feature type 'gw_meetnetten:instrument_sensor' ('Beheer "
       "instrument - Sensor') served by DOV (Flanders subsoil database) "
       "(www.dov.vlaanderen.be). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 30,437 "
-      "features on 2026-12-01, 21 properties (id, sensorparameter, "
+      "features on 2026-12-02, 21 properties (id, sensorparameter, "
       "meeteenheid, aantal_datapunten, laatste_data, "
       "koppeling_bodemlocatie, bodemlocatiefiche, "
       "koppeling_GW_ID_filter, ...), geometry Point. Enumerated from "
@@ -3115,23 +3087,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.dov.vlaanderen.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=g3dv3%3Ag3dv3_overzicht_gebruikte_seismiek_se&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.dov.vlaanderen.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=g3dv3%3Ag3dv3_overzicht_gebruikte_seismiek_se&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.lijnnaam,id",
     .description = "WFS 2.0 feature type "
       "'g3dv3:g3dv3_overzicht_gebruikte_seismiek_se' ('G3Dv3, overzicht "
       "gebruikte seismiek') served by DOV (Flanders subsoil database) "
-      "(www.dov.vlaanderen.be). GetFeature as GeoJSON in EPSG:4326, 500 "
-      "features a page by startIndex. The server declared 357 features "
-      "on 2026-12-01, 5 properties (id, campagne, lijnnaam, datum, "
-      "doel), geometry MultiLineString. Enumerated from the server's "
-      "own GetCapabilities." },
+      "(www.dov.vlaanderen.be). GetFeature as GeoJSON in EPSG:4326, "
+      "1000 features a page by startIndex. The server declared 357 "
+      "features on 2026-12-02, 5 properties (id, campagne, lijnnaam, "
+      "datum, doel), geometry MultiLineString. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_8A0F832FCB", .name = "DOV (Flanders subsoil database) — G3Dv3.1, overzicht gebruikte "
       "seismiek [g3dv3_1:g3dv3_1_Overzicht_gebruikte_seismiek_se]",
@@ -3140,21 +3112,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.dov.vlaanderen.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=g3dv3_1%3Ag3dv3_1_Overzicht_gebruikte_seismiek_se&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.dov.vlaanderen.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=g3dv3_1%3Ag3dv3_1_Overzicht_gebruikte_seismiek_se&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.lijnnaam,id",
     .description = "WFS 2.0 feature type "
       "'g3dv3_1:g3dv3_1_Overzicht_gebruikte_seismiek_se' ('G3Dv3.1, "
       "overzicht gebruikte seismiek') served by DOV (Flanders subsoil "
       "database) (www.dov.vlaanderen.be). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 357 features on 2026-12-01, 5 properties (id, campagne, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 357 features on 2026-12-02, 5 properties (id, campagne, "
       "lijnnaam, datum, doel), geometry MultiLineString. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -3174,12 +3146,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'epos-gsmlp:BoreholeView' ('BoreholeView') "
       "served by National Land Survey of Iceland (gis.lmi.is). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 4,054 features on 2026-12-01, 11 "
+      "startIndex. The server declared 4,054 features on 2026-12-02, 11 "
       "properties (@featureType, name, identifier, boreholeLength_m, "
       "accessToPhysicalDrillCore, boreholeMaterialCustodian, "
       "drillStartDate, drillEndDate, ...), geometry Point. Enumerated "
@@ -3200,12 +3172,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.namn1,properties.namn2,id",
     .description = "WFS 2.0 feature type 'ERM:Port' ('Port') served by National Land "
       "Survey of Iceland (gis.lmi.is). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 11 features on 2026-12-01, 16 properties (fcsubtype, "
+      "declared 11 features on 2026-12-02, 16 properties (fcsubtype, "
       "inspireid, beginlifespanversion, f_code, icc, sn, hid, namn1, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -3218,21 +3190,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"is\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gis.lmi.is/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Hagstofan%3A11.3.1_land_use_ratios_industrial_or_commercial&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://gis.lmi.is/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Hagstofan%3A11.3.1_land_use_ratios_industrial_or_commercial&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'Hagstofan:11.3.1_land_use_ratios_industrial_or_commercial' "
       "('11.3.1 Breytingar á Iðnaðar- og atvinnusvæðum') served by "
       "National Land Survey of Iceland (gis.lmi.is). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex, ordered "
-      "by fid. The server declared 69 features on 2026-12-01, 27 "
+      "GeoJSON in EPSG:4326, 200 features a page by startIndex, ordered "
+      "by fid. The server declared 69 features on 2026-12-02, 27 "
       "properties (fid, objectid, uuid, fitjuflokkur, "
       "stjornsyslusvaedi, nrsveitarfelags, sveitarfelag, "
       "upphafnotkunar, ...), geometry MultiPolygon. Enumerated from the "
@@ -3251,12 +3223,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ERM:PortArea' ('PortArea') served by "
       "National Land Survey of Iceland (gis.lmi.is). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 10 features on 2026-12-01, 10 properties "
+      "server declared 10 features on 2026-12-02, 10 properties "
       "(fcsubtype, inspireid, beginlifespanversion, f_code, icc, sn, "
       "hid, ara, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -3276,12 +3248,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.namn1,properties.namn2,id",
     .description = "WFS 2.0 feature type 'ERM:Building' ('Building') served by "
       "National Land Survey of Iceland (gis.lmi.is). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 6,944 features on 2026-12-01, 13 properties "
+      "server declared 6,944 features on 2026-12-02, 13 properties "
       "(fcsubtype, inspireid, beginlifespanversion, f_code, icc, sn, "
       "bfc, namn1, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -3302,12 +3274,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.detailedDescription,id",
     .description = "WFS 2.0 feature type 'NATT:Boreholes_epos' ('Boreholes_epos') "
       "served by National Land Survey of Iceland (gis.lmi.is). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 4,054 features on 2026-12-01, 10 "
+      "startIndex. The server declared 4,054 features on 2026-12-02, 10 "
       "properties (name, boreholeLength_m, boreholeUse, cored, "
       "accessToPhysicalDrillCore, boreholeMaterialCustodian, status, "
       "detailedDescription, ...), geometry Point. Enumerated from the "
@@ -3329,13 +3301,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.namn1,properties.namn2,id",
     .description = "WFS 2.0 feature type 'ERM:Airport_Airfield_points' "
       "('Airport_Airfield_points') served by National Land Survey of "
       "Iceland (gis.lmi.is). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 61 features "
-      "on 2026-12-01, 22 properties (fcsubtype, inspireid, "
+      "on 2026-12-02, 22 properties (fcsubtype, inspireid, "
       "beginlifespanversion, f_code, icc, sn, caa, exs, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -3346,24 +3318,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AADRESSENOGD&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=OBJECTID",
+    .url = "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AADRESSENOGD&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=OBJECTID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 51,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,properties.NAME_BST_GEB,id",
     .description = "WFS 2.0 feature type 'ogdwien:ADRESSENOGD' ('Adressen') served "
       "by City of Vienna open government data (data.wien.gv.at). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex, ordered by OBJECTID, read over a cycle of 51 pages a "
-      "run. The server declared 292,143 features on 2026-12-01, 73 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex, ordered by OBJECTID, read over a cycle of 200 pages "
+      "a run. The server declared 292,143 features on 2026-12-02, 73 "
       "properties (ABSCHNITT_ZUGANG_STR, ACD, AP_TIMESTAMP_MODIFY, "
       "BST_BEZEICHNUNG, BST_NUMMER, BST_NUMMER_ALPHA, BST_NUMMER_NUM, "
       "BST_TRENNZEICHEN, ...), geometry Point. Enumerated from the "
@@ -3386,13 +3358,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'ogdwien:ZUGANGSADROGD' ('Zugangsadressen') "
       "served by City of Vienna open government data (data.wien.gv.at). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by OBJECTID. The server declared 151,583 "
-      "features on 2026-12-01, 6 properties (OBJECTID, NAME, NAME_ONR, "
+      "features on 2026-12-02, 6 properties (OBJECTID, NAME, NAME_ONR, "
       "PLZ, ZUG_WINKEL, SE_ANNO_CAD_DATA), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -3412,13 +3384,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ADRESSE,id",
     .description = "WFS 2.0 feature type 'ogdwien:SPORTSTAETTENOGD' ('Sportstätten') "
       "served by City of Vienna open government data (data.wien.gv.at). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by OBJECTID. The server declared 1,543 "
-      "features on 2026-12-01, 8 properties (OBJECTID, KATEGORIE_TXT, "
+      "features on 2026-12-02, 8 properties (OBJECTID, KATEGORIE_TXT, "
       "ADRESSE, FLAECHE, SPORTSTAETTEN_ART, WEBLINK1, KATEGORIE_NUM, "
       "SE_ANNO_CAD_DATA), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -3439,13 +3411,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.OPERATORNAME,properties.DESIGNATION,id",
     .description = "WFS 2.0 feature type 'ogdwien:ELADESTELLEOGD' "
       "('Elektroladestation') served by City of Vienna open government "
       "data (data.wien.gv.at). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by OBJECTID. The server "
-      "declared 1,113 features on 2026-12-01, 12 properties (OBJECTID, "
+      "declared 1,113 features on 2026-12-02, 12 properties (OBJECTID, "
       "ADDRESS, BEZIRK, CITY, COUNTRYCODE, DESIGNATION, DIRECTPAYMENT, "
       "EVSEID, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -3466,13 +3438,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ADRESSE,id",
     .description = "WFS 2.0 feature type 'ogdwien:MULTIMEDIAOGD' "
       "('Multimediastationen') served by City of Vienna open government "
       "data (data.wien.gv.at). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 585 features "
-      "on 2026-12-01, 5 properties (OBJECTID, ADRESSE, BEZIRK, ZUSATZ, "
+      "on 2026-12-02, 5 properties (OBJECTID, ADRESSE, BEZIRK, ZUSATZ, "
       "SE_ANNO_CAD_DATA), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
 
@@ -3490,13 +3462,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ZONE_NAME,id",
     .description = "WFS 2.0 feature type 'ogdwien:TEMPOZONEOGD' ('Tempo 30 Zonen') "
       "served by City of Vienna open government data (data.wien.gv.at). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by OBJECTID. The server declared 420 "
-      "features on 2026-12-01, 5 properties (OBJECTID, ZONE_NAME, "
+      "features on 2026-12-02, 5 properties (OBJECTID, ZONE_NAME, "
       "RECHT_TXT, WEBLINK1, SE_ANNO_CAD_DATA), geometry Polygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -3507,22 +3479,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"at\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AENINNOVPRJV2OGD&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326&sortBy=ID",
+    .url = "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AENINNOVPRJV2OGD&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=ID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.BEZEICHNUNG,properties.IMAGE_FILENAME,id",
     .description = "WFS 2.0 feature type 'ogdwien:ENINNOVPRJV2OGD' ('Innovative "
       "Energieprojekte') served by City of Vienna open government data "
-      "(data.wien.gv.at). GetFeature as GeoJSON in EPSG:4326, 100 "
+      "(data.wien.gv.at). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by ID. The server "
-      "declared 365 features on 2026-12-01, 128 properties (OBJECTID, "
+      "declared 365 features on 2026-12-02, 128 properties (OBJECTID, "
       "ID, BEZEICHNUNG, KATEGORIE, SUBKATEGORIE, BESCHREIBUNG_KURZ, "
       "BESCHREIBUNG, BAUJAHR, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -3539,7 +3511,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'avoindata:Aluesarjat_rakennukset_asuminen_ja_rakentaminen_ra_2025' "
@@ -3547,7 +3519,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "served by City of Helsinki open data (kartta.hel.fi). GetFeature "
       "as GeoJSON in EPSG:4326, one request of up to 500 features, "
       "which holds the whole type. The server declared 294 features on "
-      "2026-12-01, 19 properties (id, nimi, ra_rak, ra_rak_ker, "
+      "2026-12-02, 19 properties (id, nimi, ra_rak, ra_rak_ker, "
       "ra_asrak, ra_as, ra_as_om, ra_as_vu, ...), geometry Polygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -3566,13 +3538,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'avoindata:Pyorailykartta_2026' "
       "('Pyorailykartta_2026') served by City of Helsinki open data "
       "(kartta.hel.fi). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by id. The server "
-      "declared 18,463 features on 2026-12-01, 3 properties (id, "
+      "declared 18,463 features on 2026-12-02, 3 properties (id, "
       "reittiluokka, yksisuuntaisuus), geometry LineString. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -3590,14 +3562,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'avoindata:Pyorailykartta_2026_paapyorareitti' "
       "('Pyorailykartta_2026_paapyorareitti') served by City of "
       "Helsinki open data (kartta.hel.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by id. "
-      "The server declared 12,518 features on 2026-12-01, 3 properties "
+      "The server declared 12,518 features on 2026-12-02, 3 properties "
       "(id, reittiluokka, yksisuuntaisuus), geometry LineString. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -3615,14 +3587,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'avoindata:Pyorailykartta_2026_muu_pyorareitti' "
       "('Pyorailykartta_2026_muu_pyorareitti') served by City of "
       "Helsinki open data (kartta.hel.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by id. "
-      "The server declared 3,612 features on 2026-12-01, 3 properties "
+      "The server declared 3,612 features on 2026-12-02, 3 properties "
       "(id, reittiluokka, yksisuuntaisuus), geometry LineString. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -3641,14 +3613,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'avoindata:Meluselvitys_2017_alue_17_metro_L_den' "
       "('Meluselvitys_2017_alue_17_metro_L_den') served by City of "
       "Helsinki open data (kartta.hel.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 1,216 features on 2026-12-01, 5 properties (id, db_lo, "
+      "declared 1,216 features on 2026-12-02, 5 properties (id, db_lo, "
       "db_hi, datanomistaja, paivitetty_tietopalveluun), geometry "
       "Polygon. Enumerated from the server's own GetCapabilities." },
 
@@ -3667,14 +3639,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'avoindata:Meluselvitys_2017_alue_08_metro_L_Aeq_yo' "
       "('Meluselvitys_2017_alue_08_metro_L_Aeq_yo') served by City of "
       "Helsinki open data (kartta.hel.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by id. "
-      "The server declared 1,151 features on 2026-12-01, 5 properties "
+      "The server declared 1,151 features on 2026-12-02, 5 properties "
       "(id, db_lo, db_hi, datanomistaja, paivitetty_tietopalveluun), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -3687,25 +3659,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=avoindata%3AMeluselvitys_2022_Helsinki_metro_Lden&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=avoindata%3AMeluselvitys_2022_Helsinki_metro_Lden&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 28,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'avoindata:Meluselvitys_2022_Helsinki_metro_Lden' "
       "('Meluselvitys_2022_Helsinki_metro_Lden') served by City of "
       "Helsinki open data (kartta.hel.fi). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex. The server declared "
-      "1,121 features on 2026-12-01, 7 properties (id, db_lo, db_hi, "
-      "colour, colour_rgb, datanomistaja, paivitetty_tietopalveluun), "
-      "geometry Polygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 1,121 features on 2026-12-02, 7 properties (id, db_lo, "
+      "db_hi, colour, colour_rgb, datanomistaja, "
+      "paivitetty_tietopalveluun), geometry Polygon. Enumerated from "
+      "the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_3D6BF909DA", .name = "Provincie Zeeland — Monitoring Vegetatie: 2017 Zuidkust Schouwen "
       "- Staatsbosbeheer, Natuurmonumenten & Provincie Zeeland "
@@ -3722,14 +3693,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'natuur:extdvd_nat_monvegschzdksbbnm2017' "
       "('Monitoring Vegetatie: 2017 Zuidkust Schouwen - "
       "Staatsbosbeheer, Natuurmonumenten & Provincie Zeeland') served "
       "by Provincie Zeeland (opengeodata.zeeland.nl). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 3,895 features on 2026-12-01, 28 properties "
+      "server declared 3,895 features on 2026-12-02, 28 properties "
       "(objectid, elmid, datum, projcode, opp, dlgebied, opmerking, "
       "type1, ...), geometry MultiPolygon. Enumerated from the server's "
       "own GetCapabilities." },
@@ -3751,13 +3722,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,properties.plotnaam,id",
     .description = "WFS 2.0 feature type 'natuur:ext_nat_monvogblvmtnter20102025' "
       "('Monitoring Broedvogels 2010 t/m 2025') served by Provincie "
       "Zeeland (opengeodata.zeeland.nl). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 62,300 features on 2026-12-01, 12 properties (id, "
+      "declared 62,300 features on 2026-12-02, 12 properties (id, "
       "projectid, plotid, kopid, plotnummer, plotnaam, jaar, euring, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -3779,13 +3750,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'natuur:ext_nat_monflokpvsch019' "
       "('Monitoring Flora: 2019 Kop van Schouwen') served by Provincie "
       "Zeeland (opengeodata.zeeland.nl). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 35,269 features on 2026-12-01, 11 properties (datum, "
+      "declared 35,269 features on 2026-12-02, 11 properties (datum, "
       "waarnemer, locatie, xcoord, ycoord, protocol, meetmethod, "
       "cbscode, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -3807,13 +3778,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'zeeland:geocmd_chsmonpnt' ('Cultuur "
       "Historische Monumenten') served by Provincie Zeeland "
       "(opengeodata.zeeland.nl). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 16,034 "
-      "features on 2026-12-01, 31 properties (objectid, nr, odb_nr, "
+      "features on 2026-12-02, 31 properties (objectid, nr, odb_nr, "
       "code, complex, gemeente, plaats, straat, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -3824,24 +3795,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opengeodata.zeeland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CDS%3Ageocds_nlhh_lden&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=objectid",
+    .url = "https://opengeodata.zeeland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CDS%3Ageocds_nlhh_lden&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=objectid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 22,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.uom_name,id",
     .description = "WFS 2.0 feature type 'CDS:geocds_nlhh_lden' ('EU-richtlijn "
       "omgevingslawaai (Lden) (Human Health Inspire CDS)') served by "
       "Provincie Zeeland (opengeodata.zeeland.nl). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex, ordered "
-      "by objectid. The server declared 3,401 features on 2026-12-01, "
-      "19 properties (objectid, gml_id, type, uom, uom_source, "
-      "uom_name, uom_symbol, measuretype, ...), geometry LineString. "
-      "Enumerated from the server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by objectid. The server declared 3,401 features on "
+      "2026-12-02, 19 properties (objectid, gml_id, type, uom, "
+      "uom_source, uom_name, uom_symbol, measuretype, ...), geometry "
+      "LineString. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_A396C32106", .name = "Provincie Zeeland — CHS: Dijken, dammen en wallen in Zeeland "
       "[chs:ext_chs_dykdamwalzld]",
@@ -3850,20 +3820,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opengeodata.zeeland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=chs%3Aext_chs_dykdamwalzld&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
+    .url = "https://opengeodata.zeeland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=chs%3Aext_chs_dykdamwalzld&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=fid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'chs:ext_chs_dykdamwalzld' ('CHS: Dijken, "
       "dammen en wallen in Zeeland') served by Provincie Zeeland "
       "(opengeodata.zeeland.nl). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex, ordered by fid. The server "
-      "declared 2,486 features on 2026-12-01, 22 properties (fid, "
+      "1000 features a page by startIndex, ordered by fid. The server "
+      "declared 2,486 features on 2026-12-02, 22 properties (fid, "
       "objectid, naam, aanleg_beg, aanleg_ein, aanleg_ind, status, "
       "herkomst, ...), geometry MultiLineString. Enumerated from the "
       "server's own GetCapabilities." },
@@ -3875,23 +3845,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"health\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opengeodata.zeeland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CDS%3Ageocds_nlhh_lnight&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=objectid",
+    .url = "https://opengeodata.zeeland.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CDS%3Ageocds_nlhh_lnight&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=objectid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.uom_name,id",
     .description = "WFS 2.0 feature type 'CDS:geocds_nlhh_lnight' ('EU-richtlijn "
       "omgevingslawaai (Lnight) (Human Health Inspire CDS)') served by "
       "Provincie Zeeland (opengeodata.zeeland.nl). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex, ordered "
-      "by objectid. The server declared 2,020 features on 2026-12-01, "
-      "19 properties (objectid, gml_id, type, uom, uom_source, "
-      "uom_name, uom_symbol, measuretype, ...), geometry LineString. "
-      "Enumerated from the server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by objectid. The server declared 2,020 features on "
+      "2026-12-02, 19 properties (objectid, gml_id, type, uom, "
+      "uom_source, uom_name, uom_symbol, measuretype, ...), geometry "
+      "LineString. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_31DB536049", .name = "VLIZ Marine Regions (Flanders Marine Institute) — Ecotope map "
       "(Sea Scheldt, Rupel & Durme, 2016) [Scheldemonitor:ecotoop2016]",
@@ -3900,26 +3870,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Scheldemonitor%3Aecotoop2016&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=objectid",
+    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Scheldemonitor%3Aecotoop2016&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=objectid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 66,
+    .page_max = 47,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.naam,id",
     .description = "WFS 2.0 feature type 'Scheldemonitor:ecotoop2016' ('Ecotope map "
       "(Sea Scheldt, Rupel & Durme, 2016)') served by VLIZ Marine "
       "Regions (Flanders Marine Institute) (geo.vliz.be). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex, ordered "
-      "by objectid, read over a cycle of 66 pages a run. The server "
-      "declared 37,732 features on 2026-12-01, 11 properties (objectid, "
-      "salzone, omes, krwzone, uitbreidin, ecotoop, fysiotoop, geomorf, "
-      "...), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by objectid. The server declared 37,732 features on "
+      "2026-12-02, 11 properties (objectid, salzone, omes, krwzone, "
+      "uitbreidin, ecotoop, fysiotoop, geomorf, ...), geometry "
+      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_A19AA30115", .name = "VLIZ Marine Regions (Flanders Marine Institute) — Camping "
       "grounds (Flanders, 2019) [Kustportaal:campings_20191209]",
@@ -3928,22 +3896,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Kustportaal%3Acampings_20191209&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Kustportaal%3Acampings_20191209&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.city_name,id",
     .description = "WFS 2.0 feature type 'Kustportaal:campings_20191209' ('Camping "
       "grounds (Flanders, 2019)') served by VLIZ Marine Regions "
       "(Flanders Marine Institute) (geo.vliz.be). GetFeature as GeoJSON "
-      "in EPSG:4326, 200 features a page by startIndex. The server "
-      "declared 143 features on 2026-12-01, 111 properties (business_p, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 143 features on 2026-12-02, 111 properties (business_p, "
       "discrimina, changed_ti, deleted, name, name_or_nu, product_ty, "
       "parent_pro, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -3962,13 +3930,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'Scheldemonitor:antwerpharbour' ('Port of "
       "Antwerp (Antwerp, 2008)') served by VLIZ Marine Regions "
       "(Flanders Marine Institute) (geo.vliz.be). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex, ordered by id. "
-      "The server declared 41 features on 2026-12-01, 2 properties "
+      "The server declared 41 features on 2026-12-02, 2 properties "
       "(name, id), geometry MultiPolygon. Enumerated from the server's "
       "own GetCapabilities." },
 
@@ -3989,13 +3957,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.gebiednaam,id",
     .description = "WFS 2.0 feature type 'Lifewatch:groundwaterloggers' ('Location "
       "GPRS loggers groundwater monitoring (INBO, Flanders)') served by "
       "VLIZ Marine Regions (Flanders Marine Institute) (geo.vliz.be). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 35 features on 2026-12-01, 25 "
+      "startIndex. The server declared 35 features on 2026-12-02, 25 "
       "properties (gebiedcode, gebiednaam, peilpuntcode, "
       "peilpuntlokalereferentie, peilpuntversie, peilpunteinddatum, "
       "peilpuntstartdatum, peilpuntstatus, ...), geometry Point. "
@@ -4009,20 +3977,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Kustportaal%3Awelvaartsindex_36&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Kustportaal%3Awelvaartsindex_36&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.title,id",
     .description = "WFS 2.0 feature type 'Kustportaal:welvaartsindex_36' "
       "('Prosperity index (Belgian coastal area, 2015)') served by VLIZ "
       "Marine Regions (Flanders Marine Institute) (geo.vliz.be). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex. The server declared 19 features on 2026-12-01, 6 "
+      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
+      "startIndex. The server declared 19 features on 2026-12-02, 6 "
       "properties (location, value, year, title, unit, fulldate), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4041,7 +4009,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'Kustportaal:lw_fys_season_nitramm' "
       "('Physical properties seawater (nitrite + nitrate + ammonium, "
@@ -4049,7 +4017,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "Regions (Flanders Marine Institute) (geo.vliz.be). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 1000 features, which "
       "holds the whole type. The server declared 816 features on "
-      "2026-12-01, 9 properties (gid, column1, station, seizoen, jaar, "
+      "2026-12-02, 9 properties (gid, column1, station, seizoen, jaar, "
       "longitude, latitude, param, ...), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -4061,25 +4029,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"be\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Kustportaal%3Acultuurgrond_22&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geo.vliz.be/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Kustportaal%3Acultuurgrond_22&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 45,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'Kustportaal:cultuurgrond_22' ('Percentage "
       "of agricultural area relative to total area (Belgian coastal "
       "area, 1985-2021)') served by VLIZ Marine Regions (Flanders "
       "Marine Institute) (geo.vliz.be). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "703 features on 2026-12-01, 23 properties (topic, niveau_1, "
-      "niveau_2, titel, location, marineregi, location_t, lat, ...), "
-      "geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 500 features a page by startIndex. The server "
+      "declared 703 features on 2026-12-02, 23 properties (topic, "
+      "niveau_1, niveau_2, titel, location, marineregi, location_t, "
+      "lat, ...), geometry MultiPolygon. Enumerated from the server's "
+      "own GetCapabilities." },
 
   { .id = "JO72_WFS_48EB8F06EF", .name = "City of Tampere — Joukkoliikenteen linja-auto ja "
       "raitiotiepysäkit "
@@ -4098,14 +4065,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nimi,id",
     .description = "WFS 2.0 feature type "
       "'joukkoliikenne:joli_bussi_ja_ratikkapysakit_gsview' "
       "('Joukkoliikenteen linja-auto ja raitiotiepysäkit') served by "
       "City of Tampere (geodata.tampere.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 3,773 features on 2026-12-01, 13 properties (id, "
+      "declared 3,773 features on 2026-12-02, 13 properties (id, "
       "tunniste, nimi, katoksen_omistaja, kunta, tariffivyohyke, "
       "osoite, digiroad_id, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -4117,20 +4084,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geodata.tampere.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=liikenneverkot%3Akunta_suojatie&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=seq_id",
+    .url = "https://geodata.tampere.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=liikenneverkot%3Akunta_suojatie&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=seq_id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.kadun_nimi,properties.kaupunginosan_nimi,id",
     .description = "WFS 2.0 feature type 'liikenneverkot:kunta_suojatie' ('Suojatiet "
       "viivoina') served by City of Tampere (geodata.tampere.fi). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by seq_id. The server declared 3,515 "
-      "features on 2026-12-01, 45 properties (seq_id, nro, asetus_num, "
+      "features on 2026-12-02, 45 properties (seq_id, nro, asetus_num, "
       "katu_id, kadun_nimi, kaupunginosan_nimi, elementtien_maalaukset, "
       "suojatien_keskisaarekkeet, ...), geometry MultiLineString. "
       "Enumerated from the server's own GetCapabilities." },
@@ -4149,14 +4116,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'liikenneverkot:pyorailyn_tavoiteverkko_line_gk24_julk_gsview' "
       "('Pyöräliikenteen tavoiteverkko (julkinen)') served by City of "
       "Tampere (geodata.tampere.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by id. "
-      "The server declared 14,012 features on 2026-12-01, 9 properties "
+      "The server declared 14,012 features on 2026-12-02, 9 properties "
       "(id, vaylan_tyyppi, toiminnallinen_luokka, kulkusuunta, "
       "talvella_latuna, muut_tiedot, vaylan_toimenpide, "
       "jatkosuunnittelu, ...), geometry MultiLineString. Enumerated "
@@ -4178,14 +4145,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'liikenneverkot:liikennemaarat_jalankulku_pyoraily_counter_point_TM35' "
       "('Liikennemäärät: jalankulku ja pyöräily') served by City of "
       "Tampere (geodata.tampere.fi). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by "
-      "seq_id. The server declared 10,558 features on 2026-12-01, 20 "
+      "seq_id. The server declared 10,558 features on 2026-12-02, 20 "
       "properties (seq_id, kunta, kohde, kohteen_tyyppi, "
       "laskennan_tyyppi, paiva, aamuhuipputunti_jk, aamuhuipputunti_pp, "
       "...), geometry Point. Enumerated from the server's own "
@@ -4207,13 +4174,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'locus:v_RpaEquipment_JATE_point_gsview' "
       "('Roska-astiat') served by City of Tampere (geodata.tampere.fi). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by ID. The server declared 3,347 features on "
-      "2026-12-01, 4 properties (ID, varustelaji, malli, "
+      "2026-12-02, 4 properties (ID, varustelaji, malli, "
       "Tyhjennysvali), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -4224,21 +4191,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geodata.tampere.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=liikenneverkot%3Apyorailyagenttireitit_2026_27&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geodata.tampere.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=liikenneverkot%3Apyorailyagenttireitit_2026_27&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'liikenneverkot:pyorailyagenttireitit_2026_27' "
       "('Pyöräilyagenttireitit talvikausi 2026-2027') served by City of "
       "Tampere (geodata.tampere.fi). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 20 features on 2026-12-01, 4 properties (id, fid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 20 features on 2026-12-02, 4 properties (id, fid, "
       "reittinumero, reittikuvaus), geometry LineString. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -4249,20 +4216,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fi\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geodata.tampere.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=maankaytto%3Atampereen_kaup_alueell_kasvu&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geodata.tampere.fi/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=maankaytto%3Atampereen_kaup_alueell_kasvu&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'maankaytto:tampereen_kaup_alueell_kasvu' "
       "('Tampereen kaupungin alueellinen kasvu') served by City of "
       "Tampere (geodata.tampere.fi). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 16 features on 2026-12-01, 4 properties (id, kunta, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 16 features on 2026-12-02, 4 properties (id, kunta, "
       "tila, liittämisvuosi), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
 
@@ -4283,14 +4250,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAAM,properties.STRAATNAAM,id",
     .description = "WFS 2.0 feature type "
       "'B42_energie:B4_aardgas_en_groengas_tankstations_in_Overijssel' "
       "('Aardgas en groengas tankstations in Overijssel') served by "
       "Provincie Overijssel (services.geodataoverijssel.nl). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 18 features on 2026-12-01, 15 properties "
+      "server declared 18 features on 2026-12-02, 15 properties "
       "(OPMERKING, TYPE, YCOORD, XCOORD, STATUS, HUIS_NR_T, HUIS_NR, "
       "POSTCODE_L, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -4302,21 +4269,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services.geodataoverijssel.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=B24_spoorwegen%3AB24_Spoorwegen_goederenvervoer&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://services.geodataoverijssel.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=B24_spoorwegen%3AB24_Spoorwegen_goederenvervoer&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.GEOCODE_NAAM,id",
     .description = "WFS 2.0 feature type "
       "'B24_spoorwegen:B24_Spoorwegen_goederenvervoer' ('Spoorwegen "
       "goederenvervoer') served by Provincie Overijssel "
       "(services.geodataoverijssel.nl). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 610 features on 2026-12-01, 16 properties (FUUID, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 610 features on 2026-12-02, 16 properties (FUUID, "
       "GDB_GEOMATTR_DATA, KMLINT_OMSCHRIJVING, KMLINT, LENGTE, "
       "KM_GEOCODE_TOT_T, KM_GEOCODE_VAN_TOT, KM_GEOCODE_TOT, ...), "
       "geometry LineString. Enumerated from the server's own "
@@ -4330,22 +4297,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services.geodataoverijssel.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=B22_wegen%3AB22_Invloedcirkels_openbaar_op_het_fietsverkeer&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326&sortBy=OBJECTID",
+    .url = "https://services.geodataoverijssel.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=B22_wegen%3AB22_Invloedcirkels_openbaar_op_het_fietsverkeer&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=OBJECTID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAAM,id",
     .description = "WFS 2.0 feature type "
       "'B22_wegen:B22_Invloedcirkels_openbaar_op_het_fietsverkeer' "
       "('B22_Invloedcirkels_openbaar_op_het_fietsverkeer') served by "
       "Provincie Overijssel (services.geodataoverijssel.nl). GetFeature "
-      "as GeoJSON in EPSG:4326, 100 features a page by startIndex, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
       "ordered by OBJECTID. The server declared 90 features on "
-      "2026-12-01, 4 properties (STRAAL, NAAM, OMSCHRIJVING, OBJECTID), "
+      "2026-12-02, 4 properties (STRAAL, NAAM, OMSCHRIJVING, OBJECTID), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -4365,13 +4332,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAAM_PROJECT,id",
     .description = "WFS 2.0 feature type 'B42_energie:B4_Vergistingsinstallaties' "
       "('Vergistingsinstallaties') served by Provincie Overijssel "
       "(services.geodataoverijssel.nl). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 47 features on 2026-12-01, 15 properties (Y, X, BRON, "
+      "declared 47 features on 2026-12-02, 15 properties (Y, X, BRON, "
       "GRGAS_INV, PROD_ETXT, MWE, PROD_GAS, TYPE_OPWEKKING, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4392,14 +4359,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAAM,id",
     .description = "WFS 2.0 feature type "
       "'B24_spoorwegen:B24_spoornetwerk-_Laad_en_los_locaties' "
       "('spoornetwerk- Laad en los locaties') served by Provincie "
       "Overijssel (services.geodataoverijssel.nl). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 11 features on 2026-12-01, 4 properties (TYPE, "
+      "server declared 11 features on 2026-12-02, 4 properties (TYPE, "
       "NAAM, LOCATIE, OBJECTID), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -4416,19 +4383,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 109,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'B42_energie:B42_Energielabel_woningen' "
       "('Energielabel woningen') served by Provincie Overijssel "
       "(services.geodataoverijssel.nl). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
-      "of 109 pages a run. The server declared 503,016 features on "
-      "2026-12-01, 13 properties (VLP_LABEL, GEM_LABEL, REG_DATUM_, "
+      "of 200 pages a run. The server declared 503,016 features on "
+      "2026-12-02, 13 properties (VLP_LABEL, GEM_LABEL, REG_DATUM_, "
       "ENERGIELAB, BOUWJAARKL, BOUWJAAR, WONINGTYPE, PHT, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4441,21 +4408,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"nl\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services.geodataoverijssel.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=B42_energie%3Ab42_Potentiele_locaties_voor_windenergie_200_meters_AN0&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://services.geodataoverijssel.nl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=B42_energie%3Ab42_Potentiele_locaties_voor_windenergie_200_meters_AN0&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'B42_energie:b42_Potentiele_locaties_voor_windenergie_200_meters_AN0' "
       "('Potentiele locaties voor windenergie 200 meters AN0') served "
       "by Provincie Overijssel (services.geodataoverijssel.nl). "
-      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
-      "startIndex. The server declared 849 features on 2026-12-01, 3 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 849 features on 2026-12-02, 3 "
       "properties (OPPZK, CL_NUMMER, OBJECTID), geometry Polygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -4475,12 +4442,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'sncf:ite' ('Installations Terminales "
       "Embranchées en France') served by GéoBretagne (geobretagne.fr). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 3,093 features on 2026-12-01, 7 "
+      "startIndex. The server declared 3,093 features on 2026-12-02, 7 "
       "properties (gare, code_ligne, rg_troncon, pk, idgaia, long, "
       "lat), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4502,13 +4469,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'osm:lieux_stationnement' ('Lieux de "
       "stationnement en Bretagne') served by GéoBretagne "
       "(geobretagne.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 63,763 "
-      "features on 2026-12-01, 31 properties (id, nom, insee, adresse, "
+      "features on 2026-12-02, 31 properties (id, nom, insee, adresse, "
       "url, type_usagers, gratuit, nb_places, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -4528,14 +4495,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_instal,id",
     .description = "WFS 2.0 feature type "
       "'bretagneenvironnement:oeb_energie_installation_production_bretagne' "
       "('Installations de production d'énergie - Bretagne') served by "
       "GéoBretagne (geobretagne.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 6,394 features on 2026-12-01, 17 properties (id, "
+      "declared 6,394 features on 2026-12-02, 17 properties (id, "
       "filiere, nom_instal, mise_en_se, p_elec_kw, p_th_kw, injection_, "
       "insee_com, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -4555,14 +4522,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_commune,id",
     .description = "WFS 2.0 feature type 'geobretagne:parcelle_cadastre_napoleonien' "
       "('Données parcellaires issues des états de section du cadastre "
       "ancien, dit napoléonien en Bretagne') served by GéoBretagne "
       "(geobretagne.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by id. The server "
-      "declared 317 features on 2026-12-01, 19 properties (id, "
+      "declared 317 features on 2026-12-02, 19 properties (id, "
       "section_parcelle, nb_plan, lieudit, nature_parcelle, "
       "proprietaire, superficie_source, superficie, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
@@ -4574,20 +4541,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geobretagne.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd22%3Acantons_electoraux_2015_22&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geobretagne.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd22%3Acantons_electoraux_2015_22&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOM_DE_CAN,id",
     .description = "WFS 2.0 feature type 'cd22:cantons_electoraux_2015_22' ('Cantons "
       "départementaux des Côtes d'Armor') served by GéoBretagne "
-      "(geobretagne.fr). GetFeature as GeoJSON in EPSG:4326, 20 "
+      "(geobretagne.fr). GetFeature as GeoJSON in EPSG:4326, 500 "
       "features a page by startIndex. The server declared 27 features "
-      "on 2026-12-01, 9 properties (NOM_DE_CAN, INSEE_CANT, INSEE_REGI, "
+      "on 2026-12-02, 9 properties (NOM_DE_CAN, INSEE_CANT, INSEE_REGI, "
       "INSEE_DEPA, INSEE_ARRO, MI_STYLE, MI_PRINX, X, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -4607,13 +4574,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'aqta:arret_ligne_rouge_AurayBus' ('Arrêts "
       "de bus associés à la ligne rouge du réseau Auray Bus') served by "
       "GéoBretagne (geobretagne.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 22 features on 2026-12-01, 1 properties (nom), geometry "
+      "declared 22 features on 2026-12-02, 1 properties (nom), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_AC30D10D57", .name = "GéoBretagne — Communes concernées par le risque industriel(29) "
@@ -4623,22 +4590,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geobretagne.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=sdis29%3Acnes_risque_indus_sdis29&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geobretagne.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=sdis29%3Acnes_risque_indus_sdis29&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOM_COMMUN,id",
     .description = "WFS 2.0 feature type 'sdis29:cnes_risque_indus_sdis29' "
       "('Communes concernées par le risque industriel(29)') served by "
       "GéoBretagne (geobretagne.fr). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "14 features on 2026-12-01, 3 properties (NOM_COMMUN, INSEE_COM, "
-      "INDUSTRIEL), geometry MultiPolygon. Enumerated from the server's "
-      "own GetCapabilities." },
+      "EPSG:4326, 500 features a page by startIndex. The server "
+      "declared 14 features on 2026-12-02, 3 properties (NOM_COMMUN, "
+      "INSEE_COM, INDUSTRIEL), geometry MultiPolygon. Enumerated from "
+      "the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_E0A7ED3AC7", .name = "Rennes Métropole — Projet trambus de Rennes Métropole : tracé "
       "des lignes [trp_coll:trambus_lignes]",
@@ -4647,20 +4614,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.sig.rennesmetropole.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=trp_coll%3Atrambus_lignes&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://public.sig.rennesmetropole.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=trp_coll%3Atrambus_lignes&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.li_nom,id",
     .description = "WFS 2.0 feature type 'trp_coll:trambus_lignes' ('Projet trambus "
       "de Rennes Métropole : tracé des lignes') served by Rennes "
       "Métropole (public.sig.rennesmetropole.fr). GetFeature as GeoJSON "
-      "in EPSG:4326, 50 features a page by startIndex. The server "
-      "declared 12 features on 2026-12-01, 11 properties (id, version, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 12 features on 2026-12-02, 11 properties (id, version, "
       "trace_type, li_code, li_nom, iti_code, iti_sens, longueur, ...), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4681,13 +4648,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,properties.nom_commune,id",
     .description = "WFS 2.0 feature type 'trp_doux:v_parc_velo' ('Parkings vélos sur "
       "Rennes Métropole') served by Rennes Métropole "
       "(public.sig.rennesmetropole.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by "
-      "id_parc_velo. The server declared 2,350 features on 2026-12-01, "
+      "id_parc_velo. The server declared 2,350 features on 2026-12-02, "
       "16 properties (id_parc_velo, nom, code_insee, nom_commune, "
       "nom_voie, id_voie, type, gestionnaire, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -4707,14 +4674,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.station_nom,properties.site_nom,id",
     .description = "WFS 2.0 feature type 'trp_coll:trambus_station_to_site' ('Projet "
       "trambus de Rennes Métropole : équipements desservis par "
       "station') served by Rennes Métropole "
       "(public.sig.rennesmetropole.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, ordered by id. "
-      "The server declared 237 features on 2026-12-01, 15 properties "
+      "The server declared 237 features on 2026-12-02, 15 properties "
       "(id, version, station_id, station_nom, station_x, station_y, "
       "site_id, site_nom, ...), geometry LineString. Enumerated from "
       "the server's own GetCapabilities." },
@@ -4733,13 +4700,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'trp_coll:metro_station_emprise' ('Métro du "
       "réseau STAR : emprises des stations') served by Rennes Métropole "
       "(public.sig.rennesmetropole.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 30 features on 2026-12-01, 4 properties (objectid, "
+      "declared 30 features on 2026-12-02, 4 properties (objectid, "
       "ligne, ordre, nom), geometry Polygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -4759,13 +4726,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'trp_coll:metro_station' ('Métro du réseau "
       "STAR : localisation des stations') served by Rennes Métropole "
       "(public.sig.rennesmetropole.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 30 features on 2026-12-01, 8 properties (objectid, "
+      "declared 30 features on 2026-12-02, 8 properties (objectid, "
       "ligne, ordre, nom, x_cc48, y_cc48, x_wgs84, y_wgs84), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -4785,13 +4752,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,properties.nom_commune,id",
     .description = "WFS 2.0 feature type 'app:sv_metier_parc_velo_securise' "
       "('Parkings vélos sur Rennes Métropole filtrés') served by Rennes "
       "Métropole (public.sig.rennesmetropole.fr). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 17 features on 2026-12-01, 16 properties (id_parc_velo, "
+      "declared 17 features on 2026-12-02, 16 properties (id_parc_velo, "
       "nom, code_insee, nom_commune, nom_voie, id_voie, type, "
       "gestionnaire, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -4803,20 +4770,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.sig.rennesmetropole.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=trp_coll%3Ametro_trace_emprise&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://public.sig.rennesmetropole.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=trp_coll%3Ametro_trace_emprise&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'trp_coll:metro_trace_emprise' ('Métro du "
       "réseau STAR : emprise des lignes') served by Rennes Métropole "
       "(public.sig.rennesmetropole.fr). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 73 features on 2026-12-01, 6 properties (objectid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 73 features on 2026-12-02, 6 properties (objectid, "
       "ligne, ordre, ouvrage, exploitation, longueur), geometry "
       "Polygon. Enumerated from the server's own GetCapabilities." },
 
@@ -4834,13 +4801,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.adresse_geographique,id",
     .description = "WFS 2.0 feature type 'vrt-bot:police_nationale' ('Services de "
       "police accueillant du public') served by Géo2France "
       "(Hauts-de-France) (www.geo2france.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 72 features on 2026-12-01, 13 properties (service, "
+      "declared 72 features on 2026-12-02, 13 properties (service, "
       "adresse_geographique, telephone, departement, "
       "code_commune_insee, voie, code_postal, commune, ...), geometry "
       "MultiPoint. Enumerated from the server's own GetCapabilities." },
@@ -4852,28 +4819,26 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vrt-bot%3Adataes&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vrt-bot%3Adataes&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 75,
+    .page_max = 33,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.new_name,properties.equip_type_name,id",
     .description = "WFS 2.0 feature type 'vrt-bot:dataes' ('Equipements sportifs "
       "(mise à jour quotidienne)') served by Géo2France "
       "(Hauts-de-France) (www.geo2france.fr). GetFeature as GeoJSON in "
-      "EPSG:4326, 200 features a page by startIndex, read over a cycle "
-      "of 75 pages a run. The server declared 26,415 features on "
-      "2026-12-01, 115 properties (equip_numero, equip_maj_date, "
-      "inst_numero, inst_nom, inst_siret, inst_adresse, inst_cp, "
-      "new_name, ...), geometry Point. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 26,415 features on 2026-12-02, 115 properties "
+      "(equip_numero, equip_maj_date, inst_numero, inst_nom, "
+      "inst_siret, inst_adresse, inst_cp, new_name, ...), geometry "
+      "Point. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_F0407DDA17", .name = "Géo2France (Hauts-de-France) — Etablissements scolaires du 1er "
       "et 2nd degré dans les département limitrophes de la région "
@@ -4884,25 +4849,25 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=spld%3Aetablissements_scolaires_1_2_degre_deptvoisins&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=spld%3Aetablissements_scolaires_1_2_degre_deptvoisins&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 57,
+    .page_max = 28,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.denomination_principale,properties.adresse_uai,id",
     .description = "WFS 2.0 feature type "
       "'spld:etablissements_scolaires_1_2_degre_deptvoisins' "
       "('Etablissements scolaires du 1er et 2nd degré dans les "
       "département limitrophes de la région Hauts-de-France') served by "
       "Géo2France (Hauts-de-France) (www.geo2france.fr). GetFeature as "
-      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 22,951 features on 2026-12-01, 35 properties "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 22,951 features on 2026-12-02, 35 properties "
       "(numero_uai, appellation_officielle, denomination_principale, "
       "patronyme_uai, secteur_public_prive_libe, adresse_uai, "
       "lieu_dit_uai, boite_postale_uai, ...), geometry Point. "
@@ -4924,13 +4889,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ets,properties.adresse,id",
     .description = "WFS 2.0 feature type 'ccop:InstallationsClassees_France_1' "
       "('Installations industrielles') served by Géo2France "
       "(Hauts-de-France) (www.geo2france.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 1,239 features on 2026-12-01, 26 properties (code_aiot, "
+      "declared 1,239 features on 2026-12-02, 26 properties (code_aiot, "
       "x, y, code_epsg, nom_ets, num_dep, adresse, cd_insee, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4942,20 +4907,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geo2france%3Acom_catnat_12_2023&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geo2france%3Acom_catnat_12_2023&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_maj,properties.nom_min,id",
     .description = "WFS 2.0 feature type 'geo2france:com_catnat_12_2023' ('Communes "
       "en état de catastrophe naturelle en novembre 2023') served by "
       "Géo2France (Hauts-de-France) (www.geo2france.fr). GetFeature as "
-      "GeoJSON in EPSG:4326, 50 features a page by startIndex. The "
-      "server declared 309 features on 2026-12-01, 12 properties (oid, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 309 features on 2026-12-02, 12 properties (oid, "
       "insee_com, nom_maj, nom_min, statut, pop_tot, pop_mun, surf_km2, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -4967,20 +4932,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=picardie_nature%3Aabc_enjeux_faune&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.geo2france.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=picardie_nature%3Aabc_enjeux_faune&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_lieu,id",
     .description = "WFS 2.0 feature type 'picardie_nature:abc_enjeux_faune' ('ABC - "
       "Enjeux faunistiques') served by Géo2France (Hauts-de-France) "
-      "(www.geo2france.fr). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(www.geo2france.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 129 features "
-      "on 2026-12-01, 10 properties (habitat, etat_conservation, "
+      "on 2026-12-02, 10 properties (habitat, etat_conservation, "
       "enjeux, nom_lieu, gestionnaire_en, menaces, details_sp_p, nb_sp, "
       "...), geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5002,14 +4967,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_ets,properties.adresse,id",
     .description = "WFS 2.0 feature type 'ccop:InstallationsClassees_France_2' "
       "('Installations industrielles sur le territoire de la communauté "
       "de communes de l'Oise Picarde (2022)') served by Géo2France "
       "(Hauts-de-France) (www.geo2france.fr). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 49 features on 2026-12-01, 26 properties (code_aiot, x, "
+      "declared 49 features on 2026-12-02, 26 properties (code_aiot, x, "
       "y, code_epsg, nom_ets, num_dep, adresse, cd_insee, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5030,13 +4995,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'ca-sla:SLA_Transports_ArretsBusTRAM' "
       "('SLA_Transports_ArretsBusTRAM') served by DataGrandEst "
       "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 395 features "
-      "on 2026-12-01, 4 properties (nom, commune, type, reseau), "
+      "on 2026-12-02, 4 properties (nom, commune, type, reseau), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5046,19 +5011,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=region-grand-est%3Aeie&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=region-grand-est%3Aeie&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_eie,id",
     .description = "WFS 2.0 feature type 'region-grand-est:eie' ('Espaces Info "
       "Energie') served by DataGrandEst (www.datagrandest.fr). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex. The server declared 30 features on 2026-12-01, 5 "
+      "GetFeature as GeoJSON in EPSG:4326, 200 features a page by "
+      "startIndex. The server declared 30 features on 2026-12-02, 5 "
       "properties (nom_eie, ex_reg, structure_porteuse, "
       "financement_epci, objectid), geometry Polygon. Enumerated from "
       "the server's own GetCapabilities." },
@@ -5070,23 +5035,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=draaf%3Ar44_rpg_2015&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=row_id",
+    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=draaf%3Ar44_rpg_2015&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=row_id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 69,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'draaf:r44_rpg_2015' ('Registre parcellaire "
       "graphique 2015 - Grand Est') served by DataGrandEst "
-      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by row_id, read over a "
-      "cycle of 69 pages a run. The server declared 861,564 features on "
-      "2026-12-01, 7 properties (row_id, code_cultu, surf_adm, "
+      "cycle of 200 pages a run. The server declared 861,564 features "
+      "on 2026-12-02, 7 properties (row_id, code_cultu, surf_adm, "
       "dep_ilot, code_insee, codescultu, communes_p), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -5103,18 +5068,18 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 142,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ref:REF_BANO_ODBL_ALS_L93' ('Référentiel "
       "BANO export Alsace') served by DataGrandEst "
       "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
-      "features a page by startIndex, read over a cycle of 142 pages a "
-      "run. The server declared 500,435 features on 2026-12-01, 8 "
+      "features a page by startIndex, read over a cycle of 200 pages a "
+      "run. The server declared 500,435 features on 2026-12-02, 8 "
       "properties (id, voie, code_post, ville, source, lat, lon, "
       "numero), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5126,21 +5091,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd67%3ACD67_ROUTE__RESTRICTIONS_PL_CC48_2021&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd67%3ACD67_ROUTE__RESTRICTIONS_PL_CC48_2021&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'cd67:CD67_ROUTE__RESTRICTIONS_PL_CC48_2021' ('ROUTE Restriction "
       "poids lourds 2021 Terriroire Bas-Rhin') served by DataGrandEst "
-      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 187 features "
-      "on 2026-12-01, 3 properties (AXE, RESTRICTIO, NATURE_RES), "
+      "on 2026-12-02, 3 properties (AXE, RESTRICTIO, NATURE_RES), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5151,20 +5116,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd67%3ACD67_ROUTE_PL_BR_CC48&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd67%3ACD67_ROUTE_PL_BR_CC48&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'cd67:CD67_ROUTE_PL_BR_CC48' ('CD67 ROUTE "
       "Restriction PL et TMD - 01/01/2017') served by DataGrandEst "
-      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 172 features "
-      "on 2026-12-01, 3 properties (AXE, RESTRICTIO, NATURE_RES), "
+      "on 2026-12-02, 3 properties (AXE, RESTRICTIO, NATURE_RES), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5176,22 +5141,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd67%3ACD67_ROUTE__RESTRICTIONS_TMD_CC48_2021&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://www.datagrandest.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cd67%3ACD67_ROUTE__RESTRICTIONS_TMD_CC48_2021&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'cd67:CD67_ROUTE__RESTRICTIONS_TMD_CC48_2021' ('ROUTE "
       "Restriction transport de matières dangereuses (TMD)2021 "
       "Territoire Bas-Rhin') served by DataGrandEst "
-      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 200 "
+      "(www.datagrandest.fr). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 27 features "
-      "on 2026-12-01, 2 properties (AXE, RESTRICTIO), geometry "
+      "on 2026-12-02, 2 properties (AXE, RESTRICTIO), geometry "
       "MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5213,7 +5178,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.adresse,id",
     .description = "WFS 2.0 feature type "
       "'metropole-de-lyon:nrj_energie.nrjcad_adresses_2020' "
@@ -5221,7 +5186,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "de la Métropole de Lyon') served by Métropole de Lyon "
       "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 29,195 "
-      "features on 2026-12-01, 37 properties (adresse, insee, commune, "
+      "features on 2026-12-02, 37 properties (adresse, insee, commune, "
       "parcelle, iris, conso_elec, conso_gaz, conso_rcu, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -5233,23 +5198,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.grandlyon.com/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Anrj_energie.nrjcad_parcelles_2020&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=gid",
+    .url = "https://data.grandlyon.com/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Anrj_energie.nrjcad_parcelles_2020&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=gid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 47,
+    .page_max = 23,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.adresses,id",
     .description = "WFS 2.0 feature type "
       "'metropole-de-lyon:nrj_energie.nrjcad_parcelles_2020' "
       "('Consommations énergétiques 2020 à la parcelle sur le "
       "territoire de la Métropole de Lyon') served by Métropole de Lyon "
-      "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by gid. The server "
-      "declared 18,818 features on 2026-12-01, 43 properties (adresses, "
+      "declared 18,818 features on 2026-12-02, 43 properties (adresses, "
       "insee, commune, parcelle, nb_adr_theorique_parcelle, iris, "
       "conso_elec, conso_gaz, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -5262,21 +5227,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.grandlyon.com/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Anrj_energie.irve&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.grandlyon.com/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Anrj_energie.irve&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_amenageur,properties.nom_operateur,id",
     .description = "WFS 2.0 feature type 'metropole-de-lyon:nrj_energie.irve' "
       "('Stations et points de recharges pour véhicules électriques sur "
       "le territoire de la Métropole') served by Métropole de Lyon "
-      "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 2,347 "
-      "features on 2026-12-01, 40 properties (nom_amenageur, "
+      "features on 2026-12-02, 40 properties (nom_amenageur, "
       "siren_amenageur, contact_amenageur, nom_operateur, "
       "contact_operateur, telephone_operateur, nom_enseigne, "
       "id_station_itinerance, ...), geometry Point. Enumerated from the "
@@ -5299,14 +5264,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.adresse,id",
     .description = "WFS 2.0 feature type "
       "'metropole-de-lyon:nrj_energie.rcu_sousstation' ('Sous-stations "
       "des réseaux de chaleur et de froid de la Métropole de Lyon') "
       "served by Métropole de Lyon (data.grandlyon.com). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 2,042 features on 2026-12-01, 8 properties "
+      "server declared 2,042 features on 2026-12-02, 8 properties "
       "(numsousstation, reseau, adresse, commune, insee, nomreseau, "
       "datemaj, gid), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5318,21 +5283,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"fr\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.grandlyon.com/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Aadr_voie_lieu.adrequisport&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=gid",
+    .url = "https://data.grandlyon.com/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Aadr_voie_lieu.adrequisport&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=gid",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type "
       "'metropole-de-lyon:adr_voie_lieu.adrequisport' ('Equipements "
       "sportifs de la Métropole de Lyon') served by Métropole de Lyon "
-      "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(data.grandlyon.com). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex, ordered by gid. The server "
-      "declared 1,408 features on 2026-12-01, 5 properties (nom, "
+      "declared 1,408 features on 2026-12-02, 5 properties (nom, "
       "idexterne, datecreation, datemaj, gid), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -5351,14 +5316,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type "
       "'metropole-de-lyon:adr_voie_lieu.adrequipsportpct' ('Equipements "
       "sportifs de la Métropole de Lyon (Point d'intérêt)') served by "
       "Métropole de Lyon (data.grandlyon.com). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 1,401 features on 2026-12-01, 8 properties (nom, theme, "
+      "declared 1,401 features on 2026-12-02, 8 properties (nom, theme, "
       "soustheme, identifiant, idexterne, siret, datecreation, gid), "
       "geometry MultiPoint. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5378,14 +5343,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type "
       "'metropole-de-lyon:adr_voie_lieu.adrportionbusee' ('Portions "
       "busées des cours d'eau de la Métropole de Lyon') served by "
       "Métropole de Lyon (data.grandlyon.com). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 562 features on 2026-12-01, 8 properties (nom, theme, "
+      "declared 562 features on 2026-12-02, 8 properties (nom, theme, "
       "soustheme, identifiant, idexterne, siret, datecreation, gid), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5397,20 +5362,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"it\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3ANidi_tartarughe_marine&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3ANidi_tartarughe_marine&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'geonode:Nidi_tartarughe_marine' ('Nidi "
       "tartaruga marina') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 77 features on 2026-12-01, 65 properties (fid, id, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 77 features on 2026-12-02, 65 properties (fid, id, "
       "cod_nido, num_nido, provincia, comune, localita, data_dep, ...), "
       "geometry MultiPoint. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5429,20 +5394,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 155,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome_file,id",
     .description = "WFS 2.0 feature type 'geonode:cosmoskymed_desc' ('CosmoSkyMed - "
       "Descending - Monitoraggio delle deformazioni al suolo tramite "
       "Interferometria Satellitare') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
-      "of 155 pages a run. The server declared 440,743 features on "
-      "2026-12-01, 4 properties (id, vel, coher, nome_file), geometry "
+      "of 200 pages a run. The server declared 440,743 features on "
+      "2026-12-02, 4 properties (id, vel, coher, nome_file), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_A9DE2619EC", .name = "Regione Lazio — CosmoSkyMed - Ascending - Monitoraggio delle "
@@ -5459,20 +5424,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 156,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome_file,id",
     .description = "WFS 2.0 feature type 'geonode:cosmoskymed_asc' ('CosmoSkyMed - "
       "Ascending - Monitoraggio delle deformazioni al suolo tramite "
       "Interferometria Satellitare') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
-      "of 156 pages a run. The server declared 439,047 features on "
-      "2026-12-01, 4 properties (id, vel, coher, nome_file), geometry "
+      "of 200 pages a run. The server declared 439,047 features on "
+      "2026-12-02, 4 properties (id, vel, coher, nome_file), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_E51A6ADB5F", .name = "Regione Lazio — Vini DOC Regione Lazio "
@@ -5482,22 +5447,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"it\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AVini_DOC_Regione_Lazio&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AVini_DOC_Regione_Lazio&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 100,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.denominazi,id",
     .description = "WFS 2.0 feature type 'geonode:Vini_DOC_Regione_Lazio' ('Vini DOC "
       "Regione Lazio') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "27 features on 2026-12-01, 23 properties (fid, gid, tipo_den, "
-      "cat_prod, denominazi, cod_it, cod_ue, rif_pro_ri, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "EPSG:4326, 100 features a page by startIndex. The server "
+      "declared 27 features on 2026-12-02, 23 properties (fid, gid, "
+      "tipo_den, cat_prod, denominazi, cod_it, cod_ue, rif_pro_ri, "
+      "...), geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_5DCF9BDF95", .name = "Regione Lazio — DBGT v. 2014 - Classe \"Localizzazione di "
       "manufatto industriale di trasporto\" "
@@ -5516,14 +5482,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'geonode:web_020214_mn_int_p' ('DBGT v. "
       "2014 - Classe \"Localizzazione di manufatto industriale di "
       "trasporto\"') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 10,569 features on 2026-12-01, 2 properties (fk, "
+      "declared 10,569 features on 2026-12-02, 2 properties (fk, "
       "mn_int_ty), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5542,7 +5508,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.denominazi,id",
     .description = "WFS 2.0 feature type "
       "'geonode:aree_controlli_23_24_25_26_79697546ab24a9139fed0880203bf2f9' "
@@ -5550,7 +5516,7 @@ static const hp_source HP3B72_WFSEUROPE[] = {
       "campionate') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 523 features on 2026-12-01, 32 properties (fid, name, "
+      "declared 523 features on 2026-12-02, 32 properties (fid, name, "
       "buff_dist, orig_fid, comune_bel, avdicm, classid, comune_ist, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5562,20 +5528,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"it\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AComuni_CampoEstensione&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3AComuni_CampoEstensione&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nome,id",
     .description = "WFS 2.0 feature type 'geonode:Comuni_CampoEstensione' "
       "('Comuni_CampoEstensione') served by Regione Lazio "
       "(geoportale.regione.lazio.it). GetFeature as GeoJSON in "
-      "EPSG:4326, 100 features a page by startIndex. The server "
-      "declared 378 features on 2026-12-01, 216 properties (fid, gid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 378 features on 2026-12-02, 216 properties (fid, gid, "
       "ogc_fid, cod_reg, cod_pro, cod_istat, nome, cod_com, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5596,13 +5562,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'dwd:RBSN_VPGB' ('potentielle Verdunstung "
       "an RBSN Stationen') served by DWD (German weather service) "
       "(maps.dwd.de). GetFeature as GeoJSON in EPSG:4326, 1000 features "
       "a page by startIndex. The server declared 132 features on "
-      "2026-12-01, 4 properties (ID, NAME, EVAPOTRANSPIRATION, M_DATE), "
+      "2026-12-02, 4 properties (ID, NAME, EVAPOTRANSPIRATION, M_DATE), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5617,13 +5583,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'dwd:EUCOS_RS_stations' ('EUCOS Radiosonde "
       "stations') served by DWD (German weather service) (maps.dwd.de). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 1000 "
       "features, which holds the whole type. The server declared 113 "
-      "features on 2026-12-01, 8 properties (FI_WMO_IDENT, COUNTRY, "
+      "features on 2026-12-02, 8 properties (FI_WMO_IDENT, COUNTRY, "
       "NAME, OBSERVE, DAILY, LAND_PERCENTAGE_500KM, "
       "LAND_PERCENTAGE_1000KM, TYPE), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -5642,14 +5608,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,properties.NAME_EN,id",
     .description = "WFS 2.0 feature type 'dwd:MONTH_YEAR_GROUP' ('Monitoringprodukt "
       "des GCOS Surface Monitoring Centres (GSNMC) - Monat-Jahr-Gruppe "
       "der CLIMAT-Meldungen') served by DWD (German weather service) "
       "(maps.dwd.de). GetFeature as GeoJSON in EPSG:4326, one request "
       "of up to 1000 features, which holds the whole type. The server "
-      "declared 41 features on 2026-12-01, 8 properties (ERROR, "
+      "declared 41 features on 2026-12-02, 8 properties (ERROR, "
       "NETWORK, ID, LAT, LON, NAME, HEIGHT, NAME_EN), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -5667,13 +5633,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.FILENAME,id",
     .description = "WFS 2.0 feature type 'dwd:Prob_sunny_days' ('Probability of "
       "sunny days/periods') served by DWD (German weather service) "
       "(maps.dwd.de). GetFeature as GeoJSON in EPSG:4326, 1000 features "
       "a page by startIndex, ordered by ID. The server declared 833 "
-      "features on 2026-12-01, 5 properties (ID, COUNTRY, STATION, "
+      "features on 2026-12-02, 5 properties (ID, COUNTRY, STATION, "
       "FILENAME, PIN), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -5688,13 +5654,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.PRODUCER_NAME,id",
     .description = "WFS 2.0 feature type 'dwd:NCEW_EU' ('NowCastELEC-WarnWetterApp "
       "(NCEW)') served by DWD (German weather service) (maps.dwd.de). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 200 "
       "features, which holds the whole type. The server declared 72 "
-      "features on 2026-12-01, 7 properties (POLYGON_ID, OBJECT_ID, "
+      "features on 2026-12-02, 7 properties (POLYGON_ID, OBJECT_ID, "
       "PRODUCER_ID, OBJECT_TYPE_ID, PRODUCER_NAME, ANALYSE_DATE, "
       "VALID_DATE), geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5711,12 +5677,12 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'dwd:BRD_Orte' ('BRD Orte') served by DWD "
       "(German weather service) (maps.dwd.de). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 22 features on 2026-12-01, 4 "
+      "whole type. The server declared 22 features on 2026-12-02, 4 "
       "properties (ID, NAME, GEOGR_BREI, GEOGR_LAEN), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -5731,13 +5697,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'dwd:EEVIEW_EERPOINT' ('RCC CA Region VI "
       "Extreme Events, Point') served by DWD (German weather service) "
       "(maps.dwd.de). GetFeature as GeoJSON in EPSG:4326, one request "
       "of up to 1000 features, which holds the whole type. The server "
-      "declared 275 features on 2026-12-01, 26 properties (EE_DUR, "
+      "declared 275 features on 2026-12-02, 26 properties (EE_DUR, "
       "EE_FKEY, EE_CAT, EE_GLIDE, EE_BEG, EE_AFREG, EE_UPDBY, "
       "EE_COUNTRY, ...), geometry MultiPoint. Enumerated from the "
       "server's own GetCapabilities." },
@@ -5759,14 +5725,14 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.denominazione,id",
     .description = "WFS 2.0 feature type "
       "'catastoreti:pubacq_acq_fontanello_aq_attivi' ('Publiacqua: Rete "
       "idrica - fontanelli alta qualità attivi per O.D.') served by "
       "Comune di Firenze (datigis.comune.fi.it). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 25 features on 2026-12-01, 4 properties (id, "
+      "declared 25 features on 2026-12-02, 4 properties (id, "
       "denominazione, localita, gestore), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -5786,13 +5752,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'catastoreti:smartobject_iot' "
       "('Geolocalizzazione degli smart object IoT') served by Comune di "
       "Firenze (datigis.comune.fi.it). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 27 features on 2026-12-01, 8 properties (id, tipoloiga, "
+      "declared 27 features on 2026-12-02, 8 properties (id, tipoloiga, "
       "descrizione, connettivita, data, localizzazione, "
       "data_riferimento, pubblicazione), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
@@ -5804,22 +5770,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Anrw_waste_permits&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Anrw_waste_permits&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.site_name,properties.d_r_description_cy,id",
     .description = "WFS 2.0 feature type 'geonode:nrw_waste_permits' "
       "('nrw_waste_permits') served by DataMapWales (Welsh Government) "
-      "(datamap.gov.wales). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(datamap.gov.wales). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 2,284 "
-      "features on 2026-12-01, 27 properties (objectid, permit_number, "
+      "features on 2026-12-02, 27 properties (objectid, permit_number, "
       "online_public_reg_link, permit_regime, issue_date, "
       "effective_date, permit_status, operational_status, ...), "
       "geometry Point. Enumerated from the server's own "
@@ -5832,22 +5798,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Anrw_install_permits&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Anrw_install_permits&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.site_name,properties.site_address_1,id",
     .description = "WFS 2.0 feature type 'geonode:nrw_install_permits' "
       "('nrw_install_permits') served by DataMapWales (Welsh "
       "Government) (datamap.gov.wales). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 1,018 features on 2026-12-01, 29 properties (objectid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 1,018 features on 2026-12-02, 29 properties (objectid, "
       "permit_number, online_public_reg_link, permit_regime, "
       "issue_date, effective_date, permit_status, permit_type, ...), "
       "geometry Point. Enumerated from the server's own "
@@ -5869,13 +5835,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.site_name,id",
     .description = "WFS 2.0 feature type 'geonode:nrw_hydropower_permits' "
       "('nrw_hydropower_permits') served by DataMapWales (Welsh "
       "Government) (datamap.gov.wales). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 643 features on 2026-12-01, 20 properties (objectid, "
+      "declared 643 features on 2026-12-02, 20 properties (objectid, "
       "permit_number, permit_regime, permit_status, operator, "
       "site_name, issue_date, effective_date, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -5888,21 +5854,21 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"safety\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire-nrw%3ANRW_AREA_BENEFITING_FROM_FLOOD_DEFENCE&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire-nrw%3ANRW_AREA_BENEFITING_FROM_FLOOD_DEFENCE&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type "
       "'inspire-nrw:NRW_AREA_BENEFITING_FROM_FLOOD_DEFENCE' ('NRW - "
       "Area Benefiting from Flood Defence') served by DataMapWales "
       "(Welsh Government) (datamap.gov.wales). GetFeature as GeoJSON in "
-      "EPSG:4326, 100 features a page by startIndex. The server "
-      "declared 414 features on 2026-12-01, 5 properties (name, "
+      "EPSG:4326, 500 features a page by startIndex. The server "
+      "declared 414 features on 2026-12-02, 5 properties (name, "
       "defends_against, sop_to_use, defends_against_cy, pub_date), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -5914,21 +5880,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=appdata-wg-marine%3Aaggregates_ra&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=appdata-wg-marine%3Aaggregates_ra&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'appdata-wg-marine:aggregates_ra' "
       "('Aggregates Resource Area') served by DataMapWales (Welsh "
       "Government) (datamap.gov.wales). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex. The server declared "
-      "160 features on 2026-12-01, 2 properties (name, enw), geometry "
-      "Polygon. Enumerated from the server's own GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 160 features on 2026-12-02, 2 properties (name, enw), "
+      "geometry Polygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_52D4F5DB1D", .name = "DataMapWales (Welsh Government) — NRW_MINING_WASTE_CLOSED_SITES "
       "[inspire-nrw:NRW_MINING_WASTE_CLOSED_SITES]",
@@ -5943,13 +5910,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'inspire-nrw:NRW_MINING_WASTE_CLOSED_SITES' "
       "('NRW_MINING_WASTE_CLOSED_SITES') served by DataMapWales (Welsh "
       "Government) (datamap.gov.wales). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 46 features on 2026-12-01, 9 "
+      "whole type. The server declared 46 features on 2026-12-02, 9 "
       "properties (OBJECTID, URN, NAME, MINE_TYPE, REASON, LOCAL_AUTH, "
       "EASTING, NORTHING, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -5961,22 +5928,22 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"gb\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aports_and_harbours&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aports_and_harbours&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_en,id",
     .description = "WFS 2.0 feature type 'geonode:ports_and_harbours' ('Ports And "
       "Harbours') served by DataMapWales (Welsh Government) "
-      "(datamap.gov.wales). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(datamap.gov.wales). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 33 features "
-      "on 2026-12-01, 12 properties (name_en, enw_cy, ownership_en, "
+      "on 2026-12-02, 12 properties (name_en, enw_cy, ownership_en, "
       "perchenogaeth_cy, owner_en, perchennog_cy, sector_policy, "
       "sector_policy_verbose_en, ...), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
@@ -5997,13 +5964,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DIRECCION,id",
     .description = "WFS 2.0 feature type 'IDENA:POLUCI_Sym_RDPilas' ('Pilas y "
       "acumuladores') served by IDENA (Navarre spatial data "
       "infrastructure) (idena.navarra.es). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 350 features on 2026-12-01, 13 properties (FEATURE, "
+      "declared 350 features on 2026-12-02, 13 properties (FEATURE, "
       "IDTIPO, TIPO, LATITUD, LONGITUD, MANCOMUNID, POBLACION, "
       "DIRECCION, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -6024,13 +5991,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DIRECCION,id",
     .description = "WFS 2.0 feature type 'IDENA:POLUCI_Sym_RDRopa' ('Ropa y "
       "calzado') served by IDENA (Navarre spatial data infrastructure) "
       "(idena.navarra.es). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 323 features "
-      "on 2026-12-01, 13 properties (FEATURE, IDTIPO, TIPO, LATITUD, "
+      "on 2026-12-02, 13 properties (FEATURE, IDTIPO, TIPO, LATITUD, "
       "LONGITUD, MANCOMUNID, POBLACION, DIRECCION, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -6050,13 +6017,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DIRECCION,id",
     .description = "WFS 2.0 feature type 'IDENA:POLUCI_Sym_RDAceite' ('Aceite cocina "
       "usado') served by IDENA (Navarre spatial data infrastructure) "
       "(idena.navarra.es). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 307 features "
-      "on 2026-12-01, 13 properties (FEATURE, IDTIPO, TIPO, LATITUD, "
+      "on 2026-12-02, 13 properties (FEATURE, IDTIPO, TIPO, LATITUD, "
       "LONGITUD, MANCOMUNID, POBLACION, DIRECCION, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -6076,13 +6043,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DIRECCION,id",
     .description = "WFS 2.0 feature type 'IDENA:POLUCI_Sym_RDCompost' ('Compostaje "
       "comunitario - Poda') served by IDENA (Navarre spatial data "
       "infrastructure) (idena.navarra.es). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 246 features on 2026-12-01, 13 properties (FEATURE, "
+      "declared 246 features on 2026-12-02, 13 properties (FEATURE, "
       "IDTIPO, TIPO, LATITUD, LONGITUD, MANCOMUNID, POBLACION, "
       "DIRECCION, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -6103,13 +6070,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DIRECCION,id",
     .description = "WFS 2.0 feature type 'IDENA:POLUCI_Sym_RDPtoLim' ('Puntos "
       "limpios (fijos y móviles)') served by IDENA (Navarre spatial "
       "data infrastructure) (idena.navarra.es). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 158 features on 2026-12-01, 13 properties (FEATURE, "
+      "declared 158 features on 2026-12-02, 13 properties (FEATURE, "
       "IDTIPO, TIPO, LATITUD, LONGITUD, MANCOMUNID, POBLACION, "
       "DIRECCION, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -6121,20 +6088,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"es\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://idena.navarra.es/ogc/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=IDENA%3ABIODIV_Pol_ReservasNat&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://idena.navarra.es/ogc/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=IDENA%3ABIODIV_Pol_ReservasNat&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NOMBRE_eus,id",
     .description = "WFS 2.0 feature type 'IDENA:BIODIV_Pol_ReservasNat' ('Espacios "
       "Naturales Protegidos. Reservas Naturales') served by IDENA "
       "(Navarre spatial data infrastructure) (idena.navarra.es). "
-      "GetFeature as GeoJSON in EPSG:4326, 200 features a page by "
-      "startIndex. The server declared 38 features on 2026-12-01, 23 "
+      "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
+      "startIndex. The server declared 38 features on 2026-12-02, 23 "
       "properties (FEATURE, IDESPP, ESPP, NOMBRE_eus, TIPO, IDEPNA, "
       "IDEPES, IDEPUE, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -6155,13 +6122,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.DIRECCION,id",
     .description = "WFS 2.0 feature type 'IDENA:REDSAN_Sym_ElementoSingular_Moncayo' "
       "('Elementos singulares (MAM)') served by IDENA (Navarre spatial "
       "data infrastructure) (idena.navarra.es). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 21 features on 2026-12-01, 7 properties (FEATURE, TIPO, "
+      "declared 21 features on 2026-12-02, 7 properties (FEATURE, TIPO, "
       "DIRECCION, FECHAINSTA, COTA, MUNICIPIO, BEGINLIFE), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -6176,19 +6143,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 47,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:br_vandloeb_2024' ('2163 Status på "
       "bræmmer - vandløb') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex, read over a "
-      "cycle of 47 pages a run. The server declared 1,167,482 features "
-      "on 2026-12-01, 23 properties (Temakode, Temanavn, Objekt_id, "
+      "cycle of 200 pages a run. The server declared 1,167,482 features "
+      "on 2026-12-02, 23 properties (Temakode, Temanavn, Objekt_id, "
       "Version_id, Systid_fra, Systid_til, Oprettet, Oprindkode, ...), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -6200,23 +6167,23 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dai%3Abes_naturtyper&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dai%3Abes_naturtyper&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 64,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:bes_naturtyper' ('2013 Beskyttede "
       "naturtyper') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
-      "in EPSG:4326, 500 features a page by startIndex, read over a "
-      "cycle of 64 pages a run. The server declared 320,307 features on "
-      "2026-12-01, 29 properties (Temakode, Temanavn, Objekt_id, "
+      "in EPSG:4326, 1000 features a page by startIndex, read over a "
+      "cycle of 200 pages a run. The server declared 320,307 features "
+      "on 2026-12-02, 29 properties (Temakode, Temanavn, Objekt_id, "
       "Version_id, Systid_fra, Systid_til, Oprettet, Oprindkode, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -6228,26 +6195,24 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dai%3Abr_soer_2024&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dai%3Abr_soer_2024&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 66,
+    .page_max = 200,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:br_soer_2024' ('2162 Status på bræmmer "
       "- søer') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
-      "in EPSG:4326, 500 features a page by startIndex, read over a "
-      "cycle of 66 pages a run. The server declared 187,112 features on "
-      "2026-12-01, 23 properties (Temakode, Temanavn, Objekt_id, "
-      "Version_id, Systid_fra, Systid_til, Oprettet, Oprindkode, ...), "
-      "geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 187,112 features on 2026-12-02, 23 properties "
+      "(Temakode, Temanavn, Objekt_id, Version_id, Systid_fra, "
+      "Systid_til, Oprettet, Oprindkode, ...), geometry MultiPolygon. "
+      "Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_38A9124577", .name = "Danmarks Miljøportal — 2002 Beskyttede sten- og jorddiger "
       "[dai:bes_sten_jorddiger_2022]",
@@ -6260,21 +6225,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 46,
+    .page_max = 150,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:bes_sten_jorddiger_2022' ('2002 "
       "Beskyttede sten- og jorddiger') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
-      "in EPSG:4326, 1000 features a page by startIndex, read over a "
-      "cycle of 46 pages a run. The server declared 119,948 features on "
-      "2026-12-01, 25 properties (Temakode, Temanavn, Objekt_id, "
-      "Version_id, Systid_fra, Systid_til, Oprettet, Oprindkode, ...), "
-      "geometry MultiLineString. Enumerated from the server's own "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 119,948 features on 2026-12-02, 25 properties "
+      "(Temakode, Temanavn, Objekt_id, Version_id, Systid_fra, "
+      "Systid_til, Oprettet, Oprindkode, ...), geometry "
+      "MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
 
   { .id = "JO72_WFS_98633B2BFE", .name = "Danmarks Miljøportal — 2014 Beskyttede vandløb "
@@ -6288,22 +6252,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 51,
+    .page_max = 103,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:bes_vandloeb' ('2014 Beskyttede "
       "vandløb') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
-      "in EPSG:4326, 1000 features a page by startIndex, read over a "
-      "cycle of 51 pages a run. The server declared 82,148 features on "
-      "2026-12-01, 21 properties (Temakode, Temanavn, Objekt_id, "
-      "Version_id, Systid_fra, Systid_til, Oprettet, Oprindkode, ...), "
-      "geometry MultiLineString. Enumerated from the server's own "
-      "GetCapabilities." },
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 82,148 features on 2026-12-02, 21 properties (Temakode, "
+      "Temanavn, Objekt_id, Version_id, Systid_fra, Systid_til, "
+      "Oprettet, Oprindkode, ...), geometry MultiLineString. Enumerated "
+      "from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_665A497D8D", .name = "Danmarks Miljøportal — 2005 Skovbyggelinjer "
       "[dai:skovbyggelinjer]",
@@ -6312,21 +6274,20 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"dk\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dai%3Askovbyggelinjer&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=dai%3Askovbyggelinjer&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 71,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:skovbyggelinjer' ('2005 "
       "Skovbyggelinjer') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
-      "in EPSG:4326, 200 features a page by startIndex. The server "
-      "declared 11,353 features on 2026-12-01, 28 properties (Temakode, "
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 11,353 features on 2026-12-02, 28 properties (Temakode, "
       "Temanavn, Objekt_id, Version_id, Systid_fra, Systid_til, "
       "Oprettet, Oprindkode, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -6345,13 +6306,13 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Temanavn,properties.CVR_navn,id",
     .description = "WFS 2.0 feature type 'dai:fk_areal' ('2170 Arealer ejet af "
       "folkekirken') served by Danmarks Miljøportal "
       "(arealeditering-dist-geo.miljoeportal.dk). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 8,011 features on 2026-12-01, 26 properties (Temakode, "
+      "declared 8,011 features on 2026-12-02, 26 properties (Temakode, "
       "Temanavn, Objekt_id, Version_id, Systid_fra, Systid_til, "
       "Oprettet, Oprindkode, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -6367,19 +6328,19 @@ static const hp_source HP3B72_WFSEUROPE[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 41,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'etalab_pci:etalab_cadastre_na_parcelles_s' "
       "('Cadastre Etalab - Parcelles') served by PIGMA "
       "(Nouvelle-Aquitaine) (www.pigma.org). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
-      "of 41 pages a run. The server declared 14,312,863 features on "
-      "2026-12-01, 7 properties (commune, prefixe, section, numero, "
+      "of 200 pages a run. The server declared 14,312,863 features on "
+      "2026-12-02, 7 properties (commune, prefixe, section, numero, "
       "contenance, created, updated), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
 };

@@ -39,13 +39,13 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'open-data-platform:vmlite_tr_rail_station' "
       "('vmlite_tr_rail_station') served by Victoria (Australia) open "
       "data geoserver (opendata.maps.vic.gov.au). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 213 features on 2026-12-01, 6 properties (ufi, "
+      "declared 213 features on 2026-12-02, 6 properties (ufi, "
       "feature_type_code, name, state, scale_use_code, ufi_created), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -57,22 +57,22 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abushfire_prone_area&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abushfire_prone_area&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 100,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.lga_name,id",
     .description = "WFS 2.0 feature type 'open-data-platform:bushfire_prone_area' "
       "('bushfire_prone_area') served by Victoria (Australia) open data "
       "geoserver (opendata.maps.vic.gov.au). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "76 features on 2026-12-01, 5 properties (lga_code, lga_name, "
-      "plan_number, gazettal_date, bpa_area_ha), geometry MultiPolygon. "
-      "Enumerated from the server's own GetCapabilities." },
+      "EPSG:4326, 100 features a page by startIndex. The server "
+      "declared 76 features on 2026-12-02, 5 properties (lga_code, "
+      "lga_name, plan_number, gazettal_date, bpa_area_ha), geometry "
+      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_79A888A9F9", .name = "Victoria (Australia) open data geoserver — cl_tenure_parcel "
       "[open-data-platform:cl_tenure_parcel]",
@@ -89,13 +89,13 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'open-data-platform:cl_tenure_parcel' "
       "('cl_tenure_parcel') served by Victoria (Australia) open data "
       "geoserver (opendata.maps.vic.gov.au). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 75,826 features on 2026-12-01, 4 properties (ufi, "
+      "declared 75,826 features on 2026-12-02, 4 properties (ufi, "
       "cl_tenure_pfi, parcel_pfi, ufi_created), geometry none. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -106,27 +106,28 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aaddress&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aaddress&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 62,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.road_name,properties.locality_name,id",
     .description = "WFS 2.0 feature type 'open-data-platform:address' ('address') "
       "served by Victoria (Australia) open data geoserver "
       "(opendata.maps.vic.gov.au). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex, read over a cycle of 62 pages "
-      "a run. The server declared 4,235,885 features on 2026-12-01, 61 "
-      "properties (ufi, pfi, property_pfi, ezi_address, source, "
-      "source_verified, is_primary, property_status, ...), geometry "
-      "Point. Enumerated from the server's own GetCapabilities." },
+      "1000 features a page by startIndex, read over a cycle of 200 "
+      "pages a run. The server declared 4,235,885 features on "
+      "2026-12-02, 61 properties (ufi, pfi, property_pfi, ezi_address, "
+      "source, source_verified, is_primary, property_status, ...), "
+      "geometry Point. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_A3E29F6BD8", .name = "Victoria (Australia) open data geoserver — fire_history "
       "[open-data-platform:fire_history]",
@@ -135,23 +136,23 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 64,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'open-data-platform:fire_history' "
       "('fire_history') served by Victoria (Australia) open data "
       "geoserver (opendata.maps.vic.gov.au). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex, read over a cycle "
-      "of 64 pages a run. The server declared 716,655 features on "
-      "2026-12-01, 24 properties (firetype, season, fire_no, name, "
+      "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
+      "of 200 pages a run. The server declared 716,655 features on "
+      "2026-12-02, 24 properties (firetype, season, fire_no, name, "
       "start_date, start_date_int, treatment_type, fire_severity, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -164,24 +165,24 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aformer_mining_features_crown&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aformer_mining_features_crown&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 72,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.fdsetname,properties.sitename,id",
     .description = "WFS 2.0 feature type "
       "'open-data-platform:former_mining_features_crown' "
       "('former_mining_features_crown') served by Victoria (Australia) "
       "open data geoserver (opendata.maps.vic.gov.au). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex, read "
-      "over a cycle of 72 pages a run. The server declared 258,524 "
-      "features on 2026-12-01, 31 properties (fdsetname, fdsetkeyv, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, read "
+      "over a cycle of 200 pages a run. The server declared 258,524 "
+      "features on 2026-12-02, 31 properties (fdsetname, fdsetkeyv, "
       "featgrp, feattype, slocstat, sitename, coordsys, mgazone, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -193,26 +194,24 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history_scar&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opendata.maps.vic.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history_scar&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 12,
+    .page_max = 137,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'open-data-platform:fire_history_scar' "
       "('fire_history_scar') served by Victoria (Australia) open data "
       "geoserver (opendata.maps.vic.gov.au). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 12 pages a run. The server declared 109,219 features on "
-      "2026-12-01, 23 properties (firetype, season, fire_no, name, "
-      "start_date, start_date_int, uc_date, geometry_create_date, ...), "
-      "geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 109,219 features on 2026-12-02, 23 properties "
+      "(firetype, season, fire_no, name, start_date, start_date_int, "
+      "uc_date, geometry_create_date, ...), geometry MultiPolygon. "
+      "Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_1CEC2FD3D0", .name = "IMAS Seamap Australia — Determining the ecological health of six "
       "key estuaries in North-Western Tasmania "
@@ -228,14 +227,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imas:NH2_CMCrawford_Ecological_health_GV' "
       "('Determining the ecological health of six key estuaries in "
       "North-Western Tasmania') served by IMAS Seamap Australia "
       "(geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 96 features on 2026-12-01, 19 "
+      "whole type. The server declared 96 features on 2026-12-02, 19 "
       "properties (ESTUARY, ESTUARY_SITE, SAMPLE_DATE, LONGITUDE, "
       "LATITUDE, FLUSHING_CLASS, LOCATION, IS_ESTUARY_OPEN, ...), "
       "geometry Point. Enumerated from the server's own "
@@ -259,14 +258,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.SPECIES_NAME,properties.LOCATION_DESCRIPTION,id",
     .description = "WFS 2.0 feature type 'imas:MB_EXTRACT_SAMPLE_QUADRAT_DATA' "
       "('Condition of rocky reef communities around Tasmania: algal "
       "surveys (data)') served by IMAS Seamap Australia "
       "(geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 40,935 features on 2026-12-01, 26 properties (DEPTH_ID, "
+      "declared 40,935 features on 2026-12-02, 26 properties (DEPTH_ID, "
       "LOCATION_CODE, LOCATION_DESCRIPTION, STATE_CODE, SITE_CODE, "
       "SITE_DESCRIPTION, MB_MARINE_PARK_CODE, MARINE_PARK_DESCRIPTION, "
       "...), geometry Point. Enumerated from the server's own "
@@ -280,26 +279,23 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.imas.utas.edu.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=seamap%3ASeamapAus_BOUNDARIES_CAPAD_CURRENT&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.imas.utas.edu.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=seamap%3ASeamapAus_BOUNDARIES_CAPAD_CURRENT&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 58,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'seamap:SeamapAus_BOUNDARIES_CAPAD_CURRENT' "
       "('Collaborative Australian Protected Areas Database (CAPAD) - "
       "current (continually updated) boundaries') served by IMAS Seamap "
       "Australia (geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 58 pages a run. The server declared 5,350 features on "
-      "2026-12-01, 25 properties (ID, PA_ID, PA_PID, NAME, TYPE, "
-      "TYPE_ABBR, IUCN, NRS_PA, ...), geometry Polygon. Enumerated from "
-      "the server's own GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 5,350 features on 2026-12-02, 25 properties (ID, PA_ID, "
+      "PA_PID, NAME, TYPE, TYPE_ABBR, IUCN, NRS_PA, ...), geometry "
+      "Polygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_AA77F5B5D7", .name = "IMAS Seamap Australia — Collaborative Australian Protected Areas "
       "Database (CAPAD) - Marine 2024 "
@@ -309,26 +305,23 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"au\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoserver.imas.utas.edu.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=seamap%3ASeamapAus_BOUNDARIES_CAPAD&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoserver.imas.utas.edu.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=seamap%3ASeamapAus_BOUNDARIES_CAPAD&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 58,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'seamap:SeamapAus_BOUNDARIES_CAPAD' "
       "('Collaborative Australian Protected Areas Database (CAPAD) - "
       "Marine 2024') served by IMAS Seamap Australia "
       "(geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 58 pages a run. The server declared 5,337 features on "
-      "2026-12-01, 25 properties (ID, PA_ID, PA_PID, NAME, TYPE, "
-      "TYPE_ABBR, IUCN, NRS_PA, ...), geometry Polygon. Enumerated from "
-      "the server's own GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 5,337 features on 2026-12-02, 25 properties (ID, PA_ID, "
+      "PA_PID, NAME, TYPE, TYPE_ABBR, IUCN, NRS_PA, ...), geometry "
+      "Polygon. Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_778B1FA1D3", .name = "IMAS Seamap Australia — AUStralian Tidal Energy (AUSTEn) Project "
       "- CTD Casts and Moorings - Clarence and Banks Straits "
@@ -347,14 +340,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.Dataset_name,properties.NC_filename,id",
     .description = "WFS 2.0 feature type 'imas:AUSTEn_campaigns' ('AUStralian Tidal "
       "Energy (AUSTEn) Project - CTD Casts and Moorings - Clarence and "
       "Banks Straits') served by IMAS Seamap Australia "
       "(geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 233 features on 2026-12-01, 14 properties (FID, Site, "
+      "declared 233 features on 2026-12-02, 14 properties (FID, Site, "
       "Campaign, Dataset_type, Dataset_name, Lat, Lon, "
       "Depth_from_surface, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -372,20 +365,20 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 120,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'imas:FRDC_JRoss_MacHarbour_O2_Monitoring_DATA' ('Macquarie "
       "Harbour oxygen monitoring data') served by IMAS Seamap Australia "
       "(geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
-      "of 120 pages a run. The server declared 1,044,951 features on "
-      "2026-12-01, 10 properties (OID, DateTime_AEDT, DateTime_UTC, "
+      "of 200 pages a run. The server declared 1,044,951 features on "
+      "2026-12-02, 10 properties (OID, DateTime_AEDT, DateTime_UTC, "
       "Site, Logger_ID, DO, Temp, Depth, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -403,14 +396,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imas:NR1_CMCrawford_Monitoring_program_GV' "
       "('Developing a monitoring program for six key estuaries in NW "
       "Tas') served by IMAS Seamap Australia "
       "(geoserver.imas.utas.edu.au). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 310 features on 2026-12-01, 21 "
+      "whole type. The server declared 310 features on 2026-12-02, 21 "
       "properties (ESTUARY, ESTUARY_SITE, SAMPLE_DATE, LONGITUDE, "
       "LATITUDE, FLUSHING_CLASS, LOCATION, IS_ESTUARY_OPEN, ...), "
       "geometry Point. Enumerated from the server's own "
@@ -431,14 +424,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_of_sip,id",
     .description = "WFS 2.0 feature type "
       "'frontier-networks-pty-ltd-combined-areas:ckan_20d49c9d_fd68_486e_ae35_9e3c7a115b58' "
       "('Frontier Networks Pty Ltd - Combined areas') served by "
       "data.gov.au geoserver (data.gov.au). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 31 features on 2026-12-01, 8 properties (wkt, "
+      "declared 31 features on 2026-12-02, 8 properties (wkt, "
       "name_of_sip, service_area, service_area_identifier, contract, "
       "project_area, network_infrastructure, "
       "estimated_completion_date), geometry MultiPolygon. Enumerated "
@@ -459,14 +452,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_of_si,id",
     .description = "WFS 2.0 feature type "
       "'asn-telecom-pty-ltd-combined-service-areas:ckan_88fccf36_9ce9_494d_8587_9e49aba4db27' "
       "('ASN Telecom Pty Ltd Combined Service Areas') served by "
       "data.gov.au geoserver (data.gov.au). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 15 features on 2026-12-01, 7 properties (name_of_si, "
+      "declared 15 features on 2026-12-02, 7 properties (name_of_si, "
       "service_ar, service_ar_1, contract_, project_ar, network_in, "
       "estimated_), geometry MultiPolygon. Enumerated from the server's "
       "own GetCapabilities." },
@@ -485,14 +478,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imos:anmn_nrs_rt_bio_timeseries_map' "
       "('ANMN NRS Real Time T, S, O and bio-optical timeseries (map)') "
       "served by AODN (Australian Ocean Data Network) "
       "(geoserver-portal.aodn.org.au). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 25 features on 2026-12-01, 18 "
+      "whole type. The server declared 25 features on 2026-12-02, 18 "
       "properties (timeseries_id, file_url, size, site_code, "
       "platform_code, deployment_code, LATITUDE, LONGITUDE, ...), "
       "geometry Point. Enumerated from the server's own "
@@ -511,14 +504,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imos:dwm_sofs_surfaceflux_dm_map' ('DWM "
       "SOFS surface fluxes delayed-mode (map)') served by AODN "
       "(Australian Ocean Data Network) (geoserver-portal.aodn.org.au). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 1000 "
       "features, which holds the whole type. The server declared 13 "
-      "features on 2026-12-01, 8 properties (file_id, "
+      "features on 2026-12-02, 8 properties (file_id, "
       "deployment_number, delivery_mode, time_coverage_start, "
       "time_coverage_end, date_created, url, size), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -536,14 +529,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imos:anmn_nrs_rt_wave_timeseries_map' "
       "('ANMN NRS Real Time Wave timeseries (map)') served by AODN "
       "(Australian Ocean Data Network) (geoserver-portal.aodn.org.au). "
       "GetFeature as GeoJSON in EPSG:4326, one request of up to 1000 "
       "features, which holds the whole type. The server declared 12 "
-      "features on 2026-12-01, 13 properties (timeseries_id, file_url, "
+      "features on 2026-12-02, 13 properties (timeseries_id, file_url, "
       "size, site_code, platform_code, deployment_code, LATITUDE, "
       "LONGITUDE, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -562,14 +555,14 @@ static const hp_source HP3B72_WFSASIAPAC[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'imos:anmn_burst_avg_timeseries_map' ('ANMN "
       "T, S, O and bio-optical burst averaged timeseries (map)') served "
       "by AODN (Australian Ocean Data Network) "
       "(geoserver-portal.aodn.org.au). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 802 features on 2026-12-01, 23 "
+      "whole type. The server declared 802 features on 2026-12-02, 23 "
       "properties (t_id, file_url, size, site_code, platform_code, "
       "deployment_code, LATITUDE, LONGITUDE, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },

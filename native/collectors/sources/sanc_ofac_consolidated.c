@@ -108,7 +108,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (pd) { sanc_mmddyyyy(pd, pubiso, sizeof pubiso); free(pd); }
   }
 
-  int max_rows = sanc_env_int("JO_SANC_MAX_ROWS", 5000);
+  int max_rows = sanc_max_rows();
   int n = 0;
   const char *cur = xml;
   sanc_el entry;
@@ -325,7 +325,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (rest > 0)
       jo_trunc_notice(sink, "ofac-consolidated-nonsdn", OFAC_CONS_URL, n,
                       (long)n + rest,
-                      "JO_SANC_MAX_ROWS (default 5000) stopped the row loop; the "
+                      "JO_SANC_MAX_ROWS (set by the operator) stopped the row loop; the "
                       "remaining <sdnEntry> blocks were counted but not emitted",
                       "raise JO_SANC_MAX_ROWS");
   }

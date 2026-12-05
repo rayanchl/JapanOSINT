@@ -50,7 +50,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!doc) return -1;
 
   cJSON *results = cJSON_GetObjectItem(doc, "results");
-  int max_rows = sanc_env_int("JO_SANC_MAX_ROWS", 5000);
+  int max_rows = sanc_max_rows();
   int n = 0, rest = 0;
   const cJSON *rec;
   cJSON_ArrayForEach(rec, results) {
@@ -128,8 +128,28 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     char *pj = cJSON_PrintUnformatted(props);
     cJSON_Delete(props);
 
+    /* THE ID IS UNIQUE PER LIST, NOT ACROSS THE ELEVEN (measured 2026-12-02
+     * on the whole file, 26,336 records): 26,240 distinct ids, and all 96
+     * repeats are one party carried by two lists — 90 on both the SDN and the
+     * SSI list — with different `source`, programs and remarks. Keyed on the
+     * id alone those 96 list memberships collapsed at the sink, which the old
+     * 5,000-row bound hid. `id` + `source` is 26,336 distinct of 26,336. The
+     * list goes in by a short hash so the key stays short; a record with no
+     * list keeps the key it had. */
+    char keybuf[400];
+    const char *kbase = id ? id : name;
+    if (list && *list) {
+      unsigned long long h = 1469598103934665603ULL;
+      for (const unsigned char *q = (const unsigned char *)list; *q; q++) {
+        h ^= *q; h *= 1099511628211ULL;
+      }
+      snprintf(keybuf, sizeof keybuf, "%.300s|l:%016llx", kbase, h);
+    } else {
+      snprintf(keybuf, sizeof keybuf, "%.300s", kbase);
+    }
+
     intel_item it = {0};
-    it.remote_key = id ? id : name;
+    it.remote_key = keybuf;
     it.title = name;
     it.summary = summary;
     it.body = bj;
@@ -147,7 +167,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (rest > 0)
     jo_truncation_notice(sink, "us-trade-csl", "consolidated.json", n,
                          (long)n + rest,
-                         "JO_SANC_MAX_ROWS (default 5000) stopped the row "
+                         "JO_SANC_MAX_ROWS (set by the operator) stopped the row "
                          "loop; the remaining entries of the downloaded "
                          "consolidated screening list (~15,000 records across "
                          "the 11 agency lists) were counted but not emitted",

@@ -233,12 +233,16 @@ static int g_ncap = 0;
  * and a record carrying thousands of fields puts its `_fields_dropped` stamp
  * past the bound (test 36). */
 static char *g_full[MAXCAP];
+/* The item's geometry column, whole (test 65). */
+static char *g_geomcap[MAXCAP];
 
 static int cap_emit(struct intel_sink *s, const intel_item *it) {
   (void)s;
   if (g_ncap >= MAXCAP) return -1;
   free(g_full[g_ncap]);
   g_full[g_ncap] = strdup(it->properties_json ? it->properties_json : "");
+  free(g_geomcap[g_ncap]);
+  g_geomcap[g_ncap] = it->geometry_geojson ? strdup(it->geometry_geojson) : NULL;
   cap *c = &g_cap[g_ncap++];
   snprintf(c->title, sizeof c->title, "%s", it->title ? it->title : "");
   snprintf(c->key,   sizeof c->key,   "%s", it->remote_key ? it->remote_key : "");
@@ -798,6 +802,18 @@ static const hp_source T[] = {
   { .id = "T_OVERPASS", .name = "overpass", .url = "https://x.test/op/interpreter?data=x",
     .array_path = "elements", .title_keys = "tags.name", .id_keys = "id",
     .record_type = "t-overpass", .interval = 3600, .free_tier = 1, .description = "d" },
+
+  /* GeoJSON features and an Esri-JSON layer: a shape is stored whole (test 65). */
+  { .id = "T_GEO", .name = "geo features", .url = "https://x.test/geo/features",
+    .array_path = "features", .title_keys = "properties.name", .id_keys = "id",
+    .record_type = "t-geo", .interval = 3600, .free_tier = 1, .description = "d" },
+  { .id = "T_GEO_PT", .name = "geo points", .url = "https://x.test/geo/points",
+    .array_path = "features", .title_keys = "properties.name", .id_keys = "id",
+    .lon_key = "geometry.coordinates.0", .lat_key = "geometry.coordinates.1",
+    .record_type = "t-geopt", .interval = 3600, .free_tier = 1, .description = "d" },
+  { .id = "T_ESRI", .name = "esri layer", .url = "https://x.test/geo/esri",
+    .array_path = "features", .title_keys = "attributes.name", .id_keys = "attributes.OBJECTID",
+    .record_type = "t-esri", .interval = 3600, .free_tier = 1, .description = "d" },
 
   { .id = "T_ERRDOC", .name = "declared shape", .url = "https://x.test/ed?q={q}",
     .array_path = "results", .title_keys = "name", .id_keys = "id",
@@ -6121,6 +6137,170 @@ int main(void) {
   rc = run_source("T_OVERPASS", NULL);
   ok(rc == 0 && cap_count("t-overpass", NULL) == 1,
      "64e control: elements handed over beside a remark are stored");
+
+  /* 65. A SHAPE IS STORED WHOLE.
+   *
+   *     The flatten cut every array at 256 elements, so a polygon ring kept
+   *     its first 256 vertices (stamped `_array_truncated`), and a polygon of
+   *     several rings spent the whole 2,048-field budget on coordinates and
+   *     dropped the properties that came after it. Measured on NatureScot's
+   *     SSSI layer: `geometry.coordinates.0.0.0.0 … .255.1` and nothing more.
+   *     The geometry now goes whole to the item's geometry column. */
+  {
+    /* one ring of n vertices on a circle round (lon0, lat0); the LAST vertex
+     * is written with a marker value so its presence is checkable by text */
+    #define RING(buf, n, lon0, lat0, scale, lastx) do { \
+      char *w_ = (buf); w_ += sprintf(w_, "["); \
+      for (int i_ = 0; i_ < (n); i_++) { \
+        double a_ = 6.283185307179586 * i_ / (n); \
+        if (i_ == (n) - 1) w_ += sprintf(w_, "%s[%s,%.6f]", i_ ? "," : "", (lastx), (lat0)); \
+        else w_ += sprintf(w_, "%s[%.6f,%.6f]", i_ ? "," : "", \
+                           (lon0) + (scale) * cos(a_), (lat0) + (scale) * sin(a_)); \
+      } \
+      sprintf(w_, "]"); } while (0)
+    static char ring[64000], body[400000];
+    const cap *c = NULL;
+
+    /* 65: 1,000 vertices in one ring. */
+    RING(ring, 1000, 139.0, 35.0, 0.5, "139.123457");
+    snprintf(body, sizeof body,
+      "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"id\":\"f.1\","
+      "\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+      "\"properties\":{\"name\":\"Big\",\"after\":\"kept\"}}]}", ring);
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    int n64 = cap_count("t-geo", &c);
+    int gi = c ? (int)(c - g_cap) : 0;
+    const char *gg = (n64 == 1) ? g_geomcap[gi] : NULL;
+    int commas = 0;
+    for (const char *q = gg; q && *q; q++) if (*q == ',') commas++;
+    ok(rc == 0 && n64 == 1 && gg && strstr(gg, "\"Polygon\"") && strstr(gg, "139.123457") &&
+       commas == 1000 + 999 + 1,
+       "65: a 1,000-vertex ring reaches the geometry column whole");
+    ok(n64 == 1 && !strstr(g_full[gi], "_array_truncated") && !strstr(g_full[gi], "_fields_dropped") &&
+       strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "geometry.coordinates"),
+       "65b: the record is not stamped truncated, keeps its properties, and does "
+       "not carry the coordinates a second time");
+    ok(n64 == 1 && c->has_geo && c->lat > 34.4 && c->lat < 35.6 && c->lon > 138.4 && c->lon < 139.6,
+       "65c: a row declaring no lat/lon is placed at the shape's representative point");
+
+    /* 65d: twelve rings of 200 vertices — under 256 a ring, so nothing was
+     * "truncated", and the 4,800 numbers used to exhaust the field budget
+     * before `properties` was reached. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.2\",\"geometry\":"
+                      "{\"type\":\"MultiPolygon\",\"coordinates\":[");
+      for (int r = 0; r < 12; r++) {
+        RING(ring, 200, 10.0 + r, 50.0, 0.2, "10.5");
+        w += sprintf(w, "%s[%s]", r ? "," : "", ring);
+      }
+      sprintf(w, "]},\"properties\":{\"name\":\"Many rings\",\"after\":\"kept\"}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && !strcmp(c->title, "Many rings") &&
+       strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "_fields_dropped") &&
+       g_geomcap[gi] && strstr(g_geomcap[gi], "\"MultiPolygon\""),
+       "65d: a many-ring polygon no longer spends the field budget on coordinates");
+
+    /* 65e control: a SMALL polygon is flattened exactly as before (and is in
+     * the column too), so a record that was complete keeps its properties. */
+    fx_reset();
+    fx_add("/geo/features", 200,
+      "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.3\",\"geometry\":{\"type\":\"Polygon\","
+      "\"coordinates\":[[[1,2],[3,2],[3,4],[1,4],[1,2]]]},\"properties\":{\"name\":\"Small\"}}]}");
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"geometry.coordinates.0.4.1\":2") &&
+       strstr(g_full[gi], "\"geometry.coordinates.0.2.0\":3") &&
+       g_geomcap[gi] && !strcmp(g_geomcap[gi],
+         "{\"type\":\"Polygon\",\"coordinates\":[[[1,2],[3,2],[3,4],[1,4],[1,2]]]}"),
+       "65e control: a small polygon keeps its flattened coordinates unchanged");
+
+    /* 65f control: a point row's DECLARED lat/lon keys still decide. */
+    fx_reset();
+    fx_add("/geo/points", 200,
+      "{\"features\":[{\"type\":\"Feature\",\"id\":\"p.1\",\"geometry\":{\"type\":\"Point\","
+      "\"coordinates\":[139.75,35.5]},\"properties\":{\"name\":\"Pt\"}}]}");
+    g_ncap = 0;
+    rc = run_source("T_GEO_PT", NULL);
+    n64 = cap_count("t-geopt", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && c->has_geo && c->lat == 35.5 && c->lon == 139.75 &&
+       strstr(g_full[gi], "\"geometry.coordinates.0\":139.75"),
+       "65f control: declared lat_key/lon_key still place a point, from the same flat keys");
+
+    /* 65g: a PROJECTED CRS served as GeoJSON (metres) is not a position on
+     * Earth: it stays out of the geometry column and off the map, and its
+     * coordinates are kept whole in the properties instead of cut. */
+    RING(ring, 1000, 500000.0, 4000000.0, 900.0, "500123.456");
+    snprintf(body, sizeof body,
+      "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.4\",\"geometry\":{\"type\":\"Polygon\","
+      "\"coordinates\":[%s]},\"properties\":{\"name\":\"Projected\"}}]}", ring);
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && !c->has_geo && !g_geomcap[gi] &&
+       strstr(g_full[gi], "\"geometry.coordinates\":\"[[[") && strstr(g_full[gi], "500123.456") &&
+       !strstr(g_full[gi], "_array_truncated"),
+       "65g: a projected shape is not pinned, and is kept whole in the properties");
+
+    /* 65h: Esri JSON has no GeoJSON `type`; its 1,000-vertex path is kept
+     * whole under its own key. */
+    RING(ring, 1000, 2.0, 48.0, 0.3, "2.987654");
+    snprintf(body, sizeof body,
+      "{\"features\":[{\"attributes\":{\"OBJECTID\":9,\"name\":\"Line\"},"
+      "\"geometry\":{\"paths\":[%s]}}]}", ring);
+    fx_reset(); fx_add("/geo/esri", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_ESRI", NULL);
+    n64 = cap_count("t-esri", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"geometry.paths\":\"[[[") &&
+       strstr(g_full[gi], "2.987654") && !strstr(g_full[gi], "_array_truncated") && !g_geomcap[gi],
+       "65h: an Esri path of 1,000 vertices is kept whole in the properties");
+
+    /* 65i: two features sharing an id and differing ONLY in a vertex past the
+     * old cut are two records — the content hash must see the whole shape. */
+    {
+      static char ring2[64000];
+      RING(ring,  1000, 139.0, 35.0, 0.5, "139.111111");
+      RING(ring2, 1000, 139.0, 35.0, 0.5, "139.222222");
+      snprintf(body, sizeof body,
+        "{\"features\":["
+        "{\"type\":\"Feature\",\"id\":\"same\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+        "\"properties\":{\"name\":\"Twin\"}},"
+        "{\"type\":\"Feature\",\"id\":\"same\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[%s]},"
+        "\"properties\":{\"name\":\"Twin\"}}]}", ring, ring2);
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 2 && strcmp(g_cap[gi].key, g_cap[gi + 1].key) != 0,
+       "65i: same-id features differing only past vertex 256 keep distinct uids");
+
+    /* 65j control: an array of 300 STRINGS is not a coordinate array; it is
+     * still bounded and still says so. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.5\",\"properties\":{\"name\":\"Tags\",\"tags\":[");
+      for (int i = 0; i < 300; i++) w += sprintf(w, "%s\"t%d\"", i ? "," : "", i);
+      sprintf(w, "]}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"_array_truncated\":1") &&
+       strstr(g_full[gi], "\"properties.tags.255\":\"t255\"") && !strstr(g_full[gi], "t256"),
+       "65j control: a long array of strings is flattened and stamped as before");
+    #undef RING
+  }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

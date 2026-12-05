@@ -30,23 +30,23 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODMekong%3AMyanmar_Mineral_Mining_License&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODMekong%3AMyanmar_Mineral_Mining_License&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ODMekong:Myanmar_Mineral_Mining_License' "
       "('Myanmar_Mineral_Mining_License in Datastore via GeoServer') "
       "served by Open Development Mekong "
       "(data.opendevelopmentmekong.net). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 1,291 features on 2026-12-01, 37 properties (o_id, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 1,291 features on 2026-12-02, 37 properties (o_id, "
       "o_nmME, cl_cmpReg, CompRegNo, cl_pmtNr, PermitNo, cl_licHold, "
       "LicHolder, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -59,22 +59,22 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODMekong%3AMyanmar_Mineral_Mining_License_Boundary&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODMekong%3AMyanmar_Mineral_Mining_License_Boundary&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'ODMekong:Myanmar_Mineral_Mining_License_Boundary' "
       "('Myanmar_Mineral_Mining_License_Boundary in Datastore via "
       "GeoServer') served by Open Development Mekong "
       "(data.opendevelopmentmekong.net). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 1,291 features on 2026-12-01, 37 properties (o_id, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 1,291 features on 2026-12-02, 37 properties (o_id, "
       "o_nmME, cl_cmpReg, CompRegNo, cl_pmtNr, PermitNo, cl_licHold, "
       "LicHolder, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -86,23 +86,22 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3ACensus_2008_by_villages&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3ACensus_2008_by_villages&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .page_max = 36,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.vill_name,id",
     .description = "WFS 2.0 feature type 'ODCambodia:Census_2008_by_villages' "
       "('Census 2008 by villages') served by Open Development Mekong "
       "(data.opendevelopmentmekong.net). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 14,073 features on 2026-12-01, 141 properties (map_id, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 14,073 features on 2026-12-02, 141 properties (map_id, "
       "vill_code, vill_name, hh_tot, hh_reg, totpop, males, females, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -114,23 +113,23 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3AMining_License&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3AMining_License&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.min_name,properties.dir_name,id",
     .description = "WFS 2.0 feature type 'ODCambodia:Mining_License' "
       "('Mining_License') served by Open Development Mekong "
       "(data.opendevelopmentmekong.net). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex. The server declared "
-      "267 features on 2026-12-01, 25 properties (map_id, min_name, "
-      "in_country, address, dir_name, dir_nation, mining_reg, com_web, "
-      "...), geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 267 features on 2026-12-02, 25 properties (map_id, "
+      "min_name, in_country, address, dir_name, dir_nation, mining_reg, "
+      "com_web, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_36E2E1939A", .name = "Open Development Mekong — Economic census 2011 by districts "
       "[ODCambodia:Economic_census_2011_by_districts]",
@@ -139,24 +138,24 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3AEconomic_census_2011_by_districts&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3AEconomic_census_2011_by_districts&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.dist_name,id",
     .description = "WFS 2.0 feature type "
       "'ODCambodia:Economic_census_2011_by_districts' ('Economic census "
       "2011 by districts') served by Open Development Mekong "
       "(data.opendevelopmentmekong.net). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex. The server declared "
-      "194 features on 2026-12-01, 9 properties (dist_code, dist_name, "
-      "total, male, female, establishm, reference, last_update, ...), "
-      "geometry Polygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 194 features on 2026-12-02, 9 properties (dist_code, "
+      "dist_name, total, male, female, establishm, reference, "
+      "last_update, ...), geometry Polygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_12200062DB", .name = "Open Development Mekong — Census 2008 by districts "
       "[ODCambodia:Census_2008_by_districts]",
@@ -165,20 +164,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3ACensus_2008_by_districts&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.opendevelopmentmekong.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ODCambodia%3ACensus_2008_by_districts&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.dist_name,id",
     .description = "WFS 2.0 feature type 'ODCambodia:Census_2008_by_districts' "
       "('Census 2008 by districts') served by Open Development Mekong "
       "(data.opendevelopmentmekong.net). GetFeature as GeoJSON in "
-      "EPSG:4326, 50 features a page by startIndex. The server declared "
-      "193 features on 2026-12-01, 141 properties (dist_code, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 193 features on 2026-12-02, 141 properties (dist_code, "
       "dist_name, hh_tot, hh_reg, totpop, males, females, density, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -194,14 +193,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.min_name,properties.dir_name,id",
     .description = "WFS 2.0 feature type 'ODCambodia:Mining_secondary_source_data' "
       "('Mining concessions (secondary data)') served by Open "
       "Development Mekong (data.opendevelopmentmekong.net). GetFeature "
       "as GeoJSON in EPSG:4326, one request of up to 500 features, "
       "which holds the whole type. The server declared 115 features on "
-      "2026-12-01, 27 properties (ogc_fid, map_id, min_name, "
+      "2026-12-02, 27 properties (ogc_fid, map_id, min_name, "
       "in_country, address, dir_name, dir_nation, mining_reg, ...), "
       "geometry Polygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -213,25 +212,23 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Agreek_seagrass_meadows_v0906&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Agreek_seagrass_meadows_v0906&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 98,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet_view:greek_seagrass_meadows_v0906' "
       "('Seagrass Meadows in The Greek Seas') served by EMODnet Seabed "
       "Habitats (ows.emodnet-seabedhabitats.eu). GetFeature as GeoJSON "
-      "in EPSG:4326, 20 features a page by startIndex, read over a "
-      "cycle of 98 pages a run. The server declared 9,295 features on "
-      "2026-12-01, 7 properties (shape_leng, shape_area, region, "
-      "subregion, methodolog, year, habitat), geometry MultiPolygon. "
-      "Enumerated from the server's own GetCapabilities." },
+      "in EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 9,295 features on 2026-12-02, 7 properties (shape_leng, "
+      "shape_area, region, subregion, methodolog, year, habitat), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_2FDAE9D091", .name = "EMODnet Seabed Habitats — EUSeaMap 2025 Broad-Scale Predictive "
       "Habitat Map - Energy class (a habitat descriptor) "
@@ -241,24 +238,24 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aeusm2025_ene_full&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aeusm2025_ene_full&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 4,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet_view:eusm2025_ene_full' ('EUSeaMap "
       "2025 Broad-Scale Predictive Habitat Map - Energy class (a "
       "habitat descriptor)') served by EMODnet Seabed Habitats "
       "(ows.emodnet-seabedhabitats.eu). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 4 pages a run. The server declared 211,449 features on "
-      "2026-12-01, 3 properties (energy, shape_length, shape_area), "
+      "EPSG:4326, 1000 features a page by startIndex, read over a cycle "
+      "of 200 pages a run. The server declared 211,449 features on "
+      "2026-12-02, 3 properties (energy, shape_length, shape_area), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -270,24 +267,24 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aeusm2025_ene_200&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aeusm2025_ene_200&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 11,
+    .page_max = 200,
     .page_param = "startIndex",
     .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet_view:eusm2025_ene_200' ('EUSeaMap "
       "2025 Broad-Scale Predictive Habitat Map - Energy class (a "
       "habitat descriptor) 200m simplification') served by EMODnet "
       "Seabed Habitats (ows.emodnet-seabedhabitats.eu). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex, read "
-      "over a cycle of 11 pages a run. The server declared 211,449 "
-      "features on 2026-12-01, 3 properties (energy, shape_length, "
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, read "
+      "over a cycle of 200 pages a run. The server declared 211,449 "
+      "features on 2026-12-02, 3 properties (energy, shape_length, "
       "shape_area), geometry MultiPolygon. Enumerated from the server's "
       "own GetCapabilities." },
 
@@ -305,13 +302,13 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet_view:casp_eusm2025_full' "
       "('CaspianSeaMap 2025 Broad-Scale Predictive Habitat Map') served "
       "by EMODnet Seabed Habitats (ows.emodnet-seabedhabitats.eu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 5,251 features on 2026-12-01, 20 "
+      "startIndex. The server declared 5,251 features on 2026-12-02, 20 "
       "properties (modelcode, oxygen, salinity, energy, biozone, "
       "substrate, euniscomb, euniscombd, ...), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
@@ -327,21 +324,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 55,
+    .page_max = 103,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.src_name,id",
     .description = "WFS 2.0 feature type 'emodnet_view:biogenic_substrate_2023' "
       "('Biogenic substrate in European waters (2023)') served by "
       "EMODnet Seabed Habitats (ows.emodnet-seabedhabitats.eu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex, read over a cycle of 55 pages a run. The server "
-      "declared 82,123 features on 2026-12-01, 4 properties "
-      "(bio_detail, src_name, shape_length, shape_area), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "startIndex. The server declared 82,123 features on 2026-12-02, 4 "
+      "properties (bio_detail, src_name, shape_length, shape_area), "
+      "geometry MultiPolygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_7919D4EAE0", .name = "EMODnet Seabed Habitats — Biogenic substrate in European waters "
       "- points (2025) [emodnet_view:biogenic_substrate_points_2025]",
@@ -360,14 +356,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.src_name,id",
     .description = "WFS 2.0 feature type "
       "'emodnet_view:biogenic_substrate_points_2025' ('Biogenic "
       "substrate in European waters - points (2025)') served by EMODnet "
       "Seabed Habitats (ows.emodnet-seabedhabitats.eu). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 25,786 features on 2026-12-01, 4 properties (id, "
+      "server declared 25,786 features on 2026-12-02, 4 properties (id, "
       "habitat, src_name, bio_detail), geometry Point. Enumerated from "
       "the server's own GetCapabilities." },
 
@@ -379,21 +375,21 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aart17_hab_1170&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet_view%3Aart17_hab_1170&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.habitat_description,id",
     .description = "WFS 2.0 feature type 'emodnet_view:art17_hab_1170' ('2013 "
       "Article 17 reporting gridded Annex I habitat distribution - "
       "Reefs (1170)') served by EMODnet Seabed Habitats "
       "(ows.emodnet-seabedhabitats.eu). GetFeature as GeoJSON in "
-      "EPSG:4326, 100 features a page by startIndex. The server "
-      "declared 81 features on 2026-12-01, 7 properties (habitat_code, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 81 features on 2026-12-02, 7 properties (habitat_code, "
       "ms, region, cs_ms, country_code, habitat_code_uri, "
       "habitat_description), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -414,13 +410,13 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'bgs:P_Archaeological_Site' "
       "('Archaeological Site - point') served by EMODnet Geology "
       "(drive.emodnet-geology.eu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 213 "
-      "features on 2026-12-01, 16 properties (objectid, code, "
+      "features on 2026-12-02, 16 properties (objectid, code, "
       "feature_ty, fea_sub_ty, fea_gen_ty, scale, chron_yng, chron_old, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -441,13 +437,13 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.area_name,id",
     .description = "WFS 2.0 feature type 'gsi:CobaltRichFerromanganeseCrustsPoint' "
       "('Cobalt rich ferromanganese crusts (points)') served by EMODnet "
       "Geology (drive.emodnet-geology.eu). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 85 features on 2026-12-01, 20 properties (id, code, "
+      "declared 85 features on 2026-12-02, 20 properties (id, code, "
       "deposit_ty, setting, morph, prim_min, all_other, econ_feas, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -459,20 +455,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gsi%3ACobaltRichFerromanganeseCrustsArea&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
+    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gsi%3ACobaltRichFerromanganeseCrustsArea&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=id",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.area_name,id",
     .description = "WFS 2.0 feature type 'gsi:CobaltRichFerromanganeseCrustsArea' "
       "('Cobalt rich ferromanganese crusts') served by EMODnet Geology "
       "(drive.emodnet-geology.eu). GetFeature as GeoJSON in EPSG:4326, "
-      "100 features a page by startIndex, ordered by id. The server "
-      "declared 44 features on 2026-12-01, 20 properties (id, code, "
+      "1000 features a page by startIndex, ordered by id. The server "
+      "declared 44 features on 2026-12-02, 20 properties (id, code, "
       "deposit_ty, setting, morph, prim_min, all_other, econ_feas, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -484,20 +480,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bgs%3APG_Archaeological_Site&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bgs%3APG_Archaeological_Site&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'bgs:PG_Archaeological_Site' "
       "('Archaeological Site - polygon') served by EMODnet Geology "
       "(drive.emodnet-geology.eu). GetFeature as GeoJSON in EPSG:4326, "
-      "500 features a page by startIndex. The server declared 17 "
-      "features on 2026-12-01, 17 properties (objectid, feature_id, "
+      "1000 features a page by startIndex. The server declared 17 "
+      "features on 2026-12-02, 17 properties (objectid, feature_id, "
       "code, feature_ty, fea_sub_ty, scale, chron_yng, chron_old, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -519,12 +515,12 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'gsi:MarineAggregatesPoint' ('Aggregates "
       "(points)') served by EMODnet Geology (drive.emodnet-geology.eu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 17,162 features on 2026-12-01, "
+      "startIndex. The server declared 17,162 features on 2026-12-02, "
       "19 properties (id, dep_sub_ty, deposit_ty, exploit_ty, "
       "data_cont, area_km2, code, status, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
@@ -535,20 +531,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gsi%3AMarineAggregatesArea&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://drive.emodnet-geology.eu/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gsi%3AMarineAggregatesArea&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 43,
+    .page_max = 22,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'gsi:MarineAggregatesArea' ('Aggregates') "
       "served by EMODnet Geology (drive.emodnet-geology.eu). GetFeature "
-      "as GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
-      "server declared 17,132 features on 2026-12-01, 19 properties "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 17,132 features on 2026-12-02, 19 properties "
       "(id, dep_sub_ty, deposit_ty, exploit_ty, data_cont, area_km2, "
       "code, status, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -568,12 +564,12 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'gsi:EvaporitesPoint' ('Evaporites "
       "(points)') served by EMODnet Geology (drive.emodnet-geology.eu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 302 features on 2026-12-01, 20 "
+      "startIndex. The server declared 302 features on 2026-12-02, 20 "
       "properties (id, code, deposit_ty, dep_sub_ty, age, units, "
       "status, operator, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -585,20 +581,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bnd_analysis%3Atza_district&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=bnd_analysis%3Atza_district&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'bnd_analysis:tza_district' "
       "('tza_district') served by FAO Hand-in-Hand geospatial platform "
-      "(data.apps.fao.org). GetFeature as GeoJSON in EPSG:4326, 20 "
+      "(data.apps.fao.org). GetFeature as GeoJSON in EPSG:4326, 500 "
       "features a page by startIndex. The server declared 195 features "
-      "on 2026-12-01, 30 properties (gid, objectid, FID, region_nam, "
+      "on 2026-12-02, 30 properties (gid, objectid, FID, region_nam, "
       "region_cod, district_c, newdist20, provdist, ...), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -609,25 +605,23 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cre_fao%3Acity_regions&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cre_fao%3Acity_regions&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 98,
+    .page_max = 113,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'cre_fao:city_regions' ('city_regions') "
       "served by FAO Hand-in-Hand geospatial platform "
-      "(data.apps.fao.org). GetFeature as GeoJSON in EPSG:4326, 200 "
-      "features a page by startIndex, read over a cycle of 98 pages a "
-      "run. The server declared 90,234 features on 2026-12-01, 7 "
-      "properties (id, tier, cutoff, uid, cre_rgn_id, name, country), "
-      "geometry MultiPolygon. Enumerated from the server's own "
-      "GetCapabilities." },
+      "(data.apps.fao.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
+      "features a page by startIndex. The server declared 90,234 "
+      "features on 2026-12-02, 7 properties (id, tier, cutoff, uid, "
+      "cre_rgn_id, name, country), geometry MultiPolygon. Enumerated "
+      "from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_0C25A9FE84", .name = "FAO Hand-in-Hand geospatial platform — fao_areas_cwp "
       "[boundaries:fao_areas_cwp]",
@@ -636,21 +630,20 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Afao_areas_cwp&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326&sortBy=FID",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Afao_areas_cwp&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=FID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 21,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_en,properties.name_fr,id",
     .description = "WFS 2.0 feature type 'boundaries:fao_areas_cwp' "
       "('fao_areas_cwp') served by FAO Hand-in-Hand geospatial platform "
-      "(data.apps.fao.org). GetFeature as GeoJSON in EPSG:4326, 20 "
+      "(data.apps.fao.org). GetFeature as GeoJSON in EPSG:4326, 200 "
       "features a page by startIndex, ordered by FID. The server "
-      "declared 324 features on 2026-12-01, 16 properties (gid, FID, "
+      "declared 324 features on 2026-12-02, 16 properties (gid, FID, "
       "f_code, f_level, f_status, ocean, subocean, f_area, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -662,22 +655,22 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Aepi_unit_final&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326&sortBy=FID",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Aepi_unit_final&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=FID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.filename,id",
     .description = "WFS 2.0 feature type 'boundaries:epi_unit_final' "
       "('epi_unit_final') served by FAO Hand-in-Hand geospatial "
       "platform (data.apps.fao.org). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, ordered by FID. The "
-      "server declared 267 features on 2026-12-01, 15 properties (gid, "
-      "FID, filename, area, epi_code, name, adm0_code, adm0_name, ...), "
-      "geometry MultiPolygon. Enumerated from the server's own "
+      "EPSG:4326, 500 features a page by startIndex, ordered by FID. "
+      "The server declared 267 features on 2026-12-02, 15 properties "
+      "(gid, FID, filename, area, epi_code, name, adm0_code, adm0_name, "
+      "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
 
   { .id = "JO72_WFS_A7DB4B7B1F", .name = "FAO Hand-in-Hand geospatial platform — epi_units "
@@ -687,19 +680,19 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Aepi_units&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Aepi_units&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.filename,id",
     .description = "WFS 2.0 feature type 'boundaries:epi_units' ('epi_units') served "
       "by FAO Hand-in-Hand geospatial platform (data.apps.fao.org). "
-      "GetFeature as GeoJSON in EPSG:4326, 100 features a page by "
-      "startIndex. The server declared 267 features on 2026-12-01, 12 "
+      "GetFeature as GeoJSON in EPSG:4326, 500 features a page by "
+      "startIndex. The server declared 267 features on 2026-12-02, 12 "
       "properties (gid, fid, filename, area, epi_units_code, name, "
       "adm0_code, adm0_name, ...), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
@@ -711,19 +704,19 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cre_fao%3Acountries&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cre_fao%3Acountries&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 100,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.fao_name,id",
     .description = "WFS 2.0 feature type 'cre_fao:countries' ('countries') served by "
       "FAO Hand-in-Hand geospatial platform (data.apps.fao.org). "
-      "GetFeature as GeoJSON in EPSG:4326, 20 features a page by "
-      "startIndex. The server declared 261 features on 2026-12-01, 17 "
+      "GetFeature as GeoJSON in EPSG:4326, 100 features a page by "
+      "startIndex. The server declared 261 features on 2026-12-02, 17 "
       "properties (code, id, alpha_2, fao_type, fao_code, fao_name, "
       "area, ghspop, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -736,21 +729,21 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Afao_areas_cwp_division_analysis&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326&sortBy=FID",
+    .url = "https://data.apps.fao.org/map/gsrv/gsrv1/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=boundaries%3Afao_areas_cwp_division_analysis&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326&sortBy=FID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_en,properties.name_fr,id",
     .description = "WFS 2.0 feature type "
       "'boundaries:fao_areas_cwp_division_analysis' "
       "('fao_areas_cwp_division_analysis') served by FAO Hand-in-Hand "
       "geospatial platform (data.apps.fao.org). GetFeature as GeoJSON "
-      "in EPSG:4326, 20 features a page by startIndex, ordered by FID. "
-      "The server declared 142 features on 2026-12-01, 16 properties "
+      "in EPSG:4326, 500 features a page by startIndex, ordered by FID. "
+      "The server declared 142 features on 2026-12-02, 16 properties "
       "(gid, FID, f_code, f_level, f_status, ocean, subocean, f_area, "
       "...), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -766,14 +759,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_SQM' ('FAO aquatic "
       "species distribution map of Illex coindetii (Broadtail shortfin "
       "squid)') served by FAO Fisheries (www.fao.org). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 500 features, which "
       "holds the whole type. The server declared 197 features on "
-      "2026-12-01, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
+      "2026-12-02, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
       "PRESENCE, GEOCODE, SHAPE_LENG, SHAPE_AREA), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -788,14 +781,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_EJX' ('FAO aquatic "
       "species distribution map of Sepia latimanus (Broadclub "
       "cuttlefish)') served by FAO Fisheries (www.fao.org). GetFeature "
       "as GeoJSON in EPSG:4326, one request of up to 1000 features, "
       "which holds the whole type. The server declared 166 features on "
-      "2026-12-01, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
+      "2026-12-02, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
       "PRESENCE, GEOCODE, SHAPE_LENG, SHAPE_AREA), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -811,14 +804,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_MWC' ('FAO aquatic "
       "species distribution map of Eptatretus cirrhatus (Broadgilled "
       "hagfish)') served by FAO Fisheries (www.fao.org). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 1000 features, which "
       "holds the whole type. The server declared 113 features on "
-      "2026-12-01, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
+      "2026-12-02, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
       "PRESENCE, GEOCODE, SHAPE_LENG, SHAPE_AREA), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -833,14 +826,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_SCD' ('FAO aquatic "
       "species distribution map of Portunus pelagicus (Blue swimming "
       "crab)') served by FAO Fisheries (www.fao.org). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 500 features, which "
       "holds the whole type. The server declared 85 features on "
-      "2026-12-01, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
+      "2026-12-02, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
       "PRESENCE, GEOCODE, SHAPE_LENG, SHAPE_AREA), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -856,14 +849,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_CYO' ('FAO aquatic "
       "species distribution map of Centroscymnus coelolepis (Portuguese "
       "dogfish)') served by FAO Fisheries (www.fao.org). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 1000 features, which "
       "holds the whole type. The server declared 47 features on "
-      "2026-12-01, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
+      "2026-12-02, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
       "PRESENCE, GEOCODE, SHAPE_LENG, SHAPE_AREA), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -879,14 +872,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_ETI' ('FAO aquatic "
       "species distribution map of Etmopterus gracilispinis "
       "(Broadbanded lanternshark)') served by FAO Fisheries "
       "(www.fao.org). GetFeature as GeoJSON in EPSG:4326, one request "
       "of up to 1000 features, which holds the whole type. The server "
-      "declared 21 features on 2026-12-01, 8 properties (fid, ID, "
+      "declared 21 features on 2026-12-02, 8 properties (fid, ID, "
       "ALPHACODE, DISPORDER, PRESENCE, GEOCODE, SHAPE_LENG, "
       "SHAPE_AREA), geometry MultiPolygon. Enumerated from the server's "
       "own GetCapabilities." },
@@ -902,14 +895,14 @@ static const hp_source HP3B72_WFSINTL[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'species:SPECIES_DIST_MEG' ('FAO aquatic "
       "species distribution map of Lepidorhombus whiffiagonis "
       "(Megrim)') served by FAO Fisheries (www.fao.org). GetFeature as "
       "GeoJSON in EPSG:4326, one request of up to 20 features, which "
       "holds the whole type. The server declared 17 features on "
-      "2026-12-01, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
+      "2026-12-02, 8 properties (fid, ID, ALPHACODE, DISPORDER, "
       "PRESENCE, GEOCODE, SHAPE_LENG, SHAPE_AREA), geometry "
       "MultiPolygon. Enumerated from the server's own GetCapabilities." },
 
@@ -929,13 +922,13 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.descriptio,id",
     .description = "WFS 2.0 feature type 'emodnet:unescowhl' ('UNESCO World Heritage "
       "Convention') served by EMODnet Human Activities "
       "(ows.emodnet-humanactivities.eu). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 140 features on 2026-12-01, 10 properties (source_id, "
+      "declared 140 features on 2026-12-02, 10 properties (source_id, "
       "country, name, region, transbound, descriptio, category, "
       "inscriptio, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -953,12 +946,12 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet:spirulina' ('Spirulina') served by "
       "EMODnet Human Activities (ows.emodnet-humanactivities.eu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 214 features on 2026-12-01, 10 "
+      "startIndex. The server declared 214 features on 2026-12-02, 10 "
       "properties (id, siteid, country, lat, long_, pos_info, "
       "organismgroup, stepinvalchain, ...), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
@@ -979,13 +972,13 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet:macroalgae' ('Macroalgae "
       "(seaweeds)') served by EMODnet Human Activities "
       "(ows.emodnet-humanactivities.eu). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 164 features on 2026-12-01, 11 properties (id, siteid, "
+      "declared 164 features on 2026-12-02, 11 properties (id, siteid, "
       "country, lat, long_, pos_info, organismgroup, stepinvalchain, "
       "...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -1005,12 +998,12 @@ static const hp_source HP3B72_WFSINTL[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'emodnet:microalgae' ('Microalgae') served "
       "by EMODnet Human Activities (ows.emodnet-humanactivities.eu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 89 features on 2026-12-01, 11 "
+      "startIndex. The server declared 89 features on 2026-12-02, 11 "
       "properties (id, siteid, country, lat, long_, pos_info, "
       "organismgroup, stepinvalchain, ...), geometry Point. Enumerated "
       "from the server's own GetCapabilities." },
@@ -1022,25 +1015,24 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Adivisioneffort&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Adivisioneffort&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 33,
+    .page_max = 52,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_en,properties.name_fr,id",
     .description = "WFS 2.0 feature type 'emodnet:divisioneffort' ('Fishing Effort "
       "by FAO Areas/GFCM Subareas (Division)') served by EMODnet Human "
       "Activities (ows.emodnet-humanactivities.eu). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex, read "
-      "over a cycle of 33 pages a run. The server declared 20,822 "
-      "features on 2026-12-01, 31 properties (gid, f_code, f_level, "
-      "f_status, ocean, subocean, f_area, f_subarea, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 500 features a page by startIndex. The "
+      "server declared 20,822 features on 2026-12-02, 31 properties "
+      "(gid, f_code, f_level, f_status, ocean, subocean, f_area, "
+      "f_subarea, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_0DF1A542CA", .name = "EMODnet Human Activities — Fishing Effort by FAO Areas/GFCM "
       "Subareas (Sub-area) [emodnet:subareaeffort]",
@@ -1049,25 +1041,24 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Asubareaeffort&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Asubareaeffort&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 26,
+    .page_max = 73,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 200,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_en,properties.name_fr,id",
     .description = "WFS 2.0 feature type 'emodnet:subareaeffort' ('Fishing Effort by "
       "FAO Areas/GFCM Subareas (Sub-area)') served by EMODnet Human "
       "Activities (ows.emodnet-humanactivities.eu). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex, read "
-      "over a cycle of 26 pages a run. The server declared 11,632 "
-      "features on 2026-12-01, 31 properties (gid, f_code, f_level, "
-      "f_status, ocean, subocean, f_area, f_subarea, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 200 features a page by startIndex. The "
+      "server declared 11,632 features on 2026-12-02, 31 properties "
+      "(gid, f_code, f_level, f_status, ocean, subocean, f_area, "
+      "f_subarea, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_5159D32CE1", .name = "EMODnet Human Activities — Fishing Effort by FAO Areas/GFCM "
       "Subareas (Major) [emodnet:majoreffort]",
@@ -1076,25 +1067,24 @@ static const hp_source HP3B72_WFSINTL[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"int\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Amajoreffort&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Amajoreffort&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 4,
+    .page_max = 171,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 50,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name_en,properties.name_fr,id",
     .description = "WFS 2.0 feature type 'emodnet:majoreffort' ('Fishing Effort by "
       "FAO Areas/GFCM Subareas (Major)') served by EMODnet Human "
       "Activities (ows.emodnet-humanactivities.eu). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex, read "
-      "over a cycle of 4 pages a run. The server declared 6,823 "
-      "features on 2026-12-01, 31 properties (gid, f_code, f_level, "
-      "f_status, ocean, subocean, f_area, f_subarea, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 50 features a page by startIndex. The "
+      "server declared 6,823 features on 2026-12-02, 31 properties "
+      "(gid, f_code, f_level, f_status, ocean, subocean, f_area, "
+      "f_subarea, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 };
 
 HP_REGISTER_TABLE(HP3B72_WFSINTL)

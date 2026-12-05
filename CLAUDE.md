@@ -1618,7 +1618,7 @@ mirror to ask drops a partial list beside the remark (main's rule); a reader
 with one endpoint asks only when it was handed no elements, so what one
 request returned is kept. `hptest` 64–64e, `test_overpass_remark.c` 1–8.
 
-**The registered count is 112,811** (2026-12-01, `make source-count`, the
+**The registered count is 112,811** (2026-12-04, `make source-count` on the rebase onto main's 111,604, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 112,355 plus **batch 72's 456 rows**, WFS layers from 71
 public GeoServers outside batch 63's INSPIRE set — city and regional servers,
@@ -1648,9 +1648,60 @@ feature types; 2,054 were probed. Engine-measured: 456 of 456 store records,
   rows are out and the engine's level stays. The engine's reading outranks
   the probe's, in this direction too.
 
-A polygon layer is megabytes a page and the engine keeps 256 vertices a ring,
-so `wfs_sweep.py` bounds a page at 2.5 MB and a RUN at 50 MB: a heavy cycling
-layer reads fewer pages a run instead of 200.
+**NOTHING A SOURCE ANSWERS IS CAPPED BY SIZE** (2026-12-02, the owner's
+decision: "no 60mb or 50mb cap anywhere"). The HTTP client lost its default
+ceiling on 2026-11-30; this pass removed the bounds that had been written
+around it, and each was a discard with a truncation notice nobody acted on:
+
+* **The sanctions collectors read a prefix of their file and stopped at 5,000
+  rows.** Read whole now (`sanc_max_rows()`, `sanc_prefix_range()` in
+  `sanc_common.inc`; the `JO_SANC_*` variables still bound a deployment that
+  sets them). Measured: `ofac-sdn-advanced` 5,000 → **19,629** parties (one
+  129 MB request where it had read the last 48 MB), `us-trade-csl` 5,000 →
+  **26,336**, `hhs-oig-exclusions` 5,000 → at least **80,918** (the run was
+  cut by a container restart and the host reset this container two days
+  later), `os-ua-war-sanctions` 17,464, `os-finra-actions` 14,593. Stored
+  alias and cross-reference arrays are no longer cut at twelve.
+* **Lifting a row bound exposes the key under it.** The screening list's `id`
+  is unique per LIST: 96 parties are on two of its eleven lists (90 on SDN and
+  SSI) under one id, with different programs and remarks, and collapsed once
+  all 26,336 were read. `id` + `source` is 26,336 of 26,336.
+* `ofcom-wtr` read the first 16 MB of a 53.9 MB register: 204,887 rows now.
+  `od_ods_geonames.c` and the French charging-station collector no longer
+  pass a ceiling of their own (192 and 256 MB — lower than the default once
+  the default was gone). `lib/zipread.c`'s per-entry default is the format's
+  4 GiB, not 256 MB (`JO_ZIP_MAX_OUT` sets one). `tools/jo_http.py` and
+  `probe_hp_batch.py` no longer refuse a body over 64 MB.
+* **Left in place, and why:** the XLSX expansion guard (`JO_XLSX_MAX_BYTES`
+  512 MB, `JO_XLSX_MAX_CELLS`: a 1,898-byte workbook can expand to 3 GB), the
+  16 MB WebSocket message bound, `HP_MAX_PROPS` and the 256-element bound on
+  arrays that are not coordinates, the audit tools' own `--max-bytes` sample
+  flags, and the 200-page request convention.
+
+**An hpengine row stores a shape whole** (2026-12-02, `hptest` 65–65j). The
+flatten cut every array at 256 elements, so a polygon ring kept 256 vertices
+(stamped `_array_truncated`) and a polygon of several rings spent the
+2,048-field budget on coordinates and dropped the `properties` after it. A
+record's GeoJSON `geometry` now goes whole to the item's `geometry` column, as
+VGEO rows always did, and places the record at its representative point when
+the row declares no `lat_key`/`lon_key` (`hp_geom_capture`, one centroid rule
+in `lib/geompoint.c`). A projected CRS stays off the map and is kept whole in
+the properties; so is an Esri `rings`/`paths` array or any numeric array over
+1,024 numbers (`hp_keep_whole`). A geometry under that size is flattened as
+before, so a record that was complete keeps its properties and uid. The
+collision guard's content hash covers the geometry. **`ring_point()` indexed a
+linked list in a loop**: 2,000 polygons took 148 s of CPU, 8.9 s once it
+iterates — the same code had been slowing every VGEO row.
+
+**A page is sized by what it costs to HOLD, and that is measured**
+(`tools/wfs_sweep.py`, `docs/measured-page-bytes-batch72.tsv`). There is no
+byte bound on a run: 69 batch-72 rows cycled under a 50 MB run bound and 21 do
+now, each because it needs more than 200 requests. The five-feature sample had
+over-estimated a layer's weight tenfold, so all 179 re-paged rows were run at
+1,000 a page (178 stored; one type had been withdrawn by its publisher). One of
+them is why a page still has a size: 1,000 EMODnet polygons are a 578 MB
+response and **7.5 GB of memory as a parsed tree, thirteen times the text**.
+A page is the largest step whose measured response stays near 32 MB.
 
 **The registered count was 112,355** (2026-12-01, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
@@ -4887,7 +4938,7 @@ says why.
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
 | `tools/dkan_sweep.py` | the DKAN method as a tool (batch 70): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in (data.medicaid.gov is batch 71). `--stale-before <date>` gives a dataset last modified before it a 30-day interval; on a portal marked `app_stores` it rejects development, test and staging copies of application tables by name (`NON_PRODUCTION`) |
-| `tools/wfs_sweep.py` | the WFS method as a tool (batch 72): `caps` sends each endpoint of a roots TSV one GetCapabilities; `probe` reads five features of each chosen type as GeoJSON and asks for features 3 and 4 by `startIndex` (then under `sortBy`), so a type that refuses an offset is known before a row is written; `manifest` writes the beats and a rejected TSV, sizes a page under 2.5 MB and a run under 50 MB, places point layers (`lon_key`/`lat_key`), and with `--engine-refused` drops servers the engine could not read. `--self-test` is in `make tools-selftest` |
+| `tools/wfs_sweep.py` | the WFS method as a tool (batch 72): `caps` sends each endpoint of a roots TSV one GetCapabilities; `probe` reads five features of each chosen type as GeoJSON and asks for features 3 and 4 by `startIndex` (then under `sortBy`), so a type that refuses an offset is known before a row is written; `manifest` writes the beats and a rejected TSV, sizes a page so its response stays near 32 MB (from the engine's own bytes per feature with `--page-bytes`, else the sample) with no bound on a run, places point layers (`lon_key`/`lat_key`), and with `--engine-refused` drops servers the engine could not read. `--self-test` is in `make tools-selftest` |
 | `tools/wp_routes_sweep.py` | the WordPress method as a tool: `sweep` asks each host for its REST root (the homepage's `Link rel="https://api.w.org/"`, else `/wp-json`), its post types and one page of each collection, writing routes.tsv/probe.tsv; `manifest` turns probe.tsv into host-type beats and a rejected TSV. Hosts are normalised (`www.` dropped, one row per REST root) because `funq.jp` and `www.funq.jp` reached the same site and only `batch_exclusions.py` noticed |
 | `./bin/japanosint --host-agents` | the per-host User-Agent table (`core/host_agents.def`) as the engine resolved it: host, agent kind, the agent string, and the extra headers an `HA_BROWSER` host gets. The probe reads the same `.def`, so what it prints is what both send |
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |

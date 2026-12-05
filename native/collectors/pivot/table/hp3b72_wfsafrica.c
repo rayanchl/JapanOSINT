@@ -38,13 +38,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.SORT_NAME,properties.FULL_NAME,id",
     .description = "WFS 2.0 feature type 'geonode:malawi_settlement_pts' "
       "('malawi_settlement_pts') served by RCMRD (regional centre for "
       "mapping, East Africa) (geoportal.rcmrd.org). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 5,164 features on 2026-12-01, 28 properties (RC, "
+      "server declared 5,164 features on 2026-12-02, 28 properties (RC, "
       "UFI, UNI, DLAT, RAND_DLAT, DLONG, RAND_DLONG, LAT, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -65,13 +65,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'geonode:botswana_settlements' "
       "('botswana_settlements') served by RCMRD (regional centre for "
       "mapping, East Africa) (geoportal.rcmrd.org). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 1,929 features on 2026-12-01, 9 properties "
+      "server declared 1,929 features on 2026-12-02, 9 properties "
       "(SERVIR_BOT, PERIMETER, SETTLEMENT, SETTLEME_1, NAME, CENTR, "
       "POP1981, POP1991, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -90,13 +90,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'geonode:africa_dams' ('africa_dams') "
       "served by RCMRD (regional centre for mapping, East Africa) "
       "(geoportal.rcmrd.org). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 1,138 "
-      "features on 2026-12-01, 42 properties (CODE, REFA, REFB, "
+      "features on 2026-12-02, 42 properties (CODE, REFA, REFB, "
       "REF_LOC, NUM, NAME, ISO_3, GAUL_CODE, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -116,13 +116,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.TOWN_NAME,id",
     .description = "WFS 2.0 feature type 'geonode:ethiopia_major_settlements' "
       "('ethiopia_major_settlements') served by RCMRD (regional centre "
       "for mapping, East Africa) (geoportal.rcmrd.org). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 934 features on 2026-12-01, 22 properties "
+      "server declared 934 features on 2026-12-02, 22 properties "
       "(ETTOWN01CO, ETTOWN01_1, TOWN_NAME, POP, WEREDA, REGION, ZONES, "
       "POPURB, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -143,13 +143,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.SORT_NAME,properties.FULL_NAME,id",
     .description = "WFS 2.0 feature type 'geonode:eritrea_settlements' "
       "('eritrea_settlements') served by RCMRD (regional centre for "
       "mapping, East Africa) (geoportal.rcmrd.org). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 896 features on 2026-12-01, 22 properties (RC, "
+      "server declared 896 features on 2026-12-02, 22 properties (RC, "
       "UFI, UNI, DLAT, DLONG, LAT, LONG, MGRS, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -168,13 +168,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,properties.ORIG_NAME,id",
     .description = "WFS 2.0 feature type 'geonode:RCoE_Protected_Areas_Point_Data' "
       "('RCoE_Protected_Areas_Point_Data') served by RCMRD (regional "
       "centre for mapping, East Africa) (geoportal.rcmrd.org). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 449 features on 2026-12-01, 31 "
+      "startIndex. The server declared 449 features on 2026-12-02, 31 "
       "properties (fid_1, FID, OBJECTID, WDPAID, WDPA_PID, PA_DEF, "
       "NAME, ORIG_NAME, ...), geometry MultiPoint. Enumerated from the "
       "server's own GetCapabilities." },
@@ -193,13 +193,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.ADM2_NAME,properties.ROAD_NAME,id",
     .description = "WFS 2.0 feature type 'geonode:burundi_major_roads_1' "
       "('burundi_major_roads_1') served by RCMRD (regional centre for "
       "mapping, East Africa) (geoportal.rcmrd.org). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 278 features on 2026-12-01, 22 properties "
+      "server declared 278 features on 2026-12-02, 22 properties "
       "(OBJECTID, UNIFORM_ID, ADM2_NAME, ADM2_ID, ROAD_ID, ROAD_NAME, "
       "START_NODE, END_NODE, ...), geometry MultiLineString. Enumerated "
       "from the server's own GetCapabilities." },
@@ -221,14 +221,14 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.HC_NAME,id",
     .description = "WFS 2.0 feature type "
       "'geonode:uga_north_uganda_health_facility_jan_2011' "
       "('uga_north_uganda_health_facility_jan_2011') served by ICPAC "
       "(IGAD climate centre, East Africa) (geoportal.icpac.net). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 443 features on 2026-12-01, 19 "
+      "startIndex. The server declared 443 features on 2026-12-02, 19 "
       "properties (HC_NAME, OWNERSHIP, HC_TYPE, STATUS, X_RAW, Y_RAW, "
       "COMMENT, UPDATES, ...), geometry Point. Enumerated from the "
       "server's own GetCapabilities." },
@@ -247,14 +247,14 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'geonode:ken_railway_bridges_dbo' "
       "('ken_railway_bridges_dbo') served by ICPAC (IGAD climate "
       "centre, East Africa) (geoportal.icpac.net). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
       "ordered by TSLINE_ID. The server declared 42 features on "
-      "2026-12-01, 10 properties (FNODE_, TNODE_, LENGTH, TSLINE_, "
+      "2026-12-02, 10 properties (FNODE_, TNODE_, LENGTH, TSLINE_, "
       "TSLINE_ID, TSLNTYPE, TSLNTYPETX, TSLNSTAT, ...), geometry "
       "MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -275,13 +275,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'geonode:healthsites' ('healthsites') "
       "served by ICPAC (IGAD climate centre, East Africa) "
       "(geoportal.icpac.net). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 7,759 "
-      "features on 2026-12-01, 15 properties (date_modif, name, "
+      "features on 2026-12-02, 15 properties (date_modif, name, "
       "what3words, completene, source_url, version, nature_of, "
       "ownership, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -302,13 +302,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'geonode:GHA_HOSPITALS' ('GHA_HOSPITALS') "
       "served by ICPAC (IGAD climate centre, East Africa) "
       "(geoportal.icpac.net). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 3,468 "
-      "features on 2026-12-01, 27 properties (fid, name, name_en, "
+      "features on 2026-12-02, 27 properties (fid, name, name_en, "
       "amenity, buildng, helthcr, hlthc_1, oprtr_t, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -328,13 +328,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.TOWN_NAME,id",
     .description = "WFS 2.0 feature type 'geonode:ethiopia_major_settlements' "
       "('ethiopia_major_settlements') served by ICPAC (IGAD climate "
       "centre, East Africa) (geoportal.icpac.net). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 934 features on 2026-12-01, 22 properties "
+      "server declared 934 features on 2026-12-02, 22 properties "
       "(ETTOWN01CO, ETTOWN01_1, TOWN_NAME, POP, WEREDA, REGION, ZONES, "
       "POPURB, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -355,13 +355,13 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'geonode:ICPAC_small_airport' "
       "('ICPAC_small_airport') served by ICPAC (IGAD climate centre, "
       "East Africa) (geoportal.icpac.net). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 805 features on 2026-12-01, 18 properties (fid, id, "
+      "declared 805 features on 2026-12-02, 18 properties (fid, id, "
       "ident, type, name, elvtn_f, contnnt, is_cntr, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -372,22 +372,22 @@ static const hp_source HP3B72_WFSAFRICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ke\",\"infrastructure\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3ARegional_dams&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://geoportal.icpac.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3ARegional_dams&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,properties.name_fr,id",
     .description = "WFS 2.0 feature type 'geonode:Regional_dams' ('Regional_dams') "
       "served by ICPAC (IGAD climate centre, East Africa) "
-      "(geoportal.icpac.net). GetFeature as GeoJSON in EPSG:4326, 500 "
+      "(geoportal.icpac.net). GetFeature as GeoJSON in EPSG:4326, 1000 "
       "features a page by startIndex. The server declared 182 features "
-      "on 2026-12-01, 55 properties (fid, full_id, osm_id, osm_type, "
+      "on 2026-12-02, 55 properties (fid, full_id, osm_id, osm_type, "
       "waterway, name_fr, name_ar, name, ...), geometry Point. "
       "Enumerated from the server's own GetCapabilities." },
 };

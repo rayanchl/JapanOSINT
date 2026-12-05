@@ -246,11 +246,11 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_ROUTE_SEMANTIC` |  | `core/service_vec.c`, `core/service_vec_pod.c` |
 | `JO_ROUTE_TOPK` |  | `core/service_vec.c` |
 | `JO_RSS_MAX_ITEMS` |  | `collectors/feed/generated/vsrc16_jp_research_1.c`, `lib/rss_atom.c` |
-| `JO_SANC_MAX_ITEMS` | `2000` | `collectors/sources/sanc_common.inc` |
-| `JO_SANC_MAX_ROWS` | `5000` | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_hhs_oig_exclusions.c`, `collectors/sources/sanc_ofac_consolidated.c` and 3 more |
-| `JO_SANC_OIG_MB` | `4` | `collectors/sources/sanc_hhs_oig_exclusions.c` |
-| `JO_SANC_OS_MB` | `12` | `collectors/sources/sanc_common.inc` |
-| `JO_SANC_SDN_TAIL_MB` | `48` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
+| `JO_SANC_MAX_ITEMS` |  | `collectors/sources/sanc_common.inc` |
+| `JO_SANC_MAX_ROWS` |  | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_uk_sanctions_list.c` |
+| `JO_SANC_OIG_MB` |  | `collectors/sources/sanc_hhs_oig_exclusions.c` |
+| `JO_SANC_OS_MB` |  | `collectors/sources/sanc_common.inc` |
+| `JO_SANC_SDN_TAIL_MB` | `0` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
 | `JO_SCHED_BACKOFF_CAP_SEC` | `86400` | `core/scheduler.c` |
 | `JO_SCHED_DEADLINE_SEC` | `300` | `core/scheduler.c` |
 | `JO_SCHED_INTERVAL_SEC` |  | `core/cadence.c` |

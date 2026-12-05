@@ -17,6 +17,7 @@
 #include "htmlparse.h"   /* the one anchor scanner + dedupe set */
 #include "datetok.h"     /* {date…} tokens, shared with the VJSON fleet */
 #include "jocore.h"      /* jo_memmem: memmem() is not declared without _GNU_SOURCE */
+#include "geompoint.h"   /* geo_representative_point: one copy, shared with lib/geojson.c */
 #include "../core/httpclient.h"
 #include "../third_party/cJSON.h"
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
@@ -39,6 +40,17 @@
  * can never mistake a truncated record for a complete one. */
 #define HP_MAX_PROPS     2048   /* exhaustive-ok: memory guard, stamped     */
 #define HP_MAX_ARR        256   /* exhaustive-ok: memory guard, stamped     */
+/* A COORDINATE ARRAY IS NEVER CUT (2026-12-02). HP_MAX_ARR used to apply to
+ * every array alike, so a polygon ring kept its first 256 vertices and the
+ * record was stamped `_array_truncated` — disclosed, and still a shape nobody
+ * could draw. A nested array holding nothing but numbers (GeoJSON
+ * `coordinates`, Esri `rings` / `paths`, a numeric series) that would be cut
+ * by HP_MAX_ARR, or that has more than this many numbers in it, is kept WHOLE
+ * instead of flattened: see hp_keep_whole() and hp_geom_capture(). Below the
+ * bound it is flattened exactly as before, so a record that was complete
+ * keeps byte-identical properties (and `lat_key = geometry.coordinates.1`
+ * keeps resolving on a point). */
+#define HP_MAT_FLAT_LEAVES 1024
 #define HP_MAX_DEPTH        8   /* exhaustive-ok: memory guard, stamped     */
 #define HP_HTTP_TIMEOUT 20000
 /* The page ceiling for a row that declares its own paging is jo_page_max()
@@ -996,6 +1008,83 @@ static void hp_find_array(cJSON *node, int depth, const char *path, hp_arrfind *
  * of fields a row happens to name. The three memory bounds below are set far
  * above any real record, and hitting one is recorded in `*drops`/`*trunc` so the
  * caller can stamp the record instead of shipping a quietly incomplete one. */
+/* How many numbers a nested array holds, when it holds NOTHING ELSE: -1 as
+ * soon as a string, object, bool or null turns up, or past eight levels. Sets
+ * *too_long when any level has more elements than HP_MAX_ARR — the case the
+ * flatten would cut. */
+static long hp_matrix_leaves(const cJSON *a, int depth, int *too_long) {
+  if (depth > 8 || !cJSON_IsArray(a)) return -1;
+  long n = 0; int len = 0;
+  const cJSON *ch;
+  cJSON_ArrayForEach(ch, a) {
+    len++;
+    if (cJSON_IsNumber(ch)) n++;
+    else if (cJSON_IsArray(ch)) {
+      long m = hp_matrix_leaves(ch, depth + 1, too_long);
+      if (m < 0) return -1;
+      n += m;
+    } else return -1;
+  }
+  if (len > HP_MAX_ARR) *too_long = 1;
+  return n;
+}
+
+/* Is `a` a numeric array the flatten cannot hold whole? */
+static int hp_keep_whole(const cJSON *a) {
+  int too_long = 0;
+  long n = hp_matrix_leaves(a, 0, &too_long);
+  return n > 0 && (too_long || n > HP_MAT_FLAT_LEAVES);
+}
+
+/* The record's own GeoJSON geometry, when it has one that places on Earth.
+ *
+ * A VGEO row has always stored a feature's geometry whole in the item's
+ * `geometry` column (lib/geojson.c); an hpengine row reading the same
+ * FeatureCollection flattened it into `geometry.coordinates.0.0.N.0` and cut
+ * each ring at HP_MAX_ARR. The geometry goes to the column here too, whole,
+ * and gives the record its representative point when the row declares no
+ * `lat_key`/`lon_key` of its own.
+ *
+ * Narrow on purpose: a top-level `geometry` OBJECT whose `type` is one of the
+ * six coordinate-bearing GeoJSON types, whose representative point computes,
+ * and whose point is inside lon +-180 / lat +-90. A projected CRS served as
+ * GeoJSON fails the last test and stays out of the column, as it does in
+ * lib/geojson.c (a wrong shape on the map is worse than none); its
+ * coordinates are then kept whole in the properties by hp_keep_whole().
+ *
+ * These point INTO the record being flattened, so they are valid from the
+ * flatten to the emit that follows it and no longer: hp_flat_reset() clears
+ * them, and so do hp_emit_record() and hp_collision_map() on the way out.
+ * _Thread_local for the reason g_flat_drops is. */
+static _Thread_local const cJSON *g_kept_geom = NULL;
+static _Thread_local double g_kept_lat = 0, g_kept_lon = 0;
+static _Thread_local int g_in_kept_geom = 0;   /* the walk is inside that geometry      */
+static _Thread_local int g_geom_omitted = 0;   /* its coordinates are NOT in the flat   */
+
+static void hp_geom_clear(void) {
+  g_kept_geom = NULL; g_kept_lat = g_kept_lon = 0;
+  g_in_kept_geom = 0; g_geom_omitted = 0;
+}
+
+static void hp_geom_capture(const cJSON *rec) {
+  hp_geom_clear();
+  if (!cJSON_IsObject(rec)) return;
+  cJSON *g = cJSON_GetObjectItemCaseSensitive((cJSON *)rec, "geometry");
+  if (!cJSON_IsObject(g)) return;
+  const cJSON *t = cJSON_GetObjectItemCaseSensitive(g, "type");
+  if (!cJSON_IsString(t) || !t->valuestring) return;
+  static const char *TYPES[] = { "Point", "MultiPoint", "LineString",
+                                 "MultiLineString", "Polygon", "MultiPolygon", NULL };
+  int known = 0;
+  for (int i = 0; TYPES[i] && !known; i++) known = !strcmp(t->valuestring, TYPES[i]);
+  if (!known) return;
+  if (!cJSON_IsArray(cJSON_GetObjectItemCaseSensitive(g, "coordinates"))) return;
+  double lat = 0, lon = 0;
+  if (!geo_representative_point(g, &lat, &lon)) return;
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return;
+  g_kept_geom = g; g_kept_lat = lat; g_kept_lon = lon;
+}
+
 static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
                          int depth, int *drops, int *trunc) {
   if (!node) return;
@@ -1021,8 +1110,24 @@ static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
       cJSON_AddNumberToObject(out, key, ch->valuedouble);
     else if (cJSON_IsBool(ch))
       cJSON_AddBoolToObject(out, key, cJSON_IsTrue(ch));
-    else if (cJSON_IsObject(ch) || cJSON_IsArray(ch))
+    else if (cJSON_IsArray(ch) && hp_keep_whole(ch)) {
+      /* Kept whole, never cut. Inside the geometry that is going to the
+       * item's `geometry` column the coordinates are already kept there, so
+       * they are not copied into the properties a second time; anywhere else
+       * the array is stored under its own key as the JSON text it arrived as. */
+      if (g_in_kept_geom) g_geom_omitted = 1;
+      else {
+        char *js = cJSON_PrintUnformatted(ch);
+        if (js) { cJSON_AddStringToObject(out, key, js); free(js); }
+        else if (trunc) (*trunc)++;
+      }
+    }
+    else if (cJSON_IsObject(ch) || cJSON_IsArray(ch)) {
+      int kept = (g_kept_geom && ch == g_kept_geom);
+      if (kept) g_in_kept_geom++;
       hp_flatten_c(ch, key, out, depth + 1, drops, trunc);
+      if (kept) g_in_kept_geom--;
+    }
   }
 }
 
@@ -1039,7 +1144,9 @@ static void hp_flatten_c(const cJSON *node, const char *prefix, cJSON *out,
 static _Thread_local int g_flat_drops = 0, g_flat_trunc = 0;
 
 static void hp_flatten(const cJSON *node, const char *prefix, cJSON *out, int depth) {
-  if (depth == 0) { g_flat_drops = 0; g_flat_trunc = 0; }
+  /* Depth 0 is a new record: its counters start at zero and its geometry, if
+   * it has one, is found before the walk so the walk knows not to cut it. */
+  if (depth == 0) { g_flat_drops = 0; g_flat_trunc = 0; hp_geom_capture(node); }
   hp_flatten_c(node, prefix, out, depth, &g_flat_drops, &g_flat_trunc);
 }
 
@@ -1049,7 +1156,7 @@ static void hp_flatten(const cJSON *node, const char *prefix, cJSON *out, int de
  * last JSON record flattened on this thread had left there: an XML or IANA
  * record was stamped `_fields_dropped` it never had and filed a false
  * id-keys-truncated notice. Called per record, before hp_emit_record. */
-static void hp_flat_reset(void) { g_flat_drops = 0; g_flat_trunc = 0; }
+static void hp_flat_reset(void) { g_flat_drops = 0; g_flat_trunc = 0; hp_geom_clear(); }
 
 /* Value for `name` in a flattened map: exact dotted key first, then any key
  * whose last segment matches (so "siege.nom" answers a "nom" request).
@@ -1833,6 +1940,30 @@ static void hp_fnv_hex(const char *s, char out[17]) {
   snprintf(out, 17, "%016llx", h);
 }
 
+/* The content hash of the record just flattened: its flattened JSON, plus its
+ * geometry when the coordinates were kept out of the flat (hp_geom_capture).
+ * Without the second half two features sharing a key and differing only in a
+ * large shape would hash alike and collapse as "byte-identical". A record
+ * whose coordinates ARE in the flat hashes exactly as it always did. Used by
+ * the collision guard and by the emitter, which must agree. */
+static void hp_content_hash(const cJSON *flat, const char *fallback, char out[17]) {
+  char *js = cJSON_PrintUnformatted(flat);
+  if (js && g_geom_omitted && g_kept_geom) {
+    char *gs = cJSON_PrintUnformatted(g_kept_geom);
+    if (gs) {
+      size_t a = strlen(js), b = strlen(gs);
+      char *cat = malloc(a + b + 2);
+      if (cat) {
+        memcpy(cat, js, a); cat[a] = '\n'; memcpy(cat + a + 1, gs, b + 1);
+        free(js); js = cat;
+      }
+      free(gs);
+    }
+  }
+  hp_fnv_hex(js ? js : (fallback ? fallback : ""), out);
+  free(js);
+}
+
 /* ── the uid collision guard ──────────────────────────────────────────────
  *
  * `records=N` in a run line counts emit() CALLS. It says nothing about how many
@@ -2081,10 +2212,7 @@ static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
      * occurrence numbers can be assigned in one pass over the page. Same
      * input (the flattened record's JSON) and same function, for the reason
      * the note below gives about deriving a key twice. */
-    if (ck) {
-      char *js = cJSON_PrintUnformatted(flat);
-      if (js) { hp_fnv_hex(js, ck[cm].key); ck[cm].idx = i; cm++; free(js); }
-    }
+    if (ck) { hp_content_hash(flat, NULL, ck[cm].key); ck[cm].idx = i; cm++; }
     /* Buffer sizes and pick modes IDENTICAL to hp_emit_record's, so the key
      * this guard derives is the key the emitter derives. */
     char sc_t[HP_PICK_TEXT_CAP], sc_r[64], lastbuf[64];
@@ -2154,6 +2282,7 @@ static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
     st->dup_ord = ord;      /* owned by the caller's dupmap lifetime, below */
   }
   free(ck);
+  hp_geom_clear();   /* the last record's geometry pointer must not outlive this pass */
 
   if (!flagged) { free(dup); free(ord); st->dup_ord = NULL; return NULL; }
   return dup;
@@ -2322,10 +2451,8 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
    * with `$record`: its occurrence numbers hash the row id too.) */
   int record_keyed = s->id_keys && !strcmp(s->id_keys, "$record") && !strncmp(kpart, "r:", 2);
   if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
-    char *js = cJSON_PrintUnformatted(flat);
     char chash[17];
-    hp_fnv_hex(js ? js : title, chash);
-    free(js);
+    hp_content_hash(flat, title, chash);
     /* A content hash separates records that merely SHARE a key. It cannot
      * separate records that share their content, and on an occurrence register
      * those are different events — see hp_source.occurrence_rows. The
@@ -2391,6 +2518,17 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   if (geo_named && (lat != 0.0 || lon != 0.0)) {
     it.has_geo = 1; it.lat = lat; it.lon = lon;
   }
+  /* The record's own GeoJSON geometry, whole (hp_geom_capture). The row's
+   * declared coordinates win when it has them; otherwise the geometry's
+   * representative point places the record, as it does for a VGEO row. */
+  char *geomtxt = NULL;
+  if (g_kept_geom) {
+    geomtxt = cJSON_PrintUnformatted(g_kept_geom);
+    if (geomtxt) {
+      it.geometry_geojson = geomtxt;
+      if (!it.has_geo) { it.has_geo = 1; it.lat = g_kept_lat; it.lon = g_kept_lon; }
+    }
+  }
   /* A record the SINK refused is a discard too, and it was invisible: the run
    * line just showed a smaller `emitted` and looked like a shortfall with no
    * cause. Counted so the two reasons a record does not land — no content, and
@@ -2398,6 +2536,8 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   if (st->sink->emit(st->sink, &it) >= 0) st->emitted++;
   else                                    st->refused++;
   free(props);
+  free(geomtxt);
+  hp_geom_clear();
 }
 
 /* ── per-mode drivers ────────────────────────────────────────────────────── */
@@ -6152,7 +6292,7 @@ dated_restart:;
      * and the truncation notice then said 0 records were used while the sink
      * held every record of the earlier pages. */
     out = st.emitted;
-    /* The inflated ZIP entry — up to JO_ZIP_MAX_OUT (256 MB) per page, and it
+    /* The inflated ZIP entry — as large as the archive makes it ($JO_ZIP_MAX_OUT bounds it when set), and it
      * was never freed: 30 runs of a row serving a 2 MB entry held 60 MB. */
     free(unz);
     http_response_free(&hr);

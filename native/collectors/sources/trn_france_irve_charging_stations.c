@@ -46,11 +46,12 @@
  * (dataset "Infrastructures de recharge … Données ouvertes QualiCharge",
  * resource 8bb0a6e2…) is a separate upstream and is not read here.
  *
- * THE BODY CEILING. 100 MB is over core/httpclient.c's 64 MB default, which
- * fails CLOSED (the transfer aborts and nothing is stored). The fetch asks for
- * this call's own ceiling through http_request_max(): the operator's
- * `http_body_ceiling_bytes` for this source when one is set
- * (ctx->body_ceiling), else IRVE_MAX_BODY. An explicit $JO_HTTP_MAX_BODY still
+ * THE BODY CEILING (history: the client's 64 MB default is gone since
+ * 2026-11-30 and this collector's own 256 MB since 2026-12-02; what is left
+ * is the operator's). 100 MB was over core/httpclient.c's 64 MB default, which
+ * failed CLOSED (the transfer aborts and nothing is stored). The fetch passes
+ * the operator's `http_body_ceiling_bytes` for this source when one is set
+ * (ctx->body_ceiling), else none. An explicit $JO_HTTP_MAX_BODY still
  * clamps it, and the ceiling is still enforced on the decompressed stream
  * (static.data.gouv.fr serves the CSV uncompressed anyway). The ceiling is
  * this row's alone and is restored when the fetch returns, so the 64 MB
@@ -87,11 +88,10 @@
 #define IRVE_META_URL "https://www.data.gouv.fr/api/1/datasets/" IRVE_DATASET \
                       "/resources/" IRVE_RESOURCE "/"
 #define IRVE_PERMALINK "https://www.data.gouv.fr/api/1/datasets/r/" IRVE_RESOURCE
-/* 100 MB measured; 256 MB leaves room for the register to grow (it gains
- * charge points every week) without the fetch failing closed, and a body past
- * it is still refused rather than truncated. The FALLBACK, not the policy:
- * the operator's per-source ceiling arrives on ctx->body_ceiling and wins. */
-#define IRVE_MAX_BODY (256u * 1024u * 1024u)
+/* 100 MB measured. No ceiling of this collector's own since 2026-12-02: the
+ * 256 MB it passed dates from the HTTP client's 64 MB default, which is gone,
+ * so it had become a limit only this source had. An operator's per-source
+ * limit (ctx->body_ceiling) or $JO_HTTP_MAX_BODY still applies. */
 /* Records per csv_parse_wellformed() call — a memory bound on one parse, not
  * on the run: every slice is read. */
 #define IRVE_SLICE 2000
@@ -276,19 +276,16 @@ static void irve_emit(void *ud, const cJSON *row) {
  * over from the response rather than copied: a strdup would hold the file
  * twice at the peak. */
 static char *irve_fetch(const source_ctx *ctx, const char *url, size_t *len) {
-  size_t ceiling = ctx->body_ceiling ? ctx->body_ceiling : IRVE_MAX_BODY;
   http_response r = {0};
   int rc = http_request_max(ctx->http, "GET", url, NULL, NULL, 0, 600000, 2,
-                            ceiling, &r);
+                            ctx->body_ceiling, &r);
   if (rc != 0 || r.status < 200 || r.status >= 300 || !r.body) {
-    /* The ceiling named is the one ASKED for: an explicit $JO_HTTP_MAX_BODY
-     * clamps it below that, and core/httpclient.c logs the ceiling that bit
-     * ("response exceeded N byte ceiling") on the line before this one. */
+    /* core/httpclient.c logs the ceiling that bit ("response exceeded N byte
+     * ceiling") on the line before this one, when one did. */
     fprintf(stderr, "[" IRVE_ID "] GET %s failed: status=%ld transport=%d "
-            "(asked for a %zu-byte body ceiling, which an explicit "
-            "$JO_HTTP_MAX_BODY clamps; a file past it needs this source's "
-            "http_body_ceiling_bytes setting raised)\n", url, r.status,
-            http_last_transport_error(), ceiling);
+            "(a body ceiling applies only when this source's "
+            "http_body_ceiling_bytes setting or $JO_HTTP_MAX_BODY sets one)\n",
+            url, r.status, http_last_transport_error());
     http_response_free(&r);
     return NULL;
   }

@@ -14,11 +14,11 @@ their publishers have since withdrawn.
 
 | beat | servers | rows | features declared | cycle |
 | --- | --- | --- | --- | --- |
-| `hp3b72_wfseurope` | 37 | 242 | 22,911,082 | 31 |
-| `hp3b72_wfslatam` | 16 | 98 | 3,425,186 | 20 |
-| `hp3b72_wfsintl` | 6 | 42 | 730,033 | 8 |
-| `hp3b72_wfsnamerica` | 6 | 40 | 564,634 | 3 |
-| `hp3b72_wfsasiapac` | 4 | 20 | 6,494,508 | 7 |
+| `hp3b72_wfseurope` | 37 | 242 | 22,911,082 | 12 |
+| `hp3b72_wfslatam` | 16 | 98 | 3,425,186 | 3 |
+| `hp3b72_wfsintl` | 6 | 42 | 730,033 | 2 |
+| `hp3b72_wfsnamerica` | 6 | 40 | 564,634 | 0 |
+| `hp3b72_wfsasiapac` | 4 | 20 | 6,494,508 | 4 |
 | `hp3b72_wfsafrica` | 2 | 14 | 24,421 | 0 |
 
 At most seven layers a server, chosen by what the layer's own title names:
@@ -76,15 +76,46 @@ coordinates, requested in EPSG:4326).
   (`ENGINE_REFUSED`, `docs/engine-refused-batch72.tsv`); the engine's security
   level is not lowered for one server.
 
-## Pages and runs sized by bytes
+## Page size, and no bound on a run (changed 2026-12-02)
 
-A layer of large polygons is megabytes per hundred features, and the engine
-keeps the first 256 vertices of each ring (it stamps `_array_truncated`), so
-most of those bytes are not stored. Two bounds, both from the five-feature
-sample: a page stays under 2.5 MB (1,000 features, else 500, 200, 100, 50,
-20), and a run under 50 MB — a cycling layer of heavy polygons reads fewer
-pages a run and takes longer to come round, instead of moving 200 pages of
-2.3 MB from a public server every run. 69 rows cycle.
+As first shipped, this batch bounded a page at 2.5 MB and a RUN at 50 MB, and
+the engine cut each polygon ring at 256 vertices. Both are gone, on the
+owner's instruction that nothing we receive is capped by size.
+
+* **Geometry is stored whole.** `lib/hpengine.c` puts a record's GeoJSON
+  geometry in the item's `geometry` column, as the VGEO collectors always
+  have, and places the record at the geometry's representative point when the
+  row declares no `lat_key`/`lon_key`. Measured on NatureScot's SSSI layer:
+  the River Tweed site is one 2,889,230-byte MultiPolygon, stored whole, where
+  it had been `geometry.coordinates.0.0.0.0 … .255.1`. `hptest` 65–65j.
+* **No byte bound on a run.** A type that fits in 200 requests is read whole
+  every run, whatever it weighs. 69 rows cycled under the 50 MB bound; **21**
+  cycle now, every one because it holds more than 200,000 features (212 to
+  14,313 requests at 1,000 a page). That is the tree's request-count
+  convention, not a size limit.
+* **A page is sized from the engine's own reading.** The five-feature sample
+  over-estimated a layer's weight about tenfold (it put NatureScot at 20 a
+  page; 1,000 of its features are 16 MB). All 179 rows whose page changed were
+  re-run at 1,000 a page: 178 stored records, and the bytes each moved are in
+  `docs/measured-page-bytes-batch72.tsv`. One reading set the remaining rule:
+  1,000 fishing-effort polygons from EMODnet are a 578 MB response and cost
+  7.5 GB of memory to hold as a parsed tree, about thirteen times the text.
+  So a page is the largest of 1,000, 500, 200, 100, 50, 20, 10 or 5 features
+  whose measured response stays near 32 MB. That bounds what one request
+  holds in memory; every page is still read. 417 paged rows: 382 read 1,000 a
+  page, 21 read 500, 7 read 200, 5 read 100, 2 read 50.
+* **Re-measured at the page sizes that ship**: the 35 rows that read fewer
+  than 1,000 a page were run again (34 stored, the 35th is the withdrawn type
+  below), and the probe was re-run on all 456 rows on 2026-12-04: 454 PASS
+  (`docs/probe-sources-batch72.tsv`). INPE's hydrography layer answered that
+  probe with a 504 after 91 s and a direct read in 15 s the same minute; the
+  engine had stored its two pages two days earlier, and the row stays.
+  NatureScot's SSSI layer, unbraked: 15,877 of 15,877 in 17 requests, 118 MB,
+  51 s, where it had needed four weekly runs.
+* **One type was withdrawn between the two sweeps.** CWFIS's `public:nbac`
+  (National Burned Area Composite) answered 50,831 features on 2026-12-01 and
+  "Feature type public:nbac unknown" on 2026-12-02; the server's capabilities
+  no longer list it. The row is kept and listed in `docs/down-sources.tsv`.
 
 ## Measured through the engine
 

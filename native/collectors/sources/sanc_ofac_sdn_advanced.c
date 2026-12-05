@@ -89,12 +89,31 @@ static char *sdn_open_attr(const char *open, const char *end, const char *attr) 
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   /* ---- 1. the code tables, from the head of the file --------------------- */
+  /* THE WHOLE EXPORT IN ONE REQUEST, unless the operator sets
+   * JO_SANC_SDN_TAIL_MB (2026-12-02; the default used to be the last 48 MB
+   * and 5,000 parties, so every designation before that window was never
+   * fetched). With the variable set the two ranged requests of the SIZE
+   * STRATEGY note above are made instead. */
+  int tail_mb = sanc_env_int("JO_SANC_SDN_TAIL_MB", 0);
+  char *whole = NULL;
+  size_t wlen = 0;
+  long wstatus = 0;
   size_t hlen = 0;
   long hstatus = 0;
-  char *head = sanc_http_get(ctx, SDN_ADV_URL, "Accept: application/xml, text/xml, */*",
-                             "Range: bytes=0-262143", NULL, 60000,
-                             "ofac-sdn-advanced", &hlen, &hstatus);
-  if (!head) return -1;
+  char *head;
+  if (tail_mb <= 0) {
+    whole = sanc_http_get(ctx, SDN_ADV_URL, "Accept: application/xml, text/xml, */*",
+                          NULL, NULL, 900000, "ofac-sdn-advanced", &wlen, &wstatus);
+    if (!whole) return -1;
+    head = whole;
+    hlen = wlen < 262144 ? wlen : 262144;      /* the code tables are in the head */
+    hstatus = wstatus;
+  } else {
+    head = sanc_http_get(ctx, SDN_ADV_URL, "Accept: application/xml, text/xml, */*",
+                         "Range: bytes=0-262143", NULL, 60000,
+                         "ofac-sdn-advanced", &hlen, &hstatus);
+    if (!head) return -1;
+  }
 
   sdn_code *ftypes = (sdn_code *)calloc(SDN_MAX_CODES, sizeof(sdn_code));
   sdn_code *subtypes = (sdn_code *)calloc(SDN_MAX_CODES, sizeof(sdn_code));
@@ -139,21 +158,23 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
                               atoi(y), atoi(m), atoi(d));
     free(y); free(m); free(d);
   }
-  free(head);
+  if (!whole) free(head);
 
-  /* ---- 2. the tail window, where the newest DistinctParty blocks live ---- */
-  int tail_mb = sanc_env_int("JO_SANC_SDN_TAIL_MB", 48);
-  char range[64];
-  snprintf(range, sizeof range, "Range: bytes=-%lld", (long long)tail_mb * 1048576LL);
-
+  /* ---- 2. the parties: the whole export, or the operator's tail window ---- */
   size_t tlen = 0;
   long tstatus = 0;
-  char *tail = sanc_http_get(ctx, SDN_ADV_URL, "Accept: application/xml, text/xml, */*",
-                             range, NULL, 300000, "ofac-sdn-advanced", &tlen, &tstatus);
+  char *tail;
+  if (whole) { tail = whole; tlen = wlen; tstatus = wstatus; }
+  else {
+    char range[64];
+    snprintf(range, sizeof range, "Range: bytes=-%lld", (long long)tail_mb * 1048576LL);
+    tail = sanc_http_get(ctx, SDN_ADV_URL, "Accept: application/xml, text/xml, */*",
+                         range, NULL, 300000, "ofac-sdn-advanced", &tlen, &tstatus);
+  }
   if (!tail) { free(ftypes); free(subtypes); free(ptypes); return -1; }
   const char *tend = tail + tlen;
 
-  int max_rows = sanc_env_int("JO_SANC_MAX_ROWS", 5000);
+  int max_rows = sanc_max_rows();
   int n = 0, parties = 0;
   const char *cur = tail;
   sanc_el party;
@@ -309,28 +330,26 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     if (rest > 0)
       jo_truncation_notice(sink, "ofac-sdn-advanced", SDN_ADV_URL, n,
                            (long)n + rest,
-                           "JO_SANC_MAX_ROWS (default 5000) stopped the row "
+                           "JO_SANC_MAX_ROWS (set by the operator) stopped the row "
                            "loop; the remaining <DistinctParty> blocks in the "
                            "downloaded tail window were counted but never "
                            "parsed or emitted. records_available counts that "
-                           "window only — the JO_SANC_SDN_TAIL_MB byte range "
-                           "is a further bound on the 125 MB export and the "
-                           "parties before it were never fetched at all",
-                           "raise JO_SANC_MAX_ROWS, and raise "
-                           "JO_SANC_SDN_TAIL_MB (or drop the Range header) to "
-                           "reach the rest of the export");
+                           "window only: with JO_SANC_SDN_TAIL_MB set it is "
+                           "the tail of the export, not the whole of it",
+                           "unset JO_SANC_MAX_ROWS (and JO_SANC_SDN_TAIL_MB) "
+                           "to read the whole export");
   }
   free(tail);
   free(ftypes); free(subtypes); free(ptypes);
 
   fprintf(stderr,
-          "[ofac-sdn-advanced] codes: %d feature/%d subtype; tail %d MB (http %ld); "
-          "%d parties seen, emitted %d\n", nft, nst, tail_mb, tstatus, parties, n);
+          "[ofac-sdn-advanced] codes: %d feature/%d subtype; %s (http %ld, %zu bytes); "
+          "%d parties seen, emitted %d\n", nft, nst,
+          whole ? "whole export" : "tail window (JO_SANC_SDN_TAIL_MB)", tstatus, tlen, parties, n);
   if (parties == 0) {
-    /* Not an honest empty: the SDN list is never empty. The layout moved and
-     * the tail window no longer reaches DistinctParties. */
-    fprintf(stderr, "[ofac-sdn-advanced] tail window contained no <DistinctParty> — "
-                    "raise JO_SANC_SDN_TAIL_MB\n");
+    /* Not an honest empty: the SDN list is never empty. */
+    fprintf(stderr, "[ofac-sdn-advanced] no <DistinctParty> in what was read — %s\n",
+            whole ? "the export's layout changed" : "raise or unset JO_SANC_SDN_TAIL_MB");
     return -1;
   }
   return 0;

@@ -38,14 +38,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_WELL_FACILITY_PERMIT_SP' ('Oil and "
       "Gas Well/Facility Area Permits') served by DataBC (British "
       "Columbia data warehouse) (openmaps.gov.bc.ca). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 33,640 features on 2026-12-01, 21 properties "
+      "server declared 33,640 features on 2026-12-02, 21 properties "
       "(OG_WELL_FACILITY_PERMIT_ID, LAND_ID, LAND_STAGE, "
       "LAND_STAGE_DESC, LAND_STAGE_EFF_DATE, LAND_CANCEL_DATE, "
       "APPLICATION_DETERMINATION_NUM, CONSTRUCTION_CODE, ...), geometry "
@@ -69,7 +69,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_PIPELINE_INSTLN_PERMIT_SP' ('Oil and "
@@ -77,7 +77,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
       "Columbia data warehouse) (openmaps.gov.bc.ca). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
       "ordered by OBJECTID. The server declared 19,540 features on "
-      "2026-12-01, 15 properties (OG_PIPELINE_INSTLN_PERMIT_ID, "
+      "2026-12-02, 15 properties (OG_PIPELINE_INSTLN_PERMIT_ID, "
       "PROJECT_NUMBER, SEGMENT_NUMBER, INSTALLATION_NUMBER, "
       "INSTALLATION_TYPE, INSTALLATION_TYPE_DESC, "
       "APPLICATION_DETERMINATION_NUM, ACTIVITY_APPROVAL_DATE, ...), "
@@ -92,26 +92,25 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ca\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub%3AWHSE_MINERAL_TENURE.OG_ROAD_AREA_PERMIT_SP&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326&sortBy=OBJECTID",
+    .url = "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub%3AWHSE_MINERAL_TENURE.OG_ROAD_AREA_PERMIT_SP&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326&sortBy=OBJECTID",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 65,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_ROAD_AREA_PERMIT_SP' ('Energy "
       "Regulator Road Right of Way Permits') served by DataBC (British "
       "Columbia data warehouse) (openmaps.gov.bc.ca). GetFeature as "
-      "GeoJSON in EPSG:4326, 200 features a page by startIndex, ordered "
-      "by OBJECTID. The server declared 10,244 features on 2026-12-01, "
-      "23 properties (OG_ROAD_AREA_PERMIT_ID, LAND_ID, ROAD_NUMBER, "
-      "ROAD_SEGMENT, LAND_STAGE, LAND_STAGE_DESC, LAND_STAGE_EFF_DATE, "
-      "LAND_CANCEL_DATE, ...), geometry Polygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
+      "ordered by OBJECTID. The server declared 10,244 features on "
+      "2026-12-02, 23 properties (OG_ROAD_AREA_PERMIT_ID, LAND_ID, "
+      "ROAD_NUMBER, ROAD_SEGMENT, LAND_STAGE, LAND_STAGE_DESC, "
+      "LAND_STAGE_EFF_DATE, LAND_CANCEL_DATE, ...), geometry Polygon. "
+      "Enumerated from the server's own GetCapabilities." },
 
   { .id = "JO72_WFS_172EBB01A7", .name = "DataBC (British Columbia data warehouse) — Energy Regulator Road "
       "Segment Permits "
@@ -128,7 +127,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_ROAD_SEGMENT_PERMIT_SP' ('Energy "
@@ -136,7 +135,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
       "Columbia data warehouse) (openmaps.gov.bc.ca). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
       "ordered by OBJECTID. The server declared 10,239 features on "
-      "2026-12-01, 17 properties (OG_ROAD_SEGMENT_PERMIT_ID, "
+      "2026-12-02, 17 properties (OG_ROAD_SEGMENT_PERMIT_ID, "
       "ROAD_NUMBER, SEGMENT_NUMBER, ROAD_WIDTH, ROAD_TYPE, "
       "ROAD_TYPE_DESC, STATUS, APPLICATION_DETERMINATION_NUM, ...), "
       "geometry LineString. Enumerated from the server's own "
@@ -160,7 +159,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.STREAM_WATERCOURSE_NAME,id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_STREAM_IMPACT_PERMIT_SP' ('Energy "
@@ -168,7 +167,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
       "DataBC (British Columbia data warehouse) (openmaps.gov.bc.ca). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
       "startIndex, ordered by OBJECTID. The server declared 26,745 "
-      "features on 2026-12-01, 19 properties "
+      "features on 2026-12-02, 19 properties "
       "(OG_STREAM_IMPACT_PERMIT_ID, CHANGE_INABOUT_NUMBER, LOCATION_ID, "
       "LOCATION_TYPE, LOCATION_TYPE_DESC, STREAM_WATERCOURSE_NAME, "
       "STREAM_RIPARIAN_CLASS_CODE, BANK_FULL_STREAM_WIDTH, ...), "
@@ -192,7 +191,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.FACILITY_NAME,id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_FACILITY_LOCATNS_PERMIT_SP' ('Oil "
@@ -200,7 +199,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
       "Columbia data warehouse) (openmaps.gov.bc.ca). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex, "
       "ordered by OBJECTID. The server declared 11,726 features on "
-      "2026-12-01, 16 properties (OG_FACILITY_LOCATN_PERMIT_ID, "
+      "2026-12-02, 16 properties (OG_FACILITY_LOCATN_PERMIT_ID, "
       "FACILITY_ID, FACILITY_TYPE, FACILITY_TYPE_DESC, FACILITY_NAME, "
       "STATUS, MAXIMUM_H2S_PERCENT, APPLICATION_DETERMINATION_NUM, "
       "...), geometry Point. Enumerated from the server's own "
@@ -218,24 +217,23 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 46,
+    .page_max = 126,
     .page_param = "startIndex",
-    .page_resume = 1,
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type "
       "'pub:WHSE_MINERAL_TENURE.OG_ASSOC_ANCILLARY_PERMIT_SP' ('Energy "
       "Regulator Associated and Ancillary Permits') served by DataBC "
       "(British Columbia data warehouse) (openmaps.gov.bc.ca). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex, ordered by OBJECTID, read over a cycle of 46 pages a "
-      "run. The server declared 100,484 features on 2026-12-01, 26 "
-      "properties (OG_ASSOC_ANCILLARY_PERMIT_ID, LAND_ID, "
-      "ASSOC_ANC_NUM, SITE_TYPE, SITE_TYPE_DESC, STATUS, LAND_STAGE, "
-      "LAND_STAGE_DESC, ...), geometry Polygon. Enumerated from the "
-      "server's own GetCapabilities." },
+      "startIndex, ordered by OBJECTID. The server declared 100,484 "
+      "features on 2026-12-02, 26 properties "
+      "(OG_ASSOC_ANCILLARY_PERMIT_ID, LAND_ID, ASSOC_ANC_NUM, "
+      "SITE_TYPE, SITE_TYPE_DESC, STATUS, LAND_STAGE, LAND_STAGE_DESC, "
+      "...), geometry Polygon. Enumerated from the server's own "
+      "GetCapabilities." },
 
   { .id = "JO72_WFS_3F251D5229", .name = "NOAA NCEP — hazards [wwa:hazards]",
     .name_ja = "NOAA NCEP — hazards [wwa:hazards]",
@@ -251,12 +249,12 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'wwa:hazards' ('hazards') served by NOAA "
       "NCEP (opengeo.ncep.noaa.gov). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 42,244 features on 2026-12-01, 18 properties "
+      "declared 42,244 features on 2026-12-02, 18 properties "
       "(expiration, sig, wfo, msg_type, phenom, url, prod_type, "
       "issuance, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -276,12 +274,12 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'nws:radar_sites' ('radar_sites') served by "
       "NOAA NCEP (opengeo.ncep.noaa.gov). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 218 features on 2026-12-01, 9 properties (rda_id, "
+      "declared 218 features on 2026-12-02, 9 properties (rda_id, "
       "rpg_id_dec, immutablex, wfo_id, eqp_elv, name, lon, lat, ...), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -299,12 +297,12 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'wwa:warnings' ('Short Fuse Warnings') "
       "served by NOAA NCEP (opengeo.ncep.noaa.gov). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 746 features on 2026-12-01, 18 properties "
+      "server declared 746 features on 2026-12-02, 18 properties "
       "(expiration, sig, wfo, msg_type, phenom, url, prod_type, "
       "issuance, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -315,20 +313,19 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"us\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opengeo.ncep.noaa.gov/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nws%3Aus_counties&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opengeo.ncep.noaa.gov/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nws%3Aus_counties&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 42,
     .page_param = "startIndex",
-    .page_size = 100,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.countyname,id",
     .description = "WFS 2.0 feature type 'nws:us_counties' ('us_counties') served by "
       "NOAA NCEP (opengeo.ncep.noaa.gov). GetFeature as GeoJSON in "
-      "EPSG:4326, 100 features a page by startIndex. The server "
-      "declared 3,352 features on 2026-12-01, 12 properties (state, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 3,352 features on 2026-12-02, 12 properties (state, "
       "cwa, countyname, fips, time_zone, fe_area, lon, lat, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -339,19 +336,19 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"us\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opengeo.ncep.noaa.gov/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nws%3Astate_boundary&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opengeo.ncep.noaa.gov/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nws%3Astate_boundary&outputFormat=application%2Fjson&count=100&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 100,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'nws:state_boundary' ('state_boundary') "
       "served by NOAA NCEP (opengeo.ncep.noaa.gov). GetFeature as "
-      "GeoJSON in EPSG:4326, 20 features a page by startIndex. The "
-      "server declared 59 features on 2026-12-01, 9 properties (state, "
+      "GeoJSON in EPSG:4326, 100 features a page by startIndex. The "
+      "server declared 59 features on 2026-12-02, 9 properties (state, "
       "name, fips, lon, lat, inpoly_fid, simpgnflag, maxsimptol, ...), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -369,12 +366,12 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'nws:artcc_boundary' ('artcc_boundary') "
       "served by NOAA NCEP (opengeo.ncep.noaa.gov). GetFeature as "
       "GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 23 features on 2026-12-01, 3 properties "
+      "server declared 23 features on 2026-12-02, 3 properties "
       "(objectid, id, name), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
 
@@ -384,19 +381,19 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"us\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://opengeo.ncep.noaa.gov/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nws%3Arfc_boundary&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://opengeo.ncep.noaa.gov/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nws%3Arfc_boundary&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 20,
+    .page_size = 50,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.rfc_name,id",
     .description = "WFS 2.0 feature type 'nws:rfc_boundary' ('rfc_boundary') served "
       "by NOAA NCEP (opengeo.ncep.noaa.gov). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex. The server declared "
-      "23 features on 2026-12-01, 5 properties (site_id, state, "
+      "EPSG:4326, 50 features a page by startIndex. The server declared "
+      "23 features on 2026-12-02, 5 properties (site_id, state, "
       "rfc_name, rfc_city, basin_id), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -418,7 +415,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36863' ('2015 Distrito "
       "Federal (Federal District), Mexico Locations of Municipal "
@@ -426,7 +423,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
       "Data Repository (maps-public.geo.nyu.edu) "
       "(maps-public.geo.nyu.edu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 5,037 "
-      "features on 2026-12-01, 12 properties (tipo, geografico, nombre, "
+      "features on 2026-12-02, 12 properties (tipo, geografico, nombre, "
       "ambito, condicion, cvegeo, cve_ent, cve_mun, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -448,14 +445,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36949' ('2015 Michoacan de "
       "Ocampo, Mexico Locations of Municipal Buildings, Schools, Parks, "
       "and Gardens') served by NYU Spatial Data Repository "
       "(maps-public.geo.nyu.edu) (maps-public.geo.nyu.edu). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 24,076 features on 2026-12-01, 12 properties "
+      "server declared 24,076 features on 2026-12-02, 12 properties "
       "(tipo, geografico, nombre, ambito, condicion, cvegeo, cve_ent, "
       "cve_mun, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -476,7 +473,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36861' ('2015 Distrito "
       "Federal (Federal District), Mexico Locations of Green Areas, "
@@ -484,7 +481,7 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
       "Spatial Data Repository (maps-public.geo.nyu.edu) "
       "(maps-public.geo.nyu.edu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 8,144 "
-      "features on 2026-12-01, 6 properties (geografico, nombre, tipo, "
+      "features on 2026-12-02, 6 properties (geografico, nombre, tipo, "
       "ambito, condicion, cvegeo), geometry MultiPolygon. Enumerated "
       "from the server's own GetCapabilities." },
 
@@ -505,14 +502,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36801' ('2015 Campeche, "
       "Mexico Locations of Municipal Buildings, Schools, Parks, and "
       "Gardens') served by NYU Spatial Data Repository "
       "(maps-public.geo.nyu.edu) (maps-public.geo.nyu.edu). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 7,365 features on 2026-12-01, 12 properties "
+      "server declared 7,365 features on 2026-12-02, 12 properties "
       "(tipo, geografico, nombre, ambito, condicion, cvegeo, cve_ent, "
       "cve_mun, ...), geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -535,14 +532,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36826' ('2015 Chiapas, Mexico "
       "Locations of Municipal Buildings, Schools, Parks, and Gardens') "
       "served by NYU Spatial Data Repository (maps-public.geo.nyu.edu) "
       "(maps-public.geo.nyu.edu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 35,743 "
-      "features on 2026-12-01, 12 properties (tipo, geografico, nombre, "
+      "features on 2026-12-02, 12 properties (tipo, geografico, nombre, "
       "ambito, condicion, cvegeo, cve_ent, cve_mun, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -564,14 +561,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36998' ('2015 Oaxaca, Mexico "
       "Locations of Municipal Buildings, Schools, Parks, and Gardens') "
       "served by NYU Spatial Data Repository (maps-public.geo.nyu.edu) "
       "(maps-public.geo.nyu.edu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 34,063 "
-      "features on 2026-12-01, 12 properties (tipo, geografico, nombre, "
+      "features on 2026-12-02, 12 properties (tipo, geografico, nombre, "
       "ambito, condicion, cvegeo, cve_ent, cve_mun, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -593,14 +590,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nombre,id",
     .description = "WFS 2.0 feature type 'sdr:nyu_2451_36937' ('2015 Mexico, Mexico "
       "Locations of Municipal Buildings, Schools, Parks, and Gardens') "
       "served by NYU Spatial Data Repository (maps-public.geo.nyu.edu) "
       "(maps-public.geo.nyu.edu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 31,876 "
-      "features on 2026-12-01, 12 properties (tipo, geografico, nombre, "
+      "features on 2026-12-02, 12 properties (tipo, geografico, nombre, "
       "ambito, condicion, cvegeo, cve_ent, cve_mun, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
 
@@ -617,13 +614,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'public:hotspots_24h' ('Hotspots for the "
       "last 24 hours') served by CWFIS (Canadian wildland fire "
       "information) (cwfis.cfs.nrcan.gc.ca). GetFeature as GeoJSON in "
       "EPSG:4326, one request of up to 1000 features, which holds the "
-      "whole type. The server declared 451 features on 2026-12-01, 48 "
+      "whole type. The server declared 451 features on 2026-12-02, 48 "
       "properties (lat, lon, rep_date, source, sensor, satellite, "
       "agency, temp, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -635,25 +632,24 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ca\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Anbac&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Anbac&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 66,
+    .page_max = 127,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 500,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'public:nbac' ('National Burned Area "
       "Composite (1972-2024)') served by CWFIS (Canadian wildland fire "
       "information) (cwfis.cfs.nrcan.gc.ca). GetFeature as GeoJSON in "
-      "EPSG:4326, 20 features a page by startIndex, read over a cycle "
-      "of 66 pages a run. The server declared 50,831 features on "
-      "2026-12-01, 21 properties (year, nfireid, basrc, firemaps, "
-      "firemapm, firecaus, hs_sdate, hs_edate, ...), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "EPSG:4326, 500 features a page by startIndex. The server "
+      "declared 50,831 features on 2026-12-02, 21 properties (year, "
+      "nfireid, basrc, firemaps, firemapm, firecaus, hs_sdate, "
+      "hs_edate, ...), geometry MultiPolygon. Enumerated from the "
+      "server's own GetCapabilities." },
 
   { .id = "JO72_WFS_78D4269AA7", .name = "CWFIS (Canadian wildland fire information) — basemap_land "
       "[public:basemap_land]",
@@ -662,24 +658,22 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ca\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Abasemap_land&outputFormat=application%2Fjson&count=20&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Abasemap_land&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 39,
     .page_param = "startIndex",
-    .page_resume = 1,
-    .page_size = 20,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'public:basemap_land' ('basemap_land') "
       "served by CWFIS (Canadian wildland fire information) "
-      "(cwfis.cfs.nrcan.gc.ca). GetFeature as GeoJSON in EPSG:4326, 20 "
-      "features a page by startIndex, read over a cycle of 39 pages a "
-      "run. The server declared 1,813 features on 2026-12-01, 4 "
-      "properties (UIDENT, NAME, COUNTRY, STATEABB), geometry "
-      "MultiPolygon. Enumerated from the server's own GetCapabilities." },
+      "(cwfis.cfs.nrcan.gc.ca). GetFeature as GeoJSON in EPSG:4326, "
+      "1000 features a page by startIndex. The server declared 1,813 "
+      "features on 2026-12-02, 4 properties (UIDENT, NAME, COUNTRY, "
+      "STATEABB), geometry MultiPolygon. Enumerated from the server's "
+      "own GetCapabilities." },
 
   { .id = "JO72_WFS_C17A26FB79", .name = "CWFIS (Canadian wildland fire information) — basemap_na_lakes "
       "[public:basemap_na_lakes]",
@@ -688,20 +682,20 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ca\",\"environment\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Abasemap_na_lakes&outputFormat=application%2Fjson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Abasemap_na_lakes&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.NAME,id",
     .description = "WFS 2.0 feature type 'public:basemap_na_lakes' "
       "('basemap_na_lakes') served by CWFIS (Canadian wildland fire "
       "information) (cwfis.cfs.nrcan.gc.ca). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 69 features on 2026-12-01, 2 properties (AREA, NAME), "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 69 features on 2026-12-02, 2 properties (AREA, NAME), "
       "geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
 
@@ -719,13 +713,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'public:basemap_inside_bndry' "
       "('basemap_inside_bndry') served by CWFIS (Canadian wildland fire "
       "information) (cwfis.cfs.nrcan.gc.ca). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 43 features on 2026-12-01, 6 properties (ID, AREA, "
+      "declared 43 features on 2026-12-02, 6 properties (ID, AREA, "
       "PERIMETER, AG, AGENCY, LENGTH), geometry MultiLineString. "
       "Enumerated from the server's own GetCapabilities." },
 
@@ -743,14 +737,14 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.commonname,id",
     .description = "WFS 2.0 feature type 'cugir:cugir009097' ('Street Tree "
       "Inventory, Village of Cayuga Heights, 2019') served by CUGIR "
       "(Cornell University geospatial repository) "
       "(cugir.library.cornell.edu). GetFeature as GeoJSON in EPSG:4326, "
       "1000 features a page by startIndex. The server declared 2,851 "
-      "features on 2026-12-01, 13 properties (siteid, spcode, "
+      "features on 2026-12-02, 13 properties (siteid, spcode, "
       "botanicnam, commonname, dbh, address, street, side, ...), "
       "geometry MultiPoint. Enumerated from the server's own "
       "GetCapabilities." },
@@ -769,13 +763,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'cugir:cugir008155' ('Campus Tree "
       "Inventory, Cornell University, 2012') served by CUGIR (Cornell "
       "University geospatial repository) (cugir.library.cornell.edu). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 9,644 features on 2026-12-01, 9 "
+      "startIndex. The server declared 9,644 features on 2026-12-02, 9 "
       "properties (treeid, botanic, common, genus, spcode, dbh, "
       "comment, comment2, ...), geometry MultiPoint. Enumerated from "
       "the server's own GetCapabilities." },
@@ -787,21 +781,20 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"us\",\"geospatial\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cugir.library.cornell.edu/geoserver/cugir/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cugir%3Acugir008164&outputFormat=application%2Fjson&count=50&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://cugir.library.cornell.edu/geoserver/cugir/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cugir%3Acugir008164&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 48,
     .page_param = "startIndex",
-    .page_size = 50,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'cugir:cugir008164' ('Septic Systems, New "
       "York State, 2011') served by CUGIR (Cornell University "
       "geospatial repository) (cugir.library.cornell.edu). GetFeature "
-      "as GeoJSON in EPSG:4326, 50 features a page by startIndex. The "
-      "server declared 1,905 features on 2026-12-01, 7 properties "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 1,905 features on 2026-12-02, 7 properties "
       "(geoid, numparcels, numseptic, pctseptic, sepden_km2, aland, "
       "awater), geometry MultiPolygon. Enumerated from the server's own "
       "GetCapabilities." },
@@ -821,13 +814,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.fename,id",
     .description = "WFS 2.0 feature type 'cugir:cugir008197' ('Census Railroads, New "
       "York, 2000') served by CUGIR (Cornell University geospatial "
       "repository) (cugir.library.cornell.edu). GetFeature as GeoJSON "
       "in EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 22,739 features on 2026-12-01, 20 properties (tlid, "
+      "declared 22,739 features on 2026-12-02, 20 properties (tlid, "
       "fnode, tnode, length, fedirp, fename, fetype, fedirs, ...), "
       "geometry MultiLineString. Enumerated from the server's own "
       "GetCapabilities." },
@@ -839,20 +832,20 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"us\",\"education\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cugir.library.cornell.edu/geoserver/cugir/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cugir%3Acugir008202&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://cugir.library.cornell.edu/geoserver/cugir/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cugir%3Acugir008202&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.name,id",
     .description = "WFS 2.0 feature type 'cugir:cugir008202' ('Unified School "
       "Districts, New York, 2000') served by CUGIR (Cornell University "
       "geospatial repository) (cugir.library.cornell.edu). GetFeature "
-      "as GeoJSON in EPSG:4326, 200 features a page by startIndex. The "
-      "server declared 1,018 features on 2026-12-01, 4 properties (id, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 1,018 features on 2026-12-02, 4 properties (id, "
       "county, unified, name), geometry MultiPolygon. Enumerated from "
       "the server's own GetCapabilities." },
 
@@ -863,20 +856,20 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"us\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://cugir.library.cornell.edu/geoserver/cugir/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cugir%3Acugir007933&outputFormat=application%2Fjson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://cugir.library.cornell.edu/geoserver/cugir/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cugir%3Acugir007933&outputFormat=application%2Fjson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.distname,id",
     .description = "WFS 2.0 feature type 'cugir:cugir007933' ('Election Districts, "
       "Tompkins County NY, 2006') served by CUGIR (Cornell University "
       "geospatial repository) (cugir.library.cornell.edu). GetFeature "
-      "as GeoJSON in EPSG:4326, 200 features a page by startIndex. The "
-      "server declared 74 features on 2026-12-01, 15 properties (town, "
+      "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
+      "server declared 74 features on 2026-12-02, 15 properties (town, "
       "ward, district, legdist, asmdistny, sendistny, repdistus, "
       "sendistus, ...), geometry MultiPolygon. Enumerated from the "
       "server's own GetCapabilities." },
@@ -896,13 +889,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'cugir:cugir008163' ('Building Outlines, "
       "Tompkins County NY, 2014') served by CUGIR (Cornell University "
       "geospatial repository) (cugir.library.cornell.edu). GetFeature "
       "as GeoJSON in EPSG:4326, 1000 features a page by startIndex. The "
-      "server declared 54,215 features on 2026-12-01, 19 properties "
+      "server declared 54,215 features on 2026-12-02, 19 properties "
       "(objectid, buildingna, cntynotes, datecreate, municipali, "
       "buildingid, datemodifi, fpsource, ...), geometry MultiPolygon. "
       "Enumerated from the server's own GetCapabilities." },
@@ -922,12 +915,12 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nomexploit,id",
     .description = "WFS 2.0 feature type 'ms:aeroport' ('Aéroport') served by "
       "Transports Québec (ws.mapserver.transports.gouv.qc.ca). "
       "GetFeature as GeoJSON in EPSG:4326, 1000 features a page by "
-      "startIndex. The server declared 239 features on 2026-12-01, 26 "
+      "startIndex. The server declared 239 features on 2026-12-02, 26 "
       "properties (ideunique, nomnavcana, codeindic, typeinfras, "
       "typecarto, typeaerdr, signalrout, nbrpiste, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
@@ -947,13 +940,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom,id",
     .description = "WFS 2.0 feature type 'ms:port_installation' ('Port - "
       "Installation') served by Transports Québec "
       "(ws.mapserver.transports.gouv.qc.ca). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 188 features on 2026-12-01, 8 properties (ideport, nom, "
+      "declared 188 features on 2026-12-02, 8 properties (ideport, nom, "
       "vocation, desgntrspc, desserte, liaison, version, objectid), "
       "geometry Point. Enumerated from the server's own "
       "GetCapabilities." },
@@ -971,13 +964,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ms:aeroport_piste' ('Aéroport - Piste') "
       "served by Transports Québec "
       "(ws.mapserver.transports.gouv.qc.ca). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 141 features on 2026-12-01, 12 properties (codeindic, "
+      "declared 141 features on 2026-12-02, 12 properties (codeindic, "
       "nomnavcana, remarque, nbrpiste, longpiste2, indicpiste, surface, "
       "province, ...), geometry Polygon. Enumerated from the server's "
       "own GetCapabilities." },
@@ -996,13 +989,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nom_traver,id",
     .description = "WFS 2.0 feature type 'ms:liaison_maritime' ('Port - Liaison "
       "maritime') served by Transports Québec "
       "(ws.mapserver.transports.gouv.qc.ca). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 95 features on 2026-12-01, 10 properties (idliaison, "
+      "declared 95 features on 2026-12-02, 10 properties (idliaison, "
       "nom_traver, gestion, operation, idrte, clsrte, producteur, "
       "version_aq, ...), geometry LineString. Enumerated from the "
       "server's own GetCapabilities." },
@@ -1014,22 +1007,22 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ca\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Astations_meteoroutieres&outputFormat=geojson&count=200&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Astations_meteoroutieres&outputFormat=geojson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
     .lat_key = "geometry.coordinates.1",
     .lon_key = "geometry.coordinates.0",
     .page_param = "startIndex",
-    .page_size = 200,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.station_meteo_nom,id",
     .description = "WFS 2.0 feature type 'ms:stations_meteoroutieres' ('Station "
       "météoroutière - Année courante') served by Transports Québec "
       "(ws.mapserver.transports.gouv.qc.ca). GetFeature as GeoJSON in "
-      "EPSG:4326, 200 features a page by startIndex. The server "
-      "declared 55 features on 2026-12-01, 10 properties (objectid, "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 55 features on 2026-12-02, 10 properties (objectid, "
       "station_meteo_id, station_meteo_nom, zone_meteo, latitude, "
       "longitude, date_installation, station_meteo_etat, ...), geometry "
       "Point. Enumerated from the server's own GetCapabilities." },
@@ -1050,13 +1043,13 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .page_param = "startIndex",
     .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "properties.nometablis,properties.adresse,id",
     .description = "WFS 2.0 feature type 'ms:refuge_route_blanche' ('Refuge de la "
       "Route blanche') served by Transports Québec "
       "(ws.mapserver.transports.gouv.qc.ca). GetFeature as GeoJSON in "
       "EPSG:4326, 1000 features a page by startIndex. The server "
-      "declared 23 features on 2026-12-01, 13 properties (idetablis, "
+      "declared 23 features on 2026-12-02, 13 properties (idetablis, "
       "typetablis, nometablis, gestiondgt, notel, adresse, ville, "
       "codepostal, ...), geometry Point. Enumerated from the server's "
       "own GetCapabilities." },
@@ -1067,21 +1060,20 @@ static const hp_source HP3B72_WFSNAMERICA[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"gis\",\"ca\",\"transport\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Areseau_chfer_qc&outputFormat=geojson&count=500&startIndex=0&srsName=EPSG%3A4326",
+    .url = "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Areseau_chfer_qc&outputFormat=geojson&count=1000&startIndex=0&srsName=EPSG%3A4326",
     .array_path = "features",
     .id_keys = "id",
     .interval = 604800,
-    .page_max = 32,
     .page_param = "startIndex",
-    .page_size = 500,
+    .page_size = 1000,
     .page_zero_based = 1,
-    .timeout_ms = 60000,
+    .timeout_ms = 180000,
     .title_keys = "id",
     .description = "WFS 2.0 feature type 'ms:reseau_chfer_qc' ('Réseau ferroviaire') "
       "served by Transports Québec "
       "(ws.mapserver.transports.gouv.qc.ca). GetFeature as GeoJSON in "
-      "EPSG:4326, 500 features a page by startIndex. The server "
-      "declared 12,653 features on 2026-12-01, 29 properties "
+      "EPSG:4326, 1000 features a page by startIndex. The server "
+      "declared 12,653 features on 2026-12-02, 29 properties "
       "(idsegchfer, nomvoie, classvoie, classvoic, typeutilis, "
       "typeutilic, etat, etatc, ...), geometry LineString. Enumerated "
       "from the server's own GetCapabilities." },

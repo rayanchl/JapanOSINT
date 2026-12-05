@@ -207,9 +207,9 @@ audit-sources:
 hptest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/hpengine_test tests/hpengine_test.c lib/hpengine.c lib/datetok.c \
-	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
+	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/geompoint.c \
 	  collectors/pivot/table/hp_uk_deep.c \
-	  third_party/cJSON.c $(ICONV_LIB) -lz
+	  third_party/cJSON.c $(ICONV_LIB) -lz -lm
 	./bin/hpengine_test
 
 # Offline unit test for the RSS/Atom toolkit (lib/rss_atom.c), with its own
@@ -223,7 +223,7 @@ rsstest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/rss_atom_test tests/rss_atom_test.c lib/rss_atom.c \
 	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/htmlparse.c \
-	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
+	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/geompoint.c \
 	  collectors/pivot/table/hp_uk_deep.c \
 	  third_party/cJSON.c $(LDLIBS) $(ICONV_LIB) -lz
 	./bin/rss_atom_test
@@ -247,8 +247,8 @@ htmlparsetest:
 .PHONY: pagewalktest
 pagewalktest:
 	@mkdir -p bin
-	$(CC) $(CFLAGS) -o bin/pagewalk_test tests/pagewalk_test.c lib/pagewalk.c \
-	  third_party/cJSON.c
+	$(CC) $(CFLAGS) -o bin/pagewalk_test tests/pagewalk_test.c lib/pagewalk.c lib/geompoint.c \
+	  third_party/cJSON.c -lm
 	./bin/pagewalk_test
 
 # Offline test for the GTFS Realtime protobuf decoder (lib/gtfsrt.c). Every
@@ -385,7 +385,7 @@ FUZZ_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined
               $(PKG_CFLAGS) $(MECAB_CFLAGS) -Ithird_party -iquote . -iquote collectors/sources
 FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c \
                  lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c \
-                 lib/pagewalk.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
+                 lib/pagewalk.c lib/geompoint.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
 .PHONY: fuzz-build fuzz-smoke
 fuzz-build:
 	@command -v $(FUZZ_CC) >/dev/null || { echo "fuzz: $(FUZZ_CC) not found (clang with -fsanitize=fuzzer required)"; exit 1; }

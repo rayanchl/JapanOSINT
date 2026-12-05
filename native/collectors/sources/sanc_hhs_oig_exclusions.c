@@ -20,8 +20,9 @@
  *
  * Notes    : the HTML landing page oig.hhs.gov/exclusions/exclusions_list.asp redirects to a
  *            Drupal page and carries no data — this downloadable is the record-bearing path.
- *            The full file is ~80k rows; the download is bounded with a Range request
- *            (JO_SANC_OIG_MB, default 4 MB) and, when the server honours it (HTTP 206), the
+ *            The full file is ~80k rows and is read whole (2026-12-02; the default used to
+ *            be its first 4 MB and 5,000 rows). JO_SANC_OIG_MB still bounds the download for
+ *            an operator who sets it: when the server honours the Range (HTTP 206) the
  *            trailing PARTIAL line is discarded rather than parsed into a half-row.
  */
 #include "sanc_common.inc"
@@ -37,14 +38,13 @@ static const char *oig_cell(const cJSON *row, const char *key) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  int mb = sanc_env_int("JO_SANC_OIG_MB", 4);
-  char range[64];
-  snprintf(range, sizeof range, "Range: bytes=0-%lld", (long long)mb * 1048576LL - 1LL);
+  char rangebuf[64];
+  const char *range = sanc_prefix_range("JO_SANC_OIG_MB", rangebuf, sizeof rangebuf);
 
   size_t len = 0;
   long status = 0;
   char *text = sanc_http_get(ctx, OIG_URL, "Accept: text/csv, */*", range, NULL,
-                             120000, "hhs-oig-exclusions", &len, &status);
+                             600000, "hhs-oig-exclusions", &len, &status);
   if (!text) return -1;
 
   /* A ranged response ends mid-record; cut back to the last complete line so no
@@ -60,7 +60,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(text);
   if (!rows) return -1;
 
-  int max_rows = sanc_env_int("JO_SANC_MAX_ROWS", 5000);
+  int max_rows = sanc_max_rows();
   int n = 0, rest = 0;
   const cJSON *r;
   cJSON_ArrayForEach(r, rows) {
@@ -191,19 +191,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
   if (rest > 0)
     jo_truncation_notice(sink, "hhs-oig-exclusions", OIG_URL, n, (long)n + rest,
-                         "JO_SANC_MAX_ROWS (default 5000) stopped the row "
+                         "JO_SANC_MAX_ROWS (set by the operator) stopped the row "
                          "loop; the remaining parsed CSV rows were counted but "
                          "not emitted. records_available counts the downloaded "
-                         "window only — JO_SANC_OIG_MB (default 4) caps the "
-                         "GET at the first megabytes of a LEIE file holding "
-                         "roughly 80,000 exclusions, and the rest of the file "
-                         "was never fetched",
-                         "raise JO_SANC_MAX_ROWS, and raise JO_SANC_OIG_MB "
-                         "(or drop the Range header) to fetch the whole "
-                         "UPDATED.csv");
+                         "window, which is the whole LEIE file unless "
+                         "JO_SANC_OIG_MB is set too",
+                         "unset JO_SANC_MAX_ROWS (and JO_SANC_OIG_MB) to read "
+                         "the whole UPDATED.csv");
   cJSON_Delete(rows);
-  fprintf(stderr, "[hhs-oig-exclusions] emitted %d (http %ld, %d MB window)\n",
-          n, status, mb);
+  fprintf(stderr, "[hhs-oig-exclusions] emitted %d (http %ld, %s)\n",
+          n, status, range ? "byte-bounded by JO_SANC_OIG_MB" : "whole file");
   return 0;
 }
 

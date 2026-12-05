@@ -5,6 +5,7 @@ serves, probe each feature type, and write batch manifests.
   wfs_sweep.py caps     --roots FILE --out DIR [--jobs N]
   wfs_sweep.py probe    --out DIR [--tree-urls FILE] [--per-root N] [--jobs N]
   wfs_sweep.py manifest --out DIR --docs DIR --batch N [--per-root N] [--min-rows N] [--engine-refused TSV]
+                        [--page-bytes TSV] [--page-override TSV]
   wfs_sweep.py --self-test
 
 `--roots` is a TSV of `endpoint<TAB>publisher label<TAB>country code`.
@@ -28,10 +29,17 @@ either pages or fits in one request. What it will NOT do, each for a measured
 reason recorded in the rejected TSV: guess an output format, page a type whose
 offset it could not verify, or key a type whose features carry no id.
 
-Pages are sized by BYTES (a polygon layer can be megabytes per hundred
-features), the publisher is named from the roots file — never inferred from a
-host that several organisations share — and the category is read off the
-words of the layer's own title, falling back to `geospatial`.
+A paged row asks for up to PAGE_MAX features a request and there is no byte
+bound on a RUN (2026-12-02): a type that fits in 200 requests is read whole
+every run, whatever it weighs. The page itself is sized so that one response
+stays near PAGE_MEM_BYTES, because the engine holds a page as a parsed tree
+about thirteen times the size of its text (measured: a 578 MB page of
+fishing-effort polygons cost 7.5 GB of memory). That bounds what one request
+holds, not what is read. The weight of a feature comes from the engine's own
+reading where there is one (--page-bytes), else from the five-feature sample.
+The publisher is named from the roots file — never inferred from a host that
+several organisations share — and the category is read off the words of the
+layer's own title, falling back to `geospatial`.
 """
 import argparse, collections, datetime, hashlib, json, math, os, re, sys, threading
 import urllib.parse
@@ -40,8 +48,13 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-PAGE_BYTES_MAX = 2_500_000
-RUN_BYTES_MAX = 50_000_000
+PAGE_MAX = 1000                     # features a request for a paged row
+PAGE_MEM_BYTES = 32_000_000         # one response's text; ~0.4 GB once parsed
+PAGED_LADDER = (1000, 500, 200, 100, 50, 20, 10, 5)
+# The size of ONE request for a type that cannot page (no offset): the whole
+# type has to fit in it. Sized from the five-feature sample, as it was when the
+# rows were selected, so the set of single-request rows does not move.
+SAMPLE_BYTES_MAX = 2_500_000
 PAGE_LADDER = (1000, 500, 200, 100, 50, 20)
 JSON_FORMATS = ("application/json", "geojson")
 
@@ -217,9 +230,18 @@ def fid(f):
     return v if isinstance(v, (str, int)) and not isinstance(v, bool) and str(v) != "" else None
 
 
+def paged_page_for(bytes_per_feature):
+    """Features a request for a type that pages: the largest step whose
+    response stays near PAGE_MEM_BYTES."""
+    for p in PAGED_LADDER:
+        if p * bytes_per_feature <= PAGE_MEM_BYTES:
+            return p
+    return PAGED_LADDER[-1]
+
+
 def page_for(bytes_per_feature):
     for p in PAGE_LADDER:
-        if p * bytes_per_feature * 2 <= PAGE_BYTES_MAX:      # x2: five features are a small sample of a layer
+        if p * bytes_per_feature * 2 <= SAMPLE_BYTES_MAX:      # x2: five features are a small sample of a layer
             return p
     return PAGE_LADDER[-1]
 
@@ -425,6 +447,18 @@ def cmd_manifest(a):
             p = l.rstrip("\n").split("\t")
             if p and p[0].strip():
                 refused[p[0].strip()] = p[1] if len(p) > 1 else "failed twice in the engine"
+    page_override = {}
+    if a.page_override:
+        for l in open(a.page_override, encoding="utf-8"):
+            p = l.rstrip("\n").split("\t")
+            if len(p) >= 2 and p[0].strip() and p[1].strip().isdigit():
+                page_override[p[0].strip()] = int(p[1])
+    page_bytes = {}
+    if a.page_bytes:
+        for l in open(a.page_bytes, encoding="utf-8"):
+            p = l.rstrip("\n").split("\t")
+            if len(p) >= 2 and p[0].strip() and p[1].strip().isdigit() and int(p[1]) > 0:
+                page_bytes[p[0].strip()] = int(p[1])
     for r in rows:
         tot = r.get("total")
         why = next((w for h, w in refused.items() if urllib.parse.urlsplit(r["root"]).netloc == h), None)
@@ -475,8 +509,10 @@ def cmd_manifest(a):
         with open(path, "w", encoding="utf-8") as f:
             for r in rs:
                 host = urllib.parse.urlsplit(r["root"]).netloc
-                tot, page = r.get("total"), page_for(r["bpf"])
+                ident = "JO%s_WFS_%s" % (a.batch, hashlib.sha1((r["root"] + "|" + r["name"]).encode()).hexdigest()[:10].upper())
                 paged = r["paging"] in ("offset", "offset+sort")
+                tot = r.get("total")
+                page = (page_override.get(ident) or paged_page_for(page_bytes.get(ident, r["bpf"]))) if paged else page_for(r["bpf"])
                 url = feature_url(r["root"], r["name"], r["fmt"], page, start=0 if paged else None, srs=r["srs"], sort=r.get("sort"))
                 opts = ["array_path=features", "id_keys=id",
                         "title_keys=" + ",".join(["properties." + k for k in r.get("name_keys", [])] + ["id"])]
@@ -485,15 +521,14 @@ def cmd_manifest(a):
                     opts += ["page_param=startIndex", "page_size=%d" % page, "page_zero_based=1"]
                     pages = math.ceil((tot or page) / page)
                     how = "%d features a page by startIndex" % page + (", ordered by %s" % r["sort"] if r.get("sort") else "")
-                    # A run's transfer is bounded as well as its page: a layer of
-                    # 100 KB polygons would otherwise move 200 x 2.3 MB a run from
-                    # a public server, most of it vertices past the engine's
-                    # per-array bound. RUN_BYTES_MAX buys fewer pages and a
-                    # longer cycle there, and changes nothing for small features.
-                    budget = max(4, min(200, RUN_BYTES_MAX // (page * r["bpf"])))
-                    if pages > budget:
-                        opts += ["page_max=%d" % budget, "page_resume=1"]
-                        how += ", read over a cycle of %d pages a run" % budget
+                    # No byte bound on a run (2026-12-02, the owner's decision:
+                    # "no 60mb or 50mb cap anywhere"). A type that fits in 200
+                    # pages is read whole every run, whatever it weighs; only a
+                    # type needing MORE than 200 requests cycles, which is the
+                    # tree's request-count convention and not a size limit.
+                    if pages > 200:
+                        opts += ["page_max=200", "page_resume=1"]
+                        how += ", read over a cycle of 200 pages a run"
                     elif pages > 15:
                         opts += ["page_max=%d" % min(200, pages + max(4, pages // 4))]
                 if r.get("geom") == "Point" and r.get("point_order") == "lonlat":
@@ -501,10 +536,9 @@ def cmd_manifest(a):
                 if not paged:
                     opts += ["pagination_ok=the whole type (%s features) fits in this one request of %d"
                              % ("{:,}".format(tot) if tot is not None else "under five", page)]
-                opts += ["interval=604800", "timeout_ms=60000"]
+                opts += ["interval=604800", "timeout_ms=180000"]
                 title = clean(r.get("title") or r["name"])
                 cat = category_of(title, r["name"])
-                ident = "JO%s_WFS_%s" % (a.batch, hashlib.sha1((r["root"] + "|" + r["name"]).encode()).hexdigest()[:10].upper())
                 name = clean("%s — %s [%s]" % (r["label"] or host, title, r["name"]))[:200]
                 cols = ", ".join(r.get("props", [])[:8]) + (", ..." if r.get("n_props", 0) > 8 else "")
                 desc = clean("WFS 2.0 feature type '%s' ('%s') served by %s (%s). GetFeature as GeoJSON%s, %s. "
@@ -560,7 +594,9 @@ def self_test():
                                      ("codigo", ["1", "2", "3", "4", "5"])])
     ok(name_keys(props) == ["nombre"], "6 a name key is a string column; an all-digit one is not a name")
     ok(sort_candidates(props, 5) == ["gid"], "7 a sort key is integer AND distinct on the sample")
-    ok(page_for(600) == 1000 and page_for(40_000) == 20 and page_for(6_000) == 200, "8 pages sized by bytes")
+    ok(page_for(600) == 1000 and page_for(40_000) == 20 and page_for(6_000) == 200, "8 a single request for an unpageable type is sized from the sample")
+    ok(paged_page_for(16_000) == 1000 and paged_page_for(578_000) == 50 and paged_page_for(50_000_000) == 5,
+       "8b a paged request is sized so one response stays near PAGE_MEM_BYTES")
     u = feature_url("https://h/geoserver/ows", "ws:a b", "application/json", 500, start=0, srs=True, sort="gid")
     ok("typeNames=ws%3Aa%20b" in u and "startIndex=0" in u and u.endswith("&sortBy=gid") and "?service=WFS" in u,
        "9 the URL binds startIndex=0, encodes the type name and carries the sort")
@@ -596,6 +632,8 @@ def main():
     m.add_argument("--per-root", type=int, default=30)
     m.add_argument("--min-rows", type=int, default=10)
     m.add_argument("--engine-refused", help="TSV of host<TAB>reason: servers the ENGINE could not read")
+    m.add_argument("--page-bytes", help="TSV of id<TAB>bytes per feature, as the ENGINE measured them")
+    m.add_argument("--page-override", help="TSV of id<TAB>page<TAB>reason: rows the ENGINE measured unable to serve the page their size asks for")
     a = ap.parse_args()
     {"caps": cmd_caps, "probe": cmd_probe, "manifest": cmd_manifest}[a.cmd](a)
 

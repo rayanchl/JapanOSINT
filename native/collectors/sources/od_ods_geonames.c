@@ -64,22 +64,17 @@ static const char *const SUM_KEYS[]   = { "cou_name_en", "country_code", NULL };
  * one the paged version measured. A keyed streaming emit would make the
  * ceiling unnecessary; that is the follow-up, not this commit.
  *
- * The ceiling is this row's alone and is restored when the fetch returns, so
- * the 64 MB default that guards the other 48,000 sources is untouched. */
+ * (That per-call ceiling is no longer passed: see the note below.) */
 #define GEONAMES_JSONL \
   "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/" \
   "geonames-all-cities-with-a-population-1000/exports/jsonl"
-/* 111 MB measured; 192 MB leaves room for the dataset to grow without the
- * fetch failing closed, and a body past it is still refused rather than
- * truncated.
- *
- * This is the FALLBACK, not the policy. The ceiling an operator sets for this
- * source in the Sources settings tab arrives on `ctx->body_ceiling`
- * (core/source_settings.c, key http_body_ceiling_bytes) and wins, because how
- * much memory one collector run may hold is a decision about the machine it
- * runs on and belongs to whoever owns that machine. A deployment that sets
- * nothing gets this number, which is the one that was measured. */
-#define GEONAMES_MAX_BODY (192u * 1024u * 1024u)
+/* 111 MB measured. This collector passed its own 192 MB ceiling while the
+ * HTTP client's default was 64 MB; the client has had no default ceiling
+ * since 2026-11-30, so that number had become a LOWER limit than everything
+ * else in the tree gets, and it is gone (2026-12-02). What applies now is what
+ * applies to every source: an operator's own limit for this source
+ * (ctx->body_ceiling, key http_body_ceiling_bytes) or $JO_HTTP_MAX_BODY, and
+ * otherwise none. */
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   od_rowspec sp = {0};
@@ -91,8 +86,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   sp.id_key = "geoname_id";
   sp.date_key = "modification_date";
 
-  size_t ceiling = ctx->body_ceiling ? ctx->body_ceiling : GEONAMES_MAX_BODY;
-  char *body = feed_get_text_max(ctx->http, GEONAMES_JSONL, 600000, ceiling);
+  char *body = feed_get_text_max(ctx->http, GEONAMES_JSONL, 600000, ctx->body_ceiling);
   /* THE EXPORT IS PREFERRED, NOT REQUIRED, and that is deliberate.
    *
    * Measured 2026-10-20 from the authoring container: three attempts, three

@@ -20,7 +20,7 @@ OUT = os.path.join(os.path.dirname(NATIVE), "docs", "ENVIRONMENT.md")
 ROOTS = ["core", "lib", "collectors", "main.c", "registry.c"]
 EXTS = (".c", ".h", ".inc")
 
-HELPERS = r"(?:getenv|jo_getenv|jo_env|env_int|env_long|env_ll|env_double|env_days|env_pos|env_nonempty|env_truthy|env_str|sanc_env_int)"
+HELPERS = r"(?:getenv|jo_getenv|jo_env|env_int|env_long|env_ll|env_double|env_days|env_pos|env_nonempty|env_truthy|env_str|sanc_env_int|sanc_prefix_range)"
 CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"\s*(?:,\s*([^,)]*(?:\([^)]*\))?[^,)]*))?')
 NUM = re.compile(r'^\(?-?\d[\d.]*[uUlLfF]*\)?$|^"[^"]*"$|^(?:true|false)$')
 
