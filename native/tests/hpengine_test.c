@@ -170,6 +170,10 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
  * not what a sentence in another file says. test_http_tls_cause.c owns the
  * classifier and the wording. */
 int http_last_tls_cause(void) { return g_fx_tls; }
+/* A host-level credential refusal (SEC_CONTACT): whatever a test set. */
+static const char *g_fx_cred = NULL;
+const char *http_credential_refusal(void) { return g_fx_cred; }
+void http_credential_refusal_reset(void) {}
 int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
@@ -738,6 +742,10 @@ static const hp_source T[] = {
     .array_path = "items", .id_keys = "id", .title_keys = "name",
     .record_type = "t-bigid", .free_tier = 1, .description = "d" },
 
+  /* 64: a record-jar row (RFC-style "%%"-separated key: value stanzas). */
+  { .id = "T_RECJAR", .name = "record jar", .url = "https://x.test/jar.txt", .interval = 3600,
+    .mode = HP_RECJAR, .id_keys = "Id", .title_keys = "Name",
+    .record_type = "t-recjar", .free_tier = 1, .description = "d" },
   /* `$record`: a register with no identifier on a platform that mints a new
    * row id for every row on each refresh (Socrata's `:id`). */
   { .id = "T_RECKEY", .name = "record-hash key", .url = "https://x.test/rk", .interval = 3600,
@@ -1324,6 +1332,10 @@ static int g_cap_ids_has(const char *id) {
     if (strlen(tail) == n && !strcmp(tail, id)) return 1;
   }
   return 0;
+}
+
+static const char *hp_ws_resolver(void *ctx, const char *name) {
+  (void)ctx; return !strcmp(name, "HP_TEST_KEY") ? "wskey" : NULL;
 }
 
 int main(void) {
@@ -2227,13 +2239,15 @@ int main(void) {
   fx_reset();
   fx_add("/ed?q=", 200, "{\"error\":{\"code\":429,\"message\":\"quota exceeded\"}}");
   rc = run_source("T_ERRDOC", "x");
-  ok(g_ncap == 0, "an HTTP-200 error document stores nothing");
+  ok(g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1,
+     "an HTTP-200 error document stores no finding — only the one fetch-failure notice quoting it");
   ok(rc == 0, "a 4xx/429-class error code is an honest empty, like an HTTP 404");
 
   fx_reset();
   fx_add("/ed?q=", 200, "{\"error\":{\"code\":500,\"message\":\"boom\"}}");
   rc = run_source("T_ERRDOC", "x");
-  ok(rc == -1 && g_ncap == 0, "a 5xx-class error document errors like an HTTP 500");
+  ok(rc == -1 && g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1,
+     "a 5xx-class error document errors like an HTTP 500, and files the notice");
 
   /* No code at all: unclassifiable, so it is reported as an error rather than
    * as a successful empty run — "found nothing" and "was never checked" must
@@ -2241,7 +2255,8 @@ int main(void) {
   fx_reset();
   fx_add("/ed?q=", 200, "{\"error\":\"rate limited\"}");
   rc = run_source("T_ERRDOC", "x");
-  ok(rc == -1 && g_ncap == 0, "an error document with no code is an errored run, not an empty one");
+  ok(rc == -1 && g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1,
+     "an error document with no code is an errored run, not an empty one, and is disclosed");
 
   /* The same envelope reaching a row that declares NO array_path — the
    * root-record fallback is exactly the path that fabricated the record.
@@ -2256,7 +2271,8 @@ int main(void) {
     "{\"error\":{\"code\":400,\"message\":\"Cannot perform query. Invalid query "
     "parameters.\",\"details\":[\"'Invalid field: BOGUS_FIELD' parameter is invalid\"]}}");
   rc = run_source("T_AUTO", "x");
-  ok(g_ncap == 0, "the root-record fallback no longer files an error envelope as a finding");
+  ok(g_ncap == 1 && cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-auto", NULL) == 0,
+     "the root-record fallback no longer files an error envelope as a finding (only the notice)");
 
   /* A declared array_path that does not resolve: the response is not the shape
    * the row expects, and guessing at it is what produced the garbage record. */
@@ -4758,6 +4774,104 @@ int main(void) {
        "reported as a bot wall");
     (void)rc; }
 
+  /* 45c. SRC-04, shape 1: A COOKIE WALL SERVED AS 200 WHERE A FEED WAS
+   *      EXPECTED. archives.meurthe-et-moselle.fr answers rss.xml with 229
+   *      bytes of text/html (measured 2026-11-24): a script that redirects to a
+   *      token URL and a <noscript> saying the site "requires JS enabled and
+   *      cookies". The XML driver read it, found no <target>, and the run was
+   *      rc=0 records=0 with nothing filed — an empty source. Now the root being
+   *      an HTML document is enough to call it a page served instead of the
+   *      feed, and the wall's own words name it. */
+  fx_reset();
+  fx_add("/x?", 200,
+         "<html lang=\"en\"><head></head><body><script>window.location.href="
+         "'/redirect_RP4RLU2Y/rss.xml';</script><noscript>This website requires "
+         "JS enabled and cookies</noscript></body></html>");
+  rc = run_source("T_XML", "acme");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt && g_ncap == 1 &&
+       strstr(nt->props, "BOT-WALL interstitial") != NULL &&
+       strstr(nt->props, "\"body_parsed\":false") != NULL &&
+       strstr(nt->props, "the endpoint may have moved") == NULL,
+       "45c: a cookie wall served as 200 where an XML feed was expected files "
+       "ONE fetch-failure notice and is named a bot wall from its own words");
+    (void)rc; }
+
+  /* 45d. Any other HTML page where a feed was expected is a failed fetch too,
+   *      reported as unparseable (not as a wall it never claimed to be). */
+  fx_reset();
+  fx_add("/x?", 200, "\xEF\xBB\xBF  <!DOCTYPE html><html><body>Down for maintenance"
+                     "</body></html>");
+  rc = run_source("T_XML", "acme");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt && g_ncap == 1 &&
+       strstr(nt->props, "BOT-WALL") == NULL && strstr(nt->props, "RATE-LIMIT") == NULL &&
+       strstr(nt->props, "did not parse in this row's declared mode") != NULL,
+       "45d: a maintenance page in place of an XML feed is a failed fetch, "
+       "behind a BOM and whitespace too, and is not called a wall");
+    (void)rc; }
+  fx_reset();
+  fx_add("x.test/f.csv", 200, "<html><body>Please enable cookies</body></html>");
+  rc = run_source("T_CSV", "ACME");
+  ok(cap_count("collector-fetch-failure", NULL) == 1 && g_ncap == 1,
+     "45d: and an HTML page in place of a CSV is a failed fetch, not rows of markup");
+
+  /* 45e. The control: a feed that merely EMBEDS html, and a feed with zero
+   *      items, are not refusals. Only the document ROOT is tested. */
+  fx_reset();
+  fx_add("/x?", 200,
+         "<?xml version=\"1.0\"?><root><target><ref>r1</ref><name>&lt;html&gt;"
+         "<b>bold</b></name></target></root>");
+  rc = run_source("T_XML", "acme");
+  ok(rc == 0 && cap_count("t-xml", NULL) == 1 && cap_count("collector-fetch-failure", NULL) == 0,
+     "45e: an XML feed that carries html in a field is read normally");
+  fx_reset();
+  fx_add("/x?", 200, "<?xml version=\"1.0\"?><root></root>");
+  rc = run_source("T_XML", "acme");
+  ok(cap_count("collector-fetch-failure", NULL) == 0,
+     "45e: a well-formed feed with no items is not a fetch failure");
+
+  /* 45f. SRC-04, shape 2: AN ARCGIS ERROR ENVELOPE SERVED AS 200. A removed
+   *      FeatureServer layer answers {"error":{"code":499,"message":"Item does
+   *      not exist or is inaccessible."}} with HTTP 200. The engine logged it,
+   *      decided a 4xx code reads as the honest empty a 404 does — and a 404
+   *      files a notice while this filed nothing (rc=0 records=0). The notice is
+   *      now filed with the upstream's own code and message, quoted. */
+  fx_reset();
+  fx_add("/us?per_page=100", 200,
+         "{\"error\":{\"code\":499,\"message\":\"Item does not exist or is "
+         "inaccessible.\",\"details\":[]}}");
+  rc = run_source("T_URLSIZE", NULL);
+  { const cap *nt = NULL;
+    ok(rc == 0 && cap_count("collector-fetch-failure", &nt) == 1 && nt && g_ncap == 1 &&
+       strstr(nt->props, "\"upstream_error_code\":499") != NULL &&
+       strstr(nt->props, "Item does not exist or is inaccessible.") != NULL &&
+       strstr(nt->props, "ERROR DOCUMENT") != NULL &&
+       strstr(nt->props, "the endpoint may have moved") == NULL &&
+       strstr(nt->title, "error document (code 499)") != NULL,
+       "45f: a 200 carrying an error envelope with a 4xx code files ONE notice "
+       "quoting the code and the message (rc stays 0: a 4xx is not a hard error)");
+    (void)rc; }
+  fx_reset();
+  fx_add("/us?per_page=100", 200,
+         "{\"error\":{\"code\":500,\"message\":\"Unexpected error\"}}");
+  rc = run_source("T_URLSIZE", NULL);
+  ok(rc == -1 && cap_count("collector-fetch-failure", NULL) == 1,
+     "45f: a 5xx error envelope stays a hard error (rc -1) and is disclosed");
+  fx_reset();
+  fx_add("/us?per_page=100", 200,
+         "{\"error\":{\"code\":404,\"message\":\"No matching records\"}}");
+  rc = run_source("T_URLSIZE", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+     "45g: an error envelope that says 'no matching' in the upstream's own "
+     "words is the honest empty, not a failure");
+  fx_reset();
+  fx_add("/us?per_page=100", 200,
+         "{\"error\":null,\"items\":[{\"id\":1,\"name\":\"a\"}]}");
+  rc = run_source("T_URLSIZE", NULL);
+  ok(rc == 0 && cap_count("t-urlsize", NULL) == 1 && cap_count("collector-fetch-failure", NULL) == 0,
+     "45g: `error: null` beside records is a success and is read as one");
+
   /* 46. THE UPSTREAM'S OWN NO-DATA ANSWER IS AN HONEST EMPTY, not a refusal.
    *     FDSN's `nodata` parameter names the status a service must use for an
    *     empty result and every FDSN row here passes `nodata=404`, so those rows
@@ -5266,6 +5380,23 @@ int main(void) {
        strstr(nt->title, "TLS chain is incomplete") != NULL,
        "53b: a missing intermediate is named in the cause, the detail, the "
        "remedy AND the title — not filed as a generic transport failure");
+    (void)rc; }
+
+  /* 53-cred. The HTTP client refused the request because a host-level
+   *      credential (SEC_CONTACT) is not configured: that is GATED, one
+   *      collector-status-notice naming it — not a fetch failure. */
+  fx_reset();
+  fx_add("/us?per_page=100", FX_TRANSPORT_FAIL, NULL);
+  g_fx_cred = "SEC_CONTACT";
+  rc = run_source("T_URLSIZE", NULL);
+  g_fx_cred = NULL;
+  { const cap *nt = NULL;
+    ok(cap_count("collector-status-notice", &nt) == 1 && nt &&
+       strstr(nt->props, "needs_credential") != NULL &&
+       strstr(nt->props, "SEC_CONTACT") != NULL &&
+       cap_count("collector-fetch-failure", NULL) == 0,
+       "53-cred: a refused credential-gated host is a needs-credential "
+       "notice naming SEC_CONTACT, not a fetch failure");
     (void)rc; }
 
   /* 53c. Each cause gets its own title, because the title is what a human
@@ -6010,6 +6141,71 @@ int main(void) {
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
 
+  /* 64. The table and record-jar sub-modes run the ONE refusal test.
+   *     hp_run_table returned 0 on "no table" and hp_run_recjar never looked at
+   *     its body, so a wall / rate-limit / maintenance page served as 200 ended
+   *     as records=0 rc=0 with no collector-fetch-failure. */
+  fx_reset();
+  fx_add("/reg/list.html", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body>Enable JavaScript and cookies to continue</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_TABLE", "");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL") != NULL,
+       "64a: a table row whose 200 is a bot wall discloses the wall");
+    (void)rc; }
+  fx_reset();
+  fx_add("/reg/list.html", 200,
+         "<!DOCTYPE html><html><head><title>Rate limit</title></head>"
+         "<body>Too many requests. Rate limit exceeded, try again later.</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_TABLE", "");
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "RATE-LIMIT") != NULL,
+       "64b: a table row whose 200 is a rate-limit page discloses the limiter");
+    (void)rc; }
+  /* control: an ordinary page with no table and no refusal words is an honest
+   * empty, not a failed fetch. */
+  fx_reset();
+  fx_add("/reg/list.html", 200,
+         "<!DOCTYPE html><html><head><title>List</title></head>"
+         "<body><p>Nothing is registered this month.</p></body></html>");
+  g_ncap = 0;
+  rc = run_source("T_TABLE", "");
+  ok(cap_count("collector-fetch-failure", NULL) == 0 && g_ncap == 0,
+     "64c control: a table page with no table and no refusal wording is an honest empty");
+  fx_reset();
+  fx_add("/jar.txt", 200,
+         "<!DOCTYPE html><html><head><title>Just a moment...</title></head>"
+         "<body>Enable JavaScript and cookies to continue</body></html>");
+  g_ncap = 0;
+  rc = run_source("T_RECJAR", NULL);
+  { const cap *nt = NULL;
+    ok(cap_count("collector-fetch-failure", &nt) == 1 && nt &&
+       strstr(nt->props, "BOT-WALL") != NULL,
+       "64d: a record-jar row whose 200 is a bot wall discloses the wall");
+    (void)rc; }
+  fx_reset();
+  fx_add("/jar.txt", 200, "Id: 1\nName: alpha\n%%\nId: 2\nName: beta\n");
+  g_ncap = 0;
+  rc = run_source("T_RECJAR", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0 && cap_count("t-recjar", NULL) == 2,
+     "64e control: a real record-jar body still stores its records");
+
+  /* 64f. L2: a row's key_env resolves through the one credential reader, so a
+   *      workspace key installed as the per-thread resolver (the `lazy`
+   *      dispatch path) reaches an hp row. Env is unset: only the resolver has it. */
+  fx_reset();
+  unsetenv("HP_TEST_KEY");
+  fx_add("/k?q=", 200, "{\"a\":[{\"name\":\"n\"}]}");
+  jo_env_resolver_set(hp_ws_resolver, NULL);
+  rc = run_source("T_KEYED", "acme");
+  jo_env_resolver_set(NULL, NULL);
+  ok(g_ncalls == 1 && strstr(g_last_hdrs, "Authorization: Basic d3NrZXk6") != NULL,
+     "64f: an hp row's key_env is read through jo_getenv (resolver key used, env unset)");
   /* 63. `$record` keys a record on its own fields, not on the platform's row
    *     id. The same two rows are served twice with different `:id`s and a
    *     different column order (a wholesale dataset replace): the keys must

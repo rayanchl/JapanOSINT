@@ -6,11 +6,13 @@
  * features emitted via the geojson sink. */
 #include "source.h"
 #include "lib/ws.h"
+#include "lib/jocore.h"
 #include "lib/geojson.h"
 #include "third_party/cJSON.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "lib/joenv.h"
 
 #define WS_URL "wss://jetstream2.us-west.bsky.network/subscribe?wantedCollections=app.bsky.feed.post"
 
@@ -88,17 +90,24 @@ static int on_msg(const char *data, size_t len, void *udp) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *we = jo_getenv("BLUESKY_JETSTREAM_WINDOW_MS");
-  const char *me = jo_getenv("BLUESKY_JETSTREAM_MAX");
-  int window = we ? atoi(we) : 8000;
-  int max    = me ? atoi(me) : 200;
-  if (window <= 0) window = 8000;
-  if (max <= 0) max = 200;
+  int window = jo_env_int_strict("BLUESKY_JETSTREAM_WINDOW_MS", 8000, 1, INT_MAX);
+  int max    = jo_env_int_strict("BLUESKY_JETSTREAM_MAX", 200, 1, INT_MAX);
 
   bsky_ud u = { cJSON_CreateArray(), max };
-  ws_collect(WS_URL, NULL, window, max, on_msg, &u);       /* err → 0 rows */
+  int got = ws_collect(WS_URL, NULL, window, max, on_msg, &u);
   int n = geojson_emit_features(sink, "bluesky-jetstream-jp", u.features);
+  jo_ws_oversize_notice(sink, "bluesky-jetstream-jp", WS_URL, n > 0 ? n : 0);
   cJSON_Delete(u.features);
+  /* Rule 1: a refused handshake, or a socket that opened and stayed silent
+   * for the whole window, is a failed fetch - not an empty source. The
+   * firehose always has data; rc != 0 makes the scheduler file the
+   * collector-fetch-failure notice. */
+  if (got <= 0 && n <= 0 && ws_last_oversize_dropped() == 0) {
+    fprintf(stderr, "[bluesky-jetstream-jp] %s\n", got < 0
+            ? "websocket connect/handshake failed (no data obtained)"
+            : "websocket opened but delivered no message in the window");
+    return -1;
+  }
   fprintf(stderr, "[bluesky-jetstream-jp] emitted %d\n", n);
   return n >= 0 ? 0 : -1;
 }

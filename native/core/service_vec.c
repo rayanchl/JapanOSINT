@@ -13,6 +13,8 @@
 #include <string.h>
 #include <sqlite3.h>
 #include <time.h>
+#include "lib/joenv.h"
+#include "../lib/jocore.h"
 
 /* One embedding request per this many cards. Same default as the intel pod:
  * large enough that ~18,900 cards is ~590 requests, small enough that a
@@ -86,15 +88,11 @@ static int svec_enabled(void) {
 }
 
 static int svec_topk(void) {
-  const char *e = getenv("JO_ROUTE_TOPK");
-  int v = (e && *e) ? atoi(e) : 0;
-  return v > 0 ? v : SVEC_TOPK_DEF;
+  return jo_env_int_strict("JO_ROUTE_TOPK", SVEC_TOPK_DEF, 1, INT_MAX);
 }
 
 static long svec_max_per_run(void) {
-  const char *e = getenv("JO_SVEC_MAX_PER_RUN");
-  if (e && *e) { long v = atol(e); return v > 0 ? v : 0; }
-  return SVEC_MAX_PER_RUN_DEF;
+  return jo_env_long("JO_SVEC_MAX_PER_RUN", SVEC_MAX_PER_RUN_DEF, 0, LONG_MAX);
 }
 
 /* ASYMMETRIC-RETRIEVAL PREFIXES.
@@ -219,8 +217,6 @@ static char *svec_meta_get(db_handle *db, const char *k) {
 static void svec_sig_key(char *out, size_t cap, int kind) {
   snprintf(out, cap, "sig_%s", source_kind_name((source_kind)kind));
 }
-
-/* ISO-8601 UTC, whole seconds: jo_iso_now_sec() (lib/jocore.h). */
 
 /* Is kind `kind` ready for the registry as it stands right now? */
 static int svec_kind_ready(db_handle *db, int kind) {
@@ -544,7 +540,7 @@ int service_vec_build(db_handle *db) {
   vecindex_ensure_side_tables(db, &svec_spec);
   svec_meta_set(db, "state", "building");
   char now[40];
-  jo_iso_now_sec(now, sizeof now);
+  jo_iso_now_s(now, sizeof now);
   long budget = svec_max_per_run();
   if (budget == 0) budget = -1;                  /* -1 = no cap */
   vecindex_stats st = {0};

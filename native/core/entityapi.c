@@ -67,7 +67,6 @@ static long count1_t(sqlite3 *h, const char *sql, const char *tenant) {
  * breaks. Only /api/sources/:id/logs had to change shape, because a bare JSON
  * array has nowhere to put any of this — see miscapi.c. */
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* Step-and-finalize a prepared COUNT(*). -1 when the count could not be taken,
  * which the envelope must render as null: rule 1 forbids reporting a number we
@@ -90,7 +89,7 @@ static void add_page_meta(cJSON *o, int limit, int offset, long total,
   else           cJSON_AddNumberToObject(page, "total", (double)total);
   cJSON_AddItemToObject(o, "page", page);
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters ? filters : cJSON_CreateObject());

@@ -894,6 +894,7 @@ struct CaseDetailView: View {
         let targets = Array(items.prefix(Self.noteFanoutCap))
         var collected: [Annotation] = []
         var failures = 0
+        var cappedFindings = 0
         for item in targets {
             do {
                 let rows = try await apiClient.api.annotations(refType: item.ref_type,
@@ -901,6 +902,8 @@ struct CaseDetailView: View {
                                                                caseId: caseId,
                                                                limit: 100)
                 collected.append(contentsOf: rows)
+                // a full page is the request's limit, not proof there are no more
+                if rows.count >= 100 { cappedFindings += 1 }
             } catch {
                 failures += 1
             }
@@ -916,6 +919,10 @@ struct CaseDetailView: View {
         }
         if items.count > targets.count {
             notice = "Showing notes for the first \(targets.count) of \(items.count) findings."
+        }
+        if cappedFindings > 0 {
+            let extra = "\(cappedFindings) finding\(cappedFindings == 1 ? "" : "s") returned 100 notes, the most one request reads; there may be more."
+            notice = notice.map { $0 + " " + extra } ?? extra
         }
     }
 

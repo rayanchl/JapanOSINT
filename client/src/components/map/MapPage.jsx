@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useCallback, useEffect, useRef, useMemo, useLayoutEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LuX } from 'react-icons/lu';
 import MapView from './MapView';
@@ -111,7 +111,7 @@ export default function MapPage() {
   const { resolve: resolvePermalink } = usePermalink();
   const [permalinkError, setPermalinkError] = useState(null);
   const aoiDrawingRef = useRef(false);
-  aoiDrawingRef.current = aoiDrawing;
+  useLayoutEffect(() => { aoiDrawingRef.current = aoiDrawing; });
 
   const handleMapReady = useCallback((map) => {
     mapRef.current = map;
@@ -172,14 +172,17 @@ export default function MapPage() {
   }, [mapReadyTick, reverseGeocodeAt]);
 
   // `?aoi=new` (from Console → Areas of interest) starts drawing.
+  // The flag is raised while rendering (idempotent until the param is stripped);
+  // dropping the param from the URL is the effect's only job.
+  const aoiParamNew = searchParams.get('aoi') === 'new';
+  if (aoiParamNew && !aoiDrawing) setAoiDrawing(true);
   useEffect(() => {
-    if (searchParams.get('aoi') === 'new') {
-      setAoiDrawing(true);
+    if (aoiParamNew) {
       const next = new URLSearchParams(searchParams);
       next.delete('aoi');
       setSearchParams(next, { replace: true });
     }
-  }, [searchParams, setSearchParams]);
+  }, [aoiParamNew, searchParams, setSearchParams]);
 
   // `?layer=<id>` (from a source page: "this source feeds layer X") switches
   // that layer on once the catalogue has delivered it, then drops the param.

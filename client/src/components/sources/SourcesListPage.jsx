@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LuRefreshCw, LuSearch } from 'react-icons/lu';
 import { api } from '../../api/client.js';
@@ -7,7 +7,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, cx } from '../ui/kit.jsx';
 import SourcesPanel from '../panels/SourcesPanel.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
-import RunControl, { isPivotKind } from './RunControl.jsx';
+import RunControl, { isEntityPivot } from './RunControl.jsx';
 import { relativeTime } from '../../utils/time.js';
 import CadenceCard from './CadenceCard.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
@@ -145,7 +145,7 @@ function PivotFinder() {
                   <Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-sm text-osint-text hover:text-accent">{r.name || r.id}</Link>
                   <div className="font-mono text-[10px] text-osint-muted truncate">{r.id} · {r.kind}{r.category ? ` · ${r.category}` : ''}{(r.entity_types || []).length ? ` · for ${r.entity_types.join(', ')}` : ''}</div>
                 </div>
-                {isPivotKind(r.kind) && <RunControl source={{ id: r.id, kind: r.kind }} compact />}
+                {isEntityPivot(r) && <RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact />}
               </li>
             ))}
           </ul>
@@ -159,7 +159,9 @@ export default function SourcesListPage() {
   const [sp, setSp] = useSearchParams();
   const filters = useMemo(() => readFilters(sp), [sp]);
   const [draft, setDraft] = useState(filters.q || '');
-  useEffect(() => { setDraft(filters.q || ''); }, [filters.q]);
+  // The URL's q drives the box: re-seed the draft when it changes (derived while rendering).
+  const [draftQ, setDraftQ] = useState(filters.q || '');
+  if (draftQ !== (filters.q || '')) { setDraftQ(filters.q || ''); setDraft(filters.q || ''); }
   const [showProbe, setShowProbe] = useState(false);
   const [semantic, setSemantic] = useState(false);
 
@@ -210,6 +212,7 @@ export default function SourcesListPage() {
         <Typeahead label="Collector" value={filters.collector} clearLabel="all collectors" placeholder="all collectors — type to search" className="w-[220px]"
           onChange={(v) => set({ collector: v })}
           pathFor={(t) => `/api/collectors${t ? `?q=${encodeURIComponent(t)}` : ''}`}
+          note={(j) => { const n = Array.isArray(j?.data) ? j.data.length : 0; const t = j?.meta?.total ?? n; return n > 30 ? `showing 30 of ${fmtCount(t)} collectors — type to narrow` : null; }}
           pick={(j) => (Array.isArray(j?.data) ? j.data : []).slice(0, 30).map((c) => ({ value: c.key, label: c.label || c.key, sub: `${c.key}${c.sources != null ? ` · ${fmtCount(c.sources)} sources` : ''}` }))} />
         <FacetSelect label="all categories" value={filters.category} onChange={(v) => set({ category: v })} facet={facets?.categories} />
         <FacetSelect label="all engines" value={filters.engine} onChange={(v) => set({ engine: v })} facet={facets?.engines} />
@@ -217,6 +220,7 @@ export default function SourcesListPage() {
         <FacetSelect label="all statuses" value={filters.status} onChange={(v) => set({ status: v })} facet={facets?.statuses} />
         {/* "broken" is every state that is not ok — one query, so a state added
             later cannot be missed by adding four counts together. */}
+        {filters.key && <Button size="sm" type="button" className="border-accent/40 text-accent font-mono" title="Only sources that need this credential (click to clear)" onClick={() => set({ key: '' })}>needs {filters.key} ✕</Button>}
         <FacetSelect label="all health" value={filters.health} onChange={(v) => set({ health: v })} facet={facets?.healths} />
         <Button size="sm" type="button" aria-pressed={filters.kind === 'pivot'} className={cx(filters.kind === 'pivot' && 'border-accent/40 text-accent')} title="Entity pivots: sources you run with an entity" onClick={() => set({ kind: filters.kind === 'pivot' ? '' : 'pivot' })}>pivots only</Button>
         <Toggle on={Boolean(filters.has_items)} onChange={(v) => set({ has_items: v })} label="with items only" />

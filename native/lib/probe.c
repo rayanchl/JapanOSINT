@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <time.h>
 #include <sys/time.h>
+#include "joclock.h"
 
 int probe_head(http_client *http, const char *url) {
   if (!http || !url || !*url) return 0;
@@ -18,11 +19,6 @@ int probe_head(http_client *http, const char *url) {
 }
 
 void probe_iso_now(char *out, size_t n) {
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  struct tm g;
-  gmtime_r(&tv.tv_sec, &g);
-  snprintf(out, n, "%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
-           g.tm_year + 1900, g.tm_mon + 1, g.tm_mday,
-           g.tm_hour, g.tm_min, g.tm_sec, (int)(tv.tv_usec / 1000));
+  const long long ms = jo_wall_ms();
+  jo_iso_fmt((time_t)(ms / 1000), (int)(ms % 1000), out, n);
 }

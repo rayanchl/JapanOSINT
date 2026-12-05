@@ -9,6 +9,7 @@
 #include <string.h>
 #include <sqlite3.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 /* source.h's list, verbatim and in its order. test_source_category.c checks
  * that every value still appears in source.h's comment, so the two cannot
@@ -299,10 +300,7 @@ int source_category_derive(db_handle *db) {
     return -1;
   }
   char at[40];
-  time_t t = time(NULL);
-  struct tm tm;
-  gmtime_r(&t, &tm);
-  strftime(at, sizeof at, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_now_s(at, sizeof at);
   meta_set(db, "derived_basis", basis);
   meta_set(db, "derived_at", at);
   fprintf(stderr, "[category] %d sources labelled by a %d-nearest vote over %d "

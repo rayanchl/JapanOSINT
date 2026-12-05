@@ -32,6 +32,7 @@ VJSON(eco_ar_series_cpi, "eco-ar-series-cpi", "Argentina national CPI series", "
  * path, which serves 10,000 rows per page and honours $top/$skip (skip=10000
  * returned IDs from 10000 on) — the URL declares both for the page walk. */
 #include "_vjson_shapes.inc"
+#include "lib/joenv.h"
 
 VJSON_PREP(eco_cbs_nl_catalog, "eco-cbs-nl-catalog", "Statistics Netherlands producer confidence", "オランダ統計局 生産者景況感",
   "economy", "statistics",

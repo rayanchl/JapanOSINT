@@ -278,6 +278,13 @@
 
 /* ── API ─────────────────────────────────────────────────────────────────── */
 
+/* Best-effort type label from the MAGIC BYTES of a buffer, one of
+ * "pdf" "docx" "xlsx" "pptx" "zip" "png" "jpeg" "gif"
+ * "text" "html" "json" "csv" "unknown". Static string, never NULL.
+ * A caller gates on what a buffer IS, not on what a client SAID (see the
+ * definition in docmeta.c). Kept public: tests/unit/test_docmeta.c pins it. */
+const char *docmeta_sniff(const void *buf, size_t len);
+
 /* Sniff the buffer and extract every metadata field the format gives up.
  *
  * `filename_hint` and `content_type_hint` are HINTS ONLY and may be NULL. They

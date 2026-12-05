@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { LuSave, LuRefreshCw } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -6,7 +6,7 @@ import { Section, Button, Input, TextArea, Field, ErrorNotice, LoadingState, Pil
 
 /**
  * Report template — GET/PUT /api/reports/template (core/report_template.c).
- * The workspace's case-report branding: the classification banner, a header
+ * The workspace&apos;s case-report branding: the classification banner, a header
  * note, a footer and a logo. Any member reads it; the owner or an admin edits
  * it (the server says which in meta.can_write and refuses anyone else with
  * 403). Each field's byte limit is the one the report renderer keeps, sent by
@@ -44,12 +44,15 @@ export default function ReportTemplateTab() {
   const meta = data?.meta || {};
   const canWrite = Boolean(meta.can_write);
   const limits = meta.limits || {};
-  useEffect(() => {
-    if (!data?.data) return;
-    const d = {};
-    FIELDS.forEach((f) => { d[f.key] = data.data[f.key] || ''; });
-    setDraft(d);
-  }, [data]);
+  const [prevData, setPrevData] = useState(data);
+  if (prevData !== data) {
+    setPrevData(data);
+    if (data?.data) {
+      const d = {};
+      FIELDS.forEach((f) => { d[f.key] = data.data[f.key] || ''; });
+      setDraft(d);
+    }
+  }
 
   const problems = FIELDS.map((f) => [f.key, validateTemplateField(f, draft[f.key], limits[f.key])]).filter(([, p]) => p);
   const dirty = FIELDS.some((f) => (draft[f.key] || '') !== (tpl[f.key] || ''));
@@ -76,7 +79,7 @@ export default function ReportTemplateTab() {
       right={<div className="flex items-center gap-2"><Pill tone={tpl.present ? 'accent' : 'neutral'}>{tpl.present ? 'branded' : 'unbranded'}</Pill><Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button></div>}
     >
       <div className="text-[11px] text-osint-muted mb-3">
-        Branding printed on this workspace's case reports. {canWrite ? 'You can edit it (owner or admin).' : `Only the workspace owner or an admin can edit it; your role is ${meta.role || 'unknown'}.`} Clearing every field returns the plain report.
+        Branding printed on this workspace&apos;s case reports. {canWrite ? 'You can edit it (owner or admin).' : `Only the workspace owner or an admin can edit it; your role is ${meta.role || 'unknown'}.`} Clearing every field returns the plain report.
       </div>
       {loading && !data && <LoadingState />}
       {error && <ErrorNotice error={error} title="Could not load the report template" onRetry={reload} />}

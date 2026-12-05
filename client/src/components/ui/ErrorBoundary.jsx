@@ -31,7 +31,6 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, info) {
     // Surface it for whoever has a console open; the UI states it too.
-    // eslint-disable-next-line no-console
     console.error(`[ErrorBoundary${this.props.label ? `: ${this.props.label}` : ''}]`, error, info?.componentStack);
   }
 

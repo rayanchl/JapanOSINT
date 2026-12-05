@@ -304,6 +304,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"paris\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.paris.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "Every dataset the City of Paris publishes, with the producer, "
@@ -319,6 +321,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"iledefrance\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.iledefrance.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The Paris region catalogue covering transport, environment, "
@@ -332,6 +336,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"rennes\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.rennesmetropole.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The Rennes metropolitan catalogue, one of the earliest and most "
@@ -345,6 +351,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"toulouse\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.toulouse-metropole.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The Toulouse metropolitan catalogue. Toulouse is the centre of "
@@ -358,6 +366,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"nantes\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.nantesmetropole.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The Nantes metropolitan catalogue covering transport, energy, "
@@ -371,6 +381,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"bordeaux\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The Bordeaux metropolitan catalogue with producer, theme, "
@@ -383,6 +395,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"lyon\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.economie.gouv.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The French Ministry of the Economy open data catalogue, covering "
@@ -396,6 +410,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"rail\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.sncf.com/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The French national railway operator's own catalogue: station "
@@ -409,6 +425,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"transit\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.ratp.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 86400,
     .description = "The Paris transit operator's catalogue covering station and line "
@@ -422,6 +440,8 @@ static const hp_source HP3_PORTALS[] = {
     .tags = "\"opendata\",\"opendatasoft\",\"france\",\"grid\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://opendata.reseaux-energies.fr/api/v2/catalog/datasets?limit=100",
+    .id_keys = "dataset.dataset_id",
+    .page_walk = 1,
     .array_path = "datasets",
     .interval = 3600,
     .description = "The French transmission and gas network open data catalogue: "

@@ -4,14 +4,12 @@ import SwiftUI
 // ─────────────────────────────────────────────────────────────────────────────
 // Widget extension entry point (roadmap 35).
 //
-// THIS FOLDER IS NOT PART OF THE MAIN APP TARGET and must never be.
-// ios/JapanOsintApp/ is a PBXFileSystemSynchronizedRootGroup, so anything
-// under it compiles into the app — and an `@main struct …: WidgetBundle` in
-// an app target is a build error. Hence this lives one level up.
-//
-// Add this folder to the JapanOsintWidgets target ONLY, plus give
-// ios/JapanOsintApp/Widgets/SharedSnapshot.swift membership in both.
-// See docs/ios-extensions-plan.md.
+// THIS FOLDER IS A MEMBER OF THE WIDGET TARGET ONLY and must never be in the
+// app target: ios/JapanOsintApp/ is a PBXFileSystemSynchronizedRootGroup, so
+// anything under it compiles into the app — and an `@main struct …:
+// WidgetBundle` in an app target is a build error. Hence this lives one level
+// up. SharedSnapshot.swift / SearchActivityAttributes.swift come from
+// ios/Shared. See ios/EXTENSIONS.md.
 // ─────────────────────────────────────────────────────────────────────────────
 
 @main

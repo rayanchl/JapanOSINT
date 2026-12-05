@@ -1,6 +1,8 @@
 /* lib/overpass.c — port of _liveHelpers.js Overpass helpers. See overpass.h. */
 #include "overpass.h"
 #include "geojson.h"
+#include "joenv.h"
+#include "joclock.h"
 #include "../core/httpclient.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -265,21 +267,15 @@ static cJSON *collect_fetch(const source_ctx *ctx, const char *body,
    * a long per-attempt timeout is an unbounded serial walk, which is what blew
    * whole scheduler slots. Keep a generous per-attempt timeout AND an overall
    * budget across all endpoints. Both overridable for slow/fast hosts. */
-  const char *penv = getenv("JO_OVERPASS_ATTEMPT_MS");
-  const char *tenv = getenv("JO_OVERPASS_TOTAL_MS");
-  int attempt_ms = timeout_ms > 0 ? timeout_ms : (penv ? atoi(penv) : 180000);
-  int total_ms   = tenv ? atoi(tenv) : 300000;
-  if (attempt_ms <= 0) attempt_ms = 180000;
-  if (total_ms   <= 0) total_ms   = 300000;
+  int attempt_ms = timeout_ms > 0 ? timeout_ms
+                   : jo_env_int_strict("JO_OVERPASS_ATTEMPT_MS", 180000, 1, INT_MAX);
+  int total_ms   = jo_env_int_strict("JO_OVERPASS_TOTAL_MS", 300000, 1, INT_MAX);
 
-  struct timespec t0;
-  clock_gettime(CLOCK_MONOTONIC, &t0);
+  const long long t0 = jo_mono_ms();
 
   cJSON *elements = NULL;
   for (int e = 0; e < N_ENDPOINTS; e++) {
-    struct timespec tn;
-    clock_gettime(CLOCK_MONOTONIC, &tn);
-    long spent = (tn.tv_sec - t0.tv_sec) * 1000 + (tn.tv_nsec - t0.tv_nsec) / 1000000;
+    long spent = (long)(jo_mono_ms() - t0);
     long left = total_ms - spent;
     if (left < 10000) {                 /* not enough left to be worth a try */
       fprintf(stderr, "[overpass] %s budget exhausted after %ld ms (%d/%d endpoints)\n",
@@ -359,11 +355,8 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
    * endpoints at 60-120 s each is 48-96 minutes inside one scheduler slot if
    * every mirror is slow. The single-query path was given a deadline first;
    * this one was missed, which left the worst case unbounded. */
-  const char *tenv = getenv("JO_OVERPASS_TOTAL_MS");
-  int total_ms = tenv ? atoi(tenv) : 300000;
-  if (total_ms <= 0) total_ms = 300000;
-  struct timespec t0;
-  clock_gettime(CLOCK_MONOTONIC, &t0);
+  int total_ms = jo_env_int_strict("JO_OVERPASS_TOTAL_MS", 300000, 1, INT_MAX);
+  const long long t0 = jo_mono_ms();
   cJSON *all = cJSON_CreateArray();
   /* Owned by this call: no other collector can see or clear it. A failed
    * filter calloc is not fatal — seen_has falls back to the exact strcmp
@@ -384,9 +377,7 @@ static cJSON *tiled_fetch(const source_ctx *ctx, overpass_bodyfn bodyfn,
              qt, tbody, ways ? "geom" : "center");
     cJSON *got = NULL;
     for (int ei = 0; ei < N_ENDPOINTS; ei++) {
-      struct timespec tn;
-      clock_gettime(CLOCK_MONOTONIC, &tn);
-      long spent = (tn.tv_sec - t0.tv_sec) * 1000 + (tn.tv_nsec - t0.tv_nsec) / 1000000;
+      long spent = (long)(jo_mono_ms() - t0);
       long left = total_ms - spent;
       if (left < 10000) {
         fprintf(stderr, "[overpass] %s tiled budget exhausted after %ld ms "

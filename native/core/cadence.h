@@ -25,6 +25,9 @@ typedef struct {
   long global_sec;   /* >0: every scheduled row runs at this interval */
   long min_sec;      /* >0: no scheduled row runs more often than this */
   long max_sec;      /* >0: no scheduled row runs less often than this */
+  long realtime_max_sec; /* >0: a row DECLARED at or below this is exempt from
+                          * global_sec (min/max still clamp it); 0 = no exemption.
+                          * Compiled default CAD_DEFAULT_REALTIME_SEC (under an hour). */
 } cadence_policy;
 
 /* Load the policy from the database (creating app_settings if it is missing),
@@ -36,29 +39,42 @@ void cadence_init(db_handle *db);
  * entity pivot or a pod that is not scheduled) is returned unchanged. */
 long cadence_apply(long declared);
 
-/* REAL-TIME FEEDS ARE NOT THE POLICY'S (the owner's decision of 2026-11-14).
- * A row that declares an interval under five minutes exists to be current —
- * earthquake early warning (10 s), JMA tsunami and intensity (60 s), train
- * and aircraft positions (30-120 s) — and the fleet-wide cadence, the
- * compiled 6 h default included, would turn each into a reading six hours
- * old. Such a row runs as declared under ANY policy: global, floor or
- * ceiling. To slow one down, set its own interval from its page (Settings ›
- * Collection interval), which outranks everything. 22 rows of 90,907
- * scheduled on 2026-11-14; `./bin/japanosint --schedule` lists them. */
-#define CAD_REALTIME_SEC 300L
+/* The same for a row whose pre-policy interval `base` can differ from what it
+ * declared (an adaptive row's freshness measurement). The real-time exemption
+ * is decided on `declared`, never on the measurement; the result is `base`
+ * for an exempt row, else `base` clamped, else the global. */
+long cadence_apply_row(long declared, long base);
+
+/* REAL-TIME FEEDS ARE NOT THE POLICY'S (the owner's decisions of 2026-11-14).
+ * ONE rule, ONE knob: a row DECLARED at or below the policy's
+ * `realtime_max_sec` (sched.realtime_max_sec / JO_SCHED_REALTIME_MAX_SEC;
+ * compiled default CAD_DEFAULT_REALTIME_SEC = just under an hour, 0 switches
+ * the exemption off) exists to be current - earthquake early warning (10 s),
+ * JMA tsunami and intensity (60 s), train and aircraft positions (30-120 s) -
+ * and a fleet-wide cadence would turn it into a reading six hours old. It
+ * runs as declared under ANY policy: global, floor or ceiling. To change one
+ * row, set its own interval from its page, which outranks everything. */
+#define CAD_REALTIME_BELOW_SEC 3600L
+#define CAD_DEFAULT_REALTIME_SEC (CAD_REALTIME_BELOW_SEC - 1)
+/* Declared at or below the policy's realtime_max_sec (a bare interval: no
+ * category is known here, so a transport row is seen only through
+ * cadence_exempt_reason). */
 int cadence_is_realtime(long declared);
 
-/* "declared" | "global" | "clamped" for a row declaring `declared` (a
- * real-time row reads "declared": it runs as it declares). */
+/* "declared" | "global" | "clamped" | "realtime" for a row declaring `declared`
+ * ("realtime" = the row is exempt from the policy and runs as declared). */
 const char *cadence_mode_for(long declared);
+const char *cadence_mode_for_row(long declared, long base);
 
 /* WHICH rows the policy does not move (2026-11-14, the owner's decision "let
  * all transport or live-needing sources be real time"). Two kinds run at their
  * OWN cadence — the declared interval, or the measured one for an adaptive
  * row — whatever the system-wide policy says:
- *   "pod"      a `_` maintenance pod: it asks no upstream (2026-11-07);
+ *   "pod"      a maintenance pod (sched_is_pod: the explicit kind, never the
+ *              collector's `_` prefix): it asks no upstream (2026-11-07);
  *   "realtime" a transport source (category "transport"), or any source
- *              declaring an interval under CAD_REALTIME_BELOW_SEC — its author
+ *              declaring an interval at or below the policy's realtime_max_sec
+ *              (default just under an hour) — its author
  *              measured minute-scale data (vehicle positions, webcams, grid
  *              telemetry, quake and warning feeds), which a six-hour policy
  *              turns into a stale snapshot.
@@ -67,7 +83,6 @@ const char *cadence_mode_for(long declared);
  * 2,239 transport rows (2,006 of them declare LONGER than six hours — static
  * timetables, which now run less often, as declared) and 1,024 rows declaring
  * under an hour; together about +122,000 runs a day on 345,000. */
-#define CAD_REALTIME_BELOW_SEC 3600
 struct source_def;
 const char *cadence_exempt_reason(const struct source_def *d);
 
@@ -87,7 +102,7 @@ unsigned cadence_generation(void);
  * rejected field (a static string). who may be NULL. */
 int cadence_set(db_handle *db, const cadence_policy *p, const char *who, const char **err);
 
-/* Parse {"global_interval_sec":N,"min_interval_sec":N,"max_interval_sec":N}
+/* Parse {"global_interval_sec":N,"min_interval_sec":N,"max_interval_sec":N,"realtime_max_sec":N}
  * onto `base` (fields absent from the body keep base's value). Returns 0 or
  * -1 with *err set. */
 int cadence_parse(const char *json, const cadence_policy *base, cadence_policy *out, const char **err);

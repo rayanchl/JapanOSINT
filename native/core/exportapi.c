@@ -42,6 +42,7 @@
 #include <time.h>
 #include <sys/time.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
+#include "lib/joenv.h"
 
 /* ── output stream: bounded batches through the caller's writer ─────────── */
 
@@ -122,7 +123,6 @@ static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
            ? NULL : (const char *)sqlite3_column_text(s, i);
 }
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 static void stamp_now(char *buf, size_t n) {          /* filename-safe */
   time_t t = time(NULL); struct tm g; gmtime_r(&t, &g);
   strftime(buf, n, "%Y%m%dT%H%M%SZ", &g);
@@ -200,9 +200,7 @@ static const char *fmt_ctype(efmt f) {
 static long plan_row_cap(const char *plan) {
   if (!plan || !*plan)              return 1000;
   if (!strcmp(plan, "enterprise")) {
-    const char *e = getenv("JO_EXPORT_MAX_ROWS");
-    long v = (e && *e) ? atol(e) : 0;
-    return v > 0 ? v : EXPORT_ENTERPRISE_CAP;
+    return jo_env_long_strict("JO_EXPORT_MAX_ROWS", EXPORT_ENTERPRISE_CAP, 1, LONG_MAX);
   }
   if (!strcmp(plan, "team"))        return 250000;
   if (!strcmp(plan, "pro"))         return 50000;
@@ -1003,7 +1001,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
 
   /* ── epilogue ── */
   if (!o->broken) {
-    char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+    char ts[40]; jo_iso_now(ts, sizeof ts);
     if (f == F_CSV) {
       if (incomplete) {
         char note[416];

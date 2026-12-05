@@ -1480,6 +1480,7 @@ static const hp_source HP3B19_MENA[] = {
     .tags = "\"turkey\",\"izmir\",\"opendata\",\"municipal\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://acikveri.bizizmir.com/api/3/action/package_search?q={q}&rows=1000&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .detail_key = "name",
     .detail_path = "result",

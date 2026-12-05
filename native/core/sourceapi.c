@@ -20,6 +20,7 @@
 #include "scheduler.h"
 #include "../lib/hpengine.h"
 #include "layertab.h"
+#include "credtab.h"
 #include "../lib/jocore.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -31,14 +32,13 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <time.h>
+#include "lib/joenv.h"
 #include "../lib/joclock.h"
 
 /* ── small helpers ──────────────────────────────────────────────────────── */
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 static void iso_epoch(long long t, char *buf, size_t n) {
-  time_t tt = (time_t)t; struct tm tm; gmtime_r(&tt, &tm);
-  strftime(buf, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_epoch_s((time_t)t, buf, n);
 }
 /* "YYYY-MM-DD HH:MM:SS" (sqlite) or ISO "YYYY-MM-DDTHH:MM:SS[.mmm][Z]" → epoch */
 static long long parse_ts(const char *s) {
@@ -86,7 +86,7 @@ static int reg_key_cmp(const void *k, const void *e) {
   return strcmp((const char *)k, ((const reg_ent *)e)->d->id);
 }
 static const char *derive_kind(const source_def *d) {
-  if (d->collector && d->collector[0] == '_') return "internal";
+  if (source_def_is_internal(d)) return "internal";
   int hp = d->engine && !strcmp(d->engine, "hpengine");
   int uses = hp ? hp_source_uses_entity(d->id) : (d->update_interval_sec == 0);
   if (d->update_interval_sec > 0) return uses ? "scheduled-pivot" : "scheduled";
@@ -378,7 +378,7 @@ static void snap_load(db_handle *db, snapshot *s) {
   s->trust = source_trust_load(db, &s->ntrust);
   if (s->trust) qsort(s->trust, (size_t)s->ntrust, sizeof *s->trust, id_cmp_trust);
   s->built_ms = jo_wall_ms();
-  jo_iso_now_ms(s->built_at, sizeof s->built_at);
+  jo_iso_now(s->built_at, sizeof s->built_at);
 }
 
 /* Hands back a private COPY-BY-REFERENCE of the current snapshot under the
@@ -386,9 +386,8 @@ static void snap_load(db_handle *db, snapshot *s) {
  * Callers hold the lock for the duration of their read: the arrays are
  * replaced wholesale on refresh, so a reader must not outlive the lock. */
 static int snap_ttl_ms(void) {
-  const char *e = getenv("JO_SOURCEAPI_SNAP_SEC");
-  int v = (e && *e) ? atoi(e) : 10;
-  return (v < 0 ? 0 : v) * 1000;
+  /* upper bound keeps the *1000 inside int (about 24 days) */
+  return jo_env_int("JO_SOURCEAPI_SNAP_SEC", 10, 0, INT_MAX / 1000) * 1000;
 }
 static snapshot *snap_lock(db_handle *db) {
   pthread_mutex_lock(&g_snap_mu);
@@ -510,8 +509,7 @@ static cJSON *sched_json(const sched_t *r, const source_def *d, long long now) {
   if (ov > 0) cJSON_AddNumberToObject(o, "overrideInterval", (double)ov);
   else cJSON_AddNullToObject(o, "overrideInterval");
   cJSON_AddStringToObject(o, "cadenceBasis", declared <= 0 ? "on demand" : ov > 0 ? "override"
-                          : exempt ? exempt
-                          : strcmp(mode, "declared") ? "policy"
+                          : (strcmp(mode, "declared") && strcmp(mode, "realtime")) ? "policy"
                           : (adaptive && r && r->freshness > 0) ? "measured" : "declared");
   long run = sched_next_delay(&sst, &pol, d);
   if (run > 0) cJSON_AddNumberToObject(o, "runInterval", (double)run);
@@ -562,6 +560,8 @@ static cJSON *row_json(const reg_ent *e, const snapshot *s, long long now) {
   add_str_or_null(o, "type", (m && m->type) ? m->type : d->type);
   cJSON_AddStringToObject(o, "engine", engine_of(d));
   cJSON_AddStringToObject(o, "kind", e->kind);
+  /* the ONE rule httpd.c's run gate applies (an entity is accepted only here) */
+  cJSON_AddBoolToObject(o, "is_entity_pivot", registry_is_entity_pivot(d));
   cJSON_AddNumberToObject(o, "interval", d->update_interval_sec);
   add_str_or_null(o, "url", (m && m->url) ? m->url : d->url);
   add_str_or_null(o, "host", e->host);
@@ -671,6 +671,36 @@ static int hit_cmp(const void *pa, const void *pb) {
   return g_desc ? -c : c;
 }
 
+/* 1 when `d` needs the credential `key`. The registry's own declarations, not a
+ * mapping of ours: an hpengine row's key_env, and the credtab req/any rows
+ * (statusapi's getCredentialStatus reads the same table; optional vars are NOT
+ * "needs"). Plus what the run recorded: a gated notice's env_vars_required
+ * (health.env), which is how a hand-written collector that gates in code says
+ * so. Exact, case-sensitive: env var names are. */
+static int csv_has(const char *list, const char *key) {
+  size_t kl = strlen(key);
+  for (const char *p = list; p && *p; ) {
+    const char *e = strchr(p, ',');
+    size_t n = e ? (size_t)(e - p) : strlen(p);
+    if (n == kl && !strncmp(p, key, kl)) return 1;
+    if (!e) break;
+    p = e + 1;
+  }
+  return 0;
+}
+static int source_needs_key(const source_def *d, const health_t *h, const char *key) {
+  if (d->engine && !strcmp(d->engine, "hpengine")) {
+    const hp_source *hs = hp_source_get(d->id);
+    if (hs && hs->key_env && !strcmp(hs->key_env, key)) return 1;
+  }
+  const cred_def *c = cred_get(d->id);
+  if (c) {
+    for (int i = 0; c->req[i]; i++) if (!strcmp(c->req[i], key)) return 1;
+    for (int i = 0; c->any[i]; i++) if (!strcmp(c->any[i], key)) return 1;
+  }
+  return h && h->env[0] && csv_has(h->env, key);
+}
+
 static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_query *q,
                        hit_t *out) {
   const source_def *d = e->d;
@@ -697,6 +727,7 @@ static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_quer
     if (!strcmp(q->health, "broken")) { if (!strcmp(hs, "ok")) return 0; }
     else if (strcmp(hs, q->health)) return 0;
   }
+  if (nonempty(q->credkey) && !source_needs_key(d, snap_health(s, d->id), q->credkey)) return 0;
   const source_trust *t = snap_trust(s, d->id);
   if (nonempty(q->grade)) {
     if (!strcmp(q->grade, "unrated")) { if (t && t->rated) return 0; }
@@ -771,7 +802,7 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   cJSON_AddItemToObject(fa, "healths", facet_json(&f_health, 8, 0));
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddItemToObject(meta, "facets", fa);   /* inside meta: the {data,page,meta} envelope every list shares */
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
   cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
@@ -785,10 +816,22 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   add_str_or_null(fl, "status", qq.status);
   add_str_or_null(fl, "health", qq.health);
   add_str_or_null(fl, "grade", qq.grade);
+  add_str_or_null(fl, "key", qq.credkey);
   cJSON_AddBoolToObject(fl, "has_items", qq.has_items);
   cJSON_AddStringToObject(fl, "sort", g_sort);
   cJSON_AddBoolToObject(fl, "desc", qq.desc);
   cJSON_AddItemToObject(meta, "filters", fl);
+  if (nonempty(qq.credkey)) {
+    /* In-band, rule 2: how many sources need this credential, whatever the page
+     * shows. The same figure as page.total, named for what it counts so a
+     * client does not have to know that. */
+    cJSON *ck = cJSON_CreateObject();
+    cJSON_AddStringToObject(ck, "name", qq.credkey);
+    cJSON_AddNumberToObject(ck, "sources", hits ? nh : 0);
+    cJSON_AddNumberToObject(ck, "shown", shown);
+    cJSON_AddStringToObject(ck, "basis", "hpengine key_env + credential table (required/any-of) + recorded gated notices");
+    cJSON_AddItemToObject(meta, "credential", ck);
+  }
   cJSON_AddItemToObject(o, "meta", meta);
   snap_unlock();
   free(hits);
@@ -979,7 +1022,7 @@ char *sourceapi_collectors_q(db_handle *db, const char *fq) {
   cJSON_AddItemToObject(o, "data", data);
   cJSON_AddItemToObject(o, "groups", groups);
   cJSON *meta = cJSON_CreateObject();
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
   cJSON_AddNumberToObject(meta, "total", shown);
@@ -1466,6 +1509,10 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   add_str_or_null(reg, "type", (m && m->type) ? m->type : d->type);
   cJSON_AddStringToObject(reg, "engine", engine_of(d));
   cJSON_AddStringToObject(reg, "kind", e ? e->kind : derive_kind(d));
+  /* the ONE rule httpd.c's run gate applies (an entity is accepted only here) */
+  cJSON_AddBoolToObject(reg, "is_entity_pivot", registry_is_entity_pivot(d));
+  /* the DECLARED source kind (feed|pivot|pod|probe, source.h); additive */
+  cJSON_AddStringToObject(reg, "sourceKind", source_def_kind_name(source_def_kind_of(d)));
   cJSON_AddNumberToObject(reg, "interval", d->update_interval_sec);
   add_str_or_null(reg, "url", (m && m->url) ? m->url : d->url);
   add_str_or_null(reg, "host", e ? e->host : NULL);
@@ -1652,7 +1699,7 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   cJSON_AddItemToObject(o, "provenance", prov_json(id));
 
   cJSON *meta = cJSON_CreateObject();
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "run", "/api/intel/sources/{id}/run");
   cJSON_AddStringToObject(meta, "items", "/api/intel/items?source={id}");

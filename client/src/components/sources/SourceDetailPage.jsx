@@ -6,12 +6,12 @@ import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import RunControl from './RunControl.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
-import { Page, Card, Section, Pill, Button, KV, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, cx, toast } from '../ui/kit.jsx';
+import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, cx, toast } from '../ui/kit.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
   measured, fmtInterval, fmtBytes, fmtCount, fmtPct, kindLabel, engineLabel,
-  statusTone, gradeTone, splitTemplate, NOT_MEASURED,
+  statusTone, gradeTone, splitTemplate, policyLabel, NOT_MEASURED,
 } from '../../utils/sourceFormat.js';
 
 /* /console/sources/:id — one source, in the order the audit asked for: what
@@ -171,7 +171,7 @@ export function SettingsSection({ sourceId, onSaved }) {
                    * number do not say this between them: a disabled knob with
                    * a tuned value in the box resolves to the default, and that
                    * is the thing an operator needs to read off the page. */
-                  ['in effect', <span className={cx(s.enabled && s.effective !== s.default && 'text-accent')}>
+                  ['in effect', <span key="v" className={cx(s.enabled && s.effective !== s.default && 'text-accent')}>
                     {fmtSetting(s.unit, s.effective)}{!s.enabled && ' — the default, because this setting is off'}
                   </span>],
                   s.configured && ['last changed', `${when(s.updated_at)}${s.updated_by ? ` by ${s.updated_by}` : ''}`],
@@ -342,6 +342,12 @@ export function MapLayerNote({ layerId, geocoded }) {
   if (geocoded == null) return <span>{NOT_MEASURED}</span>;
   return <span>no layer resolved by the server (it has {fmtCount(geocoded)} geocoded records)</span>;
 }
+
+/* Where a missing credential is set (the Keys page, App.jsx route). */
+function KeysLink() {
+  return <Link to="/console/api-keys" className="text-accent hover:underline">set it on the Keys page</Link>;
+}
+
 export default function SourceDetailPage() {
   const { id } = useParams();
   const detail = useApi(`/api/sources/${encodeURIComponent(id)}/detail`);
@@ -351,10 +357,6 @@ export default function SourceDetailPage() {
   const isOperator = Boolean(auth?.isPlatformAdmin);
   const [allRuns, setAllRuns] = useState(false);
   const [regen, setRegen] = useState(false);
-  /* POST /api/intel/sources/:id/run is allowed to a platform operator or the
-   * active workspace's owner/admin (httpd.c, the /run route); everyone else
-   * gets 403. The button was shown to every reader (2026-11-07). */
-  const canRun = auth?.isPlatformAdmin === true || Boolean(auth?.canManageWorkspace);
   /* After a write, re-read the detail past the server's 10 s snapshot cache:
    * `fresh=1` asks it to skip the cache, and a server that does not know the
    * parameter ignores it. */
@@ -381,6 +383,15 @@ export default function SourceDetailPage() {
     );
   }
   if (!d) return null;
+  // A 200 that carries no registry block is not a source detail: say so
+  // instead of rendering fields of a row nobody sent.
+  if (!reg) {
+    return (
+      <Page wide title={id} subtitle={<Link to="/console/sources" className="hover:text-accent">← all sources</Link>}>
+        <ErrorNotice error={new Error('The server answered without the source\u2019s registry row.')} title="Could not read the source" onRetry={detail.reload} />
+      </Page>
+    );
+  }
 
   return (
     <Page wide
@@ -399,7 +410,7 @@ export default function SourceDetailPage() {
       actions={<div className="flex gap-2">
         {reg.url && isSafeUrl(reg.url) && <a href={reg.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><LuExternalLink size={12} /> upstream</a>}
         <Link to={`/intel/sources/${encodeURIComponent(reg.id)}`} className="inline-flex items-center text-xs text-osint-muted hover:text-accent">stored items →</Link>
-        <RunControl source={{ id: reg.id, kind: reg.kind }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
+        <RunControl source={{ id: reg.id, kind: reg.kind, is_entity_pivot: reg.is_entity_pivot }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
       </div>}
     >
       {reg.description && <p className="text-xs text-osint-muted -mt-2">{reg.description}</p>}
@@ -419,12 +430,12 @@ export default function SourceDetailPage() {
             isHp && ['entity shape wanted', eng.want],
             isHp && ['entity tokens', (eng.entity_tokens || []).length ? eng.entity_tokens.join(' ') : 'none (fixed endpoint)'],
             isHp && ['request', eng.request?.method],
-            isHp && ['url template', <Template value={eng.request?.url} />],
-            isHp && eng.request?.post_body && ['POST body', <Template value={eng.request.post_body} />],
+            isHp && ['url template', <Template key="v" value={eng.request?.url} />],
+            isHp && eng.request?.post_body && ['POST body', <Template key="v" value={eng.request.post_body} />],
             isHp && eng.request?.content_type && ['content type', eng.request.content_type],
             isHp && (eng.request?.headers || []).length > 0 && ['headers (templates)', eng.request.headers.join(' | ')],
             isHp && ['credential', eng.request?.key_env ? `env ${eng.request.key_env}` : 'none required'],
-            isHp && eng.request?.index_url && ['index page followed each run', <Template value={eng.request.index_url} />],
+            isHp && eng.request?.index_url && ['index page followed each run', <Template key="v" value={eng.request.index_url} />],
             isHp && eng.request?.index_href_must && ['index link must contain', eng.request.index_href_must],
             isHp && eng.request?.charset && ['declared charset', eng.request.charset],
             isHp && eng.request?.timeout_ms && ['timeout', `${eng.request.timeout_ms} ms`],
@@ -447,7 +458,7 @@ export default function SourceDetailPage() {
               ['title keys', eng.parsing?.title_keys || 'default list (name / title / …)'],
               ['id keys', eng.parsing?.id_keys ? <span>{eng.parsing.id_keys} <span className="text-osint-muted">(+ composes, , chooses)</span></span> : 'default list (id / uid / guid / …)'],
               eng.parsing?.link_keys && ['link keys', eng.parsing.link_keys],
-              eng.parsing?.link_tmpl && ['link template', <Template value={eng.parsing.link_tmpl} />],
+              eng.parsing?.link_tmpl && ['link template', <Template key="v" value={eng.parsing.link_tmpl} />],
               eng.parsing?.date_keys && ['date keys', eng.parsing.date_keys],
               eng.parsing?.body_keys && ['body keys', eng.parsing.body_keys],
               (eng.parsing?.lat_key || eng.parsing?.latlon_key || eng.parsing?.lonlat_key) && ['coordinates', eng.parsing.latlon_key ? `${eng.parsing.latlon_key} (lat,lon)` : eng.parsing.lonlat_key ? `${eng.parsing.lonlat_key} (lon,lat)` : `${eng.parsing.lat_key} / ${eng.parsing.lon_key}`],
@@ -460,7 +471,7 @@ export default function SourceDetailPage() {
               eng.parsing?.max_items && ['max items', eng.parsing.max_items],
               ['detail hop', eng.detail_hop?.declared ? <span><Template value={eng.detail_hop.detail_url} /> <span className="text-osint-muted">via {eng.detail_hop.detail_key}{eng.detail_hop.detail_path ? ` → ${eng.detail_hop.detail_path}` : ''}{eng.detail_hop.detail_max ? `, at most ${eng.detail_hop.detail_max}` : ', every record (bounded by JO_HP_DETAIL_MAX)'}</span></span> : 'none'],
               ['paging', describePaging(eng.paging)],
-              eng.paging?.next_tmpl && ['next page template', <Template value={eng.paging.next_tmpl} />],
+              eng.paging?.next_tmpl && ['next page template', <Template key="v" value={eng.paging.next_tmpl} />],
               eng.paging?.page_resume ? ['cycle', eng.paging.page_resume_note || 'reads the collection over a cycle, resuming where the previous run stopped'] : null,
               eng.paging?.window_days > 0 ? ['date window', `${eng.paging.window_days} day${eng.paging.window_days === 1 ? '' : 's'} per run${eng.paging.window_from ? `, from ${eng.paging.window_from}` : ''}${eng.paging.window_resume_note ? ` — ${eng.paging.window_resume_note}` : ''}`] : null,
             ].filter(Boolean)} />
@@ -473,7 +484,7 @@ export default function SourceDetailPage() {
           <KV pairs={[
             ['declared interval', fmtInterval(sch.declaredInterval)],
             ['measured interval', sch.adaptive ? (sch.measuredInterval != null ? `${fmtInterval(sch.measuredInterval)} (from the newest stored item)` : 'adaptive — no dated item yet') : 'not adaptive'],
-            ['policy interval', sch.policyInterval != null ? `${fmtInterval(sch.policyInterval)} (${sch.policy || 'declared'})` : 'not reported'],
+            ['policy interval', sch.policyInterval != null ? `${fmtInterval(sch.policyInterval)} (${policyLabel(sch.policy)})` : 'not reported'],
             ['set for this source', sch.overrideInterval != null ? `${fmtInterval(sch.overrideInterval)} (outranks the policy)` : 'no'],
             ['effective interval', describeEffective(sch)],
             ['next due', sch.next_due ? `${when(sch.next_due)}${sch.overdue ? ' — overdue' : ''}` : (sch.declaredInterval > 0 ? 'not yet run' : 'on demand')],
@@ -498,7 +509,7 @@ export default function SourceDetailPage() {
             ['portal', reg.url && isSafeUrl(reg.url) ? <a href={reg.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{reg.url}</a> : (reg.url || NOT_MEASURED)],
             ['fetch host', reg.host || NOT_MEASURED],
             ['license', reg.license || NOT_MEASURED],
-            ['map layer', <MapLayerNote layerId={d.layer_id ?? reg.layer ?? null} geocoded={d.records_geocoded ?? data.geocoded} />],
+            ['map layer', <MapLayerNote key="v" layerId={d.layer_id ?? reg.layer ?? null} geocoded={d.records_geocoded ?? data.geocoded} />],
             ['geocoded records', `${fmtCount(data.geocoded)} of ${fmtCount(data.item_count)}`],
             ['bounding box', data.bbox ? `${data.bbox.min_lat.toFixed(3)},${data.bbox.min_lon.toFixed(3)} → ${data.bbox.max_lat.toFixed(3)},${data.bbox.max_lon.toFixed(3)}` : 'no geocoded records'],
           ]} />
@@ -590,10 +601,10 @@ export default function SourceDetailPage() {
         {st.health && !st.health.working && (
           <Card>
             <KV pairs={[
-              ['not working', <Pill tone="danger">{st.health.state}</Pill>],
+              ['not working', <Pill key="v" tone="danger">{st.health.state}</Pill>],
               st.health.http_status && ['upstream answered', `HTTP ${st.health.http_status}${st.health.body_parsed === false ? ' · the body did not parse' : ''}`],
               st.health.outcome && ['the engine read it as', st.health.outcome],
-              st.health.credentials_required?.length && ['needs a credential', st.health.credentials_required.join(', ')],
+              st.health.credentials_required?.length && ['needs a credential', <span key="c">{st.health.credentials_required.join(', ')} · <KeysLink /></span>],
               st.health.note && ['what happened', st.health.note],
               st.health.remedy && ['remedy', st.health.remedy],
               st.health.since && ['recorded', when(st.health.since)],
@@ -602,12 +613,12 @@ export default function SourceDetailPage() {
         )}
         <Card>
           <KV pairs={[
-            ['status', <Pill tone={statusTone(st.status)}>{st.status || 'pending — never run'}</Pill>],
+            ['status', <Pill key="v" tone={statusTone(st.status)}>{st.status || 'pending — never run'}</Pill>],
             ['last check / last success', `${when(st.last_check)} · ${when(st.last_success)}`],
             ['last run', st.records_last_run != null ? `${fmtCount(st.records_last_run)} records in ${st.response_time_ms ?? '?'} ms` : NOT_MEASURED],
             st.error_message && ['last error', st.error_message],
             ['trust', st.trust?.rated ? `grade ${st.trust.grade} · reliability ${fmtPct(st.trust.reliability)} · success ${fmtPct(st.trust.success_rate)} · freshness ${fmtPct(st.trust.freshness)} · anomalies ${fmtCount(st.trust.anomalies_30d)} in 30 d` : 'unrated — no runs in the trust window'],
-            ['credential', d.credentials?.requiresKey == null ? 'no credential table entry' : d.credentials.requiresKey ? (d.credentials.configured ? `configured (${(d.credentials.envVars || []).map((v) => v.name).join(', ')})` : `MISSING: ${(d.credentials.missingVars || []).join(', ')}`) : 'none required'],
+            ['credential', d.credentials?.requiresKey == null ? 'no credential table entry' : d.credentials.requiresKey ? (d.credentials.configured ? `configured (${(d.credentials.envVars || []).map((v) => v.name).join(', ')})` : <span key="m">{`MISSING: ${(d.credentials.missingVars || []).join(', ')}`} · <KeysLink /></span>) : 'none required'],
             ['quarantined', sch.quarantined ? 'yes (health)' : 'no'],
           ].filter(Boolean)} />
         </Card>

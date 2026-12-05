@@ -85,6 +85,8 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jo_registry import list_sources, checkpoint, warm_template, LIST, KIND  # noqa: E402  (one registry/binary helper, OPS-13)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jo_ulimit                                          # noqa: E402
@@ -110,7 +112,15 @@ RUN_NOTICES = re.compile(r"\bnotices=(\d+)")
 # The byte count is already on the run line; printing it turns an opaque
 # class into a ranked list.
 RUN_BYTES = re.compile(r"\bbytes=(\d+) requests=(\d+)")
-LIST = re.compile(r"^(\S+)\s+collector=(\S+)\s+interval=(-?\d+)\s*$")
+# LIST (the --list-sources line) and KIND (id -> declared kind) live in
+# jo_registry now.
+
+
+def is_pod(src):
+    """A maintenance pod or probe: by declared kind when the binary printed
+    one, else by the legacy '_' collector spelling."""
+    k = KIND.get(src[0])
+    return k in ("pod", "probe") if k else src[1].startswith("_")
 # hpengine's own line, kept because it separates "the upstream had nothing"
 # from "we threw away what it gave us" — a distinction `records=0` cannot make.
 HP_EMIT = re.compile(r"\[hp:[^\]]+\] emitted (\d+) of (\d+) available")
@@ -154,55 +164,6 @@ COLUMNS = ["id", "verdict", "shell_rc", "sched_rc", "emitted", "stored",
            "db_rows", "available", "secs", "note"]
 
 
-def list_sources(binpath, db):
-    """Ask the BINARY what is registered. -> [(id, collector, interval)]"""
-    env = dict(os.environ, JO_DB=db, JO_FTS_REBUILD="0")
-    p = subprocess.run([binpath, "--list-sources"], capture_output=True,
-                       text=True, env=env, timeout=600)
-    out = []
-    for line in (p.stdout or "").splitlines():
-        m = LIST.match(line.rstrip())
-        if m:
-            out.append((m.group(1), m.group(2), int(m.group(3))))
-    if not out:
-        raise SystemExit("--list-sources produced no parseable rows; refusing "
-                         "to report on a source list this tool did not get.\n"
-                         + (p.stderr or "")[-800:])
-    return out
-
-
-def checkpoint(path):
-    """Fold the WAL back into the main file. Without this a template is copied
-    without whatever its last writer left in the -wal, and every run starts
-    from a database that is missing the migrations that were just applied."""
-    con = sqlite3.connect(path)
-    con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-    con.close()
-
-
-def warm_template(binpath, path):
-    """A database with the schema applied, every migration run and the sources
-    table seeded — the state a real deployment is in before a collector runs.
-
-    Built by booting the binary once against an empty file. Doing it here, once,
-    rather than per source is worth ~1.5 s x N and, more importantly, makes
-    every run start from an IDENTICAL database, so a difference between two
-    sources is a difference between the sources."""
-    for suf in ("", "-wal", "-shm"):
-        try:
-            os.unlink(path + suf)
-        except OSError:
-            pass
-    env = dict(os.environ, JO_DB=path, JO_FTS_REBUILD="0")
-    p = subprocess.run([binpath, "--list-sources"], capture_output=True,
-                       text=True, env=env, timeout=900)
-    if not os.path.exists(path):
-        raise SystemExit("could not build a warm template DB at %s\n%s"
-                         % (path, (p.stderr or "")[-800:]))
-    checkpoint(path)
-    return path
-
-
 def build_cmd(a, sid):
     """The per-source command, with its file-size ceiling.
 
@@ -217,12 +178,17 @@ def build_cmd(a, sid):
     is REPLACED, so the pid subprocess waits on and kills at --timeout is the
     binary itself and nothing is left orphaned holding a 14 GB WAL."""
     ent = (a.entities or {}).get(sid)
-    if a.file_limit_kb and os.path.exists("/bin/sh"):
-        if ent:
-            return ["/bin/sh", "-c", 'ulimit -f %d; exec "$0" --run "$1" "$2"'
-                    % a.file_limit_kb, a.bin, sid, ent]
-        return ["/bin/sh", "-c", 'ulimit -f %d; exec "$0" --run "$1"'
-                % a.file_limit_kb, a.bin, sid]
+    if a.file_limit_kb:
+        # setrlimit in BYTES, then exec. `sh -c 'ulimit -f N'` was wrong on
+        # dash (Debian/Ubuntu /bin/sh), whose -f counts 512-byte blocks, not
+        # 1 KiB: a 1024 MB ceiling was really 512 MB, and a legitimate
+        # 576 MB database (af-dportal-trans-bw: 100,000 records) died with
+        # SIGXFSZ (shell_rc -25) and read as SLOW. Measured 2026-11-25.
+        lim = int(a.file_limit_kb) * 1024
+        py = ("import os,sys,resource;"
+              "resource.setrlimit(resource.RLIMIT_FSIZE,(%d,%d));"
+              "os.execv(sys.argv[1],sys.argv[1:])" % (lim, lim))
+        return [sys.executable, "-c", py, a.bin, "--run", sid] + ([ent] if ent else [])
     return [a.bin, "--run", sid] + ([ent] if ent else [])
 
 
@@ -608,7 +574,10 @@ def verdict_for(sid, blob, rc, rows, secs, timed_out, notices=0, gated=None,
     # A refused fetch, judged BEFORE the mismatch test: its one stored row is a
     # notice, so stored_records is 0 and rows is 0 — they agree, and what
     # matters is saying WHY nothing came back rather than calling it empty.
-    if rows == 0 and notices > 0 and FETCH_FAILURE.search(blob):
+    # `not gated`: a host-level credential refusal (SEC_CONTACT) still prints
+    # the engine's `[hp:…] transport failure` line, but the row stored a
+    # needs_credential status notice - GATED, below, not a refused fetch.
+    if rows == 0 and notices > 0 and not gated and FETCH_FAILURE.search(blob):
         return (sid, "FETCH_FAILED", rc, sched_rc, emitted, stored, rows,
                 available, secs,
                 failcause or
@@ -980,11 +949,11 @@ def main():
         # confusion the EMITS_NOTHING verdict exists to expose. They are
         # reported as POD and not run — listed, so nothing registered hides,
         # and never counted as a finding.
-        pods = [s for s in srcs if s[1].startswith("_")]
-        srcs = [s for s in srcs if not s[1].startswith("_")]
+        pods = [s for s in srcs if is_pod(s)]
+        srcs = [s for s in srcs if not is_pod(s)]
         if pods:
             sys.stderr.write("pods: %d maintenance lane(s) reported POD, not "
-                             "run (collector name starts with '_')\n" % len(pods))
+                             "run (declared kind pod/probe)\n" % len(pods))
         ids = [s[0] for s in srcs]
         if a.resume and a.out:
             done = already_done(a.out)

@@ -549,7 +549,7 @@ char *timelineapi_query(db_handle *db, const tenant_ctx *t,
   add_str_or_null(filters, "bbox",    v_bbox[0] ? v_bbox : NULL);
   add_str_or_null(filters, "case_id", v_case[0] ? v_case : NULL);
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "bucket", by_hour ? "hour" : "day");

@@ -10,7 +10,7 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 vi.mock('../../../auth/AuthContext.jsx', () => ({ useAuthOptional: () => globalThis.__testAuth ?? null }));
 vi.mock('../../panels/SourcesPanel.jsx', () => ({ default: () => null }));
 
-import RunControl, { runSource, isPivotKind } from '../RunControl.jsx';
+import RunControl, { runSource, isPivotKind, isEntityPivot } from '../RunControl.jsx';
 import SourcesListPage from '../SourcesListPage.jsx';
 import IntelPage from '../../intel/IntelPage.jsx';
 
@@ -35,8 +35,24 @@ const posts = (calls) => calls.filter((c) => c.method === 'POST');
 describe('pivot run flow', () => {
   it('classifies pivot kinds', () => {
     expect(isPivotKind('pivot')).toBe(true);
-    expect(isPivotKind('scheduled-pivot')).toBe(true);
+    // the server accepts an entity only where registry_is_entity_pivot (interval 0)
+    expect(isPivotKind('scheduled-pivot')).toBe(false);
     expect(isPivotKind('scheduled')).toBe(false);
+  });
+
+  it('the server\'s is_entity_pivot flag wins over the kind word', () => {
+    expect(isEntityPivot({ kind: 'scheduled-pivot', is_entity_pivot: false })).toBe(false);
+    expect(isEntityPivot({ kind: 'pivot', is_entity_pivot: true })).toBe(true);
+    expect(isEntityPivot({ kind: 'pivot' })).toBe(true);
+    expect(isEntityPivot({ kind: 'scheduled-pivot' })).toBe(false);
+  });
+
+  it('a scheduled-pivot row runs with no entity and sends no body', async () => {
+    const calls = mockFetch(() => ({ ingested: 1 }));
+    render(<RunControl source={{ id: 'sp1', kind: 'scheduled-pivot', is_entity_pivot: false }} />);
+    fireEvent.click(screen.getByRole('button', { name: /Run sp1 now/ }));
+    await waitFor(() => expect(posts(calls).length).toBe(1));
+    expect(posts(calls)[0].body).toBeUndefined();
   });
 
   it('runSource refuses a pivot with no entity WITHOUT sending a request', async () => {
@@ -79,7 +95,7 @@ describe('pivot run flow', () => {
     expect(JSON.parse(posts(calls)[0].body)).toEqual({ entity: 'Acme' });
   });
 
-  it('RunControl: a feed gets "Run now"; a viewer who may not run gets a read-only note; a pod gets nothing', () => {
+  it('RunControl: a feed gets "Run now"; a viewer who may not run gets a read-only note; a pod is runnable by an operator', () => {
     mockFetch(() => ({}));
     const { unmount } = render(<RunControl source={{ id: 'f1', kind: 'scheduled' }} />);
     expect(screen.getByRole('button', { name: /Run f1 now/ })).toBeTruthy();
@@ -89,8 +105,16 @@ describe('pivot run flow', () => {
     expect(screen.getByTestId('run-readonly')).toBeTruthy();
     expect(screen.queryByRole('button')).toBeNull();
     r2.unmount();
-    const r3 = render(<RunControl source={{ id: 'pod', kind: 'internal' }} />);
-    expect(r3.container.innerHTML).toBe('');
+    // an operator may run a pod (server: platform operator, no entity)
+    globalThis.__testAuth = { isPlatformAdmin: true, canManageWorkspace: false };
+    const r3 = render(<RunControl source={{ id: 'pod', kind: 'internal', is_entity_pivot: false }} />);
+    expect(screen.getByRole('button', { name: /Run pod now/ })).toBeTruthy();
+    r3.unmount();
+    // a workspace admin who is not an operator is told, not offered a 403
+    globalThis.__testAuth = { isPlatformAdmin: false, canManageWorkspace: true };
+    const r4 = render(<RunControl source={{ id: 'pod', kind: 'internal' }} />);
+    expect(screen.getByTestId('run-readonly')).toBeTruthy();
+    r4.unmount();
   });
 });
 

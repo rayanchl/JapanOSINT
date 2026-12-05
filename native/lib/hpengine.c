@@ -5,7 +5,7 @@
  * is no default record, no cached sample, no "source found" placeholder. A row
  * that cannot fetch emits zero items and logs why. */
 #include "hpengine.h"
-#include "jsonlist.h"      /* jsonlist_next_page: page_walk rows page as VJSON did */
+#include "jsonlist.h"      /* jsonlist_emit: page_walk rows are walked by pw_next_page, as VJSON is */
 #include "pagewalk.h"      /* jo_page_max: the tree's one page ceiling */
 #include "feedlib.h"       /* feed_status_body_is_declared_empty, FEED_ST_* — shared with the walkers */
 #include "../core/url_override.h"
@@ -30,6 +30,7 @@
 #include <time.h>       /* {date…} and {ago:N} tokens: time() */
 #include <unistd.h>     /* usleep: page_delay_ms */
 #include <pthread.h>    /* the lazily-sorted spec table (hp_lookup) */
+#include "joenv.h"
 
 /* Bounds exist only to keep one pathological response from exhausting memory —
  * they are NOT an editorial filter. Per the exhaustive-use rule
@@ -225,120 +226,14 @@ static void hp_vars_free(hp_vars *v) {
   memset(v, 0, sizeof *v);
 }
 
-/* host part of "https://a.b/c", "user@a.b" or a bare host.
- *
- * The userinfo '@' counts only INSIDE the authority — before the first '/',
- * '?' or '#' that ends it. It used to be the first '@' anywhere after the
- * scheme, so "http://evil.test/x?e=a@good.com" read as host "good.com": the
- * resume-position host check (and any host comparison built on this) could be
- * walked past by a query string. */
-static char *hp_host_of(const char *s) {
-  if (!s) return NULL;
-  const char *p = strstr(s, "://");
-  p = p ? p + 3 : s;
-  size_t alen = 0;                              /* authority length */
-  while (p[alen] && p[alen] != '/' && p[alen] != '?' && p[alen] != '#') alen++;
-  const char *at = NULL;
-  for (size_t i = 0; i < alen; i++) if (p[i] == '@') at = p + i;   /* the LAST one: userinfo may not hold '@', a host never does */
-  if (at) { alen -= (size_t)(at + 1 - p); p = at + 1; }
-  size_t n = 0;
-  if (p[0] == '[') {                            /* IPv6 literal */
-    while (n < alen && p[n] != ']') n++;
-    if (n < alen) n++;
-  } else {
-    while (n < alen && p[n] != ':' && p[n] != ' ') n++;
-  }
-  if (!n) return NULL;
-  char *out = malloc(n + 1);
-  if (!out) return NULL;
-  memcpy(out, p, n);
-  out[n] = 0;
-  return out;
-}
+/* Host of a URL: lib/pagewalk.c owns it (the cross-host rule is the paging core's). */
+static char *hp_host_of(const char *s) { return pw_host_of(s); }
 
-/* Same host, case-insensitively. Two NULLs are NOT the same host: an
- * unparseable URL is never "safe to send credentials to". */
-static int hp_same_host(const char *a, const char *b) {
-  char *ha = hp_host_of(a), *hb = hp_host_of(b);
-  int same = ha && hb && strcasecmp(ha, hb) == 0;
-  free(ha); free(hb);
-  return same;
-}
 
-/* Resolve `ref` against the page it was published on (RFC 3986, enough of it).
- * An absolute http(s) URL passes through; "//host/p", "/p", "?q" and a
- * relative path are resolved. A next link of "/api?page=2" used to be handed
- * to the HTTP client as written, which fails, and the walk then ended as a
- * "failed page" with the data behind it unread. NULL when `ref` is not a URL
- * reference at all (the caller then keeps what it had). */
-static char *hp_resolve_url(const char *base, const char *ref) {
-  if (!ref || !*ref) return NULL;
-  if (!strncasecmp(ref, "http://", 7) || !strncasecmp(ref, "https://", 8))
-    return strdup(ref);
-  if (!base) return NULL;
-  const char *sch = strstr(base, "://");
-  if (!sch) return NULL;
-  size_t schlen = (size_t)(sch - base) + 3;               /* "https://" */
-  const char *auth_end = base + schlen;
-  while (*auth_end && *auth_end != '/' && *auth_end != '?' && *auth_end != '#') auth_end++;
-  size_t cap = strlen(base) + strlen(ref) + 8;
-  char *out = malloc(cap);
-  if (!out) return NULL;
-  if (ref[0] == '/' && ref[1] == '/') {                   /* protocol-relative */
-    snprintf(out, cap, "%.*s%s", (int)(sch - base) + 1, base, ref);
-    return out;
-  }
-  if (ref[0] == '/') {                                    /* same origin */
-    snprintf(out, cap, "%.*s%s", (int)(auth_end - base), base, ref);
-    return out;
-  }
-  if (ref[0] == '?') {                                    /* same path, new query */
-    const char *q = auth_end;
-    while (*q && *q != '?' && *q != '#') q++;
-    snprintf(out, cap, "%.*s%s", (int)(q - base), base, ref);
-    return out;
-  }
-  if (ref[0] == '#') { free(out); return NULL; }
-  {                                                       /* "scheme:" of something we do not speak */
-    size_t k = 0;
-    while (ref[k] && (isalnum((unsigned char)ref[k]) || ref[k] == '+' || ref[k] == '-' || ref[k] == '.')) k++;
-    if (ref[k] == ':' && k > 0) { free(out); return NULL; }
-  }
-  {                                                       /* relative path */
-    const char *pe = auth_end;
-    while (*pe && *pe != '?' && *pe != '#') pe++;
-    const char *ls = pe;                                  /* last '/' of the path */
-    while (ls > auth_end && ls[-1] != '/') ls--;
-    size_t dirlen = (size_t)(ls - base);                  /* through the '/' */
-    if (ls == auth_end) {                                 /* path-less base */
-      snprintf(out, cap, "%.*s/%s", (int)(auth_end - base), base, ref);
-    } else snprintf(out, cap, "%.*s%s", (int)dirlen, base, ref);
-    /* collapse "./" and "../" in the path part */
-    char *path = out + (auth_end - base);
-    char *w = path, *r = path;
-    while (*r && *r != '?' && *r != '#') {
-      if (!strncmp(r, "/./", 3)) { r += 2; continue; }
-      if (!strncmp(r, "/../", 4)) {
-        r += 3;
-        if (w > path) { w--; while (w > path && *w != '/') w--; }
-        continue;
-      }
-      *w++ = *r++;
-    }
-    memmove(w, r, strlen(r) + 1);
-  }
-  return out;
-}
 
-/* Remove a secret (raw or percent-encoded) from a URL, in place. Used when an
- * upstream-supplied URL points at another host: our key is the ROW's, not that
- * host's, and must not travel with the request. */
-static void hp_strip_secret(char *url, const char *secret) {
-  if (!url || !secret || !*secret) return;
-  size_t sl = strlen(secret);
-  char *at;
-  while ((at = strstr(url, secret))) memmove(at, at + sl, strlen(at + sl) + 1);
-}
+
+
+
 
 static char *hp_user_of(const char *s) {
   const char *at = s ? strchr(s, '@') : NULL;
@@ -405,60 +300,30 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
 }
 
 /* Set `key=value` in a URL's query string: REPLACE an existing occurrence,
- * append only when there is none. Returns malloc'd, or NULL on OOM.
+ * append only when there is none. This is lib/pagewalk.c's pw_url_set (the one
+ * URL-parameter setter; a second copy here appended after a `#fragment`).
  *
- * WHY THIS IS NOT A snprintf("%s&%s=%ld"). It was, and a row whose URL already
- * named its own page parameter got `…&pagina=1&pagina=2` — and a server that
- * binds the FIRST occurrence of a repeated parameter (Spring and JAX-RS both
- * do) then served page 1 for every page of the walk. The engine emitted N
- * pages, the sink stored one, and the run exited 0: BR_PNCP_CONTRATOS lost
- * 4,499 of 5,000 records with every gate in this repository green. The URL is
- * also where the parameter is REQUIRED to be for some upstreams (PNCP answers
- * 400 without `pagina`), so "just leave it out of the url" is not available.
- *
- * Matching is on a real parameter boundary — `?key=` or `&key=` — so a row
- * paging on `page` does not rewrite `?homepage=x` or `?page_size=100`. */
+ * WHY REPLACE AND NOT snprintf("%s&%s=%ld"): a row whose URL already named its
+ * own page parameter got `...&pagina=1&pagina=2`, and a server that binds the
+ * FIRST occurrence of a repeated parameter (Spring, JAX-RS) served page 1 for
+ * every page of the walk: BR_PNCP_CONTRATOS lost 4,499 of 5,000 records with
+ * every gate green. The URL is also where some upstreams REQUIRE the parameter
+ * (PNCP answers 400 without `pagina`). Matching is on a real parameter
+ * boundary, so paging on `page` does not rewrite `?homepage=x`. */
 static char *hp_url_set_param(const char *url, const char *key, long value) {
   if (!url || !key || !*key) return NULL;
-  size_t kl = strlen(key);
-  const char *q = strchr(url, '?');
-  const char *found = NULL;
-  for (const char *p = q; p; p = strchr(p + 1, '&')) {
-    const char *cand = p + 1;                     /* just past '?' or '&' */
-    if (strncmp(cand, key, kl) == 0 && cand[kl] == '=') { found = cand; break; }
-  }
-  size_t n = strlen(url) + kl + 48;
-  char *out = malloc(n);
-  if (!out) return NULL;
-  if (!found) {
-    snprintf(out, n, "%s%c%s=%ld", url, q ? '&' : '?', key, value);
-    return out;
-  }
-  const char *val_end = found + kl + 1;
-  while (*val_end && *val_end != '&' && *val_end != '#') val_end++;
-  size_t head = (size_t)(found - url);
-  snprintf(out, n, "%.*s%s=%ld%s", (int)head, url, key, value, val_end);
-  return out;
+  return pw_url_set(url, key, value);
 }
 
-/* Read the integer the URL already binds to `key`, on the same `?key=` /
- * `&key=` boundary hp_url_set_param replaces. Returns 1 and sets *out only
- * when the WHOLE value is an integer (a date or a composite is not an offset);
- * 0 otherwise, leaving *out untouched. */
+/* Read the integer the URL already binds to `key` (pw_url_int, the one reader):
+ * 1 and *out only when the WHOLE value is an integer (a date or a composite is
+ * not an offset); 0 otherwise, leaving *out untouched. */
 static int hp_url_num_param(const char *url, const char *key, long *out) {
   if (!url || !key || !*key || !out) return 0;
-  size_t kl = strlen(key);
-  for (const char *p = strchr(url, '?'); p; p = strchr(p + 1, '&')) {
-    const char *cand = p + 1;
-    if (strncmp(cand, key, kl) != 0 || cand[kl] != '=') continue;
-    const char *d = cand + kl + 1, *e = d;
-    if (!isdigit((unsigned char)*e)) return 0;
-    while (isdigit((unsigned char)*e)) e++;
-    if (*e && *e != '&' && *e != '#') return 0;
-    *out = strtol(d, NULL, 10);
-    return 1;
-  }
-  return 0;
+  long v = pw_url_int(url, key);
+  if (v < 0) return 0;
+  *out = v;
+  return 1;
 }
 
 /* THE PAGE SIZE A ROW'S OWN URL ASKS FOR, when the row does not declare one in
@@ -469,7 +334,7 @@ static int hp_url_num_param(const char *url, const char *key, long *out) {
  * The cost of not seeing it is that `yard` below is 0 on the SECOND request of
  * such a row, so "was the previous page short?" is unanswerable exactly when
  * it is first asked. Two rules that depend on it then could not apply:
- * hp_later_page_cut()'s (a failure after a short page is the end of the data,
+ * pw_later_page_cut()'s (a failure after a short page is the end of the data,
  * not a truncation) and the byte-identical-repeat diagnosis (a repeat after a
  * short page is most likely the end of the feed, not an ignored parameter).
  * WordPress is the measured case: a site with 30 pages answers
@@ -481,15 +346,10 @@ static int hp_url_num_param(const char *url, const char *key, long *out) {
  * page size makes a cut walk look like a complete one, which is the direction
  * that loses data, so nothing is guessed from shape. */
 static int hp_url_declared_size(const char *url) {
-  static const char *SZ[] = { "per_page", "pageSize", "page_size", "limit",
-                              "Count", "count", "rows", "size", "take",
-                              "maxRecords", "resultRecordCount", "$top",
-                              "num", "perPage", "pagesize", NULL };
-  for (int i = 0; SZ[i]; i++) {
-    long v = 0;
-    if (hp_url_num_param(url, SZ[i], &v) && v > 0 && v < 1000000) return (int)v;
-  }
-  return 0;
+  /* The spellings are PW_PAGERS rows flagged PWP_HP: one table, not a list of
+   * this engine's own. */
+  long v = pw_declared_size_below(url, PWP_HP, 1000000);
+  return v > 0 ? (int)v : 0;
 }
 
 /* {token} expansion. An unknown token is left verbatim so a typo shows up in
@@ -1340,6 +1200,7 @@ typedef struct {
    * honest empty) can be applied to it unchanged. */
   int   upstream_error;
   long  err_code;
+  char  err_msg[256];       /* the document's own message, quoted in the notice */
   /* The response was HTTP 200 but its body could not be read in the row's
    * declared mode at all (a JSON row handed an HTML error or challenge page).
    * On page 1 that is the honest empty it always was; on a LATER page it is a
@@ -1492,26 +1353,17 @@ static int hp_record_cap(const hp_source *s) {
 static int hp_detail_budget(const hp_source *s) {
   if (!s->detail_url) return 0;
   if (s->detail_max > 0) return s->detail_max;
-  const char *e = getenv("JO_HP_DETAIL_MAX");
-  int v = (e && *e) ? atoi(e) : 0;
-  return v > 0 ? v : HP_DETAIL_MAX_DEF;
+  return jo_env_int_strict("JO_HP_DETAIL_MAX", HP_DETAIL_MAX_DEF, 1, INT_MAX);
 }
 
 /* Seconds of detail fetching one run may spend; 0 = no clock. Applies to a
  * row's explicit detail_max too: that is the author's ceiling on COUNT, and
  * says nothing about how long a slow host may hold the run. */
 static int hp_detail_secs(void) {
-  const char *e = getenv("JO_HP_DETAIL_SEC");
-  if (!e || !*e) return HP_DETAIL_SEC_DEF;
-  int v = atoi(e);
-  return v > 0 ? v : 0;
+  return jo_env_int("JO_HP_DETAIL_SEC", HP_DETAIL_SEC_DEF, 0, INT_MAX);
 }
 
-static double hp_mono_sec(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
-}
+static double hp_mono_sec(void) { return (double)jo_mono_ms() / 1000.0; }
 
 /* May THIS record take a second hop? Spends the budget when it says yes, and
  * counts the record as pending when it says no — the one place the decision
@@ -1740,12 +1592,12 @@ static void hp_deepen(hp_run_state *st, cJSON *flat) {
    * its headers: its host was written by the author. */
   const char *const *dhdrs = st->detail_hdrs;
   static const char *const no_cred_hdrs[] = { "Accept: application/json", NULL };
-  if (whole && st->home_url && !hp_same_host(st->home_url, url)) {
+  if (whole && st->home_url && !pw_same_host(st->home_url, url)) {
     dhdrs = no_cred_hdrs;
     if (st->vars && st->vars->key && *st->vars->key) {
       char *enc = hp_urlenc(st->vars->key);
-      hp_strip_secret(url, st->vars->key);
-      if (enc) { hp_strip_secret(url, enc); free(enc); }
+      pw_strip_secret(url, st->vars->key);
+      if (enc) { pw_strip_secret(url, enc); free(enc); }
     }
     fprintf(stderr, "[hp:%s] detail URL is on another host than the row's — "
                     "fetched without the row's headers or key: %s\n", s->id, url);
@@ -2555,6 +2407,12 @@ static int hp_body_is_botwall(const char *body) {
                    * `_Incapsula_Resource` script, which harp.lg.jp also
                    * serves on an ordinary 404 page. */
                   jo_strcasestr(body, "Incapsula incident ID") ||
+                  /* The <noscript> text of the cookie wall
+                   * archives.meurthe-et-moselle.fr answers rss.xml with
+                   * (measured 2026-11-24: 229 bytes of text/html, a
+                   * bot_mitigation_cookie, a script redirecting to a token
+                   * URL). A vendor's own interstitial wording. */
+                  jo_strcasestr(body, "JS enabled and cookies") ||
                   jo_strcasestr(body, "captcha"));
 }
 
@@ -2883,6 +2741,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
     if (hp_json_error_doc(doc, emsg, sizeof emsg, &ecode)) {
       st->upstream_error = 1;
       st->err_code = ecode;
+      snprintf(st->err_msg, sizeof st->err_msg, "%s", emsg);
       fprintf(stderr, "[hp:%s] HTTP 200 carrying an error document: code=%ld %s\n",
               s->id, ecode, emsg);
       cJSON_Delete(doc);
@@ -2952,7 +2811,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
   unsigned char *probe_new = NULL;
   int probe_new_n = 0;
   if (st->rec_guard && arr_n > 0) {
-    unsigned long long fp = jsonlist_page_fp(arr);
+    unsigned long long fp = pw_page_fp(arr);
     /* page_walk's page-1 probe: the first URL had no page number (or 0), so
      * the walk asked for page 1 in case the API is 0-based. Whether this
      * response IS that probe is a question about the URL PAIR, and it is asked
@@ -2964,7 +2823,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
      * whatever is left ARRIVED in between and is on this response alone, and
      * dropping the page would discard it. */
     char *p2 = (st->pw && !st->pw_probed && st->prev_url && st->page > 1)
-                 ? jsonlist_page_one_retry(st->prev_url, st->url) : NULL;
+                 ? pw_page_one_retry(st->prev_url, st->url) : NULL;
     if (p2) {
       free(st->pw_next);
       st->pw_next = p2;
@@ -2976,7 +2835,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
         cJSON *pr;
         cJSON_ArrayForEach(pr, arr) {
           if (pi >= arr_n) break;
-          if (!jsonlist_fps_has(st->probe_fps, st->probe_nfps, pr)) {
+          if (!pw_fps_has(st->probe_fps, st->probe_nfps, pr)) {
             probe_new[pi] = 1;
             probe_new_n++;
           }
@@ -2996,7 +2855,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
     /* A probe can only follow the first page; keep that page's identities. */
     if (st->pw && !st->pw_probed && st->page == 1) {
       free(st->probe_fps);
-      st->probe_fps = jsonlist_page_fps(arr, &st->probe_nfps);
+      st->probe_fps = pw_page_fps(arr, &st->probe_nfps);
     }
   }
   /* What the upstream HANDED OVER: a record the probe re-served is not a
@@ -3060,7 +2919,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
    * the upstream handed over — which read as "the upstream holds more" and
    * filed a truncation notice on a walk that had read everything. */
   if (st->pw && !st->pw_next) {
-    st->pw_next = jsonlist_next_page(doc, st->url, arr_n, st->declared_total,
+    st->pw_next = pw_next_page(doc, st->url, arr_n, st->declared_total,
                                      st->available, &st->pw_full);
   }
   /* Hand the caller the next page URL when the row declared one, so the walk
@@ -3713,84 +3572,6 @@ static int hp_xml_record_tag(const char *body, char *out, size_t cap) {
   return 1;
 }
 
-/* The upstream's own count of what exists, read out of an XML ENVELOPE.
- *
- * hp_run_json has read a declared total since the truncation notice needed one
- * (now jo_declared_total, lib/pagewalk.c), and the XML path never did — so NO XML row in the
- * tree could ever state a real remainder. Japan's KKJ procurement API is the
- * case that found it: it answers `<SearchHits>50530</SearchHits>` beside 100
- * results, which is the upstream saying exactly how much it is holding back.
- *
- * Only the text BEFORE the first record is searched. That is the guard that
- * matters: a name like `TotalCount` could occur inside a record as a field of
- * its own, and reading one record's field as the collection's size would make
- * the disclosure itself a fabrication. */
-static long hp_xml_declared_total(const char *body, const char *rec_open) {
-  static const char *EL[] = {
-    "SearchHits", "TotalCount", "TotalResults", "TotalHits", "SearchCount",
-    "RecordCount", "ResultCount", "numberMatched", "totalResults",
-    "totalCount", "numFound", "numberOfRecords", NULL };
-  /* The first RECORD element, found the way the record loop below finds it: a
-   * tag name is only that name when the next character ends it. KKJ wraps its
-   * <SearchResult> records in a <SearchResults> envelope and puts the count
-   * inside that envelope, so a plain strstr for "<SearchResult" stops at the
-   * wrapper and the whole searchable span is the four lines before it. */
-  const char *first = NULL;
-  if (rec_open && *rec_open) {
-    size_t rl = strlen(rec_open);
-    for (const char *p = strstr(body, rec_open); p; p = strstr(p + rl, rec_open)) {
-      char c = p[rl];
-      if (c == '>' || c == '/' || isspace((unsigned char)c)) { first = p; break; }
-    }
-  }
-  size_t limit = first ? (size_t)(first - body) : strlen(body);
-  for (int i = 0; EL[i]; i++) {
-    /* `<name>`, or `<prefix:name>` — SRU writes `<srw:numberOfRecords>` and
-     * `<zs:numberOfRecords>`, and a bare-name search could not reach a
-     * prefixed element at all (audit 2026-11-07). The name must be preceded
-     * by `<` or by `prefix:` after a `<`, and end at `>`. */
-    size_t nl = strlen(EL[i]);
-    for (const char *p = jo_memmem(body, limit, EL[i], nl); p;
-         p = jo_memmem(p + nl, limit - (size_t)(p + nl - body), EL[i], nl)) {
-      if (p == body || (size_t)(p - body) + nl >= limit || p[nl] != '>') continue;
-      const char *q = p - 1;
-      if (*q == ':') {
-        while (q > body && (isalnum((unsigned char)q[-1]) || q[-1] == '_' || q[-1] == '-')) q--;
-        if (q == p - 1 || q == body) continue;
-        q--;
-      }
-      if (*q != '<') continue;
-      char *end = NULL;
-      long v = strtol(p + nl + 1, &end, 10);
-      /* The value must be the WHOLE element text: `<TotalCount>12 of 40<` is
-       * not a count, and neither is an empty element. */
-      if (end && end != p + nl + 1 && *end == '<' && v >= 0) return v;
-    }
-  }
-  /* A total carried as an ATTRIBUTE, which no element search sees:
-   *   - WFS 2.0 `numberMatched="N"` on the FeatureCollection root (before the
-   *     first member, so inside `limit`; "unknown" is not a number and is
-   *     skipped). NOT `numberOfFeatures`: in WFS 1.1 that is the count in THIS
-   *     response, a page size — reading it as the total would make a cut-short
-   *     walk look complete.
-   *   - OAI-PMH `<resumptionToken completeListSize="N">`, which the protocol
-   *     puts AFTER the records, so it is searched in the whole body; the
-   *     attribute name is the protocol's own and occurs nowhere else.
-   * 415 hp rows are ListRecords/searchRetrieve requests and every one read
-   * "the upstream declares no total" with the number in the envelope. */
-  static const struct { const char *attr; int whole; } AT[] = {
-    { "numberMatched=\"", 0 }, { "completeListSize=\"", 1 }, { NULL, 0 } };
-  for (int i = 0; AT[i].attr; i++) {
-    size_t al = strlen(AT[i].attr);
-    size_t span = AT[i].whole ? strlen(body) : limit;
-    const char *p = jo_memmem(body, span, AT[i].attr, al);
-    if (!p) continue;
-    char *end = NULL;
-    long v = strtol(p + al, &end, 10);
-    if (end && end != p + al && *end == '"' && v >= 0) return v;
-  }
-  return -1;
-}
 
 static int hp_run_xml(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
@@ -3847,7 +3628,7 @@ static int hp_run_xml(hp_run_state *st, const char *body) {
   int ol = snprintf(open, sizeof open, "<%s", tag);
   /* Read once, on the first page, exactly as hp_run_json does. */
   if (st->declared_total < 0)
-    st->declared_total = hp_xml_declared_total(body, open);
+    st->declared_total = pw_declared_total_xml(body, open);
   int cl = snprintf(close, sizeof close, "</%s>", tag);
   int max = hp_record_cap(s);
   const char *p = body;
@@ -4564,6 +4345,17 @@ static int hp_run_table(hp_run_state *st, const char *body) {
   if (!html_table_parse(body, s->table_must, s->table_index, &tb)) {
     fprintf(stderr, "[hp:%s] no <table> containing \"%s\" (index %d)\n",
             s->id, s->table_must, s->table_index);
+    /* No table where one was declared: a rate-limit page, a wall or a
+     * maintenance page served as 200 ends here too, so the one refusal test
+     * runs (as in the anchor path) and a cause that fires makes this a failed
+     * fetch, not `records=0 rc=0`. A quiet page with no table stays an honest
+     * empty. */
+    hp_body_refusal(st, body);
+    if (st->unreadable_ratelimit || st->unreadable_botwall ||
+        st->unreadable_maintenance || st->unreadable_ipblock) {
+      hp_unreadable_log(st, "a page with no table where one was declared");
+      st->unreadable = 1;
+    }
     return 0;
   }
   /* A table cut at the parser's memory bound is said so (shape notice (g)). */
@@ -4797,15 +4589,6 @@ const hp_source *hp_source_get(const char *id) { return hp_lookup(id); }
 
 const hp_source *hp_spec_get(const char *id) { return hp_lookup(id); }
 
-/* FNV-1a 64 over a whole response body. Only ever compared for equality
- * between consecutive pages of one walk (shape notice (d)); nothing is keyed
- * on it. */
-static unsigned long long hp_body_hash(const char *body) {
-  unsigned long long h = 1469598103934665603ULL;
-  for (const unsigned char *p = (const unsigned char *)body; body && *p; p++)
-    h = (h ^ *p) * 1099511628211ULL;
-  return h;
-}
 
 /* ── schema drift, disclosed as data ─────────────────────────────────────
  *
@@ -5176,77 +4959,7 @@ static int hp_status_is_declared_empty(long status, const char *body) {
   return feed_status_body_is_declared_empty(status, body);
 }
 
-/* A page AFTER the first did not deliver records: it answered a status other
- * than 200, failed in transport (`status` -1), or came back 200 with a body
- * that could not be read (`status` 200). Does that mean the upstream ran out
- * of data, or that the walk was cut short? The ruling, in order:
- *
- *   1. The previous page was SHORT: the upstream already said it had
- *      finished, so whatever the next request met is past the end. EPA
- *      Envirofacts answers a range past its last row with HTTP 500; plenty of
- *      servers answer 404 or 400.
- *   2. Statuses that never mean "no more data" — the request was not
- *      answered, it was refused or deferred: transport failure, any 3xx
- *      (curl follows redirects, so one that reaches us is a loop or has no
- *      Location), 304 (we sent no condition, so a cache is answering for a
- *      page it never fetched), 401/403/407, 408, 429, 5xx, and a 200 whose
- *      body is unreadable. A collection does not end in Forbidden.
- *   3. The rest of 4xx (400, 404, 410, 416, 422 …) is how many servers say
- *      "past the last page". It is still a walk cut short when the upstream
- *      gave evidence that more exists — its own total is larger than what
- *      was read, it published the link to the page that failed, or the
- *      previous page came back FULL. A full page followed by a 400 is the
- *      signature of a deep-paging limit (Elasticsearch's 10,000-record
- *      window, GitHub's 1,000-result search), which is a silent discard if
- *      it is read as the end. Only a collection ending exactly on a page
- *      boundary looks the same, and the notice says so.
- *
- * `prev_full`/`prev_short` are both 0 when the page size is unknown (the
- * second request of a walk that declared none). Returns 1 for "cut short". */
-static int hp_later_page_cut(long status, int prev_short, int prev_full,
-                             int link_given, long declared_total, long fetched) {
-  if (prev_short) return 0;
-  if (status < 0 || status == 200 || (status >= 300 && status < 400) ||
-      status == 401 || status == 403 || status == 407 || status == 408 ||
-      status == 429 || status >= 500)
-    return 1;
-  if (declared_total >= 0) return declared_total > fetched;
-  return prev_full || link_given;
-}
 
-/* The reason a cut-short walk files, by what the failing page answered. */
-static void hp_cut_reason(long status, int unreadable, char *out, size_t cap) {
-  if (status < 0)
-    snprintf(out, cap, "a later page failed at the transport level, so the walk "
-             "stopped before the upstream ran out");
-  else if (unreadable)
-    snprintf(out, cap, "a later page answered HTTP 200 with a body that could "
-             "not be read in this row's declared mode (an error or challenge "
-             "page), so its records were never delivered");
-  else if (status == 304)
-    snprintf(out, cap, "a later page answered HTTP 304 Not Modified to a request "
-             "that carried no conditional header (a cache or proxy answering for "
-             "a page it never fetched); a 304 has no body, so the walk stopped "
-             "before the upstream ran out");
-  else if (status >= 300 && status < 400)
-    snprintf(out, cap, "a later page answered a redirect (HTTP %ld) that could "
-             "not be followed, so the walk stopped before the upstream ran out",
-             status);
-  else if (status == 429)
-    snprintf(out, cap, "a later page was refused with HTTP 429 (rate limited), "
-             "so the walk stopped before the upstream ran out");
-  else if (status == 401 || status == 403 || status == 407)
-    snprintf(out, cap, "a later page was refused with HTTP %ld, so the walk "
-             "stopped before the upstream ran out", status);
-  else if (status == 408 || status >= 500)
-    snprintf(out, cap, "a later page answered a server error (HTTP %ld), so the "
-             "walk stopped before the upstream ran out", status);
-  else
-    snprintf(out, cap, "a later page answered HTTP %ld although the upstream had "
-             "given evidence of more (a full previous page, its own total, or a "
-             "next link): either a deep-paging limit refused the rest, or the "
-             "collection ends exactly on a page boundary", status);
-}
 
 /* See hp_run_key_set() in hpengine.h. Thread-local: the dispatcher runs the
  * pivot on its own thread, and the key is read once, at the top of hp_run(). */
@@ -5264,6 +4977,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
   const hp_source *s = hp_lookup(ctx->source_id);
   if (!s) return -1;
   const char *e = ctx->entity;
+  http_credential_refusal_reset();   /* this run's refusals only (httpclient.h) */
 
   /* Two ways in. A pivot run carries an entity. A SCHEDULED run does not, and
    * used to fall straight out of this early return — which meant a row that set
@@ -5307,7 +5021,13 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     /* A workspace's own key first, when the dispatcher handed one down for
      * this pivot (hp_run_key_set, 2026-11-12), else the environment. */
     key = hp_run_key_for(s->key_env);
-    if (!key) key = getenv(s->key_env);
+    /* Then the one credential reader: the per-thread resolver (a `lazy`
+     * workspace dispatch) and only then the environment. A raw getenv here
+     * meant a workspace key on that path never arrived. hp_run_key_set stays
+     * because core/osint_dispatch.c (not lib/) sets it on the non-lazy path
+     * and its call site is outside this change; it is a thin override ahead of
+     * jo_getenv, not a second reader of the environment. */
+    if (!key) key = jo_getenv(s->key_env);
     if (!key || !*key) {
       /* NOT a bare `return 0` with a log line. That is the invisible nothing
        * house rule 1 names: fetch_log status='ok' records=0, /api/status green,
@@ -5502,7 +5222,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
    * silent). Rows that declare no paging do exactly one request, as before. */
   int out = 0, hard_error = 0;
   /* A LATER page that did not deliver its records, judged by
-   * hp_later_page_cut(): either the upstream's end of data (silent, as it
+   * pw_later_page_cut(): either the upstream's end of data (silent, as it
    * should be) or a walk cut short, which is disclosed with the status, the
    * page and the URL that failed. It used to be cut short only on 429/5xx; a
    * 304, a 403, an unreadable body or a deep-paging 400 ended the walk with
@@ -5555,7 +5275,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
    * own ceiling too — see jo_page_max_for() in lib/pagewalk.c for why this
    * used to read `s->page_max > 0 ? s->page_max : jo_page_max(NULL)` and what
    * that cost. */
-  int page_max = jo_page_max_for(s->page_max);
+  int page_max = pw_page_ceiling(NULL, s->page_max);
   /* A `{page}` token left in the URL after entity expansion is path-segment
    * paging: the upstream numbers its pages in the path (kanpou.ai's
    * /tosan/p/N), which no query parameter can express. hp_expand leaves an
@@ -5575,7 +5295,7 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
    * on the upstream's evidence, exactly as its VJSON form was. A row that
    * declares its own paging keeps it — the declaration names this upstream. */
   int page_walk = !paged && s->page_walk && s->mode == HP_JSON;
-  if (page_walk && s->page_max <= 0) page_max = jsonlist_page_max();
+  if (page_walk && s->page_max <= 0) page_max = pw_page_ceiling("JO_JSONLIST_PAGE_MAX", s->page_max);
   if (!paged && !page_walk) page_max = 1;
   int pw_stuck = 0;       /* the walk could not continue past a full page */
   int pw_repeat = 0;      /* the server's next link pointed at this page  */
@@ -5751,7 +5471,7 @@ dated_restart:;
      * else page 1's own count — which can only judge pages after the second
      * request, and was the only fallback until hp_url_declared_size() was
      * added, so both stayed 0 ("unknown") on the one request where the answer
-     * matters most. See hp_later_page_cut(). */
+     * matters most. See pw_later_page_cut(). */
     int prev_short = 0, prev_full = 0;
     if (page > 0) {
       int yard = s->page_size > 0 ? s->page_size
@@ -5854,12 +5574,12 @@ dated_restart:;
       }
       if (page == 0 && (fst < 0 || fst >= 500 || (fst == 304 && !first_conditional)))
         hard_error = 1;
-      /* A later page: hp_later_page_cut() rules end-of-data vs cut short.
+      /* A later page: pw_later_page_cut() rules end-of-data vs cut short.
        * 403 counts as cut short — NFRA's penalty registers (32,938 and 41,797
        * notices) met a burst-403 WAF on page 41 and page 6 and used to report
        * "emitted 800 of 800 available", rc=0 (batch 40, 2026-10-03). */
       if (page > 0) {
-        if (hp_later_page_cut(fst, prev_short, prev_full, next_evidence,
+        if (pw_later_page_cut(fst, prev_short, prev_full, next_evidence,
                               st.declared_total, (long)st.available)) {
           failed_midwalk = 1;
           failed_status = fst;
@@ -5884,7 +5604,7 @@ dated_restart:;
      * which also sees a repeat under a changing envelope, and which must be
      * allowed to see the page-1 probe come back byte-identical to an implicit
      * first page — that is how a 1-based API is recognised, not a stop. */
-    unsigned long long bh = hp_body_hash(hr.body);
+    unsigned long long bh = pw_text_hash(hr.body);
     if (page > 0 && bh == prev_hash && !page_walk) {
       /* Identical bytes always stop the walk — they cannot hold a new record —
        * but the DIAGNOSIS depends on how this row pages, and getting it wrong
@@ -6054,6 +5774,25 @@ dated_restart:;
                : hp_body_to_utf8(s, page_url, rawb, rawlen);
     const char *pbody = utf8 ? utf8 : rawb;
     char *xcsv = NULL;
+    /* A page served where a feed was expected: not parsed in the row's mode at
+     * all, and flagged so a first-page run files the fetch-failure notice
+     * (rate-limit / bot-wall named from the page's own words). */
+    int html_for_feed = !zip_body &&
+        (s->mode == HP_XML || s->mode == HP_CSV || s->mode == HP_NDJSON ||
+         s->mode == HP_RECJAR) &&
+        hp_body_is_html(pbody);
+    if (html_for_feed) {
+      hp_body_refusal(&st, pbody);          /* main's one word test (all five shapes) */
+      st.unreadable = 1;
+      {
+        char what[96];
+        snprintf(what, sizeof what, "the body is an HTML document, not a %s feed",
+                 s->mode == HP_XML ? "XML" : s->mode == HP_CSV ? "CSV"
+                 : s->mode == HP_RECJAR ? "record-jar" : "NDJSON");
+        hp_unreadable_log(&st, what);       /* the one `unreadable body:` phrase */
+      }
+      out = st.emitted;
+    } else
     switch (s->mode) {
       case HP_HTML: out = hp_run_html(&st, pbody); break;
       case HP_CSV:  out = hp_run_csv(&st, pbody);  break;
@@ -6198,7 +5937,7 @@ dated_restart:;
       if (page > 0) {
         int unread = !st.upstream_error || st.err_code <= 0;
         long fst = unread ? 200 : st.err_code;
-        if (hp_later_page_cut(fst, prev_short, prev_full, next_evidence,
+        if (pw_later_page_cut(fst, prev_short, prev_full, next_evidence,
                               st.declared_total, (long)st.available)) {
           failed_midwalk = 1;
           failed_status = fst;
@@ -6249,7 +5988,7 @@ dated_restart:;
        * like an offset); page-number style otherwise. */
       int step = s->page_size > 0 ? s->page_size : st.page_records;
       int offset_style = (s->page_size > 0) || offset_named;
-      long value = offset_style ? (long)(page_start + (page + 1) * step)
+      long value = offset_style ? ((long)page_start + ((long)page + 1) * (long)step)
                                 : (long)(page_start + page + 1);
       nextp = hp_url_set_param(url, s->page_param, value);
     } else if (page_walk) {                  /* jsonlist_next_page's decision */
@@ -6267,14 +6006,14 @@ dated_restart:;
      * the walk as a "failed page"); a link to another host is followed
      * without the row's credentials. */
     if (nextp) {
-      char *abs = hp_resolve_url(page_url, nextp);
+      char *abs = pw_resolve_url(page_url, nextp, PW_RESOLVE_PATHS);
       if (abs) { free(nextp); nextp = abs; }
-      xhost = !hp_same_host(st.home_url, nextp);
+      xhost = !pw_same_host(st.home_url, nextp);
       if (xhost) {
         if (vars.key && *vars.key) {
           char *kenc = hp_urlenc(vars.key);
-          hp_strip_secret(nextp, vars.key);
-          if (kenc) { hp_strip_secret(nextp, kenc); free(kenc); }
+          pw_strip_secret(nextp, vars.key);
+          if (kenc) { pw_strip_secret(nextp, kenc); free(kenc); }
         }
         fprintf(stderr, "[hp:%s] next page is on another host than the row's — "
                         "followed without the row's headers, body or key: %s\n",
@@ -6498,12 +6237,13 @@ date_step_back:
   int win_behind = window_on && win_at < win_tail;
   if (st.truncated || failed_midwalk || pw_stuck || pw_repeat || pw_more ||
       st.malformed || win_behind) {
+    /* The facts every paging engine states (source, query, used, available and
+     * its basis, pages, pending, the failed page, reason, remedy) go through
+     * pw_notice_emit(), the one builder; `p` carries only what is this
+     * engine's own — skipped slots, the row's declared cap, the window or the
+     * cycle. */
     cJSON *p = cJSON_CreateObject();
-    cJSON_AddStringToObject(p, "source_id", s->id);
-    cJSON_AddStringToObject(p, "query", vars.raw ? vars.raw : "");
-    cJSON_AddNumberToObject(p, "records_used", out);
-    cJSON_AddNumberToObject(p, "records_available", (double)avail);
-    cJSON_AddStringToObject(p, "records_available_basis",
+    const char *basis_v =
       /* On a WINDOW row the upstream's count answers the windowed query, so it
        * is the size of this slice and NOT of the collection. Reporting it as
        * "this total" invited reading Toyama's 1,458 as its 30,512 — a number
@@ -6515,16 +6255,14 @@ date_step_back:
         ? "upstream declared this total"
       : win_behind
         ? "records in THIS WINDOW — the collection outside it is not counted"
-        : "records counted so far — pages not read are not included");
+        : "records counted so far — pages not read are not included";
     if (st.empty > 0)
       cJSON_AddNumberToObject(p, "empty_slots_skipped", st.empty);
     if (st.malformed > 0)
       cJSON_AddNumberToObject(p, "unreadable_lines_skipped", st.malformed);
     /* Pages that DELIVERED records: the failing request is not one of them. */
-    cJSON_AddNumberToObject(p, "pages_read",
-                            failed_midwalk && failed_page > 0 ? failed_page - 1 : st.page);
-    cJSON_AddBoolToObject(p, "more_pages_pending",
-                          failed_midwalk || pw_stuck || avail <= (long)out);
+    const int pages_read_v = failed_midwalk && failed_page > 0 ? failed_page - 1 : st.page;
+    const int more_v = failed_midwalk || pw_stuck || avail <= (long)out;
     cJSON_AddNumberToObject(p, "declared_max_items", s->max_items);
     /* A cycling row's notice says WHICH SLICE this run read, so "used 2,000 of
      * 5,597,082" is not read as a permanent ceiling. Without this the
@@ -6577,13 +6315,9 @@ date_step_back:
       pw_cut_describe(failed_page, fs, NULL, 0, cutfix, sizeof cutfix);
     }
     if (failed_midwalk) {
-      cJSON_AddNumberToObject(p, "failed_page", failed_page);
-      cJSON_AddNumberToObject(p, "failed_page_status", (double)failed_status);
-      if (failed_unreadable) cJSON_AddBoolToObject(p, "failed_page_unreadable", 1);
-      cJSON_AddStringToObject(p, "failed_page_url", failed_url ? failed_url : "");
-      hp_cut_reason(failed_status, failed_unreadable, cutwhy, sizeof cutwhy);
+      pw_cut_reason(failed_status, failed_unreadable, cutwhy, sizeof cutwhy);
     }
-    cJSON_AddStringToObject(p, "reason",
+    const char *reason_v =
       /* A WINDOW THAT WAS ITSELF TOO WIDE. The branch below says the window was
        * read IN FULL, and it must not say that when the upstream's count for
        * this very window exceeds what it handed over — the window is then
@@ -6611,8 +6345,7 @@ date_step_back:
       : st.truncated
         ? "the page ceiling or a cancel stopped the walk"
       : pw_repeat
-        ? "the upstream's next-page link pointed back at the page just "
-          "fetched, so the walk stopped rather than re-collecting it"
+        ? PW_REASON_NEXT_LINK_SELF
       : pw_stuck
         ? "the last page came back full and the upstream offered no next "
           "link, nor does this row's URL carry a parameter that could be "
@@ -6620,21 +6353,11 @@ date_step_back:
       : !can_page
         ? "this row makes ONE request and the upstream's own count says it "
           "holds more than that request returned"
-        : "the upstream reports more records than it handed over");
-    cJSON_AddStringToObject(p, "remedy",
+        : "the upstream reports more records than it handed over";
+    const char *remedy_v =
       st.malformed && !st.truncated && !failed_midwalk
         ? "re-run; if the same lines fail again the upstream feed itself is "
           "malformed and the row should be re-pointed or retired"
-      : failed_midwalk && failed_status == 304
-        ? "re-run; the engine sends no conditional header on a later page and "
-          "already retried with Cache-Control: no-cache, so a 304 that survives "
-          "that is a cache or proxy in front of the upstream answering for it"
-      : failed_midwalk && failed_status >= 400 && failed_status < 500 &&
-        failed_status != 401 && failed_status != 403 && failed_status != 407 &&
-        failed_status != 408 && failed_status != 429
-        ? "check whether the upstream caps how deep it pages; if it does, "
-          "narrow each request (a date window or a filter) so every slice fits "
-          "under the cap — see docs/SOURCE_EXHAUSTIVENESS.md"
       : failed_midwalk
         ? (cutfix[0] ? cutfix
            : "re-run; a rate-limited host needs a per-host minimum gap "
@@ -6674,7 +6397,7 @@ date_step_back:
         /* $JO_PAGE_MAX is the operator's brake and OUTRANKS a row's own
          * page_max (jo_page_max_for). With it set, "raise page_max" named a
          * knob that would change nothing (audit 2026-11-07). */
-        : (getenv("JO_PAGE_MAX") && atoi(getenv("JO_PAGE_MAX")) > 0)
+        : jo_env_int("JO_PAGE_MAX", 0, 0, INT_MAX) > 0
         ? "the ceiling that stopped this walk is $JO_PAGE_MAX, the operator's "
           "brake, which outranks this row's own page_max: raise or unset it "
           "first. Only then is the row's page_max the binding ceiling"
@@ -6683,12 +6406,8 @@ date_step_back:
           "one record just beyond it, and an empty success (zero records, a "
           "zeroed total) means the bound is the upstream's own window and no "
           "ceiling reaches it. Where it is, slice the QUERY instead — see "
-          "docs/SOURCE_EXHAUSTIVENESS.md");
-    char *pj = cJSON_PrintUnformatted(p);
-    cJSON_Delete(p);
-    char key[320], title[256];
-    snprintf(key, sizeof key, "%.150s|truncation:%.120s", s->id,
-             vars.raw ? vars.raw : "");
+          "docs/SOURCE_EXHAUSTIVENESS.md";
+    char title[256];
     if (failed_midwalk)
       snprintf(title, sizeof title, "%s used %d of %ld available records — "
                "page %d answered %ld", s->id, out, avail, failed_page, failed_status);
@@ -6708,15 +6427,25 @@ date_step_back:
     else
       snprintf(title, sizeof title, "%s used %d of %ld available records",
                s->id, out, avail);
-    intel_item note = {0};
-    note.remote_key      = key;
-    note.title           = title;
-    note.lang            = "en";
-    note.record_type     = "collector-truncation-notice";
-    note.properties_json = pj ? pj : "{}";
-    note.tags_json       = "[\"osint-search\",\"truncation-notice\"]";
-    sink->emit(sink, &note);
-    free(pj);
+    pw_notice pn = PW_NOTICE_INIT;
+    pn.source_id = s->id;
+    pn.query = vars.raw ? vars.raw : "";
+    pn.used = out;
+    pn.available = avail;
+    pn.basis = basis_v;
+    pn.pages_read = pages_read_v;
+    pn.more_pages_pending = more_v;
+    pn.failed_page = failed_midwalk ? failed_page : 0;
+    pn.failed_status = failed_status;
+    pn.failed_url = failed_url;
+    pn.failed_unreadable = failed_unreadable;
+    pn.extra = p;                       /* consumed */
+    pn.reason = reason_v;
+    pn.remedy = remedy_v;
+    pn.title = title;
+    pn.key_style = PW_KEY_SCOPED;
+    pn.tags_json = "[\"osint-search\",\"truncation-notice\"]";
+    pw_notice_emit(sink, &pn);
   }
   free(resume_next);
 
@@ -6747,7 +6476,24 @@ date_step_back:
    * notice making exactly the confusion it exists to prevent. Such a run is
    * the honest empty rule 1 asks for — rc=0, no records, and the bytes and
    * request count on the run line showing it went and looked. */
-  if (out == 0 && (first_status != 200 || st.unreadable) && !first_nodata) {
+  if (out == 0 && http_credential_refusal()) {
+    /* The HTTP client refused the request because a host-level credential
+     * (SEC_CONTACT: SEC 403s a User-Agent with no contact address) is not
+     * configured. That is GATED, exactly as a key_env row is, not a fetch
+     * failure: one status notice naming the credential, no request spent. */
+    jo_needs_credential(sink, s->id, s->name ? s->name : s->id,
+                        (const char *[]){ http_credential_refusal(), NULL },
+                        s->url,
+                        "an e-mail address SEC can reach, set from the Keys "
+                        "screen or the environment — SEC answers 403 to a "
+                        "User-Agent without one");
+    hard_error = 0;       /* gated is a state, not a failure — rc 0 like key_env */
+  } else if (out == 0 && (first_status != 200 || st.unreadable || st.upstream_error) &&
+             !first_nodata &&
+             /* An error document that says "nothing matched" in the upstream's
+              * own words (the 404 rule above, read from the document's code and
+              * message instead of the transport status) is the same honest empty. */
+             !(st.upstream_error && hp_status_is_declared_empty(st.err_code, st.err_msg))) {
     cJSON *p = cJSON_CreateObject();
     cJSON_AddStringToObject(p, "source_id", s->id);
     cJSON_AddStringToObject(p, "query", vars.raw ? vars.raw : "");
@@ -6757,15 +6503,25 @@ date_step_back:
      * TRUE. A mode driver only ever sees a 2xx body, so on a 503 the parser
      * was never called — and the record said `body_parsed: true` about bytes
      * nobody had read. Found 2026-11-12 on the `*.repo.nii.ac.jp` maintenance
-     * family, where the same record now explains what the body SAYS: a
-     * disclosure stating a thing it did not measure is rule 1's own subject,
-     * and it is worse here than anywhere because this record exists to be
-     * believed. core/sourceapi.c has modelled the third state all along
-     * (`-1 unknown`, served as JSON null) and the engine simply never produced
-     * it; audit_registry_emit.py keys on `is False`, so an absent field
+     * family: a disclosure stating a thing it did not measure is rule 1's own
+     * subject. core/sourceapi.c models the third state (`-1 unknown`, JSON
+     * null); audit_registry_emit.py keys on `is False`, so an absent field
      * cannot be read as a failed parse. `hptest` 62/62b. */
     if (first_status >= 200 && first_status < 300)
       cJSON_AddBoolToObject(p, "body_parsed", !st.unreadable);
+    /* HTTP 200 whose body was an ERROR DOCUMENT ({"error":{"code":..,
+     * "message":..}}): the upstream's own words, quoted, so the notice says
+     * what was said rather than what we guess it meant. */
+    char errline[400]; errline[0] = 0;
+    const int err_doc = first_status == 200 && st.upstream_error;
+    if (err_doc) {
+      if (st.err_code >= 0) cJSON_AddNumberToObject(p, "upstream_error_code", (double)st.err_code);
+      cJSON_AddStringToObject(p, "upstream_error_message", st.err_msg);
+      snprintf(errline, sizeof errline,
+        "the upstream answered 200 with an ERROR DOCUMENT instead of the data — "
+        "a refusal wearing a success status (code %ld: %.200s)",
+        st.err_code, st.err_msg);
+    }
     /* D1-bis: "the request failed at the transport level" sent a reader to
      * guess, and of 30 hosts written off that way 24 were one fixable cause.
      * Named only when there IS a TLS verdict, so a connect refusal or a
@@ -6788,6 +6544,7 @@ date_step_back:
         ? http_tls_cause_label(first_tls)
       : first_status == -1
         ? "the request failed at the transport level"
+      : err_doc ? errline
       : st.unreadable_ipblock
         ? "the body carries Cloudflare's `error code: 1005` — an ASN-level "
           "block, so the whole datacenter range is refused before any request "
@@ -6867,6 +6624,12 @@ date_step_back:
         ? "the upstream refused this client with no wall wording in the body, "
           "which is the minority case (4 of 27 sampled): check whether the row "
           "needs a credential (key_env) or a User-Agent it is not sending"
+      : err_doc
+        ? "the endpoint refused the request in its own body (quoted in "
+          "upstream_error_message): act on what it says — a message that the "
+          "item is gone or inaccessible means re-point or retire the row, one "
+          "about quota is a pacing question, one about access is a credential "
+          "question"
       : first_status == 200 && st.unreadable_ratelimit
         ? "rate limited behind a 200: give the host a per-host minimum gap in "
           "core/hostgate.c. Measure the budget before choosing one — a gap "
@@ -6916,6 +6679,10 @@ date_step_back:
       snprintf(title, sizeof title,
                "%s stored nothing: Cloudflare 1005 blocks this network's ASN",
                s->id);
+    else if (err_doc)
+      snprintf(title, sizeof title,
+               "%s stored nothing: the upstream answered 200 with an error "
+               "document (code %ld)", s->id, st.err_code);
     else if (st.unreadable_botwall)
       snprintf(title, sizeof title,
                "%s stored nothing: a bot wall answered HTTP %ld instead of the "
@@ -7079,10 +6846,10 @@ void hp_register(const hp_source *specs, int n, source_def *defs,
      * finding licenses. */
     {
       const char *const kl[] = { s->id_keys, s->title_keys, s->date_keys,
-                                 s->link_keys };
+                                 s->link_keys, s->body_keys, s->detail_key };
       static const char *const kn[] = { "id_keys", "title_keys", "date_keys",
-                                        "link_keys" };
-      for (int k = 0; k < 4; k++)
+                                        "link_keys", "body_keys", "detail_key" };
+      for (int k = 0; k < 6; k++)
         if (kl[k] && strlen(kl[k]) >= 512)
           fprintf(stderr, "[hp] KEY LIST TOO LONG %s '%s': %s is %zu bytes and "
                   "is cut at 511 — shorten it\n",

@@ -146,7 +146,7 @@ static const hp_source HP3B67_CKANHOST[] = {
   { .id = "JO67_CKANHOST_DAE45D4673", .name = "data.chhs.ca.gov - CKAN dataset catalogue (California Health and "
       "Human Services Open Data Portal)",
     .name_ja = "data.chhs.ca.gov - CKAN dataset catalogue (California Health and Human Services Open Data Portal)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckanhost_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset",
     .tags = "\"ckan\",\"open-data\",\"catalogue\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -461,7 +461,7 @@ static const hp_source HP3B67_CKANHOST[] = {
   { .id = "JO67_CKANHOST_9A8170AF83", .name = "opendata.transport.nsw.gov.au - CKAN dataset catalogue "
       "(Transport for NSW Open Data Hub)",
     .name_ja = "opendata.transport.nsw.gov.au - CKAN dataset catalogue (Transport for NSW Open Data Hub)",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckanhost_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset",
     .tags = "\"ckan\",\"open-data\",\"catalogue\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
