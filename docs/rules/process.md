@@ -1,0 +1,21 @@
+<!-- Current detailed rule set for: process rules (standing instructions). CLAUDE.md at the repo root is the summary; the text below is the full current rule text (moved verbatim). Dated history is in docs/history/, not here. -->
+
+## Process rules (standing instructions)
+
+- Batch numbers are claimed by whoever merges first: check `git ls-tree -r --name-only origin/main | grep -oE '(batch|hp3b)[0-9]+' | sort -u` before generating, re-check at merge time, renumber BEFORE merging main. Read the beat, not the batch number.
+- After a beat ships, the C is the maintained copy; manifests are probe records. Regenerating a shipped beat reverts verified repairs; generators refuse to overwrite (`--force` only if the manifest is newer). A staging file for a shipped batch is history, not a to-do list (batch 45 -> 49).
+- One probe is one reading: re-run failures; a 403/404 can be a User-Agent or a bad afternoon. Bisect the agent (engine, without "collector", bare `JapanOSINT/1.0`, `Mozilla/5.0 (compatible; …)`) before writing off a 403/444/502 row.
+- Measure before changing a key, a URL, a sort or a window; a URL changed after validation is unvalidated (`&amp;`, siblings move with it). A literal `&amp;` is not always a bug; measure both. Concatenate multi-part C literals before reading their last char.
+- Pass `--bin ./bin/japanosint` to `batch_exclusions.py`; the regex id set is an approximation. Run `make lint-sources` before believing a re-point is a NEW source (`dup-endpoint`, `detail-self-hop`, twin rows).
+- A new beat's group goes in `native/tools/gen_collectors_def.py` (OVERRIDES/KEYWORDS/CATEGORY_GROUP), never hand-edited in `core/collectors.def`; `make collectors-def` then rebuild.
+- Every UA/contact decision lives in `core/host_agents.def` (one line per host: `HA_NOCOLLECTOR`, `HA_CONTACT`, `HA_RCORP`, `HA_COMPAT`, `HA_BROWSER`, `HA_SEC`); `./bin/japanosint --host-agents` prints it; the probe reads the same file. Admit a browser profile only after bisecting; no URL in a header (lint reads it as an endpoint).
+- **SEC contact is a credential, `SEC_CONTACT`** (or `$SEC_CONTACT_UA` full string, which wins): `HA_SEC` is a template filled by `http_contact_ua()`; set via `PUT /api/keys/SEC_CONTACT` (an `@` address, no CR/LF). Unset, no request goes to an SEC host: `http_request()` refuses with `http_credential_refusal()` and a `collector-status-notice` (`GATED`). No personal address belongs in the tree.
+- `HA_SEC` in `core/host_agents.def` is a `%CONTACT%` template with no address in the tree; `http_contact_ua()` fills it from `$SEC_CONTACT_UA`, else `SEC_CONTACT`, and unset refuses before any request. SEC answers 403 to an agent with no `@` address (`http_contact_check`).
+- Two branches that each pass their gates can fail the other's on merge (twins, `-Woverride-init`): run every gate on the merged TREE and rebuild a merged table from clean. Commit and push a merge or a pass as soon as it builds and passes; uncommitted work is lost with the container.
+- Main's batch 69 (Japanese WordPress by publisher) took the number; ours renumbers to 70. A WordPress collection can hold only "Hello world!": `tools/wp_title_scan.py`, a hit is read, not acted on. Classify a beat by what the publisher says it is (`tools/classify_staged_hosts.py`).
+- A similarity cut-off needs labelled pairs: `tools/threshold_label.py` is the labelling page; do not guess a value.
+- macOS CI job cancelled at 15 min by the runner while the other five jobs are green and the change was macOS-green on a previous head: merge and say so in one comment; never an empty commit to re-trigger.
+- "CI is red" is a question (`total_count: 0` jobs means the workflow file is invalid); "just flaky" is a question too (an intermittent assertion means the invariant is intermittently false; instrument the quantity). Do not widen slack.
+- `make unit` links one `ld -r` object, never an `ar` archive (constructors dropped, empty registry); build one-off tests via `tests/unit/run.sh`, not bare `find obj`. CRLF checkout breaks scripts: `git ls-files -z '*.sh' '*.py' | xargs -0 sed -i 's/\r$//'`. Set `JO_DB` to a scratch file for gates. `db_open` stamps a seed fingerprint; `JO_DB_RESEED=1` forces the full pass.
+
+History: `docs/history/ci-and-tests.md`, `docs/history/tls-and-agents.md`, `docs/history/batches-and-tooling.md`.
