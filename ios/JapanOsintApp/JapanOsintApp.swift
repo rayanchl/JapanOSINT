@@ -166,6 +166,13 @@ struct JapanOsintApp: App {
             drainShareQueue()
             return
         }
+        // The inbox widget's link (`japanosint://inbox`): Console › Alerts on
+        // its Inbox segment.
+        if url.scheme?.lowercased() == "japanosint",
+           url.host?.lowercased() == "inbox" {
+            mapNav.showAlerts(.inbox)
+            return
+        }
         if let token = PermalinkResolver.token(from: url) {
             Task { @MainActor in
                 if let state = try? await PermalinkResolver.resolve(token, api: apiClient.api),
@@ -206,11 +213,11 @@ struct JapanOsintApp: App {
               let route = SpotlightIndexer.route(uid) else { return }
         switch route.domain {
         case SpotlightIndexer.caseDomain:
-            mapNav.selectedTab = AppTab.cases.rawValue
+            mapNav.showCases(.cases)
             cases.activeCaseId = route.id
         case SpotlightIndexer.savedDomain:
-            mapNav.consolePath = [.saved]
-            mapNav.selectedTab = AppTab.console.rawValue
+            // Saved is a segment of the Cases tab.
+            mapNav.showCases(.saved)
         default:
             break
         }

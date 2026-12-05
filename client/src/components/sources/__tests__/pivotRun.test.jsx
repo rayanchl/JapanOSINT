@@ -1,7 +1,7 @@
 // WEB-01/07/02/20: a pivot is run WITH an entity or not at all; the server's
 // 422 needs_entity is shown, never a "ran: 0 new rows"; the cadence "Change"
-// button follows the flag AuthContext actually exports; and the Intel sources
-// screen pages the server's search instead of downloading the registry.
+// button follows the flag AuthContext actually exports; and Intel no longer
+// carries a source catalogue of its own (it links to Console › Sources).
 import React from 'react';
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, screen, waitFor, fireEvent } from '@testing-library/react';
@@ -123,20 +123,14 @@ describe('cadence edit gate', () => {
   });
 });
 
-describe('IntelPage sources view (formerly the whole registry)', () => {
-  it('pages /api/sources/search with has_items and never fetches /api/intel/sources', async () => {
-    const calls = mockFetch((url) => (path(url) === '/api/sources/search'
-      ? { ...listBody(url, 50), page: { limit: 50, offset: 0, count: 50, total: 120, has_more: true } }
-      : {}));
+describe('IntelPage no longer browses the source catalogue', () => {
+  it('an old ?view=sources link opens the search, fetches no source list, and links to Console › Sources', async () => {
+    const calls = mockFetch(() => ({}));
     render(<MemoryRouter initialEntries={['/intel?view=sources']}><Routes><Route path="/intel" element={<IntelPage />} /></Routes></MemoryRouter>);
-    await waitFor(() => expect(screen.getByText('Source 49')).toBeTruthy());
-    const first = calls.find((c) => path(c.url) === '/api/sources/search');
-    expect(new URL(first.url, 'http://x').searchParams.get('has_items')).toBe('1');
-    expect(new URL(first.url, 'http://x').searchParams.get('limit')).toBe('50');
-    expect(calls.some((c) => path(c.url) === '/api/intel/sources')).toBe(false);
-    expect(screen.getAllByText(/showing 50 of 120 sources/).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getAllByRole('button', { name: /Load more/ })[0]);
-    await waitFor(() => expect(calls.filter((c) => path(c.url) === '/api/sources/search').length).toBe(2));
-    expect(new URL(calls.filter((c) => path(c.url) === '/api/sources/search')[1].url, 'http://x').searchParams.get('offset')).toBe('50');
+    expect(screen.getByLabelText('Search query')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Sources' })).toBeNull();
+    expect(screen.getByRole('link', { name: /Browse sources/ }).getAttribute('href')).toBe('/console/sources');
+    await new Promise((r) => setTimeout(r, 20));
+    expect(calls.some((c) => path(c.url) === '/api/sources/search' || path(c.url) === '/api/intel/sources')).toBe(false);
   });
 });
