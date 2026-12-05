@@ -1606,7 +1606,39 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 111,604** (2026-12-01, `make source-count` on the
+**The registered count is 114,418** (2026-12-05, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 111,604 plus 69 NHSBSA tables restored and **batch 71's
+2,745 Socrata datasets** (`collectors/pivot/table/hp3b71_socrata.c`,
+`docs/verified-sources-batch71.tsv`). What that pass did, each engine-measured:
+
+* **Batch 71** is the most-viewed unregistered datasets of 93 Socrata portals,
+  at most 60 a portal. Each was probed (100 rows, its own count, the newest
+  `:created_at`) and then run for three pages: 2,745 of 2,745 store. A dataset
+  whose sampled rows were all created within 30 days is keyed `$record` (447
+  rows), the rest on `:id`; the 46 COLLISION verdicts are all `$record` rows
+  collapsing byte-identical records.
+* **69 NHSBSA tables are back as whole-file CSV reads** (`hp3b71_nhsbsa.c`,
+  same ids as before): the datastore could not be paged stably, the resource's
+  own CSV download can be read in one request now that no response ceiling
+  exists. The 16 prescribing files of about 6.3 GB each stay removed.
+* **228 Argentine datastore tables with no row id read whole in one request**
+  (`limit=32000`, `id_keys = "$record"`): 206 store exactly the upstream total
+  and 22 collapse byte-identical rows. 21 larger tables are unchanged.
+* **The down list was re-read** (`docs/down-sources-reread-2026-12-05.tsv`):
+  100 of 751 rows store again and are off `docs/down-sources.tsv`.
+* **46 datastore rows carry a title column measured on their own records.** Of
+  1,991 rows on the generic title list, 1,144 have no text column at all.
+* **OpenDataSoft exports: 11 of 94 tried read whole** and are on
+  `/exports/json`; the other 83 failed, ran past 25 minutes or were killed for
+  memory in the measuring container and are back on paging. **An export of
+  several hundred MB is held in memory whole, so the machine's memory is now
+  the bound the response ceiling used to be.**
+* Not reachable from this container and unchanged: provincial `.gov.cn` hosts
+  (feed discovery over 4,088 sites found no usable feed), the Korean and Indian
+  key-gated APIs, about 20 camera hosts.
+
+**The registered count was 111,604** (2026-12-01, `make source-count` on the
 merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
 0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
 that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
