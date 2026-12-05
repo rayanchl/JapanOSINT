@@ -15,3 +15,5 @@ OPENLIBRARY_ISBN	catalogue	OSINTsaas catalogue row 1823	PASS	json:.	1	PASS	OK	1	
 NPM_PACKAGE_LATEST	catalogue	OSINTsaas catalogue row 1973	PASS	json:.	1	PASS	OK	1	1	left-pad	2026-12-05
 ARQUIVO_PT_CDX	catalogue	OSINTsaas catalogue row 2218	PASS	ndjson	100000	PASS	OK	100000	100000	fccn.pt	2026-12-05
 OSV_PACKAGE_VULNS_PURL	catalogue	OSINTsaas catalogue row 2190+2191+2192+2193+2194+2195+2196+2197	PASS	json:vulns	10	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	10	10	pkg:npm/lodash	2026-12-05
+US_NHTSA_VPIC_DECODE_WMI	handlers	OSINTsaas handler vehicle_lookup.c	PASS	json:Results	1	PASS	OK	1	1	1FD	2026-12-05
+SEC_EDGAR_COMPANY_NAME_SEARCH	handlers	OSINTsaas handlers sec_edgar.c, company_lookup.c	PASS	atom	15	PASS	OK	15	15	tesla	2026-12-05
