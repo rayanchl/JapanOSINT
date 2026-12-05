@@ -116,6 +116,25 @@ class T(unittest.TestCase):
         o = self.sh(os.path.join(HERE, "audit_batch_pagination.py"), self.man)
         self.assertIn("MALFORMED", o.upper(), o)
 
+    def test_pagination_unmeasured_ledger_expires_and_rejects_bad_lines(self):
+        import datetime
+        import audit_batch_pagination as ap
+        led = os.path.join(self.d, "unmeasured.tsv")
+        with open(led, "w") as f:
+            f.write("id\tdate\treading\tsettles\n"
+                    "GOOD_ROW\t2026-12-01\tconnection refused\thost answering\n"
+                    "ROW_B\t2026-09-01\tconnection refused\thost answering\n"
+                    "ROW_C\t2026-12-01\t\t\n"
+                    "ROW_D\tyesterday\trefused\tanswering\n")
+        got, bad = ap.read_unmeasured(led, today=datetime.date(2026, 12, 4))
+        self.assertEqual(sorted(got), ["GOOD_ROW", "ROW_B"])
+        self.assertEqual(len(bad), 3, bad)          # B expired, C empty, D undated
+        self.assertTrue(any("ROW_B" in b and "60 days" in b for b in bad), bad)
+        # A ledger line naming no flagged row fails the run: it cannot be parked.
+        o = self.sh(os.path.join(HERE, "audit_batch_pagination.py"), self.man,
+                    "--unmeasured", led, rc=1)
+        self.assertIn("matches no flagged row", o, o)
+
     # -- split_beats_* `manifest` mode and batch_exclusions (shared readers) --
     def test_split_beats_manifest_uses_shared_parser(self):
         import shutil

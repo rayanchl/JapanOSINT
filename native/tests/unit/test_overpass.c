@@ -140,7 +140,7 @@ int main(void) {
     }
     ok(good, "all 12 tiles are well-formed [south,west,north,east] boxes inside the Japan region");
     int https = 1; for (int i = 0; i < N_ENDPOINTS; i++) if (strncmp(ENDPOINTS[i], "https://", 8)) https = 0;
-    ok(https && N_ENDPOINTS == 4, "all Overpass endpoints are https");
+    ok(https && N_ENDPOINTS == 5, "all 5 Overpass endpoints are https");
   }
 
   if (g_fail) { printf("%d FAILED\n", g_fail); return 1; }

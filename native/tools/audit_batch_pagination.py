@@ -107,6 +107,42 @@ def declares_exception(o):
     return None
 
 
+UNMEASURED_MAX_DAYS = 60
+
+
+def read_unmeasured(path, today=None):
+    """-> ({row id: (date, reading)}, [problems]).
+
+    `docs/pagination-unmeasured.tsv`: id, date (YYYY-MM-DD), the reading that
+    failed, what would settle it. A flagged row whose upstream does not answer
+    cannot be judged paged or unpaged; CLAUDE.md rule 1b keeps it registered,
+    and 'never decide a row's fate on a reading taken while its publisher is
+    down'. The entry expires: after UNMEASURED_MAX_DAYS it must be re-read."""
+    import datetime
+    today = today or datetime.date.today()
+    out, bad = {}, []
+    if not os.path.exists(path):
+        return out, bad
+    for ln, line in enumerate(io.open(path, encoding="utf-8"), 1):
+        line = line.rstrip("\n")
+        if not line.strip() or line.startswith("#") or line.startswith("id\t"):
+            continue
+        f = line.split("\t")
+        if len(f) < 4 or not all(x.strip() for x in f[:4]):
+            bad.append("line %d: want id, date, reading, what settles it" % ln)
+            continue
+        try:
+            d = datetime.date.fromisoformat(f[1].strip())
+        except ValueError:
+            bad.append("line %d: bad date %r" % (ln, f[1]))
+            continue
+        if (today - d).days > UNMEASURED_MAX_DAYS:
+            bad.append("%s: reading of %s is over %d days old — read the row again"
+                       % (f[0], f[1], UNMEASURED_MAX_DAYS))
+        out[f[0].strip()] = (f[1].strip(), f[2].strip())
+    return out, bad
+
+
 C_ID = re.compile(r'\.id\s*=\s*"([A-Za-z0-9_]+)"')
 C_PAGING = re.compile(r'\.(page_param|next_path|page_walk)\s*=\s*[^0,\s]')
 C_OK = re.compile(r'exhaustive-ok|pagination-ok|pagination_ok')
@@ -155,8 +191,14 @@ def main():
                     default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                          "..", "collectors"),
                     help="shipped C tree; a row it declares paged is not flagged")
+    ap.add_argument("--unmeasured",
+                    default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         "..", "..", "docs", "pagination-unmeasured.tsv"),
+                    help="ledger of flagged rows that could not be read")
     a = ap.parse_args()
     shipped = shipped_paging(a.collectors)
+    unmeasured, ledger_bad = read_unmeasured(a.unmeasured)
+    seen_unmeasured = set()
 
     items = {}
     if a.results:
@@ -201,7 +243,11 @@ def main():
                            "cut at the page boundary" % (got, size))
                 elif got is None and size >= 50:
                     why = "URL carries a page-size parameter of %d" % size
-        if why:
+        if why and r["id"] in unmeasured:
+            seen_unmeasured.add(r["id"])
+            print("%-38s %-26s UNMEASURED since %s: %s"
+                  % (r["_at"], r["id"], unmeasured[r["id"]][0], unmeasured[r["id"]][1]))
+        elif why:
             flagged += 1
             if not a.quiet:
                 print("%-38s %-26s %s" % (r["_at"], r["id"], why))
@@ -209,10 +255,26 @@ def main():
     print("\n%d of %d rows declare no pagination but look paged"
           "  (%d declared pagination_ok, %d paged in the shipped C)"
           % (flagged, n, excepted, shipped_ok))
+    # An unmeasured row is NOT a clean row: it is named on every run with the
+    # date of the reading that failed. A ledger line that no longer matches a
+    # flagged row (the row was fixed, renamed or measured) or is older than
+    # UNMEASURED_MAX_DAYS fails, so the ledger cannot become a place where a
+    # finding is parked and forgotten.
+    # Judged only for rows these manifests hold: a run over one manifest says
+    # nothing about a ledger line for a row in another.
+    present = set(r["id"] for r in rs)
+    for rid in sorted((set(unmeasured) & present) - seen_unmeasured):
+        ledger_bad.append("%s: ledger line matches no flagged row — delete it" % rid)
+    if seen_unmeasured:
+        print("    UNMEASURED: %d row(s) could not be read (upstream unreachable); "
+              "each is named above and in %s — unexamined, not clean."
+              % (len(seen_unmeasured), os.path.relpath(a.unmeasured)))
+    for msg in ledger_bad:
+        print("    LEDGER: %s" % msg)
     if ambiguous or malformed:
         print("    NOT CHECKED: %d row(s) with an ambiguous opt, %d malformed "
               "line(s) — unexamined, not clean." % (ambiguous, len(malformed)))
-    return 1 if (flagged or ambiguous or malformed) else 0
+    return 1 if (flagged or ambiguous or malformed or ledger_bad) else 0
 
 
 if __name__ == "__main__":
