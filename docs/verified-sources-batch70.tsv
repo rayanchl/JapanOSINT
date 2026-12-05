@@ -1,0 +1,17 @@
+id	beat	origin	probe	probe_shape	probe_records	filter_check	emit	emitted	available	entity	measured
+SSLLABS_ANALYZE_CACHED	catalogue	OSINTsaas catalogue row 443	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	www.ssllabs.com	2026-12-05
+BINLIST_BIN_LOOKUP	catalogue	OSINTsaas catalogue row 898	PASS	json:.	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	45717360	2026-12-05
+OPENIBAN_VALIDATE	catalogue	OSINTsaas catalogue row 900	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	DE89370400440532013000	2026-12-05
+PROXYCHECK_IP	catalogue	OSINTsaas catalogue row 1126	PASS	json:.	1	FILTER_UNCHECKED: real entity returned 1 record(s) and an impossible one 1 — too small to tell a filter from a coincidence	OK	1	1	8.8.8.8	2026-12-05
+LOCALCALLINGGUIDE_NPA_PREFIXES	catalogue	OSINTsaas catalogue row 1607	PASS	xml:prefixdata	2149	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE root [ <!EN); the comparison was not made	OK	2149	2149	907	2026-12-05
+RECEITAWS_CNPJ	catalogue	OSINTsaas catalogue row 237	PASS	json:.	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	00000000000191	2026-12-05
+ARXIV_ID_LOOKUP	catalogue	OSINTsaas catalogue row 36	PASS	atom	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	1706.03762	2026-12-05
+ORCID_PUBLIC_RECORD	catalogue	OSINTsaas catalogue row 34	PASS	json:.	1	PASS	OK	1	1	0000-0002-1825-0097	2026-12-05
+HACKERTARGET_REVERSE_IP	catalogue	OSINTsaas catalogue row 592	PASS	text-lines	500	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 error check your search parameter); the comparison was not made	OK	500	500	8.8.8.8	2026-12-05
+OPENALEX_WORK_BY_DOI	catalogue	OSINTsaas catalogue row 1796	PASS	json:.	1	PASS	OK	1	1	10.1038/nature12373	2026-12-05
+OPENALEX_AUTHOR_BY_ORCID	catalogue	OSINTsaas catalogue row 1798	PASS	json:.	1	PASS	OK	1	1	0000-0002-1825-0097	2026-12-05
+S2_PAPER_BY_DOI	catalogue	OSINTsaas catalogue row 1804	PASS	json:.	1	FILTER_UNCHECKED: impossible-entity request came back RATE_LIMITED (429 rate-limit page: measure the budget, then core/hostgate.c); the comparison was not made	OK	1	1	10.1038/nature12373	2026-12-05
+OPENLIBRARY_ISBN	catalogue	OSINTsaas catalogue row 1823	PASS	json:.	1	PASS	OK	1	1	9780140328721	2026-12-05
+NPM_PACKAGE_LATEST	catalogue	OSINTsaas catalogue row 1973	PASS	json:.	1	PASS	OK	1	1	left-pad	2026-12-05
+ARQUIVO_PT_CDX	catalogue	OSINTsaas catalogue row 2218	PASS	ndjson	100000	PASS	OK	100000	100000	fccn.pt	2026-12-05
+OSV_PACKAGE_VULNS_PURL	catalogue	OSINTsaas catalogue row 2190+2191+2192+2193+2194+2195+2196+2197	PASS	json:vulns	10	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	10	10	pkg:npm/lodash	2026-12-05

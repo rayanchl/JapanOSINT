@@ -1,0 +1,133 @@
+id	stage	reason
+OSINTSAAS_CAT_3	exclusions	api.abuseipdb.com: DUP-ENDPOINT, registered as api.abuseipdb.com/api/v2/check?ipaddress={}&maxageindays=90
+OSINTSAAS_CAT_4	credential	NEEDS_CREDENTIAL api.acleddata.com: ACLED_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_5	exclusions	api.bgpview.io: DUP-ENDPOINT, registered as api.bgpview.io/asn/{}
+OSINTSAAS_CAT_6	exclusions	api.bgpview.io #2: DUP-ENDPOINT, registered as api.bgpview.io/ip/{}
+OSINTSAAS_CAT_7	exclusions	api.macvendors.com: DUP-ENDPOINT, registered as api.macvendors.com/{}
+OSINTSAAS_CAT_8	exclusions	api.open-meteo.com: coordinate template. api.open-meteo.com/v1/forecast?latitude=%f&longitude=%f&current_weather=true is already built by a hand-written collector
+OSINTSAAS_CAT_9	credential	NEEDS_CREDENTIAL api.shodan.io: SHODAN_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at path level
+OSINTSAAS_CAT_10	exclusions	cloudflare-dns.com: DUP-ENDPOINT, registered as cloudflare-dns.com/dns-query?name={}&type=a
+OSINTSAAS_CAT_11	exclusions	data.sec.gov: DUP-ENDPOINT, registered as data.sec.gov/submissions/cik{}.json
+OSINTSAAS_CAT_12	exclusions	dns.google: DUP-ENDPOINT, registered as dns.google/resolve?name={}&type=a
+OSINTSAAS_CAT_13	exclusions	dns.google #2: DUP-ENDPOINT, registered as dns.google/resolve?name={}&type=mx
+OSINTSAAS_CAT_14	exclusions	dns.google #3: DUP-ENDPOINT, registered as dns.google/resolve?name={}&type=txt
+OSINTSAAS_CAT_15	inexpressible	earthquake.usgs.gov: the template takes a COORDINATE entity that OSINTsaas splits into latitude= and longitude=. The engine has no token that splits one entity in two, so no manifest row can form this request. earthquake.usgs.gov/fdsnws/event/1/query is registered as scheduled feeds
+OSINTSAAS_CAT_16	exclusions	hashlookup.circl.lu: DUP-ENDPOINT, registered as hashlookup.circl.lu/lookup/sha256/{}
+OSINTSAAS_CAT_17	exclusions	internetdb.shodan.io: DUP-ENDPOINT, registered as internetdb.shodan.io/{}
+OSINTSAAS_CAT_18	exclusions	rdap.org: DUP-ENDPOINT, registered as rdap.org/domain/{}
+OSINTSAAS_CAT_19	exclusions	services.nvd.nist.gov: DUP-ENDPOINT, registered as services.nvd.nist.gov/rest/json/cves/2.0?cveid={}
+OSINTSAAS_CAT_20	exclusions	wikidata.org: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. www.wikidata.org/w/api.php?action=query)
+OSINTSAAS_CAT_33	exclusions	CrossRef: DUP-ENDPOINT, registered as api.crossref.org/works/{}
+OSINTSAAS_CAT_37	exclusions	PubMed: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi)
+OSINTSAAS_CAT_47	exclusions	OpenStreetMap – Nominatim search: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. nominatim.openstreetmap.org/search)
+OSINTSAAS_CAT_48	inexpressible	OpenStreetMap – Nominatim search #2: the template takes a COORDINATE entity that OSINTsaas splits into lat= and lon=. The engine has no token that splits one entity in two, so no manifest row can form this request. Nominatim search and details are registered
+OSINTSAAS_CAT_53	exclusions	Tor Project Onionoo: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. onionoo.torproject.org/details?country=jp&flag=exit)
+OSINTSAAS_CAT_96	exclusions	ADSB.lol: api.adsb.lol/v2/icao/{} is the alias of /v2/hex/{}, which is registered: one record set under two spellings
+OSINTSAAS_CAT_107	exclusions	OpenSky Network REST (OAuth2): DUP-ENDPOINT, registered as opensky-network.org/api/states/all?icao24={}
+OSINTSAAS_CAT_144	exclusions	Pwned Passwords Range (k-anonymity): DUP-ENDPOINT, registered as api.pwnedpasswords.com/range/{}
+OSINTSAAS_CAT_149	credential	NEEDS_CREDENTIAL ABN Lookup: ABN_LOOKUP_GUID is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at path level
+OSINTSAAS_CAT_174	exclusions	Corporate Number Publication (Houjin Bangou): same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.houjin-bangou.nta.go.jp/4/name?id={}&name={}&type=02&mode=2&history=1)
+OSINTSAAS_CAT_182	exclusions	VAT Number Validation: DUP-ENDPOINT, registered as ec.europa.eu/taxation_customs/vies/rest-api/ms/{}/vat/{}
+OSINTSAAS_CAT_236	exclusions	Brazil BrasilAPI CNPJ: DUP-ENDPOINT, registered as brasilapi.com.br/api/cnpj/v1/{}
+CZ_ARES_NAME_SEARCH_GET	probe	Czech ARES (catalogue row 261): HTTP 404 on the GET form (and batch_exclusions: DUP-ENDPOINT-COMPOSED, collectors/sources/reg_cz_ares.c already asks ARES by name through its POST /vyhledat search)
+OSINTSAAS_CAT_263	exclusions	Denmark CVR (Virk Data): same host, path and question already registered, differing only in page size, limit or parameter order (e.g. cvrapi.dk/api)
+FI_PRH_BIS_V1_NAME	probe	Finland YTJ / PRH Avoindata (catalogue row 271): HTTP 404 on 2026-12-04 and on the check-filter pass of 2026-12-05, connection reset on the plain pass: the BIS v1 API is retired, and its successor opendata-ytj-api/v3/companies?name= is registered
+OSINTSAAS_CAT_326	exclusions	New Zealand NZBN: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.business.govt.nz/services/v4/nzbn/entities?search-term={}&page-size=40)
+OSINTSAAS_CAT_329	exclusions	Norway Bronnoysund: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. data.brreg.no/enhetsregisteret/api/enheter?navn={}&konkurs=true&size=40)
+OSINTSAAS_CAT_361	exclusions	Switzerland Zefix: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. www.zefix.admin.ch/zefixpublicrest/api/v1/firm/search.json)
+OSINTSAAS_CAT_430	exclusions	GLEIF LEI: DUP-ENDPOINT, registered as api.gleif.org/api/v1/lei-records/{}
+OSINTSAAS_CAT_431	exclusions	GLEIF LEI #2: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.gleif.org/api/v1/lei-records)
+OSINTSAAS_CAT_432	exclusions	OpenCorporates: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.opencorporates.com/v0.4/companies/search?q={}&per_page=10)
+OSINTSAAS_CAT_440	exclusions	Cert Spotter (SSLMate): DUP-ENDPOINT, registered as api.certspotter.com/v1/issuances?domain={}&include_subdomains=true&expand=dns_names
+OSINTSAAS_CAT_464	exclusions	grep.app: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. grep.app/api/search?q={}&page={})
+OSINTSAAS_CAT_468	exclusions	Wikipedia – List of official business registers: DUP-ENDPOINT, registered as en.wikipedia.org/api/rest_v1/page/summary/{}
+OSINTSAAS_CAT_540	exclusions	US FBI Wanted API: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.fbi.gov/wanted/v1/list)
+OSINTSAAS_CAT_554	credential	NEEDS_CREDENTIAL Chainalysis Sanctions API: CHAINALYSIS_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_587	shape	PGP Key Server (keys.openpgp.org): keys.openpgp.org answers an ASCII-armored OpenPGP key block (text/plain), or 404 "No key found for email address" (hand fetch 2026-12-04). No engine mode turns an armored block into records, and emitting its lines as rows would be base64 fragments presented as findings
+OSINTSAAS_CAT_591	exclusions	HackerTarget API: DUP-ENDPOINT, registered as api.hackertarget.com/hostsearch/?q={}
+OSINTSAAS_CAT_640	credential	NEEDS_CREDENTIAL IMEI.info: IMEI_INFO_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_706	exclusions	crt.sh - Certificate Search: DUP-ENDPOINT, registered as crt.sh/?q={}&output=json
+OSINTSAAS_CAT_724	exclusions	urlscan.io: DUP-ENDPOINT, registered as urlscan.io/api/v1/search/?q=domain:{}
+OSINTSAAS_CAT_747	exclusions	AlienVault Open Threat Exchange: otx.alienvault.com/api/v1/indicators/{}/{}/general is composed at runtime by a registered collector
+OSINTSAAS_CAT_748	exclusions	AlienVault Open Threat Exchange #2: otx.alienvault.com/api/v1/indicators/{}/{}/general is composed at runtime by a registered collector
+OSINTSAAS_CAT_749	exclusions	AlienVault Open Threat Exchange #3: otx.alienvault.com/api/v1/indicators/{}/{}/general is composed at runtime by a registered collector
+OSINTSAAS_CAT_820	exclusions	Hunter.io Domain Search: DUP-ENDPOINT, registered as api.hunter.io/v2/domain-search?domain={}&api_key={}
+OSINTSAAS_CAT_835	exclusions	Email Reputation: DUP-ENDPOINT, registered as emailrep.io/{}
+OSINTSAAS_CAT_844	exclusions	MailboxLayer: DUP-ENDPOINT, registered as apilayer.net/api/validate?access_key={}&number={}
+OSINTSAAS_CAT_894	exclusions	Have I Been Pwned: DUP-ENDPOINT, registered as haveibeenpwned.com/api/v3/breachedaccount/{}?truncateresponse=false
+OSINTSAAS_CAT_901	exclusions	ISIN / OpenFIGI: DUP-ENDPOINT, registered as api.openfigi.com/v3/mapping
+OSINTSAAS_CAT_911	exclusions	South Korea DART: DUP-ENDPOINT, registered as opendart.fss.or.kr/api/company.json?crtfc_key={}&corp_code={}
+OSINTSAAS_CAT_912	exclusions	US SEC EDGAR Full-Text Search: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. efts.sec.gov/latest/search-index?q=*&daterange=custom&forms=4&ciks={})
+OSINTSAAS_CAT_1020	exclusions	GeoNames: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.geonames.org/searchjson?q={}&maxrows=15&username={})
+OSINTSAAS_CAT_1023	exclusions	OpenCage Geocoder: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.opencagedata.com/geocode/v1/json?q={}&key={}&limit=10&no_annotations=1)
+OSINTSAAS_CAT_1024	exclusions	Overpass API (OpenStreetMap): DUP-ENDPOINT, registered as overpass-api.de/api/interpreter
+OSINTSAAS_CAT_1027	exclusions	Photon Geocoder: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. photon.komoot.io/api?q={}&limit=10)
+OSINTSAAS_CAT_1028	exclusions	What3Words API: DUP-ENDPOINT, registered as api.what3words.com/v3/convert-to-coordinates?words={}&key={}
+OSINTSAAS_CAT_1032	exclusions	US ProPublica Congress API: DUP-ENDPOINT, registered as projects.propublica.org/nonprofits/api/v2/search.json?q={}
+OSINTSAAS_CAT_1053	exclusions	Companies House: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.company-information.service.gov.uk/search/companies?q={}&items_per_page=20)
+OSINTSAAS_CAT_1055	exclusions	FEC Campaign Finance: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.open.fec.gov/v1/schedules/schedule_a/?api_key={}&contributor_name={}&per_page=40&sort=-contribution_receipt_date)
+OSINTSAAS_CAT_1056	credential	NEEDS_CREDENTIAL FEC Campaign Finance #2: FEC_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at query level
+OSINTSAAS_CAT_1067	exclusions	PeeringDB: DUP-ENDPOINT, registered as www.peeringdb.com/api/net?asn={}
+OSINTSAAS_CAT_1069	exclusions	DShield API: DUP-ENDPOINT, registered as isc.sans.edu/api/ip/{}?json
+OSINTSAAS_CAT_1112	exclusions	OpenCellid: Database of Cell Towers: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. opencellid.org/cell/get?key={}&mcc={}&mnc={}&lac={}&cellid=%ld&format=json)
+OSINTSAAS_CAT_1120	exclusions	IPinfo.io: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. ipinfo.io/{}/json)
+OSINTSAAS_CAT_1131	exclusions	Gravatar Profile API: gravatar.com/{hash}.json is registered under its canonical host as en.gravatar.com/{}.json
+OSINTSAAS_CAT_1337	exclusions	VirusTotal: DUP-ENDPOINT, registered as www.virustotal.com/api/v3/files/{}
+OSINTSAAS_CAT_1338	exclusions	VirusTotal #2: DUP-ENDPOINT, registered as www.virustotal.com/api/v3/domains/{}
+OSINTSAAS_CAT_1339	exclusions	VirusTotal #3: DUP-ENDPOINT, registered as www.virustotal.com/api/v3/ip_addresses/{}
+OSINTSAAS_CAT_1364	exclusions	MalwareBazaar (abuse.ch): DUP-ENDPOINT, registered as mb-api.abuse.ch/api/v1
+OSINTSAAS_CAT_1367	credential	NEEDS_CREDENTIAL Triage (Recorded Future): TRIAGE_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_1385	credential	NEEDS_CREDENTIAL Global Fishing Watch: GFW_API_TOKEN is not set here, so the endpoint was not called and nothing about it is proven (a v3 form of this endpoint is registered). Absent from the registry at path level
+USCG_PSIX_VESSEL_PARTICULARS	probe	US Coast Guard PSIX (catalogue row 1401): HTTP 302 to /xml/PSIXData.asmx/ValidationError.aspx: the ASMX GET binding refuses the request
+OSINTSAAS_CAT_1426	exclusions	UK Charity Commission API: DUP-ENDPOINT, registered as api.charitycommission.gov.uk/register/api/searchcharityname/{}
+OSINTSAAS_CAT_1437	exclusions	RIPEstat Data API: DUP-ENDPOINT, registered as stat.ripe.net/data/network-info/data.json?resource={}
+OSINTSAAS_CAT_1438	exclusions	RIPEstat Data API #2: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. stat.ripe.net/data/as-overview/data.json?resource=as%ld)
+OSINTSAAS_CAT_1439	exclusions	RIPEstat Data API #3: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. stat.ripe.net/data/routing-status/data.json?resource=as{})
+OSINTSAAS_CAT_1450	exclusions	GDELT 2.0 Event Database: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.gdeltproject.org/api/v2/doc/doc)
+OSINTSAAS_CAT_1531	credential	NEEDS_CREDENTIAL EPO Open Patent Services (OPS): EPO_OPS_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at path level
+OSINTSAAS_CAT_1536	exclusions	USPTO PatentsView API: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. search.patentsview.org/api/v1/patent)
+OSINTSAAS_CAT_1604	credential	NEEDS_CREDENTIAL Twilio Lookup API: TWILIO_AUTH_TOKEN is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_1629	exclusions	US SAM.gov Entity API: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.sam.gov/entity-information/v3/entities?api_key={}&legalbusinessname={}&includesections=entityregistration,coredata&size=10&page=0)
+OSINTSAAS_CAT_1630	exclusions	US USAspending API: DUP-ENDPOINT, registered as api.usaspending.gov/api/v2/autocomplete/recipient
+FCC_ULS_CALLSIGN_SEARCH	probe	US FCC ULS License Search (catalogue row 1648): HTTP 403 Access Denied (Akamai edge) for the engine agent. An HTML search page, not an API
+OSINTSAAS_CAT_1651	exclusions	US NPI Registry (NPPES): same endpoint, parameter variant: npiregistry.cms.hhs.gov/api/?version=2.1&first_name={}&last_name={} and organization_name={} are registered
+OSINTSAAS_CAT_1661	exclusions	France Etalab Adresse API: DUP-ENDPOINT, registered as api-adresse.data.gouv.fr/search/?q={}&limit=10
+OSINTSAAS_CAT_1741	exclusions	UK FSA Food Hygiene Ratings: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.ratings.food.gov.uk/establishments?address={}&pagesize=100)
+OSINTSAAS_CAT_1758	exclusions	NIH RePORTER: DUP-ENDPOINT, registered as api.reporter.nih.gov/v2/projects/search
+OSINTSAAS_CAT_1766	exclusions	OpenSanctions Yente (self-host): same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.opensanctions.org/search/default?q={}&limit=15)
+OSINTSAAS_CAT_1767	exclusions	OpenSanctions Yente (self-host) #2: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.opensanctions.org/search/default?q={}&limit=15)
+OSINTSAAS_CAT_1775	credential	NEEDS_CREDENTIAL US Trade.gov Consolidated Screening: TRADE_GOV_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_1791	exclusions	ClinicalTrials.gov API: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. clinicaltrials.gov/api/v2/studies?pagesize=100&filter.advanced=area%5bleadsponsorclass%5dindustry&sort=lastupdatepostdate:desc)
+OSINTSAAS_CAT_1793	exclusions	DataCite API: DUP-ENDPOINT, registered as api.datacite.org/dois/{}
+OSINTSAAS_CAT_1797	exclusions	OpenAlex #2: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. api.openalex.org/authors?filter=last_known_institutions.id:i22299242&per_page=10&api_key={})
+OSINTSAAS_CAT_1805	exclusions	Unpaywall: DUP-ENDPOINT, registered as api.unpaywall.org/v2/{}?email={}
+OSINTSAAS_CAT_1898	exclusions	Bluesky AT Protocol API: DUP-ENDPOINT, registered as public.api.bsky.app/xrpc/app.bsky.actor.getprofile?actor={}
+OSINTSAAS_CAT_1966	exclusions	Docker Hub API: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. hub.docker.com/v2/repositories/{}/tags?page_size=100)
+OSINTSAAS_CAT_1967	credential	NEEDS_CREDENTIAL Libraries.io: LIBRARIES_IO_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_1969	exclusions	PyPI JSON API: DUP-ENDPOINT, registered as pypi.org/pypi/{}/json
+OSINTSAAS_CAT_1971	exclusions	crates.io API: DUP-ENDPOINT, registered as crates.io/api/v1/crates/{}
+OSINTSAAS_CAT_1972	exclusions	deps.dev (Google): api.deps.dev/v3alpha/systems/{}/packages/{} is registered with the system as a token
+CH_UID_REGISTER_ORG	probe	Switzerland UID Register (catalogue row 1982): HTTP 404: no such REST path on www.uid.admin.ch (the UID register publishes a SOAP service)
+OSINTSAAS_CAT_1998	exclusions	HackerNews: DUP-ENDPOINT, registered as hacker-news.firebaseio.com/v0/user/{}.json
+OSINTSAAS_CAT_2036	exclusions	GreyNoise Community API: DUP-ENDPOINT, registered as api.greynoise.io/v3/community/{}
+OSINTSAAS_CAT_2039	credential	NEEDS_CREDENTIAL Kaspersky OpenTIP: KASPERSKY_API_KEY is not set here, so the endpoint was not called and nothing about it is proven. Absent from the registry at host level
+OSINTSAAS_CAT_2046	exclusions	ThreatFox (abuse.ch): DUP-ENDPOINT, registered as threatfox-api.abuse.ch/api/v1
+OSINTSAAS_CAT_2047	exclusions	URLhaus (abuse.ch): DUP-ENDPOINT, registered as urlhaus-api.abuse.ch/v1/host
+OSINTSAAS_CAT_2144	exclusions	Github User: DUP-ENDPOINT, registered as api.github.com/users/{}
+OSINTSAAS_CAT_2145	exclusions	Github User #2: same endpoint, parameter variant: api.github.com/search/users?q={} is registered and takes the in:email qualifier in q
+OSINTSAAS_CAT_2163	exclusions	Netherlands RDW Open Data: DUP-ENDPOINT, registered as opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken={}
+OSINTSAAS_CAT_2167	exclusions	UK DVLA Vehicle Enquiry API: DUP-ENDPOINT, registered as driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles
+OSINTSAAS_CAT_2173	exclusions	US NHTSA vPIC Extended: DUP-ENDPOINT, registered as vpic.nhtsa.dot.gov/api/vehicles/decodevin/{}?format=json
+OSINTSAAS_CAT_2187	exclusions	EPSS (FIRST): DUP-ENDPOINT, registered as api.first.org/data/v1/epss?cve={}
+OSINTSAAS_CAT_2189	exclusions	OSV.dev: DUP-ENDPOINT, registered as api.osv.dev/v1/vulns/{}
+OSINTSAAS_CAT_2191	folded	OSV.dev #3: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2192	folded	OSV.dev #4: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2193	folded	OSV.dev #5: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2194	folded	OSV.dev #6: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2195	folded	OSV.dev #7: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2196	folded	OSV.dev #8: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2197	folded	OSV.dev #9: one endpoint (POST api.osv.dev/v1/query) asked with a different ecosystem word. batch_exclusions reads eight rows on one endpoint as DUP-ENDPOINT, so the eight ship as ONE row, OSV_PACKAGE_VULNS_PURL, whose package URL names the ecosystem
+OSINTSAAS_CAT_2212	exclusions	Common Crawl Index: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. index.commoncrawl.org/cc-main-2024-33-index?url=*.{}&output=json&limit=100)
+OSINTSAAS_CAT_2220	exclusions	Internet Archive – Wayback Machine: same host, path and question already registered, differing only in page size, limit or parameter order (e.g. web.archive.org/cdx/search/cdx)
+OSINTSAAS_CAT_2221	exclusions	Internet Archive – Wayback Machine #2: DUP-ENDPOINT, registered as archive.org/wayback/available?url={}
+OSINTSAAS_CAT_2224	exclusions	Wigle WiFi Network Search: DUP-ENDPOINT, registered as api.wigle.net/api/v2/network/search?netid={}
