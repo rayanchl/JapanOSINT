@@ -141,12 +141,12 @@ a{color:var(--accent)}
         <tr><td><code>hptest</code>, <code>pagewalktest</code>, <code>htmlparsetest</code>, <code>rsstest</code>, <code>authtest</code></td><td><span class="pill okp">pass</span></td></tr>
         <tr><td>Web client: <code>vitest</code> and <code>vite build</code></td><td><span class="pill okp">pass</span> 269 tests, lint 0 warnings</td></tr>
         <tr><td><code>test_sourceapi</code> after reclassification</td><td><span class="pill okp">pass</span></td></tr>
-        <tr><td>Full <code>make unit</code> on the merged tree (2026-12-02)</td><td><span class="pill okp">pass</span> 159 unit test files</td></tr>
+        <tr><td>Full <code>make unit</code> on the final tree (2026-12-05)</td><td><span class="pill okp">pass</span> 161 unit test files, 0 failing</td></tr>
         <tr><td>Concurrency gate, <code>tools-selftest</code>, <code>env-doc-check</code></td><td><span class="pill okp">pass</span></td></tr>
         <tr><td>Regression: 300 sources that worked at the audit</td><td><span class="pill okp">295 work</span> 5 network failures, disclosed</td></tr>
         <tr><td>Swift 6.2 syntax check, 154 files; API and model layer type-check and JSON decode</td><td><span class="pill okp">pass</span> on Linux</td></tr>
         <tr><td>Scheduler boot, 15 min, 96 workers (new default)</td><td>4,434 runs, 3.81M records, 0 refused; one pass in 5.8 h</td></tr>
-        <tr><td>CI on draft PR #93 (2026-12-02)</td><td>iOS app build in Xcode (the 20 iOS fixes compile; the widget and share targets under <code>ios/Unbuilt/</code> are not part of it), web client, fuzz and one thread-sanitizer job pass; build-and-test, ASan, thread-sanitizer and macOS were still running when this was written</td></tr>
+        <tr><td>CI on draft PR #93</td><td>Last complete reading (head 4e52d0d6, 2026-12-03): build-and-test, both thread-sanitizer jobs, macOS, the iOS Xcode build (the widget and share targets under <code>ios/Unbuilt/</code> are not part of it), web client and fuzz passed; ASan was cancelled at its 60-minute limit with no failure. The head after the fourth merge failed four jobs on one stale assertion (Overpass mirror count), fixed 2026-12-05. The result for the current head is on the PR checks page, not in this file</td></tr>
       </table></div>
     </div>
     <div>
