@@ -130,6 +130,25 @@ underneath them that older notes in this file predate:
   offering a form and then refusing it with 403. Reads are plain-auth; writes
   are operator-gated and audited (`source.setting.put`).
 
+  **THERE IS NO RESPONSE-SIZE LIMIT AT ALL since 2026-12-02** (the owner's
+  decision: "remove all limitation of response size"). The history: a 64 MB
+  default in `core/httpclient.c` that failed closed on every dataset whose
+  complete answer is one large export; then (2026-11-30) no default, with
+  `$JO_HTTP_MAX_BODY`, a per-source `http_body_ceiling_bytes` setting and a
+  per-call `http_request_max()` as opt-in limits. All of it is removed: the
+  env var, the setting key (a stored row under that name is an unknown key and
+  is ignored), `http_request_max`, `feed_get_text_max`,
+  `source_ctx.body_ceiling`, the `body_ceiling_hit` field and the fixed caps in
+  the GeoNames and IRVE collectors. What is given up: libcurl inflates before
+  we see a byte, so one upstream can make one worker hold as much as it sends;
+  the only bounds left are the request timeout and the machine's memory. NOT
+  touched, because they are not responses from a source: the inbound API body
+  limit (`JO_MAX_BODY_BYTES`), uploads, the camera proxy and ffmpeg frame
+  sizes, and the ZIP/XLSX inflate ceilings that also guard uploaded files
+  (`JO_ZIP_MAX_OUT`, `JO_XLSX_MAX_BYTES`, `JO_XLSX_MAX_CELLS`). The settings
+  page now holds `interval_sec` alone.
+
+  (Superseded history, kept as written:)
   The one key it ships with is **`http_body_ceiling_bytes`**, which raises
   `core/httpclient.c`'s 64 MB response ceiling for ONE source. That ceiling is
   a security bound — `CURLOPT_ACCEPT_ENCODING ""` means libcurl inflates
@@ -150,7 +169,7 @@ underneath them that older notes in this file predate:
 
   `tests/unit/test_source_settings.c` pins the unknown key, the out-of-range
   write AND read, disabled-is-not-unset, and a setting for a source nobody
-  registers; the client's `sourcePages.test.jsx` pins that the page states the
+  registers (with a key of the test's own, `SRCSET_TEST_KEYS`); the client's `sourcePages.test.jsx` pins that the page states the
   server's bounds rather than its own, reads a disabled knob as the default,
   and disables the controls for a non-operator.
 

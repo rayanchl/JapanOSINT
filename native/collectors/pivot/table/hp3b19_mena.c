@@ -307,13 +307,11 @@ static const hp_source HP3B19_MENA[] = {
     .record_type = "input-output-cell",
     .tags = "\"saudi\",\"economy\",\"gastat\",\"inputoutput\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/input-output-table-at-current-prices/records?limit=100",
-    .array_path = "results",
+    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/input-output-table-at-current-prices/exports/json",   /* whole dataset in one request: 55757 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .id_keys = "year+economic_activities_input+economic_activities_output",
     .interval = 21600,
-    .page_param = "offset",
     .page_resume = 1,   /* 55,757 records, measured 2026-10-12: read over a cycle, 100 pages a run */
-    .page_size = 100,
     .title_keys = "economic_activities_output",
     .description = "The Saudi General Authority for Statistics input-output table at "
       "current prices, one record per input activity, output activity, "
@@ -370,12 +368,10 @@ static const hp_source HP3B19_MENA[] = {
     .record_type = "labour-statistic",
     .tags = "\"saudi\",\"labour\",\"gastat\",\"economy\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/labor-market-administrative-records-data/records?limit=100",
-    .array_path = "results",
+    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/labor-market-administrative-records-data/exports/json",   /* whole dataset in one request: 31146 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 86400,
-    .page_param = "offset",
     .page_resume = 1,   /* 31,146 records, measured 2026-10-12: read over a cycle, 100 pages a run */
-    .page_size = 100,
     .title_keys = "indicator",
     .description = "Saudi labour market administrative records by quarter, "
       "indicator, sector, nationality and gender, drawn from GOSI and "
@@ -389,12 +385,10 @@ static const hp_source HP3B19_MENA[] = {
     .record_type = "balance-of-payments-item",
     .tags = "\"saudi\",\"sama\",\"economy\",\"finance\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/balance-of-payments-2005-2014/records?limit=100",
-    .array_path = "results",
+    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/balance-of-payments-2005-2014/exports/json",   /* whole dataset in one request: 10695 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .id_keys = "year+quarter+item",
     .interval = 21600,
-    .page_param = "offset",
-    .page_size = 100,
     .page_max = 107,   /* 10,695 records at 100 a page, measured 2026-10-12; the 20-page default reached 2,000 */
     .title_keys = "item",
     .description = "Saudi Central Bank balance of payments by year, quarter and line "
@@ -428,12 +422,10 @@ static const hp_source HP3B19_MENA[] = {
     .record_type = "oil-balance-observation",
     .tags = "\"jodi\",\"oil\",\"energy\",\"china\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/china/records?limit=100",
-    .array_path = "results",
+    .url = "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/china/exports/json",   /* whole dataset in one request: 189150 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 21600,
-    .page_param = "offset",
     .page_resume = 1,   /* 189,150 records, measured 2026-10-12: read over a cycle, 100 pages a run */
-    .page_size = 100,
     .title_keys = "energy_product",
     .description = "The Joint Organisations Data Initiative oil balance for China as "
       "republished by KAPSARC, one record per period, energy product, "

@@ -4121,12 +4121,10 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/base-adresse-locale-region-pays-de-la-loire/records?limit=100&offset=0&order_by=id_bal%2Ccle_interop%2Cnumero",
-    .array_path = "results",
+    .url = "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/base-adresse-locale-region-pays-de-la-loire/exports/json",   /* whole dataset in one request: 1568278 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "voie_nom,commune_nom,id_bal,cle_interop",
     .description = "OpenDataSoft dataset "
       "'base-adresse-locale-region-pays-de-la-loire' ('Base Adresse "
@@ -16332,12 +16330,10 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_parcs-relais-nantes-metropole-statistiques-occupation-2025/records?limit=100&offset=0&order_by=horodatage%2Ccode_type_usager%2Cequipub_id",
-    .array_path = "results",
+    .url = "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_parcs-relais-nantes-metropole-statistiques-occupation-2025/exports/json",   /* whole dataset in one request: 1048448 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "appellation",
     .id_keys = "horodatage+code_type_usager+equipub_id",
     .description = "OpenDataSoft dataset "
@@ -17750,12 +17746,10 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_parcs-relais-nantes-metropole-statistiques-occupation-2019/records?limit=100&offset=0&order_by=horodatage%2Cappellation%2Ccode_type_usager",
-    .array_path = "results",
+    .url = "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_parcs-relais-nantes-metropole-statistiques-occupation-2019/exports/json",   /* whole dataset in one request: 1053024 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "appellation",
     .id_keys = "horodatage+appellation+code_type_usager",
     .description = "OpenDataSoft dataset "
@@ -34225,12 +34219,10 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/mobilites-professionnelles-2010/records?limit=100&offset=0&order_by=codgeo%2Cdclt",
-    .array_path = "results",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/mobilites-professionnelles-2010/exports/json",   /* whole dataset in one request: 1021610 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "libgeo,l_dclt",
     .id_keys = "codgeo+dclt",
     .description = "OpenDataSoft dataset 'mobilites-professionnelles-2010' "
@@ -34516,12 +34508,10 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/accidents-corporels-de-la-circulation-millesime/records?limit=100&offset=0&order_by=num_acc",
-    .array_path = "results",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/accidents-corporels-de-la-circulation-millesime/exports/json",   /* whole dataset in one request: 744699 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom_com,com_name,com_arm_name,epci_name",
     .id_keys = "num_acc",
     .description = "OpenDataSoft dataset "
@@ -35172,12 +35162,10 @@ static const hp_source HP3B63_EUODS[] = {
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/bpe-2017/records?limit=100&offset=0&order_by=codgeo%2Ccode_epci%2Ctype_dequipement",
-    .array_path = "results",
+    .url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/bpe-2017/exports/json",   /* whole dataset in one request: 909011 records on 2026-12-05, and the records API refuses offset+limit past 10,000 */
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    .timeout_ms = 1200000,
     .title_keys = "nom_dep,nom_reg,type_dequipement,categorie",
     .id_keys = "codgeo+code_epci+type_dequipement",
     .description = "OpenDataSoft dataset 'bpe-2017' ('Base permanente des "

@@ -276,7 +276,7 @@ COLLECTOR("int_legal", "International — legal", NULL, NULL, "grp_legal")  /* 1
 COLLECTOR("nl_legal", "Netherlands — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 COLLECTOR("sk_legal", "Slovakia — legal", NULL, NULL, "grp_legal")  /* 1 src; legal 1 */
 
-/* Companies, finance & markets: 97 collector(s), 6603 sources */
+/* Companies, finance & markets: 98 collector(s), 6605 sources */
 COLLECTOR("hp3b49_jpwpcci", "Japan — chambers of commerce & industry (batch 49)", "日本 商工会議所", NULL, "grp_corporate")  /* 1021 src; business 1021 */
 COLLECTOR("hp3b42_jpcptcorp", "Japan — company sites, WordPress custom post types (batch 42)", "日本 企業サイト カスタム投稿", NULL, "grp_corporate")  /* 905 src; corporate 905 */
 COLLECTOR("hp3b42_jppages", "Japan — company sites, WordPress pages (batch 42)", "日本 企業サイト 固定ページ", NULL, "grp_corporate")  /* 407 src; corporate 355, research 24, finance 15 */
@@ -351,6 +351,7 @@ COLLECTOR("tw_registry", "Taiwan — registry", NULL, NULL, "grp_corporate")  /*
 COLLECTOR("bh_finance", "Bahrain — finance", NULL, NULL, "grp_corporate")  /* 2 src; finance 2 */
 COLLECTOR("br_company-registry", "Brazil — company registry", NULL, NULL, "grp_corporate")  /* 2 src; company-registry 2 */
 COLLECTOR("hp3b54_jpwpcorp", "Japan — corporate sites: information collections (batch 54)", "日本 企業サイト お知らせ", NULL, "grp_corporate")  /* 2 src; corporate 2 */
+COLLECTOR("hp3b70_handlers", "World — lookup APIs carried over from the OSINTsaas service handlers (batch 70)", NULL, NULL, "grp_corporate")  /* 2 src; corporate 1, transport 1 */
 COLLECTOR("int_economy", "International — economy", NULL, NULL, "grp_corporate")  /* 2 src; economy 2 */
 COLLECTOR("osint_industry", "OSINT pivots — industry", "OSINTピボット — industry", "Hand-written entity pivots whose category is industry (collectors/sources/, DEFR/DEF rows).", "grp_corporate")  /* 2 src; industry 2 */
 COLLECTOR("pl_corporate", "Poland — corporate", NULL, NULL, "grp_corporate")  /* 2 src; corporate 2 */
@@ -436,7 +437,8 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 95 collector(s), 12103 sources */
+/* Open data portals & statistics: 96 collector(s), 14848 sources */
+COLLECTOR("hp3b71_socrata", "socrata (batch 71)", NULL, NULL, "grp_opendata")  /* 2745 src; open-data 2745 */
 COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /* 1679 src; open-data 1679 */
 COLLECTOR("hp3b66_socrata", "socrata (batch 66)", NULL, NULL, "grp_opendata")  /* 1204 src; open-data 1204 */
 COLLECTOR("hp3b64_ckands", "ckands (batch 64)", NULL, NULL, "grp_opendata")  /* 1174 src; open-data 1174 */
@@ -565,7 +567,7 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 51 collector(s), 6934 sources */
+/* Health, food & agriculture: 52 collector(s), 7003 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
@@ -587,6 +589,7 @@ COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NU
 COLLECTOR("eu_gis_health_social", "Europe GIS — health, care & social services", "欧州 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 107 src; geospatial 85, infrastructure 10, environment 5 */
 COLLECTOR("hp3b65_ods_health", "OpenDataSoft (b65): health, food & agriculture datasets", "OpenDataSoft (b65): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py).", "grp_health")  /* 102 src; open-data 102 */
 COLLECTOR("hp3b66_ckands_health", "CKAN datastore (b66): health, food & agriculture datasets", "CKAN datastore (b66): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py).", "grp_health")  /* 94 src; open-data 94 */
+COLLECTOR("hp3b71_nhsbsa", "nhsbsa (batch 71)", NULL, NULL, "grp_health")  /* 69 src; health 69 */
 COLLECTOR("us_gis_health_social", "United States GIS — health, care & social services", "米国 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 50 src; geospatial 34, infrastructure 11, transport 4 */
 COLLECTOR("uk_gov_health_social", "UK — health & social-care bodies", "英国 — 保健・福祉", NULL, "grp_health")  /* 40 src; government 37, regulator 3 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
@@ -618,7 +621,7 @@ COLLECTOR("mg_health", "Madagascar — health", NULL, NULL, "grp_health")  /* 1 
 COLLECTOR("ml_health", "Mali — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("sn_health", "Senegal — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 
-/* Environment, climate & hazards: 54 collector(s), 11724 sources */
+/* Environment, climate & hazards: 55 collector(s), 11727 sources */
 COLLECTOR("hp3b68_jpdisaster", "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)", NULL, NULL, "grp_environment")  /* 4199 src; safety 1707, environment 1648, infrastructure 803 */
 COLLECTOR("eu_gis_environment_hazards", "Europe GIS — environment, water bodies, habitats & hazards", "欧州 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 2223 src; environment 942, geospatial 923, infrastructure 203 */
 COLLECTOR("us_gis_environment_hazards", "United States GIS — environment, water bodies, habitats & hazards", "米国 GIS — 環境・水域・生物・ハザード", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_environment")  /* 1770 src; geospatial 856, safety 408, infrastructure 233 */
@@ -663,6 +666,7 @@ COLLECTOR("jp_river", "Japan — rivers and flood", "日本 河川・洪水", NU
 COLLECTOR("th_hazard", "Thailand — hazard", NULL, NULL, "grp_environment")  /* 4 src; hazard 4 */
 COLLECTOR("de_environment", "Germany — environment", NULL, NULL, "grp_environment")  /* 3 src; environment 3 */
 COLLECTOR("hp3b34_fdsnevent", "Seismic catalogues — FDSN event services (batch 34)", NULL, NULL, "grp_environment")  /* 3 src; surveillance 3 */
+COLLECTOR("hp3b70_coords", "World — lookups by coordinate pair carried over from OSINTsaas (batch 70)", NULL, NULL, "grp_environment")  /* 3 src; environment 1, geospatial 1, safety 1 */
 COLLECTOR("hp3b66_ods_environment", "OpenDataSoft (b66): environment & climate datasets", "OpenDataSoft (b66): 環境・気候データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py).", "grp_environment")  /* 2 src; open-data 2 */
 COLLECTOR("np_hydrology", "Nepal — hydrology", NULL, NULL, "grp_environment")  /* 2 src; hydrology 2 */
 COLLECTOR("bh_statistics", "Bahrain — statistics", NULL, NULL, "grp_environment")  /* 1 src; statistics 1 */
@@ -680,7 +684,7 @@ COLLECTOR("space_sci", "Space science", NULL, NULL, "grp_space")  /* 56 src; spa
 COLLECTOR("satellite", "Satellites", "衛星", NULL, "grp_space")  /* 34 src; satellite 25,  9 */
 COLLECTOR("osint_satellite", "OSINT pivots — satellite", "OSINTピボット — satellite", "Hand-written entity pivots whose category is satellite (collectors/sources/, DEFR/DEF rows).", "grp_space")  /* 4 src; satellite 4 */
 
-/* Cyber threat intelligence & hacking: 21 collector(s), 1185 sources */
+/* Cyber threat intelligence & hacking: 25 collector(s), 1315 sources */
 COLLECTOR("cyber", "Cyber threat intelligence", "サイバー脅威情報", NULL, "grp_cyber")  /* 210 src; cyber 161,  48, infrastructure 1 */
 COLLECTOR("security", "Security advisories", "セキュリティ勧告", NULL, "grp_cyber")  /* 129 src; advisory 83, vulnerability 26, policy 13 */
 COLLECTOR("hp3b19_cyber", "Cyber — national CERT advisories & routing data (batch 19)", NULL, NULL, "grp_cyber")  /* 122 src; infrastructure 51, threat 51, research 14 */
@@ -688,6 +692,7 @@ COLLECTOR("osint_cyber", "OSINT pivots — cyber", "OSINTピボット — cyber"
 COLLECTOR("hp3b22_extortion", "Extortion and ransomware leak sites (batch 22)", "恐喝・ランサムウェア", NULL, "grp_cyber")  /* 100 src; threat 72, reference 28 */
 COLLECTOR("hp3b23_jpcyber", "Japan — security & disclosure feeds: JPCERT, JPX, J-STAGE (batch 23)", NULL, NULL, "grp_cyber")  /* 100 src; threat 54, social 16, government 9 */
 COLLECTOR("hp3b69_wwvulnfeeds", "World — vulnerability & threat-intelligence feeds, CIRCL Vulnerability-Lookup per source (batch 69)", NULL, NULL, "grp_cyber")  /* 99 src; cyber 99 */
+COLLECTOR("hp3b70_reffeeds", "World — feeds declared by sites in the OSINTsaas reference catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 87 src; cyber 42, business 17, government 7 */
 COLLECTOR("threat-intel", "Threat intelligence feeds & research", NULL, NULL, "grp_cyber")  /* 77 src; research 44, malware 14, ransomware 10 */
 COLLECTOR("hp3b25_jpdeep", "Japan — security research, blogs & attacker lists (batch 25)", NULL, NULL, "grp_cyber")  /* 59 src; security 43, internet 12, government 2 */
 COLLECTOR("hp3b33_supplychain", "Software supply chain and package registries (batch 33)", "ソフトウェア・サプライチェーン", NULL, "grp_cyber")  /* 43 src; cyber 43 */
@@ -695,6 +700,9 @@ COLLECTOR("cyber_advisory", "Cyber advisories (CERTs)", NULL, NULL, "grp_cyber")
 COLLECTOR("hp_netintel_deep", "Network intelligence — PeeringDB, BGPView (hp)", NULL, NULL, "grp_cyber")  /* 27 src; cyber 24, investigation 2, infrastructure 1 */
 COLLECTOR("hp3b28_jpdeepweb", "Japan — vulnerability & security-research feeds (batch 28)", NULL, NULL, "grp_cyber")  /* 18 src; threat 13, advisory 5 */
 COLLECTOR("hp3_threat", "Threat intelligence — MITRE ATT&CK, banlists (hp3)", NULL, NULL, "grp_cyber")  /* 17 src; threat 17 */
+COLLECTOR("hp3b70_catalogue", "World — identifier lookups carried over from the OSINTsaas catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 16 src; cyber 5, research 5, finance 2 */
+COLLECTOR("hp3b70_keyed", "World — keyed lookup APIs carried over from OSINTsaas, unproven until a key is set (batch 70)", NULL, NULL, "grp_cyber")  /* 14 src; cyber 6, threat 4, environment 1 */
+COLLECTOR("hp3b70_refsearch", "World — search endpoints of sites in the OSINTsaas reference catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 13 src; cyber 6, corporate 2, research 2 */
 COLLECTOR("hp3b22_onion", "Tor & ransomware ecosystem statistics (batch 22)", NULL, NULL, "grp_cyber")  /* 11 src; infrastructure 10, threat 1 */
 COLLECTOR("hp3b45_jpwpcyber", "Japan — security organisations, WordPress collections (batch 45)", "日本 セキュリティ団体 WordPress", NULL, "grp_cyber")  /* 9 src; security 9 */
 COLLECTOR("hp3b69_wwtechfeeds", "World — software projects & standards bodies, feeds (batch 69)", NULL, NULL, "grp_cyber")  /* 7 src; cyber 7 */
@@ -807,7 +815,7 @@ COLLECTOR("ae_transport", "UAE — transport", NULL, NULL, "grp_transport")  /* 
 COLLECTOR("hp3b67_ckanhost_transport", "CKAN host catalogues (b67): transport datasets", "CKAN host catalogues (b67): 交通データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py).", "grp_transport")  /* 1 src; open-data 1 */
 COLLECTOR("np_logistics", "Nepal — logistics", NULL, NULL, "grp_transport")  /* 1 src; logistics 1 */
 
-/* News & media: 30 collector(s), 7515 sources */
+/* News & media: 31 collector(s), 7517 sources */
 COLLECTOR("news_europe_west", "Press — Western, Northern & Southern Europe", "報道 — 西欧・北欧・南欧", NULL, "grp_media")  /* 1224 src; news 1224 */
 COLLECTOR("news_northam", "Press — United States & Canada", "報道 — 米国・カナダ", NULL, "grp_media")  /* 1034 src; news 1034 */
 COLLECTOR("news", "News", "ニュース", NULL, "grp_media")  /* 1003 src; media 810, wire 190,  3 */
@@ -838,6 +846,7 @@ COLLECTOR("trade_press", "Specialist & trade press", "専門誌", "Maritime, avi
 COLLECTOR("hp3b25_jpmedia2", "Japan — newspapers & publishers (batch 25)", NULL, NULL, "grp_media")  /* 17 src; media 17 */
 COLLECTOR("osint_news", "OSINT pivots — news", "OSINTピボット — news", "Hand-written entity pivots whose category is news (collectors/sources/, DEFR/DEF rows).", "grp_media")  /* 11 src; news 11 */
 COLLECTOR("osint_media", "OSINT pivots — media", "OSINTピボット — media", "Hand-written entity pivots whose category is media (collectors/sources/, DEFR/DEF rows).", "grp_media")  /* 9 src; media 9 */
+COLLECTOR("hp3b70_unproven", "World — OSINTsaas endpoints that refused the authoring container, registered down (batch 70)", NULL, NULL, "grp_media")  /* 2 src; media 1, news 1 */
 
 /* Social, web & communities: 13 collector(s), 1319 sources */
 COLLECTOR("hp3b49_jpwpjc", "Japan — Junior Chamber local organisations (batch 49)", "日本 青年会議所", NULL, "grp_social")  /* 745 src; social 745 */

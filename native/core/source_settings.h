@@ -1,11 +1,10 @@
 /* core/source_settings.{c,h} — per-source operator knobs, whitelisted.
  *
- * WHY THIS EXISTS. It began as an allowance: `ods-public-geonames` needed a
- * response-body ceiling above the then 64 MB default in core/httpclient.c
- * (GeoNames cities with population >= 1,000 is 171,176 records in a ~111 MB
- * exports/jsonl file the ODS records API cannot page; measured 2026-10-20).
- * Since 2026-11-29 there is no default ceiling, so the key is now a LIMIT, off
- * by default (0), for bounding one source (1 MB to 512 MB).
+ * WHY THIS EXISTS. It was written for a response-body ceiling
+ * (`http_body_ceiling_bytes`, 2026-10-20). That key is GONE since 2026-12-02,
+ * when every response-size limit was removed; the closed-key machinery stays
+ * for the collection interval and whatever key comes next. The original
+ * reasoning, kept because it is why the key set is closed:
  *
  * That was first written as a #define in the collector, which is the wrong
  * place for it twice over. A ceiling is a DEPLOYMENT decision — how much
@@ -26,11 +25,9 @@
  * re-enabling it does not start from a default guess. A disabled row resolves
  * exactly as an absent one.
  *
- * WHAT A SETTING CANNOT DO. The resolver returns the default on anything out
- * of range, and the body ceiling is enforced on the DECOMPRESSED stream in
- * httpclient's on_data(), so a generous value does not make a gzip bomb
- * reachable. An operator who sets $JO_HTTP_MAX_BODY explicitly still caps
- * everything: see body_ceiling() in core/httpclient.c. */
+ * WHAT A SETTING CANNOT DO. It cannot take a value outside its key's declared
+ * range: the resolver returns the default on anything it refuses.
+ */
 #ifndef JO_SOURCE_SETTINGS_H
 #define JO_SOURCE_SETTINGS_H
 
@@ -43,7 +40,6 @@
 
 /* The keys. Strings rather than an enum so the API, the client and the audit
  * log all name the same thing. */
-#define SRCSET_BODY_CEILING "http_body_ceiling_bytes"
 /* The per-source collection interval (core/source_interval.h), offered here
  * so one Settings section holds every per-source knob. It is NOT stored in
  * source_settings: reads, writes and the JSON for this key delegate to the

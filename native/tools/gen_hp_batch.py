@@ -124,7 +124,7 @@ WANT = {"any": "HP_ANY", "domain": "HP_DOMAIN", "ip": "HP_IP",
 AUTO = {"mode": None, "region": "world"}
 
 STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", "link_tmpl",
-            "charset", "next_tmpl",
+            "charset", "next_tmpl", "next_body",
             # A JSON "table": records that are ARRAYS, with the column names in
             # a sibling array this names. Without it such rows key on POSITIONS.
             # Added here in the same change as the engine field, because this
@@ -212,7 +212,17 @@ HDR_OPTS = ("header1", "header2", "header3")
 #                            100 with no offset parameter at all -- stays
 #                            flagged by audit_batch_pagination forever, and a
 #                            permanent warning is one nobody reads.
-DOC_OPTS = {"pagination_ok"}
+#   probe_entity=<entity>   the entity a POST-BODY pivot is proven with. A GET
+#                            pivot's entity is recovered from its `probe` URL;
+#                            a row whose only token sits in `post_body` has
+#                            nowhere to state one, so probe_hp_batch.py asked
+#                            every such row about the fixed word "tokyo" and
+#                            audit_batch_emit.py ran it with no entity at all
+#                            (NO_ENTITY_RECOVERED). Batch 70's OSV package
+#                            row is the case: no package URL is "tokyo", so a
+#                            live endpoint read as an error. Both gates read
+#                            this opt; the engine never sees it.
+DOC_OPTS = {"pagination_ok", "probe_entity"}
 
 # An opt value that CONTAINS `;<known opt>=` was not written that way on
 # purpose: an escaped `\;` ate the separator and the opt that followed it was

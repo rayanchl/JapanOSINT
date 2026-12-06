@@ -773,7 +773,7 @@ struct SourceDetailView: View {
 // ── One operator-editable setting ──────────────────────────────────────────
 
 /// A row of the closed key set `GET /api/sources/:id/settings` publishes
-/// (`interval_sec`, `http_body_ceiling_bytes`). The bounds, default, unit and
+/// (`interval_sec`). The bounds, default, unit and
 /// help text are the server's own; the app states them rather than keeping a
 /// copy. Switching a setting off keeps the number, so a re-enable does not
 /// start from a guess. Writes are operator-gated server-side (403 otherwise).

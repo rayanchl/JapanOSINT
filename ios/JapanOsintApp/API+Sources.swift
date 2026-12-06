@@ -101,7 +101,7 @@ extension API {
     }
 
     /// Operator-gated (403 otherwise). `key` is one of the closed key set the
-    /// settings route lists (`interval_sec`, `http_body_ceiling_bytes`).
+    /// settings route lists (`interval_sec`).
     func putSourceSetting(_ id: String, key: String, value: Int,
                           enabled: Bool) async throws -> SourceSettingsEnvelope {
         let body = try JSONSerialization.data(withJSONObject: [

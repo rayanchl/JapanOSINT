@@ -1775,6 +1775,128 @@ def check_gated_without_notice():
     return out
 
 
+# ── use-after-delete ──────────────────────────────────────────────────────
+_UAD_FUNC = re.compile(r"^[A-Za-z_].*\)\s*\{\s*$")
+_UAD_NODE = re.compile(r"\bcJSON\s*\*\s*(\w+)\s*=\s*(?:cJSON_GetObjectItem(?:CaseSensitive)?"
+                       r"|cJSON_GetArrayItem|jo_obj|jo_arr)\(\s*(\w+)\s*,")
+_UAD_STR = re.compile(r"\bconst\s+char\s*\*\s*(\w+)\s*=\s*jo_sv\(\s*(\w+)\s*,")
+_UAD_ALIAS = re.compile(r"\bconst\s+char\s*\*\s*(\w+)\s*=\s*(\w+)\s*\?\s*(\w+)\s*:")
+_UAD_DEL = re.compile(r"\bcJSON_Delete\(\s*(\w+)\s*\)\s*;")
+
+
+def _uad_findings(path, text):
+    """`text` is comment-stripped. A `const char *` bound by jo_sv() points
+    INTO the cJSON tree it was read from; a use of it on the lines after that
+    tree's cJSON_Delete(), before the function returns, reads freed memory.
+    Follows one level of the two indirections the six real sites used: a child
+    node (`meta = cJSON_GetObjectItem(doc, …)`) and a string alias
+    (`domain = ldh ? ldh : q`)."""
+    out = []
+    lines = text.split("\n")
+    root_of, strs = {}, {}
+
+    def root(n):
+        seen = set()
+        while n in root_of and n not in seen:
+            seen.add(n)
+            n = root_of[n]
+        return n
+    for i, ln in enumerate(lines):
+        if _UAD_FUNC.match(ln):
+            root_of, strs = {}, {}
+        for m in _UAD_NODE.finditer(ln):
+            root_of[m.group(1)] = m.group(2)
+        for m in _UAD_STR.finditer(ln):
+            strs[m.group(1)] = m.group(2)
+        for m in _UAD_ALIAS.finditer(ln):
+            if m.group(2) == m.group(3) and m.group(2) in strs:
+                strs[m.group(1)] = strs[m.group(2)]
+        d = _UAD_DEL.search(ln)
+        if not d:
+            continue
+        dead = [v for v, node in strs.items() if root(node) == d.group(1)]
+        if not dead:
+            continue
+        rest = [ln[d.end():]] + lines[i + 1:i + 7]
+        for k, t in enumerate(rest):
+            if k and re.match(r"^\}", t):
+                break
+            # a use AFTER the statement that leaves is not on this path
+            leaves = re.search(r"\b(return|continue|break|goto)\b", t)
+            if leaves and leaves.group(1) != "return":
+                t = t[:leaves.start()]
+            for v in dead:
+                if re.search(r"\b%s\b(?!\s*=[^=])" % re.escape(v), t):
+                    out.append("%s:%d: `%s` points into `%s`, used after "
+                               "cJSON_Delete(%s)" % (path, i + 1 + k, v, d.group(1),
+                                                     d.group(1)))
+            # control leaves this path: what follows is another iteration or
+            # another branch, where the name is bound again or never used
+            if leaves:
+                break
+    return out
+
+
+_UAD_FIXTURES = [
+    # the three shapes the pivot sweep provoked, and the fixed order of each
+    ("static int run(void) {\n  const char *code = jo_sv(doc, \"code\");\n"
+     "  cJSON_Delete(doc);\n  fprintf(stderr, \"%s\", code ? code : \"?\");\n"
+     "  return 0;\n}\n", 1),
+    ("static int run(void) {\n  const cJSON *meta = cJSON_GetObjectItem(doc, \"m\");\n"
+     "  const char *sid = jo_sv(meta, \"id\");\n  cJSON_Delete(doc);\n"
+     "  fprintf(stderr, \"%s\", sid);\n  return 0;\n}\n", 1),
+    ("static int run(void) {\n  const char *ldh = jo_sv(root, \"ldhName\");\n"
+     "  const char *domain = ldh ? ldh : q;\n  free(pj);\n  cJSON_Delete(root);\n"
+     "  fprintf(stderr, \"%s\", domain);\n  return 0;\n}\n", 1),
+    ("static int run(void) {\n  const char *code = jo_sv(doc, \"code\");\n"
+     "  fprintf(stderr, \"%s\", code);\n  cJSON_Delete(doc);\n  return 0;\n}\n", 0),
+    # a loop that deletes and moves on re-binds the name on the next pass
+    ("static int run(void) {\n  for (;;) {\n    const char *vs = jo_sv(doc, \"v\");\n"
+     "    if (!vs) { cJSON_Delete(doc); continue; }\n    double v = strtod(vs, 0);\n"
+     "    use(vs, v);\n  }\n  return 0;\n}\n", 0),
+    # another tree's string, a count, and the next function are not findings
+    ("static int run(void) {\n  const char *code = jo_sv(other, \"code\");\n"
+     "  cJSON_Delete(doc);\n  fprintf(stderr, \"%s %d\", code, n);\n  return 0;\n}\n"
+     "static int two(void) {\n  return use(code);\n}\n", 0),
+]
+
+
+def check_use_after_delete():
+    """A string read out of a cJSON tree must not be used after the tree is
+    deleted.
+
+    `jo_sv(doc, "id")` returns a pointer INTO `doc`. Six collectors printed
+    one in their closing log line, one statement after `cJSON_Delete(doc)`:
+    a heap-use-after-free on every successful run, which a plain build never
+    shows — the freed block usually still holds the bytes. Found 2026-12-04:
+    three by the pivot sweep under ASan (RDAP_LOOKUP, NOAA_COOPS_WATER_LEVEL,
+    VN_TAXCODE_LOOKUP), three more by this check written from them
+    (aws-ip-ranges and gcp-ip-ranges, which are SCHEDULED — every run of
+    each — and SOTA_SUMMIT), each then reproduced under ASan before it was
+    fixed (docs/pivot-sweep-2026-12-04.md).
+
+    Unbaselined: the population is zero after those fixes, and the zero was
+    checked — against the pre-fix tree this reports six. It is a narrow
+    reader, not an analyser: jo_sv() strings, one child-node hop, one alias,
+    the six lines after the delete. What it cannot see, the sweep exists for."""
+    ok = True
+    for i, (src, want) in enumerate(_UAD_FIXTURES, 1):
+        got = len(_uad_findings("fixture.c", src))
+        if got != want:
+            sys.stderr.write("lint-sources: use-after-delete fixture %d expected "
+                             "%d finding(s), got %d\n" % (i, want, got))
+            ok = False
+    if not ok:
+        sys.exit(2)
+    out = []
+    for path in source_files():
+        raw = read(path)
+        if "cJSON_Delete" not in raw or "jo_sv" not in raw:
+            continue
+        out.extend(_uad_findings(os.path.relpath(path, REPO), strip_comments(raw)))
+    return out
+
+
 def check_page_param_spelling():
     """An hp row's `page_param` must be spelt exactly as its URL spells it.
 
@@ -1868,6 +1990,7 @@ CHECKS = [
     ("feed-format-twin", check_feed_format_twin),
     ("gated-without-notice", check_gated_without_notice),
     ("busy-timeout-outside-db", check_busy_timeout_outside_db),
+    ("use-after-delete", check_use_after_delete),
     ("dup-endpoint", check_dup_endpoint),
     ("unresolved-id", check_unresolved_id),
     ("registry-orphan", check_registry_orphan),

@@ -1039,8 +1039,9 @@ static int fetch_frame(http_client *http, const char *url, int kind,
   http_response r = { 0 };
   /* Bounded at the size checked below (+1): Range alone is a request the
    * server may ignore, and there is no default body ceiling. */
-  int rc = http_request_max(http, "GET", url, hdrs, NULL, 0, tmo, 0,
-                            (size_t)maxb + 1, &r);
+  size_t prev_cap = http_download_cap_set((size_t)maxb + 1);
+  int rc = http_request(http, "GET", url, hdrs, NULL, 0, tmo, 0, &r);
+  http_download_cap_set(prev_cap);
   if (rc == 0 && (r.status == 200 || r.status == 206) && r.body &&
       r.body_len >= 16 && (long)r.body_len <= maxb) {
     unsigned char *b = malloc(r.body_len);

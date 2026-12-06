@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 111,603** (measured 2026-12-04). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 114,554** (measured 2026-12-06 on the merge with main at 7fc0c3af; main reads 114,555 because this branch keeps one test fixture behind `JO_TEST_PODS`). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
@@ -47,6 +47,7 @@ Probe PASS does not say the engine emits; run `python3 native/tools/audit_batch_
 - An entity pivot whose API ignores its filter returns an unrelated 200: run `python3 native/tools/probe_hp_batch.py <manifest> --check-filter`; `FILTER_IGNORED` is fatal.
 - `native/tools/manifest.py` is THE manifest parser; `native/tools/jo_tls.py` the one TLS context for tools.
 - Measure before changing a key, a URL, a sort or a window.
+- Entity pivots run only when asked: sweep them under ASan+UBSan with `tools/audit-harness/pivot_sweep.py` (`make sweep-san`). `jo_sv()` points into its cJSON tree: log before `cJSON_Delete()` (`lint-sources` `use-after-delete`). A probe `CHALLENGE` is a reading of urllib: give the row an engine run before rejecting it.
 
 Detail: `docs/rules/rule4-emit-store-identity.md` — read it before authoring or auditing rows. History: `docs/history/rule4-emit-store-identity.md`, `docs/history/manifest-parser-and-tls.md`.
 
@@ -57,6 +58,7 @@ Detail: `docs/rules/rule4-emit-store-identity.md` — read it before authoring o
 - Declare `title_keys`/`id_keys` for anything not named `name`/`title`/`id`.
 - Adding an `hp_source` field: add it to `STR_OPTS`/`INT_OPTS` in `native/tools/gen_hp_batch.py` in the same change.
 - Collectors read credentials through `jo_getenv()`/`jo_env()`, never a direct `getenv`.
+- No response-size limit on a source since 2026-12-02 (owner's decision); memory is the bound, so large JSON arrays stream record by record. Detail in `docs/rules/source-pages-api.md`.
 
 Detail: `docs/rules/engine-row-authoring.md` — read it before authoring rows. History: `docs/history/engine-row-authoring-history.md`.
 

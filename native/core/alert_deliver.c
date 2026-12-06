@@ -184,10 +184,10 @@ static void deliver_webhook(const char *url, const char *secret,
    * endpoint from streaming into memory while a chatty 2xx page still lands
    * (an over-cap body aborts the transfer, which would read as a failed
    * delivery and be retried). */
-  size_t prev_ceil = http_run_body_ceiling_set(1024u * 1024u);
+  size_t prev_ceil = http_download_cap_set(1024u * 1024u);
   int hard = http_request_strict(c, "POST", url, hdrs, body, strlen(body),
                                  WEBHOOK_TIMEOUT_MS, 0, 0, &res);
-  http_run_body_ceiling_set(prev_ceil);
+  http_download_cap_set(prev_ceil);
   o->http_code = res.status;
   if (hard || res.status == 0) {
     o->status = "failed";

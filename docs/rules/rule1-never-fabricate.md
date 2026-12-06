@@ -20,7 +20,7 @@ emitted as findings, or seeded values standing in for a failed fetch.
 - `return n >= 0 ? 0 : -1` is a defect only where zero cannot be honest; "honest empty, never -1" is a claim about the upstream and can be false. A bespoke collector's reasoned empty goes stale once the disclosure machinery exists.
 - Re-read a row before acting on a note about it (a third of every verdict column was transient). Identical byte counts across unrelated hosts group candidates; they do not make a family, and across rows meant to differ by a filter they mean the filter is ignored.
 - A 403 remedy: ask the ENGINE agent again first (40.9% of one 403 column was transient), then bisect; measure a candidate through `--run` before writing an `HA_COMPAT` line. Most remaining 403s are Cloudflare challenges no agent reaches.
-- The text fetch path records its status (`feed_last_json_status()`, `feed_last_failed_body()`) so a bespoke collector can tell a maintenance 503 from a moved endpoint. An export over a configured body ceiling fails as `rc=-1 bytes=0`; the `[http]` line names the cause.
+- The text fetch path records its status (`feed_last_json_status()`, `feed_last_failed_body()`) so a bespoke collector can tell a maintenance 503 from a moved endpoint. (No response-size ceiling exists since 2026-12-02; see `docs/rules/source-pages-api.md`.)
 - Overpass reports a failed query in a 200's `remark` field; only a remark beginning `runtime error` is a failure (`overpass_doc_runtime_error`, `lib/overpass.c`); a syntax error is an HTTP 400 HTML page.
 - A taken-over domain passes probe and emit; scan item titles, then read hits. Removals still go in `docs/removed-sources-<date>-<why>.tsv`.
 

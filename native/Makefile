@@ -377,6 +377,20 @@ asan:
 asan-test: asan
 	OBJDIR=obj-asan CC="$(CC) $(ASAN_FLAGS)" tests/unit/run.sh
 
+# ASan + UBSan in ONE binary, for the pivot sweep (tools/audit-harness/
+# pivot_sweep.py). `asan` above stays address-only because CI's asan job times
+# the unit suite against it; the sweep wants the second sanitizer because the
+# defects a live answer provokes are as often a shifted negative or a
+# misaligned load as a freed pointer, and a second 1,900-object tree per
+# sanitizer is ten minutes nobody spends. UBSan is left RECOVERABLE on purpose:
+# a sweep line should carry every report its call produced, not the first.
+#
+#   make sweep-san       # build bin/japanosint-san
+SWEEP_SAN_FLAGS := -fsanitize=address,undefined -fno-omit-frame-pointer
+.PHONY: sweep-san
+sweep-san:
+	$(MAKE) -j$(JOBS) CC="$(CC) $(SWEEP_SAN_FLAGS)" OBJ=obj-san BIN=bin/japanosint-san
+
 # ── libFuzzer smoke (audit OPS-07b) ─────────────────────────────────────────
 # Harnesses in tests/fuzz/ for the parsers that read untrusted bodies: zipread,
 # xlsx, csv, htmlparse, rss_atom and the HTTP server's request path
@@ -480,6 +494,7 @@ tools-selftest:
 	done; \
 	python3 tests/audit_source_exhaustiveness.py --selftest-only || { echo "tools-selftest: audit_source_exhaustiveness FAILED"; fail=1; }; \
 	python3 tools/audit_url_limits.py --self-test || { echo "tools-selftest: audit_url_limits FAILED"; fail=1; }; \
+	python3 tools/audit-harness/pivot_sweep.py --self-test || { echo "tools-selftest: pivot_sweep FAILED"; fail=1; }; \
 	exit $$fail
 
 # Every manifest gate in one command, in the order they are meant to run:

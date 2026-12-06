@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-477 variables. A first-boot subset, with example values, is in `.env.example`.
+476 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -200,7 +200,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_HTTP_BLOCK_PRIVATE` |  |  | `core/hostgate.c` |
 | `JO_HTTP_HEADER_TIMEOUT_SEC` | `30` | `1..3600` | `core/httpd.c` |
 | `JO_HTTP_IDLE_TIMEOUT_SEC` | `120` | `1..86400` | `core/httpd.c` |
-| `JO_HTTP_MAX_BODY` | `-1` | `0..LLONG_MAX` | `core/httpclient.c` |
 | `JO_HTTP_MAX_CONNS` | `1024` | `1..100000` | `core/httpd.c` |
 | `JO_HTTP_MAX_WORKERS` |  | `1..INT_MAX` | `core/httpd.c` |
 | `JO_HTTP_READ_TIMEOUT_SEC` | `15` | `1..3600` | `core/httpd.c` |

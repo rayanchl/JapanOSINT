@@ -252,9 +252,10 @@ describe('CollectorsPage', () => {
   });
 });
 
-// The per-source settings section (core/source_settings.c). The knob that
-// motivated it raises one source's response-body ceiling past the 64 MB
-// default so ods-public-geonames can read a ~111 MB export it cannot page.
+// The per-source settings section (core/source_settings.c). The server no
+// longer ships a response-size key (every response-size limit was removed on
+// 2026-12-02), so the section is exercised with a byte-valued key of the
+// test's own: the page renders whatever closed key set the server sends.
 // Three things must hold on the page, because each of them is a way for a
 // settings UI to mislead:
 //   - bounds, help and the EFFECTIVE value come from the server, so the page
@@ -265,9 +266,9 @@ describe('CollectorsPage', () => {
 //     that is offered and then refused with 403.
 describe('SettingsSection', () => {
   const KNOB = {
-    key: 'http_body_ceiling_bytes',
-    label: 'Large response allowance',
-    help: 'How large a single response body this source may hold in memory.',
+    key: 'test_knob_bytes',
+    label: 'Test byte knob',
+    help: 'A byte-valued setting that exists only in this test.',
     unit: 'bytes',
     min: 67108864, max: 536870912, default: 67108864,
     value: 201326592, enabled: true, configured: true,
@@ -284,7 +285,7 @@ describe('SettingsSection', () => {
                           { status: 200, headers: { 'content-type': 'application/json' } });
     });
     render(<MemoryRouter><SettingsSection sourceId="ods-public-geonames" /></MemoryRouter>);
-    await waitFor(() => expect(screen.getByText('Large response allowance')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Test byte knob')).toBeTruthy());
     // the range the SERVER declared, not one the client invented
     expect(screen.getByText(/64 MB – 512 MB, default 64 MB/)).toBeTruthy();
     expect(screen.getByText('192 MB')).toBeTruthy();          // in effect
@@ -298,7 +299,7 @@ describe('SettingsSection', () => {
     await waitFor(() => expect(calls.some((c) => c.method === 'PUT')).toBe(true));
     const put = calls.find((c) => c.method === 'PUT');
     expect(JSON.parse(put.body)).toEqual({
-      key: 'http_body_ceiling_bytes', value: 268435456, enabled: true,
+      key: 'test_knob_bytes', value: 268435456, enabled: true,
     });
   });
 
@@ -306,7 +307,7 @@ describe('SettingsSection', () => {
     const off = { ...KNOB, enabled: false, effective: KNOB.default };
     mockFetch(() => ({ can_write: true, settings: [off] }));
     render(<MemoryRouter><SettingsSection sourceId="s" /></MemoryRouter>);
-    await waitFor(() => expect(screen.getByText('Large response allowance')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Test byte knob')).toBeTruthy());
     expect(screen.getByText(/the default, because this setting is off/)).toBeTruthy();
     // the operator's number is still in the box, ready to re-enable
     expect(screen.getByRole('spinbutton').value).toBe('201326592');

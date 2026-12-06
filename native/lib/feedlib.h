@@ -111,7 +111,7 @@ static inline int feed_status_declared_empty(long st) {
   return st == 204 || st == FEED_ST_DECLARED_EMPTY;
 }
 
-/* The body of this thread's most recent feed_get_text / feed_get_text_max
+/* The body of this thread's most recent feed_get_text
  * call WHEN THAT CALL WAS REFUSED (non-2xx), else NULL. Bounded at 64 KB,
  * owned by the library, valid until this thread's next text fetch. It exists
  * for one question — did the refusal say the service is in maintenance
@@ -133,11 +133,6 @@ void feed_test_set_last(long status, const char *failed_body);
  * never set here: text has no parse. */
 char *feed_get_text(http_client *http, const char *url, int timeout_ms);
 
-/* feed_get_text with a response-body ceiling for this one fetch (0 = the
- * default). For a row whose complete answer is one file larger than the 64 MB
- * security default — see http_request_max() in core/httpclient.h. */
-char *feed_get_text_max(http_client *http, const char *url, int timeout_ms,
-                        size_t max_body);
 
 /* POST `body` to url with extra headers (NULL-terminated "K: v" array, set
  * Content-Type there), parse JSON reply. cJSON* (caller cJSON_Delete) or

@@ -34,13 +34,6 @@ const char *http_tls_cause_remedy(int cause) { (void)cause; return ""; }
 /* hpengine's fetch-failure record names the TLS cause by its short name too
  * (core/httpclient.h); stubbed like the two above, as tests/rss_atom_test.c does. */
 const char *http_tls_cause_name(int cause) { (void)cause; return ""; }
-int http_request_max(http_client *c, const char *method, const char *url,
-                     const char *const *headers, const char *body, size_t body_len,
-                     int timeout_ms, int retries, size_t max_body,
-                     http_response *out) {
-  (void)max_body;
-  return http_request(c, method, url, headers, body, body_len, timeout_ms, retries, out);
-}
 http_client *http_client_new(void) { return NULL; }
 void http_client_free(http_client *c) { (void)c; }
 const char *url_override_apply(const char *url) { return url; }
