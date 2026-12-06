@@ -8,20 +8,20 @@ are read from the version macros in the vendored files themselves.
 | SQLite (amalgamation) | 3.49.2 (`SQLITE_VERSION` in `sqlite3.h`) | `sqlite3.c`, `sqlite3.h` | https://www.sqlite.org/download.html | Public domain |
 | sqlite-vec (amalgamation) | v0.1.9 (`SQLITE_VEC_VERSION` in `sqlite-vec.h`) | `sqlite-vec.c`, `sqlite-vec.h` | https://github.com/asg017/sqlite-vec | MIT or Apache-2.0 (`sqlite-vec.LICENSE-MIT`, `sqlite-vec.LICENSE-APACHE`) |
 | cJSON | 1.7.18 (`CJSON_VERSION_*` in `cJSON.h`) | `cJSON.c`, `cJSON.h` | https://github.com/DaveGamble/cJSON | MIT |
-| Mongoose | 7.21 (`MG_VERSION` in `mongoose.h`) | `mongoose.c`, `mongoose.h` | https://github.com/cesanta/mongoose | **Dual-licensed: GPLv2 or a commercial licence from Cesanta** |
+| picohttpparser | `master` as fetched 2026-12-06 (the project has no version macro) | `picohttpparser.c`, `picohttpparser.h` | https://github.com/h2o/picohttpparser | MIT (or the Perl licence; the MIT text is kept in the header of `picohttpparser.c`) |
 
 ## Licence status
 
-**Mongoose is dual-licensed (GPLv2 / commercial). The project has not recorded a
-licence decision**, either for its own code (there is no `LICENSE` file at the
-repository root) or for how it satisfies Mongoose's terms. Distributing a
-binary that links Mongoose under the GPL path carries GPLv2 obligations for the
-combined work; the alternative is a commercial licence from Cesanta. This is
-the owner's decision and is deliberately not made here. The audit item is
-OPS-03 in `docs/audit-2026-11-14/audit_tooling.md`.
+Every library here is permissively licensed (public domain / MIT / Apache-2.0)
+and may be compiled into a proprietary binary provided each licence notice is
+kept: cJSON's and picohttpparser's MIT notices are in the headers of their `.c`
+files, sqlite-vec's are in `sqlite-vec.LICENSE-MIT` / `-APACHE`.
 
-The SQLite, cJSON and sqlite-vec licences are permissive; cJSON's MIT notice is
-in the header of `cJSON.c` and no separate notices file ships yet.
+The HTTP/1.1 server (`core/httpsrv.{c,h}`) is not vendored: it is original code
+written for this tree from RFC 9110/9112 and POSIX. It uses picohttpparser only
+to parse the request head. (It replaced Mongoose, which is GPLv2-or-commercial
+and conflicted with the project's proprietary licence; nothing of Mongoose
+remains in the tree.)
 
 ## How these are built
 

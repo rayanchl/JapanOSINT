@@ -35,7 +35,7 @@
  *   the worker buffered the body and the loop copied it into c->send.
  *   A writer returning non-zero (client gone, stalled, out of memory) stops
  *   the walk; the run still writes its audit row.
- *   export_mg_write (the inline writer above) survives only as the fallback
+ *   export_hs_write (the inline writer above) survives only as the fallback
  *   for when no worker thread can be started, and that path still buffers.
  *
  * REQUIRED DDL
@@ -183,7 +183,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *
  *      // export_write_fn over a server-layer connection: one Transfer-Encoding
  *      // chunk per batch. Non-zero once the peer is gone → export_run stops.
- *      static int export_mg_write(void *ctx, const char *buf, size_t len) {
+ *      static int export_hs_write(void *ctx, const char *buf, size_t len) {
  *        hs_conn *c = (hs_conn *) ctx;
  *        if (c->is_closing || c->is_draining) return 1;
  *        hs_write_chunk(c, buf, len);
@@ -237,7 +237,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *          plan.content_type, plan.filename);
  *        c->is_resp = 0;              // we own the framing (== the SSE path)
  *        long rows = 0;
- *        export_run(g_db, &tc, kind, fmt, qs, export_mg_write, c, &rows, &status);
+ *        export_run(g_db, &tc, kind, fmt, qs, export_hs_write, c, &rows, &status);
  *        hs_write_chunk(c, "", 0);   // terminating 0-length chunk
  *        return;
  *      }

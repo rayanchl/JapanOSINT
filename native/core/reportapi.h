@@ -8,7 +8,7 @@
  * different place. It is deliberately a separate module and it deliberately
  * reuses exportapi's streaming writer contract rather than inventing a second
  * one (`report_write_fn` is a typedef of `export_write_fn`, so httpd.c's
- * `export_mg_write` bridge serves both surfaces unchanged).
+ * `export_hs_write` bridge serves both surfaces unchanged).
  *
  * THE ONE RULE THAT MATTERS: FINDINGS COME FROM THE SNAPSHOT
  * Every finding is rendered from `case_items.snapshot_json` — the display copy
@@ -129,7 +129,7 @@
  * Payload: {format, sections, findings, entities, citations, audit_rows,
  *           bytes, evidence, truncated_audit, aborted}.
  *
- *   >>> MONGOOSE CONSTRAINT — same caveat exportapi.h documents <<<
+ *   >>> SEND-BUFFER CONSTRAINT — same caveat exportapi.h documents <<<
  *   hs_write_chunk() appends to c->send, which the event loop drains only
  *   after the synchronous HS_EV_HTTP_MSG dispatch returns. So this module's
  *   memory is bounded (one 64 KB batch), but the HTTP layer accumulates the
@@ -212,7 +212,7 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *    otherwise swallow this path and answer 404 for act="report". Ordering is
  *    the whole wiring risk here; there is nothing else subtle.
  *
- * 3. It reuses `export_mg_write` — the file-scope helper exportapi.h asks for.
+ * 3. It reuses `export_hs_write` — the file-scope helper exportapi.h asks for.
  *    If the item-7 wiring has not landed yet, add that identical helper now
  *    (it is not export-specific: it is the chunked-transfer bridge for the shared
  *    writer contract).
@@ -263,7 +263,7 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *        plan.content_type, plan.filename);
  *      c->is_resp = 0;              // we own the framing (== the export/SSE path)
  *      long bytes = 0;
- *      report_run(g_db, &tc, cid, bdy, export_mg_write, c, &bytes, &status);
+ *      report_run(g_db, &tc, cid, bdy, export_hs_write, c, &bytes, &status);
  *      free(bdy);
  *      hs_write_chunk(c, "", 0);   // terminating 0-length chunk
  *      return;
