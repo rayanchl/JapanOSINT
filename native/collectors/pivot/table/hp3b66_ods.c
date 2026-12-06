@@ -60,7 +60,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_14816B184E", .name = "opendata.cangt.fr - Autorisations d'urbanisme pour la création "
       "de locaux non résidentiels depuis 2013 - Territoire CANGT",
     .name_ja = "opendata.cangt.fr - Autorisations d'urbanisme pour la création de locaux non résidentiels depuis 2013 - Territoire CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -234,7 +234,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_CD723285EB", .name = "opendata.cangt.fr - Nombre de Bénéficiaires d'aides au logement "
       "- CANGT",
     .name_ja = "opendata.cangt.fr - Nombre de Bénéficiaires d'aides au logement - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -252,7 +252,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_7154A057AE", .name = "opendata.cangt.fr - Permis d'aménager depuis 2013 - Territoire "
       "CANGT",
     .name_ja = "opendata.cangt.fr - Permis d'aménager depuis 2013 - Territoire CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -323,7 +323,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_EF5388405E", .name = "opendata.cangt.fr - Autorisations d'urbanisme pour la création "
       "de logements depuis 2013 - Territoire CANGT",
     .name_ja = "opendata.cangt.fr - Autorisations d'urbanisme pour la création de logements depuis 2013 - Territoire CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
