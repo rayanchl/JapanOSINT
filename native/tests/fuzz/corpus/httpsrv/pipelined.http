@@ -1,0 +1,7 @@
+GET /a?a=1 HTTP/1.1
+Host: x
+
+GET /b?q=2 HTTP/1.1
+Host: x
+Connection: close
+

@@ -75,3 +75,12 @@ w("rss_atom", "rss1-rdf.xml", '<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://w
 w("rss_atom", "html-not-feed.html", "<html><head><title>Home</title></head><body>no feed here</body></html>")
 w("rss_atom", "empty-feed.xml", '<?xml version="1.0"?><rss version="2.0"><channel><title>none</title></channel></rss>')
 print("seeds written under", root)
+
+# httpsrv: real request shapes, so the fuzzer starts from valid framing
+w("httpsrv", "get-query.http", "GET /api/intel/items?q=%E6%9D%B1%E4%BA%AC&a=1&limit=50 HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer abc\r\nX-Tenant-Id: t1\r\n\r\n")
+w("httpsrv", "post-length.http", "POST /api/cases HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: 17\r\n\r\n{\"name\":\"case 1\"}")
+w("httpsrv", "post-chunked.http", "POST /api/uploads HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\n\r\n5;ext=1\r\nhello\r\n6\r\n world\r\n0\r\nX-T: 1\r\n\r\n")
+w("httpsrv", "pipelined.http", "GET /a?a=1 HTTP/1.1\r\nHost: x\r\n\r\nGET /b?q=2 HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n")
+w("httpsrv", "expect-continue.http", "POST /e HTTP/1.1\r\nHost: x\r\nContent-Length: 3\r\nExpect: 100-continue\r\n\r\nabc")
+w("httpsrv", "smuggle.http", "POST / HTTP/1.1\r\nHost: x\r\nContent-Length: 4\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n")
+w("httpsrv", "http10.http", "GET /x HTTP/1.0\r\nConnection: keep-alive\r\nX-Forwarded-For: 1.2.3.4, 5.6.7.8\r\n\r\n")
