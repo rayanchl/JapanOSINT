@@ -7004,6 +7004,111 @@ meaningfully here (no embedding server: 0 of 63 queries ranked, so the typed
 menu was not exercised). Bot walls (403/JS challenges) and rate limits were
 not bisected.
 
+## Four mechanics from OSINTsaas: outcome, prompt layout, provenance, sourced edges (2026-12-07)
+
+The sibling project measured four things about its own search that apply here
+word for word, and this tree had none of them. Ported as ideas, in this
+tree's idiom; each pinned by a test that fails on the old code.
+
+**1. A pivot's answer has three outcomes, not two** (`core/result_judge.{c,h}`,
+`test_result_judge`, `test_rejudge`). Success was `rc >= 0 && records > 0` at
+a flat confidence 70, so one record that echoed the entity, linked to a search
+page or said `{"found":false}` was a finding. Now every accepted record is
+judged and the run is **`data`** (some record says something the caller did
+not send), **`empty`** (the upstream answered nothing: no records, a declared
+`no_data`, records that only say "not found") or **`not_obtained`** (failed,
+refused, no key, or only links / the entity echoed / engine bookkeeping / an
+upstream error). `success` now means `outcome == data`; `outcome` and
+`outcome_why` sit beside it in every search result, in `--dispatch` and in
+`--rejudge`. **A collector declares rather than hopes**: the existing
+`collector-status-notice` statuses decide a record-less run (`no_data` →
+empty, `needs_credential` → not_obtained), and a record whose payload carries
+`"jo_outcome"` is taken at its word — `jo_`, because 215 recorded notices
+already carry a bare `outcome` key. The structural fallback is deliberately
+timid: `type`, `status`, `description`, `source` are upstream fields and are
+read as data; a value is "a link" only if it is a URL with no whitespace
+(CONSOB's titles are a printed link FOLLOWED BY the company name — read as a
+URL, the one real hit in that answer was demoted, and that is how the rule
+was found); a row it cannot see into (a recording's counted-only rows, JSON
+cut mid-value) counts as data. It cannot recognise a static template nobody
+has told it about.
+
+Measured by replaying the recorded sweeps (`pivot_sweep.py rejudge`, offline,
+the live rule): 12-04 first sweep, **4 of 706** DATA lines change — the three
+`BREACH_INDEX_*` `{"found":false}` answers become empty and callook's
+`{"status":"INVALID"}` not_obtained, the exact false successes that sweep's
+human reading found; the 12-04 rerun, 10 of 739 (the same two families, plus
+`BREACH_INDEX_PHONE` asked six shapes); the 12-06 sweep (after the repair
+fixed those collectors), **0 of 1,250**. Every changed line was read; no real
+answer flipped. That is a small number on purpose — it says this tree's
+records are mostly real, and that the judge now catches the next
+`{"found":false}` without a human reading the sweep. Clients read `success`
+and print `error` (`no_data` / `not_obtained`) when it is false; they were
+not changed.
+
+**2. The long prompts put their fixed part first and the query LAST**
+(`core/prompts.c`, `core/llm.c`, `launch.sh`, `test_prompt_prefix`). The
+analysis prompt's first line was the security rule carrying the per-call fence
+id, so two searches shared not one token and llama-server re-evaluated the
+whole prompt every time. The rule now describes the fence without its id
+(`sb_add_rule_deferred`); a `FENCE_ID` line states the id after every fixed
+part and immediately before the blocks, which come last. **No weaker**: the id
+is still random per call, still checked against every value, still stated by
+operator text before any untrusted byte — only operator text moved. Phase 2
+the same, both blocks last. Chat requests now send `cache_prompt`; the
+analysis is pinned with `id_slot` to slot 0 when `/props` reports two or more
+`total_slots` (`JO_LLM_ANALYSIS_SLOT`, `JO_LLM_CACHE_PROMPT=0` for a server
+that refuses unknown fields); `launch.sh` starts the main server with
+`--parallel $LLAMA_PARALLEL` (default 2) and `--ctx-size LLAMA_CTX x
+LLAMA_PARALLEL`, so per-slot context is unchanged and KV memory doubles.
+Measured in TOKENS on a real tokenizer (Qwen2.5 chat template, the real
+prompts built by the old and new `prompts.c` with the registry-order menu),
+tokens a second search must evaluate: analysis **13,524 → 130** when menu and
+examples are the same (no embedding server), **13,524 → 12,492** when the menu
+differs (the head before the menu is 1,107 tokens; the 27 KB example block
+follows the menu, so it is not reused); phase 2 **8,914 → 199** / **8,914 →
+5,220**. **Wall-clock is unmeasured**: a timing run on a 0.5B CPU model was
+started and abandoned for time; no llama-server or production model is on this
+machine, and whether the chat endpoint honours `cache_prompt`/`id_slot` on the
+deployed llama.cpp build was not checked against it.
+
+**3. Every finding says how it was obtained** (`osint_provenance_json`,
+`osint_obtained`). Each search result carries `provenance`: `obtained`
+(`live_query`, `model_inferred` when the collector made a generation call
+while it ran — `llm_generation_count()`, per thread — `link_only`, `refused`,
+`not_configured`, `unknown`), `host` (the first host that answered 2xx/3xx),
+`http_status` (that host's last status — the http client now keeps it),
+`observed_at`, and `is_evidence` (data obtained by a live query, nothing
+else). **`from_cache` is in the vocabulary and never emitted**: nothing caches
+between a pivot and its upstream here (`core/respcache.c` caches OUR
+responses). A data answer that made no request at all (a corpus read, a local
+computation) is `unknown`, not live. The pivots' own rows are stored as the
+upstream sent them; the search's run row (`osint_search_run`) now carries
+`findings` — every result's outcome and provenance — and is what the graph's
+edges name as evidence.
+
+**4. A graph edge must have a source** (`core/entitystore.c`,
+`record_findings_graph` in `core/pipeline.c`, `test_graph_edges`).
+`es_add_relationship()` refuses an edge with no `evidence_uid` (returns -1,
+counted by `es_edges_refused()`, logged); old rows with a NULL one stay
+readable. The search no longer links every query entity to every discovered
+entity as `pivot_discovered` at 1.0 — a person and a phone in one query, and a
+company found in the PHONE lookup's answer, used to make the company as
+related to the person as to the phone. Now: `asked-about --[reported_by]-->
+discovered`, only from the pivot the round named, only when that result is
+`data`, obtained (not link_only / refused / not_configured), and contains the
+value; weight live 0.75, model_inferred 0.5, unknown 0.4. A discovery nothing
+backs keeps its entity and mention and gets no edge. No schema change. iOS's
+graph filter, label and arrow know `reported_by`.
+
+NOT covered: the judge was replayed on recordings, not run live over the
+registry; nothing was run end to end through a search with a model; the
+analysis menu and few-shot block still vary per query when an embedding
+server is configured, which is where most of the analysis prompt is; the
+outcome is not yet read by the sweep's summary as its own class beyond
+`NOT_OBTAINED`; hpengine rows have no table field to declare `jo_outcome`
+(the notice statuses cover a record-less run).
+
 ## Embedding pipeline and tenancy (audit of 2026-10-02)
 
 `embedding-backfill` (core/embed_pod.c) embeds new and changed rows into
