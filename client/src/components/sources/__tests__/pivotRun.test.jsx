@@ -122,6 +122,24 @@ function listBody(url, n = 0) {
   return { data: Array.from({ length: n }, (_, i) => ({ id: `s${i}`, name: `Source ${i}`, kind: 'scheduled', category: 'x', item_count: 5 })), page: { limit: 50, offset: 0, count: n, total: n, has_more: false }, meta: { registry_total: n, facets: {} } };
 }
 
+describe('long runs', () => {
+  it('a dropped connection or gateway timeout is "outcome unknown", never "failed"', async () => {
+    for (const status of [504, 502]) {
+      mockFetch(() => ({ __status: status, error: 'gateway' }));
+      const r = await runSource('f1', { kind: 'scheduled' });
+      expect(r.ok).toBe(false);
+      expect(r.unknown).toBe(true);
+      expect(r.message).toMatch(/nothing says it failed/);
+    }
+    globalThis.fetch = vi.fn(async () => { throw new TypeError('network down'); });
+    expect((await runSource('f1', { kind: 'scheduled' })).unknown).toBe(true);
+    mockFetch(() => ({ __status: 403, error: 'forbidden' }));
+    const r403 = await runSource('f1', { kind: 'scheduled' });
+    expect(r403.unknown).toBeUndefined();
+    expect(r403.message).toMatch(/Not allowed/);
+  });
+});
+
 describe('cadence edit gate', () => {
   const routeAll = (url) => {
     const p = path(url);

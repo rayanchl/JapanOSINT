@@ -46,6 +46,14 @@ export async function runSource(id, { kind, entity, is_entity_pivot } = {}) {
       return { ok: false, needsEntity: true, tone: 'danger', message: 'The server says this source needs an entity (needs_entity). Enter one and run again; nothing was fetched.' };
     }
     if (e?.status === 409) return { ok: false, tone: 'danger', message: 'a run is already in flight' };
+    if (e?.status === 429) return { ok: false, tone: 'danger', message: `Run budget used up; try again in ${e?.body?.retry_after_sec ?? 'a few'} s.` };
+    /* The server holds the request open until the collector finishes (no job to
+     * poll: POST /run answers once, from a detached thread). A run that outlasts
+     * a proxy or the connection ends in a gateway timeout or dropped socket,
+     * which says nothing about whether the RUN failed: outcome unknown. */
+    if (e?.status === -1 || e?.status === 502 || e?.status === 503 || e?.status === 504 || e?.status === 524) {
+      return { ok: false, unknown: true, tone: 'accent', message: 'The connection ended before the server answered. A long run may still be going: nothing says it failed. Check the source\'s run history and notices in a minute.' };
+    }
     if (e?.status === 403) return { ok: false, tone: 'danger', message: 'Not allowed: running a source needs the platform-operator role or workspace owner/admin (a maintenance pod: platform operator).' };
     return { ok: false, tone: 'danger', message: errorMessage(e) };
   }
@@ -82,12 +90,19 @@ export default function RunControl({ source, onDone, compact = false, label }) {
     const r = await runSource(id, { kind: source.kind, is_entity_pivot: source.is_entity_pivot, entity });
     setBusy(false);
     if (r.needsEntity) setNote(r.message);
+    else if (r.unknown) { setNote(r.message); if (onDone) onDone(r); }
     else toast(`${compact ? `${id}: ` : ''}${r.message}`, { tone: r.tone, ttl: 5000 });
     if (r.ok && onDone) onDone(r);
   };
 
   if (!pivot) {
-    return <Button variant="primary" size={compact ? 'sm' : undefined} busy={busy} onClick={go} aria-label={`Run ${id} now`}><LuPlay size={13} /> {label || 'Run now'}</Button>;
+    return (
+      <span className="inline-flex flex-wrap items-center gap-2">
+        <Button variant="primary" size={compact ? 'sm' : undefined} busy={busy} onClick={go} aria-label={`Run ${id} now`}><LuPlay size={13} /> {label || 'Run now'}</Button>
+        {busy && <span className="text-[10px] text-osint-muted" role="status">running on the server; a long run keeps this open until it finishes</span>}
+        {note && <span role="status" className="text-[11px] text-accent basis-full">{note}</span>}
+      </span>
+    );
   }
   return (
     <form onSubmit={go} className="flex flex-wrap items-center gap-2" aria-label={`Run pivot ${id}`}>
