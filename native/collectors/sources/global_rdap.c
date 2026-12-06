@@ -181,9 +181,13 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   it.tags_json       = "[\"osint-search\",\"RDAP\",\"whois\"]";
   sink->emit(sink, &it);
 
+  /* The log line BEFORE the delete: `domain` is root's own ldhName string
+   * whenever the registry sent one, so printing it after cJSON_Delete(root)
+   * read freed memory on every successful lookup (pivot sweep, 2026-12-04:
+   * heap-use-after-free, RDAP_LOOKUP asked github.com). */
+  fprintf(stderr, "[rdap] emitted 1 (%s)\n", domain);
   free(bj); free(pj); free(registrar);
   cJSON_Delete(root);
-  fprintf(stderr, "[rdap] emitted 1 (%s)\n", domain);
   return 0;
 }
 

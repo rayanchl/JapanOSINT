@@ -13,6 +13,7 @@
 #define JO_OSINT_DISPATCH_H
 #include "db.h"
 #include "../source.h"
+#include "../third_party/cJSON.h"
 
 typedef struct {
   char  service[64];     /* canonical (upper-cased) id */
@@ -71,6 +72,14 @@ typedef struct {
    * resolved_from was matched by osint_resolve_near_db()'s embedding
    * fallback — a weaker kind of evidence, so it is said. Never freed. */
   const char *resolver;
+  /* WHAT THE VERDICT WAS DECIDED FROM (2026-12-04), so a recorded answer can
+   * be judged again later: the collector's return value, the records the sink
+   * accepted and refused, and the hosts the run contacted with how many of
+   * them answered 2xx/3xx. `success`, `error` and fetch_log.status are
+   * functions of exactly these plus the emitted rows' record types — see
+   * osint_rejudge(). Nothing decides on them here; `--dispatch` prints them.
+   * All 0 when the source never ran (not_implemented, quarantined). */
+  int   run_rc, emitted, refused, hosts, hosts_ok;
 } osint_result;
 
 void osint_result_free(osint_result *r);
@@ -208,5 +217,31 @@ int  osint_dispatch_tenant(db_handle *db, llm_client *llm, const char *service,
 int  osint_dispatch_operator(db_handle *db, llm_client *llm, const char *service,
                              const char *entity, const char *entity_type,
                              intel_sink *persist, osint_result *out);
+
+/* THE OFFLINE RE-JUDGE (2026-12-04): what the dispatcher would decide TODAY
+ * about an answer recorded earlier — no source is run, no request is made, no
+ * database is opened. `rec` is
+ *
+ *   {"entity":S, "rc":N, "hosts":N, "hosts_ok":N,
+ *    "items":[{"record_type":S, "title":S, "summary":S, "body":S,
+ *              "properties":S, "sub_source_id":S, "n":N}, …]}
+ *
+ * each item one emitted row as it was stored (`n`, default 1, repeats it: a
+ * recording keeps the first rows whole and the rest as a count per record
+ * type, which is all the verdict reads past the relevance sample). The rows
+ * go through dual_emit() — the function that decides what is a record, a
+ * notice or a fetch-failure disclosure on a live dispatch — and the result
+ * through dispatch_verdict() and sched_run_status(), the same three the live
+ * path calls. Returns a new object the caller owns:
+ *
+ *   {"success":B, "error":S|null, "records":N, "notices":N,
+ *    "status":"ok"|"error", "why":S|null,
+ *    "lexical":{"sampled":N,"carrying":N}|null}
+ *
+ * `lexical` is relevance.h's DETERMINISTIC step only — the embedding half
+ * needs a server, so this never says relevance-suspect; null when the step
+ * cannot judge. NULL on a malformed `rec`. Pinned by tests/unit/
+ * test_rejudge.c, which also proves a live dispatch and its own replay agree. */
+cJSON *osint_rejudge(const cJSON *rec);
 
 #endif
