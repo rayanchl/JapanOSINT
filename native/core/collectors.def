@@ -368,9 +368,10 @@ COLLECTOR("pa_public-finance", "Panama — public finance", NULL, NULL, "grp_pro
 COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp_procurement")  /* 1 src; anti-corruption 1 */
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
-/* Open data portals & statistics: 87 collector(s), 25764 sources */
+/* Open data portals & statistics: 88 collector(s), 28509 sources */
 COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /* 4856 src; open-data 4856 */
 COLLECTOR("hp3b66_socrata", "socrata (batch 66)", NULL, NULL, "grp_opendata")  /* 3627 src; open-data 3627 */
+COLLECTOR("hp3b71_socrata", "socrata (batch 71)", NULL, NULL, "grp_opendata")  /* 2745 src; open-data 2745 */
 COLLECTOR("hp3b65_ods", "ods (batch 65)", NULL, NULL, "grp_opendata")  /* 2580 src; open-data 2580 */
 COLLECTOR("hp3b64_ods", "ods (batch 64)", NULL, NULL, "grp_opendata")  /* 2574 src; open-data 2574 */
 COLLECTOR("hp3b64_ckands", "ckands (batch 64)", NULL, NULL, "grp_opendata")  /* 2168 src; open-data 2168 */
@@ -488,7 +489,7 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 33 collector(s), 4366 sources */
+/* Health, food & agriculture: 34 collector(s), 4435 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
@@ -498,6 +499,7 @@ COLLECTOR("health", "Health", "保健・医療", NULL, "grp_health")  /* 192 src
 COLLECTOR("hp3b49_jpwpwelfare", "Japan — social welfare councils (batch 49)", "日本 社会福祉協議会", NULL, "grp_health")  /* 181 src; health 181 */
 COLLECTOR("frgov_sante", "France — health & occupational-health services", "フランス — 保健・産業保健", "Hospitals, SAMU, occupational-health services, cancer networks, health-insurance funds.", "grp_health")  /* 159 src; health 159 */
 COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NULL, NULL, "grp_health")  /* 119 src; health 119 */
+COLLECTOR("hp3b71_nhsbsa", "nhsbsa (batch 71)", NULL, NULL, "grp_health")  /* 69 src; health 69 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
 COLLECTOR("us_health", "United States — health", NULL, NULL, "grp_health")  /* 24 src; health 24 */
 COLLECTOR("int_health", "International — health", NULL, NULL, "grp_health")  /* 19 src; health 19 */
