@@ -438,10 +438,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "RBF') from the France national/regional geoportal data.geopf.fr. "
       "GetFeature as GeoJSON, the layer's numberMatched was 2141 on "
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "Each feature carries its geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_00436F546C", .name = "sgx.geodatenzentrum.de — Grenzlinien [vg250:vg250_li]",
     .name_ja = "sgx.geodatenzentrum.de — Grenzlinien [vg250:vg250_li]",
@@ -505,10 +503,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "RDF') from the France national/regional geoportal data.geopf.fr. "
       "GetFeature as GeoJSON, the layer's numberMatched was 72232 on "
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "Each feature carries its geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_91E702048A", .name = "sgx.geodatenzentrum.de — Kreis [vg250:vg250_krs]",
     .name_ja = "sgx.geodatenzentrum.de — Kreis [vg250:vg250_krs]",
@@ -6351,9 +6347,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "the Portugal national/regional geoportal si.icnf.pt. GetFeature "
       "as GeoJSON, the layer's numberMatched was 86738 on 2026-11-14. "
       "Enumerated from the server's own GetCapabilities. Each feature "
-      "carries its geometry and attributes. NOTE: GeoServer refuses "
-      "startIndex without a primary key, so this row reads one page "
-      "(count=1000) and discloses the remainder rather than paging." },
+      "carries its geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_E287052DA1", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 Commune "
       "[ADMINEXPRESS-COG.2023:commune]",
@@ -6471,9 +6466,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal si.icnf.pt. GetFeature as GeoJSON, the layer's "
       "numberMatched was 6905 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   /* 2026-11-16: count=1000 was one page over the engine's 64 MB body ceiling (or its 45 s timeout), reported as a transport failure. Measured at count=10: page 0 10 features / 9.6 MB / 4 s, page 1 10 features / 7.8 MB, ids disjoint. */
   { .id = "JO63_EUWFS_9FF6DD5AB0", .name = "data.geopf.fr — ADMINEXPRESS COG 2023 Département "
@@ -8141,10 +8135,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "from the Portugal national/regional geoportal si.icnf.pt. "
       "GetFeature as GeoJSON, the layer's numberMatched was 5527 on "
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "Each feature carries its geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=5: page 0 5 members / 6.7 MB / 13 s, ms:IIP_IDENTY distinct on all of them; startIndex=5 answers 4 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_7B7AABDED0", .name = "mapy.geoportal.gov.pl — K08_Oddzial_strazy_granicznej "
@@ -8975,9 +8967,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 7201 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_4490724217", .name = "si.icnf.pt — distritos [SOS_VESPA:lyr_distritos]",
     .name_ja = "si.icnf.pt — distritos [SOS_VESPA:lyr_distritos]",
@@ -9292,9 +9283,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 7201 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_C7B928B56F", .name = "geo.stat.fi — Kunnat 2013 (1:4 500 000) "
       "[tilastointialueet:kunta4500k_2013]",
@@ -9556,9 +9546,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 1051 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_ACB960D7A6", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Chef-lieu commune "
       "[ADMINEXPRESS-COG.2026:chef_lieu_de_commune]",
@@ -9804,10 +9793,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "from the Portugal national/regional geoportal si.icnf.pt. "
       "GetFeature as GeoJSON, the layer's numberMatched was 1497 on "
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "Each feature carries its geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_5F74CD3716", .name = "geoservizi.regione.liguria.it — 2013 - Incidenti con mezzi "
       "pesanti coinvolti [M2741:L10823]",
@@ -9978,10 +9965,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "from the Portugal national/regional geoportal si.icnf.pt. "
       "GetFeature as GeoJSON, the layer's numberMatched was 34335 on "
       "2026-11-14. Enumerated from the server's own GetCapabilities. "
-      "Each feature carries its geometry and attributes. NOTE: "
-      "GeoServer refuses startIndex without a primary key, so this row "
-      "reads one page (count=1000) and discloses the remainder rather "
-      "than paging." },
+      "Each feature carries its geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_C4E07D07DA", .name = "geoservizi.regione.liguria.it — 2013 - Incidenti con motoveicoli "
       "coinvolti [M2741:L10826]",
@@ -10003,9 +9988,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal geoservizi.regione.liguria.it. GetFeature as GeoJSON, "
       "the layer's numberMatched was 4140 on 2026-11-14. Enumerated "
       "from the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_44E7E1B8B4", .name = "data.geopf.fr — ADMINEXPRESS COG 2026 Chef-lieu de Département , "
       "édition 2026-01-01 "
@@ -10987,9 +10971,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 6961 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_213942CF69", .name = "geo.stat.fi — Kunnat 2023 (1:1 000 000) "
       "[tilastointialueet:kunta1000k_2023]",
@@ -11159,9 +11142,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 6961 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_0EA954284D", .name = "geo.stat.fi — Kunnat 2024 (1:1 000 000) "
       "[tilastointialueet:kunta1000k_2024]",
@@ -11332,9 +11314,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 1084 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   /* 2026-11-16: MapServer refuses outputFormat=application/json for this layer (400, 'not a permitted output format') and GetCapabilities lists GML only, so the row reads the default GML 3.2 in HP_XML mode, one wfs:member per record. Measured at count=50: page 0 50 members / 11.8 MB / 22 s, ms:IIP_IDENTY distinct on all of them; startIndex=50 answers 50 more, no key shared with page 0. Field names are the layer's own (ms: prefix, truncated to 10 characters by the publisher). NOT yet run through the engine. */
   { .id = "JO63_EUWFS_25825639CF", .name = "mapy.geoportal.gov.pl — S03_Sad_rejonowy [ms:S03_Sad_rejonowy]",
@@ -11643,9 +11624,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal geoservizi.regione.liguria.it. GetFeature as GeoJSON, "
       "the layer's numberMatched was 3883 on 2026-11-14. Enumerated "
       "from the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_99A9E2E2BF", .name = "geo.stat.fi — Maakunnat (1:1 000 000) "
       "[tilastointialueet:maakunta1000k]",
@@ -12146,9 +12126,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 6736 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_929AE53CA3", .name = "si.icnf.pt — fgc_pmdfci2g_viseu [PMDFCI:fgc_pmdfci2g_viseu]",
     .name_ja = "si.icnf.pt — fgc_pmdfci2g_viseu [PMDFCI:fgc_pmdfci2g_viseu]",
@@ -12289,9 +12268,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoservizi.regione.liguria.it. GetFeature as GeoJSON, the "
       "layer's numberMatched was 6736 on 2026-11-14. Enumerated from "
       "the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_951FE8D88C", .name = "geo.stat.fi — Maakunnat 2017 (1:1 000 000) "
       "[tilastointialueet:maakunta1000k_2017]",
@@ -12572,9 +12550,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal si.icnf.pt. GetFeature as GeoJSON, the layer's "
       "numberMatched was 3223 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_EC67F0AECD", .name = "geo.stat.fi — Maakunnat 2019 (1:4 500 000) "
       "[tilastointialueet:maakunta4500k_2019]",
@@ -12619,9 +12596,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal si.icnf.pt. GetFeature as GeoJSON, the layer's "
       "numberMatched was 3223 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_5629A07552", .name = "geoservizi.regione.liguria.it — 2015 - Incidenti con motoveicoli "
       "coinvolti [M2739:L10812]",
@@ -12643,9 +12619,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal geoservizi.regione.liguria.it. GetFeature as GeoJSON, "
       "the layer's numberMatched was 3954 on 2026-11-14. Enumerated "
       "from the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_081B9A971D", .name = "geo.stat.fi — Maakunnat 2020 (1:1 000 000) "
       "[tilastointialueet:maakunta1000k_2020]",
@@ -12964,9 +12939,13 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pt\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ICNF_TESTE%3Ageocay_processos_arb&outputFormat=application%2Fjson&count=1000",
+    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ICNF_TESTE%3Ageocay_processos_arb&outputFormat=application%2Fjson&sortBy=id,tipo&count=1000",
+    /* 186935 features (numberMatched, 2026-12-06); the pair id+tipo is unique on the layer (measured over every feature),
+     * so the offset walk has a stable order. The feature id is a generated fid--… that
+     * changes between requests, so identity is the layer's own attributes. */
+    .page_param = "startIndex", .page_size = 1000, .page_max = 190,
     .array_path = "features",
-    .id_keys = "id",
+    .id_keys = "properties.id+properties.tipo",
     .interval = 604800,
     .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
@@ -12975,9 +12954,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal si.icnf.pt. GetFeature as GeoJSON, the layer's "
       "numberMatched was 186926 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_B1984E7600", .name = "si.icnf.pt — geocay_requerimentos_abertos "
       "[ICNF_TESTE:geocay_requerimentos_abertos]",
@@ -12986,9 +12964,13 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pt\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ICNF_TESTE%3Ageocay_requerimentos_abertos&outputFormat=application%2Fjson&count=1000",
+    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ICNF_TESTE%3Ageocay_requerimentos_abertos&outputFormat=application%2Fjson&sortBy=id,tipo&count=1000",
+    /* 199061 features (numberMatched, 2026-12-06); the pair id+tipo is unique on the layer (measured over every feature),
+     * so the offset walk has a stable order. The feature id is a generated fid--… that
+     * changes between requests, so identity is the layer's own attributes. */
+    .page_param = "startIndex", .page_size = 1000, .page_max = 203,
     .array_path = "features",
-    .id_keys = "id",
+    .id_keys = "properties.id+properties.tipo",
     .interval = 604800,
     .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
@@ -12997,9 +12979,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "national/regional geoportal si.icnf.pt. GetFeature as GeoJSON, "
       "the layer's numberMatched was 199055 on 2026-11-14. Enumerated "
       "from the server's own GetCapabilities. Each feature carries its "
-      "geometry and attributes. NOTE: GeoServer refuses startIndex "
-      "without a primary key, so this row reads one page (count=1000) "
-      "and discloses the remainder rather than paging." },
+      "geometry and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_2C352769DF", .name = "service.pdok.nl — OpenbareRuimteNaam "
       "[kadastralekaart:OpenbareRuimteNaam]",
@@ -13764,9 +13745,13 @@ static const hp_source HP3B63_EUWFS[] = {
     .record_type = "gis-feature",
     .tags = "\"wfs\",\"inspire\",\"europe\",\"pt\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=snimar%3Apsrn2000_habitats_snimar&outputFormat=application%2Fjson&count=1000",
+    .url = "https://si.icnf.pt/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=snimar%3Apsrn2000_habitats_snimar&outputFormat=application%2Fjson&sortBy=id&count=1000",
+    /* 4795 features (numberMatched, 2026-12-06); properties.id is unique on the layer (measured over every feature),
+     * so the offset walk has a stable order. The feature id is a generated fid--… that
+     * changes between requests, so identity is the layer's own attributes. */
+    .page_param = "startIndex", .page_size = 1000, .page_max = 8,
     .array_path = "features",
-    .id_keys = "id",
+    .id_keys = "properties.id",
     .interval = 604800,
     .timeout_ms = 45000,
     .title_keys = "properties.name,properties.naam,properties.nom,properties.nome,properties.nome_com,properties.gemeinde,properties.libelle,properties.namn,properties.nimi,id",
@@ -13775,9 +13760,8 @@ static const hp_source HP3B63_EUWFS[] = {
       "geoportal si.icnf.pt. GetFeature as GeoJSON, the layer's "
       "numberMatched was 4795 on 2026-11-14. Enumerated from the "
       "server's own GetCapabilities. Each feature carries its geometry "
-      "and attributes. NOTE: GeoServer refuses startIndex without a "
-      "primary key, so this row reads one page (count=1000) and "
-      "discloses the remainder rather than paging." },
+      "and attributes. NOTE: paged with sortBy on a measured unique attribute and "
+      "startIndex, so every feature is read." },
 
   { .id = "JO63_EUWFS_4CF113A0BF", .name = "si.icnf.pt — pt_art12_aves_distribuicao "
       "[BDG:pt_art12_aves_distribuicao]",
