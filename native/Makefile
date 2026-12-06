@@ -209,7 +209,7 @@ hptest:
 	$(CC) $(CFLAGS) -o bin/hpengine_test tests/hpengine_test.c lib/hpengine.c lib/datetok.c \
 	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
 	  collectors/pivot/table/hp_uk_deep.c collectors/pivot/table/hp3_netintel2.c \
-	  collectors/pivot/table/hp3_sigint.c \
+	  collectors/pivot/table/hp3_sigint.c collectors/pivot/table/hp2_eu_central.c \
 	  third_party/cJSON.c $(ICONV_LIB) -lz
 	./bin/hpengine_test
 

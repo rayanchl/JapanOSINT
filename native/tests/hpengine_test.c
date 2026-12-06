@@ -2133,6 +2133,26 @@ int main(void) {
       if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
     ok(rc == 0 && recs == 1, "10d: …and a VALID licence still is one"); }
 
+  /* 10e. ORSR serves windows-1250 (its own meta tag says so; no charset in
+   *      the Content-Type header) and the row declared none, so a title like
+   *      "SLOVENSKÁ" was stored as raw cp1250 bytes — invalid UTF-8 a strict
+   *      reader of the column fails on (pivot sweep 2026-12-04, finding E).
+   *      The shipped row from hp2_eu_central.c; 0xC1 is cp1250 'Á'. */
+  fx_reset();
+  fx_add("orsr.sk/hladaj_subjekt.asp", 200,
+    "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; "
+    "charset=windows-1250\"></head><body><a href=\"vypis.asp?ID=1&SID=2&P=0\">"
+    "SLOVENSK\xC1 SPORITE\xA4\xD2A, a.s.</a></body></html>");
+  rc = run_source("SK_ORSR_EXTRACT", "SLOVENSK");
+  { int found = 0, valid = 1;
+    for (int i = 0; i < g_ncap; i++) {
+      if (!strncmp(g_cap[i].rtype, "collector-", 10)) continue;
+      if (strstr(g_cap[i].title, "SLOVENSK\xC3\x81")) found = 1;   /* Á in UTF-8 */
+      if (!csv_is_utf8(g_cap[i].title, strlen(g_cap[i].title))) valid = 0;
+    }
+    ok(rc == 0 && found && valid,
+       "10e: SK_ORSR_EXTRACT transcodes windows-1250 before storing a title"); }
+
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
    *      notice — 3 records plus the notice, and no shape notice, because the
