@@ -5,7 +5,8 @@ classification (RA-14 remainder, 2026-12-06).
     python3 tools/od_publisher_categories.py plan                 # per table/platform counts
     python3 tools/od_publisher_categories.py fetch [--table T]    # fetch + cache metadata (polite, one host at a time)
     python3 tools/od_publisher_categories.py map [--table T]      # categories -> subjects, updates the evidence TSV
-    python3 tools/od_publisher_categories.py apply                # write per-row .collector for the mapped rows
+    python3 tools/od_publisher_categories.py plan-file P.tsv      # plan (id, table, collector|-, category) for
+                                                                  # `split_beats_by_theme.py apply|manifest P.tsv ...`
 
 Unplaced rows are read through split_beats_by_theme.od_rows() (the first pass's code path):
 rows with no explicit `.collector`. Platform and metadata key per row:
@@ -440,8 +441,8 @@ PUB_NEVER = re.compile(r'^(other|others|uncategori[sz]ed|miscellaneous|general|g
                        r'government & finance|government and finance|health and safety|healthy and safe community|'
                        r'built environment|population and housing|environmental utilities|city infrastructure & service requests|'
                        r'state|federal|city|town|region|regional|sample \d+|test|see category tile)$|^territoire|^territory|curtin cultural makathon|administra.*financ|financ.*administra|gouvernement et finances|ekonomija i financije|banca y finanzas', re.I)
-# the vocabulary beyond the first pass's: new subject -> group; each ships only with >= NEW_MIN rows
-NEW_SUBJECTS = {'telecom': 'grp_telecom', 'population': 'grp_opendata', 'housing_planning': 'grp_infrastructure'}
+# Subjects beyond the first pass's (telecom, population, housing_planning) live in split_beats_by_theme.OD_SUBJECTS;
+# each shipped only because >= NEW_MIN rows needed it.
 NEW_MIN = 50
 
 
@@ -486,9 +487,29 @@ def cmd_map(tables):
         print(f'{t:18s} {s:20s} {n:6d}')
 
 
+def cmd_plan(out):
+    """Every row of the 12 tables (apply/manifest need all of them): the mapped ones get <table>_<subject>."""
+    ev = read_evidence()
+    ok = set(sb.OD_SUBJECTS)
+    n = collections.Counter()
+    with open(out, 'w') as f:
+        for r in sb.od_rows():
+            e = ev.get(r['id'])
+            key = '-'
+            if not r['collector'] and e and e[6] in ok:
+                key = f"{r['table']}_{e[6]}"
+                n[(r['table'], e[6])] += 1
+            f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
+    for (t, s_), c in sorted(n.items()):
+        print(f'{t:18s} {s_:18s} {c:6d}')
+    print('rows to place:', sum(n.values()))
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['plan']:
         cmd_plan()
+    elif sys.argv[1:2] == ['plan-file']:
+        cmd_plan(sys.argv[2])
     elif sys.argv[1:2] == ['map']:
         a = sys.argv[2:]
         cmd_map(a[a.index('--table') + 1:a.index('--table') + 2] if '--table' in a else [])

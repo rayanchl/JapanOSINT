@@ -96,7 +96,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_B4FA278A5A", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Famille de métiers et par Commune",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Famille de métiers et par Commune",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -151,7 +151,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_984A2AAF11", .name = "opendata.cangt.fr - Locaux Commerciaux Vacants - CANGT",
     .name_ja = "opendata.cangt.fr - Locaux Commerciaux Vacants - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -165,7 +165,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_D30577B7E6", .name = "opendata.cangt.fr - Populations légales communes CANGT 2015 2023",
     .name_ja = "opendata.cangt.fr - Populations légales communes CANGT 2015 2023",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_government", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -201,7 +201,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_F4A5BA9FC5", .name = "opendata.cangt.fr - Logements Sociaux - CANGT",
     .name_ja = "opendata.cangt.fr - Logements Sociaux - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -269,7 +269,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_DC41BBA432", .name = "opendata.cangt.fr - Foyers fiscaux - Guadeloupe",
     .name_ja = "opendata.cangt.fr - Foyers fiscaux - Guadeloupe",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -287,7 +287,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_F30D107CE0", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Commune et par Niveau",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Commune et par Niveau",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -375,7 +375,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_4F37D6C4BF", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Sexe_Âge et par Commune de la CANGT",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Sexe_Âge et par Commune de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -394,7 +394,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_1DA8ECF61D", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Commune et RSA et prime d'activité",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Commune et RSA et prime d'activité",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -488,7 +488,7 @@ static const hp_source HP3B66_ODS[] = {
       "à France Travail par Commune de la CANGT - Période Depuis 2016 - "
       "Données brutes",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Commune de la CANGT - Période Depuis 2016 - Données brutes",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

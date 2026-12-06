@@ -919,6 +919,9 @@ OD_SUBJECT_LABELS = {
     "budget": ("budgets, spending & contracts", "予算・支出・契約"),
     "government": ("government, elections & councils", "行政・選挙・議会"),
     "geo": ("geography & boundaries", "地理・境界"),
+    "telecom": ("telecom & connectivity", "通信"),
+    "population": ("population & demographics", "人口・統計"),
+    "housing_planning": ("housing, planning & property", "住宅・都市計画・不動産"),
 }
 OD_PORTAL_LABELS = {
     "euods": "OpenDataSoft (Europe, b63)", "ods": "OpenDataSoft", "ckands": "CKAN datastore",
@@ -933,7 +936,8 @@ for _t in _OD_TABLES:
         OVERRIDES[_k] = _g
         LABELS[_k] = (f"{_pl}: {OD_SUBJECT_LABELS[_s][0]} datasets", f"{_pl}: {OD_SUBJECT_LABELS[_s][1]}データセット",
                       "Datasets of an open-data portal typed by title keywords "
-                      "(tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample).")
+                      "(tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) "
+                      "or by the publisher's own category (tools/od_publisher_categories.py).")
 
 COUNTRY = {
     "ae": "UAE", "ar": "Argentina", "au": "Australia", "be": "Belgium", "bf": "Burkina Faso", "bh": "Bahrain",
