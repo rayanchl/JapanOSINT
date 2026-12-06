@@ -753,10 +753,6 @@ static void sched_disclose_fetch_failure(intel_sink *sink, const source_def *d,
       cJSON_AddStringToObject(p, "tls_detail", http_tls_cause_label(tls));
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(tls));
     }
-    if (http_last_body_over()) {
-      cJSON_AddBoolToObject(p, "body_ceiling_hit", 1);
-      cJSON_AddStringToObject(p, "body_ceiling_remedy", "the response was larger than the body ceiling in force ($JO_HTTP_MAX_BODY, this source's own response size limit, or a ceiling its collector passes) and the transfer was aborted by this client, not by the network: raise or clear that limit");
-    }
   }
   /* The text and JSON fetch helpers record what they met (lib/feedlib.h), so
    * for a collector that fetches through them the status IS measured, and a
@@ -895,10 +891,6 @@ void sched_disclose_if_silent(intel_sink *sink, const source_def *d,
                                  http ? http_client_request_count(http) : 0, why);
 }
 
-size_t sched_body_ceiling_for(db_handle *db, const char *source_id) {
-  if (!db || !source_id) return 0;
-  return (size_t)source_settings_int(db, source_id, SRCSET_BODY_CEILING, 0);
-}
 
 int scheduler_run_source(db_handle *db, const source_def *d,
                          const char *entity) {
@@ -938,14 +930,6 @@ int scheduler_run_source(db_handle *db, const source_def *d,
   if (!entity && sched_resume_load(db, d->id, resume_tok, sizeof resume_tok))
     ctx.resume_in = resume_tok;
   if (!entity) ctx.resume_out = sched_resume_out;
-  /* The operator's per-source body ceiling, resolved once per run. 0 when the
-   * setting is absent or switched off, which every caller reads as "use the
-   * process default" — so a deployment that sets nothing is byte-identical to
-   * before this field existed. Resolved HERE rather than inside the collector
-   * because lib/ and the collectors hold no database code (source.h). */
-  ctx.body_ceiling = (size_t)source_settings_int(db, d->id,
-                                                 SRCSET_BODY_CEILING, 0);
-
   struct timespec t0, t1;
   clock_gettime(CLOCK_MONOTONIC, &t0);
   /* Bind the evidence scope (roadmap 17) around the collector run. httpclient.c
@@ -956,12 +940,6 @@ int scheduler_run_source(db_handle *db, const source_def *d,
    * httpclient hook needs a db_handle and source_id it cannot otherwise see. */
   content_change_scope_begin(db, d->id);
   hostgate_set_cancel(cancel);
-  /* The operator's per-source ceiling applies to EVERY engine's requests, not
-   * only to the collectors that read ctx.body_ceiling: hpengine and VJSON rows
-   * never do, so the setting was a no-op for them. Restored on return — a
-   * worker thread outlives the run, and a leaked ceiling would widen the next
-   * source's fetch. An explicit $JO_HTTP_MAX_BODY still clamps it. */
-  size_t prev_ceiling = http_run_body_ceiling_set(ctx.body_ceiling);
   /* What the collector's last feedlib fetch met is read back by
    * sched_disclose_fetch_failure; clear it so a status from the PREVIOUS run
    * on this worker thread cannot be attributed to this one. */
@@ -976,7 +954,6 @@ int scheduler_run_source(db_handle *db, const source_def *d,
     long bf = intel_sink_failed(&inner);
     if (bf > 0) { cs.failed += bf; cs.n = cs.n > bf ? cs.n - bf : 0; }
   }
-  http_run_body_ceiling_set(prev_ceiling);
   hostgate_set_cancel(NULL);
   content_change_scope_end();
   evidence_scope_end();

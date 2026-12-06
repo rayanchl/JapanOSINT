@@ -170,7 +170,6 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
  * not what a sentence in another file says. test_http_tls_cause.c owns the
  * classifier and the wording. */
 int http_last_tls_cause(void) { return g_fx_tls; }
-int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }
@@ -362,6 +361,20 @@ static const hp_source T[] = {
   { .id = "T_POST", .name = "post body", .url = "https://x.test/p",
     .post_body = "{\"q\":\"{Q}\"}", .array_path = "hits",
     .record_type = "t-post", .free_tier = 1, .description = "d" },
+
+  /* 64. A coordinate entity split into two parameters. */
+  { .id = "T_LATLON", .name = "coordinate pair", .url = "https://x.test/near?lat={qlat}&lon={qlon}&r=5",
+    .array_path = "hits", .record_type = "t-latlon", .free_tier = 1, .description = "d" },
+  /* 65. A cursor spent in the BODY of the next POST (OSV's page_token). */
+  { .id = "T_BODY_CURSOR", .name = "body cursor", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .next_path = "next_page_token",
+    .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+  /* 65c. The control: the same row without next_body. */
+  { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
 
   { .id = "T_ICAO", .name = "icao24 gated", .url = "https://x.test/i?h={ql}",
     .want = HP_ICAO24, .array_path = "ac", .title_keys = "r", .id_keys = "hex",
@@ -6066,6 +6079,44 @@ int main(void) {
     ok(*c1 && *c2 && strcmp(c1, c2) != 0,
        "63d: keyed on :id the unchanged record is re-keyed (the control)");
   }
+
+  /* 64. {qlat}/{qlon}: a reverse geocoder takes two parameters and an entity
+   *     is one string. Before these tokens such a row could not be written. */
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "35.6812, 139.7671");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "lat=35.6812&lon=139.7671&r=5") != NULL,
+     "64: a \"lat, lon\" entity fills {qlat} and {qlon}");
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "-33.86 151.21");
+  ok(g_ncalls == 1 && strstr(g_last_url, "lat=-33.86&lon=151.21") != NULL,
+     "64b: a space separates as well as a comma, and a sign survives");
+  /* 64c-e. NOT a pair: a name, one number, a latitude out of range. The row
+   *        must not fire a half-built URL — {qd}'s contract. */
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "Tokyo Station");
+  ok(g_ncalls == 0, "64c: a place name does not fire a {qlat} row");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "35.6812");
+  ok(g_ncalls == 0, "64d: one number is not a coordinate pair");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "135.0,35.0");
+  ok(g_ncalls == 0, "64e: a latitude beyond 90 is refused rather than sent");
+
+  /* 65. next_body: page 1 carries a token, page 2 is asked for with the token
+   *     in the POST body at the SAME url, page 2 carries none and ends it. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR", "pkg:npm/x");
+  ok(rc == 0 && g_ncap == 3 && g_ncalls == 2,
+     "65: a body cursor is followed — 3 records over 2 requests");
+  ok(!strcmp(g_last_body, "{\"pkg\":\"pkg:npm/x\",\"page_token\":\"tok+A/b==\"}"),
+     "65b: the token goes into the body as sent, not URL-encoded, and the entity stays");
+  /* 65c. THE CONTROL: without next_body the same upstream is read to page 1. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR_OFF", "pkg:npm/x");
+  ok(g_ncap == 2 && g_ncalls == 1, "65c: without next_body the walk stops at page 1 (the control)");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

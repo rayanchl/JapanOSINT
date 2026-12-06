@@ -84,7 +84,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from manifest import COLS, iter_lines                       # noqa: E402
+from manifest import COLS, iter_lines, parse_opts                       # noqa: E402
 import jo_ulimit                                            # noqa: E402
 
 # Every entity token hp_uses_entity() recognises starts "{q" EXCEPT the raw
@@ -161,8 +161,20 @@ def entity_of(r):
     the common prefix and suffix bracket the entity exactly.
     """
     url, probe = r["url"], r["probe"]
+    # A row that states its entity is believed: a two-token URL ({qlat} and
+    # {qlon}) cannot be recovered by diffing, which finds the first token only.
+    o0, _d0, _j0 = parse_opts(r.get("opts") or "")
+    if o0.get("probe_entity"):
+        return o0["probe_entity"]
     m = TOKEN.search(url)
     if not m:
+        # A POST pivot carries its token in the BODY and its probe URL is the
+        # bare endpoint, so there is nothing to diff. The row states the
+        # entity itself (`probe_entity`, gen_hp_batch.py DOC_OPTS); without
+        # one the row stays NO_ENTITY_RECOVERED, as before.
+        o, _dups, _junk = parse_opts(r.get("opts") or "")
+        if TOKEN.search(o.get("post_body") or ""):
+            return o.get("probe_entity") or None
         return None
     pre, suf = url[:m.start()], url[m.end():]
     # the suffix may itself contain further tokens; cut at the next one
