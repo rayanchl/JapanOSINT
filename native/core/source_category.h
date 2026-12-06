@@ -14,6 +14,8 @@
  * Beside it, three DERIVED columns:
  *   category_canonical   one of the 31
  *   category_provenance  'declared' — the source declared one of the 31
+ *                        'synonym'  — it declared a plain synonym of one
+ *                                     (source_category_synonym)
  *                        'derived'  — proposed by a vote of the k nearest
  *                                     DECLARED sources in the service index
  *   category_confidence  1.0 when declared; for a derived label, the
@@ -41,6 +43,14 @@ extern const char *const SOURCE_CATEGORIES[SOURCE_CATEGORY_COUNT];
 
 /* 1 when `c` is one of the 31. */
 int source_category_is_canonical(const char *c);
+
+/* The one of the 31 that declared word `c` is a plain synonym of
+ * ("open-data" → "government"), or NULL. Never answers for a canonical word.
+ * Labels a source category_provenance='synonym', confidence 1.0 — see the
+ * table's comment in source_category.c for what is deliberately left out. */
+const char *source_category_synonym(const char *c);
+int         source_category_synonym_count(void);
+const char *source_category_synonym_at(int i, const char **canon);
 
 /* Write the declared labels (and clear a label whose source no longer
  * declares a canonical category). Returns rows changed, -1 on SQL failure. */

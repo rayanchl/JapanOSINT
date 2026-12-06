@@ -1,5 +1,6 @@
 /* core/service_vec.c — see service_vec.h for why this exists. */
 #include "service_vec.h"
+#include "source_family.h"
 #include "../lib/jocore.h"
 #include "embed_pod.h"
 #include "llm.h"
@@ -704,6 +705,17 @@ static int svec_fts_arm(db_handle *db, const char *expr, unsigned mask, int k,
   return rank;
 }
 
+/* May a pivot be OFFERED for an entity of these types? Yes unless it is
+ * LABELLED, takes no free text, and accepts none of them: an unlabelled pivot
+ * is never excluded (unknown is not "no"), and a free-text search takes any
+ * term. So a person's name is kept away from IP-only, vessel-only and
+ * aircraft-only lookups, and from nothing it might answer. */
+static int svec_compatible(const source_card *sc, unsigned want) {
+  if (!want || !sc->entity_types) return 1;
+  if (sc->entity_types & SC_ET_TEXT) return 1;
+  return (sc->entity_types & want) != 0;
+}
+
 static void info_reason(service_vec_info *info, const char *why) {
   if (info) snprintf(info->reason, sizeof info->reason, "%s", why);
 }
@@ -742,7 +754,9 @@ int service_vec_search(db_handle *db, const char *query,
     int n = source_cards_all(&c);
     for (int i = 0; c && i < n; i++)
       if (c[i].text && (ready & (1u << c[i].kind)) &&
-          (!etm || (c[i].entity_types & etm))) total++;
+          (!etm || (c[i].entity_types & etm)) &&
+          !source_family_of(c[i].def->id))      /* offered as its family */
+        total++;
   }
   /* An entity filter is applied after fusion, so each arm is asked for more
    * than k: 10x, capped. A match ranked past what the arms returned is not
@@ -750,6 +764,12 @@ int service_vec_search(db_handle *db, const char *query,
   int kq = k;
   if (etm) {
     kq = k * 10 < 500 ? k * 10 : 500;
+    if (kq < k) kq = k;
+  } else {
+    /* Platform members collapse into their family (one WEKO3 entry stands
+     * for 158 tenant cards that all match a repository-shaped query), and the
+     * compatibility filter drops some: read deeper so k survive. */
+    kq = k * 3 < 500 ? k * 3 : 500;
     if (kq < k) kq = k;
   }
   if (info) {
@@ -858,8 +878,24 @@ int service_vec_search(db_handle *db, const char *query,
     /* registry_get() through the card: a key the registry no longer has is
      * skipped, never reported as a source that exists. */
     const source_card *sc = source_card_get(cands.v[i].key);
+    /* A PLATFORM MEMBER answers as its family (core/source_family.h): the
+     * member's card still matches — "Konan University repository" is on the
+     * WEKO3 tenant's card, not the family's — but what is offered is the one
+     * service that asks every tenant, once. A family already listed is not
+     * listed again. */
+    const char *key = cands.v[i].key;
+    const source_family *fam = source_family_of(key);
+    if (fam) {
+      sc = source_card_get(fam->id);
+      key = fam->id;
+      int dup = 0;
+      for (int j = 0; j < n && !dup; j++) dup = !strcmp(hits[j].id, key);
+      if (dup) continue;
+    }
     if (!sc || (etm && !(sc->entity_types & etm))) continue;
-    hits[n].id = strdup(cands.v[i].key);
+    if (f && f->compatible_with && !svec_compatible(sc, f->compatible_with))
+      continue;
+    hits[n].id = strdup(key);
     if (!hits[n].id) break;
     hits[n].score = cands.v[i].score;
     hits[n].vrank = cands.v[i].vrank;

@@ -78,6 +78,10 @@ struct osint_request {
   VEC(service_t) services;
 
   long stat_total, stat_active, stat_completed, stat_failed, stat_skipped;
+  /* "empty": the service was asked and answered with nothing for this
+   * entity (no_data) — an answer, not a failure. "gated": it needs a
+   * credential and made no request. Both used to count as failed. */
+  long stat_empty, stat_gated;
 
   VEC(phist_t)  phase_history;
   VEC(serr_t)   stage_errors;
@@ -329,16 +333,19 @@ void progress_assign_services(osint_request *r, const char *const *names,
 }
 
 static void recompute_stats_locked(osint_request *r) {
-  long a = 0, c = 0, f = 0, s = 0;
+  long a = 0, c = 0, f = 0, s = 0, e = 0, g = 0;
   for (int i = 0; i < r->services.n; i++) {
     const char *st = r->services.p[i].status;
     if      (strcmp(st, "running")   == 0) a++;
     else if (strcmp(st, "completed") == 0) c++;
     else if (strcmp(st, "failed")    == 0) f++;
     else if (strcmp(st, "skipped")   == 0) s++;
+    else if (strcmp(st, "empty")     == 0) e++;
+    else if (strcmp(st, "gated")     == 0) g++;
   }
   r->stat_active = a; r->stat_completed = c;
   r->stat_failed = f; r->stat_skipped  = s;
+  r->stat_empty  = e; r->stat_gated    = g;
 }
 
 void progress_service_status(osint_request *r, const char *name,
@@ -617,6 +624,8 @@ static char *to_json_locked(osint_request *r) {
   cJSON_AddNumberToObject(st, "completed_services", (double)r->stat_completed);
   cJSON_AddNumberToObject(st, "failed_services",    (double)r->stat_failed);
   cJSON_AddNumberToObject(st, "skipped_services",   (double)r->stat_skipped);
+  cJSON_AddNumberToObject(st, "empty_services",     (double)r->stat_empty);
+  cJSON_AddNumberToObject(st, "gated_services",     (double)r->stat_gated);
   cJSON_AddItemToObject(o, "stats", st);
 
   cJSON *ph = cJSON_CreateArray();

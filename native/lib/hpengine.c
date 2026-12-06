@@ -5521,6 +5521,10 @@ void hp_run_key_set(const char *name, const char *value) {
   g_run_key_name = (name && *name && value && *value) ? name : NULL;
   g_run_key_val  = g_run_key_name ? value : NULL;
 }
+void hp_run_key_get(const char **name, const char **value) {
+  if (name)  *name  = g_run_key_name;
+  if (value) *value = g_run_key_val;
+}
 static const char *hp_run_key_for(const char *name) {
   return (g_run_key_name && name && !strcmp(g_run_key_name, name))
          ? g_run_key_val : NULL;

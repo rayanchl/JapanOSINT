@@ -82,7 +82,16 @@ enum {
   SC_ET_AIRCRAFT  = 1u << 6,
   SC_ET_PLACE     = 1u << 7,
   SC_ET_DOCUMENT  = 1u << 8,
-  SC_ET_COUNT     = 9
+  /* FREE TEXT: the entity is bound to a search parameter that takes any term
+   * (`?q=`, `query=`, `keyword=`, `srsearch=`, …). It says what the row
+   * DOES with the value — searches for it — not what the value is, so it is
+   * compatible with every entity type: a router excludes a pivot for a type
+   * only when the pivot is labelled, carries no TEXT bit, and accepts none of
+   * the types asked about. Before it existed those rows were simply
+   * unlabelled, which made "takes any word" indistinguishable from "nobody
+   * has read this row". */
+  SC_ET_TEXT      = 1u << 9,
+  SC_ET_COUNT     = 10
 };
 /* "person", "company", "domain_ip", … for bit i; NULL past the end. */
 const char *source_entity_type_name(int bit);
