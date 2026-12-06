@@ -591,11 +591,19 @@ struct SourceDetailView: View {
                     kv("Scheduled rows", SourceFormat.count(e.scheduled_rows))
                 }
                 kv("Set by", c.updated_by ?? c.source ?? "—")
-                Text("A source set by hand (Settings above) outranks this policy. The policy itself is edited on the web Sources page.")
+                Text(c.can_write == true
+                     ? "A source set by hand (Settings above) outranks this policy. Changing the policy below changes how often every scheduled source runs; it is audited."
+                     : "A source set by hand (Settings above) outranks this policy. Only a platform operator can change the policy.")
                     .font(.caption2).foregroundStyle(theme.textMuted)
                     .padding(8)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(theme.surfaceElevated)
+                if c.can_write == true {
+                    CadencePolicyEditor(policy: c.policy, onSaved: { updated in
+                        cadence = updated
+                        Task { await loadAll(quiet: true) }
+                    })
+                }
             }
         }
     }
@@ -785,6 +793,101 @@ struct SourceDetailView: View {
         case "required": return .accent
         case "anyOf":    return .warning
         default:         return .neutral
+        }
+    }
+}
+
+// ── The system-wide cadence policy (operator) ──────────────────────────────
+
+/// `PUT /api/sources/cadence`: one interval for every scheduled source
+/// (`global`), and a floor and ceiling that clamp each source's own. 0 clears
+/// a field. The server validates (whole seconds, at most a year) and answers
+/// 403 to a non-operator; this form is only drawn when its own GET said
+/// `can_write`.
+private struct CadencePolicyEditor: View {
+    let onSaved: (CadenceEnvelope) -> Void
+
+    @EnvironmentObject var apiClient: APIClient
+    @Environment(\.theme) private var theme
+
+    @State private var globalText: String
+    @State private var minText: String
+    @State private var maxText: String
+    @State private var saving = false
+    @State private var error: String?
+
+    init(policy: CadencePolicy?, onSaved: @escaping (CadenceEnvelope) -> Void) {
+        self.onSaved = onSaved
+        self._globalText = State(initialValue: String(policy?.global_interval_sec ?? 0))
+        self._minText = State(initialValue: String(policy?.min_interval_sec ?? 0))
+        self._maxText = State(initialValue: String(policy?.max_interval_sec ?? 0))
+    }
+
+    private func parsed(_ s: String) -> Int? {
+        guard let v = Int(s.trimmingCharacters(in: .whitespaces)), v >= 0 else { return nil }
+        return v
+    }
+
+    private var valid: Bool {
+        parsed(globalText) != nil && parsed(minText) != nil && parsed(maxText) != nil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            field("Every source (s)", $globalText)
+            field("Floor (s)", $minText)
+            field("Ceiling (s)", $maxText)
+            Text("Whole seconds; 0 clears a field.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+            HStack {
+                Button {
+                    Task { await save() }
+                } label: {
+                    if saving { ProgressView().controlSize(.mini) } else { Text("Save policy") }
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+                .disabled(saving || !valid)
+                Spacer()
+            }
+            if let error {
+                Text(error).font(.caption2).foregroundStyle(theme.danger)
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(theme.surfaceElevated)
+    }
+
+    private func field(_ title: String, _ text: Binding<String>) -> some View {
+        HStack {
+            Text(title).font(.caption).foregroundStyle(theme.textMuted)
+                .frame(width: 110, alignment: .leading)
+            TextField("0", text: text)
+                .textFieldStyle(.roundedBorder)
+                .font(.caption.monospacedDigit())
+                #if os(iOS)
+                .keyboardType(.numberPad)
+                #endif
+        }
+    }
+
+    private func save() async {
+        guard let g = parsed(globalText), let lo = parsed(minText), let hi = parsed(maxText) else { return }
+        saving = true
+        error = nil
+        defer { saving = false }
+        do {
+            let updated = try await apiClient.api.putCadencePolicy(global: g, min: lo, max: hi)
+            onSaved(updated)
+        } catch {
+            if case APIError.http(let code, _) = error, code == 403 {
+                self.error = "Only a platform operator can change the cadence policy."
+            } else if case APIError.http(let code, let body) = error, code == 400 {
+                self.error = "The server refused that policy: \(body.prefix(160))"
+            } else {
+                self.error = error.localizedDescription
+            }
         }
     }
 }

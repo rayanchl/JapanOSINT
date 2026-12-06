@@ -490,6 +490,9 @@ struct CadenceEnvelope: Decodable {
     let updated_at: String?
     let updated_by: String?
     let estimate: CadenceEstimate?
+    /// From the server's own operator gate (`opgate_check`), as the settings
+    /// route's `can_write`; nil from an older server = not offered.
+    let can_write: Bool?
 }
 
 // ── Formatting helpers shared by the source screens ────────────────────────

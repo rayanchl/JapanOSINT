@@ -126,6 +126,19 @@ extension API {
         try await get("/api/sources/cadence")
     }
 
+    /// `PUT /api/sources/cadence` (platform operator; 403 otherwise). Each
+    /// field is whole seconds: 0 clears it, nil leaves it as it is. Takes
+    /// effect in the running scheduler without a restart; the answer is the
+    /// new policy with its cost.
+    func putCadencePolicy(global: Int?, min: Int?, max: Int?) async throws -> CadenceEnvelope {
+        var body: [String: Any] = [:]
+        if let global { body["global_interval_sec"] = global }
+        if let min { body["min_interval_sec"] = min }
+        if let max { body["max_interval_sec"] = max }
+        let data = try JSONSerialization.data(withJSONObject: body)
+        return try await put("/api/sources/cadence", body: data)
+    }
+
     /// `schedule_mode` of one source (`GET /api/sources/:id`, the sources row).
     func sourceScheduleMode(_ id: String) async throws -> String? {
         let row: DBRowAny = try await get("/api/sources/\(API.pathEscape(id))")
