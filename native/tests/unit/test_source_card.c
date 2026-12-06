@@ -111,7 +111,14 @@ static void test_entity_types(void) {
   prov[0] = 0;
   assert(scan_template("{\"e-mail\": \"{Q}\"}", prov, sizeof prov) == SC_ET_EMAIL);
   prov[0] = 0;
-  assert(scan_template("https://x/search?q={q}&name={q}", prov, sizeof prov) == 0);
+  /* `q` and `name` name no TYPE, but they do say the row searches free text
+   * (SC_ET_TEXT); a bare `id` looks a value up and stays unlabelled. */
+  assert(scan_template("https://x/search?q={q}&name={q}", prov, sizeof prov)
+         == SC_ET_TEXT && strstr(prov, "param:q"));
+  prov[0] = 0;
+  assert(scan_template("https://x/lookup?id={q}", prov, sizeof prov) == 0);
+  prov[0] = 0;
+  assert(scan_template("https://x/s?razonSocial={q}", prov, sizeof prov) == SC_ET_COMPANY);
   assert(source_entity_types_parse("vessel,domain_ip") ==
          (long)(SC_ET_VESSEL | SC_ET_DOMAIN_IP));
   assert(source_entity_types_parse("ship") == -1);
@@ -127,7 +134,10 @@ static void test_entity_types(void) {
     assert(c[i].entity_provenance && *c[i].entity_provenance);
     for (int b = 0; b < SC_ET_COUNT; b++) if (c[i].entity_types & (1u << b)) per[b]++;
     const hp_source *h = hp_spec_get(c[i].def->id);
-    assert(h);                              /* only hp rows can be labelled */
+    /* A hand-written pivot (or a platform family) has no row to read: its
+     * label can only be DECLARED — source_def.accepts or the evidence table
+     * core/source_accepts.c — and its provenance must say so. */
+    if (!h) { assert(strstr(c[i].entity_provenance, "declared:")); continue; }
     if (h->want == HP_DOMAIN) assert(c[i].entity_types & SC_ET_DOMAIN_IP);
     if (h->want == HP_EMAIL) assert(c[i].entity_types & SC_ET_EMAIL);
     /* `address=` on a row gated to a wallet shape is the wallet, not a

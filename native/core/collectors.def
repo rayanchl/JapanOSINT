@@ -1056,6 +1056,7 @@ COLLECTOR("hp3b31_survsensor", "Environmental sensors — GDACS, air-quality sta
 /* Investigation pivots & reference: 10 collector(s), 321 sources */
 COLLECTOR("hp3b22_deeparchive", "Web archives (batch 22)", "ウェブアーカイブ", NULL, "grp_osint")  /* 190 src; investigation 123, cyber 41, government 20 */
 COLLECTOR("osint_investigation", "OSINT pivots — investigation", "OSINTピボット — investigation", "Hand-written entity pivots whose category is investigation (collectors/sources/, DEFR/DEF rows).", "grp_osint")  /* 62 src; investigation 62 */
+COLLECTOR("osint_platform", "OSINT pivots — platform families", "OSINTピボット — プラットフォーム横断", "One entity pivot per platform (WEKO3, DSpace, CKAN, FDSN, …) that fans out to every member row on that platform (core/source_family.c, collectors/sources/platform_families.c).", "grp_osint")  /* 12 src */
 COLLECTOR("hp3b19_reference", "Reference — Wikidata classes: refineries, prisons, parties (batch 19)", NULL, NULL, "grp_osint")  /* 28 src; government 7, energy 4, maritime 4 */
 COLLECTOR("hp3b19_idbridge", "Identifier bridges — Wikidata ticker, ICAO & GRID bridges (batch 19)", NULL, NULL, "grp_osint")  /* 15 src; corporate 5, aviation 2, economy 2 */
 COLLECTOR("intelligence", "Intelligence & event data", "インテリジェンス・イベントデータ", NULL, "grp_osint")  /* 11 src; intelligence 10,  1 */
