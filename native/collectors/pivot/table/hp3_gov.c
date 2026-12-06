@@ -172,6 +172,9 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"germany\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://ckan.govdata.de/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    /* measured 2026-12-06: q=wasser reports result.count 9551, q=*:* (the whole
+     * catalogue) 170987 = 1710 pages of 100; page_max covers any query in full. */
+    .page_walk = 1, .page_max = 1800,
     .array_path = "result.results",
     .description = "The German federal open data portal, aggregating Bund, Länder "
       "and municipal publishers, with licence, publisher and resource "
