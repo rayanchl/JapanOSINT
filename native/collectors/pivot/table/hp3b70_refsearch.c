@@ -28,8 +28,10 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "web-capture",
     .tags = "\"web-archive\",\"capture\",\"ghostarchive\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ghostarchive.org/search?term={q}",
+    .url = "https://ghostarchive.org/search?term={q}&page=0",
     .href_must = "/archive/",
+    .page_param = "page", .page_zero_based = 1, .page_start = 0, .page_max = 20,
+    /* measured 2026-12-06: page=0 is the unparameterised first page, page=1 and page=2 each carry 20 captures none of which is on page 0 */
     .description = "OSINTsaas handler wayback_machine.c. Captures held by "
       "Ghostarchive whose URL matches the term, each a link to the "
       "archived copy. Measured 2026-12-06 with the engine client: the "
@@ -45,8 +47,10 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "onion-service",
     .tags = "\"tor\",\"onion\",\"directory\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://onion.live/?search={q}",
+    .url = "https://onion.live/?search={q}&page=1",
     .href_must = "/site/",
+    .page_param = "page", .page_start = 1, .page_max = 20,
+    /* measured 2026-12-06: page=1 is the first page and page=2 carries 12 new sites; the page links run to page=8 for "market" */
     .description = "OSINTsaas handler dark_web_monitor.c. Entries of a clearnet "
       "directory of Tor onion services matching a word, each a link to "
       "the directory page for one service with its name. The directory "
@@ -113,8 +117,10 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "dataset",
     .tags = "\"dataset\",\"machine-learning\",\"uci\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://archive.ics.uci.edu/datasets?search={q}",
+    .url = "https://archive.ics.uci.edu/datasets?search={q}&skip=0&take=100",
     .href_must = "/dataset/",
+    .page_param = "skip", .page_size = 100, .page_start = 0, .page_max = 20, .timeout_ms = 60000,
+    /* measured 2026-12-06: take is honoured to 500 (461 datasets for "data" in one request) and skip is a record offset (skip=10 at take=10 returns 10 new datasets). A take=500 page is 6.2 MB and did not arrive in the engine's 20 s, so pages of 100 with a 60 s timeout */
     .description = "OSINTsaas catalogue reference row 64. Datasets of the UCI "
       "repository matching a word, each a link to the dataset page. "
       "Measured 2026-12-06 with the engine client: the page for data "
@@ -146,8 +152,10 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .record_type = "project-news",
     .tags = "\"virtualbox\",\"changeset\",\"software\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.virtualbox.org/search?q={q}",
+    .url = "https://www.virtualbox.org/search?q={q}&page=1",
     .href_must = "/changeset/",
+    .page_param = "page", .page_start = 1, .page_max = 20,
+    /* measured 2026-12-06: page=1 is the first page and page=2 carries 10 new results; Trac publishes the page links */
     .description = "OSINTsaas catalogue reference row 2084. Changesets of the "
       "VirtualBox source tree matching a word, each a link to the "
       "change. Measured 2026-12-06 with the engine client: the page for "
