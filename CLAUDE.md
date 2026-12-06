@@ -6825,11 +6825,12 @@ measurement, all in `core/pipeline.c` + `core/route_types.{c,h}`:
   function word are taken as a name), interleaved with the similarity ranking
   so a budget cut keeps both. When the query IS the entity the typed part is
   in a fixed order, canonical pivot first; inside a sentence, by similarity.
-  Measured on nomic-embed-text-v1.5 — **NOT the production bge-m3**, which
-  could not be indexed on the measuring machine — bare entities with every
-  expected pivot offered went **4 → 35 of 36**, sentences 24 → 25 of 27,
-  expected pivots offered 39 → 99 of 103. `JO_ROUTE_TYPED=0` restores the old
-  menu and reproduces the old numbers miss for miss.
+  Measured on bge-m3 Q8 (the production model, served by llama-cpp-python
+  rather than launch.sh's llama-server, unit vectors, no prefixes): bare
+  entities with every expected pivot offered went **9 → 35 of 36**, sentences
+  24 → 25 of 27, expected pivots offered 52 → 99 of 103; on
+  nomic-embed-text-v1.5, 4 → 35, 24 → 25, 39 → 99. `JO_ROUTE_TYPED=0`
+  restores the old menu and reproduces the old numbers.
 * **The 9-type card mask could not carry this** and is untouched: it folds
   domain/IP/ASN/URL into one bit and labels 150 of 2,231 pivots, none of them
   hand-written. Labels come, in order of authority, from hpengine's own

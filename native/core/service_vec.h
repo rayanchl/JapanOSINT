@@ -22,12 +22,11 @@
  * TYPE FIRST (2026-12-04). "The K nearest to the user's text" is right for a
  * sentence and wrong for what a search box mostly receives: a bare entity,
  * whose similarity to a card is noise. Measured on docs/routing-eval.tsv with
- * nomic-embed-text-v1.5 (NOT the production model — see
- * docs/routing-eval-2026-12-04.md): every expected pivot was on the menu for
- * 4 of 36 bare entities. service_vec_catalogue_typed() therefore takes the
- * pivots the query's SHAPE calls for from its caller and interleaves them
- * with the similarity ranking: 35 of 36, and the sentence population 24 → 25
- * of 27. This module still only knows vectors; what a shape is, and which
+ * bge-m3 (docs/routing-eval-2026-12-04.md): every expected pivot was on the
+ * menu for 9 of 36 bare entities. service_vec_catalogue_typed() therefore
+ * takes the pivots the query's SHAPE calls for from its caller and
+ * interleaves them with the similarity ranking: 35 of 36, and the sentence
+ * population 24 → 25 of 27. This module still only knows vectors; what a shape is, and which
  * pivot takes it, is core/route_types.h.
  *
  * WHAT IT DOES NOT DO. It never invents a service, never widens the set beyond
