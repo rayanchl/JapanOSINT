@@ -21,6 +21,7 @@
 #include "../third_party/cJSON.h"
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
 #include <ctype.h>
+#include <arpa/inet.h>  /* inet_pton: {qptr} */
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
@@ -95,6 +96,30 @@ static char *hp_urlenc(const char *s) {
 
 /* base64 of "<s>:" — HTTP Basic with an empty password, which is how the
  * Companies House / Prozorro style key-as-username APIs authenticate. */
+/* base64 of `s` AS GIVEN: {keybasic}. For a basic-auth pair the operator
+ * stores whole ("ACxxxx:token", Twilio), where {keyb64} would append a second
+ * ':' and send the wrong credentials. */
+static char *hp_b64_raw(const char *s) {
+  static const char T[] =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  if (!s) s = "";
+  size_t n = strlen(s);
+  char *out = malloc(((n + 2) / 3) * 4 + 1);
+  if (!out) return NULL;
+  size_t o = 0;
+  for (size_t i = 0; i < n; i += 3) {
+    unsigned v = (unsigned char)s[i] << 16;
+    if (i + 1 < n) v |= (unsigned char)s[i + 1] << 8;
+    if (i + 2 < n) v |= (unsigned char)s[i + 2];
+    out[o++] = T[(v >> 18) & 63];
+    out[o++] = T[(v >> 12) & 63];
+    out[o++] = (i + 1 < n) ? T[(v >> 6) & 63] : '=';
+    out[o++] = (i + 2 < n) ? T[v & 63]        : '=';
+  }
+  out[o] = 0;
+  return out;
+}
+
 static char *hp_b64_userpass(const char *s) {
   static const char T[] =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -153,12 +178,51 @@ static void hp_latlon_of(const char *e, char **lat, char **lon) {
   memcpy(*lon, b, n2); (*lon)[n2] = 0;
 }
 
+/* {qptr}: the reverse-DNS name of an IP address entity — "8.8.8.8" →
+ * "8.8.8.8.in-addr.arpa" reversed, an IPv6 address → its 32 nibbles reversed
+ * under ip6.arpa. A PTR question needs the octets REVERSED, which no other
+ * token does (batch 70 recorded two OSINTsaas PTR lookups as inexpressible).
+ * Anything that is not an address leaves it NULL, and hp_needs_missing() keeps
+ * the row from firing. */
+static char *hp_ptr_of(const char *e) {
+  if (!e) return NULL;
+  while (*e == ' ') e++;
+  char buf[64];
+  size_t n = strlen(e);
+  while (n && e[n - 1] == ' ') n--;
+  if (!n || n >= sizeof buf) return NULL;
+  memcpy(buf, e, n); buf[n] = 0;
+  unsigned char a4[4], a6[16];
+  if (inet_pton(AF_INET, buf, a4) == 1) {
+    char *o = malloc(40);
+    if (o) snprintf(o, 40, "%u.%u.%u.%u.in-addr.arpa", a4[3], a4[2], a4[1], a4[0]);
+    return o;
+  }
+  if (inet_pton(AF_INET6, buf, a6) == 1) {
+    static const char H[] = "0123456789abcdef";
+    char *o = malloc(64 + 9 + 1), *q = o;
+    if (!o) return NULL;
+    for (int i = 15; i >= 0; i--) {
+      *q++ = H[a6[i] & 15]; *q++ = '.';
+      *q++ = H[a6[i] >> 4]; *q++ = '.';
+    }
+    strcpy(q, "ip6.arpa");
+    return o;
+  }
+  return NULL;
+}
+
 /* Derived forms of the pivot entity. Every pointer member is malloc'd or NULL.
  * The scalars below them drive the {date…} and {page}/{offset…} tokens. */
 typedef struct {
   char *raw, *enc, *digits, *cik10, *host, *user, *lower, *upper, *nospace,
        *key, *keyb64;
   char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
+  char *ptr;         /* {qptr}: the reverse-DNS name of an IP entity          */
+  char *path;        /* {qpath}: the entity encoded as PATH SEGMENTS ('/' kept) */
+  char *key1, *key2; /* {key1}/{key2}: a key stored "a:b", split at the 1st ':' */
+  char *keybasic;    /* {keybasic}: base64 of the key exactly as stored       */
+  char *token;       /* {token}: the access token token_url exchanged for     */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
   int    tz_min;     /* minutes east of UTC the date is rendered in          */
   int    day_shift;  /* steps taken back by date_back …                      */
@@ -256,7 +320,8 @@ static void hp_vars_free(hp_vars *v) {
   free(v->raw); free(v->enc); free(v->digits); free(v->cik10); free(v->host);
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
-  free(v->lat); free(v->lon);
+  free(v->lat); free(v->lon); free(v->ptr); free(v->path);
+  free(v->key1); free(v->key2); free(v->keybasic); free(v->token);
   memset(v, 0, sizeof *v);
 }
 
@@ -437,7 +502,46 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *U = hp_case_of(entity, 1); if (U) { v->upper = hp_urlenc(U); free(U); }
   char *ns = hp_nospace_of(entity); if (ns) { v->nospace = hp_urlenc(ns); free(ns); }
   hp_latlon_of(entity, &v->lat, &v->lon);
-  if (key) { v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key); }
+  v->ptr = hp_ptr_of(entity);
+  /* {qpath}: "gb/00102498" for an API that names a record by two path
+   * segments (OpenCorporates' jurisdiction and number). Each segment is
+   * percent-encoded and the '/' between them kept. An empty segment, a "."
+   * or ".." segment, or a leading/trailing '/' leaves it NULL, so the entity
+   * can never walk the URL out of the path the row wrote. */
+  if (entity && *entity && entity[0] != '/' && entity[strlen(entity) - 1] != '/' &&
+      !strstr(entity, "//")) {
+    int bad = 0;
+    for (const char *p = entity; *p && !bad; ) {
+      const char *e = strchr(p, '/'); size_t n = e ? (size_t)(e - p) : strlen(p);
+      if ((n == 1 && p[0] == '.') || (n == 2 && p[0] == '.' && p[1] == '.')) bad = 1;
+      p = e ? e + 1 : p + n;
+    }
+    if (!bad) {
+      char *enc = hp_urlenc(entity);
+      if (enc) {
+        char *w = enc;
+        for (char *r = enc; *r; ) {
+          if (r[0] == '%' && r[1] == '2' && (r[2] == 'F' || r[2] == 'f')) { *w++ = '/'; r += 3; }
+          else *w++ = *r++;
+        }
+        *w = 0;
+        v->path = enc;
+      }
+    }
+  }
+  if (key) {
+    v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key);
+    v->keybasic = hp_b64_raw(key);
+    /* Two credentials in one variable, "first:second" — a client id and its
+     * secret, an account e-mail and its password. Split at the FIRST ':' so a
+     * secret may contain one; with no ':' both stay NULL and a row naming them
+     * does not fire (hp_needs_missing). */
+    const char *c = strchr(key, ':');
+    if (c && c > key && c[1]) {
+      char *a = hp_dup(key); if (a) { a[c - key] = 0; v->key1 = hp_urlenc(a); free(a); }
+      v->key2 = hp_urlenc(c + 1);
+    }
+  }
 }
 
 /* Set `key=value` in a URL's query string: REPLACE an existing occurrence,
@@ -613,6 +717,12 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "qlon"))   sub = v->lon;
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
+        else if (!strcmp(tok, "qptr"))     sub = v->ptr;
+        else if (!strcmp(tok, "qpath"))    sub = v->path;
+        else if (!strcmp(tok, "key1"))     sub = v->key1;
+        else if (!strcmp(tok, "key2"))     sub = v->key2;
+        else if (!strcmp(tok, "keybasic")) sub = v->keybasic;
+        else if (!strcmp(tok, "token"))    sub = v->token;
         else if (extra_name && !strcmp(tok, extra_name)) sub = extra_val;
         if (sub) skip = tn + 2;
       }
@@ -634,8 +744,10 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
 /* Does a template need a token we could not derive? (e.g. {qh} on a person's
  * name). Such a row must not fire a request against a half-built URL. */
 static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
-  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}", NULL };
-  const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon };
+  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}",
+                                "{qptr}", "{qpath}", "{key1}", "{key2}", NULL };
+  const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon,
+                         v->ptr, v->path, v->key1, v->key2 };
   if (!tmpl) return 0;
   for (int i = 0; toks[i]; i++)
     if (strstr(tmpl, toks[i]) && !vals[i]) return 1;
@@ -5398,13 +5510,35 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
        * the other copies of any bug you fix. Constant remote_key, so a row
        * gated for a year holds one notice however often it ticks. */
       return jo_needs_credential(sink, s->id, s->name ? s->name : s->id,
-                                 (const char *[]){ s->key_env, NULL },
+                                 (const char *[]){ s->key_env, s->key_env2, NULL },
                                  s->url, NULL);
     }
+  }
+  /* key_env2: the second half of a two-value credential. jo_getenv() so a
+   * workspace's own key reaches it the way it reaches a bespoke collector, and
+   * is scrubbed from what the run stores (lib/joenv.c). */
+  const char *key2v = NULL;
+  if (s->key_env2 && *s->key_env2) {
+    key2v = jo_getenv(s->key_env2);
+    if (!key2v || !*key2v)
+      return jo_needs_credential(sink, s->id, s->name ? s->name : s->id,
+                                 (const char *[]){ s->key_env ? s->key_env : s->key_env2,
+                                                   s->key_env ? s->key_env2 : NULL, NULL },
+                                 s->url, NULL);
   }
 
   hp_vars vars;
   hp_vars_build(&vars, e, key);
+  if (key2v) {
+    /* Two variables: {key1}/{key2} are theirs, not a split of the first. */
+    free(vars.key1); free(vars.key2); free(vars.keybasic);
+    vars.key1 = hp_urlenc(key ? key : "");
+    vars.key2 = hp_urlenc(key2v);
+    size_t pl = strlen(key ? key : "") + strlen(key2v) + 2;
+    char *pair = malloc(pl);
+    if (pair) { snprintf(pair, pl, "%s:%s", key ? key : "", key2v); vars.keybasic = hp_b64_raw(pair); free(pair); }
+    else vars.keybasic = NULL;
+  }
   vars.now = time(NULL);                 /* one instant for the whole run */
   vars.tz_min = s->tz_minutes;
   vars.shift_unit = (s->date_step && strchr("dwmy", s->date_step[0]) && s->date_step[0])
@@ -5416,6 +5550,69 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[hp:%s] entity yields no value for a required token — skipped\n", s->id);
     hp_vars_free(&vars);
     return 0;
+  }
+  /* A key that must be "first:second" and is not: the operator stored one
+   * value where the row needs two. That is a credential problem, and saying
+   * so beats firing a token request that can only be refused. */
+  if (s->token_url && hp_needs_missing(s->token_body, &vars)) {
+    fprintf(stderr, "[hp:%s] %s must hold two values as \"first:second\" — "
+                    "not run\n", s->id, s->key_env ? s->key_env : "the key");
+    hp_vars_free(&vars);
+    return -1;
+  }
+  if (s->token_url && s->token_url[0]) {
+    /* ── OAUTH: exchange the credential for an access token, once a run ──
+     * For an upstream that refuses the credential itself and wants a token
+     * minted from it (OpenSky's client-credentials flow, ACLED's password
+     * grant). The token goes in {token}; the row puts it in a HEADER, never
+     * the URL, so it cannot reach a stored notice's failed_page_url. A body
+     * starting with '{' is sent as JSON, anything else as a form, whose
+     * values {key1}/{key2} are already percent-encoded for. */
+    char *tb = hp_expand(s->token_body ? s->token_body : "", &vars, NULL, NULL);
+    const char *th[3] = {
+      (tb && tb[0] == '{') ? "Content-Type: application/json"
+                           : "Content-Type: application/x-www-form-urlencoded",
+      "Accept: application/json", NULL };
+    http_response tr = {0};
+    int trc = http_request(ctx->http, "POST", s->token_url, th, tb,
+                           tb ? strlen(tb) : 0,
+                           s->timeout_ms > 0 ? s->timeout_ms : HP_HTTP_TIMEOUT,
+                           1, &tr);
+    free(tb);
+    char *tok = NULL;
+    if (trc == 0 && tr.status >= 200 && tr.status < 300 && tr.body) {
+      cJSON *tj = cJSON_Parse(tr.body);
+      const cJSON *tn = tj ? hp_path(tj, s->token_path && s->token_path[0]
+                                         ? s->token_path : "access_token") : NULL;
+      if (cJSON_IsString(tn) && tn->valuestring[0]) tok = hp_dup(tn->valuestring);
+      cJSON_Delete(tj);
+    }
+    if (!tok) {
+      /* Never quote the body: a refused token endpoint can echo the
+       * credential back. The status says which side to look at. */
+      if (trc != 0 || tr.status == 0)
+        /* No status: nothing was refused. In a proxied container a reset is
+         * as likely our own egress as the publisher (CLAUDE.md, rule 1). */
+        fprintf(stderr, "[hp:%s] token request to %s failed at the transport "
+                        "level (rc=%d, no HTTP status) — nothing was judged, "
+                        "the credential included; not run\n",
+                s->id, s->token_url, trc);
+      else if (tr.status >= 200 && tr.status < 300)
+        fprintf(stderr, "[hp:%s] token endpoint %s answered HTTP %ld with no "
+                        "string at \"%s\" — token_path is wrong or the endpoint "
+                        "changed shape; not run\n", s->id, s->token_url, tr.status,
+                s->token_path && s->token_path[0] ? s->token_path : "access_token");
+      else
+        fprintf(stderr, "[hp:%s] token endpoint %s refused the credential in %s%s%s: "
+                        "HTTP %ld; not run\n", s->id, s->token_url,
+                s->key_env ? s->key_env : "key_env",
+                s->key_env2 ? " / " : "", s->key_env2 ? s->key_env2 : "", tr.status);
+      http_response_free(&tr);
+      hp_vars_free(&vars);
+      return -1;
+    }
+    http_response_free(&tr);
+    vars.token = tok;
   }
 
   /* ── THIS RUN'S DATE WINDOW (hpengine.h's window_days) ──────────────────
@@ -7378,6 +7575,9 @@ char *hp_describe_json(const char *id) {
     cJSON_AddItemToObject(req, "headers", h);
   }
   hp_desc_str(req, "key_env", s->key_env);
+  hp_desc_str(req, "key_env2", s->key_env2);
+  hp_desc_str(req, "token_url", s->token_url);
+  hp_desc_str(req, "token_path", s->token_path);
   hp_desc_str(req, "index_url", s->index_url);
   hp_desc_str(req, "index_href_must", s->index_href_must);
   hp_desc_str(req, "charset", s->charset);

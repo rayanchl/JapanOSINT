@@ -378,6 +378,33 @@ static const hp_source T[] = {
     .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
     .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
 
+  /* 71. {qptr}: the reverse-DNS name of an IP entity (a PTR question). */
+  { .id = "T_PTR", .name = "ptr", .url = "https://x.test/dns?name={qptr}&type=PTR",
+    .array_path = "Answer", .id_keys = "data", .record_type = "t-ptr",
+    .free_tier = 1, .description = "d" },
+  /* 72. OAuth: a key "id:secret" exchanged for a bearer token once a run. */
+  { .id = "T_OAUTH", .name = "oauth", .url = "https://x.test/api?q={q}",
+    .key_env = "HP_TEST_OAUTH", .token_url = "https://auth.test/token",
+    .token_body = "grant_type=client_credentials&client_id={key1}&client_secret={key2}",
+    .headers = { "Authorization: Bearer {token}", NULL },
+    .array_path = "hits", .id_keys = "id", .record_type = "t-oauth",
+    .free_tier = 1, .description = "d" },
+  /* 75. key_env2: the two halves of a credential in two variables. */
+  { .id = "T_OAUTH2", .name = "oauth two vars", .url = "https://x.test/api?q={q}",
+    .key_env = "HP_TEST_CID", .key_env2 = "HP_TEST_CSEC",
+    .token_url = "https://auth.test/token",
+    .token_body = "client_id={key1}&client_secret={key2}",
+    .headers = { "Authorization: Bearer {token}", "X-Basic: {keybasic}", NULL },
+    .array_path = "hits", .id_keys = "id", .record_type = "t-oauth2",
+    .free_tier = 1, .description = "d" },
+  /* 74. {qpath}: a record named by two path segments. */
+  { .id = "T_QPATH", .name = "path", .url = "https://x.test/companies/{qpath}",
+    .array_path = ".", .record_type = "t-qpath", .free_tier = 1, .description = "d" },
+  /* 73. {keybasic}: a basic-auth pair stored whole, base64'd as given. */
+  { .id = "T_KEYBASIC", .name = "basic pair", .url = "https://x.test/kb?q={q}",
+    .key_env = "HP_TEST_PAIR", .headers = { "Authorization: Basic {keybasic}", NULL },
+    .array_path = "hits", .record_type = "t-kb", .free_tier = 1, .description = "d" },
+
   { .id = "T_ICAO", .name = "icao24 gated", .url = "https://x.test/i?h={ql}",
     .want = HP_ICAO24, .array_path = "ac", .title_keys = "r", .id_keys = "hex",
     .record_type = "t-icao", .free_tier = 1, .description = "d" },
@@ -6281,6 +6308,94 @@ int main(void) {
   fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
   g_ncap = 0; rc = run_source("T_BODY_CURSOR_OFF", "pkg:npm/x");
   ok(g_ncap == 2 && g_ncalls == 1, "65c: without next_body the walk stops at page 1 (the control)");
+
+  /* 71. {qptr} reverses an IPv4 address's octets under in-addr.arpa, and an
+   *     IPv6 address's nibbles under ip6.arpa; a name does not fire. */
+  fx_reset();
+  fx_add("/dns", 200, "{\"Answer\":[{\"data\":\"dns.google.\"}]}");
+  g_ncap = 0; rc = run_source("T_PTR", "8.8.4.1");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "name=1.4.8.8.in-addr.arpa&type=PTR"),
+     "71: an IPv4 entity becomes its reversed in-addr.arpa name");
+  fx_reset();
+  fx_add("/dns", 200, "{\"Answer\":[{\"data\":\"x.\"}]}");
+  run_source("T_PTR", "2001:db8::1");
+  ok(strstr(g_last_url, "name=1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa") != NULL,
+     "71b: an IPv6 entity becomes its 32 reversed nibbles under ip6.arpa");
+  fx_reset(); run_source("T_PTR", "example.com");
+  ok(g_ncalls == 0, "71c: a host name does not fire a {qptr} row");
+
+  /* 72. The token request carries both halves of the key, and the data
+   *     request carries the token it returned — two calls, in that order. */
+  fx_reset();
+  setenv("HP_TEST_OAUTH", "cid:se:cret", 1);
+  fx_add("auth.test/token", 200, "{\"access_token\":\"TOK123\",\"expires_in\":1800}");
+  fx_add("x.test/api", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_OAUTH", "acme");
+  ok(rc == 0 && g_ncalls == 2 && g_ncap == 1, "72: one token request, then the data request");
+  ok(strstr(g_call_hdrs[1], "Authorization: Bearer TOK123") != NULL,
+     "72b: the data request carries the exchanged token");
+  ok(strstr(g_call_hdrs[0], "application/x-www-form-urlencoded") != NULL,
+     "72c: a body not starting with '{' is sent as a form");
+  /* 72e. A refused token request makes no data request and fails the run. */
+  fx_reset();
+  fx_add("auth.test/token", 401, "{\"error\":\"invalid_client\"}");
+  fx_add("x.test/api", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_OAUTH", "acme");
+  ok(rc == -1 && g_ncalls == 1 && g_ncap == 0,
+     "72e: a refused token is rc=-1 and no data request");
+  ok(strstr(g_last_body, "client_id=cid&client_secret=se%3Acret") != NULL,
+     "72d: the key splits at the FIRST ':', the secret keeps its own (encoded)");
+  /* 72f. A key with no ':' cannot fill {key1}/{key2}: no request at all. */
+  fx_reset();
+  setenv("HP_TEST_OAUTH", "onlyonevalue", 1);
+  g_ncap = 0; rc = run_source("T_OAUTH", "acme");
+  ok(rc == -1 && g_ncalls == 0, "72f: a key that is not \"first:second\" makes no request");
+  unsetenv("HP_TEST_OAUTH");
+
+  /* 73. {keybasic} = base64 of the key as stored ("AC1:tok" → QUMxOnRvaw==),
+   *     where {keyb64} would add a second ':' (the control). */
+  fx_reset();
+  setenv("HP_TEST_PAIR", "AC1:tok", 1);
+  fx_add("x.test/kb", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  run_source("T_KEYBASIC", "acme");
+  ok(strstr(g_last_hdrs, "Authorization: Basic QUMxOnRvaw==") != NULL,
+     "73: {keybasic} sends the stored pair as given");
+  unsetenv("HP_TEST_PAIR");
+
+  /* 74. {qpath} keeps the '/' between segments and encodes the rest; a ".."
+   *     segment cannot walk out of the row's path. */
+  fx_reset();
+  fx_add("/companies/", 200, "{\"name\":\"A\",\"id\":\"1\"}");
+  run_source("T_QPATH", "gb/00102 498");
+  ok(strstr(g_last_url, "/companies/gb/00102%20498") != NULL,
+     "74: {qpath} keeps the '/' and encodes inside a segment");
+  fx_reset(); run_source("T_QPATH", "gb/../admin");
+  ok(g_ncalls == 0, "74b: a \"..\" segment does not fire");
+  fx_reset(); run_source("T_QPATH", "/etc");
+  ok(g_ncalls == 0, "74c: a leading '/' does not fire");
+
+  /* 75. key_env2: gated until BOTH variables are set; then {key1}/{key2} are
+   *     the two variables (a ':' in the first is not a split) and {keybasic}
+   *     is base64("<key1>:<key2>"). */
+  fx_reset();
+  setenv("HP_TEST_CID", "id:x", 1); unsetenv("HP_TEST_CSEC");
+  g_ncap = 0; rc = run_source("T_OAUTH2", "acme");
+  ok(rc == 0 && g_ncalls == 0 && g_ncap == 1 &&
+     strstr(g_cap[0].props, "HP_TEST_CSEC") != NULL,
+     "75: with the second variable unset the row is gated and names it");
+  fx_reset();
+  setenv("HP_TEST_CSEC", "s3", 1);
+  fx_add("auth.test/token", 401, "{}");
+  run_source("T_OAUTH2", "acme");
+  ok(strstr(g_last_body, "client_id=id%3Ax&client_secret=s3") != NULL,
+     "75b: {key1}/{key2} are the two variables, the first not split at its ':'");
+  fx_reset();
+  fx_add("auth.test/token", 200, "{\"access_token\":\"T2\"}");
+  fx_add("x.test/api", 200, "{\"hits\":[{\"id\":\"1\"}]}");
+  run_source("T_OAUTH2", "acme");
+  ok(strstr(g_call_hdrs[1], "X-Basic: aWQ6eDpzMw==") != NULL,
+     "75c: {keybasic} is base64(\"<key1>:<key2>\")");
+  unsetenv("HP_TEST_CID"); unsetenv("HP_TEST_CSEC");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

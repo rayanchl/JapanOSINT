@@ -65,21 +65,24 @@ static void row_keys_build(void) {
   int n = registry_count();
   const source_def **all = registry_all();
   if (n <= 0 || !all) return;
-  g_row_keys = calloc((size_t)n, sizeof *g_row_keys);
-  g_row_sched = calloc((size_t)n, 1);
+  /* two per row at most: key_env and key_env2 */
+  g_row_keys = calloc((size_t)n * 2, sizeof *g_row_keys);
+  g_row_sched = calloc((size_t)n * 2, 1);
   if (!g_row_keys || !g_row_sched) {
     free(g_row_keys); free(g_row_sched); g_row_keys = NULL; g_row_sched = NULL;
     return;
   }
   for (int i = 0; i < n; i++) {
     const hp_source *h = all[i] ? hp_source_get(all[i]->id) : NULL;
-    const char *k = h ? h->key_env : NULL;
-    if (!k || !*k) continue;
-    int sched = all[i]->update_interval_sec > 0;
-    int at = -1;
-    for (int j = 0; j < g_row_nkeys && at < 0; j++) if (!strcmp(g_row_keys[j], k)) at = j;
-    if (at < 0) { at = g_row_nkeys++; g_row_keys[at] = k; }
-    if (sched) g_row_sched[at] = 1;
+    for (int w = 0; w < 2; w++) {
+      const char *k = h ? (w ? h->key_env2 : h->key_env) : NULL;
+      if (!k || !*k) continue;
+      int sched = all[i]->update_interval_sec > 0;
+      int at = -1;
+      for (int j = 0; j < g_row_nkeys && at < 0; j++) if (!strcmp(g_row_keys[j], k)) at = j;
+      if (at < 0) { at = g_row_nkeys++; g_row_keys[at] = k; }
+      if (sched) g_row_sched[at] = 1;
+    }
   }
 }
 

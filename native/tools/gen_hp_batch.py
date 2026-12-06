@@ -110,6 +110,8 @@ WANT = {"any": "HP_ANY", "domain": "HP_DOMAIN", "ip": "HP_IP",
 
 STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", "link_tmpl",
             "charset", "next_tmpl", "next_body",
+            # OAuth token exchange (2026-12-06): the token_* fields mint {token}.
+            "token_url", "token_body", "token_path", "key_env2",
             # A JSON "table": records that are ARRAYS, with the column names in
             # a sibling array this names. Without it such rows key on POSITIONS.
             # Added here in the same change as the engine field, because this

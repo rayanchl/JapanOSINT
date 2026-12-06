@@ -1214,7 +1214,12 @@ def check_dup_endpoint():
     # page-relative fetches are joined to, not itself a fetched endpoint. Two
     # tables naming the same host in `.base` while fetching different pages
     # were being reported as one duplicated request (batch 25, jc3.or.jp).
-    portal_re = re.compile(r'\.(?:portal|base)\s*=\s*"[^"]*"')
+    # `.token_url` (2026-12-06) is where a row EXCHANGES its credential for an
+    # access token, once a run; the data it reads is `.url`. A bespoke
+    # collector that does the same OAuth exchange by hand (flight_adsb.c,
+    # OpenSky) names the same token endpoint, and the first build with the
+    # field reported that as one source fetched twice.
+    portal_re = re.compile(r'\.(?:portal|base|token_url)\s*=\s*"[^"]*"')
     # A `Referer:` / `Origin:` header VALUE names the site the request claims
     # to come from; it is never fetched. Batch 39 sends `Referer:
     # https://www.sse.com.cn/` from two tables (SSE's query API demands it),

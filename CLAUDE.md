@@ -1622,7 +1622,12 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 114,965** (2026-12-06, `make source-count`, the
+**The registered count is 115,007** (2026-12-06, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 114,965 plus **42 rows of batch 70's third pass** (the
+OSINTsaas import, below: "The third pass").
+
+**The registered count was 114,965** (2026-12-06, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 114,555 plus **batch 72's 410 feeds** of political
 parties, labour unions, airports, ports and exchanges in 86 countries, each
@@ -1782,15 +1787,81 @@ pass, measured:
   menu, partial result sets, a metasearch). The retry of the 263
   unanswered or failed homepages reached 27 and found one more feed.
 
-**What is still NOT done.** 1,200 API-worded links on those hosts
-(`swagger`, `developer`, `/api`) were collected and not read. The 89 forms
-that showed no result block were asked two generic words ("data", "bank"), so
-a register that only answers a name or a number reads as empty. POST forms were
-not tried. No WordPress route sweep was run over the reference hosts. The HTML
-pivots read the first result page. `BINLIST_BIN_LOOKUP` still sends every digit
-it is given (no engine token truncates), and SSL Labs has no cache-only form of
-`analyze`, so both remain described rather than constrained. `hptest` and the static gates were run on the final tree; the sanitizer and
-macOS jobs were not.
+**The third pass (2026-12-06), after the owner asked for the left-overs above to
+be fixed where possible.** 42 rows, 32 of them read by the engine
+(`docs/verified-sources-batch70.tsv`), each re-measured item annotated in place
+in the two rejection files ("Third pass 2026-12-06: …"):
+
+* **Engine: five tokens, a second key variable and an OAuth exchange**
+  (`lib/hpengine.{c,h}`, `hptest` 71–75). `{qptr}` is the reverse-DNS name of an
+  IP entity (in-addr.arpa or ip6.arpa); `{qpath}` is the entity as path segments
+  with '/' kept and "." / ".." refused; `key_env2` names a second credential
+  variable, so `{key1}`/`{key2}` are a client id and secret or an e-mail and
+  password (without it one variable stored "first:second" is split at its first
+  ':'); `{keybasic}` is base64 of that pair as basic credentials; and
+  `token_url`/`token_body`/`token_path` POST the credential once a run and
+  offer the returned access token as `{token}`, for a header only. A refused
+  token request is rc=-1 and no data request; a transport failure says nothing
+  was judged. `tools/lint_sources.py` skips `.token_url` in `dup-endpoint`
+  (a token endpoint is not a source) and `core/keysapi.c` lists `key_env2` names.
+* **What that made expressible**: `DNS_GOOGLE_PTR` (engine OK),
+  `OPENCORPORATES_COMPANY_BY_NUMBER`, `ABR_ABN_DETAILS` (the engine already
+  unwraps JSONP; `require_keys=Abn` keeps the blank record a bad GUID returns),
+  `ACLED_EVENTS_BY_COUNTRY` (ACLED moved to an OAuth password grant; the engine
+  reached the token endpoint and was refused a made-up account, HTTP 400),
+  `TWILIO_LOOKUP_PHONE`. All four keyed rows are in
+  `docs/unproven-sources-batch70.tsv`. **`OPENSKY_FLIGHT_HISTORY` could never
+  have worked**: OpenSky accepts only OAuth2 client credentials now and refuses
+  a `/flights/aircraft` interval over two days, and the row sent basic auth for
+  2015–2033. It reads `OPENSKY_CLIENT_ID`/`OPENSKY_CLIENT_SECRET` (the names
+  `flight_adsb.c` already uses) and asks for `{date-2d:@s}`..`{date:@s}` —
+  **`{date:@s}` already rendered epoch seconds, so the OpenSky handler the first
+  pass called inexpressible never was.** The QR readers were not either:
+  `DOCUMENT_ANALYZER` already makes that call.
+* **WordPress sweep of the 1,597 reference hosts**: 76 answered with a REST root
+  and a post-shaped collection, 45 on hosts no registered row reads; 25
+  collections registered (`hp3b70_refwp.c`). **A REST root can live on another
+  host** (`caa.cz` → `caa.gov.cz`, `politicalmoneyline.com` → `info.cq.com`,
+  `ke-la.com` → `kelacyber.com`), so the "already read" check must be run on the
+  root's host too — it caught Constella's posts, already read through its feed.
+  20 store exactly their X-WP-Total; the five Amnesty USA collections answered
+  the probe and were served a Cloudflare challenge by the engine, and are
+  registered down (`docs/down-sources.tsv`). Four hosts' collections are
+  unrelated content and are recorded as takeover suspects.
+* **The 1,179 API-worded links**: collected again with their URLs (2,179 on 489
+  answering roots) and each fetched once. 37 served data, 248 were API
+  documentation pages, and those were read for an OpenAPI or Swagger document
+  (16 found). Registered (`hp3b70_refapi.c`): six official feeds the homepages
+  link but do not declare, the U.S. House Clerk's `MemberData.xml` (441 seats,
+  every field named), Open Archives' keyless record search, the TON account
+  lookup and NewsData.io (keyed). ORIAS's register CSVs were not, because their
+  document ids change each edition and the links carry no text to select by.
+* **POST forms**: 229 collected, 57 search-shaped, 25 asked a real and an
+  impossible word. One separates results: Website Informer, which answers the
+  same search as a GET and is registered. Four homepages carry an injected
+  "artist_search" form posting to another domain, recorded as takeover suspects.
+* **The 239 "not a source" handler pages: the first reading asked every one
+  about a generic word**, so a callsign register was asked "Smith" and a
+  postcode page "Tokyo". 45 were asked again with an entity of the type each
+  takes. KAKEN then showed a result list (registered, 694 grant pages over four
+  pages); arXiv's author search did too and is covered by the registered arXiv
+  API; the rest still show none. `tools/classify_search_candidates.py` had two
+  defects, both fixed: it imported tools from another checkout's path, and it
+  judged only the most common link prefix, so arXiv's `/search/` navigation hid
+  its `/abs/` results.
+* **Re-checked and still out**: the six taken-over reference domains (all still
+  serve the same spam; the Anguilla regulator now lives at `fsc.org.ai`, which
+  declares no feed), Proxycurl (shut down), UniCourt (the auth is documented, a
+  current case-search endpoint is not), IMEI.info (its API page answers 401),
+  nostr.watch (Payment Required), searchcode (POST-only, needs a repository).
+
+**What is still NOT done.** The 1,722 HTML pages among the API-worded links were
+classified by what they serve and not read one by one. Commercial keyed APIs
+found by their OpenAPI documents (BuiltWith, PublicWWW, PhoneValidator,
+portscanner.online, Anymailfinder) were not registered. The HTML pivots read the
+first result page. `BINLIST_BIN_LOOKUP` still sends every digit it is given, and
+SSL Labs has no cache-only form of `analyze`. The sanitizer and macOS jobs were
+not run.
 
 **Main's count was 114,418** (2026-12-05, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both

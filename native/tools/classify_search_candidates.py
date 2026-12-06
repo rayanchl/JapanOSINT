@@ -2,7 +2,7 @@
 """in: TSV id, template (with {q}), entity[, entity2].  out: TSV id, verdict, detail, href_must, n_result, bytes, final_url
 Fetches the template with a real entity and an impossible one under the engine's own headers."""
 import sys,os,re,html,time,json,threading,urllib.parse,urllib.request,urllib.error,concurrent.futures as cf,collections
-sys.path.insert(0,'/home/user/jo-sources/native/tools')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))  # this checkout's tools, not another's
 import jo_tls,jo_http
 CTX=jo_tls.context(); IMP='zzqx9nonexistent7q'
 WALL=re.compile(r'just a moment|cf_chl_opt|attention required|pardon our interruption|captcha|are you a robot|access denied|unusual traffic|enable javascript|px-captcha|datadome|incapsula',re.I)
@@ -29,13 +29,19 @@ def anchors(body,base):
         u=urllib.parse.urljoin(base,html.unescape(m.group(1)))
         if u.startswith('http'): s.add(u)
     return s
-def prefix(urls):
-    # most common "scheme://host/first-segment/" among result links
+def prefixes(urls):
+    # "/first-segment/" among result links, most common first. ALL of them, not
+    # the top one: on arXiv the navigation under /search/ outnumbers the /abs/
+    # results, and judging only the most common prefix filed a real result
+    # list as "no results" (2026-12-06).
     c=collections.Counter()
     for u in urls:
         p=urllib.parse.urlsplit(u); seg=p.path.split('/')
         if len(seg)>2 and seg[1]: c['/'+seg[1]+'/']+=1
-    return c.most_common(1)[0] if c else (None,0)
+    return c.most_common()
+def prefix(urls):
+    m=prefixes(urls)
+    return m[0] if m else (None,0)
 def one(row):
     id,tmpl=row[0],row[1]; ents=[e for e in row[2:] if e]
     best=None
@@ -57,8 +63,12 @@ def one(row):
         A=anchors(t,fin); Z=anchors(t2,fin2) if st2==200 else set()
         new={u for u in A-Z if q.lower() not in u.lower() or True}
         new={u for u in new if urllib.parse.quote(ent).lower() not in urllib.parse.urlsplit(u).query.lower()}
-        pre,n=prefix(new)
-        zhit=sum(1 for u in Z if pre and urllib.parse.urlsplit(u).path.startswith(pre))
+        pre,n=prefix(new); zhit=0
+        for p_,n_ in prefixes(new):
+            z_=sum(1 for u in Z if urllib.parse.urlsplit(u).path.startswith(p_))
+            if n_>=3 and z_==0: pre,n,zhit=p_,n_,0; break
+        else:
+            zhit=sum(1 for u in Z if pre and urllib.parse.urlsplit(u).path.startswith(pre))
         if pre and n>=3 and zhit==0 and st2 in(200,404):
             return (id,'HTML_RESULTS','entity %r: %d result links under %s, impossible entity (HTTP %s) 0'%(ent,n,pre,st2),pre,n,len(b),fin)
         best=best or (id,'HTML_NO_RESULTS','entity %r: %d anchors, %d not on the impossible-entity page (HTTP %s), best prefix %s x%d with %d on the impossible page'%(ent,len(A),len(new),st2,pre,n,zhit),'',n,len(b),fin)

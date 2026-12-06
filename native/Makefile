@@ -206,7 +206,7 @@ audit-sources:
 .PHONY: hptest
 hptest:
 	@mkdir -p bin
-	$(CC) $(CFLAGS) -o bin/hpengine_test tests/hpengine_test.c lib/hpengine.c lib/datetok.c \
+	$(CC) $(CFLAGS) -o bin/hpengine_test tests/hpengine_test.c lib/hpengine.c lib/datetok.c lib/joenv.c \
 	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
 	  collectors/pivot/table/hp_uk_deep.c \
 	  third_party/cJSON.c $(ICONV_LIB) -lz
@@ -222,7 +222,7 @@ hptest:
 rsstest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/rss_atom_test tests/rss_atom_test.c lib/rss_atom.c \
-	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/htmlparse.c \
+	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/joenv.c lib/htmlparse.c \
 	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
 	  collectors/pivot/table/hp_uk_deep.c \
 	  third_party/cJSON.c $(LDLIBS) $(ICONV_LIB) -lz
@@ -397,7 +397,7 @@ FUZZ_DIR  := bin/fuzz
 FUZZ_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined \
               -fno-sanitize-recover=undefined -DJO_REPO_ROOT='"$(REPO_ROOT)"' \
               $(PKG_CFLAGS) $(MECAB_CFLAGS) -Ithird_party -iquote . -iquote collectors/sources
-FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c \
+FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/joenv.c \
                  lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c \
                  lib/pagewalk.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
 .PHONY: fuzz-build fuzz-smoke

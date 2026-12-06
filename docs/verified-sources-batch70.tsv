@@ -118,3 +118,35 @@ TEAM_CYMRU_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifes
 MAGNET_FORENSICS_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	6	FILTER_UNCHECKED: impossible-entity request came back RATE_LIMITED (200 rate-limit page: measure the budget, then core/hostgate.c); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	6	6	data	2026-12-06
 IPLOCATION_NET_SITE_SEARCH	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	html-anchors	8	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en"">     <head>         <meta ch); the comparison was not made — the impossible entity returned a page with no result link, which is the filter being honoured	OK	8	8	data	2026-12-06
 JO70_REF_DBPEDIA_ORG_FEED	refsearch	OSINTsaas handler or reference row (see manifest)	PASS	rss	10	n/a (scheduled feed, no entity)	OK	10	10		2026-12-06
+JO70_REFWP_BIPA_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	11	n/a (scheduled, no entity)	OK	11	11		2026-12-06
+JO70_REFWP_CAA_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	1098	1098		2026-12-06
+JO70_REFWP_CRYSTALINTELLIGENCE_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	503	503		2026-12-06
+JO70_REFWP_CONSTELLAINTELLIGENCE_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	15	n/a (scheduled, no entity)	OK	15	15		2026-12-06
+JO70_REFWP_CONSTELLAINTELLIGENCE_REPORTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFWP_DMARCIAN_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	272	272		2026-12-06
+JO70_REFWP_FLASHPOINT_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	718	718		2026-12-06
+JO70_REFWP_FLASHPOINT_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	284	284		2026-12-06
+JO70_REFWP_FLASHPOINT_REPORT	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	27	n/a (scheduled, no entity)	OK	27	27		2026-12-06
+JO70_REFWP_FLASHPOINT_RESEARCH	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	32	n/a (scheduled, no entity)	OK	32	32		2026-12-06
+JO70_REFWP_KE_LA_RESEARCH	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	39	n/a (scheduled, no entity)	OK	39	39		2026-12-06
+JO70_REFWP_KE_LA_PRESS_RELEASE	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	16	n/a (scheduled, no entity)	OK	16	16		2026-12-06
+JO70_REFWP_KE_LA_NEWSROOM	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	237	237		2026-12-06
+JO70_REFWP_OPENSTATES_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	288	288		2026-12-06
+JO70_REFWP_OPENSTATES_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	29	n/a (scheduled, no entity)	OK	29	29		2026-12-06
+JO70_REFWP_POLITICALMONEYLINE_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	87	n/a (scheduled, no entity)	OK	87	87		2026-12-06
+JO70_REFWP_SA_NEWS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	93	n/a (scheduled, no entity)	OK	93	93		2026-12-06
+JO70_REFWP_SA_GUIDES	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	100	n/a (scheduled, no entity)	OK	184	184		2026-12-06
+JO70_REFWP_SENSITY_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	39	n/a (scheduled, no entity)	OK	39	39		2026-12-06
+JO70_REFWP_VFSC_POSTS	refwp	OSINTsaas reference row (see manifest)	PASS	json:.	3	n/a (scheduled, no entity)	OK	3	3		2026-12-06
+DNS_GOOGLE_PTR	recovered	OSINTsaas handler subdomain_osint.c (two PTR lookups)	PASS	json:Answer	1	PASS	OK	1	1	8.8.8.8	2026-12-06
+KAKEN_GRANT_SEARCH	recovered	OSINTsaas handler academic_search.c	FILTER_UNCHECKED	html-anchors	215	FILTER_UNCHECKED: impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html>   <head>        <!-- Google Tag Manag); the comparison was not made	OK	694	694	機械学習	2026-12-06
+JO70_REFAPI_LU_DAC_NEWS	refapi	OSINTsaas catalogue reference row 117 (Luxembourg Aircraft Register)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFAPI_NCEI_NEWS	refapi	OSINTsaas catalogue reference row 994 (NEXRAD Data Inventory Search	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFAPI_IATA_PRESS	refapi	OSINTsaas catalogue reference row 1320 (IATA ONE Record / Cargo)	PASS	rss	50	n/a (scheduled, no entity)	OK	50	50		2026-12-06
+JO70_REFAPI_FR_CNOM_NEWS	refapi	OSINTsaas catalogue reference row 1633	PASS	rss	10	n/a (scheduled, no entity)	OK	10	10		2026-12-06
+JO70_REFAPI_EE_MAARUUM_NEWS	refapi	OSINTsaas catalogue reference row 1657 (Estonia Land Board	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFAPI_EE_TRANSPORDIAMET_NEWS	refapi	OSINTsaas catalogue reference row 2160	PASS	rss	100	n/a (scheduled, no entity)	OK	100	100		2026-12-06
+JO70_REFAPI_US_HOUSE_MEMBERS	refapi	OSINTsaas catalogue reference row 1614 (US House Financial Disclosures)	PASS	xml:member	441	n/a (scheduled, no entity)	OK	441	441		2026-12-06
+OPENARCH_RECORDS_SEARCH	refapi	OSINTsaas catalogue reference row 972 (Netherlands Open Archieven)	FILTER_UNCHECKED	json:response.docs	9	FILTER_UNCHECKED: impossible-entity request came back PATH_UNRESOLVED (200 array_path 'response.docs' not present in the response); the comparison was not made	OK	9	9	Rembrandt van Rijn	2026-12-06
+TONAPI_ACCOUNT	refapi	OSINTsaas catalogue reference row 577 (TON API)	FILTER_UNCHECKED	json:.	1	FILTER_UNCHECKED: impossible-entity request came back HTTP_ERR (400 Bad Request); the comparison was not made	OK	1	1	EQCD39VS5jcptHL8vMjEXrzGaRcCVYto7HUn4bpAOg8xqB2N	2026-12-06
+WEBSITE_INFORMER_DOMAIN_SEARCH	refapi	OSINTsaas catalogue reference row 803 (Website Informer)	FILTER_UNCHECKED	html-anchors	15	FILTER_UNCHECKED: "impossible-entity request came back UNPARSEABLE (200 <!DOCTYPE html> <html lang=""en""> 	OK	15	15	google	2026-12-06
