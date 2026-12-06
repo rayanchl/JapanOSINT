@@ -27,12 +27,14 @@ int main(void) {
   cadence_init(&db);
   assert(!strcmp(cadence_source(), "default"));
   assert(cadence_apply(0) == 0 && cadence_apply(-1) == -1);          /* pivots untouched */
-  /* The compiled default is ONE system-wide cadence of six hours (the owner's
-   * decision of 2026-10-22): an empty database and a silent environment run
-   * every scheduled row every 21600 s, and the pages say so. */
-  assert(cadence_apply(3600) == 21600 && cadence_apply(604800) == 21600);
-  assert(!strcmp(cadence_mode_for(3600), "global"));
-  printf("  empty db, no env: the compiled default is global 21600\n");
+  /* The compiled default (the owner's decision of 2026-12-06, ENG-18): each
+   * row at its DECLARED interval, never more often than every 21600 s. A weekly
+   * row stays weekly (the old global 6 h ran it four times a day); an hourly
+   * row is held to six hours. */
+  assert(cadence_get().global_sec == 0 && cadence_get().min_sec == 21600);
+  assert(cadence_apply(3600) == 21600 && cadence_apply(604800) == 604800 && cadence_apply(86400) == 86400);
+  assert(!strcmp(cadence_mode_for(3600), "clamped") && !strcmp(cadence_mode_for(604800), "declared"));
+  printf("  empty db, no env: the compiled default is declared with a 21600 floor\n");
 
   /* ENG-17 / the owner's decision of 2026-11-14: a row DECLARED under an hour
    * (at or below sched.realtime_max_sec, default CAD_DEFAULT_REALTIME_SEC =
@@ -45,11 +47,11 @@ int main(void) {
   assert(cadence_apply(301) == 301 && cadence_apply(3599) == 3599 &&
          "anything under an hour keeps its own cadence");
   assert(cadence_apply(3600) == 21600 && "3600 s is not real-time");
-  assert(!strcmp(cadence_mode_for(60), "realtime") && !strcmp(cadence_mode_for(3600), "global"));
+  assert(!strcmp(cadence_mode_for(60), "realtime") && !strcmp(cadence_mode_for(3600), "clamped"));
   /* an adaptive row's measurement does not make it real-time, nor stop it being so */
   assert(cadence_apply_row(3600, 60) == 21600 && "a feed that merely went quiet is not real-time");
   assert(cadence_apply_row(60, 3600) == 3600 && !strcmp(cadence_mode_for_row(60, 3600), "realtime"));
-  printf("  realtime: declared < 3600 s keeps its interval under the global policy\n");
+  printf("  realtime: declared < 3600 s keeps its interval under the default floor\n");
   /* "declared" is a CHOICE now: an operator saves zeros, which stores a policy
    * that outranks the compiled default. */
   { const char *e0 = NULL; cadence_policy z = {0, 0, 0};

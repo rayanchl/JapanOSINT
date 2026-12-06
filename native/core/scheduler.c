@@ -2174,10 +2174,12 @@ void scheduler_loop(db_handle *db) {
    * first worker count that keeps the 6 h policy. Workers spend their time
    * waiting on upstreams, not on a core, so the count is not tied to cores. */
   /* DEFAULT 40 since 2026-12-06, the owner's decision (main's value). The
-   * readings above stand: 24 workers gave 75 runs a minute and 96 gave 296, so
-   * 40 does NOT complete a pass over the feeds inside the 6 h policy on that
-   * machine; 40 itself was not measured on this sink. JO_SCHED_WORKERS=96
-   * restores the measured setting. */
+   * readings above stand: 24 workers gave 75 runs a minute and 96 gave 296.
+   * 40 measured 2026-12-06 (15 min from an empty database, 4 cores): 216 runs a
+   * minute, 3.92M records, 0 refused, peak RSS 4.41 GB. Under the old global
+   * 6 h policy that missed the cadence (about 61 busy workers needed); the
+   * default policy is now declared-with-a-6-h-floor (core/cadence.c), which
+   * needs about 34. */
   int workers = (int)jo_env_long("JO_SCHED_WORKERS", 40, 1, 256);
   /* The pods are few, mostly short, and must never wait on the fleet. Two, so
    * one long LLM-bound pod (repair, enrichment) cannot hold the WAL

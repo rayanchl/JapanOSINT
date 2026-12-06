@@ -17,14 +17,19 @@
 
 #define CAD_MAX_SEC (366L * 86400L)   /* a year: anything slower is a typo */
 /* The compiled default when the database holds no policy and the environment
- * sets none: ONE system-wide cadence of six hours, the repository owner's
- * decision of 2026-10-22 ("this interval system should be osint software
- * wide"). Measured when it shipped (2026-10-22, 55,174 scheduled rows):
- * 594,367 runs/day as declared against 220,696 under this default. A row that must
- * be fresher is set from its own page (core/source_interval.h), which
- * outranks this; an operator who wants "declared" back saves zeros from the
- * Sources page, which stores a policy and so wins over this default. */
-#define CAD_DEFAULT_GLOBAL_SEC 21600L
+ * sets none. History: from 2026-10-22 it was ONE system-wide cadence of six
+ * hours (the owner's "this interval system should be osint software wide").
+ * Owner's decision 2026-12-06 (ENG-18): each row runs at its DECLARED interval,
+ * but never more often than every six hours - a FLOOR, not a global. Measured
+ * that day at the owner's 40 workers: the global 6 h forced 36,948 rows that
+ * declare weekly and 31,781 that declare daily to run four times a day, which
+ * needs about 61 busy workers (run times of a 15-minute boot, 2,868 rows
+ * measured, the rest at the 9.65 s mean); honouring the longer declared
+ * intervals needs about 34, inside 40. Real-time rows (declared under an hour)
+ * stay outside the policy. A row that must be fresher is set from its own
+ * page (core/source_interval.h), which outranks this; an operator who wants
+ * the global back saves global_interval_sec from the Sources page. */
+#define CAD_DEFAULT_MIN_SEC 21600L
 /* A scheduled row whose DECLARED interval is at or below this is a real-time
  * feed (wolfx-eew 10 s, jma-tsunami 60 s, odpt-train 30 s, ...) and the policy
  * does not apply to it. 0 disables the exemption. A per-source override still
@@ -109,7 +114,7 @@ void cadence_init(db_handle *db) {
       p = (cadence_policy){0, 0, 0, env_realtime()};
     }
     if (p.global_sec || p.min_sec || p.max_sec) src = "env";
-    else p.global_sec = CAD_DEFAULT_GLOBAL_SEC;   /* the compiled default: global 6 h */
+    else p.min_sec = CAD_DEFAULT_MIN_SEC;   /* the compiled default: declared, floor 6 h */
   }
   pthread_mutex_lock(&g_mu);
   g_pol = p; g_src = src;
