@@ -156,6 +156,42 @@ struct SourceSearchEnvelope: Decodable {
     let meta: SourceSearchMeta?
 }
 
+// ── GET /api/sources/semantic ──────────────────────────────────────────────
+
+/// One hit of the by-meaning source search. `kind` here is the service
+/// index's vocabulary (pivot | scheduled | pod | manual), not the registry
+/// row's.
+struct SourceSemanticHit: Decodable, Identifiable, Hashable {
+    let id: String
+    let name: String?
+    let category: String?
+    let kind: String?
+    let entity_types: [String]?
+    let score: Double?
+    let vector_rank: Int?
+    let keyword_rank: Int?
+
+    var displayName: String { (name?.isEmpty == false) ? name! : id }
+}
+
+struct SourceSemanticCoverage: Decodable, Hashable {
+    let cards_searched: Int?
+    let semantic_candidates: Int?
+    let keyword_candidates: Int?
+    let unready_kinds: [String]?
+}
+
+struct SourceSemanticEnvelope: Decodable {
+    let query: String?
+    let kind: String?
+    let k: Int?
+    let k_requested: Int?
+    let k_note: String?
+    let count: Int?
+    let results: [SourceSemanticHit]?
+    let coverage: SourceSemanticCoverage?
+}
+
 // ── Collectors (GET /api/collectors) ───────────────────────────────────────
 
 struct CollectorStatusCounts: Decodable, Hashable {
@@ -268,6 +304,7 @@ struct SourceDetailRegistry: Decodable, Hashable {
     let license: String?
     let layer: String?
     let layer_id: String?
+    let records_geocoded: Int?
     let free_tier: Bool?
     let curated_overlay: Bool?
     let is_entity_pivot: Bool?
@@ -336,6 +373,118 @@ struct SourceDetailData: Decodable, Hashable {
     let first_fetched: String?
     let first_published: String?
     let last_published: String?
+    let db_text_bytes: Double?
+    /// What was stored, by shape: record types, languages and which property
+    /// keys appear on the most recent records (all measured server-side).
+    let record_types: SourceCountedSet?
+    let languages: [SourceCountedValue]?
+    let field_inventory: SourceFieldInventory?
+    let bbox: SourceBBox?
+}
+
+/// One counted value of a histogram. The server names the label key per
+/// histogram (`record_type`, `language`, `key`).
+struct SourceCountedValue: Decodable, Hashable {
+    let key: String?
+    let record_type: String?
+    let language: String?
+    let count: Int?
+    var name: String { key ?? record_type ?? language ?? "—" }
+}
+
+struct SourceCountedSet: Decodable, Hashable {
+    let values: [SourceCountedValue]?
+    let shown: Int?
+    let total: Int?
+}
+
+struct SourceFieldInventory: Decodable, Hashable {
+    let sample_size: Int?
+    let fields: SourceCountedSet?
+}
+
+struct SourceBBox: Decodable, Hashable {
+    let min_lat: Double?
+    let max_lat: Double?
+    let min_lon: Double?
+    let max_lon: Double?
+}
+
+/// Any JSON value, for the part of the detail whose keys depend on the
+/// engine (`engine`: an hpengine row's declared request, parsing and paging;
+/// a hand-written collector's note). It is shown as the server wrote it, so a
+/// key the server adds appears without an app change, and a value of an
+/// unexpected type cannot fail the whole page.
+indirect enum SourceJSON: Decodable, Hashable {
+    case null
+    case bool(Bool)
+    case int(Int)
+    case double(Double)
+    case string(String)
+    case array([SourceJSON])
+    case object([String: SourceJSON])
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if c.decodeNil() { self = .null }
+        else if let v = try? c.decode(Bool.self) { self = .bool(v) }
+        else if let v = try? c.decode(Int.self) { self = .int(v) }
+        else if let v = try? c.decode(Double.self) { self = .double(v) }
+        else if let v = try? c.decode(String.self) { self = .string(v) }
+        else if let v = try? c.decode([SourceJSON].self) { self = .array(v) }
+        else if let v = try? c.decode([String: SourceJSON].self) { self = .object(v) }
+        else { self = .null }
+    }
+
+    /// Scalar and list-of-scalar values as text; nil for null, empty and
+    /// nested objects.
+    var text: String? {
+        switch self {
+        case .null: return nil
+        case .bool(let b): return b ? "yes" : "no"
+        case .int(let i): return String(i)
+        case .double(let d): return String(d)
+        case .string(let s): return s.isEmpty ? nil : s
+        case .array(let a):
+            let parts = a.compactMap { $0.text }
+            return parts.isEmpty ? nil : parts.joined(separator: " | ")
+        case .object: return nil
+        }
+    }
+
+    /// `label: text` lines for every value under this one, nested keys joined
+    /// with dots (`request.url`), headline keys first, the rest by name.
+    func lines(prefix: String = "") -> [(label: String, text: String)] {
+        guard case .object(let o) = self else {
+            if let t = text { return [(label: prefix, text: t)] }
+            return []
+        }
+        let head = ["engine", "mode", "want", "kind", "uses_entity", "entity_tokens",
+                    "request", "parsing", "detail_hop", "paging"]
+        let keys = o.keys.sorted { a, b in
+            let ia = head.firstIndex(of: a) ?? head.count
+            let ib = head.firstIndex(of: b) ?? head.count
+            return ia == ib ? a < b : ia < ib
+        }
+        var out: [(label: String, text: String)] = []
+        for k in keys {
+            guard let v = o[k] else { continue }
+            let label = prefix.isEmpty ? k : prefix + "." + k
+            if case .object = v {
+                out.append(contentsOf: v.lines(prefix: label))
+            } else if let t = v.text {
+                out.append((label: label, text: t))
+            }
+        }
+        return out
+    }
+}
+
+/// `GET /api/sources/:id/logs?limit=&offset=` — the run history beyond the
+/// detail's latest 20.
+struct SourceLogsEnvelope: Decodable {
+    let data: [SourceRunRow]?
+    let page: SourcePageInfo?
 }
 
 struct SourceNoticeCount: Decodable, Hashable {
@@ -387,6 +536,9 @@ struct SourceDetailEnvelope: Decodable {
     let notices: SourceDetailNotices?
     let runs: SourceDetailRuns?
     let pacing: SourceDetailPacing?
+    /// The declared mechanism: for an hpengine row its request, parsing,
+    /// detail hop and paging; for anything else the engine and a note.
+    let engine: SourceJSON?
     /// Newer servers also publish the layer id at the top level.
     let layer_id: String?
     let records_geocoded: Int?
@@ -468,6 +620,9 @@ struct CadenceEnvelope: Decodable {
     let updated_at: String?
     let updated_by: String?
     let estimate: CadenceEstimate?
+    /// From the server's own operator gate (`opgate_check`), as the settings
+    /// route's `can_write`; nil from an older server = not offered.
+    let can_write: Bool?
 }
 
 // ── Formatting helpers shared by the source screens ────────────────────────

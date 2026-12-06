@@ -57,6 +57,20 @@ extension API {
         return try await get("/api/sources/search", query: qs)
     }
 
+    /// `GET /api/sources/semantic?q=&kind=&k=` — the registry by MEANING (the
+    /// service-vector index, core/sourceindexapi.c). `kind` is the index's own
+    /// vocabulary: pivot | scheduled | pod | manual. The server clamps `k` to
+    /// 200 and answers 503 `service_index_unavailable` while the index is not
+    /// ready, which is surfaced as such by the caller (never as "no match").
+    func semanticSources(_ q: String, kind: String?, k: Int = 50) async throws -> SourceSemanticEnvelope {
+        var qs: [URLQueryItem] = [
+            URLQueryItem(name: "q", value: q),
+            URLQueryItem(name: "k", value: String(k)),
+        ]
+        if let kind, !kind.isEmpty { qs.append(URLQueryItem(name: "kind", value: kind)) }
+        return try await get("/api/sources/semantic", query: qs)
+    }
+
     /// Every collector and group with its tallies (a few hundred rows).
     func collectorTree() async throws -> CollectorsEnvelope {
         try await get("/api/collectors")
@@ -86,6 +100,15 @@ extension API {
         try await get("/api/sources/\(API.pathEscape(id))/detail")
     }
 
+    /// Older runs of one source, newest first. The detail carries the latest
+    /// 20 and says how many exist; this is how the rest is read.
+    func sourceLogs(_ id: String, limit: Int = 50, offset: Int = 0) async throws -> SourceLogsEnvelope {
+        try await get("/api/sources/\(API.pathEscape(id))/logs", query: [
+            URLQueryItem(name: "limit", value: String(limit)),
+            URLQueryItem(name: "offset", value: String(offset)),
+        ])
+    }
+
     /// The small-model summary. Slow on a cold cache (it calls a model), so
     /// it gets its own generous timeout.
     func sourceSummary(_ id: String, refresh: Bool = false) async throws -> SourceSummaryResponse {
@@ -113,6 +136,19 @@ extension API {
     /// The system-wide cadence policy and what it costs in runs a day.
     func cadencePolicy() async throws -> CadenceEnvelope {
         try await get("/api/sources/cadence")
+    }
+
+    /// `PUT /api/sources/cadence` (platform operator; 403 otherwise). Each
+    /// field is whole seconds: 0 clears it, nil leaves it as it is. Takes
+    /// effect in the running scheduler without a restart; the answer is the
+    /// new policy with its cost.
+    func putCadencePolicy(global: Int?, min: Int?, max: Int?) async throws -> CadenceEnvelope {
+        var body: [String: Any] = [:]
+        if let global { body["global_interval_sec"] = global }
+        if let min { body["min_interval_sec"] = min }
+        if let max { body["max_interval_sec"] = max }
+        let data = try JSONSerialization.data(withJSONObject: body)
+        return try await put("/api/sources/cadence", body: data)
     }
 
     /// `schedule_mode` of one source (`GET /api/sources/:id`, the sources row).

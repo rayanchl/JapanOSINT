@@ -21,6 +21,7 @@ struct SourceDashboardTab: View {
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var favs: CollectorFavorites
     @EnvironmentObject var nav: MapNavigation
+    @EnvironmentObject var auth: AuthSession
     @Environment(\.theme) private var theme
 
     /// Rows per request, as on the web Sources page.
@@ -63,6 +64,10 @@ struct SourceDashboardTab: View {
     @State private var statusFilter: String?
     @State private var healthFilter: String?
     @State private var categoryFilter: String?
+    @State private var groupFilter: String?
+    @State private var engineFilter: String?
+    /// Search by meaning (`/api/sources/semantic`) instead of by name.
+    @State private var semanticMode = false
 
     var body: some View {
         Group {
@@ -77,10 +82,19 @@ struct SourceDashboardTab: View {
                             emptyState
                         }
                         if isFlat {
-                            // Matching collectors first (a handful, filtered
-                            // by name locally), then the server's source hits.
-                            if isSearching { collectorsList }
-                            flatResults
+                            if isSearching { searchModePicker }
+                            if isSearching && semanticMode {
+                                // The registry by MEANING: the server's
+                                // service-vector index, not a name match.
+                                SemanticSourceResults(query: trimmedSearch) { id in
+                                    selected = SourceRef(id: id)
+                                }
+                            } else {
+                                // Matching collectors first (a handful, filtered
+                                // by name locally), then the server's source hits.
+                                if isSearching { collectorsList }
+                                flatResults
+                            }
                             summaryCards
                         } else {
                             summaryCards
@@ -344,6 +358,7 @@ struct SourceDashboardTab: View {
 
     private var filtersAreActive: Bool {
         kindFilter != nil || statusFilter != nil || healthFilter != nil || categoryFilter != nil
+            || groupFilter != nil || engineFilter != nil
     }
 
     /// A search or any filter switches the screen from the collector tree to
@@ -357,17 +372,31 @@ struct SourceDashboardTab: View {
         q.status = statusFilter
         q.health = healthFilter
         q.category = categoryFilter
+        q.group = groupFilter
+        q.engine = engineFilter
         return q
     }
 
     /// Identity of the current query; `.task(id:)` re-runs when it changes.
     private var flatKey: String {
         [trimmedSearch, kindFilter ?? "", statusFilter ?? "",
-         healthFilter ?? "", categoryFilter ?? ""].joined(separator: "|")
+         healthFilter ?? "", categoryFilter ?? "",
+         groupFilter ?? "", engineFilter ?? "",
+         semanticMode ? "sem" : "name"].joined(separator: "|")
+    }
+
+    private var searchModePicker: some View {
+        Picker("Search mode", selection: $semanticMode) {
+            Text("By name").tag(false)
+            Text("By meaning").tag(true)
+        }
+        .pickerStyle(.segmented)
     }
 
     private func runFlatSearch() async {
-        guard isFlat else {
+        // By-meaning mode has its own request (SemanticSourceResults); the
+        // name search is not sent for a list that is not shown.
+        guard isFlat, !(isSearching && semanticMode) else {
             flatToken += 1          // drop any answer still in flight
             flatRows = []
             flatPage = nil
@@ -450,6 +479,11 @@ struct SourceDashboardTab: View {
         (set?.values ?? []).first(where: { $0.keyText == key })?.count ?? 0
     }
 
+    private func facetLabel(_ set: SourceFacetSet?, _ key: String) -> String {
+        if let l = (set?.values ?? []).first(where: { $0.keyText == key })?.label, !l.isEmpty { return l }
+        return key
+    }
+
     private func choose(_ current: String?, _ v: String) -> String? {
         current == v ? nil : v
     }
@@ -463,9 +497,29 @@ struct SourceDashboardTab: View {
                 statusFilter = nil
                 healthFilter = nil
                 categoryFilter = nil
+                groupFilter = nil
+                engineFilter = nil
             },
             onDone: { showFilters = false }
         ) {
+            FilterMultiSelectSection(
+                title: "Group",
+                items: facetItems(f?.groups),
+                emptyText: "No facets loaded yet",
+                label: { facetLabel(f?.groups, $0) },
+                count: { facetCount(f?.groups, $0) },
+                isSelected: { groupFilter == $0 },
+                toggle: { groupFilter = choose(groupFilter, $0) }
+            )
+            FilterMultiSelectSection(
+                title: "Engine",
+                items: facetItems(f?.engines),
+                emptyText: "No facets loaded yet",
+                label: { $0 },
+                count: { facetCount(f?.engines, $0) },
+                isSelected: { engineFilter == $0 },
+                toggle: { engineFilter = choose(engineFilter, $0) }
+            )
             FilterMultiSelectSection(
                 title: "Kind",
                 items: facetItems(f?.kinds),
@@ -626,6 +680,7 @@ struct SourceDashboardTab: View {
             rowsError: collectorErrors[c.id],
             isRefreshing: refreshing.contains(c.id),
             refreshError: refreshError[c.id],
+            canRun: auth.canRunSources,
             toggleFavorite: { favs.toggle(c.id) },
             toggleExpand: { toggleExpand(c.id) },
             loadMore: { Task { await loadCollectorRows(c.id, reset: false) } },
@@ -741,6 +796,137 @@ struct SourceDashboardTab: View {
     }
 }
 
+// ── Sources found by meaning ───────────────────────────────────────────────
+
+/// `GET /api/sources/semantic` — the registry searched by what a source does
+/// (vector + keyword candidates fused by the server), the web Sources page's
+/// "by meaning" toggle. Each hit opens the source's own sheet, where an entity
+/// pivot has its entity field. A 503 is the server saying its index is not
+/// ready and is shown as that, never as "nothing matches".
+struct SemanticSourceResults: View {
+    let query: String
+    let onSelect: (String) -> Void
+
+    @EnvironmentObject var apiClient: APIClient
+    @Environment(\.theme) private var theme
+
+    /// Index vocabulary: nil = any, "pivot", "scheduled".
+    @State private var kind: String? = nil
+    @State private var envelope: SourceSemanticEnvelope?
+    @State private var loading = false
+    @State private var errorText: String?
+
+    private var key: String { query + "|" + (kind ?? "") }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Picker("Kind", selection: $kind) {
+                Text("Any").tag(String?.none)
+                Text("Entity pivots").tag(String?.some("pivot"))
+                Text("Scheduled feeds").tag(String?.some("scheduled"))
+            }
+            .pickerStyle(.segmented)
+
+            if loading && envelope == nil {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Searching the source index by meaning…")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                }
+            }
+            if let errorText {
+                Text(errorText)
+                    .font(.caption)
+                    .foregroundStyle(theme.danger)
+            }
+            if let env = envelope, errorText == nil {
+                let rows = env.results ?? []
+                Text(headline(env, shown: rows.count))
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(theme.textMuted)
+                if rows.isEmpty {
+                    Text("The index returned no source for this query.")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                }
+                LazyVStack(spacing: 1) {
+                    ForEach(rows) { hit in
+                        Button { onSelect(hit.id) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(hit.displayName)
+                                    .font(.subheadline)
+                                    .foregroundStyle(theme.text)
+                                    .lineLimit(1)
+                                Text(hitLine(hit))
+                                    .font(.caption2)
+                                    .foregroundStyle(theme.textMuted)
+                                    .lineLimit(2)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(8)
+                            .background(theme.surfaceElevated)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+        }
+        // A new query or kind cancels the one in flight; the pause keeps a
+        // burst of keystrokes to one embedding request.
+        .task(id: key) { await ask() }
+    }
+
+    private func headline(_ env: SourceSemanticEnvelope, shown: Int) -> String {
+        var s = "Top \(shown.formatted()) by meaning"
+        if let k = env.k { s += " (k=\(k.formatted()))" }
+        if let note = env.k_note, !note.isEmpty { s += " · \(note)" }
+        if let c = env.coverage {
+            if let n = c.cards_searched { s += " · \(n.formatted()) source cards searched" }
+            if let un = c.unready_kinds, !un.isEmpty {
+                s += " · not indexed yet: " + un.joined(separator: ", ")
+            }
+        }
+        return s
+    }
+
+    private func hitLine(_ hit: SourceSemanticHit) -> String {
+        var parts: [String] = [hit.id]
+        if let k = hit.kind, !k.isEmpty { parts.append(k) }
+        if let c = hit.category, !c.isEmpty { parts.append(c) }
+        if let e = hit.entity_types, !e.isEmpty { parts.append("for " + e.joined(separator: ", ")) }
+        return parts.joined(separator: " · ")
+    }
+
+    private func ask() async {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return }
+        do { try await Task.sleep(nanoseconds: 500_000_000) } catch { return }
+        loading = true
+        defer { loading = false }
+        do {
+            let env = try await apiClient.api.semanticSources(q, kind: kind)
+            envelope = env
+            errorText = nil
+        } catch {
+            if Task.isCancelled { return }      // superseded by a newer query
+            envelope = nil
+            if case APIError.http(let code, let body) = error, code == 503 {
+                // The body is {error:"service_index_unavailable", reason:"…"}:
+                // say the server's own reason rather than a guess.
+                var line = "The meaning index cannot answer right now (server answered 503)."
+                if let data = body.data(using: .utf8),
+                   let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   let reason = obj["reason"] as? String, !reason.isEmpty {
+                    line += " " + reason + "."
+                }
+                errorText = line + " Search by name meanwhile."
+            } else {
+                errorText = "Search by meaning failed: \(error.localizedDescription)"
+            }
+        }
+    }
+}
+
 // ── A bounded list's footer ────────────────────────────────────────────────
 
 /// "Showing N of M" plus load-more for any server-paged list. A list that is
@@ -807,6 +993,9 @@ struct CollectorRow: View {
     let rowsError: String?
     let isRefreshing: Bool
     let refreshError: String?
+    /// The server lets only a platform operator or the workspace's
+    /// owner/admin run a source; for anyone else "Run all" is not offered.
+    let canRun: Bool
     let toggleFavorite: () -> Void
     let toggleExpand: () -> Void
     let loadMore: () -> Void
@@ -889,6 +1078,7 @@ struct CollectorRow: View {
     /// and each next page is requested as the footer scrolls into view.
     private var expandedBody: some View {
         LazyVStack(spacing: 1) {
+            collectorFacts
             ForEach(rows) { src in
                 SourceRow(row: src) { selectSource(src) }
             }
@@ -899,10 +1089,37 @@ struct CollectorRow: View {
                         error: rowsError,
                         noun: "sources",
                         loadMore: loadMore)
-            refreshFooter
+            if canRun { refreshFooter }
         }
         .padding(.horizontal, 6)
         .padding(.bottom, 6)
+    }
+
+    /// What the server says this collector is made of: its description and how
+    /// its sources split by kind (scheduled feeds, entity pivots, pods,
+    /// unreachable rows), with the notices it has stored.
+    private var collectorFacts: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let d = collector.description, !d.isEmpty {
+                Text(d).font(.caption2).foregroundStyle(theme.textMuted)
+            }
+            Text(kindLine)
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(theme.textMuted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(8)
+        .background(theme.surfaceElevated)
+    }
+
+    private var kindLine: String {
+        var parts: [String] = []
+        if let n = collector.scheduled, n > 0 { parts.append("\(n.formatted()) scheduled") }
+        if let n = collector.pivots, n > 0 { parts.append("\(n.formatted()) entity pivots") }
+        if let n = collector.unreachable, n > 0 { parts.append("\(n.formatted()) unreachable") }
+        if let n = collector.items { parts.append("\(n.formatted()) items stored") }
+        if let n = collector.notices, n > 0 { parts.append("\(n.formatted()) notices") }
+        return parts.isEmpty ? "No counts reported." : parts.joined(separator: " · ")
     }
 
     private var refreshFooter: some View {
