@@ -192,6 +192,17 @@ WANT_TYPES = {
 }
 
 
+# What a hand-written pivot that refused a WORD is then offered, one call per
+# shape (`run --probe-shapes`). Which of them it makes a request for is the
+# evidence for what its card should say; nothing here decides that.
+PROBE_SHAPES = collections.OrderedDict([
+    ("ip", "8.8.8.8"), ("domain", "github.com"), ("number", "320193"),
+    ("coords", "35.6812,139.7671"), ("email", "test@example.com"),
+    ("hash", WANT_SAMPLE["hash"]), ("phone", "+14155550132"),
+    ("cve", "CVE-2021-44228"),
+])
+
+
 def want_ok(want, e):
     """lib/hpengine.c hp_matches(), for the gates a sample has to pass."""
     hexd = "0123456789abcdefABCDEF"
@@ -719,6 +730,16 @@ def cmd_run(a):
         if missing:
             raise SystemExit("not an entity pivot (per --list-pivots): %s"
                              % ", ".join(sorted(missing)))
+    if a.probe_shapes:
+        # second pass: the unlabelled pivots the recorded sweep never got to
+        # ask, offered each shape in turn under type "shape:<name>"
+        refused = {r["id"] for r in reclass(load(a.out))
+                   if r.get("verdict") == "NOT_ASKED" and r.get("type") == "unlabelled"}
+        plan = [dict(p, type="shape:" + name, entity=e, basis="probe")
+                for p in plan if p["id"] in refused and p["type"] == "unlabelled"
+                for name, e in PROBE_SHAPES.items()
+                if want_ok(p["want"], e)]
+        a.resume = True
     if a.shard:
         i, n = (int(x) for x in a.shard.split("/"))
         if not 1 <= i <= n:
@@ -924,9 +945,12 @@ def write_tsv(recs, path):
 
 
 def cmd_summary(a):
-    recs = reclass(load(a.sweep))
+    allrecs = reclass(load(a.sweep))
     if a.tsv:
-        write_tsv(recs, a.tsv)
+        write_tsv(allrecs, a.tsv)
+    # the shape probes are a second question about pivots already counted
+    probes = [r for r in allrecs if r["type"].startswith("shape:")]
+    recs = [r for r in allrecs if not r["type"].startswith("shape:")]
     by = collections.Counter(r.get("verdict") for r in recs)
     pivots = {r["id"] for r in recs}
     print("%d calls over %d pivots" % (len(recs), len(pivots)))
@@ -966,6 +990,26 @@ def cmd_summary(a):
          "neither did a word or a number)",
          lambda r: r.get("verdict") == "NOT_ASKED" and r.get("type") == "unlabelled"),
     ]
+    if probes:
+        took = collections.OrderedDict()
+        for r in probes:
+            took.setdefault(r["id"], [])
+            if r.get("verdict") != "NOT_ASKED":
+                took[r["id"]].append("%s=%s" % (r["type"][6:], r.get("verdict")))
+        some = [(i, t) for i, t in took.items() if t]
+        print("\nshape probes: %d unlabelled pivots that refused their sample were offered "
+              "%d shapes; %d made a request for at least one, %d for none"
+              % (len(took), len(PROBE_SHAPES), len(some), len(took) - len(some)))
+        for i, t in some[:a.max_list]:
+            print("  %-36s %s" % (i, " ".join(t)))
+        none = [i for i, t in took.items() if not t]
+        if none:
+            print("  none: %s" % ", ".join(none))
+        ps = collections.Counter(tuple(sorted({(s["tool"], s["kind"], s.get("at"))
+                                 for s in r.get("sanitizer") or [] if san_is_ours(s)}))
+                                 for r in probes)
+        ps.pop((), None)
+        print("  sanitizer findings in the probe pass: %s" % (dict(ps) or "none"))
     for title, pred in lists:
         hit = [r for r in recs if pred(r)]
         print("\n%s: %d" % (title, len(hit)))
@@ -1171,6 +1215,9 @@ def main():
                    help="JO_PAGE_MAX for each call (0 = the row's own ceiling)")
     p.add_argument("--leaks", action="store_true", help="detect_leaks=1 (noisy)")
     p.add_argument("--quiet", action="store_true")
+    p.add_argument("--probe-shapes", action="store_true",
+                   help="second pass over --out: offer each unlabelled pivot that made "
+                        "no request for its sample one value of every PROBE_SHAPES shape")
     p.add_argument("--redo-stale", action="store_true",
                    help="with --resume: call again any (id,type) whose recorded entity "
                         "is not the one today's plan would ask (a changed sample table)")
