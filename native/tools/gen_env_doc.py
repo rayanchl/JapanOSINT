@@ -28,6 +28,11 @@ READER = r"jo_env_(?:ll|long|int|double)(?:_strict)?|jo_env_bool|jo_env_str"
 HELPERS = (r"(?:getenv|jo_getenv|jo_env|env_days|env_int|env_long|env_ll|env_double|env_pos|"
            r"env_nonempty|env_truthy|env_str|sanc_env_int|" + READER + r")")
 CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"')
+# An hpengine row names its credential as data — `.key_env = "NAME"` — and
+# lib/hpengine.c reads it with getenv(s->key_env): a name the CALL scan above
+# cannot see. 41 such credentials behind GATED pivots were on no page at all
+# (pivot repair 2026-12-06), so they are scanned for too.
+KEY_ENV = re.compile(r'\.key_env\s*=\s*"([A-Z][A-Z0-9_]*)"')
 NUM = re.compile(r'^\(?-?\d[\d.]*[uUlLfF]*\)?$|^"[^"]*"$|^(?:true|false)$')
 # A page-ceiling knob handed to lib/pagewalk.c as a string (pw_page_ceiling /
 # pw_walk_list legacy_env); pagewalk reads it with jo_env_int_strict(1..INT_MAX).
@@ -100,6 +105,8 @@ def scan():
             if m.group(1) != "JO_PAGE_MAX":
                 where[m.group(1)].add(rel)
                 ranges[m.group(1)].add("1..INT_MAX")
+        for m in KEY_ENV.finditer(text):
+            where[m.group(1)].add(rel)
     return where, defaults, ranges
 
 
@@ -119,7 +126,7 @@ def render(where, defaults, ranges):
         "Every variable the native tree reads, found by a static scan of `core/`, `lib/`, "
         "`collectors/`, `main.c` and `registry.c` for `getenv(\"NAME\")`, `jo_getenv` (a credential a workspace key can supply) and "
         "the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, "
-        "their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`. **Default** is shown only where "
+        "their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = \"NAME\"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where "
         "the call site spells a literal (a blank means the default is computed, handled by the caller, or "
         "the variable is optional). **Range** is the reader's min..max as spelled at the call site: "
         "unset/empty gives the default, garbage gives the default with one stderr line, and out of range "

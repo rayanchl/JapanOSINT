@@ -165,11 +165,17 @@ static const hp_source HP_EXPOSURE_GEO[] = {
     .name_ja = "NASA CMR — 観測データ検索", .category = "satellite",
     .portal = "https://cmr.earthdata.nasa.gov", .record_type = "eo-granule",
     .tags = "\"satellite\",\"imagery\"", .free_tier = 1,
-    .url = "https://cmr.earthdata.nasa.gov/search/granules.json?keyword={q}&page_size=40",
+    /* short_name, not keyword (2026-12-06): the CMR refuses a granule search
+     * across all collections with HTTP 400 "The CMR does not allow querying
+     * across granules in all collections", so keyword= never answered. A
+     * collection's short name is honoured (MOD11A1 answers granules, an
+     * impossible name an empty feed). hptest 10g. */
+    .url = "https://cmr.earthdata.nasa.gov/search/granules.json?short_name={q}&page_size=40",
     .array_path = "feed.entry", .title_keys = "title,dataset_id", .id_keys = "id",
     .date_keys = "time_start",
     .description = "NASA's common metadata repository — individual satellite data "
-      "granules matching a place or instrument, with acquisition time, spatial extent "
+      "granules of one data collection named by its short name (MOD11A1, ATL03), "
+      "with acquisition time, spatial extent "
       "and direct download links across every NASA DAAC" },
 };
 

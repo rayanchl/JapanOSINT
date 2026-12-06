@@ -1493,9 +1493,13 @@ static const hp_source HP3B19_FINANCE[] = {
     .record_type = "exchange-rate",
     .tags = "\"poland\",\"centralbank\",\"fx\",\"rates\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.nbp.pl/api/exchangerates/rates/a/{ql}/last/{qd}?format=json",
+    /* last/255, the API's own maximum: the count was {qd} — the digits of the
+     * same entity whose lower-cased whole was the currency code, so "usd"
+     * had no count and "usd10" was no currency (2026-12-06; hptest 10h;
+     * 256 answers 400). */
+    .url = "https://api.nbp.pl/api/exchangerates/rates/a/{ql}/last/255?format=json",
     .array_path = "rates",
-    .description = "The last N published mid rates for a single currency against the "
+    .description = "The last 255 published mid rates (the API's maximum) for a single currency against the "
       "zloty, each with the NBP table number that fixed it and its "
       "effective date. Per-currency history rather than a daily "
       "cross-section is what a time series needs, and the table number "

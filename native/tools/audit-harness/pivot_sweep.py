@@ -168,6 +168,34 @@ WANT_SAMPLE = {
     "eth": "0x00000000219ab540356cBB839Cbe05303d7705Fa",    # the deposit contract
     "btc": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",            # the genesis address
 }
+# core/route_types.h's finer vocabulary (`--list-pivots` column route_types).
+# A row of core/route_labels.def that names its own sample (route_sample) is
+# asked that; otherwise the first of its types that has a sample here. Types
+# with no default here (tax_id, package, date, identifier, vehicle) are
+# formats per source, so a row of those types carries its own sample or is
+# asked as before.
+ROUTE_SAMPLE = {
+    "ip": "8.8.8.8", "domain": "github.com", "url": "https://example.org/",
+    "email": "test@example.com", "phone": "+14155550132", "asn": "AS15169",
+    "subnet": "8.8.8.0/24", "hash": "44d88612fea8a8f36de82e1278abb02f",
+    "cve": "CVE-2021-44228", "mac": "00:1A:11:00:00:00",   # Google's OUI
+    "coordinates": "35.6812,139.7671",                     # Tokyo Station
+    "crypto": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "person": "Linus Torvalds", "company": "Toyota", "username": "torvalds",
+    "address": "Tokyo", "vessel": "9074729", "flight": "3c6444",
+    "document": "10.1038/nature12373",
+    "security": "US0378331005",                            # Apple Inc. ISIN
+    "country": "JP",
+}
+
+
+def route_labels(piv):
+    """-> [type, …] primary first, from the route_types column ('' = none)."""
+    lab = piv.get("route_types") or ""
+    prim, _, acc = lab.partition("|")
+    return [t for t in prim.split(",") + acc.split(",") if t and t != "*"]
+
+
 # An unlabelled pivot with no shape gate: a hint from its own id, else a word.
 ID_HINTS = [
     (re.compile(r"CVE|VULN|NVD|EXPLOIT|KEV"), "CVE-2021-44228"),
@@ -236,6 +264,9 @@ def sample_for(piv, typ):
     tell a call that tested the row from one that tested this table."""
     want = piv["want"]
     digit_token = bool(re.search(r"\{q[dc]\}", piv.get("url") or ""))
+    own = piv.get("route_sample") or ""
+    if own and want_ok(want, own):
+        return own, "label:sample"
     if typ != "unlabelled":
         for fact in piv["provenance"].split(","):
             kind, _, val = fact.partition(":")
@@ -253,6 +284,10 @@ def sample_for(piv, typ):
         return WANT_SAMPLE.get(want, e), "want:" + want
     if want in WANT_SAMPLE:
         return WANT_SAMPLE[want], "want:" + want
+    for t in route_labels(piv):
+        e = ROUTE_SAMPLE.get(t)
+        if e and want_ok(want, e) and (not digit_token or any(c.isdigit() for c in e)):
+            return e, "label:" + t
     # an unlabelled row whose URL takes the entity's DIGITS ({qd}, {qc}): a
     # word expands to nothing and the engine skips the row unasked
     if digit_token:
@@ -1053,7 +1088,26 @@ def self_test():
         check("PARAM_SAMPLE[%s] type" % k, table.get(k, "").lower(), t)
     check("every card type has a sample", sorted(TYPE_SAMPLE),
           sorted(set(v.lower() for v in table.values())))
+    # 2b. ROUTE_SAMPLE speaks core/route_types.c's vocabulary, and each value
+    #     passes the gate of the shape it stands for
+    rsrc = open(os.path.join(NATIVE, "core", "route_types.c"), encoding="utf-8").read()
+    m = re.search(r"RT_NAMES\[RT_COUNT\] = \{(.*?)\};", rsrc, re.S)
+    names = set(re.findall(r'"([a-z_]+)"', m.group(1))) if m else set()
+    check("route type names found", len(names) >= 26, True)
+    for t in ROUTE_SAMPLE:
+        check("ROUTE_SAMPLE[%s] is a route type" % t, t in names, True)
+    for t in ("ip", "domain", "email", "asn", "hash"):
+        check("ROUTE_SAMPLE[%s] passes its gate" % t, want_ok(t, ROUTE_SAMPLE[t]), True)
     # 3. the sample a row is asked with
+    piv = {"id": "X", "want": "any", "provenance": "", "url": "https://x.example/{q}",
+           "route_types": "package", "route_sample": "serde"}
+    check("the row's own sample first", sample_for(piv, "unlabelled"), ("serde", "label:sample"))
+    piv = {"id": "X", "want": "ip", "provenance": "", "route_types": "", "route_sample": "serde"}
+    check("an own sample that fails the gate is not asked",
+          sample_for(piv, "unlabelled"), ("8.8.8.8", "want:ip"))
+    piv = {"id": "X", "want": "any", "provenance": "", "url": "https://x.example/{q}",
+           "route_types": "ip|domain", "route_sample": ""}
+    check("a label's type sample", sample_for(piv, "unlabelled"), ("8.8.8.8", "label:ip"))
     piv = {"id": "X", "want": "numeric", "provenance": "param:imo"}
     check("param beats type", sample_for(piv, "vessel"), ("9074729", "param:imo"))
     piv = {"id": "X", "want": "numeric", "provenance": "param:company"}

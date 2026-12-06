@@ -359,6 +359,95 @@ static void test_eval_set_ids(void) {
          "registered pivots\n", rows, bare, sent, ids);
 }
 
+/* 6. core/route_labels.def: each sample is a value of the row's own label
+ * and passes the row's own hpengine gate — a sample the gate would skip
+ * measures nothing, and one of the wrong shape measures the table. The new
+ * vocabulary has names, and a type with a shape is checked against it. */
+static void test_label_samples(void) {
+  for (int b = 18; b < RT_COUNT; b++)
+    CHECK(route_type_name(b) && route_type_bit(route_type_name(b)) == (1u << b),
+          "type bit %d has a name", b);
+  if (getenv("JO_TEST_REGISTRY_STRIDE")) { printf("  (sampled registry: samples skipped)\n"); return; }
+  int n = 0;
+  const char *types;
+  for (int i = 0; route_table_row(i, &types); i++) {
+    const char *id = route_table_row(i, NULL);
+    const char *smp = route_pivot_sample(id);
+    if (!smp) continue;
+    n++;
+    unsigned prim = 0; int any = 0;
+    unsigned all = route_pivot_types(id, &prim, &any);
+    if (!prim && any) continue;                      /* free text: any word */
+    unsigned first = prim ? prim : all;
+    int b = 0;
+    while (b < RT_COUNT && !(first & (1u << b))) b++;
+    if (b == RT_COUNT) continue;
+    const char *t = route_type_name(b);
+    char why[200] = "";
+    CHECK(route_pivot_accepts(id, t, smp, why, sizeof why) != 0,
+          "%s: its own sample \"%s\" is refused as %s: %s", id, smp, t, why);
+    const char *sh = route_shape_type(smp);
+    if (route_shape_authoritative(t))
+      CHECK(sh && !strcmp(sh, t), "%s: sample \"%s\" is not %s-shaped", id, smp, t);
+  }
+  /* the table's notation round-trips through the label --list-pivots prints */
+  char lab[128];
+  CHECK(!strcmp(route_pivot_label("IP_GEOLOCATION", lab, sizeof lab), "ip|domain"),
+        "label notation: %s", lab);
+  CHECK(!strcmp(route_pivot_label("NEWS_ARCHIVE", lab, sizeof lab), "|*"),
+        "free text notation: %s", lab);
+  CHECK(!strcmp(route_pivot_label("NO_SUCH_PIVOT", lab, sizeof lab), ""), "unknown");
+  printf("  ok: %d table samples fit their own label and gate\n", n);
+}
+
+/* 7. Every type a label can carry is one the analysis model can NAME: in
+ * the schema's entity-type enum, in the extraction grammar's etype rule and
+ * in the prompt's type list (core/prompts.c). Added 2026-12-06 with the
+ * eight label types — six of them (document, package, security, date,
+ * country, identifier) were in none of the three, so the model could never
+ * emit them and the labels could only ever refuse. */
+static void test_vocabulary_in_schema(void) {
+  char *schema = slurp("grammars/osint_analysis.schema.json");
+  char *gbnf = slurp("grammars/entity_extraction.gbnf");
+  char *prompts = slurp("native/core/prompts.c");
+  CHECK(schema && gbnf && prompts, "schema, grammar and prompts readable");
+  if (!schema || !gbnf || !prompts) { free(schema); free(gbnf); free(prompts); return; }
+  /* the prompt's list only: ENTITY_TYPES_PROMPT up to its closing ';' */
+  char *plist = strstr(prompts, "ENTITY_TYPES_PROMPT =");
+  char *pend = plist ? strchr(plist, ';') : NULL;
+  CHECK(plist && pend, "ENTITY_TYPES_PROMPT found in core/prompts.c");
+  if (!plist || !pend) { free(schema); free(gbnf); free(prompts); return; }
+  *pend = 0;
+  cJSON *j = cJSON_Parse(schema);
+  const cJSON *en = NULL;
+  const cJSON *props = j ? cJSON_GetObjectItem(j, "properties") : NULL;
+  const cJSON *ents = props ? cJSON_GetObjectItem(props, "entities") : NULL;
+  const cJSON *items = ents ? cJSON_GetObjectItem(ents, "items") : NULL;
+  const cJSON *ip = items ? cJSON_GetObjectItem(items, "properties") : NULL;
+  const cJSON *ty = ip ? cJSON_GetObjectItem(ip, "type") : NULL;
+  en = ty ? cJSON_GetObjectItem(ty, "enum") : NULL;
+  CHECK(cJSON_IsArray(en), "the schema's entity type enum was found");
+  for (int b = 0; b < RT_COUNT; b++) {
+    const char *t = route_type_name(b);
+    int in_enum = 0;
+    const cJSON *e;
+    cJSON_ArrayForEach(e, en)
+      if (cJSON_IsString(e) && !strcmp(e->valuestring, t)) in_enum = 1;
+    char q[48];
+    snprintf(q, sizeof q, "\"%s\"", t);                /* "tax_id" in the gbnf */
+    char w1[48], w2[48];
+    snprintf(w1, sizeof w1, " %s,", t);
+    snprintf(w2, sizeof w2, " %s\\n", t);             /* " tax_id\n" in the C source */
+    CHECK(in_enum, "type %s is not in the schema's entity enum", t);
+    CHECK(strstr(gbnf, q) != NULL, "type %s is not in entity_extraction.gbnf", t);
+    CHECK(strstr(plist, w1) != NULL || strstr(plist, w2) != NULL,
+          "type %s is not in the prompt's type list", t);
+  }
+  cJSON_Delete(j);
+  free(schema); free(gbnf); free(prompts);
+  printf("  ok: all %d label types are nameable by the analysis model\n", RT_COUNT);
+}
+
 int main(void) {
   printf("test_route_types (registry: %d sources)\n", registry_count());
   test_shapes();
@@ -368,6 +457,8 @@ int main(void) {
   test_labels_and_gate();
   test_fewshot_is_never_contradicted();
   test_eval_set_ids();
+  test_label_samples();
+  test_vocabulary_in_schema();
   if (fails) { printf("test_route_types: %d FAILED\n", fails); return 1; }
   printf("test_route_types: ok\n");
   return 0;

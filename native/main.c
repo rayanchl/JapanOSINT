@@ -42,6 +42,7 @@
 #include "core/evidence.h"
 #include "core/source_card.h"
 #include "core/feeddisc.h"
+#include "core/route_types.h"   /* route_pivot_label — --list-pivots */
 #include "lib/hpengine.h"       /* hp_spec_get — --list-pivots */
 #include "source.h"
 #include <stdio.h>
@@ -277,7 +278,8 @@ int main(int argc, char **argv) {
       "hash", "icao24", "eth", "btc", "asn" };
     const source_card *cards = NULL;
     int n = source_cards_all(&cards);
-    printf("id\tcollector\tengine\tentity_types\tprovenance\twant\tkey_env\tmethod\turl\n");
+    printf("id\tcollector\tengine\tentity_types\tprovenance\twant\tkey_env\tmethod\turl"
+           "\troute_types\troute_sample\n");
     for (int k = 0; cards && k < n; k++) {
       const source_def *d = cards[k].def;
       if (!registry_is_entity_pivot(d)) continue;
@@ -297,6 +299,13 @@ int main(int argc, char **argv) {
              h && h->key_env ? h->key_env : "-",
              h ? (h->post_body ? "POST" : "GET") : "-");
       for (const char *p = url; *p; p++)        /* a url never holds these; a row must stay a row */
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      /* core/route_types.h's finer label and the table's sample — the
+       * sweep's sample comes from here when the card cannot say */
+      char lab[256];
+      const char *smp = route_pivot_sample(d->id);
+      printf("\t%s\t", route_pivot_label(d->id, lab, sizeof lab));
+      for (const char *p = smp ? smp : ""; *p; p++)
         putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
       putchar('\n');
     }

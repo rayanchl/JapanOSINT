@@ -434,7 +434,10 @@ static void bound_name(const char *s, size_t p, char *key, size_t cap) {
   key[k] = 0;
 }
 
-static unsigned scan_template(const char *s, char *prov, size_t cap) {
+/* `wallet`: the row's gate is a blockchain-address shape, so a parameter
+ * named `address` is the wallet and not a place (2026-12-06: seven ETH/BTC
+ * rows were labelled `place`, pivot sweep finding B). */
+static unsigned scan_template_x(const char *s, char *prov, size_t cap, int wallet) {
   unsigned m = 0;
   if (!s) return 0;
   for (size_t i = 0; s[i]; i++) {
@@ -448,6 +451,7 @@ static unsigned scan_template(const char *s, char *prov, size_t cap) {
     if (!strcmp(tok, "qu")) { m |= SC_ET_EMAIL; prov_add(prov, cap, "token", "qu"); }
     char key[48];
     bound_name(s, i, key, sizeof key);
+    if (wallet && !strcmp(key, "address")) key[0] = 0;
     for (size_t t = 0; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
       if (!strcmp(ET_PARAMS[t].name, key)) {
         m |= ET_PARAMS[t].bit;
@@ -457,6 +461,10 @@ static unsigned scan_template(const char *s, char *prov, size_t cap) {
     i = j;
   }
   return m;
+}
+
+static inline unsigned scan_template(const char *s, char *prov, size_t cap) {
+  return scan_template_x(s, prov, cap, 0);
 }
 
 static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap) {
@@ -472,8 +480,9 @@ static unsigned derive_entity_types(const source_def *d, char *prov, size_t cap)
     case HP_ICAO24: m |= SC_ET_AIRCRAFT;  prov_add(prov, cap, "want", "icao24"); break;
     default: break;          /* NUMERIC/HASH/ETH/BTC/ANY name no listed type */
   }
-  m |= scan_template(h->url, prov, cap);
-  m |= scan_template(h->post_body, prov, cap);
+  int wallet = h->want == HP_ETH || h->want == HP_BTC;
+  m |= scan_template_x(h->url, prov, cap, wallet);
+  m |= scan_template_x(h->post_body, prov, cap, wallet);
   return m;
 }
 

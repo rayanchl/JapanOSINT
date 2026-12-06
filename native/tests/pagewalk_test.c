@@ -953,6 +953,8 @@ int main(void) {
 #ifndef PW_TEST_OLD_API
   ok(feed_status_body_is_declared_empty(404, "Error 404: No data available for request.") &&
      feed_status_body_is_declared_empty(404, "No Matching events found") &&
+     feed_status_body_is_declared_empty(404,
+       "{\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"No matches found!\"}}") &&
      feed_status_body_is_declared_empty(204, NULL),
      "the predicate: 204, or a 404 with the service's own no-data words");
   ok(!feed_status_body_is_declared_empty(404,

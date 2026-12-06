@@ -569,7 +569,7 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 52 collector(s), 7128 sources */
+/* Health, food & agriculture: 53 collector(s), 7133 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
@@ -591,7 +591,7 @@ COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NU
 COLLECTOR("hp3b66_ckands_health", "CKAN datastore (b66): health, food & agriculture datasets", "CKAN datastore (b66): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py).", "grp_health")  /* 115 src; open-data 115 */
 COLLECTOR("eu_gis_health_social", "Europe GIS — health, care & social services", "欧州 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 107 src; geospatial 85, infrastructure 10, environment 5 */
 COLLECTOR("hp3b65_ods_health", "OpenDataSoft (b65): health, food & agriculture datasets", "OpenDataSoft (b65): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py).", "grp_health")  /* 103 src; open-data 103 */
-COLLECTOR("hp3b71_nhsbsa", "nhsbsa (batch 71)", NULL, NULL, "grp_health")  /* 69 src; health 69 */
+COLLECTOR("hp3b71_nhsbsa", "England — NHSBSA open data read from each resource's CSV: contracts, commercial pipeline, secondary-care medicines (batch 71)", NULL, NULL, "grp_health")  /* 69 src; health 69 */
 COLLECTOR("us_gis_health_social", "United States GIS — health, care & social services", "米国 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 50 src; geospatial 34, infrastructure 11, transport 4 */
 COLLECTOR("uk_gov_health_social", "UK — health & social-care bodies", "英国 — 保健・福祉", NULL, "grp_health")  /* 40 src; government 37, regulator 3 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
@@ -605,6 +605,7 @@ COLLECTOR("osint_health", "OSINT pivots — health", "OSINTピボット — heal
 COLLECTOR("hp3b21_foodhygiene", "Food hygiene — FSA FHRS ratings (batch 21)", NULL, NULL, "grp_health")  /* 9 src; health 9 */
 COLLECTOR("hp3b21_medreg", "Medical devices — Health Canada MDALL (batch 21)", NULL, NULL, "grp_health")  /* 6 src; health 6 */
 COLLECTOR("eu_health", "EU — health", NULL, NULL, "grp_health")  /* 5 src; health 5 */
+COLLECTOR("hp3b72_nhsbsa_epd", "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)", NULL, NULL, "grp_health")  /* 5 src; health 5 */
 COLLECTOR("food", "Food safety", "食品安全", NULL, "grp_health")  /* 4 src;  4 */
 COLLECTOR("hp3b66_ods_health", "OpenDataSoft (b66): health, food & agriculture datasets", "OpenDataSoft (b66): 保健・食品・農業データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py).", "grp_health")  /* 2 src; open-data 2 */
 COLLECTOR("world_gis_health_social", "World / publisher not attributable GIS — health, care & social services", "世界・提供者不明 GIS — 保健・福祉・医療", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_health")  /* 2 src; government 1, health 1 */
@@ -733,7 +734,7 @@ COLLECTOR("hp3b64_ckands_telecom", "CKAN datastore (b64): telecom & connectivity
 COLLECTOR("hp3b67_ods_telecom", "OpenDataSoft (b67): telecom & connectivity datasets", "OpenDataSoft (b67): 通信データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py).", "grp_telecom")  /* 2 src; open-data 2 */
 COLLECTOR("hp3b65_ckands_telecom", "CKAN datastore (b65): telecom & connectivity datasets", "CKAN datastore (b65): 通信データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py).", "grp_telecom")  /* 1 src; open-data 1 */
 
-/* Infrastructure, energy & utilities: 52 collector(s), 4216 sources */
+/* Infrastructure, energy & utilities: 53 collector(s), 4217 sources */
 COLLECTOR("us_gis_utilities_infrastructure", "United States GIS — utilities: water, sewer, hydrants, power & telecom", "米国 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 885 src; safety 535, infrastructure 168, geospatial 153 */
 COLLECTOR("itgov_servizi_pubblici", "Italy — public-service operators & utilities", "イタリア — 公共サービス事業者", "IPA 'gestori di pubblici servizi' and public companies: water, waste, transport, energy and port operators.", "grp_infrastructure")  /* 448 src; utility 448 */
 COLLECTOR("eu_gis_utilities_infrastructure", "Europe GIS — utilities: water, sewer, hydrants, power & telecom", "欧州 GIS — 水道・下水・消火栓・電力・通信", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_infrastructure")  /* 396 src; geospatial 238, infrastructure 121, safety 16 */
@@ -780,6 +781,7 @@ COLLECTOR("pa_energy", "Panama — energy", NULL, NULL, "grp_infrastructure")  /
 COLLECTOR("de_infrastructure", "Germany — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("ee_energy", "Estonia — energy", NULL, NULL, "grp_infrastructure")  /* 1 src; energy 1 */
 COLLECTOR("fr_infrastructure", "France — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
+COLLECTOR("hp3b73_cameras", "World — traffic cameras found re-measuring the camera fleet (batch 73)", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("id_public-works", "Indonesia — public works", NULL, NULL, "grp_infrastructure")  /* 1 src; public-works 1 */
 COLLECTOR("jp_infrastructure", "Japan — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("lk_energy", "Sri Lanka — energy", NULL, NULL, "grp_infrastructure")  /* 1 src; energy 1 */
@@ -1017,9 +1019,9 @@ COLLECTOR("hp3b67_ods_education", "OpenDataSoft (b67): education datasets", "Ope
 COLLECTOR("hp3b49_jpwpedu", "Japan — junior-college & private-university associations (batch 49)", "日本 短大協会・私大協", NULL, "grp_education")  /* 3 src; education 3 */
 COLLECTOR("world_gis_education", "World / publisher not attributable GIS — schools & education", "世界・提供者不明 GIS — 学校・教育", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_education")  /* 2 src; geospatial 2 */
 
-/* Cameras, sensors & exposure: 9 collector(s), 399 sources */
+/* Cameras, sensors & exposure: 9 collector(s), 398 sources */
 COLLECTOR("hp3b29a_webcams", "Public webcams (batch 29)", "公開ウェブカメラ", NULL, "grp_surveillance")  /* 147 src; infrastructure 96, transport 25, environment 9 */
-COLLECTOR("hp3b68_webcams", "Webcams — river, road and municipal public cameras (batch 68)", NULL, NULL, "grp_surveillance")  /* 86 src; infrastructure 81, webcam 5 */
+COLLECTOR("hp3b68_webcams", "Webcams — river, road and municipal public cameras (batch 68)", NULL, NULL, "grp_surveillance")  /* 85 src; infrastructure 80, webcam 5 */
 COLLECTOR("hp3b30_jpcam", "Japan — webcams (batch 30)", "日本 ウェブカメラ", NULL, "grp_surveillance")  /* 63 src; webcam 63 */
 COLLECTOR("us_cameras", "United States — cameras", NULL, NULL, "grp_surveillance")  /* 35 src; transport 23, cameras 12 */
 COLLECTOR("camera-discovery", "Camera discovery", "カメラ探索", "The per-channel camera discovery fan-out (one source per channel).", "grp_surveillance")  /* 16 src; infrastructure 16 */
