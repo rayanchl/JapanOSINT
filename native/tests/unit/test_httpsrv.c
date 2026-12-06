@@ -98,8 +98,8 @@ static void test_vectors(void) {
   assert(hs_url_decode("%4", 2, o, sizeof o, 0) == -1 && "truncated escape");
   assert(hs_url_decode("abcdef", 6, o, 4, 0) == -1 && "does not fit");
   assert(hs_url_decode("abc", 3, o, 4, 0) == 3 && "exactly fits");
-  assert(hs_url_encode("a b/c~", 6, o, sizeof o) == 10 && !strcmp(o, "a%20b%2Fc~"));
-  assert(hs_url_encode("\xE6\x97\xA5", 3, o, sizeof o) == 9 && !strcmp(o, "%E6%97%A5"));
+  assert(hs_url_encode("a b/c~", 6, o, sizeof o) == 10 && !strcmp(o, "a%20b%2fc~"));
+  assert(hs_url_encode("\xE6\x97\xA5", 3, o, sizeof o) == 9 && !strcmp(o, "%e6%97%a5"));
   assert(hs_url_encode("a b", 3, o, 4) == 0 && "does not fit");
   { char rt[64];
     const char *s = "q=日本 a&b";

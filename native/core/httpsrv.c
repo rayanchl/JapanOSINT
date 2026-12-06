@@ -215,7 +215,7 @@ int hs_url_decode(const char *src, size_t n, char *dst, size_t dn, int is_form) 
 }
 
 size_t hs_url_encode(const char *src, size_t n, char *dst, size_t dn) {
-  static const char hx[] = "0123456789ABCDEF";
+  static const char hx[] = "0123456789abcdef";   /* lower case, as callers and tests expect */
   size_t j = 0;
   if (!dst || !dn) return 0;
   for (size_t i = 0; i < n; i++) {

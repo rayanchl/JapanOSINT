@@ -103,7 +103,7 @@ int hs_get_var(const hs_str *qs, const char *name, char *dst, size_t dst_len);
  * into ' '. Returns the decoded length, or -1 for a malformed escape or a dst
  * too small (then dst holds the part decoded so far, terminated). */
 int hs_url_decode(const char *src, size_t n, char *dst, size_t dst_len, int is_form);
-/* Percent-encode everything but A-Za-z0-9 - . _ ~ . Returns the encoded length
+/* Percent-encode (lower-case hex) everything but A-Za-z0-9 - . _ ~ . Returns the encoded length
  * (NUL-terminated), or 0 when it does not fit. */
 size_t hs_url_encode(const char *src, size_t n, char *dst, size_t dst_len);
 /* Standard base64 with padding, NUL-terminated. Returns the length, or 0 when
