@@ -22,6 +22,11 @@ EXTS = (".c", ".h", ".inc")
 
 HELPERS = r"(?:getenv|jo_getenv|jo_env|env_int|env_long|env_ll|env_double|env_days|env_pos|env_nonempty|env_truthy|env_str|sanc_env_int)"
 CALL = re.compile(r'\b(' + HELPERS + r')\s*\(\s*"([A-Z][A-Z0-9_]*)"\s*(?:,\s*([^,)]*(?:\([^)]*\))?[^,)]*))?')
+# An hpengine row names its credential as data — `.key_env = "NAME"` — and
+# lib/hpengine.c reads it with getenv(s->key_env): a name the CALL scan above
+# cannot see. 41 such credentials behind GATED pivots were on no page at all
+# (pivot repair 2026-12-06), so they are scanned for too.
+KEY_ENV = re.compile(r'\.key_env\s*=\s*"([A-Z][A-Z0-9_]*)"')
 NUM = re.compile(r'^\(?-?\d[\d.]*[uUlLfF]*\)?$|^"[^"]*"$|^(?:true|false)$')
 
 
@@ -52,6 +57,8 @@ def scan():
                 d = dflt.strip()
                 if NUM.match(d):
                     defaults[name].add(d)
+        for m in KEY_ENV.finditer(text):
+            where[m.group(1)].add(rel)
     return where, defaults
 
 
@@ -71,7 +78,9 @@ def render(where, defaults):
         "Every variable the native tree reads, found by a static scan of `core/`, `lib/`, "
         "`collectors/`, `main.c` and `registry.c` for `getenv(\"NAME\")` and the "
         "`env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/"
-        "`env_str`/`jo_env`/`sanc_env_int` helpers. **Default** is shown only where the call site "
+        "`env_str`/`jo_env`/`sanc_env_int` helpers, and for the credential an hpengine row names "
+        "as `.key_env = \"NAME\"` (read by the engine at run time; unset, the row answers a "
+        "needs-credential notice and makes no request). **Default** is shown only where the call site "
         "spells a literal (a blank means the default is computed, handled by the caller, or the "
         "variable is optional). Names assembled at runtime are not seen by a text scan.",
         "",
