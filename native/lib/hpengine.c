@@ -7317,6 +7317,12 @@ static const char *hp_want_name(hp_want w) {
   }
   return "unknown";
 }
+/* The entity shape gate, for a caller that wants to know BEFORE dispatch
+ * whether a row would fire (core/route_types.c): the same hp_matches() hp_run
+ * applies, so the answer cannot drift from what the engine then does. */
+int hp_want_matches(hp_want w, const char *entity) { return hp_matches(w, entity); }
+const char *hp_want_label(hp_want w) { return hp_want_name(w); }
+
 static void hp_desc_str(cJSON *o, const char *k, const char *v) {
   if (v && *v) cJSON_AddStringToObject(o, k, v);
 }
