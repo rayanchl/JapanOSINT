@@ -223,13 +223,13 @@ int main(void) {
   assert(user_live("user-A") == 4 && "a refused admit charged nothing");
 
   /* the reply for that refusal */
-  struct mg_connection *c = calloc(1, sizeof *c);
+  hs_conn *c = calloc(1, sizeof *c);
   assert(c);
   reply_busy(c);
   assert(c->send.len > 0 && memmem(c->send.buf, c->send.len, "429", 3) &&
          memmem(c->send.buf, c->send.len, "too_many_requests_in_flight", 27) &&
          "per-user refusal is a 429, not a 503");
-  mg_iobuf_free(&c->send);
+  hs_buf_free(&c->send);
   free(c);
 
   /* another user is not affected */

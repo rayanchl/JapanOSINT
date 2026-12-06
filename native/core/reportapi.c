@@ -42,7 +42,7 @@
 #include "../lib/jocore.h"   /* jo_iso_now */
 
 /* ── caps ────────────────────────────────────────────────────────────────
- * Every cap below exists because the mongoose send buffer holds the WHOLE
+ * Every cap below exists because the connection send buffer holds the WHOLE
  * response (see the constraint block in reportapi.h). They bound the document,
  * not the module's memory, and every one of them announces itself in the
  * output when it bites — a silently short report is the failure this file is

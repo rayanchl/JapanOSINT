@@ -112,7 +112,7 @@ SRC_SRC  := $(shell find collectors -name '*.c' | sort)
 SRCS     := main.c registry.c $(CORE_SRC) $(LIB_SRC) $(SRC_SRC)
 OBJS     := $(patsubst %.c,$(OBJ)/%.o,$(SRCS)) \
             $(OBJ)/third_party/cJSON.o $(OBJ)/third_party/sqlite3.o \
-            $(OBJ)/third_party/mongoose.o $(OBJ)/third_party/sqlite-vec.o
+            $(OBJ)/third_party/picohttpparser.o $(OBJ)/third_party/sqlite-vec.o
 
 .PHONY: all clean selftest unit authtest pagewalktest htmlparsetest tsan tsan-test tsan-sched asan asan-test \
         collectors-def collectors-def-check batch-gates \
@@ -136,7 +136,8 @@ $(OBJ)/third_party/cJSON.o: third_party/cJSON.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(OBJ)/third_party/mongoose.o: third_party/mongoose.c
+# picohttpparser (MIT): the request-head parser behind core/httpsrv.c.
+$(OBJ)/third_party/picohttpparser.o: third_party/picohttpparser.c
 	@mkdir -p $(dir $@)
 	$(CC) -O2 -g $(HARDEN_CFLAGS) $(DEPFLAGS) -Ithird_party -c $< -o $@
 
@@ -378,7 +379,8 @@ asan-test: asan
 
 # ── libFuzzer smoke (audit OPS-07b) ─────────────────────────────────────────
 # Harnesses in tests/fuzz/ for the parsers that read untrusted bodies: zipread,
-# xlsx, csv, htmlparse and rss_atom. Needs clang with the fuzzer runtime;
+# xlsx, csv, htmlparse, rss_atom and the HTTP server's request path
+# (httpsrv). Needs clang with the fuzzer runtime;
 # builds under bin/fuzz/ (never the main obj tree) and runs each target for
 # FUZZ_SECS seconds. Any crash, sanitizer report or timeout fails the target.
 #   make fuzz-smoke                    # 20 s each
@@ -400,11 +402,12 @@ fuzz-build:
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_xlsx tests/fuzz/fuzz_xlsx.c lib/xlsx.c lib/zipread.c lib/joenv.c -lz -lm
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_csv tests/fuzz/fuzz_csv.c lib/csv.c third_party/cJSON.c $(ICONV_LIB) -lm
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_htmlparse tests/fuzz/fuzz_htmlparse.c lib/htmlparse.c lib/seenset.c
+	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_httpsrv tests/fuzz/fuzz_httpsrv.c core/httpsrv.c third_party/picohttpparser.c -lpthread
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_rss_atom tests/fuzz/fuzz_rss_atom.c $(FUZZ_RSS_SRCS) \
 	  $(LDLIBS) $(ICONV_LIB) -lz
 
 fuzz-smoke: fuzz-build
-	@set -e; for t in zipread xlsx csv htmlparse rss_atom; do \
+	@set -e; for t in zipread xlsx csv htmlparse rss_atom httpsrv; do \
 	  mkdir -p $(FUZZ_DIR)/corpus-$$t tests/fuzz/crashes; \
 	  echo "--- fuzz_$$t ($(FUZZ_SECS)s) ---"; \
 	  ASAN_OPTIONS=detect_leaks=0 $(FUZZ_DIR)/fuzz_$$t -max_total_time=$(FUZZ_SECS) -timeout=10 -artifact_prefix=tests/fuzz/crashes/$$t- \

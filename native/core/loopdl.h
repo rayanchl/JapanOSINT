@@ -1,6 +1,6 @@
 /* core/loopdl.h — a deadline for SQLite queries that run on the event loop.
  *
- * Some routes still query inline on the Mongoose thread. A query that overruns
+ * Some routes still query inline on the event-loop thread. A query that overruns
  * there freezes every client (API-07, audit 2026-11-14). One mechanism, one
  * knob: sqlite3_progress_handler on the loop's connection, ARMED per request.
  *

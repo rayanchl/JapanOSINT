@@ -14,7 +14,7 @@ native/     the engine — a single C binary, bin/japanosint
               core/                    scheduler, intel store, FTS, entity graph,
                                        alerts, LLM pipeline, HTTP API
               lib/                     shared parsers/clients (RSS, CSV, geo, ws…)
-              third_party/             vendored SQLite, cJSON, mongoose
+              third_party/             vendored SQLite, cJSON, picohttpparser
               tools/lint_sources.py    mechanical checks over the collector tree
 client/     the web site — React/Vite app, served by its own Vite pod (:5173)
 ios/        the SwiftUI app (map, intel, dashboard, cases, breach)

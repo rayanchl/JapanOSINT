@@ -34,7 +34,7 @@
 #include "fts.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -143,13 +143,13 @@ static void fts_phrase(const char *q, char *out, size_t cap) {
   out[o] = 0;
 }
 
-/* mg_http_get_var over a raw query string. Reusing mongoose's parser (rather
+/* hs_get_var over a raw query string. Reusing the server layer's parser (rather
  * than a private percent-decoder) is what guarantees the export sees exactly
  * the values httpd.c's intel_items_run() sees for the same URL. */
 static int qs_var(const char *qs, const char *name, char *out, size_t cap) {
-  struct mg_str q = mg_str_n(qs ? qs : "", qs ? strlen(qs) : 0);
+  hs_str q = hs_nstr(qs ? qs : "", qs ? strlen(qs) : 0);
   out[0] = 0;
-  return mg_http_get_var(&q, name, out, cap);
+  return hs_get_var(&q, name, out, cap);
 }
 
 /* ── kinds / formats / plan caps ────────────────────────────────────────── */
@@ -187,7 +187,7 @@ static const char *fmt_ctype(efmt f) {
  * to bound egress, so an unrecognised value must fail closed.
  *
  * `enterprise` used to be -1, i.e. unlimited, which is not a cap at all: one
- * request walked the entire database into a socket, and the mongoose write
+ * request walked the entire database into a socket, and the connection's write
  * path then buffered the whole response in c->send, so "unlimited" was also an
  * unbounded server-side allocation. (Exports now stream from a worker with
  * socket-paced backpressure, and the inline fallback that buffered is gone —

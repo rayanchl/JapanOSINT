@@ -12,7 +12,7 @@
  * footprint for a 347 MB export, 1.49 GB for a 695 MB one. It now hands the
  * loop one framed batch at a time through an xstream (core/httpd.c). This
  * drives that state machine with the real xs_write / xs_pump / xs_on_close on
- * an in-memory mongoose connection (mg_send on a TCP connection only appends
+ * an in-memory server-layer connection (hs_send on a TCP connection only appends
  * to c->send, so no socket is needed).
  *
  * Holds:
@@ -37,15 +37,15 @@ static int g_spawn_fail;                /* 1: export_offload's worker cannot sta
 
 #include <assert.h>
 
-static struct mg_connection *fake_conn(unsigned long id) {
-  struct mg_connection *c = calloc(1, sizeof *c);
+static hs_conn *fake_conn(unsigned long id) {
+  hs_conn *c = calloc(1, sizeof *c);
   assert(c);
   c->id = id;
   return c;
 }
-static void drop_conn(struct mg_connection *c) { mg_iobuf_free(&c->send); free(c); }
+static void drop_conn(hs_conn *c) { hs_buf_free(&c->send); free(c); }
 
-static xstream *new_stream(struct mg_connection *c) {
+static xstream *new_stream(hs_conn *c) {
   xstream *x = calloc(1, sizeof *x);
   assert(x);
   pthread_mutex_init(&x->mu, NULL);
@@ -67,14 +67,14 @@ static void finish(xstream *x, int status, int rc) {
   pthread_mutex_unlock(&x->mu);
   xs_release(x);
 }
-static int has(struct mg_connection *c, const char *needle) {
+static int has(hs_conn *c, const char *needle) {
   size_t n = strlen(needle);
   if (c->send.len < n) return 0;
   for (size_t i = 0; i + n <= c->send.len; i++)
     if (memcmp(c->send.buf + i, needle, n) == 0) return 1;
   return 0;
 }
-static int ends_with_terminator(struct mg_connection *c) {
+static int ends_with_terminator(hs_conn *c) {
   return c->send.len >= 5 && memcmp(c->send.buf + c->send.len - 5, "0\r\n\r\n", 5) == 0;
 }
 
@@ -108,7 +108,7 @@ int main(void) {
   memset(batch, 'x', sizeof batch);
 
   /* 1. commit threshold, framing, terminator */
-  { struct mg_connection *c = fake_conn(1);
+  { hs_conn *c = fake_conn(1);
     xstream *x = new_stream(c);
     assert(xs_write(x, "a,b\r\n", 5) == 0);
     xs_on_io(c);
@@ -126,7 +126,7 @@ int main(void) {
     printf("  commit after a full batch, chunk framing, terminator: ok\n"); }
 
   /* 2. a refusal before the commit keeps its status and its body */
-  { struct mg_connection *c = fake_conn(2);
+  { hs_conn *c = fake_conn(2);
     xstream *x = new_stream(c);
     const char *msg = "{\"error\":\"sort_not_honoured\"}\n";
     assert(xs_write(x, msg, strlen(msg)) == 0);
@@ -139,7 +139,7 @@ int main(void) {
     printf("  refusal answered with its own status and body, never a 200: ok\n"); }
 
   /* 3. stopped early after the commit: no terminator, connection closes */
-  { struct mg_connection *c = fake_conn(3);
+  { hs_conn *c = fake_conn(3);
     xstream *x = new_stream(c);
     assert(xs_write(x, batch, sizeof batch) == 0);
     xs_on_io(c);
@@ -151,7 +151,7 @@ int main(void) {
     printf("  short walk after the commit ends without the terminator: ok\n"); }
 
   /* 4. backpressure: a 6 MB export never holds more than the high-water mark */
-  { struct mg_connection *c = fake_conn(4);
+  { hs_conn *c = fake_conn(4);
     xstream *x = new_stream(c);
     wk w = { x, 96, 0 };                 /* 96 x 64 KB = 6 MB */
     pthread_t th;
@@ -166,7 +166,7 @@ int main(void) {
       if (held > peak) peak = held;
       if (c->send.len) {                 /* the socket takes up to 256 KB */
         size_t n = c->send.len < 262144 ? c->send.len : 262144;
-        mg_iobuf_del(&c->send, 0, n);
+        hs_buf_del(&c->send, 0, n);
         drained += n;
       }
       if (!q && c->send.len == 0) {
@@ -194,12 +194,12 @@ int main(void) {
    *     catch by timing (see the header). Here it happens on every run: with
    *     the old accounting the worker queues 16 more batches and 2,048 KB is
    *     held; with `unsent += queued` it queues none and 1,024 KB is held. */
-  { struct mg_connection *c = fake_conn(41);
+  { hs_conn *c = fake_conn(41);
     xstream *x = new_stream(c);
     assert(xs_write(x, batch, sizeof batch) == 0);
     xs_on_io(c);                                   /* commit: headers + batch */
     assert(has(c, "200 OK"));
-    mg_iobuf_del(&c->send, 0, c->send.len);        /* the socket took it all */
+    hs_buf_del(&c->send, 0, c->send.len);        /* the socket took it all */
     xs_on_io(c);                                   /* unsent = 0 */
     while (x->queued + x->unsent < XS_HIGH_WATER)  /* the worker fills to the mark */
       assert(xs_write(x, batch, sizeof batch) == 0);
@@ -218,7 +218,7 @@ int main(void) {
     printf("  a batch in flight counts against the high-water mark: ok\n"); }
 
   /* 5. hang-up while the worker waits on the high-water mark */
-  { struct mg_connection *c = fake_conn(5);
+  { hs_conn *c = fake_conn(5);
     xstream *x = new_stream(c);
     wk w = { x, 1000, 0 };               /* far more than ever fits */
     pthread_t th;
@@ -229,7 +229,7 @@ int main(void) {
       nanosleep(&ts, NULL);
     }
     assert(c->send.len <= XS_HIGH_WATER + 2 * (sizeof batch + 16));
-    xs_on_close(c->id);                  /* MG_EV_CLOSE */
+    xs_on_close(c->id);                  /* HS_EV_CLOSE */
     pthread_join(th, NULL);              /* returns: the wait was broken */
     assert(w.rc == 1 && "the writer told the walk to stop");
     assert(g_xs_live == NULL);
@@ -242,7 +242,7 @@ int main(void) {
    *    and the whole body buffered in c->send. Now: export_offload says 0,
    *    leaves the request body with the caller (who frees it), and the reply
    *    is a 503 the client can retry, never a 200 and never a partial file. */
-  { struct mg_connection *c = fake_conn(6);
+  { hs_conn *c = fake_conn(6);
     exp_arg *ea = calloc(1, sizeof *ea);
     assert(ea);
     char *body = strdup("{\"sections\":[\"summary\"]}");

@@ -16,9 +16,6 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
 Third-party components
 ----------------------
 This repository vendors third-party code under its own licences; see
-native/third_party/README.md. In particular Mongoose (native/third_party/
-mongoose.*) is licensed by Cesanta under GPLv2 or a commercial licence. This
-software is therefore for the copyright holder's private use only: it must not
-be distributed, in source or binary form, unless Mongoose is first replaced or
-commercially licensed, or the whole is released under terms compatible with
-the GPLv2.
+native/third_party/README.md. All of it is permissively licensed (SQLite:
+public domain; cJSON, picohttpparser, sqlite-vec: MIT / Apache-2.0). The HTTP
+server layer (native/core/httpsrv.*) is original to this project.

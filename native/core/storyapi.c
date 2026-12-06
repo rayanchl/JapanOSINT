@@ -13,7 +13,7 @@
 #include "story.h"
 #include "embed_pod.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -30,9 +30,9 @@ char *storyapi_get(db_handle *db, const char *tenant, const char *id,
                    const char *qs, int is_operator, int *status) {
   (void)is_operator;
   char lv[16] = "", ov[16] = "";
-  struct mg_str q = mg_str(qs ? qs : "");
-  mg_http_get_var(&q, "limit", lv, sizeof lv);
-  mg_http_get_var(&q, "offset", ov, sizeof ov);
+  hs_str q = hs_cstr(qs ? qs : "");
+  hs_get_var(&q, "limit", lv, sizeof lv);
+  hs_get_var(&q, "offset", ov, sizeof ov);
   int lim = atoi(lv), off = atoi(ov);
   if (lim <= 0) lim = 100;
   if (lim > 500) lim = 500;

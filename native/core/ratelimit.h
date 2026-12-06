@@ -15,7 +15,7 @@
  * DESIGN. Fixed window, not a token bucket: a window boundary is one integer
  * comparison and needs no per-tick refill maths, and for "is this a flood?"
  * the extra precision of a bucket buys nothing. Open-addressed static table,
- * one mutex, ZERO allocation in the hot path — this runs on the mongoose event
+ * one mutex, ZERO allocation in the hot path — this runs on the event
  * loop thread, where a malloc under contention is a latency bug for every
  * other connection.
  *

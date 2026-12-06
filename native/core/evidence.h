@@ -137,14 +137,14 @@
  *         unsigned char *buf = NULL; size_t len = 0; char sha[65]; int st = 200;
  *         char *e = evidence_raw(g_db, &usr, id, &buf, &len, sha, &st);
  *         if (e) { reply_json(c, st, e); free(e); return; }
- *         mg_printf(c, "HTTP/1.1 200 OK\r\n"
+ *         hs_printf(c, "HTTP/1.1 200 OK\r\n"
  *                      "Content-Type: application/octet-stream\r\n"
  *                      "Content-Disposition: attachment; filename=\"%s.bin\"\r\n"
  *                      "X-Content-Type-Options: nosniff\r\n"
  *                      "Content-Length: %lu\r\n"
  *                      "Cache-Control: no-store\r\n\r\n", sha, (unsigned long)len);
  *         c->is_resp = 0;                       -- we own the framing
- *         mg_send(c, buf, len);
+ *         hs_send(c, buf, len);
  *         free(buf); return;
  *
  *       Raw evidence is whatever a third party returned — HTML with script,

@@ -40,7 +40,7 @@
  * promptly and the WAL does not balloon on a billion-row table. */
 #define BACKFILL_WINDOW 50000
 /* monitors loaded per page in the rescan walk (keyset over id). Kept small
- * because the page lives on the stack and this runs on a mongoose handler
+ * because the page lives on the stack and this runs on a request handler
  * thread; 64 * sizeof(mon_row) is ~32 KB. */
 #define MONITOR_PAGE 64
 #define DEFAULT_MAX_HITS 500

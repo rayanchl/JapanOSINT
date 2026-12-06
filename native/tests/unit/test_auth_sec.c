@@ -1,7 +1,7 @@
 /* test_auth_sec.c — the pre-auth JWKS path cannot stall the loop, and
  * break-glass tokens verify under exactly the issuer's rules.
  *
- * H1. auth_check() runs on the mongoose event loop for every /api request,
+ * H1. auth_check() runs on the event loop for every /api request,
  * unauthenticated. It used to fetch the JWKS inline (8 s timeout) on an
  * unknown kid, throttled PER KID — so a spray of random kids was a spray of
  * blocking fetches. Pinned here: 2,000 random-kid tokens, with a 2 s fetch in

@@ -1028,8 +1028,8 @@ CREATE TABLE IF NOT EXISTS camera_stills_state (
 -- $JO_UPLOAD_DIR, never in SQLite: a 64 MiB blob in a row would wreck the
 -- page cache of a multi-GB database. This table is metadata only.
 --
--- Why chunking at all: MG_MAX_RECV_SIZE is 3 MB and mongoose buffers a whole
--- request body in the event loop, so a single-shot upload would either cap
+-- Why chunking at all: the server buffers a whole request body (ceiling 2.5 MB,
+-- JO_MAX_BODY_BYTES) in the event loop, so a single-shot upload would either cap
 -- attachments at a few MB or raise the per-connection memory ceiling for
 -- EVERY connection in the server.
 CREATE TABLE IF NOT EXISTS uploads (

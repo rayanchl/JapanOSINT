@@ -8,7 +8,7 @@
 #include "httpclient.h"
 #include "../source.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"   /* mg_base64_encode */
+#include "httpsrv.h"   /* hs_base64_encode */
 #include "../third_party/sqlite3.h"
 #include <openssl/sha.h>
 #include <stdio.h>
@@ -375,7 +375,7 @@ int image_vec_embed_image(http_client *http, const unsigned char *bytes,
   /* cap was sized for every part, as in embed_batch */
   memcpy(body, "{\"images\":[\"", 12);
   size_t bl = 12;
-  bl += mg_base64_encode(bytes, len, body + bl, cap - bl);
+  bl += hs_base64_encode(bytes, len, body + bl, cap - bl);
   memcpy(body + bl, "\"]}", 4);                /* with its NUL             */
   bl += 3;
   long st = 0;
@@ -759,7 +759,7 @@ static int embed_batch(db_handle *db, http_client *http, const char *model,
   for (int i = 0; i < m; i++) {
     if (i) body[len++] = ',';
     body[len++] = '"';
-    len += mg_base64_encode(imgs[i], lens[i], body + len, cap - len);
+    len += hs_base64_encode(imgs[i], lens[i], body + len, cap - len);
     body[len++] = '"';
   }
   memcpy(body + len, "]}", 3);                 /* with its NUL             */

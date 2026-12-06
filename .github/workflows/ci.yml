@@ -277,7 +277,7 @@ jobs:
 
       # THE SERVER MUST STAY ANSWERABLE WHILE IT IS BUSY.
       #
-      # Twice now a route has been found holding the single mongoose event
+      # Twice now a route has been found holding the single HTTP event
       # loop: a cold /api/data/castles froze /api/health for 20 s (2026-09-07),
       # and three concurrent /api/status did it for 24.8 s (2026-09-11). Both
       # were found by a human running a benchmark by hand, months apart, and
