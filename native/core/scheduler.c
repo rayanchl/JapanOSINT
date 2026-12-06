@@ -1245,7 +1245,8 @@ static int sched_row_benched(db_handle *db, const char *id) {
  * already true — it is the reason this port is a pool and not a rewrite.  */
 
 #define SCHED_QCAP 2048
-/* Worker default: 96 (clamp 1..256), measured 2026-11-29 on the batched sink
+/* Worker default: 40 (clamp 1..256), the owner's decision of 2026-12-06 (main's
+ * value). 96 was the default from 2026-11-29 to 2026-12-06, measured on the batched sink
  * with the writer gate: 24 workers 75 runs/min, 96 workers 296 runs/min, 0
  * refused records (the long comment at the literal in scheduler_loop). Main's
  * earlier readings (2026-11-16, 180 s boots: 8/24/48 workers 1.38/2.09/2.50
@@ -2194,7 +2195,12 @@ void scheduler_loop(db_handle *db) {
    * 296 runs a minute is one pass over 102,973 feeds in 5.8 h, which is the
    * first worker count that keeps the 6 h policy. Workers spend their time
    * waiting on upstreams, not on a core, so the count is not tied to cores. */
-  int workers = (int)jo_env_long("JO_SCHED_WORKERS", 96, 1, 256);
+  /* DEFAULT 40 since 2026-12-06, the owner's decision (main's value). The
+   * readings above stand: 24 workers gave 75 runs a minute and 96 gave 296, so
+   * 40 does NOT complete a pass over the feeds inside the 6 h policy on that
+   * machine; 40 itself was not measured on this sink. JO_SCHED_WORKERS=96
+   * restores the measured setting. */
+  int workers = (int)jo_env_long("JO_SCHED_WORKERS", 40, 1, 256);
   /* The pods are few, mostly short, and must never wait on the fleet. Two, so
    * one long LLM-bound pod (repair, enrichment) cannot hold the WAL
    * checkpoint or retention behind it. */
