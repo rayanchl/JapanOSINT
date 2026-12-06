@@ -26,6 +26,7 @@
 #include "core/llm.h"
 #include "core/httpd.h"
 #include "core/scheduler.h"
+#include "core/source_aggs.h"
 #include "core/osint_dispatch.h"
 #include "core/intel.h"
 #include "core/keysapi.h"
@@ -578,6 +579,10 @@ int main(int argc, char **argv) {
      * little, and is often a second process next to the one that owns this. */
     { const char *ns = getenv("JO_NO_SCHED");
       if (!(ns && *ns)) wal_checkpoint_thread_start(); }
+    /* Per-source item totals for the source pages and /api/status, computed
+     * off the request path (core/source_aggs.h). Every serving process needs
+     * them, scheduler or not. */
+    source_aggs_start();
     /* Alert delivery worker (P0.2). Started after the scheduler so a matched
      * event can be delivered as soon as ingest produces it; stopped BEFORE
      * db_close() so the worker is never holding a statement on a closed

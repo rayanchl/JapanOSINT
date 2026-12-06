@@ -1,3 +1,4 @@
+#include "source_aggs.h"
 #include "cadence.h"
 #include "../lib/jocore.h"
 #include "source_interval.h"
@@ -333,8 +334,17 @@ static cJSON *status_row(sqlite3_stmt *s, agg_t *A, int na,
   const char *status = ctext(s,5);
   int probeConsent = sqlite3_column_int(s,18) == 1;
 
+  /* A is sorted by source id (load_aggs): a linear search here made the
+   * full list ~114,000 x 114,000 string compares. */
   agg_t *g = NULL;
-  for (int k = 0; k < na; k++) if (strcmp(A[k].src,id)==0) { g=&A[k]; break; }
+  if (A && na > 0 && id) {
+    int lo = 0, hi = na - 1;
+    while (lo <= hi) {
+      int mid = lo + (hi - lo) / 2, c = strcmp(A[mid].src, id);
+      if (!c) { g = &A[mid]; break; }
+      if (c < 0) lo = mid + 1; else hi = mid - 1;
+    }
+  }
 
   cJSON *o = cJSON_CreateObject();
   add_str_or_null(o,"id", id);
@@ -545,44 +555,47 @@ cJSON *statusapi_cred_json(const char *id) {
   "probe_response_headers,probe_response_body,probe_kind,probe_consent " \
   "FROM sources"
 
-/* aggregates (== listSources()) into a fresh malloc'd table; caller frees. */
+static void agg_from(agg_t *r, const source_agg *x) {
+  memset(r, 0, sizeof *r);
+  snprintf(r->src, sizeof r->src, "%s", x->id);
+  r->ic = (long)x->items; r->gc = (long)x->geocoded;
+  r->uc = (long)x->ungeocoded; r->ag = (long)x->awaiting_geo;
+  r->has_lf = x->last_fetched[0] != 0;
+  snprintf(r->lf, sizeof r->lf, "%s", x->last_fetched);
+}
+/* aggregates (== listSources()) into a fresh malloc'd table sorted by source
+ * id; caller frees. Copied from core/source_aggs.c, which computes them off
+ * the request path: this used to be a GROUP BY over all of intel_items on
+ * every call, and on the live database that scan takes longer than 15 minutes.
+ * In a process without the background thread (tests, CLI) it is still computed
+ * on each call, as before. */
 static agg_t *load_aggs(db_handle *db, int *out_n) {
-  static const char *AQ =
-    "SELECT source_id,COUNT(*),"
-    "SUM(CASE WHEN lat IS NOT NULL THEN 1 ELSE 0 END),"
-    "SUM(CASE WHEN lat IS NULL THEN 1 ELSE 0 END),"
-    "SUM(CASE WHEN lat IS NULL AND geom_source IS NULL THEN 1 ELSE 0 END),"
-    "MAX(fetched_at) FROM intel_items GROUP BY source_id";
-  sqlite3_stmt *s;
   *out_n = 0;
-  if (sqlite3_prepare_v2(db->h, AQ, -1, &s, NULL) != SQLITE_OK) return NULL;
-  int cap = 64, n = 0;
-  agg_t *A = malloc(cap * sizeof *A);
-  if (!A) { sqlite3_finalize(s); return NULL; }
-  while (sqlite3_step(s) == SQLITE_ROW) {
-    /* unchecked realloc leaked the old block and then wrote through NULL */
-    if (n == cap) {
-      agg_t *NA = realloc(A, (size_t)cap * 2 * sizeof *A);
-      if (!NA) break;
-      A = NA; cap *= 2;
-    }
-    agg_t *r = &A[n++];
-    snprintf(r->src, sizeof r->src, "%s", (const char *)sqlite3_column_text(s,0));
-    r->ic = sqlite3_column_int64(s,1); r->gc = sqlite3_column_int64(s,2);
-    r->uc = sqlite3_column_int64(s,3); r->ag = sqlite3_column_int64(s,4);
-    r->has_lf = sqlite3_column_type(s,5) != SQLITE_NULL;
-    snprintf(r->lf, sizeof r->lf, "%s",
-             r->has_lf ? (const char *)sqlite3_column_text(s,5) : "");
-  }
-  sqlite3_finalize(s);
+  const source_agg *arr = NULL; int n = 0;
+  source_aggs_acquire(db, 0, &arr, &n, NULL);
+  agg_t *A = malloc((size_t)(n > 0 ? n : 1) * sizeof *A);
+  if (A) for (int i = 0; i < n; i++) agg_from(&A[i], &arr[i]);
+  source_aggs_release();
+  if (!A) return NULL;
   *out_n = n;
+  return A;
+}
+/* One source's aggregate, counted through intel_items' source_id index. */
+static agg_t *load_agg_one(db_handle *db, const char *id, int *out_n) {
+  *out_n = 0;
+  source_agg x;
+  if (source_aggs_one(db->h, id, &x) != 0 || x.items == 0) return NULL;
+  agg_t *A = malloc(sizeof *A);
+  if (!A) return NULL;
+  agg_from(A, &x);
+  *out_n = 1;
   return A;
 }
 
 /* GET /api/status/:id — single serializeRow, or NULL if no such source. */
 char *statusapi_one(db_handle *db, const char *id) {
   int na = 0, nt = 0, ns = 0;
-  agg_t *A = load_aggs(db, &na);
+  agg_t *A = load_agg_one(db, id, &na);
   source_trust *TT = source_trust_load(db, &nt);
   sched_t *S = load_sched(db, &ns);
   sched_policy pol; sched_policy_load(&pol);
