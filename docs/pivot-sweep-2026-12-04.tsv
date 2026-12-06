@@ -216,18 +216,18 @@ BLUESKY_PROFILE	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	1.0			fetch_fa
 BNM_INTERBANK_SWAP	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	3.0			fetch_failed
 BOC_VALET_GROUP	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	2.3			fetch_failed
 BO_SICOES_TENDERS	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	1	3.8			fetch_failed
-BREACH_INDEX_EMAIL	unlabelled	test@example.com	id-hint	DATA	no_fetch	1	0	1	0	0	1.5			
-BREACH_INDEX_PASSWORD	unlabelled	test@example.com	id-hint	DATA	no_fetch	1	0	1	0	0	1.0			
-BREACH_INDEX_PHONE	shape:coords	35.6812,139.7671	probe	DATA	no_fetch	1	0	1	0	0	1.8			
-BREACH_INDEX_PHONE	shape:cve	CVE-2021-44228	probe	DATA	no_fetch	1	0	1	0	0	1.7			
+BREACH_INDEX_EMAIL	unlabelled	test@example.com	id-hint	DATA	says_failed,no_fetch	1	0	1	0	0	1.5			
+BREACH_INDEX_PASSWORD	unlabelled	test@example.com	id-hint	DATA	says_failed,no_fetch	1	0	1	0	0	1.0			
+BREACH_INDEX_PHONE	shape:coords	35.6812,139.7671	probe	DATA	says_failed,no_fetch	1	0	1	0	0	1.8			
+BREACH_INDEX_PHONE	shape:cve	CVE-2021-44228	probe	DATA	says_failed,no_fetch	1	0	1	0	0	1.7			
 BREACH_INDEX_PHONE	shape:domain	github.com	probe	NOT_ASKED		0	0	0	0	0	2.1			no_data
 BREACH_INDEX_PHONE	shape:email	test@example.com	probe	NOT_ASKED		0	0	0	0	0	1.7			no_data
-BREACH_INDEX_PHONE	shape:hash	44d88612fea8a8f36de82e1278abb02f	probe	DATA	no_fetch	1	0	1	0	0	1.7			
-BREACH_INDEX_PHONE	shape:ip	8.8.8.8	probe	DATA	no_fetch	1	0	1	0	0	2.5			
-BREACH_INDEX_PHONE	shape:number	320193	probe	DATA	no_fetch	1	0	1	0	0	2.0			
-BREACH_INDEX_PHONE	shape:phone	+14155550132	probe	DATA	no_fetch	1	0	1	0	0	1.8			
+BREACH_INDEX_PHONE	shape:hash	44d88612fea8a8f36de82e1278abb02f	probe	DATA	says_failed,no_fetch	1	0	1	0	0	1.7			
+BREACH_INDEX_PHONE	shape:ip	8.8.8.8	probe	DATA	says_failed,no_fetch	1	0	1	0	0	2.5			
+BREACH_INDEX_PHONE	shape:number	320193	probe	DATA	says_failed,no_fetch	1	0	1	0	0	2.0			
+BREACH_INDEX_PHONE	shape:phone	+14155550132	probe	DATA	says_failed,no_fetch	1	0	1	0	0	1.8			
 BREACH_INDEX_PHONE	unlabelled	test@example.com	id-hint	NOT_ASKED		0	0	0	0	0	1.2			no_data
-BREACH_INDEX_USERNAME	unlabelled	test@example.com	id-hint	DATA	no_fetch	1	0	1	0	0	1.3			
+BREACH_INDEX_USERNAME	unlabelled	test@example.com	id-hint	DATA	says_failed,no_fetch	1	0	1	0	0	1.3			
 BREW_FORMULA	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	2.2			fetch_failed
 BR_ANEEL_GENERATION	unlabelled	Toyota	keyword	SERVICE_ERROR	local_egress	0	1	0	1	0	25.5			service_error
 BR_ANVISA_REGISTRATIONS	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	2.9			fetch_failed
@@ -1700,7 +1700,7 @@ NL_RDW_VEHICLE_REGISTER	unlabelled	Toyota	keyword	DATA	ubsan_vendored	3000	1	299
 NL_RECHTSPRAAK_SEARCH	unlabelled	Toyota	keyword	NO_DATA		0	0	0	1	1	1.5			no_data
 NL_STAATSCOURANT	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	5.4			fetch_failed
 NL_TENDERNED_NOTICES	unlabelled	Toyota	keyword	NO_DATA		0	0	0	1	1	4.7			no_data
-NOAA_COOPS_WATER_LEVEL	shape:coords	35.6812,139.7671	probe	SANITIZER				1			4.5		heap-use-after-free@collectors/sources/mar_noaa_coops_water_level.c:182	
+NOAA_COOPS_WATER_LEVEL	shape:coords	35.6812,139.7671	probe	DATA		1	0	1	2	2	2.6			
 NOAA_COOPS_WATER_LEVEL	shape:cve	CVE-2021-44228	probe	NOT_ASKED		0	0	0	0	0	1.2			no_data
 NOAA_COOPS_WATER_LEVEL	shape:domain	github.com	probe	NOT_ASKED		0	0	0	0	0	2.6			no_data
 NOAA_COOPS_WATER_LEVEL	shape:email	test@example.com	probe	NOT_ASKED		0	0	0	0	0	2.0			no_data
@@ -2077,7 +2077,7 @@ RDAP_IP	unlabelled	Toyota	keyword	NOT_ASKED		0	0	0	0	0	0.8			no_data
 RDAP_LACNIC_IP	domain_ip	8.8.8.8	param:ip	FETCH_FAILED		0	1	0	1	0	4.0			fetch_failed
 RDAP_LOOKUP	shape:coords	35.6812,139.7671	probe	NOT_ASKED		0	0	0	0	0	1.5			no_data
 RDAP_LOOKUP	shape:cve	CVE-2021-44228	probe	NOT_ASKED		0	0	0	0	0	1.7			no_data
-RDAP_LOOKUP	shape:domain	github.com	probe	SANITIZER				1			3.9		heap-use-after-free@collectors/sources/global_rdap.c:186	
+RDAP_LOOKUP	shape:domain	github.com	probe	DATA		1	0	1	1	1	2.2			
 RDAP_LOOKUP	shape:email	test@example.com	probe	NOT_ASKED		0	0	0	0	0	1.2			no_data
 RDAP_LOOKUP	shape:hash	44d88612fea8a8f36de82e1278abb02f	probe	NOT_ASKED		0	0	0	0	0	1.6			no_data
 RDAP_LOOKUP	shape:ip	8.8.8.8	probe	NOT_ASKED		0	0	0	0	0	1.6			no_data
@@ -2713,7 +2713,7 @@ VIAGGIATRENO_STATION_SEARCH	unlabelled	Toyota	keyword	FETCH_FAILED		0	1	0	1	0	1.
 VIRUSTOTAL_LOOKUP	unlabelled	Toyota	keyword	GATED		0	1	0	0	0	2.6			needs_credential
 VN_BUSINESS_REGISTRY	unlabelled	Toyota	keyword	SERVICE_ERROR		0	1	0	1	0	4.4			service_error
 VN_MUASAMCONG_TENDERS	unlabelled	Toyota	keyword	NO_DATA		0	0	0	1	1	4.4			no_data
-VN_TAXCODE_LOOKUP	shape:coords	35.6812,139.7671	probe	SANITIZER				0			2.5		heap-use-after-free@collectors/sources/reg2_taxid_pivots.c:303	
+VN_TAXCODE_LOOKUP	shape:coords	35.6812,139.7671	probe	NO_DATA		0	0	0	1	1	2.4			no_data
 VN_TAXCODE_LOOKUP	shape:cve	CVE-2021-44228	probe	NOT_ASKED		0	0	0	0	0	1.4			no_data
 VN_TAXCODE_LOOKUP	shape:domain	github.com	probe	NOT_ASKED		0	0	0	0	0	0.9			no_data
 VN_TAXCODE_LOOKUP	shape:email	test@example.com	probe	NOT_ASKED		0	0	0	0	0	1.8			no_data

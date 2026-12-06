@@ -613,6 +613,8 @@ def row_says_failed(row):
     doc = _payload(row)
     if not isinstance(doc, dict):
         return False
+    if doc.get("found") is False:        # {"found":false,"count":0,"breaches":[]}
+        return True
     return any(isinstance(doc.get(k), str) and _SAYS_FAILED.match(doc[k])
                for k in ("status", "error", "result", "message"))
 
@@ -1142,6 +1144,8 @@ SUMMARY: AddressSanitizer: heap-use-after-free
     check("cut JSON cannot be judged", row_is_link_only({"properties": "{\"a\":"}, ent), False)
     check("says failed", row_says_failed({"properties": json.dumps(
         {"status": "INVALID", "query": "Toyota"})}), True)
+    check("found:false says failed", row_says_failed({"body": json.dumps(
+        {"found": False, "count": 0, "breaches": []})}), True)
     check("says ok", row_says_failed({"properties": json.dumps(
         {"status": "active", "name": "x"})}), False)
     r = rec(dispatch=dict(dp, success=True, hosts=0), stored={"rows": [
