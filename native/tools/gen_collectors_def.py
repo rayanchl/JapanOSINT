@@ -88,7 +88,7 @@ GROUP_KEYS = {g[0] for g in GROUPS}
 OVERRIDES = {
     "osint": "grp_osint", "intelligence": "grp_osint",
     # batch 70's third pass: mixed beats, filed with the OSINTsaas pivots.
-    "hp3b70_recovered": "grp_osint", "hp3b70_refapi": "grp_osint",
+    "hp3b70_recovered": "grp_osint", "hp3b70_refapi": "grp_osint", "hp3b70_refhtml": "grp_osint",
     # Round 3 (2026-10-18): the 951 SCHEDULED feeds that were labelled "osint"
     # — Google News editions, outlets, arXiv, think tanks, threat feeds — now
     # carry the collector of what they are. Pivots keep "osint".
@@ -599,6 +599,7 @@ LABELS_AUDIT = {
     "hp3b70_recovered": "World — OSINTsaas lookups made expressible by the 2026-12-06 engine tokens (batch 70)",
     "hp3b70_refwp": "World — WordPress REST collections of OSINTsaas reference-row sites (batch 70)",
     "hp3b70_refapi": "World — feeds and APIs linked from OSINTsaas reference-row homepages (batch 70)",
+    "hp3b70_refhtml": "World — feeds and data files found on the HTML pages OSINTsaas reference rows link to (batch 70)",
     "hp3b57_jpsci": "Japan — research institutes & university laboratories (batch 57)",
     "hp3b23_jpopendata": "Japan — G-Spatial Information Center CKAN, by organisation (batch 23)",
     "hp3b23_jplocal": "Japan — prefectural open-data catalogues (CKAN) (batch 23)",
