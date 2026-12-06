@@ -116,7 +116,11 @@ DONE
 Unit test, standalone builds of `tests/unit/test_httpsrv.c`:
 gcc -O1 `all passed`; clang `-fsanitize=address,undefined` `all passed`; clang `-fsanitize=thread`
 `all passed` (no TSan report). Fuzz: `bin/fuzz/fuzz_httpsrv` 60 s, 1,496,441 runs, no finding.
-Full `make unit`: see the report that accompanied this change (result recorded at the end of this file).
+Full `make unit` (all 162 test files, `/tmp/unit.log`): the first run failed ONE test,
+`test_image_vec` (`bbox=139%2c...` expected lower-case percent-hex; `hs_url_encode` emitted upper
+case). Fixed to lower-case (the callers' existing contract) and the whole suite re-run:
+0 `FAILED` lines, no `make` error, last line `self-test passed (0 failing)`. (The sandbox reported one
+out-of-memory kill of some process during that run; no test failed.)
 
 ## Real-server exercise
 
