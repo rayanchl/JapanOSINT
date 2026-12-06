@@ -21,6 +21,7 @@ struct SourceDashboardTab: View {
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var favs: CollectorFavorites
     @EnvironmentObject var nav: MapNavigation
+    @EnvironmentObject var auth: AuthSession
     @Environment(\.theme) private var theme
 
     /// Rows per request, as on the web Sources page.
@@ -626,6 +627,7 @@ struct SourceDashboardTab: View {
             rowsError: collectorErrors[c.id],
             isRefreshing: refreshing.contains(c.id),
             refreshError: refreshError[c.id],
+            canRun: auth.canRunSources,
             toggleFavorite: { favs.toggle(c.id) },
             toggleExpand: { toggleExpand(c.id) },
             loadMore: { Task { await loadCollectorRows(c.id, reset: false) } },
@@ -807,6 +809,9 @@ struct CollectorRow: View {
     let rowsError: String?
     let isRefreshing: Bool
     let refreshError: String?
+    /// The server lets only a platform operator or the workspace's
+    /// owner/admin run a source; for anyone else "Run all" is not offered.
+    let canRun: Bool
     let toggleFavorite: () -> Void
     let toggleExpand: () -> Void
     let loadMore: () -> Void
@@ -899,7 +904,7 @@ struct CollectorRow: View {
                         error: rowsError,
                         noun: "sources",
                         loadMore: loadMore)
-            refreshFooter
+            if canRun { refreshFooter }
         }
         .padding(.horizontal, 6)
         .padding(.bottom, 6)

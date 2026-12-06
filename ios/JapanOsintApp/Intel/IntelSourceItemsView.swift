@@ -6,6 +6,7 @@ struct IntelSourceItemsView: View {
 
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var intelCache: IntelCache
+    @EnvironmentObject var auth: AuthSession
     @Environment(\.theme) private var theme
 
     @State private var items: [IntelItem] = []
@@ -60,15 +61,19 @@ struct IntelSourceItemsView: View {
         .navigationTitle(source.name)
         .compatInlineTitle()
         .toolbar {
-            ToolbarItem(placement: .compatPrimary) {
-                Button {
-                    Task { await runNow() }
-                } label: {
-                    if running { ProgressView().controlSize(.mini) }
-                    else       { Image(systemName: "play.fill") }
+            // Offered only to who the server lets run a source (operator or
+            // workspace owner/admin); anyone else would get a 403.
+            if auth.canRunSources {
+                ToolbarItem(placement: .compatPrimary) {
+                    Button {
+                        Task { await runNow() }
+                    } label: {
+                        if running { ProgressView().controlSize(.mini) }
+                        else       { Image(systemName: "play.fill") }
+                    }
+                    .disabled(running)
+                    .accessibilityLabel(running ? "Running…" : "Run \(source.name)")
                 }
-                .disabled(running)
-                .accessibilityLabel(running ? "Running…" : "Run \(source.name)")
             }
             ToolbarItem(placement: .compatPrimary) {
                 FilterToolbarButton(isActive: filtersAreActive) {

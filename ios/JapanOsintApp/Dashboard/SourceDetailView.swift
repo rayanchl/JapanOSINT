@@ -302,40 +302,23 @@ struct SourceDetailView: View {
     @ViewBuilder
     private func runSection(_ d: SourceDetailEnvelope) -> some View {
         let pivot = needsEntity(d)
-        let internalOnly = d.registry?.kind == "internal"
+        let pod = d.registry?.kind == "internal"
+        // The server runs a source for a platform operator or the workspace's
+        // owner/admin, and a pod for an operator only (403 otherwise).
+        let allowed = pod ? auth.canRunPods : auth.canRunSources
         section("Run") {
             VStack(alignment: .leading, spacing: 8) {
-                if pivot {
-                    Text("This source is an entity pivot: it answers for one entity at a time and has no scheduled run.")
+                if pod {
+                    Text("This is a maintenance pod, not a feed: it works on data already stored and fetches nothing from outside.")
                         .font(.caption2).foregroundStyle(theme.textMuted)
-                    TextField("Entity to look up (name, id, domain…)", text: $entityText)
-                        .textFieldStyle(.roundedBorder)
-                        .autocorrectionDisabled()
-                        .font(.caption)
                 }
-                HStack {
-                    Button {
-                        runNow(pivot: pivot)
-                    } label: {
-                        HStack(spacing: 6) {
-                            if running { ProgressView().scaleEffect(0.7) } else { Image(systemName: "play.fill").accessibilityHidden(true) }
-                            Text(running ? "Running…" : (pivot ? "Look up" : "Run now"))
-                        }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                    .disabled(running || internalOnly
-                              || (pivot && entityText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
-                    if let n = runNote {
-                        Text(n)
-                            .font(.caption2)
-                            .foregroundStyle(runNoteIsProblem(n) ? theme.danger : theme.textMuted)
-                    }
-                    Spacer()
-                }
-                if internalOnly {
-                    Text("Internal maintenance pod: it has no records to fetch.")
+                if !allowed {
+                    Text(pod
+                         ? "Running a maintenance pod needs the platform-operator role (read-only for you)."
+                         : "Running a source needs the platform-operator role or workspace owner/admin (read-only for you).")
                         .font(.caption2).foregroundStyle(theme.textMuted)
+                } else {
+                    runControls(pivot: pivot, pod: pod)
                 }
             }
             .padding(8)
@@ -344,8 +327,46 @@ struct SourceDetailView: View {
         }
     }
 
+    @ViewBuilder
+    private func runControls(pivot: Bool, pod: Bool) -> some View {
+        if pivot {
+            Text("This source is an entity pivot: it answers for one entity at a time and has no scheduled run.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+            TextField("Entity to look up (name, id, domain…)", text: $entityText)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled()
+                .font(.caption)
+        }
+        HStack {
+            Button {
+                runNow(pivot: pivot)
+            } label: {
+                HStack(spacing: 6) {
+                    if running { ProgressView().scaleEffect(0.7) } else { Image(systemName: "play.fill").accessibilityHidden(true) }
+                    Text(running ? "Running…" : (pivot ? "Look up" : (pod ? "Run pod" : "Run now")))
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+            .disabled(running
+                      || (pivot && entityText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+            if let n = runNote {
+                Text(n)
+                    .font(.caption2)
+                    .foregroundStyle(runNoteIsProblem(n) ? theme.danger : theme.textMuted)
+            }
+            Spacer()
+        }
+        if !pivot {
+            Text("A long run can take many minutes. If the app stops waiting it says so; the server keeps running it.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+        }
+    }
+
     private func runNoteIsProblem(_ n: String) -> Bool {
         n.hasPrefix("failed") || n.hasPrefix("this source is an entity pivot")
+            || n.hasPrefix("not allowed") || n.hasPrefix("rate limited")
+            || n.hasPrefix("this source takes no entity")
     }
 
     private func runNow(pivot: Bool) {
@@ -361,7 +382,11 @@ struct SourceDetailView: View {
                 } else {
                     let rows = r.ingested.map(String.init) ?? "?"
                     let ms = r.duration_ms.map(String.init) ?? "?"
-                    runNote = "ran: \(rows) rows in \(ms) ms"
+                    // `ingested` is the server's lower bound of NEW rows; rows it
+                    // only re-saw and updated are not counted.
+                    runNote = pivot
+                        ? "ran for \"\(entity)\": \(rows) new rows in \(ms) ms"
+                        : "ran: \(rows) new rows in \(ms) ms"
                     await loadAll(quiet: true)
                 }
             } catch {
