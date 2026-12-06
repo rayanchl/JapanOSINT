@@ -1610,8 +1610,9 @@ the row as it stands now.
 merge of main's 114,555 with this branch, the binary's registry agreeing with
 0 duplicates, 0 dropped and 0 never-runs, both floors re-recorded from that
 build): main's 114,555 plus this branch's 1,207 — the DKAN, Medicaid and WFS
-batches, renumbered to **72, 73 and 74** because main had taken 70 and 71
-(below), less the 19 CKAN twins. The arithmetic and the measurement agree to
+batches, renumbered to 72, 73 and 74 because main had taken 70 and 71
+(below), and again the same evening to **75, 76 and 77** because main had
+taken 72 and 73 (the next paragraph), less the 19 CKAN twins. The arithmetic and the measurement agree to
 the row.
 
 **Overpass's `remark` was read by two sessions the same week, and there is
@@ -1628,12 +1629,12 @@ request returned is kept. `hptest` 64–64e, `test_overpass_remark.c` 1–8.
 
 **This branch's count was 112,811** (2026-12-04, `make source-count` on the rebase onto main's 111,604, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
-floors re-recorded): 112,355 plus **batch 74's 456 rows**, WFS layers from 71
+floors re-recorded): 112,355 plus **batch 77's 456 rows**, WFS layers from 71
 public GeoServers outside batch 63's INSPIRE set — city and regional servers,
 Latin American statistics and mapping agencies, East African regional centres,
 UN and humanitarian servers, Victoria's and British Columbia's warehouses, two
-university libraries (`collectors/pivot/table/hp3b74_wfs*.c`,
-`native/collectors/OSINT_SOURCES_BATCH_74_WFS_WORLD.md`, `tools/wfs_sweep.py`).
+university libraries (`collectors/pivot/table/hp3b77_wfs*.c`,
+`native/collectors/OSINT_SOURCES_BATCH_77_WFS_WORLD.md`, `tools/wfs_sweep.py`).
 178 endpoints were asked for their capabilities; 79 answered with 50,791
 feature types; 2,054 were probed. Engine-measured: 456 of 456 store records,
 442,895 emitted and 442,746 stored under a three-page brake. Three things:
@@ -1723,8 +1724,8 @@ linked list in a loop**: 2,000 polygons took 148 s of CPU, 8.9 s once it
 iterates — the same code had been slowing every VGEO row.
 
 **A page is sized by what it costs to HOLD, and that is measured**
-(`tools/wfs_sweep.py`, `docs/measured-page-bytes-batch74.tsv`). There is no
-byte bound on a run: 69 batch-74 rows cycled under a 50 MB run bound and 21 do
+(`tools/wfs_sweep.py`, `docs/measured-page-bytes-batch77.tsv`). There is no
+byte bound on a run: 69 batch-77 rows cycled under a 50 MB run bound and 21 do
 now, each because it needs more than 200 requests. The five-feature sample had
 over-estimated a layer's weight tenfold, so all 179 re-paged rows were run at
 1,000 a page (178 stored; one type had been withdrawn by its publisher). One of
@@ -1734,13 +1735,13 @@ A page is the largest step whose measured response stays near 32 MB.
 
 **The registered count was 112,355** (2026-12-01, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
-floors re-recorded): 111,906 plus **batch 73's 468 rows**, less 19 CKAN twins.
+floors re-recorded): 111,906 plus **batch 76's 468 rows**, less 19 CKAN twins.
 
-* **Batch 73** is the pool batch 72 probed and left out: data.medicaid.gov
+* **Batch 76** is the pool batch 75 probed and left out: data.medicaid.gov
   (313 rows: State Drug Utilization from 1991, the drug rebate files, NADAC,
   enrolment, CMS-64, the Scorecard) and the 155 older HealthCare.gov plan-year
-  files (`collectors/pivot/table/hp3b73_*.c`,
-  `native/collectors/OSINT_SOURCES_BATCH_73_US_MEDICAID_DKAN.md`). 468 of 468
+  files (`collectors/pivot/table/hp3b76_*.c`,
+  `native/collectors/OSINT_SOURCES_BATCH_76_US_MEDICAID_DKAN.md`). 468 of 468
   OK in the engine, 376,745 emitted and stored under a three-page brake, four
   rows read unbraked. **A portal's metastore can list its own applications'
   backing tables in every environment**: of data.medicaid.gov's 430 usable
@@ -1776,12 +1777,12 @@ floors re-recorded): 111,906 plus **batch 73's 468 rows**, less 19 CKAN twins.
 
 **The registered count was 111,906** (2026-12-01, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
-floors re-recorded): main's 111,604 (below) plus **batch 72's 302
+floors re-recorded): main's 111,604 (below) plus **batch 75's 302
 rows**, US federal health
 data read off three DKAN portals' own metastores — the whole CMS Provider Data
 catalogue (208), the whole Open Payments catalogue (74) and the 20 HealthCare.gov
-datasets modified in the last year (`collectors/pivot/table/hp3b72_*.c`,
-`native/collectors/OSINT_SOURCES_BATCH_72_US_CMS_DKAN.md`,
+datasets modified in the last year (`collectors/pivot/table/hp3b75_*.c`,
+`native/collectors/OSINT_SOURCES_BATCH_75_US_CMS_DKAN.md`,
 `tools/dkan_sweep.py`). Every row engine-measured: 302 of 302 OK, 517,890
 emitted and stored under a page brake; 235 read their table whole each run and
 67 cycle. Three things from it:
@@ -2148,6 +2149,12 @@ had generated as 69 became batch 70 — the eighth renumbering this file records
 and on 2026-12-06 batches 70, 71 and 72 became **72, 73 and 74**, the ninth: main
 had merged its own batch 70 (OSINTsaas) and batch 71 (Socrata, NHSBSA) while this
 branch waited. Renumbered before merging, so the merge had no both-added file.
+**And the tenth, the same evening**: main merged its batch 72 (NHS England's
+prescribing data, `hp3b72_nhsbsa_epd.c`) and batch 73 (the camera fleet,
+`hp3b73_cameras.c`) before this branch's PR existed, so 72, 73 and 74 became
+**75, 76 and 77**, again before the merge. Two renumberings in one day is the
+argument for opening the PR as soon as a batch passes its gates: a batch number
+is claimed by merging, not by generating.
 
 **Main's count was 110,195** (2026-11-29, measured on the merge of main's 110,378 with the gap cleanup): 183 rows fewer, rows that
 could not be made to read reliably (list and reasons in
@@ -5031,7 +5038,7 @@ anything. One mechanism now, in the one composition:
   stays under the policy, which is the control in `test_sched_backoff.c`.
 * **While a page_resume or window cycle has a stored position the row is not
   static**: it runs at the policy cadence until the collection has been read
-  once, then rests. So the 21 large batch-74 layers need no lift of the
+  once, then rests. So the 21 large batch-77 layers need no lift of the
   200-request convention — they read whole over a cycle and rest a month.
 * **The stability stretch** (`sched_stable_apply`, `sched_stable_stretch`):
   a static row's COMPLETE read — from the start, to the end, no truncation
@@ -5205,8 +5212,8 @@ says why.
 | `make lint-sources` / `use-after-delete` | a `jo_sv()` string — a pointer INTO its cJSON tree — used after `cJSON_Delete()` of that tree. UNBASELINED: six when written (2026-12-04), all in a closing log line, two of them in SCHEDULED feeds that read freed memory at the end of every run; zero now. A narrow reader (one child-node hop, one alias, six lines, stops where control leaves), not an analyser |
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
-| `tools/dkan_sweep.py` | the DKAN method as a tool (batch 72): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in (data.medicaid.gov is batch 73). `--stale-before <date>` gives a dataset last modified before it a 30-day interval; on a portal marked `app_stores` it rejects development, test and staging copies of application tables by name (`NON_PRODUCTION`) |
-| `tools/wfs_sweep.py` | the WFS method as a tool (batch 74): `caps` sends each endpoint of a roots TSV one GetCapabilities; `probe` reads five features of each chosen type as GeoJSON and asks for features 3 and 4 by `startIndex` (then under `sortBy`), so a type that refuses an offset is known before a row is written; `manifest` writes the beats and a rejected TSV, sizes a page so its response stays near 32 MB (from the engine's own bytes per feature with `--page-bytes`, else the sample) with no bound on a run, places point layers (`lon_key`/`lat_key`), and with `--engine-refused` drops servers the engine could not read. `--self-test` is in `make tools-selftest` |
+| `tools/dkan_sweep.py` | the DKAN method as a tool (batch 75): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in (data.medicaid.gov is batch 76). `--stale-before <date>` gives a dataset last modified before it a 30-day interval; on a portal marked `app_stores` it rejects development, test and staging copies of application tables by name (`NON_PRODUCTION`) |
+| `tools/wfs_sweep.py` | the WFS method as a tool (batch 77): `caps` sends each endpoint of a roots TSV one GetCapabilities; `probe` reads five features of each chosen type as GeoJSON and asks for features 3 and 4 by `startIndex` (then under `sortBy`), so a type that refuses an offset is known before a row is written; `manifest` writes the beats and a rejected TSV, sizes a page so its response stays near 32 MB (from the engine's own bytes per feature with `--page-bytes`, else the sample) with no bound on a run, places point layers (`lon_key`/`lat_key`), and with `--engine-refused` drops servers the engine could not read. `--self-test` is in `make tools-selftest` |
 | `tools/wp_routes_sweep.py` | the WordPress method as a tool: `sweep` asks each host for its REST root (the homepage's `Link rel="https://api.w.org/"`, else `/wp-json`), its post types and one page of each collection, writing routes.tsv/probe.tsv; `manifest` turns probe.tsv into host-type beats and a rejected TSV. Hosts are normalised (`www.` dropped, one row per REST root) because `funq.jp` and `www.funq.jp` reached the same site and only `batch_exclusions.py` noticed |
 | `./bin/japanosint --host-agents` | the per-host User-Agent table (`core/host_agents.def`) as the engine resolved it: host, agent kind, the agent string, and the extra headers an `HA_BROWSER` host gets. The probe reads the same `.def`, so what it prints is what both send |
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |
