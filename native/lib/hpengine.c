@@ -1941,71 +1941,100 @@ static void hp_collision_ord_free(hp_run_state *st) {
   st->dup_ord = NULL;
 }
 
-static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
-                                       hp_flat_fn flat_fn) {
-  if (n < 2) return NULL;
+/* The collision map is built INCREMENTALLY so a page that is read record by
+ * record (hp_run_json_stream) and a page held as a tree (everything else) run
+ * the SAME code: hp_cmap_add() is the per-record body, hp_cmap_finish() the
+ * sort-and-flag, and hp_collision_map() below is the tree caller. */
+typedef struct {
+  hp_keyed_row *k;  int m,  kcap;     /* one key per keyable record          */
+  hp_keyed_row *ck; int cm, ckcap;    /* occurrence_rows: content hashes     */
+  int n;                              /* records offered (the page's size)   */
+  int oom;                            /* degrade to "no guard", never abort  */
+} hp_cmap;
+
+static int hp_cmap_grow(hp_keyed_row **a, int *cap, int need) {
+  if (need <= *cap) return 1;
+  int nc = *cap ? *cap * 2 : 256;
+  while (nc < need) nc *= 2;
+  hp_keyed_row *x = realloc(*a, (size_t)nc * sizeof **a);
+  if (!x) return 0;
+  *a = x; *cap = nc;
+  return 1;
+}
+
+/* One record, already flattened (NULL = nothing to key, still counted). `flat`
+ * is borrowed; the caller owns and frees it. */
+static void hp_cmap_add(hp_run_state *st, hp_cmap *cm, cJSON *flat) {
   const hp_source *s = st->s;
-  hp_keyed_row *k = malloc((size_t)n * sizeof *k);
-  unsigned char *dup = calloc((size_t)n, 1);
-  /* occurrence_rows only: a second pass over the same flattened records,
-   * hashing their CONTENT, so a row that publishes the same event tuple many
-   * times can key each occurrence apart. Allocated only when the row asks for
-   * it — an extra print-and-hash per record is not a cost every row should
-   * pay. */
-  hp_keyed_row *ck = s->occurrence_rows ? malloc((size_t)n * sizeof *ck) : NULL;
-  int *ord = s->occurrence_rows ? calloc((size_t)n, sizeof *ord) : NULL;
-  int cm = 0;
+  int i = cm->n++;
+  if (!flat || cm->oom) return;
+  hp_stamp_date(s, st->vars, flat);
+  /* The content hash the emitter will compute, computed here so the
+   * occurrence numbers can be assigned in one pass over the page. Same
+   * input (the flattened record's JSON) and same function, for the reason
+   * the note below gives about deriving a key twice. */
+  if (s->occurrence_rows) {
+    char *js = cJSON_PrintUnformatted(flat);
+    if (js) {
+      if (hp_cmap_grow(&cm->ck, &cm->ckcap, cm->cm + 1)) {
+        hp_fnv_hex(js, cm->ck[cm->cm].key); cm->ck[cm->cm].idx = i; cm->cm++;
+      } else cm->oom = 1;
+      free(js);
+    }
+  }
+  /* Buffer sizes and pick modes IDENTICAL to hp_emit_record's, so the key
+   * this guard derives is the key the emitter derives. */
+  char sc_t[HP_PICK_TEXT_CAP], sc_r[64], lastbuf[64];
+  const char *title = hp_pick_s(flat, s->title_keys, TITLE_FALLBACK, sc_t, sizeof sc_t, HP_PICK_DISPLAY);
+  const char *rkey  = hp_pick_s(flat, s->id_keys,    ID_FALLBACK,    sc_r, sizeof sc_r, HP_PICK_IDENT);
+  /* THIS FALLBACK MUST MIRROR hp_emit_record() EXACTLY.
+   *
+   * The emitter, a few dozen lines below, does `if (!title) { if (!rkey)
+   * rkey = hp_first_scalar(...); }` — so a record with NEITHER a title nor an
+   * id is keyed on its first non-empty scalar. This map originally computed
+   * `rkey ? rkey : title` and SKIPPED the record when both were NULL, which
+   * made that one shape — a row declaring neither `id_keys` nor `title_keys`
+   * — the single case the guard could not see. Every such record whose first
+   * scalar happened to be a dimension constant then collapsed onto one uid,
+   * unguarded.
+   *
+   * Measured over the full registry: 1,818 registered hp rows are in that
+   * shape. WHO_XMART_NCD_MORTALITY emitted 10,001 and stored 2, both keyed on
+   * an indicator code, with no content-hash suffix because the map never
+   * flagged them.
+   *
+   * A collision guard that derives its key differently from the code it is
+   * guarding is not a guard. If the emitter's key derivation ever changes,
+   * this must change with it. */
+  if (!title && !rkey) rkey = hp_first_scalar(flat, lastbuf, sizeof lastbuf);
+  const char *kp = rkey ? rkey : title;
+  if (kp) {
+    if (hp_cmap_grow(&cm->k, &cm->kcap, cm->m + 1)) {
+      hp_fnv_hex(kp, cm->k[cm->m].key); cm->k[cm->m].idx = i; cm->m++;
+    } else cm->oom = 1;
+  }
+}
+
+/* Sort, flag, free. Same result as the single-pass original: NULL when no
+ * record shares a key (and when fewer than two were offered). */
+static unsigned char *hp_cmap_finish(hp_run_state *st, hp_cmap *cm) {
+  const hp_source *s = st->s;
+  int n = cm->n, m = cm->m, cmn = cm->cm;
+  hp_keyed_row *k = cm->k, *ck = cm->ck;
+  unsigned char *dup = NULL;
+  int *ord = NULL;
+  if (n < 2 || cm->oom) goto out;
   /* Out of memory must degrade to the old behaviour, not abort the run: a
    * colliding row is worse than no guard, but losing the SOURCE is worse than
    * both. */
-  if (!k || !dup) { free(k); free(dup); free(ck); free(ord); return NULL; }
-  if (s->occurrence_rows && (!ck || !ord)) { free(ck); free(ord); ck = NULL; ord = NULL; }
-
-  int m = 0, i = 0;
-  cJSON *rec;
-  cJSON_ArrayForEach(rec, arr) {
-    cJSON *flat = flat_fn ? flat_fn(s, rec) : rec;
-    if (!flat) { i++; continue; }
-    hp_stamp_date(s, st->vars, flat);
-    /* The content hash the emitter will compute, computed here so the
-     * occurrence numbers can be assigned in one pass over the page. Same
-     * input (the flattened record's JSON) and same function, for the reason
-     * the note below gives about deriving a key twice. */
-    if (ck) {
-      char *js = cJSON_PrintUnformatted(flat);
-      if (js) { hp_fnv_hex(js, ck[cm].key); ck[cm].idx = i; cm++; free(js); }
-    }
-    /* Buffer sizes and pick modes IDENTICAL to hp_emit_record's, so the key
-     * this guard derives is the key the emitter derives. */
-    char sc_t[HP_PICK_TEXT_CAP], sc_r[64], lastbuf[64];
-    const char *title = hp_pick_s(flat, s->title_keys, TITLE_FALLBACK, sc_t, sizeof sc_t, HP_PICK_DISPLAY);
-    const char *rkey  = hp_pick_s(flat, s->id_keys,    ID_FALLBACK,    sc_r, sizeof sc_r, HP_PICK_IDENT);
-    /* THIS FALLBACK MUST MIRROR hp_emit_record() EXACTLY.
-     *
-     * The emitter, a few dozen lines below, does `if (!title) { if (!rkey)
-     * rkey = hp_first_scalar(...); }` — so a record with NEITHER a title nor an
-     * id is keyed on its first non-empty scalar. This map originally computed
-     * `rkey ? rkey : title` and SKIPPED the record when both were NULL, which
-     * made that one shape — a row declaring neither `id_keys` nor `title_keys`
-     * — the single case the guard could not see. Every such record whose first
-     * scalar happened to be a dimension constant then collapsed onto one uid,
-     * unguarded.
-     *
-     * Measured over the full registry: 1,818 registered hp rows are in that
-     * shape. WHO_XMART_NCD_MORTALITY emitted 10,001 and stored 2, both keyed on
-     * an indicator code, with no content-hash suffix because the map never
-     * flagged them.
-     *
-     * A collision guard that derives its key differently from the code it is
-     * guarding is not a guard. If the emitter's key derivation ever changes,
-     * this must change with it. */
-    if (!title && !rkey) rkey = hp_first_scalar(flat, lastbuf, sizeof lastbuf);
-    const char *kp = rkey ? rkey : title;
-    if (kp) { hp_fnv_hex(kp, k[m].key); k[m].idx = i; m++; }
-    if (flat_fn) cJSON_Delete(flat);
-    i++;
+  dup = calloc((size_t)n, 1);
+  if (!dup) goto out;
+  /* occurrence_rows only: the same records' CONTENT hashes, so a row that
+   * publishes the same event tuple many times can key each occurrence apart. */
+  if (s->occurrence_rows) {
+    ord = calloc((size_t)n, sizeof *ord);
+    if (!ord) { free(ck); ck = NULL; cm->ck = NULL; }
   }
-
   qsort(k, (size_t)m, sizeof *k, hp_keyed_cmp);
   int flagged = 0;
   for (int a = 0; a < m; ) {
@@ -2014,8 +2043,6 @@ static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
     if (b - a > 1) for (int j = a; j < b; j++) { dup[k[j].idx] = 1; flagged++; }
     a = b;
   }
-  free(k);
-
   /* Occurrence numbers, within each byte-identical group, in the order the
    * upstream published them. The FIRST of a group gets 0 and so keeps the uid
    * it already has — turning occurrence_rows on adds rows and re-keys none —
@@ -2023,10 +2050,10 @@ static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
    * group is ordered by the record's own index rather than by where the sort
    * happened to put it: the 2nd row of the file is occurrence 2 on every run. */
   if (ck && ord) {
-    qsort(ck, (size_t)cm, sizeof *ck, hp_keyed_cmp);
-    for (int a = 0; a < cm; ) {
+    qsort(ck, (size_t)cmn, sizeof *ck, hp_keyed_cmp);
+    for (int a = 0; a < cmn; ) {
       int b = a + 1;
-      while (b < cm && !strcmp(ck[a].key, ck[b].key)) b++;
+      while (b < cmn && !strcmp(ck[a].key, ck[b].key)) b++;
       if (b - a > 1) {
         /* Index order within the group. n is the page, so an insertion sort
          * over a group of identical rows is bounded by the group's own size. */
@@ -2041,12 +2068,31 @@ static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
       }
       a = b;
     }
-    st->dup_ord = ord;      /* owned by the caller's dupmap lifetime, below */
+    st->dup_ord = ord;      /* owned by the caller's dupmap lifetime */
+    ord = NULL;
   }
-  free(ck);
-
-  if (!flagged) { free(dup); free(ord); st->dup_ord = NULL; return NULL; }
+  if (!flagged) {
+    free(dup); dup = NULL;
+    free((void *)st->dup_ord); st->dup_ord = NULL;
+  }
+out:
+  free(k); free(ck); free(ord);
+  memset(cm, 0, sizeof *cm);
   return dup;
+}
+
+static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
+                                       hp_flat_fn flat_fn) {
+  if (n < 2) return NULL;
+  hp_cmap cm;
+  memset(&cm, 0, sizeof cm);
+  cJSON *rec;
+  cJSON_ArrayForEach(rec, arr) {
+    cJSON *flat = flat_fn ? flat_fn(st->s, rec) : rec;
+    hp_cmap_add(st, &cm, flat);
+    if (flat_fn && flat) cJSON_Delete(flat);
+  }
+  return hp_cmap_finish(st, &cm);
 }
 
 static void hp_emit_record(hp_run_state *st, cJSON *flat) {
@@ -2657,6 +2703,395 @@ static void hp_unreadable_log(hp_run_state *st, const char *detail) {
  * the newest of them is consulted by a bespoke collector's path too. */
 #define hp_body_is_html(b) jo_body_is_html(b)
 
+/* What a page decides AFTER its records are emitted: the upstream's declared
+ * total, the next page, the page's record count. Shared by the tree path
+ * (hp_run_json) and the incremental path (hp_run_json_stream) so the two cannot
+ * decide differently. `doc` need only carry the envelope: nothing here reads
+ * the record array itself, only `arr_n`, its length. */
+static void hp_json_page_tail(hp_run_state *st, cJSON *doc, int arr_n) {
+  const hp_source *s = st->s;
+  /* The upstream's own count of what exists, read the way jsonlist reads it
+   * (first page), so a truncation notice can report the real remainder and a
+   * page_walk row stops exactly where its VJSON form stopped. */
+  /* The one declared-total reader (lib/pagewalk.c). Bare root `count` is a
+   * total only when it exceeds this page's records — a page-size `count` read
+   * as the total makes a cut-short walk look complete (audit 2026-11-07). */
+  if (st->declared_total < 0)
+    st->declared_total = jo_declared_total(doc, (long)arr_n,
+                                           NULL, 0);
+  /* `total` is what the walk has FETCHED, not what it emitted: the decision
+   * compares it with the upstream's declared total, and a row whose
+   * filter_query drops records (or whose sink refuses one) emits fewer than
+   * the upstream handed over — which read as "the upstream holds more" and
+   * filed a truncation notice on a walk that had read everything. */
+  if (st->pw && !st->pw_next) {
+    st->pw_next = pw_next_page(doc, st->url, arr_n, st->declared_total,
+                                     st->available, &st->pw_full);
+  }
+  /* Hand the caller the next page URL when the row declared one, so the walk
+   * continues instead of stopping at page 1. */
+  if (s->next_path && !st->next_url) {
+    cJSON *nx = hp_path(doc, s->next_path);
+    if (nx && cJSON_IsString(nx) && nx->valuestring[0] &&
+        /* a 16+ digit integer that jo_json_quote_bigints() turned into text is
+         * still a NUMBER cursor: without a next_tmpl it is not a URL */
+        !(!(s->next_tmpl && *s->next_tmpl) && strspn(nx->valuestring, "-0123456789") == strlen(nx->valuestring) && strlen(nx->valuestring) >= 16))
+      st->next_url = strdup(nx->valuestring);
+    /* A NUMERIC cursor. `cJSON_IsString` alone was blind to it, which is the
+     * same defect this engine already records for identifier FIELDS ("SEC's
+     * cik, RIPEstat's number, BrandMeister's id ... cJSON_IsString alone was
+     * blind to every one of them", hptest T_NUM_ID) — and the commonest keyset
+     * cursor there is, is an auto-increment row id.
+     *
+     * TWO SESSIONS FOUND THIS INDEPENDENTLY ON 2026-10-25, on two unrelated
+     * APIs, which is what makes it a family rather than one upstream's quirk —
+     * and both found it the same way, by watching a walk that should have
+     * paged make ONE request:
+     *
+     *   - iNaturalist pages 385 million observations by `id_below=<the last id
+     *     of the page>`; the row declared `next_path = "results.$last.id"` and
+     *     got one request, storing 200 of a declared 385,217,394.
+     *   - LegCo's votes reported "emitted 1000 of 1000 available" with no
+     *     notice at all, having stored 1,000 of 542,997.
+     *
+     * Only with a `next_tmpl`, and that is not a nicety: without one the value
+     * is used AS the next URL, and a bare number is not a URL. So a row that
+     * states how to spend a cursor (`$filter=id gt {v}`) can use a numeric
+     * one, and a row that expects the upstream to hand back a link is
+     * unchanged. Integral values print as integers — "410612173", never
+     * "410612173.0" or "4.1e+08", either of which the upstream would reject
+     * or, worse, silently read as a different cursor. */
+    else if (nx && cJSON_IsNumber(nx) && s->next_tmpl && *s->next_tmpl) {
+      char nb[64];
+      double v = nx->valuedouble;
+      if (v >= (double)LLONG_MIN && v < (double)LLONG_MAX && v == (double)(long long)v)
+        snprintf(nb, sizeof nb, "%lld", (long long)v);
+      else
+        snprintf(nb, sizeof nb, "%.17g", v);
+      st->next_url = strdup(nb);
+    }
+  }
+  st->page_records = arr_n;
+}
+
+/* ── Large JSON arrays read ONE RECORD AT A TIME ─────────────────────────────
+ *
+ * WHY. hp_run_json used to parse every body into one cJSON tree. A tree costs
+ * ~20x the text (measured 2026-12-06: JO65_EUODS_772353EE41, a 23.3 MB OpenDataSoft
+ * `exports/json`, 134,316 records, peaked at 467 MB RSS), and with the
+ * scheduler's 40 workers the peak is the SUM of every tree in flight: a
+ * 15-minute boot from an empty DB was killed by the kernel OOM killer at 12.5 GB
+ * with five such exports running. 552 rows read whole-dataset exports.
+ *
+ * WHAT STREAMS. The raw body stays in memory (it is already there: the HTTP
+ * layer buffers it) but no tree of it is ever built. Memory is the body plus
+ * ONE record plus the collision map's 24 bytes per record. Exactly two shapes:
+ *
+ *   - the document IS the array, `array_path=.`   ([ {..}, {..}, ... ])
+ *   - the array is ONE TOP-LEVEL KEY of the document, `array_path=features`
+ *     ({ "total_count": N, "results": [ ... ], "next": ".." } — siblings before
+ *     AND after the array, so a total that follows the records still reads)
+ *
+ * WHAT STILL BUILDS A TREE (each falls back, byte-for-byte the old path):
+ *   - no declared array_path (densest-array mining needs the whole document),
+ *   - `a+b+c` sibling arrays, dotted/crossing paths (`a.b`, `a.x=y`),
+ *   - row_header_path (the header array is read per record),
+ *   - next_path that reaches into the array (`$last`, the array's own key) or
+ *     any next_path on a root array,
+ *   - page_walk rows (the page-1 probe compares record identity SETS),
+ *   - JSONP, a body under JO_HP_STREAM_MIN_BYTES (1 MiB: below it a tree is
+ *     cheap and one path is the better-tested one),
+ *   - ANY anomaly found before the first record is emitted: a body that is not
+ *     an array at the declared place (an HTML error page, `{"error":..}`, the
+ *     key gone), a separator the strict scan does not like, an element cJSON
+ *     refuses, a truncated body. The old path then reads, refuses and DISCLOSES
+ *     it exactly as before (hp_body_refusal, `non-JSON body`, array-path
+ *     notices); streaming is only ever an optimisation of a body that was
+ *     going to parse.
+ *
+ * WHY TWO PASSES. The uid collision guard (hp_collision_map) must know every
+ * record's key BEFORE the first record is emitted, so a record's content-hash
+ * suffix does not depend on whether its twin was already seen. Pass 1 parses
+ * each record, derives its key and drops it; pass 2 parses it again to emit.
+ * Parsing a record twice is cheap next to the network and the DB, and it keeps
+ * "same records, same order, same keys" a property of one shared code path
+ * (hp_cmap_add / hp_emit_record) rather than of two copies. Streaming straight
+ * off the socket would need the keys first, so it would change that guarantee;
+ * this is the buffered-body variant. */
+typedef struct {
+  const char *open;     /* the '[' */
+  const char *first;    /* one past it */
+  const char *close;    /* the ']' */
+  const char *after;    /* one past the ']' */
+  long        n;        /* elements, counted by a strict scan */
+} hp_jsarr;
+
+static const char *hp_js_ws(const char *p, const char *e) {
+  while (p < e && (unsigned char)*p <= 32) p++;
+  return p;
+}
+
+/* One past the JSON value that starts at `p` (no whitespace before it), or NULL
+ * when it does not end before `e`. Finds a BOUNDARY only: whether the bytes are
+ * valid JSON is cJSON's call, on each record, before anything is emitted. */
+static const char *hp_js_skip(const char *p, const char *e) {
+  if (p >= e) return NULL;
+  if (*p == '"') {
+    for (p++; p < e; p++) {
+      if (*p == '\\') { p++; continue; }
+      if (*p == '"') return p + 1;
+    }
+    return NULL;
+  }
+  if (*p == '{' || *p == '[') {
+    int depth = 0;
+    for (; p < e; p++) {
+      char c = *p;
+      if (c == '"') {
+        for (p++; p < e; p++) {
+          if (*p == '\\') { p++; continue; }
+          if (*p == '"') break;
+        }
+        if (p >= e) return NULL;
+        continue;
+      }
+      if (c == '{' || c == '[') depth++;
+      else if (c == '}' || c == ']') { if (--depth == 0) return p + 1; }
+    }
+    return NULL;
+  }
+  const char *q = p;
+  while (q < e && *q != ',' && *q != ']' && *q != '}' && (unsigned char)*q > 32) q++;
+  return q > p ? q : NULL;
+}
+
+/* Count and bound the array whose '[' is `open`. Strict about separators (one
+ * ',' between elements, none trailing) because cJSON is, and a body this scan
+ * accepts and cJSON rejects would be emitted as a prefix. */
+static int hp_jsarr_walk(const char *open, const char *e, hp_jsarr *a) {
+  const char *p = hp_js_ws(open + 1, e);
+  long n = 0;
+  if (p < e && *p != ']') {
+    for (;;) {
+      const char *v = hp_js_skip(p, e);
+      if (!v) return 0;
+      n++;
+      p = hp_js_ws(v, e);
+      if (p >= e) return 0;
+      if (*p == ',') { p = hp_js_ws(p + 1, e); continue; }
+      if (*p == ']') break;
+      return 0;
+    }
+  }
+  if (p >= e || *p != ']') return 0;
+  a->open = open; a->first = open + 1; a->close = p; a->after = p + 1; a->n = n;
+  return 1;
+}
+
+/* Where the array is. key == NULL: the document is the array. Otherwise the
+ * FIRST top-level member whose name matches `key` (cJSON_GetObjectItem's rule:
+ * first, case-insensitive) must hold an array. Anything else: 0, and the caller
+ * reads the body as a tree. */
+static int hp_jsarr_locate(const char *body, const char *e, const char *key,
+                           hp_jsarr *a) {
+  const char *p = hp_js_ws(body, e);
+  if (p >= e) return 0;
+  if (!key) return *p == '[' && hp_jsarr_walk(p, e, a);
+  if (*p != '{') return 0;
+  size_t kl = strlen(key);
+  for (p++;;) {
+    p = hp_js_ws(p, e);
+    if (p >= e || *p != '"') return 0;            /* `}` = key absent, too */
+    const char *ks = p + 1;
+    const char *kend = hp_js_skip(p, e);
+    if (!kend) return 0;
+    size_t kn = (size_t)(kend - 1 - ks);
+    if (memchr(ks, '\\', kn)) return 0;           /* escaped name: let cJSON decode it */
+    p = hp_js_ws(kend, e);
+    if (p >= e || *p != ':') return 0;
+    p = hp_js_ws(p + 1, e);
+    if (kn == kl && strncasecmp(ks, key, kn) == 0)
+      return *p == '[' && hp_jsarr_walk(p, e, a);
+    const char *v = hp_js_skip(p, e);
+    if (!v) return 0;
+    p = hp_js_ws(v, e);
+    if (p < e && *p == ',') { p++; continue; }
+    return 0;
+  }
+}
+
+typedef struct {
+  const char *p, *close;
+  char *buf; size_t cap;
+} hp_jsit;
+
+static void hp_jsit_init(hp_jsit *it, const hp_jsarr *a) {
+  it->p = a->first; it->close = a->close; it->buf = NULL; it->cap = 0;
+}
+static int hp_jsit_more(hp_jsit *it) {
+  it->p = hp_js_ws(it->p, it->close);
+  return it->p < it->close;
+}
+/* The next element, parsed on its own by the SAME reader the tree path uses
+ * (big integers quoted, whole element must parse). 1 = *out is a record the
+ * caller deletes; 0 = no more; -1 = an element cJSON would not take. */
+static int hp_jsit_next(hp_jsit *it, cJSON **out) {
+  *out = NULL;
+  if (!hp_jsit_more(it)) return 0;
+  const char *v = hp_js_skip(it->p, it->close);
+  if (!v) return -1;
+  size_t n = (size_t)(v - it->p);
+  if (n + 1 > it->cap) {
+    size_t nc = it->cap ? it->cap : 4096;
+    while (nc < n + 1) nc *= 2;
+    char *nb = realloc(it->buf, nc);
+    if (!nb) return -1;
+    it->buf = nb; it->cap = nc;
+  }
+  memcpy(it->buf, it->p, n);
+  it->buf[n] = 0;
+  char *q = jo_json_quote_bigints(it->buf);
+  cJSON *r = cJSON_ParseWithOpts(q ? q : it->buf, NULL, 1);
+  free(q);
+  it->p = hp_js_ws(v, it->close);
+  if (it->p < it->close && *it->p == ',') it->p++;
+  if (!r) return -1;
+  *out = r;
+  return 1;
+}
+
+static long g_hp_streamed_pages = 0;    /* pages read by hp_run_json_stream */
+long hp_json_streamed_pages(void) { return __atomic_load_n(&g_hp_streamed_pages, __ATOMIC_RELAXED); }
+
+/* Returns the run's emitted count when it read the page, -1 when this body is
+ * not one it streams (the caller then reads it as a tree). Nothing has been
+ * emitted and no run state moved when it returns -1. */
+static int hp_run_json_stream(hp_run_state *st, const char *body) {
+  const hp_source *s = st->s;
+  if (!body || st->pw) return -1;
+  if (s->row_header_path && s->row_header_path[0]) return -1;
+  const char *ap = s->array_path;
+  if (!ap || !*ap || strchr(ap, '+')) return -1;
+  int root = !strcmp(ap, ".");
+  if (!root) {
+    int digits = 1;
+    for (const char *q = ap; *q; q++) if (!isdigit((unsigned char)*q)) digits = 0;
+    if (digits || strpbrk(ap, ".=$") || strlen(ap) >= 96) return -1;
+  }
+  if (s->next_path && *s->next_path) {
+    if (root) return -1;
+    size_t kl = strlen(ap);
+    if (!strncasecmp(s->next_path, ap, kl) &&
+        (s->next_path[kl] == '.' || !s->next_path[kl])) return -1;
+  }
+  size_t blen = strlen(body);
+  if ((long long)blen < jo_env_long_strict("JO_HP_STREAM_MIN_BYTES", 1024 * 1024, 0, LONG_MAX))
+    return -1;
+
+  const char *e = body + blen;
+  hp_jsarr a;
+  if (!hp_jsarr_locate(body, e, root ? NULL : ap, &a)) return -1;
+  if (a.n > INT_MAX / 2) return -1;
+  int arr_n = (int)a.n;
+
+  /* The envelope: everything but the records, with the array emptied. This is
+   * what pw_next_page / jo_declared_total / next_path read, and it is what a
+   * total AFTER the array (`"results":[...],"total_count":N`) lives in. */
+  size_t pre = root ? 0 : (size_t)(a.open - body);
+  size_t post = root ? 0 : (size_t)(e - a.after);
+  char *skel_txt = malloc(pre + 2 + post + 1);
+  if (!skel_txt) return -1;
+  memcpy(skel_txt, body, pre);
+  memcpy(skel_txt + pre, "[]", 2);
+  if (post) memcpy(skel_txt + pre + 2, a.after, post);
+  skel_txt[pre + 2 + post] = 0;
+  cJSON *skel = jo_json_parse(skel_txt);
+  free(skel_txt);
+  if (!skel) return -1;
+  if (!root) {
+    const cJSON *ph = hp_path(skel, ap);
+    if (!cJSON_IsArray(ph) || cJSON_GetArraySize((cJSON *)ph) != 0) {
+      cJSON_Delete(skel); return -1;
+    }
+  }
+
+  /* Pass 1: every record's key, and the page fingerprint's first eight. */
+  hp_cmap cm;
+  memset(&cm, 0, sizeof cm);
+  cJSON *head = cJSON_CreateArray();
+  hp_jsit it;
+  hp_jsit_init(&it, &a);
+  cJSON *rec = NULL;
+  long cnt = 0;
+  int rc;
+  while ((rc = hp_jsit_next(&it, &rec)) == 1) {
+    cJSON *flat = hp_json_flat(s, rec);
+    hp_cmap_add(st, &cm, flat);
+    if (flat) cJSON_Delete(flat);
+    if (head && cnt < 8) cJSON_AddItemToArray(head, rec);   /* pw_page_fp reads 8 */
+    else cJSON_Delete(rec);
+    cnt++;
+  }
+  if (rc < 0 || cnt != a.n || !head) {
+    free(it.buf); cJSON_Delete(head); cJSON_Delete(skel);
+    free(cm.k); free(cm.ck);
+    return -1;
+  }
+
+  /* Did the upstream actually move? (hp_run_json, same test, same place.) */
+  if (st->rec_guard && arr_n > 0) {
+    unsigned long long fp = pw_page_fp(head);
+    if (st->page > 1 && st->rec_fp_set && fp == st->rec_fp) {
+      st->rec_repeat = 1;
+      st->page_records = 0;
+      free(it.buf); cJSON_Delete(head); cJSON_Delete(skel);
+      free(cm.k); free(cm.ck);
+      __atomic_add_fetch(&g_hp_streamed_pages, 1, __ATOMIC_RELAXED);
+      return st->emitted;
+    }
+    st->rec_fp = fp;
+    st->rec_fp_set = 1;
+  }
+  cJSON_Delete(head);
+  st->available += arr_n;
+  unsigned char *dupmap = hp_cmap_finish(st, &cm);
+  st->dup_map = dupmap;
+
+  /* Pass 2: emit, in the order the upstream published. */
+  int max = hp_record_cap(s);
+  free(it.buf);
+  hp_jsit_init(&it, &a);
+  int ri = 0;
+  while (hp_jsit_more(&it)) {
+    if (max && st->emitted >= max) { st->truncated = 1; break; }
+    if (st->ctx->cancel && *st->ctx->cancel) { st->truncated = 1; break; }
+    rc = hp_jsit_next(&it, &rec);
+    if (rc != 1) {                 /* parsed in pass 1; only an allocation failure */
+      fprintf(stderr, "[hp:%s] record %d of the stream could not be re-read "
+                      "(out of memory) — the rest of this page is not emitted\n",
+              s->id, ri);
+      st->truncated = 1;
+      break;
+    }
+    cJSON *flat = hp_json_flat(s, rec);
+    cJSON_Delete(rec);
+    if (!flat) { ri++; continue; }
+    st->rec_idx = ri;
+    hp_emit_record(st, flat);     /* spends the detail budget itself */
+    cJSON_Delete(flat);
+    ri++;
+  }
+  free(it.buf);
+  st->dup_map = NULL;
+  st->rec_idx = 0;
+  free(dupmap);
+  hp_collision_ord_free(st);
+  hp_json_page_tail(st, skel, arr_n);
+  cJSON_Delete(skel);
+  __atomic_add_fetch(&g_hp_streamed_pages, 1, __ATOMIC_RELAXED);
+  return st->emitted;
+}
+
 static int hp_run_json(hp_run_state *st, const char *body) {
   const hp_source *s = st->s;
   /* Every leading UTF-8 BOM, not one: cJSON skips a single BOM itself, and a
@@ -2668,6 +3103,8 @@ static int hp_run_json(hp_run_state *st, const char *body) {
     body += 3;
     while (*body == ' ' || *body == '\t' || *body == '\r' || *body == '\n') body++;
   }
+  { int sr = hp_run_json_stream(st, body);             /* big array: no tree */
+    if (sr >= 0) return sr; }
   char *jsonp = hp_jsonp_inner(body);                  /* see hp_jsonp_inner */
   cJSON *doc = jo_json_parse(jsonp ? jsonp : body);
   free(jsonp);
@@ -2942,68 +3379,7 @@ static int hp_run_json(hp_run_state *st, const char *body) {
    * here is what keeps a detail hop, a later page or the next row from reading
    * a dangling pointer — the same reason dup_map is cleared one line up. */
   g_row_header = NULL;
-  /* The upstream's own count of what exists, read the way jsonlist reads it
-   * (first page), so a truncation notice can report the real remainder and a
-   * page_walk row stops exactly where its VJSON form stopped. */
-  /* The one declared-total reader (lib/pagewalk.c). Bare root `count` is a
-   * total only when it exceeds this page's records — a page-size `count` read
-   * as the total makes a cut-short walk look complete (audit 2026-11-07). */
-  if (st->declared_total < 0)
-    st->declared_total = jo_declared_total(doc, arr ? (long)arr_n : -1,
-                                           NULL, 0);
-  /* `total` is what the walk has FETCHED, not what it emitted: the decision
-   * compares it with the upstream's declared total, and a row whose
-   * filter_query drops records (or whose sink refuses one) emits fewer than
-   * the upstream handed over — which read as "the upstream holds more" and
-   * filed a truncation notice on a walk that had read everything. */
-  if (st->pw && !st->pw_next) {
-    st->pw_next = pw_next_page(doc, st->url, arr_n, st->declared_total,
-                                     st->available, &st->pw_full);
-  }
-  /* Hand the caller the next page URL when the row declared one, so the walk
-   * continues instead of stopping at page 1. */
-  if (s->next_path && !st->next_url) {
-    cJSON *nx = hp_path(doc, s->next_path);
-    if (nx && cJSON_IsString(nx) && nx->valuestring[0] &&
-        /* a 16+ digit integer that jo_json_quote_bigints() turned into text is
-         * still a NUMBER cursor: without a next_tmpl it is not a URL */
-        !(!(s->next_tmpl && *s->next_tmpl) && strspn(nx->valuestring, "-0123456789") == strlen(nx->valuestring) && strlen(nx->valuestring) >= 16))
-      st->next_url = strdup(nx->valuestring);
-    /* A NUMERIC cursor. `cJSON_IsString` alone was blind to it, which is the
-     * same defect this engine already records for identifier FIELDS ("SEC's
-     * cik, RIPEstat's number, BrandMeister's id ... cJSON_IsString alone was
-     * blind to every one of them", hptest T_NUM_ID) — and the commonest keyset
-     * cursor there is, is an auto-increment row id.
-     *
-     * TWO SESSIONS FOUND THIS INDEPENDENTLY ON 2026-10-25, on two unrelated
-     * APIs, which is what makes it a family rather than one upstream's quirk —
-     * and both found it the same way, by watching a walk that should have
-     * paged make ONE request:
-     *
-     *   - iNaturalist pages 385 million observations by `id_below=<the last id
-     *     of the page>`; the row declared `next_path = "results.$last.id"` and
-     *     got one request, storing 200 of a declared 385,217,394.
-     *   - LegCo's votes reported "emitted 1000 of 1000 available" with no
-     *     notice at all, having stored 1,000 of 542,997.
-     *
-     * Only with a `next_tmpl`, and that is not a nicety: without one the value
-     * is used AS the next URL, and a bare number is not a URL. So a row that
-     * states how to spend a cursor (`$filter=id gt {v}`) can use a numeric
-     * one, and a row that expects the upstream to hand back a link is
-     * unchanged. Integral values print as integers — "410612173", never
-     * "410612173.0" or "4.1e+08", either of which the upstream would reject
-     * or, worse, silently read as a different cursor. */
-    else if (nx && cJSON_IsNumber(nx) && s->next_tmpl && *s->next_tmpl) {
-      char nb[64];
-      double v = nx->valuedouble;
-      if (v >= (double)LLONG_MIN && v < (double)LLONG_MAX && v == (double)(long long)v)
-        snprintf(nb, sizeof nb, "%lld", (long long)v);
-      else
-        snprintf(nb, sizeof nb, "%.17g", v);
-      st->next_url = strdup(nb);
-    }
-  }
-  st->page_records = arr ? cJSON_GetArraySize(arr) : 0;
+  hp_json_page_tail(st, doc, arr_n);
   /* The only exit that can hold a hp_path_multi wrapper: `arr_owned` is set
    * only together with `arr`, and every earlier return above it is on a path
    * where `arr` is NULL. Deleting the wrapper frees the reference array, not
