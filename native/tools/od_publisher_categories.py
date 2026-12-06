@@ -190,8 +190,162 @@ def ods_meta(host, hosts):
     return out
 
 
+TABLE_ORDER = ['hp3b67_socrata', 'hp3b66_socrata', 'hp3b64_ods', 'hp3b65_ods', 'hp3b64_ckands', 'hp3b65_ckands',
+               'hp3b66_ckands', 'hp3b63_euods', 'hp3b67_ckands', 'hp3b67_ods', 'hp3b66_ods', 'hp3b67_ckanhost']
+BIG = 3000   # a listing bigger than this is read per row instead of whole
+
+
+def served(r, hosts, ctx):
+    """(category-as-served, tags-as-served, note) for one row; ('', '', note) when not obtained."""
+    p, k, h = r['platform'], r['key'], r['host']
+    st = hosts.get(h, {})
+    if p == 'socrata':
+        m = ctx['socrata'].get(k)
+        if m is None:
+            return '', '', 'no-metadata'
+        cat = m['cat'] or '; '.join(m['cats'])
+        return cat, '; '.join(m['tags']), ''
+    if p == 'ckan':
+        if h not in ctx['ckan']:
+            ctx['ckan'][h] = ckan_listing_or_none(h, hosts)
+        L = ctx['ckan'][h]
+        if L is None:
+            return '', '', hostnote(h, hosts)
+        m = L.get(k.lower())
+        if m is None:
+            m = ckan_row(h, k, hosts)
+        if m is None:
+            return '', '', hostnote(h, hosts, 'no-metadata')
+        return '; '.join(x for x in m['groups'] if x), '; '.join(x for x in m['tags'] if x), ''
+    if p == 'ods':
+        if h not in ctx['ods']:
+            ctx['ods'][h] = ods_listing_or_none(h, hosts)
+        L = ctx['ods'][h]
+        if L is None:
+            return '', '', hostnote(h, hosts)
+        m = L.get(k)
+        if m is None:
+            m = ods_row(h, k, hosts)
+        if m is None:
+            return '', '', hostnote(h, hosts, 'no-metadata')
+        return '; '.join(m['theme']) if isinstance(m['theme'], list) else str(m['theme']), '; '.join(m['kw']) if isinstance(m['kw'], list) else str(m['kw']), ''
+    return '', '', 'not-a-dataset-row'
+
+
+def hostnote(h, hosts, dflt='host-unreachable'):
+    s = hosts.get(h, {}).get('state')
+    if s == 'blocked':
+        return f"host-blocked-{hosts[h]['code']}"
+    if s == 'unreachable':
+        return 'host-unreachable'
+    return dflt
+
+
+def ckan_listing_or_none(h, hosts):
+    if hosts.get(h, {}).get('state') in ('blocked', 'unreachable'):
+        return None
+    j = get(f'https://{h}/api/3/action/package_search?rows=0', hosts)
+    if not j or not j.get('success'):
+        return {} if hosts.get(h, {}).get('state') not in ('blocked', 'unreachable') else None
+    if j['result'].get('count', 0) > BIG:
+        return {}
+    return ckan_meta(h, hosts) or {}
+
+
+def ckan_row(h, rid, hosts):
+    if hosts.get(h, {}).get('state') in ('blocked', 'unreachable'):
+        return None
+    j = get(f'https://{h}/api/3/action/resource_show?id=' + urllib.parse.quote(rid), hosts)
+    if not j or not j.get('success'):
+        return None
+    pid = j['result'].get('package_id')
+    j = get(f'https://{h}/api/3/action/package_show?id=' + urllib.parse.quote(str(pid)), hosts)
+    if not j or not j.get('success'):
+        return None
+    p = j['result']
+    return dict(pkg=p.get('name', ''), groups=[g.get('title') or g.get('name') for g in p.get('groups', [])],
+                tags=[t.get('name') for t in p.get('tags', [])], org=(p.get('organization') or {}).get('title', ''))
+
+
+def ods_listing_or_none(h, hosts):
+    if hosts.get(h, {}).get('state') in ('blocked', 'unreachable'):
+        return None
+    j = get(f'https://{h}/api/explore/v2.1/catalog/datasets?limit=1&select=dataset_id', hosts)
+    if not j:
+        return None
+    if j.get('total_count', 0) > BIG:
+        return {}
+    return ods_meta(h, hosts) or {}
+
+
+def ods_row(h, did, hosts):
+    if hosts.get(h, {}).get('state') in ('blocked', 'unreachable'):
+        return None
+    j = get(f'https://{h}/api/explore/v2.1/catalog/datasets/{urllib.parse.quote(did)}?select=dataset_id,metas', hosts)
+    if not j:
+        return None
+    m = (j.get('metas') or {}).get('default') or {}
+    return dict(theme=m.get('theme') or [], kw=m.get('keyword') or m.get('keywords') or [])
+
+
+def read_evidence():
+    ev = {}
+    if os.path.exists(EVID):
+        for l in open(EVID, encoding='utf-8'):
+            if l.startswith('#') or l.startswith('id\t'):
+                continue
+            f = l.rstrip('\n').split('\t')
+            if len(f) >= 9:
+                ev[f[0]] = f
+    return ev
+
+
+HEAD = ('# Publisher-served classification of the open-data portal rows the title rules left in their portal collector.\n'
+        '# served_category/served_tags are as the publisher serves them (Socrata domain_category|categories, CKAN package groups,\n'
+        '# ODS metas.default.theme); subject is assigned by tools/od_publisher_categories.py map (blank = left unplaced);\n'
+        '# note: blank when obtained, else why not. Fetched with tools/od_publisher_categories.py fetch.\n'
+        'id\ttable\tplatform\thost\tserved_category\tserved_tags\tsubject\tnote\tdate\n')
+
+
+def write_evidence(ev):
+    order = {t: i for i, t in enumerate(sb.OD_TABLES)}
+    with open(EVID, 'w', encoding='utf-8') as f:
+        f.write(HEAD)
+        for k in sorted(ev, key=lambda k: (order.get(ev[k][1], 99), k)):
+            f.write('\t'.join(ev[k]) + '\n')
+
+
+def clean(s):
+    return re.sub(r'[\t\r\n]+', ' ', s or '').strip()[:300]
+
+
+def cmd_fetch(tables):
+    hosts = load_hosts()
+    ev = read_evidence()
+    today = str(datetime.date.today())
+    for t in tables:
+        rows = [r for r in unplaced() if r['table'] == t]
+        ctx = dict(socrata={}, ckan={}, ods={})
+        if any(r['platform'] == 'socrata' for r in rows):
+            ctx['socrata'] = socrata_meta([r['key'] for r in rows if r['platform'] == 'socrata'], hosts)
+        # one host at a time: group rows by host
+        rows.sort(key=lambda r: (r['host'], r['id']))
+        n = got = 0
+        for r in rows:
+            c, tg, note = served(r, hosts, ctx)
+            ev[r['id']] = [r['id'], t, r['platform'], r['host'], clean(c), clean(tg), ev.get(r['id'], [0] * 9)[6] if r['id'] in ev else '', note, today]
+            n += 1
+            got += bool(c)
+        write_evidence(ev)
+        print(f'{t}: {n} rows, {got} with a served category', file=sys.stderr)
+    save_hosts(hosts)
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['plan']:
         cmd_plan()
+    elif sys.argv[1:2] == ['fetch']:
+        a = sys.argv[2:]
+        cmd_fetch(a[a.index('--table') + 1:a.index('--table') + 2] if '--table' in a else TABLE_ORDER)
     else:
         raise SystemExit(__doc__)
