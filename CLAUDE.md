@@ -6962,12 +6962,16 @@ place (`test_source_card`); the DoH rows read `Answer`, not the echoed
 behind GATED pivots were on no page because hpengine reads `.key_env` at run
 time; `gen_env_doc.py` now scans it (34 of the 41 documented).
 
-**Left for the owner, not changed:** `RIPE_WHOIS_SEARCH` reads a bare number
-as an ASN, which its gate allows; `IT_CONSOB_WARNINGS` stores a link per
-query; `NASA_CMR_GRANULES` and `US_NHTSA_INVESTIGATIONS` send a request the
-upstream refuses without a collection / a model (a re-design, not a repair);
-`DEPSDEV_V3_PACKAGE` and `NBP_RATE_HISTORY` build two parameters from one
-entity; the new types are not in `grammars/osint_analysis.schema.json`.
+**The owner's five follow-ups (same day), each with a failing-first test:**
+`RIPE_WHOIS_SEARCH` takes only `AS3333`-shaped values; an anchor whose
+visible text is a URL is labelled by its `title` attribute (CONSOB stored
+its hits' printed links); `NASA_CMR_GRANULES` asks by collection
+`short_name`; **`{qa}`/`{qb}`** split a `system:name` entity for an endpoint
+with two path identifiers (`DEPSDEV_V3_PACKAGE`), and `NBP_RATE_HISTORY`
+asks the API's maximum 255; the six new types are in the schema enum, the
+extraction grammar and the prompt (pinned by `test_route_types`). Left:
+`US_NHTSA_INVESTIGATIONS` — the API has no recalls-by-make query and a hop
+with three fields per request is not expressible.
 
 **What it does not show.** `--rejudge` of the first sweep's 2,845 recorded
 answers through today's code: 0 changed — the replay re-decides the

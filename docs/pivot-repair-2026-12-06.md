@@ -131,23 +131,26 @@ Each with a test that fails on the old code and passes now.
 | E: `SK_ORSR_EXTRACT` stored windows-1250 bytes | `.charset = "windows-1250"` (its own meta tag) | hptest 10e |
 | E: `BLUESKY_ACTOR_SEARCH` cut a summary mid-character | `jo_snprintf_utf8()` in `lib/jocore.h` | `tests/unit/test_utf8_fmt.c`, with a control showing plain `snprintf` does not |
 
-**Left for the owner (judgement calls, not changed):**
-`RIPE_WHOIS_SEARCH` answers a bare number as an ASN, which its gate admits
-(`320193` → the as-block holding AS320193); `IT_CONSOB_WARNINGS` stores one
-link per query (`link_only`); `UZ_LEX_LEGISLATION`'s page declares no charset
-and the stored bytes were not re-read; `NASA_CMR_GRANULES` sends a granule
-search the CMR refuses without a collection, and `US_NHTSA_INVESTIGATIONS`
-one the API refuses without a model — each a re-design of what the row asks,
-not a repair; `DEPSDEV_V3_PACKAGE` and `NBP_RATE_HISTORY` build two
-parameters out of one entity; `KEYBASE_DISCOVER` could be re-pointed at
-`user/lookup.json` (one service per call, so not the same question); the 22
-hosts that refuse the TLS handshake at OpenSSL's default security level
-(the engine has no per-host security-level mechanism, and adding one is a
-policy decision — `tools/jo_tls.py` lowers it for tools only); the new
-label types are not in `grammars/osint_analysis.schema.json`, so the
-analysis model cannot name them yet; finding F (answers none of whose
-sampled records carry the entity) and G (timeouts) are re-measured below,
-not changed.
+**The owner's five items, 2026-12-06** ("repair them if you can"), each in
+its own commit with a test that fails on the old code:
+
+| item | outcome | proof |
+|---|---|---|
+| `RIPE_WHOIS_SEARCH` read a bare number as an ASN | **fixed**: takes only an AS-shaped value (`AS3333`); `320193` is not asked | `test_digit_pivots` (the 320193 case made 2 requests before); live AS3333 → 2 records |
+| `IT_CONSOB_WARNINGS` stored a link | **fixed**: hpengine labels an anchor whose visible text is a URL by its own `title` attribute; the row keeps only Liferay's result links (`assetEntryId=`) | hptest 10f; live: one record, "Pagina: COM_TOYOTA TSUSHO METALS LTD" |
+| `NASA_CMR_GRANULES` | **fixed**: granules by the collection's `short_name` (the CMR refuses a keyword granule search across all collections with 400); label `identifier`, sample `MOD11A1` | hptest 10g; live 40 records |
+| `US_NHTSA_INVESTIGATIONS` | **left**: the API has no recalls-by-make query — `recallsByVehicle` needs make, model and year (400 without a model). Answering for a make needs a second hop over `products/vehicle/models` with THREE fields per hop, which `detail_url`'s single `{v}` cannot express; re-pointing at the models list would store models, not recalls | — |
+| `DEPSDEV_V3_PACKAGE`, `NBP_RATE_HISTORY` built two parameters from one value | **fixed**: hpengine `{qa}`/`{qb}`, the halves of a `system:name` entity (a row using them does not fire without a separator); deps.dev is `/systems/{qa}/packages/{qb}`. NBP's count is 255, the API's maximum (256 answers 400) | hptest 10h (3 checks); live `npm:react` 3,035 versions, `USD` 255 rates |
+| the new types were not in the analysis schema | **fixed**: `document`, `package`, `security`, `date`, `country`, `identifier` added to the schema's entity enum, `entity_extraction.gbnf` and the prompt's type list (`tax_id`, `vehicle` were there). The phase-1 MENU is built from the query's shape, before the model runs, so it is unchanged; what the model's types reach is the reconcile step and dispatch. No few-shot example teaches the new types yet | `test_route_types` pins all 26 types in all three places (18 checks failed before) |
+
+**Still left, with the reason:** `UZ_LEX_LEGISLATION`'s page declares no
+charset and the stored bytes were not re-read; `KEYBASE_DISCOVER` could be
+re-pointed at `user/lookup.json` (one service per call, so not the same
+question); the 22 hosts that refuse the TLS handshake at OpenSSL's default
+security level (the engine has no per-host mechanism, and adding one is a
+policy decision — `tools/jo_tls.py` lowers it for tools only); finding F
+(answers none of whose sampled records carry the entity) and G (timeouts)
+are re-measured below, not changed.
 
 ### 4. The whole sweep again
 
