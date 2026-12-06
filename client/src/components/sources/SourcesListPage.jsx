@@ -38,6 +38,17 @@ export function writeFilters(f) {
   return sp;
 }
 
+/* How many choices a typeahead lists at once; the footer says how many more
+ * the server holds, so a bounded list never reads as the whole set. */
+export const CHOICE_LIMIT = 40;
+export function categoryOptions(j) {
+  return (Array.isArray(j?.data) ? j.data : []).map((c) => ({ value: c.key, label: c.key, sub: `${fmtCount(c.count)} sources` }));
+}
+export function categoryFooter(j) {
+  const total = j?.page?.total, n = Array.isArray(j?.data) ? j.data.length : 0;
+  return Number.isFinite(total) && total > n ? `${fmtCount(n)} of ${fmtCount(total)} categories shown — type to narrow` : null;
+}
+
 function Tile({ label, value, sub, tone }) {
   return (
     <Card className="flex flex-col">
@@ -214,7 +225,13 @@ export default function SourcesListPage() {
           pathFor={(t) => `/api/collectors${t ? `?q=${encodeURIComponent(t)}` : ''}`}
           note={(j) => { const n = Array.isArray(j?.data) ? j.data.length : 0; const t = j?.meta?.total ?? n; return n > 30 ? `showing 30 of ${fmtCount(t)} collectors — type to narrow` : null; }}
           pick={(j) => (Array.isArray(j?.data) ? j.data : []).slice(0, 30).map((c) => ({ value: c.key, label: c.label || c.key, sub: `${c.key}${c.sources != null ? ` · ${fmtCount(c.sources)} sources` : ''}` }))} />
-        <FacetSelect label="all categories" value={filters.category} onChange={(v) => set({ category: v })} facet={facets?.categories} />
+        {/* The search facet carries only the top 60 categories; this pages the
+            server's full list (GET /api/sources/category-values). */}
+        <Typeahead label="Category" value={filters.category} clearLabel="all categories" placeholder="all categories — type to search" className="w-[200px]"
+          onChange={(v) => set({ category: v })}
+          pathFor={(t) => `/api/sources/category-values?limit=${CHOICE_LIMIT}${t ? `&q=${encodeURIComponent(t)}` : ''}`}
+          pick={(j) => categoryOptions(j)}
+          note={(j) => categoryFooter(j)} />
         <FacetSelect label="all engines" value={filters.engine} onChange={(v) => set({ engine: v })} facet={facets?.engines} />
         <FacetSelect label="all kinds" value={filters.kind} onChange={(v) => set({ kind: v })} facet={facets?.kinds} />
         <FacetSelect label="all statuses" value={filters.status} onChange={(v) => set({ status: v })} facet={facets?.statuses} />

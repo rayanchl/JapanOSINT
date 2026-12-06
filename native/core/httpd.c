@@ -240,7 +240,7 @@ static void wakeup_reply_big(hs_mgr *mgr, unsigned long cid, int status, char *o
 static int  worker_admit(void);
 static void worker_release(void);
 static int  worker_spawn(pthread_t *th, void *(*fn)(void *), void *arg);
-typedef enum { SA_DETAIL, SA_SEARCH, SA_COLLECTORS, SA_COLLECTOR, SA_SUMMARY } sa_kind;
+typedef enum { SA_DETAIL, SA_SEARCH, SA_COLLECTORS, SA_COLLECTOR, SA_SUMMARY, SA_CATVALUES } sa_kind;
 typedef struct {
   hs_mgr *mgr; unsigned long cid;
   sa_kind kind;
@@ -308,6 +308,7 @@ static char *sa_build(db_handle *db, const sa_arg *a, int *st) {
     case SA_COLLECTORS: b = sourceapi_collectors_q(db, a->q); break;
     case SA_COLLECTOR:  b = sourceapi_collector(db, a->id, &q); break;
     case SA_SUMMARY:    b = sourceapi_summary(db, a->id, a->refresh); break;
+    case SA_CATVALUES:  b = sourceapi_category_values(db, a->q, a->limit, a->offset); break;
   }
   if (!b) { *st = 404; return strdup("{\"error\":\"not_found\"}"); }
   return b;
@@ -3089,6 +3090,7 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * precede the bare /api/sources/:id matcher below, which would otherwise
      * take "search" for an id. */
     if (eq(u, "/api/sources/search"))  { sa_serve(c, hm, SA_SEARCH, NULL, 0); return; }
+    if (eq(u, "/api/sources/category-values")) { sa_serve(c, hm, SA_CATVALUES, NULL, 0); return; }
     if (eq(u, "/api/collectors"))      { sa_serve(c, hm, SA_COLLECTORS, NULL, 0); return; }
     { char ck[128];
       if (seg(u, "/api/collectors/", "", ck, sizeof ck)) { sa_serve(c, hm, SA_COLLECTOR, ck, 0); return; }
