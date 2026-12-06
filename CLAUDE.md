@@ -1606,7 +1606,39 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 111,604** (2026-12-01, `make source-count` on the
+**The registered count is 114,418** (2026-12-05, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 111,604 plus 69 NHSBSA tables restored and **batch 71's
+2,745 Socrata datasets** (`collectors/pivot/table/hp3b71_socrata.c`,
+`docs/verified-sources-batch71.tsv`). What that pass did, each engine-measured:
+
+* **Batch 71** is the most-viewed unregistered datasets of 93 Socrata portals,
+  at most 60 a portal. Each was probed (100 rows, its own count, the newest
+  `:created_at`) and then run for three pages: 2,745 of 2,745 store. A dataset
+  whose sampled rows were all created within 30 days is keyed `$record` (447
+  rows), the rest on `:id`; the 46 COLLISION verdicts are all `$record` rows
+  collapsing byte-identical records.
+* **69 NHSBSA tables are back as whole-file CSV reads** (`hp3b71_nhsbsa.c`,
+  same ids as before): the datastore could not be paged stably, the resource's
+  own CSV download can be read in one request now that no response ceiling
+  exists. The 16 prescribing files of about 6.3 GB each stay removed.
+* **228 Argentine datastore tables with no row id read whole in one request**
+  (`limit=32000`, `id_keys = "$record"`): 206 store exactly the upstream total
+  and 22 collapse byte-identical rows. 21 larger tables are unchanged.
+* **The down list was re-read** (`docs/down-sources-reread-2026-12-05.tsv`):
+  100 of 751 rows store again and are off `docs/down-sources.tsv`.
+* **46 datastore rows carry a title column measured on their own records.** Of
+  1,991 rows on the generic title list, 1,144 have no text column at all.
+* **OpenDataSoft exports: 11 of 94 tried read whole** and are on
+  `/exports/json`; the other 83 failed, ran past 25 minutes or were killed for
+  memory in the measuring container and are back on paging. **An export of
+  several hundred MB is held in memory whole, so the machine's memory is now
+  the bound the response ceiling used to be.**
+* Not reachable from this container and unchanged: provincial `.gov.cn` hosts
+  (feed discovery over 4,088 sites found no usable feed), the Korean and Indian
+  key-gated APIs, about 20 camera hosts.
+
+**The registered count was 111,604** (2026-12-01, `make source-count` on the
 merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
 0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
 that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
@@ -4416,38 +4448,27 @@ underneath them that older notes in this file predate:
   offering a form and then refusing it with 403. Reads are plain-auth; writes
   are operator-gated and audited (`source.setting.put`).
 
-  **THERE IS NO DEFAULT RESPONSE CEILING since 2026-11-30** (the owner's
-  decision). The 64 MB default described below refused every dataset whose
-  complete answer is one large export. `core/httpclient.c` still counts the
-  decompressed stream, so `$JO_HTTP_MAX_BODY` bounds a deployment, this
-  per-source key bounds one source (it is a LIMIT now, off by default), and a
-  caller's own `http_request_max()` value still applies. What is given up: with
-  nothing set, one upstream can make one worker hold as much as it sends. A
-  transfer a ceiling aborts sets `body_ceiling_hit` on the fetch-failure
-  record, so the note no longer blames the network. The history below is the
-  record of the old default.
-
-  The one key it ships with is **`http_body_ceiling_bytes`**, which raises
-  `core/httpclient.c`'s 64 MB response ceiling for ONE source. That ceiling is
-  a security bound — `CURLOPT_ACCEPT_ENCODING ""` means libcurl inflates
-  before we see a byte, so a small gzip bomb expands without limit — and it
-  fails CLOSED (the transfer aborts, body NULL), which is why
-  `ods-public-geonames` needed it: 171,176 records in a ~111 MB
-  `exports/jsonl` the ODS records API refuses to page past 10,000. Measured
-  2026-10-20: 10,000 → **171,176 stored**, `stored == emitted`, 111,298,693
-  bytes. How much memory one run may hold is a decision about the machine it
-  runs on, so it belongs to the operator and not to a `#define` in a
-  collector. `http_request_max()` carries it per call, thread-local and
-  restored on return so it never widens another worker's fetch, it is still
-  enforced on the decompressed stream, and **an explicit `$JO_HTTP_MAX_BODY`
-  clamps it** — an operator who lowers the ceiling to bound a small deployment
-  is not overruled by a collector. It reaches the collector on
-  `source_ctx.body_ceiling` (0 = the default), for the reason `resume_in`/
-  `resume_out` do: `lib/` and the collectors hold no database code.
+  **THERE IS NO RESPONSE-SIZE LIMIT AT ALL since 2026-12-02** (the owner's
+  decision: "remove all limitation of response size"). The history: a 64 MB
+  default in `core/httpclient.c` that failed closed on every dataset whose
+  complete answer is one large export; then (2026-11-30) no default, with
+  `$JO_HTTP_MAX_BODY`, a per-source `http_body_ceiling_bytes` setting and a
+  per-call `http_request_max()` as opt-in limits. All of it is removed: the
+  env var, the setting key (a stored row under that name is an unknown key and
+  is ignored), `http_request_max`, `feed_get_text_max`,
+  `source_ctx.body_ceiling`, the `body_ceiling_hit` field and the fixed caps in
+  the GeoNames and IRVE collectors. What is given up: libcurl inflates before
+  we see a byte, so one upstream can make one worker hold as much as it sends;
+  the only bounds left are the request timeout and the machine's memory. NOT
+  touched, because they are not responses from a source: the inbound API body
+  limit (`JO_MAX_BODY_BYTES`), uploads, the camera proxy and ffmpeg frame
+  sizes, and the ZIP/XLSX inflate ceilings that also guard uploaded files
+  (`JO_ZIP_MAX_OUT`, `JO_XLSX_MAX_BYTES`, `JO_XLSX_MAX_CELLS`). The settings
+  page now holds `interval_sec` alone.
 
   `tests/unit/test_source_settings.c` pins the unknown key, the out-of-range
   write AND read, disabled-is-not-unset, and a setting for a source nobody
-  registers; the client's `sourcePages.test.jsx` pins that the page states the
+  registers (with a key of the test's own, `SRCSET_TEST_KEYS`); the client's `sourcePages.test.jsx` pins that the page states the
   server's bounds rather than its own, reads a disabled knob as the default,
   and disables the controls for a non-operator.
 

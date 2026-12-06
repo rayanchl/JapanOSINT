@@ -73,111 +73,18 @@ const char *http_client_host_at(http_client *c, int i,
   return c->hosts[i].host;
 }
 
-/* Hard ceiling on a single response body. CURLOPT_ACCEPT_ENCODING "" asks for
- * compression and libcurl INFLATES before on_data ever sees a byte, so a 1 MB
- * gzip bomb expands to tens of GB inside this buffer — an upstream we do not
- * control could OOM the process at will. curl's own CURLOPT_MAXFILESIZE only
- * looks at the advertised Content-Length, which a bomb does not advertise, so
- * the ceiling has to be counted here on the decompressed stream.
- * JO_HTTP_MAX_BODY overrides (bytes); 0 disables.
- *
- * THERE IS NO DEFAULT CEILING since 2026-11-29 (the owner's decision): the
- * 64 MB default refused every dataset whose complete answer is one large
- * export — 72 OpenDataSoft rows in one pass — and a bound that fails closed
- * on real data was costing more than the bomb it guards against. The counting
- * stays: an operator bounds a small deployment with $JO_HTTP_MAX_BODY, one
- * source is bounded from its settings page, and a caller that passes its own
- * ceiling (http_request_max) still gets it. What is given up is stated, not
- * hidden: with nothing set, an upstream can make one worker hold as much as
- * it cares to send. */
-#define HTTP_MAX_BODY_DEFAULT 0u
-
-/* pthread_once, not the `static int done` flag this used to carry with the
- * comment "racy-but-idempotent: same value either way".
- *
- * It is not idempotent, and ThreadSanitizer says so: eight scheduler workers
- * calling http_request() at once race on both `done` (4-byte) and `cached`
- * (8-byte) — the reads at the return are unordered against another thread's
- * write, which is UB, and a reader that observes done==1 before the store to
- * `cached` is visible gets a ceiling of 0. Zero is the DISABLE value for
- * on_data()'s check (`if (b->cap && ...)`), so the one thing this cap exists
- * to stop — an unbounded decompressed body — would be let through. Same
- * idiom as curl_boot() below; the probe is one getenv, so the once costs
- * nothing after the first call. */
-static size_t g_max_body;
-/* Whether JO_HTTP_MAX_BODY was SET, as opposed to defaulted. An operator who
- * names a ceiling has stated a policy, and a per-call override must not walk
- * through it — see body_ceiling(). */
-static int g_max_body_explicit;
-static void max_body_probe(void) {
-  const char *e = getenv("JO_HTTP_MAX_BODY");
-  long long v = (e && *e) ? atoll(e) : -1;
-  g_max_body_explicit = (v >= 0);
-  g_max_body = (v >= 0) ? (size_t)v : (size_t)HTTP_MAX_BODY_DEFAULT;
-}
-
-static size_t max_body_bytes(void) {
-  static pthread_once_t once = PTHREAD_ONCE_INIT;
-  pthread_once(&once, max_body_probe);
-  return g_max_body;
-}
-
-/* A ceiling for ONE request on THIS thread, set by http_request_max() and
- * cleared when that call returns. 0 means "use the default above".
- *
- * Why a per-call ceiling exists at all: the 64 MB default is a security bound
- * on an upstream we do not control, and a handful of rows legitimately need
- * more. `ods-public-geonames` is the measured case — GeoNames cities with
- * population >= 1,000 is 171,176 records, the ODS records API refuses
- * offset+limit past 10,000, and the only complete answer is the ~111 MB
- * /exports/jsonl file. Raising the DEFAULT to reach it would lift the bomb
- * guard for all 48,343 sources to serve one; this raises it for that one row,
- * for that one fetch.
- *
- * It is thread-local for the same reason g_last_te is: eight scheduler workers
- * are inside http_request() at once, and a process-wide variable would let one
- * row's generous ceiling apply to another row's fetch — exactly the bound this
- * cap exists to hold. The ceiling still applies on the DECOMPRESSED stream in
- * on_data(), so a row that asks for 192 MB still cannot be fed tens of GB. */
-static __thread size_t g_body_ceiling_once;
-
-/* The same ceiling for a whole collector RUN on this thread, set by the
- * scheduler and the pivot dispatcher from the source's
- * `http_body_ceiling_bytes` setting (http_run_body_ceiling_set). Without it
- * the setting reached only a collector that read ctx->body_ceiling and passed
- * it to http_request_max() itself — two of 61,527 — while the settings page
- * offered it, saved it and read it back as enabled for every source (audit
- * 2026-11-07). hpengine, VJSON, VGEO and every bespoke fetch now inherit it.
- * Thread-local for the reason above; a per-call ceiling still outranks it. */
-static __thread size_t g_body_ceiling_run;
-
-size_t http_run_body_ceiling_set(size_t max_body) {
-  size_t prev = g_body_ceiling_run;
-  g_body_ceiling_run = max_body;
-  return prev;
-}
-
-/* An operator's EXPLICIT $JO_HTTP_MAX_BODY is a hard cap, and a per-call
- * override is clamped to it rather than silently exceeding it. Without this,
- * an operator who lowers the ceiling to 16 MB to bound a small deployment's
- * memory would still have one collector pull 192 MB, with nothing anywhere
- * saying so — the setting would read as honoured and not be. The override
- * raises the DEFAULT, which is what it is for; it does not overrule a policy
- * somebody set on purpose. */
-static size_t body_ceiling(void) {
-  size_t base = max_body_bytes();
-  size_t want = g_body_ceiling_once ? g_body_ceiling_once : g_body_ceiling_run;
-  if (!want) return base;
-  if (g_max_body_explicit) {
-    if (base == 0) return want;  /* 0 = the operator disabled it */
-    return want < base ? want : base;
-  }
-  return want;
-}
+/* THERE IS NO RESPONSE-SIZE CEILING (the owner's decision of 2026-12-02,
+ * "remove all limitation of response size"). It was a 64 MB default, then an
+ * opt-in ($JO_HTTP_MAX_BODY, a per-source setting, a per-call
+ * http_request_max); every form of it refused real datasets whose complete
+ * answer is one large export. What is given up is stated, not hidden:
+ * CURLOPT_ACCEPT_ENCODING "" makes libcurl inflate before on_data sees a
+ * byte, so an upstream can make one worker hold as much as it cares to send,
+ * and the only bound left is the request timeout and the machine's memory. */
 
 /* Strict mode for ONE request on THIS thread, set by http_request_strict() and
- * restored when it returns — same shape and same thread-local reasoning as
- * g_body_ceiling_once. It is for a destination somebody OTHER than the
+ * restored when it returns (thread-local: several scheduler workers are inside
+ * http_request() at once). It is for a destination somebody OTHER than the
  * collector author chose (an alert webhook, an image URL scraped from an
  * upstream item): the strict address ruleset applies to the URL and to the
  * connected address, and redirects are not followed at all, so a 302 cannot
@@ -191,18 +98,11 @@ static __thread int g_strict_follow;
  * asked not to follow redirects (CURLINFO_REDIRECT_URL, always absolute). */
 static __thread char g_redirect_url[2048];
 
-typedef struct { char *buf; size_t len, cap; int over; } sbuf;
+typedef struct { char *buf; size_t len; } sbuf;
 
 static size_t on_data(void *ptr, size_t sz, size_t nm, void *ud) {
   size_t n = sz * nm;
   sbuf *b = (sbuf *)ud;
-  if (b->cap && b->len + n > b->cap) {
-    /* Returning short aborts the transfer with CURLE_WRITE_ERROR, which
-     * do_once() already treats as a hard failure. Flagged so the log says
-     * "too big" rather than blaming the network. */
-    b->over = 1;
-    return 0;
-  }
   char *p = realloc(b->buf, b->len + n + 1);
   if (!p) return 0;
   b->buf = p;
@@ -624,18 +524,12 @@ int http_last_transport_error(void) { return g_last_te; }
 /* Which TLS failure, if the last attempt was one — see httpclient.h. Same
  * thread-local reasoning as g_last_te. */
 static __thread int g_last_tls = HTTP_TLS_NONE;
-/* The last failure on this thread was OUR body ceiling aborting the transfer,
- * not the transport: the fetch-failure records read it so their remedy names
- * the ceiling instead of sending a reader after the network. */
-static __thread int g_last_body_over;
-int http_last_body_over(void) { return g_last_body_over; }
-
 int http_last_tls_cause(void) { return g_last_tls; }
 /* Both are per-THREAD and a scheduler worker outlives the run it is on, so a
  * run that made no request used to read the previous source's cause back out
  * of them and print it in its own fetch-failure notice. The scheduler clears
  * them at the start of every run. */
-void http_reset_last_error(void) { g_last_te = HTTP_TE_NONE; g_last_tls = HTTP_TLS_NONE; g_last_body_over = 0; }
+void http_reset_last_error(void) { g_last_te = HTTP_TE_NONE; g_last_tls = HTTP_TLS_NONE; }
 
 const char *http_tls_cause_name(int cause) {
   switch (cause) {
@@ -889,7 +783,6 @@ static int do_once(http_client *c, const char *method, const char *url,
   g_redirect_url[0] = 0;
   g_last_te = HTTP_TE_OTHER;            /* every early refusal below is "other" */
   g_last_tls = HTTP_TLS_NONE;           /* nothing below this is a TLS verdict */
-  g_last_body_over = 0;
   /* Defensive: a NULL client/method/url must never segfault the process.
    * On-demand runs (e.g. dataapi_layer) may invoke an HTTP-backed collector
    * without a client wired up; treat that as a hard failure (rc=1 → caller
@@ -908,7 +801,6 @@ static int do_once(http_client *c, const char *method, const char *url,
   CURL *e = curl_easy_init();
   if (!e) return 1;
   sbuf b = {0};
-  b.cap = body_ceiling();
   struct curl_slist *hl = NULL;
   /* One precedence for every caller: a host in core/host_agents.def gets the
    * table's agent whatever User-Agent the caller set; any other host keeps a
@@ -946,7 +838,6 @@ static int do_once(http_client *c, const char *method, const char *url,
 #endif
   /* Belt to the write-callback's braces: when the server DOES advertise a
    * length, refuse before a single byte is transferred. */
-  if (b.cap) curl_easy_setopt(e, CURLOPT_MAXFILESIZE_LARGE, (curl_off_t)b.cap);
   curl_easy_setopt(e, CURLOPT_TIMEOUT_MS, (long)(timeout_ms > 0 ? timeout_ms : 30000));
   /* For HTTPS the connect timeout covers the TLS handshake, so a flat 10 s made
    * slow-handshaking hosts unreachable no matter what budget the caller asked
@@ -998,7 +889,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   if (rc == CURLE_HTTP2 || rc == CURLE_HTTP2_STREAM) {
     fprintf(stderr, "[http] %s: %s; retrying once over HTTP/1.1\n", url,
             ebuf[0] ? ebuf : curl_easy_strerror(rc));
-    free(b.buf); b.buf = NULL; b.len = 0; b.over = 0;
+    free(b.buf); b.buf = NULL; b.len = 0;
     hs.retry_after_ms = -1;
     ebuf[0] = 0;
     curl_easy_setopt(e, CURLOPT_HTTP_VERSION, (long)CURL_HTTP_VERSION_1_1);
@@ -1043,11 +934,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   *retry_after_ms = hs.retry_after_ms;
 
   if (rc != CURLE_OK) {
-    if (b.over || rc == CURLE_FILESIZE_EXCEEDED) g_last_body_over = 1;
-    if (b.over || rc == CURLE_FILESIZE_EXCEEDED)
-      fprintf(stderr, "[http] %s: response exceeded %zu byte ceiling\n",
-              url, b.cap);
-    else if (ebuf[0])  /* the sentence that names WHICH failure, not the class */
+    if (ebuf[0])  /* the sentence that names WHICH failure, not the class */
       fprintf(stderr, "[http] %s: %s (%s)\n", url, ebuf, curl_easy_strerror(rc));
     else  /* callers log only "transport failure"; say which one */
       fprintf(stderr, "[http] %s: %s\n", url, curl_easy_strerror(rc));
@@ -1258,27 +1145,6 @@ int http_request(http_client *c, const char *method, const char *url,
   }
 }
 
-/* http_request() with a body ceiling for this one call. See
- * g_body_ceiling_once above for why this is per-call and thread-local rather
- * than a bigger default. max_body of 0 means "the default", so a caller that
- * does not care is identical to calling http_request() directly.
- *
- * The ceiling is restored on EVERY exit path, including the retry loop's and
- * every early refusal, because it is restored here rather than inside
- * http_request() — a leaked ceiling would silently widen the next fetch this
- * worker makes, which is the failure mode the thread-local exists to avoid. */
-int http_request_max(http_client *c, const char *method, const char *url,
-                     const char *const *headers, const char *body,
-                     size_t body_len, int timeout_ms, int retries,
-                     size_t max_body, http_response *out) {
-  size_t prev = g_body_ceiling_once;
-  g_body_ceiling_once = max_body;
-  int rc = http_request(c, method, url, headers, body, body_len,
-                        timeout_ms, retries, out);
-  g_body_ceiling_once = prev;
-  return rc;
-}
-
 /* http_request() to an OPERATOR-CONFIGURED SERVICE ENDPOINT — the
  * LLM/embedding/vision server, the identity provider. Since 2026-11-12 the
  * floor refuses loopback and private ranges by default (core/hostgate.c,
@@ -1286,8 +1152,7 @@ int http_request_max(http_client *c, const char *method, const char *url,
  * http://127.0.0.1:<port>. This is the explicit exemption: the caller states
  * that the URL came from operator configuration, and the call is judged at the
  * lenient floor (metadata/link-local still refused, on every redirect hop).
- * The scope is thread-local and restored on every exit, like the body ceiling
- * above, so it cannot leak into the next fetch this worker makes. */
+ * The scope is thread-local and restored on every exit, so it cannot leak into the next fetch this worker makes. */
 int http_request_service(http_client *c, const char *method, const char *url,
                          const char *const *headers, const char *body,
                          size_t body_len, int timeout_ms, int retries,
@@ -1300,8 +1165,8 @@ int http_request_service(http_client *c, const char *method, const char *url,
 }
 
 /* http_request() under the strict ruleset for this one call. See
- * g_strict_once / g_strict_follow. Restored on every exit path for the reason
- * http_request_max() restores its ceiling here. */
+ * g_strict_once / g_strict_follow. Restored on every exit path, so it
+ * cannot leak into the next fetch this worker makes. */
 int http_request_strict(http_client *c, const char *method, const char *url,
                         const char *const *headers, const char *body,
                         size_t body_len, int timeout_ms, int retries,

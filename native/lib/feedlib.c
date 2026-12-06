@@ -96,8 +96,7 @@ static void feed_note_text(int rc, const http_response *r) {
   }
 }
 
-char *feed_get_text_max(http_client *http, const char *url, int timeout_ms,
-                        size_t max_body) {
+char *feed_get_text(http_client *http, const char *url, int timeout_ms) {
   int own = 0;
   if (!http) { http = http_client_new(); own = 1; }
   http_response r = {0};
@@ -105,9 +104,8 @@ char *feed_get_text_max(http_client *http, const char *url, int timeout_ms,
    * overriding here only made this path differ from feed_get_json's — and the
    * string it used, "(+https://github.com)", was a placeholder that points at
    * nothing, which is worse than the shared one for any host that checks. */
-  int rc = http_request_max(http, "GET", url, NULL, NULL, 0,
-                            timeout_ms > 0 ? timeout_ms : 15000, 2,
-                            max_body, &r);
+  int rc = http_request(http, "GET", url, NULL, NULL, 0,
+                        timeout_ms > 0 ? timeout_ms : 15000, 2, &r);
   char *body = NULL;
   if (rc == 0 && r.status >= 200 && r.status < 300 && r.body) {
     size_t n = strlen(r.body);
@@ -127,12 +125,6 @@ char *feed_get_text_max(http_client *http, const char *url, int timeout_ms,
   return body;
 }
 
-/* One implementation: this was a second copy of the function above, differing
- * only in the ceiling it passed (0 = the default, which is what
- * http_request() itself passes). */
-char *feed_get_text(http_client *http, const char *url, int timeout_ms) {
-  return feed_get_text_max(http, url, timeout_ms, 0);
-}
 
 /* See feed_last_json_status() in feedlib.h. */
 long feed_last_json_status(void) { return g_feed_json_status; }
