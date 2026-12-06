@@ -843,7 +843,11 @@ static const hp_source HP3B25_JPDEEP[] = {
     .record_type = "asn-adjacency",
     .tags = "\"japan\",\"bgp\",\"asn\",\"hurricane\",\"peers\",\"pivot\"",
     .mode = HP_HTML, .want = HP_ASN, .free_tier = 1,
-    .url = "https://bgp.he.net/AS{q}",
+    /* AS{qd}, not AS{q}: the gate (HP_ASN) admits "AS2497" as well as
+     * "2497", and AS{q} turned the first into /ASAS2497 — a 404 for every AS
+     * the analyser hands over with its prefix (pivot sweep 2026-12-04;
+     * /AS2497 answered 200 with the peer anchors on 2026-12-06). */
+    .url = "https://bgp.he.net/AS{qd}",
     .base = "https://bgp.he.net",
     .href_must = "/AS",
     .interval = 0,
@@ -872,7 +876,9 @@ static const hp_source HP3B25_JPDEEP[] = {
     .record_type = "asn-adjacency",
     .tags = "\"bgp\",\"asn\",\"potaroo\",\"adjacency\",\"pivot\"",
     .mode = HP_HTML, .want = HP_ASN, .free_tier = 1,
-    .url = "https://bgp.potaroo.net/cgi-bin/as-report?as=AS{q}&view=2.0",
+    /* AS{qd}: see JP25_JPDEEP_HE_BGP_AS — as=ASAS2497 answered the
+     * one-anchor "impossible AS" page, filed as nothing found. */
+    .url = "https://bgp.potaroo.net/cgi-bin/as-report?as=AS{qd}&view=2.0",
     .base = "https://bgp.potaroo.net",
     .href_must = "/cgi-bin/as-report",
     .interval = 0,

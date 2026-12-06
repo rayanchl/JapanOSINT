@@ -928,7 +928,14 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "package-record",
     .tags = "\"supplychain\",\"openssf\",\"scorecard\",\"security\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.securityscorecards.dev/projects/github.com/{q}",
+    /* {Q} (raw), not {q}: the entity is "owner/repo" and the API routes on
+     * the slash — /projects/github.com/ossf%2Fscorecard answers 404 where
+     * /projects/github.com/ossf/scorecard answers 200 (measured 2026-12-06),
+     * so with {q} this row could not answer for any repository. The raw
+     * value goes into the PATH of a fixed host: a value carrying '?' or '#'
+     * would end the path early and be answered 404 — no other host can be
+     * reached through it. */
+    .url = "https://api.securityscorecards.dev/projects/github.com/{Q}",
     .array_path = "checks",
     .title_keys = "name",
     .description = "The OpenSSF Scorecard result for one repository: the aggregate "

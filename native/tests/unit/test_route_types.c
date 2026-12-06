@@ -375,10 +375,11 @@ static void test_label_samples(void) {
     n++;
     unsigned prim = 0; int any = 0;
     unsigned all = route_pivot_types(id, &prim, &any);
+    if (!prim && any) continue;                      /* free text: any word */
     unsigned first = prim ? prim : all;
     int b = 0;
     while (b < RT_COUNT && !(first & (1u << b))) b++;
-    if (b == RT_COUNT) continue;                     /* free text: any word */
+    if (b == RT_COUNT) continue;
     const char *t = route_type_name(b);
     char why[200] = "";
     CHECK(route_pivot_accepts(id, t, smp, why, sizeof why) != 0,
