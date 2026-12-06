@@ -170,7 +170,6 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
  * not what a sentence in another file says. test_http_tls_cause.c owns the
  * classifier and the wording. */
 int http_last_tls_cause(void) { return g_fx_tls; }
-int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }

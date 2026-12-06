@@ -46,21 +46,12 @@
  * (dataset "Infrastructures de recharge … Données ouvertes QualiCharge",
  * resource 8bb0a6e2…) is a separate upstream and is not read here.
  *
- * THE BODY CEILING. 100 MB is over core/httpclient.c's 64 MB default, which
- * fails CLOSED (the transfer aborts and nothing is stored). The fetch asks for
- * this call's own ceiling through http_request_max(): the operator's
- * `http_body_ceiling_bytes` for this source when one is set
- * (ctx->body_ceiling), else IRVE_MAX_BODY. An explicit $JO_HTTP_MAX_BODY still
- * clamps it, and the ceiling is still enforced on the decompressed stream
- * (static.data.gouv.fr serves the CSV uncompressed anyway). The ceiling is
- * this row's alone and is restored when the fetch returns, so the 64 MB
- * default guarding every other source is untouched — the precedent is
- * od_ods_geonames.c. Measured 2026-10-25 (macOS, `--run`, scratch DB): the
- * 100,262,866-byte file in 2 requests, 143,445 emitted / 143,445 stored, 66 s
- * on an empty database and 7.7 s on the re-run, peak memory footprint 237 MB
- * (max RSS 332 MB) against the paged walk's 162 MB for 10,000 rows. With
- * JO_HTTP_MAX_BODY=67108864 set explicitly the fetch fails closed — rc=-1,
- * nothing stored, the client naming the 64 MB ceiling that bit.
+ * THE BODY. ~100 MB, fetched whole in one request (the client has had no
+ * response-size ceiling since 2026-12-02). Measured 2026-10-25 (macOS, `--run`,
+ * scratch DB): the 100,262,866-byte file in 2 requests, 143,445 emitted /
+ * 143,445 stored, 66 s on an empty database and 7.7 s on the re-run, peak
+ * memory footprint 237 MB (max RSS 332 MB) against the paged walk's 162 MB for
+ * 10,000 rows.
  *
  * THE PARSE. One csv_parse over the whole file would build a cJSON node per
  * cell — ~7.5 million, gigabytes — so the file is cut into slices of whole
@@ -87,11 +78,6 @@
 #define IRVE_META_URL "https://www.data.gouv.fr/api/1/datasets/" IRVE_DATASET \
                       "/resources/" IRVE_RESOURCE "/"
 #define IRVE_PERMALINK "https://www.data.gouv.fr/api/1/datasets/r/" IRVE_RESOURCE
-/* 100 MB measured; 256 MB leaves room for the register to grow (it gains
- * charge points every week) without the fetch failing closed, and a body past
- * it is still refused rather than truncated. The FALLBACK, not the policy:
- * the operator's per-source ceiling arrives on ctx->body_ceiling and wins. */
-#define IRVE_MAX_BODY (256u * 1024u * 1024u)
 /* Records per csv_parse_wellformed() call — a memory bound on one parse, not
  * on the run: every slice is read. */
 #define IRVE_SLICE 2000
@@ -272,23 +258,15 @@ static void irve_emit(void *ud, const cJSON *row) {
   cJSON_Delete(pr);
 }
 
-/* GET the whole file under this call's own body ceiling. The body is taken
+/* GET the whole file. The body is taken
  * over from the response rather than copied: a strdup would hold the file
  * twice at the peak. */
 static char *irve_fetch(const source_ctx *ctx, const char *url, size_t *len) {
-  size_t ceiling = ctx->body_ceiling ? ctx->body_ceiling : IRVE_MAX_BODY;
   http_response r = {0};
-  int rc = http_request_max(ctx->http, "GET", url, NULL, NULL, 0, 600000, 2,
-                            ceiling, &r);
+  int rc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 600000, 2, &r);
   if (rc != 0 || r.status < 200 || r.status >= 300 || !r.body) {
-    /* The ceiling named is the one ASKED for: an explicit $JO_HTTP_MAX_BODY
-     * clamps it below that, and core/httpclient.c logs the ceiling that bit
-     * ("response exceeded N byte ceiling") on the line before this one. */
-    fprintf(stderr, "[" IRVE_ID "] GET %s failed: status=%ld transport=%d "
-            "(asked for a %zu-byte body ceiling, which an explicit "
-            "$JO_HTTP_MAX_BODY clamps; a file past it needs this source's "
-            "http_body_ceiling_bytes setting raised)\n", url, r.status,
-            http_last_transport_error(), ceiling);
+    fprintf(stderr, "[" IRVE_ID "] GET %s failed: status=%ld transport=%d\n",
+            url, r.status, http_last_transport_error());
     http_response_free(&r);
     return NULL;
   }
