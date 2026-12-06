@@ -489,7 +489,7 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 34 collector(s), 4435 sources */
+/* Health, food & agriculture: 35 collector(s), 4440 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
@@ -510,6 +510,7 @@ COLLECTOR("osint_health", "OSINT pivots — health", "OSINTピボット — heal
 COLLECTOR("hp3b21_foodhygiene", "Food hygiene — FSA FHRS ratings (batch 21)", NULL, NULL, "grp_health")  /* 9 src; health 9 */
 COLLECTOR("hp3b21_medreg", "Medical devices — Health Canada MDALL (batch 21)", NULL, NULL, "grp_health")  /* 6 src; health 6 */
 COLLECTOR("eu_health", "EU — health", NULL, NULL, "grp_health")  /* 5 src; health 5 */
+COLLECTOR("hp3b72_nhsbsa_epd", "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)", NULL, NULL, "grp_health")  /* 5 src; health 5 */
 COLLECTOR("food", "Food safety", "食品安全", NULL, "grp_health")  /* 4 src;  4 */
 COLLECTOR("bf_health", "Burkina Faso — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("bj_health", "Benin — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
