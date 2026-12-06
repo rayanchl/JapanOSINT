@@ -17,6 +17,7 @@
  * test fails on the count, not on the network. */
 #include "source.h"
 #include "core/httpclient.h"
+#include "core/intel.h"   /* intel_item_is_notice: an implicit declaration is an error under CI's gcc */
 #include "core/route_types.h"
 #include "third_party/cJSON.h"
 #include <stdio.h>

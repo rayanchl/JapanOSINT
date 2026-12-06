@@ -12,6 +12,7 @@
  *      record, and says whether an index of that type exists at all;
  *   3. a hit is still a record, and never carries the plaintext. */
 #include "../../collectors/sources/breach_index_svc.c"
+#include "core/intel.h"   /* intel_item_is_notice: an implicit declaration is an error under CI's gcc */
 #include <assert.h>
 #include <stdlib.h>
 #include <unistd.h>
