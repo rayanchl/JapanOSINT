@@ -62,7 +62,32 @@ enum {
   RT_ADDRESS = 1u << 15,
   RT_VESSEL = 1u << 16,
   RT_FLIGHT = 1u << 17,
-  RT_COUNT = 18
+  /* Added 2026-12-06 (docs/pivot-repair-2026-12-06.md) for what the hpengine
+   * rows take and the nine above cannot say. None has a shape, so a query is
+   * never typed as one of them and the menu is unchanged; what they buy is a
+   * pivot that is NOT refusable-by-default any more — a row labelled only
+   * `tax_id` is refused for an IP address — and a right sample for the sweep.
+   *   tax_id      an organisation's registration, tax or VAT number (CNPJ,
+   *               KRS, IČO, org.nr, 法人番号, CIK, LEI…) — the analysis
+   *               schema's own name for it
+   *   vehicle     a VIN, a make, a plate — the schema's name
+   *   document    a publication identifier: DOI, ISBN, ISSN, arXiv, PMID
+   *   package     a software package, module, crate, image or repository
+   *   security    a traded security: ISIN, ticker, CUSIP
+   *   date        a calendar date, month or year, in the row's own format
+   *   country     a country or region code (ISO 3166, a bidding zone)
+   *   identifier  the source's OWN record id — a case, dataset, station,
+   *               decision, series or request number — meaningful to that
+   *               source only; never offered by type, refusable for a shape */
+  RT_TAX_ID = 1u << 18,
+  RT_VEHICLE = 1u << 19,
+  RT_DOCUMENT = 1u << 20,
+  RT_PACKAGE = 1u << 21,
+  RT_SECURITY = 1u << 22,
+  RT_DATE = 1u << 23,
+  RT_COUNTRY = 1u << 24,
+  RT_IDENTIFIER = 1u << 25,
+  RT_COUNT = 26
 };
 /* "ip", "domain", … for bit index i; NULL past the end. */
 const char *route_type_name(int bit);
@@ -135,5 +160,15 @@ int route_labelled_count(int *n_table, int *n_pivots);
 /* The hand table, for the test that checks every id against the registry:
  * row i's id (NULL past the end) and its type string. */
 const char *route_table_row(int i, const char **types);
+
+/* A real, public value pivot `id` takes, read off its own documentation or
+ * registry (core/route_labels.def says where each came from), or NULL when
+ * the table gives none and the type's own sample serves. For the pivot sweep
+ * (`--list-pivots` prints it); never used to answer a search. */
+const char *route_pivot_sample(const char *id);
+
+/* "ip,domain|url" — the pivot's label in the hand table's own notation
+ * (primary|accepted, `*` = free text), written into buf; "" = unlabelled. */
+const char *route_pivot_label(const char *id, char *buf, size_t cap);
 
 #endif

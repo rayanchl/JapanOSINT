@@ -1,0 +1,22 @@
+/* core/route_labels.def — what each pivot takes, with a real sample.
+ *
+ * Included by core/route_types.c into its hand table, AFTER the 143 rows
+ * written for the hand-written pivots (so the canonical order is untouched).
+ * One row per pivot:
+ *
+ *   RL("ID", "primary|accepted", "sample")
+ *
+ * TYPES are core/route_types.h's vocabulary; `*` = free text. They were read
+ * off the row itself — the URL template and the parameter its entity token is
+ * bound to, the description, the collector — the same rule as the table it is
+ * appended to, and never off a guess about what the source "probably" holds.
+ *
+ * SAMPLE is a real, public value of that type the source documents or holds:
+ * an identifier from the publisher's own documentation or examples, a
+ * company's published registration number, a public place, a well-known
+ * package. Never a private individual. Used only by the pivot sweep
+ * (`--list-pivots` prints it, tools/audit-harness/pivot_sweep.py asks it);
+ * tests/unit/test_route_types.c checks each one satisfies the row's own
+ * label and its hpengine shape gate. "" = the type's own sample serves.
+ *
+ * Measured by docs/pivot-repair-2026-12-06.md. */

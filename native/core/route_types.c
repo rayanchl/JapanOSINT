@@ -15,7 +15,8 @@
 static const char *const RT_NAMES[RT_COUNT] = {
   "ip", "domain", "url", "email", "phone", "asn", "subnet", "hash", "cve",
   "mac", "coordinates", "crypto", "person", "company", "username", "address",
-  "vessel", "flight" };
+  "vessel", "flight", "tax_id", "vehicle", "document", "package", "security",
+  "date", "country", "identifier" };
 
 const char *route_type_name(int bit) {
   return (bit >= 0 && bit < RT_COUNT) ? RT_NAMES[bit] : NULL;
@@ -404,166 +405,173 @@ int route_value_in_text(const char *value, const char *text) {
  * and that every (shaped type, service) pair grammars/fewshot_analysis.jsonl
  * teaches the model is accepted here — the gate must never refuse what the
  * examples recommend. */
-static const struct { const char *id, *types; } RT_TABLE[] = {
+static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   /* ip */
-  { "IP_GEOLOCATION", "ip|domain" },
-  { "IP_REPUTATION", "ip|domain" },
-  { "ASN_LOOKUP", "ip" },
-  { "REVERSE_DNS", "ip" },
-  { "BGP_LOOKUP", "ip,asn" },
-  { "THREAT_INTEL", "ip|domain" },
-  { "SHODAN_SEARCH", "ip|domain" },
-  { "TOR_EXIT_CHECK", "ip" },
-  { "GREYNOISE_COMMUNITY", "ip" },
-  { "THREAT_FEED_LOOKUP", "ip|domain,url,hash" },
-  { "CENSYS_SEARCH", "ip|domain" },
-  { "SHODAN_INTERNETDB", "ip" },
-  { "STOPFORUMSPAM_IP", "ip" },
-  { "IPAPI_GLOBAL", "ip" },
-  { "IPQUERY_IP", "ip" },
-  { "RDAP_IP", "ip" },
-  { "IP_GUIDE", "ip" },
-  { "BGP_PREFIX_SEARCH", "ip|subnet" },
-  { "ABUSEIPDB_CHECK", "ip" },
-  { "IPINFO_LOOKUP", "ip" },
-  { "IPQUALITYSCORE_IP", "ip" },
-  { "ONYPHE_SUMMARY", "ip" },
-  { "BINARYEDGE_IP", "ip" },
-  { "CRIMINALIP_IP", "ip" },
-  { "BGPVIEW", "asn,ip" },
-  { "RIPESTAT_GLOBAL", "asn,ip" },
+  { "IP_GEOLOCATION", "ip|domain", NULL },
+  { "IP_REPUTATION", "ip|domain", NULL },
+  { "ASN_LOOKUP", "ip", NULL },
+  { "REVERSE_DNS", "ip", NULL },
+  { "BGP_LOOKUP", "ip,asn", NULL },
+  { "THREAT_INTEL", "ip|domain", NULL },
+  { "SHODAN_SEARCH", "ip|domain", NULL },
+  { "TOR_EXIT_CHECK", "ip", NULL },
+  { "GREYNOISE_COMMUNITY", "ip", NULL },
+  { "THREAT_FEED_LOOKUP", "ip|domain,url,hash", NULL },
+  { "CENSYS_SEARCH", "ip|domain", NULL },
+  { "SHODAN_INTERNETDB", "ip", NULL },
+  { "STOPFORUMSPAM_IP", "ip", NULL },
+  { "IPAPI_GLOBAL", "ip", NULL },
+  { "IPQUERY_IP", "ip", NULL },
+  { "RDAP_IP", "ip", NULL },
+  { "IP_GUIDE", "ip", NULL },
+  { "BGP_PREFIX_SEARCH", "ip|subnet", NULL },
+  { "ABUSEIPDB_CHECK", "ip", NULL },
+  { "IPINFO_LOOKUP", "ip", NULL },
+  { "IPQUALITYSCORE_IP", "ip", NULL },
+  { "ONYPHE_SUMMARY", "ip", NULL },
+  { "BINARYEDGE_IP", "ip", NULL },
+  { "CRIMINALIP_IP", "ip", NULL },
+  { "BGPVIEW", "asn,ip", NULL },
+  { "RIPESTAT_GLOBAL", "asn,ip", NULL },
   /* asn, prefix */
-  { "RDAP_ASN", "asn" },
-  { "RIPE_WHOIS_SEARCH", "asn" },
-  { "BGP_RANKING_ASN", "asn" },
-  { "IRR_EXPLORER_PREFIX", "subnet" },
+  { "RDAP_ASN", "asn", NULL },
+  { "RIPE_WHOIS_SEARCH", "asn", NULL },
+  { "BGP_RANKING_ASN", "asn", NULL },
+  { "IRR_EXPLORER_PREFIX", "subnet", NULL },
   /* domain */
-  { "DOMAIN_WHOIS", "domain" },
-  { "DNS_RECORDS", "domain" },
-  { "SUBDOMAIN_FINDER", "domain" },
-  { "CERTIFICATE_TRANSPARENCY", "domain" },
-  { "SSL_ANALYZER", "domain" },
-  { "DOMAIN_AGE", "domain" },
-  { "DOMAIN_HISTORY", "domain" },
-  { "HISTORICAL_WHOIS", "domain" },
-  { "TECH_STACK_DETECTION", "domain,url" },
-  { "EMAIL_HARVESTER", "domain" },
-  { "RDAP_LOOKUP", "domain" },
-  { "DOH_RESOLVE", "domain" },
-  { "CERTSPOTTER", "domain" },
-  { "URLSCAN_SEARCH", "domain" },
-  { "HACKERTARGET", "domain" },
-  { "CIRCL_PDNS", "domain" },
-  { "SUBDOMAIN_CENTER", "domain" },
-  { "DNSTWISTER_TYPOSQUAT", "domain" },
-  { "COMMONCRAWL_CDX", "domain" },
-  { "ARCHIVE_IT_TIMEMAP", "domain" },
-  { "DOH_ADGUARD", "domain" },
-  { "HOST_IO_FULL", "domain" },
-  { "FULLHUNT_DOMAIN", "domain" },
-  { "HUNTER_IO", "domain" },
-  { "PULSEDIVE_INDICATOR", "|domain,ip,url" },
-  { "VIRUSTOTAL_LOOKUP", "hash|domain,ip" },
+  { "DOMAIN_WHOIS", "domain", NULL },
+  { "DNS_RECORDS", "domain", NULL },
+  { "SUBDOMAIN_FINDER", "domain", NULL },
+  { "CERTIFICATE_TRANSPARENCY", "domain", NULL },
+  { "SSL_ANALYZER", "domain", NULL },
+  { "DOMAIN_AGE", "domain", NULL },
+  { "DOMAIN_HISTORY", "domain", NULL },
+  { "HISTORICAL_WHOIS", "domain", NULL },
+  { "TECH_STACK_DETECTION", "domain,url", NULL },
+  { "EMAIL_HARVESTER", "domain", NULL },
+  { "RDAP_LOOKUP", "domain", NULL },
+  { "DOH_RESOLVE", "domain", NULL },
+  { "CERTSPOTTER", "domain", NULL },
+  { "URLSCAN_SEARCH", "domain", NULL },
+  { "HACKERTARGET", "domain", NULL },
+  { "CIRCL_PDNS", "domain", NULL },
+  { "SUBDOMAIN_CENTER", "domain", NULL },
+  { "DNSTWISTER_TYPOSQUAT", "domain", NULL },
+  { "COMMONCRAWL_CDX", "domain", NULL },
+  { "ARCHIVE_IT_TIMEMAP", "domain", NULL },
+  { "DOH_ADGUARD", "domain", NULL },
+  { "HOST_IO_FULL", "domain", NULL },
+  { "FULLHUNT_DOMAIN", "domain", NULL },
+  { "HUNTER_IO", "domain", NULL },
+  { "PULSEDIVE_INDICATOR", "|domain,ip,url", NULL },
+  { "VIRUSTOTAL_LOOKUP", "hash|domain,ip", NULL },
   /* url */
-  { "URL_ANALYZER", "url" },
-  { "WAYBACK_MACHINE", "url" },
-  { "PDF_ANALYZER", "url" },
-  { "DOCUMENT_ANALYZER", "url" },
-  { "EXIF_EXTRACTOR", "url" },
+  { "URL_ANALYZER", "url", NULL },
+  { "WAYBACK_MACHINE", "url", NULL },
+  { "PDF_ANALYZER", "url", NULL },
+  { "DOCUMENT_ANALYZER", "url", NULL },
+  { "EXIF_EXTRACTOR", "url", NULL },
   /* email */
-  { "SOCIAL_EMAIL", "email" },
-  { "BREACH_INDEX_EMAIL", "email" },
-  { "EMAILREP_LOOKUP", "email" },
-  { "GITHUB_COMMITS_BY_EMAIL", "email" },
-  { "GRAVATAR_GLOBAL", "email" },
-  { "DEHASHED_SEARCH", "email|*" },
-  { "PASSWORD_CHECKER", "|email" },
-  { "DARK_WEB_MONITOR", "|email,*" },
-  { "PASTE_SITE_SEARCH", "|email,*" },
-  { "DATA_EXTRACTOR", "|email,*" },
+  { "SOCIAL_EMAIL", "email", NULL },
+  { "BREACH_INDEX_EMAIL", "email", NULL },
+  { "EMAILREP_LOOKUP", "email", NULL },
+  { "GITHUB_COMMITS_BY_EMAIL", "email", NULL },
+  { "GRAVATAR_GLOBAL", "email", NULL },
+  { "DEHASHED_SEARCH", "email|*", NULL },
+  { "PASSWORD_CHECKER", "|email", NULL },
+  { "DARK_WEB_MONITOR", "|email,*", NULL },
+  { "PASTE_SITE_SEARCH", "|email,*", NULL },
+  { "DATA_EXTRACTOR", "|email,*", NULL },
   /* phone */
-  { "PHONE_LOOKUP", "phone" },
-  { "CARRIER_LOOKUP", "phone" },
-  { "PHONE_REPUTATION", "phone" },
-  { "NUMVERIFY_PHONE", "phone" },
-  { "BREACH_INDEX_PHONE", "phone" },
+  { "PHONE_LOOKUP", "phone", NULL },
+  { "CARRIER_LOOKUP", "phone", NULL },
+  { "PHONE_REPUTATION", "phone", NULL },
+  { "NUMVERIFY_PHONE", "phone", NULL },
+  { "BREACH_INDEX_PHONE", "phone", NULL },
   /* hash */
-  { "HASH_LOOKUP", "hash" },
-  { "MALWARE_ANALYSIS", "hash|url,domain,ip" },
-  { "IOC_LOOKUP", "hash|ip,domain,url" },
-  { "HYBRIDANALYSIS_HASH", "hash" },
+  { "HASH_LOOKUP", "hash", NULL },
+  { "MALWARE_ANALYSIS", "hash|url,domain,ip", NULL },
+  { "IOC_LOOKUP", "hash|ip,domain,url", NULL },
+  { "HYBRIDANALYSIS_HASH", "hash", NULL },
   /* cve */
-  { "cve-program-record-api", "cve" },
-  { "NVD_CVE", "cve|*" },
-  { "EPSS_SCORES", "cve" },
-  { "REDHAT_CVE", "cve" },
+  { "cve-program-record-api", "cve", NULL },
+  { "NVD_CVE", "cve|*", NULL },
+  { "EPSS_SCORES", "cve", NULL },
+  { "REDHAT_CVE", "cve", NULL },
   /* mac */
-  { "MAC_VENDOR_LOOKUP", "mac" },
-  { "WIFI_LOOKUP", "mac" },
+  { "MAC_VENDOR_LOOKUP", "mac", NULL },
+  { "WIFI_LOOKUP", "mac", NULL },
   /* coordinates, address */
-  { "REVERSE_GEOCODING", "coordinates|address" },
-  { "BIGDATACLOUD_REVERSE", "coordinates" },
-  { "MARINE_REGIONS_BY_COORD", "coordinates" },
-  { "WEATHER_SERVICE", "address|coordinates" },
-  { "EARTHQUAKE_MONITOR", "|coordinates,address" },
-  { "GEOCODING", "address|coordinates" },
-  { "ADDRESS_RESOLVER", "address|coordinates" },
-  { "NOMINATIM_GLOBAL", "address" },
-  { "PHOTON_GEOCODE", "address" },
+  { "REVERSE_GEOCODING", "coordinates|address", NULL },
+  { "BIGDATACLOUD_REVERSE", "coordinates", NULL },
+  { "MARINE_REGIONS_BY_COORD", "coordinates", NULL },
+  { "WEATHER_SERVICE", "address|coordinates", NULL },
+  { "EARTHQUAKE_MONITOR", "|coordinates,address", NULL },
+  { "GEOCODING", "address|coordinates", NULL },
+  { "ADDRESS_RESOLVER", "address|coordinates", NULL },
+  { "NOMINATIM_GLOBAL", "address", NULL },
+  { "PHOTON_GEOCODE", "address", NULL },
   /* crypto */
-  { "CRYPTO_TRACKER", "crypto" },
-  { "ETHERSCAN_BALANCE", "crypto" },
-  { "DEFI_TRACKER", "crypto" },
-  { "EXCHANGE_FLOW", "crypto" },
-  { "WHALE_ALERT", "crypto" },
+  { "CRYPTO_TRACKER", "crypto", NULL },
+  { "ETHERSCAN_BALANCE", "crypto", NULL },
+  { "DEFI_TRACKER", "crypto", NULL },
+  { "EXCHANGE_FLOW", "crypto", NULL },
+  { "WHALE_ALERT", "crypto", NULL },
   /* person */
-  { "PERSON_SEARCH", "person" },
-  { "SANCTIONS_CHECK", "person|company,*" },
-  { "PEP_CHECK", "person|company" },
-  { "WATCHLIST_CHECK_NEW", "person|company,*" },
-  { "OPENSANCTIONS", "person|company,*" },
-  { "COURT_RECORDS", "|person,company,*" },
-  { "LEGAL_SEARCH", "|person,company,*" },
-  { "CRIMINAL_RECORDS", "|person" },
-  { "ACADEMIC_SEARCH", "|person,*" },
-  { "FBI_WANTED", "|person" },
+  { "PERSON_SEARCH", "person", NULL },
+  { "SANCTIONS_CHECK", "person|company,*", NULL },
+  { "PEP_CHECK", "person|company", NULL },
+  { "WATCHLIST_CHECK_NEW", "person|company,*", NULL },
+  { "OPENSANCTIONS", "person|company,*", NULL },
+  { "COURT_RECORDS", "|person,company,*", NULL },
+  { "LEGAL_SEARCH", "|person,company,*", NULL },
+  { "CRIMINAL_RECORDS", "|person", NULL },
+  { "ACADEMIC_SEARCH", "|person,*", NULL },
+  { "FBI_WANTED", "|person", NULL },
   /* company */
-  { "COMPANY_SEARCH", "company|person" },
-  { "COMPANY_LOOKUP", "company" },
-  { "LEI_SEARCH", "company" },
-  { "GBIZINFO", "company" },
-  { "OPENCORPORATES", "company" },
-  { "GLEIF_LEI", "company" },
-  { "SEC_EDGAR_SEARCH", "|company,person" },
-  { "VAT_VALIDATOR", "|company" },
-  { "TRADEMARK_SEARCH", "|company,*" },
-  { "BANKRUPTCY_SEARCH", "|company,person" },
-  { "UFOCATCH", "|company" },
-  { "INVOICE_REGISTRY", "|company" },
-  { "CONSTRUCTION_LICENSE", "|company" },
-  { "FSA_FINBIZ_REGISTRY", "|company" },
-  { "NPO_PORTAL", "|company" },
+  { "COMPANY_SEARCH", "company|person", NULL },
+  { "COMPANY_LOOKUP", "company", NULL },
+  { "LEI_SEARCH", "company", NULL },
+  { "GBIZINFO", "company", NULL },
+  { "OPENCORPORATES", "company", NULL },
+  { "GLEIF_LEI", "company", NULL },
+  { "SEC_EDGAR_SEARCH", "|company,person", NULL },
+  { "VAT_VALIDATOR", "|company", NULL },
+  { "TRADEMARK_SEARCH", "|company,*", NULL },
+  { "BANKRUPTCY_SEARCH", "|company,person", NULL },
+  { "UFOCATCH", "|company", NULL },
+  { "INVOICE_REGISTRY", "|company", NULL },
+  { "CONSTRUCTION_LICENSE", "|company", NULL },
+  { "FSA_FINBIZ_REGISTRY", "|company", NULL },
+  { "NPO_PORTAL", "|company", NULL },
   /* username */
-  { "SOCIAL_USERNAME", "username|person" },
-  { "WHATSMYNAME", "username" },
-  { "GITHUB_USER", "username" },
-  { "GITLAB_USER", "username" },
-  { "KEYBASE", "username" },
-  { "HN_USER", "username" },
-  { "BREACH_INDEX_USERNAME", "username" },
-  { "GITHUB_GISTS", "username" },
-  { "MASTODON_SEARCH", "|username" },
-  { "BLUESKY_ACTOR_SEARCH", "|username" },
-  { "GITHUB_CODE_SEARCH", "|username,*" },
-  { "CREDENTIAL_LEAK_SEARCH", "|username,*" },
+  { "SOCIAL_USERNAME", "username|person", NULL },
+  { "WHATSMYNAME", "username", NULL },
+  { "GITHUB_USER", "username", NULL },
+  { "GITLAB_USER", "username", NULL },
+  { "KEYBASE", "username", NULL },
+  { "HN_USER", "username", NULL },
+  { "BREACH_INDEX_USERNAME", "username", NULL },
+  { "GITHUB_GISTS", "username", NULL },
+  { "MASTODON_SEARCH", "|username", NULL },
+  { "BLUESKY_ACTOR_SEARCH", "|username", NULL },
+  { "GITHUB_CODE_SEARCH", "|username,*", NULL },
+  { "CREDENTIAL_LEAK_SEARCH", "|username,*", NULL },
   /* vessel, aircraft */
-  { "VESSEL_TRACKER", "vessel" },
-  { "FLIGHT_TRACKER", "flight" },
-  { "ADSBDB_AIRCRAFT", "flight" },
+  { "VESSEL_TRACKER", "vessel", NULL },
+  { "FLIGHT_TRACKER", "flight", NULL },
+  { "ADSBDB_AIRCRAFT", "flight", NULL },
   /* free text: labelled so they are never refused, listed for no type */
-  { "NEWS_AGGREGATOR", "|person,company,*" },
-  { "NEWS_ARCHIVE", "|*" },
-  { "JP_CORPUS_LOOKUP", "|*" },
+  { "NEWS_AGGREGATOR", "|person,company,*", NULL },
+  { "NEWS_ARCHIVE", "|*", NULL },
+  { "JP_CORPUS_LOOKUP", "|*", NULL },
+  /* THE SECOND PART (2026-12-06): every pivot the first pivot sweep could not
+   * get an answer from, labelled by reading its row — URL template, bound
+   * parameter, description, collector — with a real public sample each.
+   * Appended, so the canonical order above is untouched. */
+#define RL(id, types, sample) { id, types, sample },
+#include "route_labels.def"
+#undef RL
 };
 #define RT_NTABLE ((int)(sizeof RT_TABLE / sizeof *RT_TABLE))
 
@@ -613,6 +621,19 @@ static const struct { const char *name; unsigned bits; } RT_PARAMS[] = {
   { "postcode", RT_ADDRESS }, { "postalcode", RT_ADDRESS }, { "zip", RT_ADDRESS },
   { "zipcode", RT_ADDRESS }, { "municipality", RT_ADDRESS },
   { "prefecture", RT_ADDRESS },
+  /* 2026-12-06: the new vocabulary (route_types.h) */
+  { "doi", RT_DOCUMENT }, { "isbn", RT_DOCUMENT }, { "issn", RT_DOCUMENT },
+  { "arxiv", RT_DOCUMENT }, { "arxivid", RT_DOCUMENT }, { "pmid", RT_DOCUMENT },
+  { "isin", RT_SECURITY }, { "cusip", RT_SECURITY },
+  { "package", RT_PACKAGE }, { "packagename", RT_PACKAGE }, { "pkg", RT_PACKAGE },
+  { "crate", RT_PACKAGE }, { "module", RT_PACKAGE }, { "gem", RT_PACKAGE },
+  { "vin", RT_VEHICLE }, { "make", RT_VEHICLE },
+  { "countrycode", RT_COUNTRY }, { "country_code", RT_COUNTRY },
+  { "probe_cc", RT_COUNTRY }, { "iso2", RT_COUNTRY }, { "iso3", RT_COUNTRY },
+  { "cuit", RT_TAX_ID }, { "cui", RT_TAX_ID }, { "nip", RT_TAX_ID },
+  { "oib", RT_TAX_ID }, { "ico", RT_TAX_ID }, { "ruc", RT_TAX_ID },
+  { "rut", RT_TAX_ID }, { "inn", RT_TAX_ID }, { "abn", RT_TAX_ID },
+  { "taxid", RT_TAX_ID }, { "tin", RT_TAX_ID }, { "ein", RT_TAX_ID },
 };
 
 typedef struct {
@@ -684,6 +705,9 @@ static void build_labels(void) {
     if (c[i].kind != SC_KIND_PIVOT) continue;
     g_pivots++;
     const hp_source *h = c[i].def ? hp_spec_get(c[i].def->id) : NULL;
+    /* hpengine's gate is what would run, whoever labelled the row: a table
+     * row on an hpengine pivot is still asked through it (accepts) */
+    if (h && lab[i].table_rank >= 0) lab[i].want = (int)h->want;
     if (h && lab[i].table_rank < 0) {
       lab[i].want = (int)h->want;
       unsigned wb = want_bits((int)h->want);
@@ -804,4 +828,36 @@ int route_pivots_for(const char *type, const char ***out, int *n_primary) {
   if (!k) { free(ids); return 0; }
   *out = ids;
   return k;
+}
+
+const char *route_pivot_sample(const char *id) {
+  const rt_label *l = label_of(id);
+  if (!l || l->table_rank < 0) return NULL;
+  const char *smp = RT_TABLE[l->table_rank].sample;
+  return smp && *smp ? smp : NULL;
+}
+
+const char *route_pivot_label(const char *id, char *buf, size_t cap) {
+  if (!buf || !cap) return "";
+  buf[0] = 0;
+  const rt_label *l = label_of(id);
+  if (!l) return buf;
+  size_t n = 0;
+  for (int pass = 0; pass < 2; pass++) {
+    if (pass == 1 && (l->types & ~l->primary || l->any) && n < cap - 1) buf[n++] = '|';
+    int first = 1;
+    for (int b = 0; b < RT_COUNT; b++) {
+      unsigned bit = 1u << b;
+      if (!(l->types & bit) || (pass == 0) != ((l->primary & bit) != 0)) continue;
+      int w = snprintf(buf + n, cap - n, "%s%s", first ? "" : ",", RT_NAMES[b]);
+      if (w < 0 || (size_t)w >= cap - n) { buf[n] = 0; return buf; }
+      n += (size_t)w; first = 0;
+    }
+    if (pass == 1 && l->any) {
+      int w = snprintf(buf + n, cap - n, "%s*", first ? "" : ",");
+      if (w > 0 && (size_t)w < cap - n) n += (size_t)w;
+    }
+  }
+  buf[n < cap ? n : cap - 1] = 0;
+  return buf;
 }

@@ -357,6 +357,46 @@ static void test_eval_set_ids(void) {
          "registered pivots\n", rows, bare, sent, ids);
 }
 
+/* 6. core/route_labels.def: each sample is a value of the row's own label
+ * and passes the row's own hpengine gate — a sample the gate would skip
+ * measures nothing, and one of the wrong shape measures the table. The new
+ * vocabulary has names, and a type with a shape is checked against it. */
+static void test_label_samples(void) {
+  for (int b = 18; b < RT_COUNT; b++)
+    CHECK(route_type_name(b) && route_type_bit(route_type_name(b)) == (1u << b),
+          "type bit %d has a name", b);
+  if (getenv("JO_TEST_REGISTRY_STRIDE")) { printf("  (sampled registry: samples skipped)\n"); return; }
+  int n = 0;
+  const char *types;
+  for (int i = 0; route_table_row(i, &types); i++) {
+    const char *id = route_table_row(i, NULL);
+    const char *smp = route_pivot_sample(id);
+    if (!smp) continue;
+    n++;
+    unsigned prim = 0; int any = 0;
+    unsigned all = route_pivot_types(id, &prim, &any);
+    unsigned first = prim ? prim : all;
+    int b = 0;
+    while (b < RT_COUNT && !(first & (1u << b))) b++;
+    if (b == RT_COUNT) continue;                     /* free text: any word */
+    const char *t = route_type_name(b);
+    char why[200] = "";
+    CHECK(route_pivot_accepts(id, t, smp, why, sizeof why) != 0,
+          "%s: its own sample \"%s\" is refused as %s: %s", id, smp, t, why);
+    const char *sh = route_shape_type(smp);
+    if (route_shape_authoritative(t))
+      CHECK(sh && !strcmp(sh, t), "%s: sample \"%s\" is not %s-shaped", id, smp, t);
+  }
+  /* the table's notation round-trips through the label --list-pivots prints */
+  char lab[128];
+  CHECK(!strcmp(route_pivot_label("IP_GEOLOCATION", lab, sizeof lab), "ip|domain"),
+        "label notation: %s", lab);
+  CHECK(!strcmp(route_pivot_label("NEWS_ARCHIVE", lab, sizeof lab), "|*"),
+        "free text notation: %s", lab);
+  CHECK(!strcmp(route_pivot_label("NO_SUCH_PIVOT", lab, sizeof lab), ""), "unknown");
+  printf("  ok: %d table samples fit their own label and gate\n", n);
+}
+
 int main(void) {
   printf("test_route_types (registry: %d sources)\n", registry_count());
   test_shapes();
@@ -366,6 +406,7 @@ int main(void) {
   test_labels_and_gate();
   test_fewshot_is_never_contradicted();
   test_eval_set_ids();
+  test_label_samples();
   if (fails) { printf("test_route_types: %d FAILED\n", fails); return 1; }
   printf("test_route_types: ok\n");
   return 0;
