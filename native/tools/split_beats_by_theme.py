@@ -593,6 +593,8 @@ OD_SUBJECTS = {
     'energy_utilities': 'grp_infrastructure', 'safety': 'grp_safety', 'education': 'grp_education',
     'culture': 'grp_culture', 'economy': 'grp_corporate', 'budget': 'grp_procurement',
     'government': 'grp_government', 'geo': 'grp_geo',
+    # 2026-12-06, assigned only from the PUBLISHER's category (tools/od_publisher_categories.py), never by title
+    'telecom': 'grp_telecom', 'population': 'grp_opendata', 'housing_planning': 'grp_infrastructure',
 }
 
 

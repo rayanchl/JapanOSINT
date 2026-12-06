@@ -3249,7 +3249,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_11996D9FDB", .name = "data.chhs.ca.gov - CalCAT Forecast",
     .name_ja = "data.chhs.ca.gov - CalCAT Forecast",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3309,7 +3309,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E086768DC7", .name = "data.chhs.ca.gov - Data Dictionary - Nowcasts",
     .name_ja = "data.chhs.ca.gov - Data Dictionary - Nowcasts",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3329,7 +3329,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7692FFF328", .name = "data.chhs.ca.gov - Data Dictionary - Forecasts",
     .name_ja = "data.chhs.ca.gov - Data Dictionary - Forecasts",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3349,7 +3349,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_37C5557E63", .name = "data.chhs.ca.gov - Data Dictionary - Variant Nowcasts",
     .name_ja = "data.chhs.ca.gov - Data Dictionary - Variant Nowcasts",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3945,7 +3945,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D040451523", .name = "data.chhs.ca.gov - FI Provider Type Code Reference",
     .name_ja = "data.chhs.ca.gov - FI Provider Type Code Reference",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3965,7 +3965,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8F9D54AB6A", .name = "data.chhs.ca.gov - FI Provider Specialty Code Reference",
     .name_ja = "data.chhs.ca.gov - FI Provider Specialty Code Reference",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4186,7 +4186,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1C45566558", .name = "data.chhs.ca.gov - Provider Suspended and Ineligible List (S&I "
       "List)",
     .name_ja = "data.chhs.ca.gov - Provider Suspended and Ineligible List (S&I List)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4224,7 +4224,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_712D4FED5E", .name = "data.chhs.ca.gov - West Nile Virus Cases, 2006-present (CSV)",
     .name_ja = "data.chhs.ca.gov - West Nile Virus Cases, 2006-present (CSV)",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4244,7 +4244,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D3F0FCD217", .name = "data.chhs.ca.gov - Data Dictionary - West Nile Virus "
       "2006-present",
     .name_ja = "data.chhs.ca.gov - Data Dictionary - West Nile Virus 2006-present",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4345,7 +4345,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4178FB35CE", .name = "data.chhs.ca.gov - IZB Cases by County Year 2025",
     .name_ja = "data.chhs.ca.gov - IZB Cases by County Year 2025",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5569,7 +5569,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DC106A3A81", .name = "openregina.ca - October 1 to December 31, 2025",
     .name_ja = "openregina.ca - October 1 to December 31, 2025",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5588,7 +5588,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B4B1AE2F5E", .name = "openregina.ca - January 1 to March 31, 2026",
     .name_ja = "openregina.ca - January 1 to March 31, 2026",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5607,7 +5607,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_EABD1EB619", .name = "openregina.ca - January 1 to March 31, 2026",
     .name_ja = "openregina.ca - January 1 to March 31, 2026",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5626,7 +5626,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_31160363DF", .name = "openregina.ca - July 1 to September 30, 2026",
     .name_ja = "openregina.ca - July 1 to September 30, 2026",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5645,7 +5645,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_87254199D1", .name = "openregina.ca - July 1 to September 30, 2026",
     .name_ja = "openregina.ca - July 1 to September 30, 2026",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5664,7 +5664,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B0C9F8D876", .name = "openregina.ca - October 1 to December 31, 2022",
     .name_ja = "openregina.ca - October 1 to December 31, 2022",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5683,7 +5683,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A517C693EC", .name = "openregina.ca - July 1 to September 30, 2023",
     .name_ja = "openregina.ca - July 1 to September 30, 2023",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5722,7 +5722,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BEB6CE311B", .name = "openregina.ca - October 1 to December 31, 2020",
     .name_ja = "openregina.ca - October 1 to December 31, 2020",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5741,7 +5741,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C83AE62D8F", .name = "openregina.ca - July 1 to September 30, 2020",
     .name_ja = "openregina.ca - July 1 to September 30, 2020",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5760,7 +5760,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_402127396A", .name = "openregina.ca - April 1 to June 30 2020",
     .name_ja = "openregina.ca - April 1 to June 30 2020",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5779,7 +5779,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FAD0421395", .name = "openregina.ca - January 1 to March 31 2020",
     .name_ja = "openregina.ca - January 1 to March 31 2020",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8427,7 +8427,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B2E003A117", .name = "data.qld.gov.au - Wave data",
     .name_ja = "data.qld.gov.au - Wave data",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8485,7 +8485,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_27AEE774D4", .name = "data.qld.gov.au - QBCC register of licensed builders and "
       "contractors",
     .name_ja = "data.qld.gov.au - QBCC register of licensed builders and contractors",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_housing_planning", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10361,7 +10361,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0A60B6C506", .name = "data.qld.gov.au - BoatSafe training organisations",
     .name_ja = "data.qld.gov.au - BoatSafe training organisations",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10989,7 +10989,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_076CA20326", .name = "data.qld.gov.au - Upcoming fireworks displays",
     .name_ja = "data.qld.gov.au - Upcoming fireworks displays",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12981,7 +12981,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2CD9531142", .name = "admin.opendatani.gov.uk - Ophthalmic Surgery List September 2023",
     .name_ja = "admin.opendatani.gov.uk - Ophthalmic Surgery List September 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13000,7 +13000,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_08BA94C757", .name = "admin.opendatani.gov.uk - Ophthalmic Surgery List December 2023",
     .name_ja = "admin.opendatani.gov.uk - Ophthalmic Surgery List December 2023",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13019,7 +13019,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_451A3B7FD0", .name = "admin.opendatani.gov.uk - Ophthalmic Surgery List March 2024",
     .name_ja = "admin.opendatani.gov.uk - Ophthalmic Surgery List March 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13038,7 +13038,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E0D03E9C6F", .name = "admin.opendatani.gov.uk - Ophthalmic Surgery List June 2024",
     .name_ja = "admin.opendatani.gov.uk - Ophthalmic Surgery List June 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13057,7 +13057,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CA9F656C73", .name = "admin.opendatani.gov.uk - Ophthalmic Surgery List September 2024",
     .name_ja = "admin.opendatani.gov.uk - Ophthalmic Surgery List September 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13076,7 +13076,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B22F7687AE", .name = "admin.opendatani.gov.uk - Ophthalmic Surgery List December 2024",
     .name_ja = "admin.opendatani.gov.uk - Ophthalmic Surgery List December 2024",
-    .category = "open-data", .portal = "https://admin.opendatani.gov.uk",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://admin.opendatani.gov.uk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14437,7 +14437,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_AB4F610894", .name = "donnees.ville.montreal.qc.ca - Actes criminels",
     .name_ja = "donnees.ville.montreal.qc.ca - Actes criminels",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14659,7 +14659,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F9FB3E7CD0", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2025 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2025 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14679,7 +14679,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FC5ED3BE5A", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2024 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2024 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14699,7 +14699,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3BA0587FFF", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2023 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2023 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14719,7 +14719,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ABE1F56CA4", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2022 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2022 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14739,7 +14739,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_D7F54C18BD", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2021 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2021 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14759,7 +14759,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7F5FF48434", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2020 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2020 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14779,7 +14779,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E0E71F1EF0", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2019 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2019 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14799,7 +14799,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2BD8D916CF", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2014 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2014 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14819,7 +14819,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_69F82BCAF5", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2013 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2013 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14839,7 +14839,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_60586422B9", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2011 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2011 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14859,7 +14859,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_213B34AF28", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2010 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2010 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14879,7 +14879,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1E89FB4244", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2009 - "
       "Eco-Compteur",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2009 - Eco-Compteur",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14898,7 +14898,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_09ACBF060E", .name = "donnees.ville.montreal.qc.ca - Localisation des sites - Globale",
     .name_ja = "donnees.ville.montreal.qc.ca - Localisation des sites - Globale",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14917,7 +14917,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CD998F816A", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2025 - Ville",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2025 - Ville",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14936,7 +14936,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F69E04C981", .name = "donnees.ville.montreal.qc.ca - Velos - Comptage 2026 - Ville",
     .name_ja = "donnees.ville.montreal.qc.ca - Velos - Comptage 2026 - Ville",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14955,7 +14955,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D0D3B7FB29", .name = "donnees.ville.montreal.qc.ca - Remorquages après le 15 nov 2015",
     .name_ja = "donnees.ville.montreal.qc.ca - Remorquages après le 15 nov 2015",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14976,7 +14976,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C2FFC97B1F", .name = "donnees.ville.montreal.qc.ca - Remorquages de 2005 au 15 nov "
       "2015",
     .name_ja = "donnees.ville.montreal.qc.ca - Remorquages de 2005 au 15 nov 2015",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15187,7 +15187,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B7DFB3E5BA", .name = "donnees.ville.montreal.qc.ca - Entraves et travaux en cours",
     .name_ja = "donnees.ville.montreal.qc.ca - Entraves et travaux en cours",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15208,7 +15208,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_87A0B4ECB1", .name = "donnees.ville.montreal.qc.ca - Impacts des entraves et travaux "
       "en cours",
     .name_ja = "donnees.ville.montreal.qc.ca - Impacts des entraves et travaux en cours",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15229,7 +15229,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AEB83C0F32", .name = "donnees.ville.montreal.qc.ca - Interventions du SIM - courant (2 "
       "dernières années)",
     .name_ja = "donnees.ville.montreal.qc.ca - Interventions du SIM - courant (2 dernières années)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15250,7 +15250,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9D22D8D80A", .name = "donnees.ville.montreal.qc.ca - Interventions du SIM - 2020 à "
       "2024",
     .name_ja = "donnees.ville.montreal.qc.ca - Interventions du SIM - 2020 à 2024",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15271,7 +15271,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_72B5CBC1EE", .name = "donnees.ville.montreal.qc.ca - Interventions du SIM - 2015 à "
       "2022",
     .name_ja = "donnees.ville.montreal.qc.ca - Interventions du SIM - 2015 à 2022",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15292,7 +15292,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ED1434B40E", .name = "donnees.ville.montreal.qc.ca - Interventions du SIM - 2005 à "
       "2014",
     .name_ja = "donnees.ville.montreal.qc.ca - Interventions du SIM - 2005 à 2014",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15313,7 +15313,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AED2FE5F7A", .name = "donnees.ville.montreal.qc.ca - Tableau concordance : Type "
       "incident - Description",
     .name_ja = "donnees.ville.montreal.qc.ca - Tableau concordance : Type incident - Description",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15391,7 +15391,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C624EE0F6C", .name = "donnees.ville.montreal.qc.ca - Toponymes",
     .name_ja = "donnees.ville.montreal.qc.ca - Toponymes",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15411,7 +15411,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_816DE16EAF", .name = "donnees.ville.montreal.qc.ca - Communiqués de presse (2023 à "
       "aujourd'hui)",
     .name_ja = "donnees.ville.montreal.qc.ca - Communiqués de presse (2023 à aujourd'hui)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15430,7 +15430,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3E5098EA40", .name = "donnees.ville.montreal.qc.ca - Toponym'Elles",
     .name_ja = "donnees.ville.montreal.qc.ca - Toponym'Elles",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15695,7 +15695,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E24C94EE22", .name = "donnees.ville.montreal.qc.ca - Règlements municipaux",
     .name_ja = "donnees.ville.montreal.qc.ca - Règlements municipaux",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15714,7 +15714,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A6E518303E", .name = "donnees.ville.montreal.qc.ca - Programmes",
     .name_ja = "donnees.ville.montreal.qc.ca - Programmes",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15734,7 +15734,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_55AF84F867", .name = "donnees.ville.montreal.qc.ca - Événements",
     .name_ja = "donnees.ville.montreal.qc.ca - Événements",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15753,7 +15753,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3B99157FB3", .name = "donnees.ville.montreal.qc.ca - Avis et alertes",
     .name_ja = "donnees.ville.montreal.qc.ca - Avis et alertes",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16478,7 +16478,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F2E782491F", .name = "donnees.ville.montreal.qc.ca - Géobase double",
     .name_ja = "donnees.ville.montreal.qc.ca - Géobase double",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16497,7 +16497,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6CFEFE7235", .name = "donnees.ville.montreal.qc.ca - Géobase double",
     .name_ja = "donnees.ville.montreal.qc.ca - Géobase double",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16536,7 +16536,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_68BC625A0D", .name = "donnees.ville.montreal.qc.ca - Pôles de géobase (points)",
     .name_ja = "donnees.ville.montreal.qc.ca - Pôles de géobase (points)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16555,7 +16555,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CD19338CC9", .name = "donnees.ville.montreal.qc.ca - Pôles de géobase (liste)",
     .name_ja = "donnees.ville.montreal.qc.ca - Pôles de géobase (liste)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16574,7 +16574,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BFDB0B7D2F", .name = "donnees.ville.montreal.qc.ca - Géobase",
     .name_ja = "donnees.ville.montreal.qc.ca - Géobase",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16713,7 +16713,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6D03CAEF9A", .name = "donnees.ville.montreal.qc.ca - Casernes des pompiers",
     .name_ja = "donnees.ville.montreal.qc.ca - Casernes des pompiers",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_safety", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17530,7 +17530,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_16AD0E946C", .name = "datosabiertos.navarra.es - Sistema Automático de Información "
       "Hidrológica (SAIH)",
     .name_ja = "datosabiertos.navarra.es - Sistema Automático de Información Hidrológica (SAIH)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17551,7 +17551,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4F514FCD82", .name = "datosabiertos.navarra.es - Información sobre el estado de las "
       "carreteras de Navarra",
     .name_ja = "datosabiertos.navarra.es - Información sobre el estado de las carreteras de Navarra",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17571,7 +17571,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_18D2D624C1", .name = "datosabiertos.navarra.es - Datos estación Altsasu",
     .name_ja = "datosabiertos.navarra.es - Datos estación Altsasu",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17590,7 +17590,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8812BCB054", .name = "datosabiertos.navarra.es - Datos estación Funes",
     .name_ja = "datosabiertos.navarra.es - Datos estación Funes",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17609,7 +17609,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9DC0A686CD", .name = "datosabiertos.navarra.es - Datos estación Pamplona - Iturrama",
     .name_ja = "datosabiertos.navarra.es - Datos estación Pamplona - Iturrama",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17629,7 +17629,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8D0878ED1A", .name = "datosabiertos.navarra.es - Datos estación Leitza",
     .name_ja = "datosabiertos.navarra.es - Datos estación Leitza",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17648,7 +17648,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_07901C4C53", .name = "datosabiertos.navarra.es - Datos estación Olite",
     .name_ja = "datosabiertos.navarra.es - Datos estación Olite",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17667,7 +17667,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B2AF700EC2", .name = "datosabiertos.navarra.es - Datos estación Pamplona - Rotxapea",
     .name_ja = "datosabiertos.navarra.es - Datos estación Pamplona - Rotxapea",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17687,7 +17687,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BB2F5376F5", .name = "datosabiertos.navarra.es - Datos estación Sangüesa",
     .name_ja = "datosabiertos.navarra.es - Datos estación Sangüesa",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17706,7 +17706,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FE1892F83C", .name = "datosabiertos.navarra.es - Datos estación Tudela – Centro",
     .name_ja = "datosabiertos.navarra.es - Datos estación Tudela – Centro",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17725,7 +17725,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6FF8D52DA1", .name = "datosabiertos.navarra.es - Datos estación Tudela – Canraso",
     .name_ja = "datosabiertos.navarra.es - Datos estación Tudela – Canraso",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17744,7 +17744,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C2D32AB8F8", .name = "datosabiertos.navarra.es - Datos estación UPNA",
     .name_ja = "datosabiertos.navarra.es - Datos estación UPNA",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17991,7 +17991,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3FEFD43C28", .name = "datosabiertos.navarra.es - Estación Ujue",
     .name_ja = "datosabiertos.navarra.es - Estación Ujue",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18010,7 +18010,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_03A9C59020", .name = "datosabiertos.navarra.es - Estación Trinidad de Iturgoien",
     .name_ja = "datosabiertos.navarra.es - Estación Trinidad de Iturgoien",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18030,7 +18030,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_830ADBD0C3", .name = "datosabiertos.navarra.es - Estación Villanueva de Yerri",
     .name_ja = "datosabiertos.navarra.es - Estación Villanueva de Yerri",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18050,7 +18050,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_694EF1D42D", .name = "datosabiertos.navarra.es - Estación Urzainqui",
     .name_ja = "datosabiertos.navarra.es - Estación Urzainqui",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18069,7 +18069,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8C693950F1", .name = "datosabiertos.navarra.es - Estación Yesa MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Yesa MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18088,7 +18088,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1E0596DED8", .name = "datosabiertos.navarra.es - Estación Zubiri",
     .name_ja = "datosabiertos.navarra.es - Estación Zubiri",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18107,7 +18107,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7F98FB1437", .name = "datosabiertos.navarra.es - Estación Urbasa",
     .name_ja = "datosabiertos.navarra.es - Estación Urbasa",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18126,7 +18126,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_27FBAD732F", .name = "datosabiertos.navarra.es - Estación Zalba",
     .name_ja = "datosabiertos.navarra.es - Estación Zalba",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18145,7 +18145,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9CE634EC6F", .name = "datosabiertos.navarra.es - Estación Tudela MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Tudela MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18165,7 +18165,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B6F944DCC3", .name = "datosabiertos.navarra.es - Estación Sunbilla",
     .name_ja = "datosabiertos.navarra.es - Estación Sunbilla",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18184,7 +18184,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2DD7E34450", .name = "datosabiertos.navarra.es - Estación Tudela (Montes de Cierzo)",
     .name_ja = "datosabiertos.navarra.es - Estación Tudela (Montes de Cierzo)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18204,7 +18204,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_00441BFEB7", .name = "datosabiertos.navarra.es - Estación Yesa",
     .name_ja = "datosabiertos.navarra.es - Estación Yesa",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18223,7 +18223,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_29352E9B6A", .name = "datosabiertos.navarra.es - Estación Viana",
     .name_ja = "datosabiertos.navarra.es - Estación Viana",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18242,7 +18242,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C5CF9765C7", .name = "datosabiertos.navarra.es - Estación Tafalla",
     .name_ja = "datosabiertos.navarra.es - Estación Tafalla",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18261,7 +18261,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_32B9320A57", .name = "datosabiertos.navarra.es - Estación Olite MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Olite MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18280,7 +18280,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_EED3542B30", .name = "datosabiertos.navarra.es - Estación Oroz-Betelu",
     .name_ja = "datosabiertos.navarra.es - Estación Oroz-Betelu",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18300,7 +18300,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FA610BA8EF", .name = "datosabiertos.navarra.es - Estación Oloriz",
     .name_ja = "datosabiertos.navarra.es - Estación Oloriz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18319,7 +18319,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DEAFC75C48", .name = "datosabiertos.navarra.es - Estación Oskotz",
     .name_ja = "datosabiertos.navarra.es - Estación Oskotz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18338,7 +18338,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_77694EB3B6", .name = "datosabiertos.navarra.es - Estación Lesaka-San Anton",
     .name_ja = "datosabiertos.navarra.es - Estación Lesaka-San Anton",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18358,7 +18358,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C95AB71E07", .name = "datosabiertos.navarra.es - Estación Los Arcos",
     .name_ja = "datosabiertos.navarra.es - Estación Los Arcos",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18377,7 +18377,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D82EB12E83", .name = "datosabiertos.navarra.es - Estación Sartaguda MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Sartaguda MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18397,7 +18397,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5C0E685405", .name = "datosabiertos.navarra.es - Estación Sartaguda",
     .name_ja = "datosabiertos.navarra.es - Estación Sartaguda",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18416,7 +18416,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9CC72ECDA4", .name = "datosabiertos.navarra.es - Estación Monreal",
     .name_ja = "datosabiertos.navarra.es - Estación Monreal",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18435,7 +18435,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9A58E4672E", .name = "datosabiertos.navarra.es - Estación Miranda",
     .name_ja = "datosabiertos.navarra.es - Estación Miranda",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18454,7 +18454,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_675ED6E6D2", .name = "datosabiertos.navarra.es - Estación Pamplona",
     .name_ja = "datosabiertos.navarra.es - Estación Pamplona",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18473,7 +18473,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4D041C4C37", .name = "datosabiertos.navarra.es - Estación Lezaun",
     .name_ja = "datosabiertos.navarra.es - Estación Lezaun",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18492,7 +18492,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_AD8251B2D5", .name = "datosabiertos.navarra.es - Estación Olague",
     .name_ja = "datosabiertos.navarra.es - Estación Olague",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18511,7 +18511,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_35864A7BC4", .name = "datosabiertos.navarra.es - Estación Puente la Reina",
     .name_ja = "datosabiertos.navarra.es - Estación Puente la Reina",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18531,7 +18531,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_696050B96F", .name = "datosabiertos.navarra.es - Estación Navascues",
     .name_ja = "datosabiertos.navarra.es - Estación Navascues",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18550,7 +18550,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E57512CBE5", .name = "datosabiertos.navarra.es - Estación Sanguesa-Zangoza",
     .name_ja = "datosabiertos.navarra.es - Estación Sanguesa-Zangoza",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18570,7 +18570,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C4540ABABA", .name = "datosabiertos.navarra.es - Estación Pamplona MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Pamplona MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18590,7 +18590,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C551D791C7", .name = "datosabiertos.navarra.es - Estación Monteagudo",
     .name_ja = "datosabiertos.navarra.es - Estación Monteagudo",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18610,7 +18610,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8AEDFC490A", .name = "datosabiertos.navarra.es - Estación Zugarramurdi",
     .name_ja = "datosabiertos.navarra.es - Estación Zugarramurdi",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18630,7 +18630,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_33DA3465BB", .name = "datosabiertos.navarra.es - Estación Sesma MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Sesma MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18649,7 +18649,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3E4F31C741", .name = "datosabiertos.navarra.es - Estación Inarbegi",
     .name_ja = "datosabiertos.navarra.es - Estación Inarbegi",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18687,7 +18687,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2E4C30132D", .name = "opendata.transport.nsw.gov.au - Speed Zones - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Speed Zones - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18728,7 +18728,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2781FB20EF", .name = "opendata.transport.nsw.gov.au - Maritime NSW Aid to Navigation - "
       "CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Aid to Navigation - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18749,7 +18749,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E127B141FD", .name = "opendata.transport.nsw.gov.au - Maritime NSW Public Moorings - "
       "CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Public Moorings - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18769,7 +18769,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_78BB1E2E2F", .name = "opendata.transport.nsw.gov.au - Maritime NSW Coastal Bar - CSV "
       "Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Coastal Bar - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18789,7 +18789,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FAC8A720D3", .name = "opendata.transport.nsw.gov.au - Maritime NSW Public Wharf - CSV "
       "Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Public Wharf - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18809,7 +18809,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_057007F952", .name = "opendata.transport.nsw.gov.au - Maritime NSW Shallow Water - CSV "
       "Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Shallow Water - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18829,7 +18829,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3B9A3549CD", .name = "opendata.transport.nsw.gov.au - Maritime NSW Port Security Zone "
       "- CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Port Security Zone - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18850,7 +18850,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A0320BBD4E", .name = "opendata.transport.nsw.gov.au - Maritime NSW Boat Ramps - CSV "
       "format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Boat Ramps - CSV format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18870,7 +18870,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4EA31CBDBF", .name = "opendata.transport.nsw.gov.au - Maritime NSW Towing Restriction "
       "Area - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Towing Restriction Area - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18891,7 +18891,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_249301AE7E", .name = "opendata.transport.nsw.gov.au - Maritime NSW Web Camera - CSV "
       "Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Web Camera - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18911,7 +18911,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_3925138B9F", .name = "opendata.transport.nsw.gov.au - Maritime NSW Wash Restriction "
       "Area - CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Wash Restriction Area - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18950,7 +18950,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5966EC956E", .name = "opendata.transport.nsw.gov.au - Location facilities",
     .name_ja = "opendata.transport.nsw.gov.au - Location facilities",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18970,7 +18970,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5512479FFB", .name = "opendata.transport.nsw.gov.au - Operator Data",
     .name_ja = "opendata.transport.nsw.gov.au - Operator Data",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19053,7 +19053,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F2A1D93EB9", .name = "opendata.transport.nsw.gov.au - On-Demand Patronage statistics",
     .name_ja = "opendata.transport.nsw.gov.au - On-Demand Patronage statistics",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19073,7 +19073,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_21EDFC9131", .name = "opendata.transport.nsw.gov.au - On-Demand Patronage - NO LONGER "
       "UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - On-Demand Patronage - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19282,7 +19282,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2869E01AD2", .name = "opendata.transport.nsw.gov.au - Opal Ferry Monthly Trips - NO "
       "LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Ferry Monthly Trips - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19492,7 +19492,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BA141A644F", .name = "opendata.transport.nsw.gov.au - Opal Monthly Trips - NO LONGER "
       "UPDATED.",
     .name_ja = "opendata.transport.nsw.gov.au - Opal Monthly Trips - NO LONGER UPDATED.",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19512,7 +19512,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A7C461082F", .name = "opendata.transport.nsw.gov.au - NSW TrainLink sales agent "
       "details",
     .name_ja = "opendata.transport.nsw.gov.au - NSW TrainLink sales agent details",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19631,7 +19631,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8E28FCEB7C", .name = "opendata.transport.nsw.gov.au - NSW Rest Areas (API Generated "
       "CSV) - NO LONGER UPDATED",
     .name_ja = "opendata.transport.nsw.gov.au - NSW Rest Areas (API Generated CSV) - NO LONGER UPDATED",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19943,7 +19943,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_1A59A5B40D", .name = "opendata.transport.nsw.gov.au - Maritime NSW Speed Zone - CSV "
       "Format",
     .name_ja = "opendata.transport.nsw.gov.au - Maritime NSW Speed Zone - CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20723,7 +20723,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_BD9FA29807", .name = "donnees.ville.montreal.qc.ca - Feux sonores pour les personnes "
       "malvoyantes",
     .name_ja = "donnees.ville.montreal.qc.ca - Feux sonores pour les personnes malvoyantes",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20743,7 +20743,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C73CE61147", .name = "donnees.ville.montreal.qc.ca - Feux de circulation",
     .name_ja = "donnees.ville.montreal.qc.ca - Feux de circulation",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20804,7 +20804,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CE1C49987E", .name = "donnees.ville.montreal.qc.ca - Bilan inspection des aliments",
     .name_ja = "donnees.ville.montreal.qc.ca - Bilan inspection des aliments",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20824,7 +20824,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_987AB91FC9", .name = "donnees.ville.montreal.qc.ca - Contrevenants",
     .name_ja = "donnees.ville.montreal.qc.ca - Contrevenants",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20844,7 +20844,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_29B0794485", .name = "donnees.ville.montreal.qc.ca - Spécifications - Format LIVES "
       "(Yelp)",
     .name_ja = "donnees.ville.montreal.qc.ca - Spécifications - Format LIVES (Yelp)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21116,7 +21116,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CCBA3F7EFC", .name = "datosabiertos.navarra.es - Estación Leitza",
     .name_ja = "datosabiertos.navarra.es - Estación Leitza",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21135,7 +21135,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E55B4B9C9E", .name = "datosabiertos.navarra.es - Estación Lerin MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Lerin MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21154,7 +21154,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D44E37FBF2", .name = "datosabiertos.navarra.es - Estación Iraizotz",
     .name_ja = "datosabiertos.navarra.es - Estación Iraizotz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21173,7 +21173,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8CC0CF1FF2", .name = "datosabiertos.navarra.es - Estación Ilundain MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Ilundain MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21193,7 +21193,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_10BF0C9067", .name = "datosabiertos.navarra.es - Estación Goni",
     .name_ja = "datosabiertos.navarra.es - Estación Goni",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21212,7 +21212,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9C2AF3305D", .name = "datosabiertos.navarra.es - Estación Lerga",
     .name_ja = "datosabiertos.navarra.es - Estación Lerga",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21231,7 +21231,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1766DED66F", .name = "datosabiertos.navarra.es - Estación Larraona",
     .name_ja = "datosabiertos.navarra.es - Estación Larraona",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21250,7 +21250,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_01894EF7E8", .name = "datosabiertos.navarra.es - Estación Leire",
     .name_ja = "datosabiertos.navarra.es - Estación Leire",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21269,7 +21269,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DD238BED9D", .name = "datosabiertos.navarra.es - Estación Irurtzun",
     .name_ja = "datosabiertos.navarra.es - Estación Irurtzun",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21288,7 +21288,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5EF0C8788D", .name = "datosabiertos.navarra.es - Estación Lesaka",
     .name_ja = "datosabiertos.navarra.es - Estación Lesaka",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21307,7 +21307,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_ADBB9A68AA", .name = "datosabiertos.navarra.es - Estación Lesaka (Astazelaieta)",
     .name_ja = "datosabiertos.navarra.es - Estación Lesaka (Astazelaieta)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21327,7 +21327,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A24F465272", .name = "datosabiertos.navarra.es - Estación Gorramendi GN",
     .name_ja = "datosabiertos.navarra.es - Estación Gorramendi GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21347,7 +21347,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A2006B7DE2", .name = "datosabiertos.navarra.es - Estación Isaba-Refugio Belagua MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Isaba-Refugio Belagua MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21367,7 +21367,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A17D8CA9B7", .name = "datosabiertos.navarra.es - Estación Isaba-Refugio Belagua",
     .name_ja = "datosabiertos.navarra.es - Estación Isaba-Refugio Belagua",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21387,7 +21387,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_93766D828D", .name = "datosabiertos.navarra.es - Estación Irotz",
     .name_ja = "datosabiertos.navarra.es - Estación Irotz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21406,7 +21406,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0FC6E5942E", .name = "datosabiertos.navarra.es - Estación Iguzquiza",
     .name_ja = "datosabiertos.navarra.es - Estación Iguzquiza",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21425,7 +21425,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2FC52C2D4D", .name = "datosabiertos.navarra.es - Estación Irabia",
     .name_ja = "datosabiertos.navarra.es - Estación Irabia",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21444,7 +21444,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B86DF3B651", .name = "datosabiertos.navarra.es - Estación Javier",
     .name_ja = "datosabiertos.navarra.es - Estación Javier",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21463,7 +21463,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_80C7C3828A", .name = "datosabiertos.navarra.es - Estación Irurita (Baztan) MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Irurita (Baztan) MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21483,7 +21483,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D0C07BEBBE", .name = "datosabiertos.navarra.es - Estación Erremendia (Salazar)",
     .name_ja = "datosabiertos.navarra.es - Estación Erremendia (Salazar)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21503,7 +21503,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C66877C770", .name = "datosabiertos.navarra.es - Estación Etxalar (Orizkiko Lepoa)",
     .name_ja = "datosabiertos.navarra.es - Estación Etxalar (Orizkiko Lepoa)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21523,7 +21523,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E1C719E9B6", .name = "datosabiertos.navarra.es - Estación Etxalar",
     .name_ja = "datosabiertos.navarra.es - Estación Etxalar",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21542,7 +21542,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_159E61AEBD", .name = "datosabiertos.navarra.es - Estación Goizueta GN",
     .name_ja = "datosabiertos.navarra.es - Estación Goizueta GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21562,7 +21562,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1DE0D9B33A", .name = "datosabiertos.navarra.es - Estación Estella MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Estella MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21582,7 +21582,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4537A16268", .name = "datosabiertos.navarra.es - Estación Etxarri-Aranatz GN",
     .name_ja = "datosabiertos.navarra.es - Estación Etxarri-Aranatz GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21602,7 +21602,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D4BAECF718", .name = "datosabiertos.navarra.es - Estación Falces MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Falces MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21622,7 +21622,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A6805028BA", .name = "datosabiertos.navarra.es - Estación Fitero MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Fitero MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21642,7 +21642,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_ECD86CB88D", .name = "datosabiertos.navarra.es - Estación Esparza de Salazar",
     .name_ja = "datosabiertos.navarra.es - Estación Esparza de Salazar",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21662,7 +21662,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_64207636C8", .name = "datosabiertos.navarra.es - Estación Eltzaburu GN",
     .name_ja = "datosabiertos.navarra.es - Estación Eltzaburu GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21682,7 +21682,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_83BCEE52E9", .name = "datosabiertos.navarra.es - Estación El Perdon GN",
     .name_ja = "datosabiertos.navarra.es - Estación El Perdon GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21702,7 +21702,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2849775C72", .name = "datosabiertos.navarra.es - Estación Eugi",
     .name_ja = "datosabiertos.navarra.es - Estación Eugi",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21721,7 +21721,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2B36EAFE09", .name = "datosabiertos.navarra.es - Estación Galbarra",
     .name_ja = "datosabiertos.navarra.es - Estación Galbarra",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21740,7 +21740,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F7B7E68CF2", .name = "datosabiertos.navarra.es - Estación Goizueta",
     .name_ja = "datosabiertos.navarra.es - Estación Goizueta",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21759,7 +21759,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CC1D4860A3", .name = "datosabiertos.navarra.es - Estación Erro",
     .name_ja = "datosabiertos.navarra.es - Estación Erro",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21778,7 +21778,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_96280EEE0F", .name = "datosabiertos.navarra.es - Estación Doneztebe-Santesteban MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Doneztebe-Santesteban MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21798,7 +21798,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5C3EAD4DC6", .name = "datosabiertos.navarra.es - Estación Genevilla",
     .name_ja = "datosabiertos.navarra.es - Estación Genevilla",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21817,7 +21817,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_22F70E7901", .name = "datosabiertos.navarra.es - Estación Estella GN",
     .name_ja = "datosabiertos.navarra.es - Estación Estella GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21837,7 +21837,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1F052F0BC3", .name = "datosabiertos.navarra.es - Estación Eparoz",
     .name_ja = "datosabiertos.navarra.es - Estación Eparoz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21856,7 +21856,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C3BE0BC276", .name = "datosabiertos.navarra.es - Estación Getadar GN",
     .name_ja = "datosabiertos.navarra.es - Estación Getadar GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21876,7 +21876,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BD373AC631", .name = "datosabiertos.navarra.es - Estación Betelu",
     .name_ja = "datosabiertos.navarra.es - Estación Betelu",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21895,7 +21895,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E34EDB8B34", .name = "datosabiertos.navarra.es - Estación Corella MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Corella MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21915,7 +21915,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1FC39DCF57", .name = "datosabiertos.navarra.es - Estación Bardenas (El Yugo)",
     .name_ja = "datosabiertos.navarra.es - Estación Bardenas (El Yugo)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21935,7 +21935,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2BBF49BEF6", .name = "datosabiertos.navarra.es - Estación Carrascal GN",
     .name_ja = "datosabiertos.navarra.es - Estación Carrascal GN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21955,7 +21955,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F9F64E4850", .name = "datosabiertos.navarra.es - Estación Bunuel",
     .name_ja = "datosabiertos.navarra.es - Estación Bunuel",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21974,7 +21974,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_41A6017D59", .name = "datosabiertos.navarra.es - Estación Cabrega",
     .name_ja = "datosabiertos.navarra.es - Estación Cabrega",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21993,7 +21993,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7C2B5E9295", .name = "datosabiertos.navarra.es - Estación Belzunce",
     .name_ja = "datosabiertos.navarra.es - Estación Belzunce",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22012,7 +22012,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A03D9CAA3E", .name = "datosabiertos.navarra.es - Estación Carcastillo (La Oliva) MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Carcastillo (La Oliva) MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22032,7 +22032,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BBFA7FD8D9", .name = "datosabiertos.navarra.es - Estación Beortegi",
     .name_ja = "datosabiertos.navarra.es - Estación Beortegi",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22051,7 +22051,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CB16046026", .name = "datosabiertos.navarra.es - Estación Belate",
     .name_ja = "datosabiertos.navarra.es - Estación Belate",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22070,7 +22070,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F042D016CA", .name = "datosabiertos.navarra.es - Estación Bera",
     .name_ja = "datosabiertos.navarra.es - Estación Bera",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22168,7 +22168,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B0B19DA1FF", .name = "opendata.transport.nsw.gov.au - Ausgrid - TfNSW Street Light "
       "Locations",
     .name_ja = "opendata.transport.nsw.gov.au - Ausgrid - TfNSW Street Light Locations",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22314,7 +22314,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_434EB07D0F", .name = "opendata.transport.nsw.gov.au - Alerts 21 November 2016 to 1 "
       "January 2017",
     .name_ja = "opendata.transport.nsw.gov.au - Alerts 21 November 2016 to 1 January 2017",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22460,7 +22460,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C74B461243", .name = "opendata.transport.nsw.gov.au - Alerts 25th to 31st July 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Alerts 25th to 31st July 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22479,7 +22479,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_127E962333", .name = "opendata.transport.nsw.gov.au - Alerts 8th to 14th August 2016",
     .name_ja = "opendata.transport.nsw.gov.au - Alerts 8th to 14th August 2016",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22789,7 +22789,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_36A302A36A", .name = "opendata.transport.nsw.gov.au - Origin and destination by travel "
       "zone Monday 24 February 2020 to Sunday 01 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Origin and destination by travel zone Monday 24 February 2020 to Sunday 01 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22810,7 +22810,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A4D14EA531", .name = "opendata.transport.nsw.gov.au - Origin and destination by travel "
       "zone Monday 23 March 2020 to Sunday 29 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Origin and destination by travel zone Monday 23 March 2020 to Sunday 29 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22831,7 +22831,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_81D735E939", .name = "opendata.transport.nsw.gov.au - Origin and destination by travel "
       "zone Monday 24 August 2020 to Sunday 30 August 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Origin and destination by travel zone Monday 24 August 2020 to Sunday 30 August 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22852,7 +22852,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5D56ECACC6", .name = "opendata.transport.nsw.gov.au - Origin and destination by travel "
       "zone Monday 16 November 2020 to Sunday 22 November 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Origin and destination by travel zone Monday 16 November 2020 to Sunday 22 November 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22873,7 +22873,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_66323E3778", .name = "opendata.transport.nsw.gov.au - Service Alerts Monday 24 "
       "February 2020 to Sunday 01 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Service Alerts Monday 24 February 2020 to Sunday 01 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22894,7 +22894,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_633B5B7139", .name = "opendata.transport.nsw.gov.au - Service Alerts Monday 23 March "
       "2020 to Sunday 29 March 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Service Alerts Monday 23 March 2020 to Sunday 29 March 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22915,7 +22915,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C52F8B5994", .name = "opendata.transport.nsw.gov.au - Service Alerts Monday 24 August "
       "2020 to Sunday 30 August 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Service Alerts Monday 24 August 2020 to Sunday 30 August 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22936,7 +22936,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C2B30CBA8D", .name = "opendata.transport.nsw.gov.au - Service Alerts Monday 16 "
       "November 2020 to Sunday 22 November 2020",
     .name_ja = "opendata.transport.nsw.gov.au - Service Alerts Monday 16 November 2020 to Sunday 22 November 2020",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22956,7 +22956,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A275A1F034", .name = "opendata.transport.nsw.gov.au - Station Entrances 2017",
     .name_ja = "opendata.transport.nsw.gov.au - Station Entrances 2017",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22975,7 +22975,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C0DD31A34C", .name = "opendata.transport.nsw.gov.au - Station Entrances 2018",
     .name_ja = "opendata.transport.nsw.gov.au - Station Entrances 2018",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23013,7 +23013,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CD3B9EE007", .name = "opendata.transport.nsw.gov.au - Fixed Speed Cameras",
     .name_ja = "opendata.transport.nsw.gov.au - Fixed Speed Cameras",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23032,7 +23032,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FDADE02991", .name = "opendata.transport.nsw.gov.au - Red Light Speed Cameras",
     .name_ja = "opendata.transport.nsw.gov.au - Red Light Speed Cameras",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23051,7 +23051,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C4719C9C65", .name = "opendata.transport.nsw.gov.au - Mobile Speed Cameras",
     .name_ja = "opendata.transport.nsw.gov.au - Mobile Speed Cameras",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23090,7 +23090,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2C50A59507", .name = "opendata.transport.nsw.gov.au - On Demand Pilots - Patronage - "
       "NO LONGER UPDATED.",
     .name_ja = "opendata.transport.nsw.gov.au - On Demand Pilots - Patronage - NO LONGER UPDATED.",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23129,7 +23129,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C6B26E5E17", .name = "datosabiertos.navarra.es - Estación Barasoain",
     .name_ja = "datosabiertos.navarra.es - Estación Barasoain",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23148,7 +23148,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0D9B8494DA", .name = "datosabiertos.navarra.es - Estación Doneztebe-Santesteban",
     .name_ja = "datosabiertos.navarra.es - Estación Doneztebe-Santesteban",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23168,7 +23168,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5572A7A91D", .name = "datosabiertos.navarra.es - Estación Cadreita MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Cadreita MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23188,7 +23188,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6139515065", .name = "datosabiertos.navarra.es - Estación Bardenas (Loma Negra)",
     .name_ja = "datosabiertos.navarra.es - Estación Bardenas (Loma Negra)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23208,7 +23208,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E39914AB08", .name = "datosabiertos.navarra.es - Estación Bertiz",
     .name_ja = "datosabiertos.navarra.es - Estación Bertiz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23227,7 +23227,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_81EE603165", .name = "datosabiertos.navarra.es - Estación Cabanillas",
     .name_ja = "datosabiertos.navarra.es - Estación Cabanillas",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23247,7 +23247,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D27160C1A0", .name = "datosabiertos.navarra.es - Estación Carcastillo (La Oliva)",
     .name_ja = "datosabiertos.navarra.es - Estación Carcastillo (La Oliva)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23267,7 +23267,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_538B6BEE19", .name = "datosabiertos.navarra.es - Estación Bera (Larrategana)",
     .name_ja = "datosabiertos.navarra.es - Estación Bera (Larrategana)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23287,7 +23287,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_ADDF3B65A9", .name = "datosabiertos.navarra.es - Estación Caparroso",
     .name_ja = "datosabiertos.navarra.es - Estación Caparroso",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23306,7 +23306,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_48E11D02D7", .name = "datosabiertos.navarra.es - Estación Alloz",
     .name_ja = "datosabiertos.navarra.es - Estación Alloz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23325,7 +23325,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_825B85AA28", .name = "datosabiertos.navarra.es - Estación Arangoiti",
     .name_ja = "datosabiertos.navarra.es - Estación Arangoiti",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23344,7 +23344,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E7FD696EAC", .name = "datosabiertos.navarra.es - Estación Abaurregaina-Abaurrea Alta",
     .name_ja = "datosabiertos.navarra.es - Estación Abaurregaina-Abaurrea Alta",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23364,7 +23364,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5911A97106", .name = "datosabiertos.navarra.es - Estación Aguilar de Codes",
     .name_ja = "datosabiertos.navarra.es - Estación Aguilar de Codes",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23384,7 +23384,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_02247D1848", .name = "datosabiertos.navarra.es - Estación Aoiz MAN",
     .name_ja = "datosabiertos.navarra.es - Estación Aoiz MAN",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23403,7 +23403,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F4EBF8B4F9", .name = "datosabiertos.navarra.es - Estación Abodi (Pikatua)",
     .name_ja = "datosabiertos.navarra.es - Estación Abodi (Pikatua)",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23423,7 +23423,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3B93781178", .name = "datosabiertos.navarra.es - Estación Aoiz",
     .name_ja = "datosabiertos.navarra.es - Estación Aoiz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23442,7 +23442,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C9FB8547CE", .name = "datosabiertos.navarra.es - Estación Arroniz",
     .name_ja = "datosabiertos.navarra.es - Estación Arroniz",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23461,7 +23461,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7AE43D0668", .name = "datosabiertos.navarra.es - Estación Arano",
     .name_ja = "datosabiertos.navarra.es - Estación Arano",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23480,7 +23480,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_95F11ABB4C", .name = "datosabiertos.navarra.es - Estación Artieda",
     .name_ja = "datosabiertos.navarra.es - Estación Artieda",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23499,7 +23499,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_44F43D0DA7", .name = "datosabiertos.navarra.es - Estación Areso",
     .name_ja = "datosabiertos.navarra.es - Estación Areso",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23518,7 +23518,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F292EC0377", .name = "datosabiertos.navarra.es - Estación Artikutza",
     .name_ja = "datosabiertos.navarra.es - Estación Artikutza",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23537,7 +23537,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B3E79DA4B9", .name = "datosabiertos.navarra.es - Estación Aurizberri-Espinal",
     .name_ja = "datosabiertos.navarra.es - Estación Aurizberri-Espinal",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23557,7 +23557,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CE80656AE8", .name = "datosabiertos.navarra.es - Estación Amillano",
     .name_ja = "datosabiertos.navarra.es - Estación Amillano",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23576,7 +23576,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_144594B2B1", .name = "datosabiertos.navarra.es - Estación Aralar",
     .name_ja = "datosabiertos.navarra.es - Estación Aralar",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23595,7 +23595,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_155B43FE42", .name = "datosabiertos.navarra.es - Estación Azanza",
     .name_ja = "datosabiertos.navarra.es - Estación Azanza",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23614,7 +23614,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0F8E513CE7", .name = "datosabiertos.navarra.es - Estación Arizkun",
     .name_ja = "datosabiertos.navarra.es - Estación Arizkun",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23633,7 +23633,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_EE57C4FD75", .name = "datosabiertos.navarra.es - Estación Aribe",
     .name_ja = "datosabiertos.navarra.es - Estación Aribe",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23652,7 +23652,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4DD0037851", .name = "datosabiertos.navarra.es - Estación Andosilla",
     .name_ja = "datosabiertos.navarra.es - Estación Andosilla",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23672,7 +23672,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_61B0B0A9E0", .name = "datosabiertos.navarra.es - Reciclajes - Compostaje comunitario - "
       "Poda",
     .name_ja = "datosabiertos.navarra.es - Reciclajes - Compostaje comunitario - Poda",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23692,7 +23692,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_636827964C", .name = "datosabiertos.navarra.es - Reciclajes - Aceite de cocina usado",
     .name_ja = "datosabiertos.navarra.es - Reciclajes - Aceite de cocina usado",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23711,7 +23711,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_889BB98435", .name = "datosabiertos.navarra.es - Reciclajes Global",
     .name_ja = "datosabiertos.navarra.es - Reciclajes Global",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23751,7 +23751,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_390FA5FF09", .name = "datosabiertos.navarra.es - Reciclajes - Pilas y Acumuladores",
     .name_ja = "datosabiertos.navarra.es - Reciclajes - Pilas y Acumuladores",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23770,7 +23770,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6F3DE91E75", .name = "datosabiertos.navarra.es - Reciclajes - Ropa y calzado",
     .name_ja = "datosabiertos.navarra.es - Reciclajes - Ropa y calzado",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23790,7 +23790,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_47291BF250", .name = "datosabiertos.navarra.es - Reciclajes - Puntos limpios fijos y "
       "móviles",
     .name_ja = "datosabiertos.navarra.es - Reciclajes - Puntos limpios fijos y móviles",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23831,7 +23831,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_99B2C13736", .name = "datosabiertos.navarra.es - Agroturismos en activo del Registro "
       "de Turismo de Navarra",
     .name_ja = "datosabiertos.navarra.es - Agroturismos en activo del Registro de Turismo de Navarra",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23852,7 +23852,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_2C0E28A2E5", .name = "datosabiertos.navarra.es - Agencias de viajes en activo del "
       "Registro de Turismo de Navarra",
     .name_ja = "datosabiertos.navarra.es - Agencias de viajes en activo del Registro de Turismo de Navarra",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23873,7 +23873,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_E86DE2B325", .name = "datosabiertos.navarra.es - Apartamentos turísticos en activo del "
       "Registro de Turismo de Navarra",
     .name_ja = "datosabiertos.navarra.es - Apartamentos turísticos en activo del Registro de Turismo de Navarra",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_culture", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24353,7 +24353,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_116B3947A3", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2025",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2025",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24374,7 +24374,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5CEB06267A", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2024",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2024",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24395,7 +24395,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_14E9175CBF", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2023",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2023",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24416,7 +24416,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_C8578BFF17", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2022",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2022",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24437,7 +24437,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_87EA15E1D9", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2021",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2021",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24458,7 +24458,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_FBAD036CC3", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2020",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2020",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24479,7 +24479,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_96A536B4D4", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2019",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2019",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24500,7 +24500,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_96F83F34DB", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2018",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2018",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24521,7 +24521,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_8BC243C01A", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2017",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2017",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24542,7 +24542,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CD8F38CE08", .name = "dados.portoalegre.rs.gov.br - Solicitação de consultas "
       "especializadas 2026",
     .name_ja = "dados.portoalegre.rs.gov.br - Solicitação de consultas especializadas 2026",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
