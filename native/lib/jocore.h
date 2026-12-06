@@ -30,6 +30,7 @@
 
 #include <ctype.h>
 #include <math.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -228,6 +229,33 @@ static inline void jo_utf8_trunc(char *s, size_t max_bytes) {
   if (strlen(s) <= max_bytes) return;
   while (max_bytes > 0 && ((unsigned char)s[max_bytes] & 0xC0) == 0x80) max_bytes--;
   s[max_bytes] = 0;
+}
+
+/* snprintf() into a fixed buffer, cut at a UTF-8 boundary. A plain snprintf
+ * cuts at the byte, so a long bio or post text left the last character
+ * half-written: BLUESKY_ACTOR_SEARCH stored a summary Python's sqlite3
+ * cannot decode (pivot sweep 2026-12-04, finding E). Formats into a scratch
+ * buffer large enough for the whole result, then jo_utf8_trunc()s it to fit.
+ * Returns the length written. */
+static inline size_t jo_snprintf_utf8(char *dst, size_t cap, const char *fmt, ...)
+    __attribute__((format(printf, 3, 4)));
+static inline size_t jo_snprintf_utf8(char *dst, size_t cap, const char *fmt, ...) {
+  if (!dst || !cap) return 0;
+  va_list ap;
+  va_start(ap, fmt);
+  int need = vsnprintf(NULL, 0, fmt, ap);
+  va_end(ap);
+  if (need < 0) { dst[0] = 0; return 0; }
+  char *tmp = (char *)malloc((size_t)need + 1);
+  if (!tmp) { dst[0] = 0; return 0; }
+  va_start(ap, fmt);
+  vsnprintf(tmp, (size_t)need + 1, fmt, ap);
+  va_end(ap);
+  jo_utf8_trunc(tmp, cap - 1);
+  size_t n = strlen(tmp);
+  memcpy(dst, tmp, n + 1);
+  free(tmp);
+  return n;
 }
 
 /* Case-insensitive (ASCII) strstr. strcasestr() itself is a GNU/BSD

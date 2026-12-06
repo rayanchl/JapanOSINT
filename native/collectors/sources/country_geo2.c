@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
+#include "core/route_types.h"
 
 
 /* first non-null nested {obj}.name among candidate keys */
@@ -26,10 +27,14 @@ static const char *nested_name(const cJSON *o, const char *const *keys) {
 }
 static int run_openplz(const source_ctx *ctx, intel_sink *sink, const char *service,
                        const char *cc, const char *raw) {
-  char code[16]; int i = 0;
-  for (const char *p = raw; *p && i < 15; p++) if (isdigit((unsigned char)*p)) code[i++] = *p;
-  code[i] = 0;
-  if (i < 4) { fprintf(stderr, "[%s] entity must be a postal code\n", service); return 0; }
+  /* EXACTLY four digits (an optional "A-"/"CH-" prefix allowed). Reading
+   * the digits of anything sent 8.8.8.8 to Swiss postcode 8888 (pivot sweep
+   * 2026-12-04, finding D); tests/unit/test_digit_pivots.c pins it. */
+  char code[16];
+  if (!route_digits_exact(raw, 4, code, sizeof code)) {
+    fprintf(stderr, "[%s] entity must be a four-digit postal code\n", service);
+    return 0;
+  }
   int n = 0;
   /* Page walk: OpenPLZ paginates, and reading page 1 only threw away
    * every locality past the 20th (docs/SOURCE_EXHAUSTIVENESS.md). Stop

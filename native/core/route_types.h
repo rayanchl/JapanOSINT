@@ -30,8 +30,10 @@
  * sources-search API and the clients read it); this is a second, finer
  * vocabulary — the analysis schema's own type names — beside it.
  *
- * WHAT IS NOT CLAIMED. 1,934 of 2,231 pivots stay UNLABELLED here (a
- * `?q={q}` row, a hand-written collector not in the table). They are never
+ * WHAT IS NOT CLAIMED. 1,934 of 2,231 pivots stayed UNLABELLED here when
+ * this was written; core/route_labels.def (2026-12-06) labelled 587 more of
+ * them from their rows, so 1,347 remain (a `?q={q}` row nobody read, a
+ * hand-written collector not in the table). They are never
  * guessed at: an unlabelled pivot is not offered by type and is never refused
  * by type. And a name has no shape: a short run of plain words is GUESSED to
  * be a person/company/username, flagged as a guess, and given less of the
@@ -62,7 +64,32 @@ enum {
   RT_ADDRESS = 1u << 15,
   RT_VESSEL = 1u << 16,
   RT_FLIGHT = 1u << 17,
-  RT_COUNT = 18
+  /* Added 2026-12-06 (docs/pivot-repair-2026-12-06.md) for what the hpengine
+   * rows take and the nine above cannot say. None has a shape, so a query is
+   * never typed as one of them and the menu is unchanged; what they buy is a
+   * pivot that is NOT refusable-by-default any more — a row labelled only
+   * `tax_id` is refused for an IP address — and a right sample for the sweep.
+   *   tax_id      an organisation's registration, tax or VAT number (CNPJ,
+   *               KRS, IČO, org.nr, 法人番号, CIK, LEI…) — the analysis
+   *               schema's own name for it
+   *   vehicle     a VIN, a make, a plate — the schema's name
+   *   document    a publication identifier: DOI, ISBN, ISSN, arXiv, PMID
+   *   package     a software package, module, crate, image or repository
+   *   security    a traded security: ISIN, ticker, CUSIP
+   *   date        a calendar date, month or year, in the row's own format
+   *   country     a country or region code (ISO 3166, a bidding zone)
+   *   identifier  the source's OWN record id — a case, dataset, station,
+   *               decision, series or request number — meaningful to that
+   *               source only; never offered by type, refusable for a shape */
+  RT_TAX_ID = 1u << 18,
+  RT_VEHICLE = 1u << 19,
+  RT_DOCUMENT = 1u << 20,
+  RT_PACKAGE = 1u << 21,
+  RT_SECURITY = 1u << 22,
+  RT_DATE = 1u << 23,
+  RT_COUNTRY = 1u << 24,
+  RT_IDENTIFIER = 1u << 25,
+  RT_COUNT = 26
 };
 /* "ip", "domain", … for bit index i; NULL past the end. */
 const char *route_type_name(int bit);
@@ -135,5 +162,34 @@ int route_labelled_count(int *n_table, int *n_pivots);
 /* The hand table, for the test that checks every id against the registry:
  * row i's id (NULL past the end) and its type string. */
 const char *route_table_row(int i, const char **types);
+
+/* FOR COLLECTORS THAT READ THE DIGITS OF WHATEVER THEY ARE GIVEN (2026-12-06).
+ * A tax-id, postcode or CWE pivot that strips a value to its digits will
+ * answer for ANY value with digits in it: the first pivot sweep asked
+ * RO_ANAF_VAT about 8.8.8.8 and got the Romanian company with CUI 8888, and
+ * CH_POSTAL Swiss postcode 8888. Both functions are about the value alone.
+ *
+ * route_shape_foreign: the shape name when `value` has a shape that settles
+ * another type — the authoritative ones (email, ip, cve, asn, subnet, mac,
+ * coordinates) plus hash, crypto, url and domain — else NULL. NOT phone: a
+ * dashed tax number ("123-456-32-18") is phone-shaped, so phone never
+ * refuses.
+ *
+ * route_digits_exact: 1 when `value` is exactly `n` digits, allowing blanks
+ * and dashes between them and one leading alphabetic country prefix of up to
+ * three letters ("D-10115", "CH 8001", "RO18547290"); the digits go to out.
+ * Anything else — a dot, a comma, a letter after the prefix — is 0. */
+const char *route_shape_foreign(const char *value);
+int route_digits_exact(const char *value, int n, char *out, size_t cap);
+
+/* A real, public value pivot `id` takes, read off its own documentation or
+ * registry (core/route_labels.def says where each came from), or NULL when
+ * the table gives none and the type's own sample serves. For the pivot sweep
+ * (`--list-pivots` prints it); never used to answer a search. */
+const char *route_pivot_sample(const char *id);
+
+/* "ip,domain|url" — the pivot's label in the hand table's own notation
+ * (primary|accepted, `*` = free text), written into buf; "" = unlabelled. */
+const char *route_pivot_label(const char *id, char *buf, size_t cap);
 
 #endif

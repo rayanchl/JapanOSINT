@@ -675,6 +675,8 @@ LABELS_AUDIT = {
     "hp3b21_providerreg": "Health providers — CMS provider data (batch 21)",
     "hp3b21_foodhygiene": "Food hygiene — FSA FHRS ratings (batch 21)",
     "hp3b21_medreg": "Medical devices — Health Canada MDALL (batch 21)",
+    "hp3b72_nhsbsa_epd": "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)",
+    "hp3b73_cameras": "World — traffic cameras found re-measuring the camera fleet (batch 73)",
     "hp3b21_austrialaw": "Austria — RIS legislation (batch 21)",
     "hp3b21_delaw": "Germany — Rechtsinformationsportal legislation (batch 21)",
     "hp3b22_breachcat": "Data-protection decisions (GDPRhub) & breach databases (batch 22)",

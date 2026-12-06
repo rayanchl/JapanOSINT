@@ -203,6 +203,11 @@ static const hp_source HP3_NETINTEL2[] = {
     .tags = "\"web\",\"dns\",\"doh\",\"resolution\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
     .url = "https://cloudflare-dns.com/dns-query?name={qh}&type=A",
+    /* the record element is the Answer section: with no array_path the
+     * engine mined the echoed "Question" whenever the two tied (one A
+     * record), storing {"name":…,"type":1} and discarding the address
+     * (pivot sweep 2026-12-04; hptest 10c). */
+    .array_path = "Answer",
     .headers = { "Accept: application/dns-json" },
     .description = "Live DNS resolution over HTTPS with the full answer section, "
       "TTLs, the authenticated-data flag and the response status. "
@@ -216,6 +221,11 @@ static const hp_source HP3_NETINTEL2[] = {
     .tags = "\"web\",\"dns\",\"doh\",\"resolution\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
     .url = "https://dns.google/resolve?name={qh}&type=ANY",
+    /* the record element is the Answer section: with no array_path the
+     * engine mined the echoed "Question" whenever the two tied (one A
+     * record), storing {"name":…,"type":1} and discarding the address
+     * (pivot sweep 2026-12-04; hptest 10c). */
+    .array_path = "Answer",
     .description = "A second independent public resolver's view of a name, with the "
       "answer section, TTLs and DNSSEC validation status. Disagreement "
       "between two global resolvers on the same name is direct evidence "
@@ -228,6 +238,11 @@ static const hp_source HP3_NETINTEL2[] = {
     .tags = "\"web\",\"dns\",\"txt\",\"spf\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
     .url = "https://dns.google/resolve?name={qh}&type=TXT",
+    /* the record element is the Answer section: with no array_path the
+     * engine mined the echoed "Question" whenever the two tied (one A
+     * record), storing {"name":…,"type":1} and discarding the address
+     * (pivot sweep 2026-12-04; hptest 10c). */
+    .array_path = "Answer",
     .description = "TXT records for a domain, which carry SPF and DMARC policy, "
       "domain-verification tokens for every SaaS product the "
       "organisation uses, and DKIM selectors. The verification tokens "
@@ -241,6 +256,11 @@ static const hp_source HP3_NETINTEL2[] = {
     .tags = "\"web\",\"dns\",\"ns\",\"delegation\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
     .url = "https://dns.google/resolve?name={qh}&type=NS",
+    /* the record element is the Answer section: with no array_path the
+     * engine mined the echoed "Question" whenever the two tied (one A
+     * record), storing {"name":…,"type":1} and discarding the address
+     * (pivot sweep 2026-12-04; hptest 10c). */
+    .array_path = "Answer",
     .description = "The authoritative nameservers for a domain. Shared nameservers "
       "are one of the strongest pivots in infrastructure analysis, "
       "because operators reuse DNS hosting across otherwise unconnected "
@@ -253,6 +273,11 @@ static const hp_source HP3_NETINTEL2[] = {
     .tags = "\"web\",\"dns\",\"caa\",\"tls\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
     .url = "https://dns.google/resolve?name={qh}&type=CAA",
+    /* the record element is the Answer section: with no array_path the
+     * engine mined the echoed "Question" whenever the two tied (one A
+     * record), storing {"name":…,"type":1} and discarding the address
+     * (pivot sweep 2026-12-04; hptest 10c). */
+    .array_path = "Answer",
     .description = "Certification Authority Authorization records, naming which CAs "
       "a domain permits to issue for it. A CAA record is a deliberate "
       "policy statement, and a change to it around an incident is "

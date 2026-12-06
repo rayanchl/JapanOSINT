@@ -489,7 +489,7 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 34 collector(s), 4435 sources */
+/* Health, food & agriculture: 35 collector(s), 4440 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
@@ -510,6 +510,7 @@ COLLECTOR("osint_health", "OSINT pivots — health", "OSINTピボット — heal
 COLLECTOR("hp3b21_foodhygiene", "Food hygiene — FSA FHRS ratings (batch 21)", NULL, NULL, "grp_health")  /* 9 src; health 9 */
 COLLECTOR("hp3b21_medreg", "Medical devices — Health Canada MDALL (batch 21)", NULL, NULL, "grp_health")  /* 6 src; health 6 */
 COLLECTOR("eu_health", "EU — health", NULL, NULL, "grp_health")  /* 5 src; health 5 */
+COLLECTOR("hp3b72_nhsbsa_epd", "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)", NULL, NULL, "grp_health")  /* 5 src; health 5 */
 COLLECTOR("food", "Food safety", "食品安全", NULL, "grp_health")  /* 4 src;  4 */
 COLLECTOR("bf_health", "Burkina Faso — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("bj_health", "Benin — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
@@ -611,12 +612,12 @@ COLLECTOR("hp3b69_wwixpfeeds", "World — internet exchanges & network operators
 COLLECTOR("hp3b19_iana", "Internet registries — IANA and RIPE allocations (batch 19)", NULL, NULL, "grp_telecom")  /* 6 src; infrastructure 4, reference 1, telecom 1 */
 COLLECTOR("osint_telecom", "OSINT pivots — telecom", "OSINTピボット — telecom", "Hand-written entity pivots whose category is telecom (collectors/sources/, DEFR/DEF rows).", "grp_telecom")  /* 6 src; telecom 6 */
 
-/* Infrastructure, energy & utilities: 28 collector(s), 1199 sources */
+/* Infrastructure, energy & utilities: 29 collector(s), 1199 sources */
 COLLECTOR("itgov_servizi_pubblici", "Italy — public-service operators & utilities", "イタリア — 公共サービス事業者", "IPA 'gestori di pubblici servizi' and public companies: water, waste, transport, energy and port operators.", "grp_infrastructure")  /* 448 src; utility 448 */
 COLLECTOR("infrastructure", "Infrastructure", "インフラ", NULL, "grp_infrastructure")  /* 196 src; outage 56, utility 32, routing 30 */
 COLLECTOR("hp3b30_jpscada", "Japan — SCADA and infrastructure telemetry (batch 30)", "日本 SCADA・インフラ", NULL, "grp_infrastructure")  /* 93 src; transport 47, infrastructure 36, weather 6 */
 COLLECTOR("hp3b19_energyenv", "Energy & environment — TRI, grid settlement & air quality (batch 19)", NULL, NULL, "grp_infrastructure")  /* 87 src; energy 59, environment 18, space 5 */
-COLLECTOR("hp3b68_webcams", "webcams (batch 68)", NULL, NULL, "grp_infrastructure")  /* 86 src; infrastructure 81, webcam 5 */
+COLLECTOR("hp3b68_webcams", "webcams (batch 68)", NULL, NULL, "grp_infrastructure")  /* 85 src; infrastructure 80, webcam 5 */
 COLLECTOR("energy", "Energy & commodities", "エネルギー・資源", NULL, "grp_infrastructure")  /* 77 src; energy-grid 71, commodities 3, statistics 3 */
 COLLECTOR("hp3b25_jpinfra", "Japan — transit, telecom & urban-development news (batch 25)", NULL, NULL, "grp_infrastructure")  /* 63 src; infrastructure 63 */
 COLLECTOR("hp3b39_jp39", "Japan — power utilities' supply and demand actuals (batch 39)", NULL, NULL, "grp_infrastructure")  /* 28 src; infrastructure 24, finance 2, consumer-safety 1 */
@@ -634,6 +635,7 @@ COLLECTOR("pa_energy", "Panama — energy", NULL, NULL, "grp_infrastructure")  /
 COLLECTOR("de_infrastructure", "Germany — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("ee_energy", "Estonia — energy", NULL, NULL, "grp_infrastructure")  /* 1 src; energy 1 */
 COLLECTOR("fr_infrastructure", "France — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
+COLLECTOR("hp3b73_cameras", "World — traffic cameras found re-measuring the camera fleet (batch 73)", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("id_public-works", "Indonesia — public works", NULL, NULL, "grp_infrastructure")  /* 1 src; public-works 1 */
 COLLECTOR("jp_infrastructure", "Japan — infrastructure", NULL, NULL, "grp_infrastructure")  /* 1 src; infrastructure 1 */
 COLLECTOR("lk_energy", "Sri Lanka — energy", NULL, NULL, "grp_infrastructure")  /* 1 src; energy 1 */
