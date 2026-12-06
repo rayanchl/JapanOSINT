@@ -581,7 +581,7 @@ static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   { "WHATSMYNAME", "username", NULL },
   { "GITHUB_USER", "username", NULL },
   { "GITLAB_USER", "username", "gitlab-bot" },
-  { "KEYBASE", "username", NULL },
+  { "KEYBASE", "username", "malgorithms" },
   { "HN_USER", "username", NULL },
   { "BREACH_INDEX_USERNAME", "username", NULL },
   { "GITHUB_GISTS", "username", NULL },
@@ -592,7 +592,7 @@ static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   /* vessel, aircraft */
   { "VESSEL_TRACKER", "vessel", NULL },
   { "FLIGHT_TRACKER", "flight", NULL },
-  { "ADSBDB_AIRCRAFT", "flight", NULL },
+  { "ADSBDB_AIRCRAFT", "flight", "3c6444" },
   /* free text: labelled so they are never refused, listed for no type */
   { "NEWS_AGGREGATOR", "|person,company,*", NULL },
   { "NEWS_ARCHIVE", "|*", NULL },
