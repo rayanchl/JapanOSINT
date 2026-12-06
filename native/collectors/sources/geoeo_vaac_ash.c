@@ -30,7 +30,6 @@
 #include <strings.h>
 
 #define VAAC_BASE "https://tgftp.nws.noaa.gov/data/raw/fv/"
-#define VAAC_MAX_FILES 60
 #define VAAC_MAX_AGE_DAYS 4
 
 /* ---- ICAO sexagesimal ---- */
@@ -300,7 +299,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   long long cutoff = (long long)time(NULL) - VAAC_MAX_AGE_DAYS * 86400LL;
   int n = 0, fetched = 0, listed = 0;
   const char *p = index;
-  while (fetched < VAAC_MAX_FILES && (p = strstr(p, "href=\"")) != NULL) {
+  /* Every fresh bulletin is read; VAAC_MAX_AGE_DAYS is what bounds the walk.
+   * It also stopped at 60 files until 2026-12-06, with nothing saying so. */
+  while ((p = strstr(p, "href=\"")) != NULL) {
     p += 6;
     const char *q = strchr(p, '"');
     if (!q) break;

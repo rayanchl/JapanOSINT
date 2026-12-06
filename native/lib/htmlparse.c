@@ -1,6 +1,7 @@
 /* lib/htmlparse.c — see header. Simple tolerant scanners (no regex engine);
  * mirror the JS regex *intent* for the patterns the 18 collectors use. */
 #include "htmlparse.h"
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -413,8 +414,10 @@ static int ht_span(const char *tag_open, const char *gt, const char *attr) {
 /* Ceiling on a single table row's width, in cells. Bounds the two calloc()s
  * in pass 2 so their size is provably sane on untrusted input. */
 #define HT_MAX_WIDTH 65536
-/* Ceiling on a table's row count, for the same reason. */
-#define HT_MAX_ROWS  1000000   /* exhaustive-ok: memory guard on untrusted HTML; biting sets html_table.capped_rows, filed by hp_run_table as shape notice (g) */
+/* Ceiling on a table's row count. It was 1,000,000 and is now only the int
+ * overflow guard the comment at its use describes (2026-12-06, "keep all
+ * data"): no document reaches it before memory runs out. */
+#define HT_MAX_ROWS  (INT_MAX / 8)   /* exhaustive-ok: integer-overflow guard; biting sets html_table.capped_rows, filed by hp_run_table as shape notice (g) */
 /* Cells a row may run past the table's widest row before it is cut and
  * flagged. Rowspan carries from above land in columns this row never declared,
  * so a row can legitimately be wider than the colspan sum pass 1 measured. */

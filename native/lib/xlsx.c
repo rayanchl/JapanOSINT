@@ -18,6 +18,7 @@
  * workbook stops there. */
 #include "xlsx.h"
 #include "zipread.h"
+#include <stdint.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -341,10 +342,14 @@ static void parse_ref(const char *r, unsigned *col, unsigned *row) {
  * be a reference to ONE shared string of a megabyte, so 3,000 cells of a
  * 1,898-byte workbook produced 3 GB of CSV. Measured in pass 1 from the
  * encoded size of each referenced string, before any output is built. */
+/* Unset means NO ceiling (2026-12-06, the owner's decision "keep all data"):
+ * the workbook is a source's answer, and the response size is no longer bounded
+ * either, so the machine's memory is the bound. Set the variable to have one.
+ * The upload path does not come here (core/docmeta.c reads its own). */
 static size_t max_bytes(void) {
   const char *e = getenv("JO_XLSX_MAX_BYTES");
   if (e && *e) { long long v = atoll(e); if (v > 0) return (size_t)v; }
-  return (size_t)512 << 20;
+  return SIZE_MAX;
 }
 
 /* Bytes `s` occupies as one CSV cell (quote doubling and the wrapping quotes
@@ -357,10 +362,10 @@ static size_t csv_cell_cost(const char *s) {
   return n + q + 2;
 }
 
-static size_t max_cells(void) {
+static size_t max_cells(void) {                      /* unset: no ceiling, as above */
   const char *e = getenv("JO_XLSX_MAX_CELLS");
   if (e && *e) { long long v = atoll(e); if (v > 0) return (size_t)v; }
-  return 2000000;
+  return SIZE_MAX;
 }
 
 /* RFC 4180: quote when the cell holds the delimiter, a quote, CR or LF. */

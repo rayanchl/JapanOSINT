@@ -3416,8 +3416,12 @@ int main(void) {
     fx_reset();
     fx_add("/dr", 200, deep);
     rc = run_source("T_DEEPREC", "");
-    ok(rc == 0 && g_ncap >= 1 && strstr(g_cap[0].props, "_fields_dropped") != NULL,
-       "32: the deep JSON record itself is stamped");
+    /* Since 2026-12-06 nothing is dropped below the recursion bound (32), so
+     * this eleven-deep record flattens whole and is not stamped; the cases
+     * below still pin that no record inherits another's counters. */
+    ok(rc == 0 && g_ncap >= 1 && strstr(g_full[0], "\"a.b.c.d.e.f.g.h.i.j.k\":1") &&
+       !strstr(g_cap[0].props, "_fields_dropped"),
+       "32: an eleven-deep JSON record is flattened whole, not stamped");
     fx_reset();
     fx_add("/x?q=", 200,
       "<list><target><ref>A1</ref><name>Alpha</name></target>"
@@ -3871,9 +3875,12 @@ int main(void) {
       fx_reset();
       fx_add("/xf.xml", 200, x);
       rc = run_source("T_XML_FLAT", "");
-      /* depth 0 is n0, so n0..n32 are walked and n33..n39 (7 elements) are not */
-      ok(rc == 0 && g_ncap == 1 && strstr(g_full[0], "\"_fields_dropped\":7"),
-         "36b: past the recursion guard the record is stamped with what was kept out");
+      /* depth 0 is n0, so n0..n32 are walked and n33..n39 (7 elements) are
+       * stored whole as markup — they used to be dropped and counted. */
+      ok(rc == 0 && g_ncap == 1 &&
+         strstr(g_full[0], "n31.n32.#xml\":\"<n33><n34><n35><n36><n37><n38><n39>v</n39>") &&
+         !strstr(g_full[0], "_fields_dropped"),
+         "36b: past the recursion bound the subtree's markup is stored whole, nothing dropped");
       free(x);
     }
 
@@ -3899,8 +3906,8 @@ int main(void) {
            "36c: 500 fields and a container after them are all flattened (the old bound was 400, unstamped)");
       else
         ok(rc == 0 && g_ncap == 1 && strstr(g_full[0], "\"f2045\":\"v2045\"") &&
-           !strstr(g_full[0], "\"f2046\"") && strstr(g_full[0], "\"_fields_dropped\":52"),
-           "36c: past HP_MAX_PROPS the record keeps 2,048 fields and stamps the 52 it did not");
+           strstr(g_full[0], "\"f2097\":\"v2097\"") && !strstr(g_full[0], "_fields_dropped"),
+           "36c: 2,100 fields are all kept (the bound was 2,048 until 2026-12-06)");
       free(x);
     }
 
@@ -6335,8 +6342,8 @@ int main(void) {
     ok(rc == 0 && n64 == 2 && strcmp(g_cap[gi].key, g_cap[gi + 1].key) != 0,
        "67i: same-id features differing only past vertex 256 keep distinct uids");
 
-    /* 67j control: an array of 300 STRINGS is not a coordinate array; it is
-     * still bounded and still says so. */
+    /* 67j: an array of 300 STRINGS is not a coordinate array. It was cut at
+     * 256 and stamped until 2026-12-06; every element is kept now. */
     {
       char *w = body;
       w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.5\",\"properties\":{\"name\":\"Tags\",\"tags\":[");
@@ -6347,9 +6354,57 @@ int main(void) {
     g_ncap = 0;
     rc = run_source("T_GEO", NULL);
     n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
-    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"_array_truncated\":1") &&
-       strstr(g_full[gi], "\"properties.tags.255\":\"t255\"") && !strstr(g_full[gi], "t256"),
-       "67j control: a long array of strings is flattened and stamped as before");
+    ok(rc == 0 && n64 == 1 && !strstr(g_full[gi], "_array_truncated") &&
+       strstr(g_full[gi], "\"properties.tags.255\":\"t255\"") &&
+       strstr(g_full[gi], "\"properties.tags.299\":\"t299\""),
+       "67j: a long array of strings is flattened whole, not cut at 256");
+
+    /* 67k: 3,000 named fields — the 2,048-field bound is gone. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.6\",\"properties\":{\"name\":\"Wide\"");
+      for (int i = 0; i < 3000; i++) w += sprintf(w, ",\"k%d\":%d", i, i);
+      sprintf(w, ",\"after\":\"kept\"}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"properties.k2999\":2999") &&
+       strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "_fields_dropped"),
+       "67k: a record of 3,000 fields keeps every one, and the field after them");
+
+    /* 67l: forty levels of nesting. Past the recursion bound the subtree is
+     * stored as its JSON text, so the leaf at the bottom is still there. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.7\",\"properties\":{\"name\":\"Deep\",\"d\":");
+      for (int i = 0; i < 40; i++) w += sprintf(w, "{\"n%d\":", i);
+      w += sprintf(w, "\"bottom\"");
+      for (int i = 0; i < 40; i++) *w++ = '}';
+      sprintf(w, "}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "bottom") && !strstr(g_full[gi], "_fields_dropped"),
+       "67l: a forty-deep subtree is stored whole as text past the recursion bound");
+
+    /* 67m: a key longer than the 512-byte stack buffer is built on the heap,
+     * never cut. */
+    {
+      char *w = body;
+      w += sprintf(w, "{\"features\":[{\"type\":\"Feature\",\"id\":\"f.8\",\"properties\":{\"name\":\"LongKey\",\"");
+      for (int i = 0; i < 700; i++) *w++ = (char)('a' + i % 26);
+      sprintf(w, "Z\":\"end\"}}]}");
+    }
+    fx_reset(); fx_add("/geo/features", 200, body);
+    g_ncap = 0;
+    rc = run_source("T_GEO", NULL);
+    n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
+    ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "Z\":\"end\""),
+       "67m: a 700-byte key is kept whole");
     #undef RING
   }
 

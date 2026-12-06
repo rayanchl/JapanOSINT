@@ -1680,11 +1680,32 @@ around it, and each was a discard with a truncation notice nobody acted on:
   the default was gone). `lib/zipread.c`'s per-entry default is the format's
   4 GiB, not 256 MB (`JO_ZIP_MAX_OUT` sets one). `tools/jo_http.py` and
   `probe_hp_batch.py` no longer refuse a body over 64 MB.
-* **Left in place, and why:** the XLSX expansion guard (`JO_XLSX_MAX_BYTES`
-  512 MB, `JO_XLSX_MAX_CELLS`: a 1,898-byte workbook can expand to 3 GB), the
-  16 MB WebSocket message bound, `HP_MAX_PROPS` and the 256-element bound on
-  arrays that are not coordinates, the audit tools' own `--max-bytes` sample
-  flags, and the 200-page request convention.
+* **Left in place on 2026-12-02, then lifted on 2026-12-06** (the owner:
+  "keep all data"): the XLSX ceilings (`JO_XLSX_MAX_BYTES` 512 MB,
+  `JO_XLSX_MAX_CELLS` 2,000,000) and the 16 MB WebSocket message bound are
+  now unset by default and still set a ceiling when an operator sets the
+  variable; the HTML table's 1,000,000-row bound is only an int-overflow
+  guard; and the hpengine flatten keeps every field and every array element
+  (below). The audit tools' own `--max-bytes` sample flags and the 200-page
+  request convention stay.
+
+**THE FLATTEN DROPS NOTHING** (2026-12-06, `hptest` 32, 36b, 36c, 67j–67m).
+Its three bounds dated from the engine's first day (2026-07-30): 160 fields,
+12 elements, depth 4, silent; raised the same day to 2,048 / 256 / 8 and
+stamped, "set well above any real record". That was reasoned about records of
+NAMED fields, and hpengine only started reading WFS and ArcGIS `features` in
+August, where a polygon flattens to one key per coordinate — so every ring past
+256 vertices was cut (NatureScot's River Tweed) and nobody measured a polygon,
+because `lat_key`/`lon_key` worked for points. Now: no field count, no array
+length; a numeric array over 256 elements at a level (or 1,024 numbers) is
+stored whole as its JSON text under its own key; past 32 levels a JSON subtree
+is stored whole as text and an XML subtree as markup under `<key>.#xml`, so the
+recursion is bounded on a 512 KB thread stack and nothing is lost; keys are
+built on the heap when they outgrow the stack buffer, never cut. The XML key
+index is a `seen_set`, because without a field bound a linear lookup is
+quadratic. `_fields_dropped` now means only a failed allocation.
+`_array_truncated` is never stamped. Below those sizes a record flattens byte
+for byte as before, so no uid moved.
 
 **An hpengine row stores a shape whole** (2026-12-02, `hptest` 65–65j). The
 flatten cut every array at 256 elements, so a polygon ring kept 256 vertices

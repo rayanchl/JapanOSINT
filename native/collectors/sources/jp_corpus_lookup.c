@@ -250,7 +250,7 @@ static double corpus_vec_max_distance(void) {
  * own maximum (ROUTE_KNN_MAX); when that many came back and the farthest
  * still passed the floor, more may exist, and the run says so in the data.
  * The vector arm stays over the whole corpus, as for an entity. */
-#define ROUTE_KNN_MAX 4096          /* sqlite-vec's ceiling on a KNN's k      */
+#define ROUTE_KNN_MAX 4096          /* exhaustive-ok: sqlite-vec's ceiling on a KNN's k; reaching it is disclosed in the data */
 /* core/thresholds.c ("route_min_cos", default 0.55 cosine on unit vectors,
  * d^2 = 2 - 2cos): runtime override > JO_ROUTE_MIN_COS > default. */
 static double route_min_cos(void) {

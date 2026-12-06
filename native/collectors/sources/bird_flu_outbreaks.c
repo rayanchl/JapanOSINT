@@ -158,7 +158,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * outbreak list. Walk down from the newest until a season page yields cases
    * (at most MAX_SEASONS pages), rather than stopping at the first. */
   int below = 1000, tried = 0, fetched_ok = 0;
-  const int MAX_SEASONS = 3;
+  const int MAX_SEASONS = 3;   /* exhaustive-ok: a lookback for the CURRENT season with cases; older seasons are not this row's read, and reading them needs the season in the uid (case numbers restart) */
   while (tried < MAX_SEASONS) {
   char season_url[512]; int season_no = 0;
   int have = newest_season_url(idx, season_url, sizeof season_url, below, &season_no);

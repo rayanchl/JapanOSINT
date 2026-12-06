@@ -678,7 +678,7 @@ static void round_menu_free(round_menu *m) {
  * entity that names none; a shaped entity's copy is materialised so the same
  * gate covers it. Mutates `ents` in place. */
 typedef void (*recon_note_fn)(const char *code, const char *detail, void *user);
-#define RECON_ASSIGN_MAX 4
+#define RECON_ASSIGN_MAX 4   /* exhaustive-ok: pivots auto-assigned to an entity the model routed to none — a routing choice, not records */
 
 static const char *ent_str(const cJSON *e, const char *k) {
   const cJSON *v = cJSON_GetObjectItem(e, k);
@@ -754,7 +754,7 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
     while (ql > 0 && isspace((unsigned char)qs[ql - 1])) ql--;
     char *qv = strndup(qs, ql);
     int ne = cJSON_GetArraySize(ents);
-    cJSON *first = ne ? cJSON_GetArrayItem(ents, 0) : NULL;
+    cJSON *first = ne ? cJSON_GetArrayItem(ents, 0) : NULL;   /* exhaustive-ok: compares the sole entity, read only when ne == 1 */
     int already = ne == 1 && qv && ent_same_value(ent_str(first, "value"), qv);
     if (!already && qv) {
       cJSON *one = cJSON_CreateObject();

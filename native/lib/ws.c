@@ -2,6 +2,7 @@
 #include "ws.h"
 #include "core/hostgate.h"      /* hostgate_url_check / acquire: the SSRF floor and pacing */
 #include "core/httpclient.h"    /* http_easy_harden, http_ua_override: the one transport policy */
+#include <stdint.h>
 #include <curl/curl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,9 +18,11 @@
  * dropped WHOLE and counted — never delivered truncated, which would hand the
  * callback half a JSON document. */
 static size_t ws_max_msg(void) {
+  /* Unset means no bound (2026-12-06, "keep all data"): the window_ms every
+   * caller passes still ends the read. Set the variable to have one. */
   const char *e = getenv("JO_WS_MAX_MSG_BYTES");
   if (e && *e) { long long v = atoll(e); if (v >= 1024) return (size_t)v; }
-  return (size_t)16 << 20;
+  return SIZE_MAX;
 }
 
 static __thread int g_oversize_dropped;
