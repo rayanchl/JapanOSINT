@@ -4717,6 +4717,25 @@ static int hp_run_html(hp_run_state *st, const char *html) {
       }
       if (a.text_len < 3) { st->sh_unlabelled++; continue; }
     }
+    /* Visible text that IS a URL does not name the record: CONSOB's search
+     * prints each hit's own (truncated) link above its title, and the row
+     * stored "https://www.consob.it/…port...COM_TOYOTA TSUSHO METALS LTD"
+     * (2026-12-06, hptest 10f). The anchor's own title attribute, when it has
+     * one, is the label the page gives it. */
+    if (!strncasecmp(a.text, "http://", 7) || !strncasecmp(a.text, "https://", 8)) {
+      const char *tag = a.href;
+      while (tag > html && *tag != '<') tag--;
+      const char *gt = strchr(a.href + a.href_len, '>');
+      char t[sizeof a.text], ta[2048];
+      size_t tl = gt ? (size_t)(gt - tag) + 1 : 0;
+      if (tl > 0 && tl < sizeof ta) {
+        memcpy(ta, tag, tl); ta[tl] = 0;
+        if (html_attr(ta, "title", t, sizeof t) && strlen(t) >= 3) {
+          snprintf(a.text, sizeof a.text, "%s", t);
+          a.text_len = strlen(a.text);
+        }
+      }
+    }
     if (s->filter_query && st->vars->raw &&
         !hp_icontains(a.text, st->vars->raw) && !hp_icontains(href, st->vars->raw))
       continue;

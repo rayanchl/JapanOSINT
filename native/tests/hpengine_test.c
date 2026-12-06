@@ -2156,7 +2156,7 @@ int main(void) {
   fx_add("orsr.sk/hladaj_subjekt.asp", 200,
     "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; "
     "charset=windows-1250\"></head><body><a href=\"vypis.asp?ID=1&SID=2&P=0\">"
-    "SLOVENSK\xC1 SPORITE\xA4\xD2A, a.s.</a></body></html>");
+    "SLOVENSK\xC1 SPORITE\xA4\xD2" "A, a.s.</a></body></html>");
   rc = run_source("SK_ORSR_EXTRACT", "SLOVENSK");
   { int found = 0, valid = 1;
     for (int i = 0; i < g_ncap; i++) {
@@ -2166,6 +2166,30 @@ int main(void) {
     }
     ok(rc == 0 && found && valid,
        "10e: SK_ORSR_EXTRACT transcodes windows-1250 before storing a title"); }
+
+  /* 10f. AN ANCHOR WHOSE VISIBLE TEXT IS A URL is not labelled by it
+   *      (2026-12-06). CONSOB's Liferay search renders each hit as
+   *      <a title="Pagina: NAME"><span>https://…port...</span><h2>NAME</h2></a>,
+   *      and IT_CONSOB_WARNINGS stored "https://www.consob.it/…port...COM_TOYOTA
+   *      TSUSHO METALS LTD" as the title — read by the first pivot sweep as a
+   *      link and nothing else (finding C). The anchor's own title attribute
+   *      names it; an ordinary text anchor keeps its text. */
+  fx_reset();
+  fx_add("/h?q=", 200,
+    "<html><body><a href=\"/rec/1\" title=\"Pagina: ACME METALS LTD\">"
+    "<span>https://x.test/rec/1?p_p_id=very_long_portlet...</span>"
+    "<h2>ACME METALS LTD</h2></a>"
+    "<a href=\"/rec/2\" title=\"ignored tooltip\">Plain Record Title</a></body></html>");
+  rc = run_source("T_HTML", "x");
+  { int url_title = 0, named = 0, plain = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (!strncmp(g_cap[i].title, "http", 4)) url_title = 1;
+      if (strstr(g_cap[i].title, "ACME METALS LTD")) named = 1;
+      if (!strcmp(g_cap[i].title, "Plain Record Title")) plain = 1;
+    }
+    ok(rc == 0 && named && !url_title,
+       "10f: an anchor whose text is a URL takes its title attribute as the label");
+    ok(plain, "10f: …and a text anchor keeps its own text"); }
 
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
