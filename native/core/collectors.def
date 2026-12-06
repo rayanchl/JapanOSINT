@@ -568,7 +568,7 @@ COLLECTOR("space_sci", "Space science", NULL, NULL, "grp_space")  /* 56 src; spa
 COLLECTOR("satellite", "Satellites", "衛星", NULL, "grp_space")  /* 34 src; satellite 25,  9 */
 COLLECTOR("osint_satellite", "OSINT pivots — satellite", "OSINTピボット — satellite", "Hand-written entity pivots whose category is satellite (collectors/sources/, DEFR/DEF rows).", "grp_space")  /* 4 src; satellite 4 */
 
-/* Cyber threat intelligence & hacking: 23 collector(s), 1349 sources */
+/* Cyber threat intelligence & hacking: 24 collector(s), 1424 sources */
 COLLECTOR("cyber", "Cyber threat intelligence", "サイバー脅威情報", NULL, "grp_cyber")  /* 210 src; cyber 161,  48, infrastructure 1 */
 COLLECTOR("hp3b22_pastechat", "Paste sites and chat leaks (batch 22)", "ペーストサイト・チャット", NULL, "grp_cyber")  /* 148 src; social 148 */
 COLLECTOR("security", "Security advisories", "セキュリティ勧告", NULL, "grp_cyber")  /* 129 src; advisory 83, vulnerability 26, policy 13 */
@@ -578,6 +578,7 @@ COLLECTOR("hp3b22_extortion", "Extortion and ransomware leak sites (batch 22)", 
 COLLECTOR("hp3b23_jpcyber", "Japan — security & disclosure feeds: JPCERT, JPX, J-STAGE (batch 23)", NULL, NULL, "grp_cyber")  /* 100 src; threat 54, social 16, government 9 */
 COLLECTOR("hp3b69_wwvulnfeeds", "World — vulnerability & threat-intelligence feeds, CIRCL Vulnerability-Lookup per source (batch 69)", NULL, NULL, "grp_cyber")  /* 99 src; cyber 99 */
 COLLECTOR("threat-intel", "Threat intelligence feeds & research", NULL, NULL, "grp_cyber")  /* 77 src; research 44, malware 14, ransomware 10 */
+COLLECTOR("hp3b70_reffeeds", "World — feeds declared by sites in the OSINTsaas reference catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 75 src; cyber 38, business 14, government 7 */
 COLLECTOR("hp3b25_jpdeep", "Japan — security research, blogs & attacker lists (batch 25)", NULL, NULL, "grp_cyber")  /* 59 src; security 43, internet 12, government 2 */
 COLLECTOR("hp3b33_supplychain", "Software supply chain and package registries (batch 33)", "ソフトウェア・サプライチェーン", NULL, "grp_cyber")  /* 43 src; cyber 43 */
 COLLECTOR("cyber_advisory", "Cyber advisories (CERTs)", NULL, NULL, "grp_cyber")  /* 27 src; cyber 27 */

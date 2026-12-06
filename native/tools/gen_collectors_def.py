@@ -587,6 +587,7 @@ LABELS_AUDIT = {
     "hp3b69_wwtechfeeds": "World — software projects & standards bodies, feeds (batch 69)",
     "hp3b70_catalogue": "World — identifier lookups carried over from the OSINTsaas catalogue (batch 70)",
     "hp3b70_handlers": "World — lookup APIs carried over from the OSINTsaas service handlers (batch 70)",
+    "hp3b70_reffeeds": "World — feeds declared by sites in the OSINTsaas reference catalogue (batch 70)",
     "hp3b57_jpsci": "Japan — research institutes & university laboratories (batch 57)",
     "hp3b23_jpopendata": "Japan — G-Spatial Information Center CKAN, by organisation (batch 23)",
     "hp3b23_jplocal": "Japan — prefectural open-data catalogues (CKAN) (batch 23)",

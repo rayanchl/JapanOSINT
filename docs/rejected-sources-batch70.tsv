@@ -549,3 +549,63 @@ OSINTSAAS_HANDLER_0422	exclusions	company_lookup.c: https://www1.touki.or.jp/gat
 OSINTSAAS_HANDLER_0423	not-a-source	dark_web_monitor.c: http://xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion/cgi-bin/omega/omega?P=%s — an HTML search or profile page that the OSINTsaas handler hands to a model or returns as a link (rule 1: a link is not a finding, and model-read page text is not a record). No api/json/xml/rest marker in the URL. Classified by URL shape, not fetched
 OSINTSAAS_HANDLER_0424	not-a-source	people_finder.c: https://yandex.com/search/?text=%s — an HTML search or profile page that the OSINTsaas handler hands to a model or returns as a link (rule 1: a link is not a finding, and model-read page text is not a record). No api/json/xml/rest marker in the URL. Classified by URL shape, not fetched
 OSINTSAAS_HANDLER_0425	not-a-source	people_finder.c: https://yelu.in/search?q=%s — an HTML search or profile page that the OSINTsaas handler hands to a model or returns as a link (rule 1: a link is not a finding, and model-read page text is not a record). No api/json/xml/rest marker in the URL. Classified by URL shape, not fetched
+JO70_REF_ANGUILLAFSC_COM_681E2	takeover	catalogue row 222 (Anguilla Commercial Registry): https://anguillafsc.com/feed/ — the feed is a Swedish cleaning company (Städföretag i Stockholm & Göteborg) on the lapsed domain of the Anguilla Financial Services Commission
+JO70_REF_BIC_CODE_ORG_B1F99	discover	catalogue row 1319 (Container Tracking (ISO 6346)): https://www.bic-code.org/home/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_CUZK_CZ_D19A2	exclusions	catalogue row 1655 (Czech Cadastre (CUZK)): https://cuzk.gov.cz/?rss=RSS — --discover-feeds verdict REGISTERED 
+JO70_REF_FSRC_KN_355EB	twin	catalogue row 346 (Saint Kitts and Nevis FSRC): https://fsrc.kn/?format=feed&type=atom — the same feed under its other format spelling, which is the row that was authored (make lint-sources feed-format-twin)
+JO70_REF_GLOBALEDGE_MSU_EDU_19C90	discover	catalogue row 216 (Global EDGE Resource Directory): https://feeds.feedburner.com/GlobaledgeBlogPodcast — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_GRAPHSENSE_INFO_26395	discover	catalogue row 650 (Graphsense): https://graphsense.info/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_HOOKED_ON_MNEMONICS_BLOGSPOT_COM_553B6	twin	catalogue row 863 (iheartxor.py): https://hooked-on-mnemonics.blogspot.com/feeds/posts/default?alt=rss — the same feed under its other format spelling, which is the row that was authored (make lint-sources feed-format-twin)
+JO70_REF_IMGRAB_COM_B4F47	takeover	catalogue row 1176 (Imgrab): https://www.imgrab.com/feed/ — the feed is a Thai gambling site on the lapsed domain
+JO70_REF_IP_CHECK_INFO_B8527	twin	catalogue row 1477 (JonDonym): https://www.ip-check.info/feeds/posts/default?alt=rss — the same feed under its other format spelling, which is the row that was authored (make lint-sources feed-format-twin)
+JO70_REF_JURN_ORG_AEE16	discover	catalogue row 1818 (JURN): https://jurnsearch.wordpress.com/feed/ — --discover-feeds verdict HTTP_ERROR HTTP 410
+JO70_REF_KE_LA_COM_42876	discover	catalogue row 2038 (KELA): https://www.kelacyber.com/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_MAXAR_COM_C17C9	discover	catalogue row 1781 (Maxar / SecureWatch): https://maxar.com/blog/rss.xml — --discover-feeds verdict NOT_FEED 
+JO70_REF_MOZ_COM_B4B8B	twin	catalogue row 685 (Open Site Explorer): https://moz.com/feeds/blog.atom — the same feed under its other format spelling, which is the row that was authored (make lint-sources feed-format-twin)
+JO70_REF_NMC_ORG_UK_7D4A6	twin	catalogue row 1644 (UK NMC Register): https://nmc.org.uk/news/news-and-updates/news-feed/?feedFormat=atom — the same feed under its other format spelling, which is the row that was authored (make lint-sources feed-format-twin)
+JO70_REF_OPENCTI_IO_97A6C	discover	catalogue row 2040 (OpenCTI): https://opencti.io/feed — --discover-feeds verdict NOT_FEED 
+JO70_REF_OPENGREY_EU_AB09A	takeover	catalogue row 1825 (OpenGrey EU Papers): https://opengrey.eu/feed/ — item titles are supplement reviews (Velune Reviews 2026; SYN4 Peptide Face Lift Reviews 2026) on the domain of the closed OpenGrey repository
+JO70_REF_REGISTRO_PUBLICO_GOB_PA_88AE5	twin	catalogue row 332 (Panama Registro Publico): https://registro-publico.gob.pa/index.php?format=feed&type=atom — the same feed under its other format spelling, which is the row that was authored (make lint-sources feed-format-twin)
+JO70_REF_RESCURE_ME_A5B0D	placeholder	catalogue row 2061 (REScure Cyber Threat Intelligence Project): https://rescure.me/feed/ — the feed holds only the WordPress default Hello world! post
+JO70_REF_SA_DK_0FAF9	discover	catalogue row 961 (Denmark Arkivalieronline): https://www.rigsarkivet.dk/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_SCRIBBLEMAPS_COM_4F61F	hand	catalogue row 1013 (ScribbleMaps): https://scribblemaps.com/atom/popular/today — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_SCRIBBLEMAPS_COM_C06CE	hand	catalogue row 1013 (ScribbleMaps): https://scribblemaps.com/atom/popular/week — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_SCRIBBLEMAPS_COM_9D3D7	hand	catalogue row 1013 (ScribbleMaps): https://scribblemaps.com/atom/popular/month — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_SCRIBBLEMAPS_COM_2BCBA	hand	catalogue row 1013 (ScribbleMaps): https://scribblemaps.com/atom/popular/year — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_SPYCLOUD_COM_A43B1	discover	catalogue row 147 (SpyCloud): https://spycloud.com/feed/ — --discover-feeds verdict HTTP_ERROR HTTP 404
+JO70_REF_TAGS_HAWKSEY_INFO_675FD	discover	catalogue row 1940 (TAGSExplorer): https://tags.hawksey.info/home/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_THEHIDDENWIKI_ORG_CCC93	placeholder	catalogue row 609 (Hidden Wiki): https://thehiddenwiki.org/feed/ — the feed holds placeholder items titled Loader
+JO70_REF_THEHIDDENWIKI_ORG_01D4C	discover	catalogue row 609 (Hidden Wiki): https://thehiddenwiki.org/sample-page/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_TOOLS_DIGITALMETHODS_NET_E0E8C	discover	catalogue row 1223 (YouTube Data Tools): https://www.digitalmethods.net/Dmi/WebRss — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_TRAVELBYDRONE_COM_7748B	takeover-suspect	catalogue row 1002 (Travel by Drone): https://travelbydrone.com/feed/ — item titles are affiliate product reviews (Best Follow Me Drones 2026; Pilot Institute Review – Do NOT Buy Before Reading This!), not the drone-video map the catalogue row names
+JO70_REF_WEBB_SITE_COM_25F80	discover	catalogue row 284 (Hong Kong Webb-site Who's Who): https://webb-site.com/feed — --discover-feeds verdict NOT_FEED 
+JO70_REF_WEBSTA_ME_ED957	takeover	catalogue row 1180 (Webstigram): https://websta.me/feed/ — item titles are health and travel filler (The Three Cancers Men Ignore Longest; The Best Sweaters to Wear for an Autumn Trip to Ireland) on the domain of a closed Instagram viewer
+JO70_REF_WHOIS_DOMAINTOOLS_COM_6986B	attribution	catalogue row 796 (DomainTools Whois): https://rss.app/feeds/_22lRQJMKndkBEjVr.xml — a feed generated by the third-party service rss.app, not published by the catalogue row host
+JO70_REF_WQ_APNIC_NET_80DA0	exclusions	catalogue row 1263 (APNIC – WHOIS): https://blog.apnic.net/feed/ — --discover-feeds verdict REGISTERED 
+JO70_REF_ALLMYTWEETS_NET_10BE9	discover	catalogue row 1944 (All My Tweets): https://www.allmytweets.net/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_ALLMYTWEETS_NET_34317	discover	catalogue row 1944 (All My Tweets): https://www.allmytweets.net/home/feed/ — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_WN_COM_81127	discover	catalogue row 1884 (World News): https://rss.wn.com/English/keyword/photown — --discover-feeds verdict TRANSPORT 
+JO70_REF_BLINKX_COM_22486	discover	catalogue row 1233 (blinkx Video Search): https://www.blinkx.com/feed.xml — --discover-feeds verdict HTTP_ERROR HTTP 503
+JO70_REF_CRIMEFLARE_COM_A3903	takeover	catalogue row 1107 (CloudFlare Watch): https://crimeflare.com/feed/ — the feed is a Russian-language lender (Мгновенный Плюс) on the lapsed domain
+JO70_REF_COMMERCIAL_REGISTER_SG_CH_BEBF1	discover	catalogue row 214 (Commercial Register - Worldwide): https://www.commercial-register.sg.ch/recht/handelsregister-notariate/_jcr_content/NewsPar.RssFeed.qualident__item0.rdf — --discover-feeds verdict NOT_FEED 
+JO70_REF_COMMERCIAL_REGISTER_SG_CH_3F037	discover	catalogue row 214 (Commercial Register - Worldwide): https://www.commercial-register.sg.ch/recht/handelsregister-notariate/_jcr_content/NewsPar.AtomFeed.qualident__item0.xml — --discover-feeds verdict NOT_FEED 
+JO70_REF_MALWAREPATROL_NET_8E07F	discover	catalogue row 2058 (Malware Patrol): https://www.malwarepatrol.net/feed/ — --discover-feeds verdict NOT_FEED 
+JO70_REF_MGMAPS_COM_77AA5	discover	catalogue row 985 (Google Earth Overlays): http://feeds2.feedburner.com/MGMaps — --discover-feeds verdict NOT_FEED 
+JO70_REF_OPENGOV_MUENCHEN_DE_7B6D6	discover	catalogue row 1688 (Open-Data-Portal München (German)): https://opendata.muenchen.de/catalog.xml — --discover-feeds verdict EMPTY_FEED 
+JO70_REF_REDFIN_COM_F0246	hand	catalogue row 1721 (Redfin): https://www.redfin.com/newest_listings.rss — a 48,000-item sitemap feed of newest property listings rewritten continuously, not a notice feed. It needs its own identity and cadence decision before it is scheduled
+JO70_REF_THESCIPUB_COM_701CB	hand	catalogue row 1830 (Science Publications): https://thescipub.com/feed/most_cited.rss — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_THESCIPUB_COM_11A63	hand	catalogue row 1830 (Science Publications): https://thescipub.com/feed/most_viewed.rss — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_THESCIPUB_COM_49487	hand	catalogue row 1830 (Science Publications): https://thescipub.com/feed/most_downloaded.rss — a ranking of the collection the sibling row reads in publication order, so it would store the same records again under another source name
+JO70_REF_WHONIX_ORG_D125B	discover	catalogue row 2085 (Whonix): https://www.whonix.org/w/index.php?title=Special:RecentChanges&feed=atom — --discover-feeds verdict NOT_FEED 
+JO70_REF_CENSYS_IO_3A536	probe	https://censys.com/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_CIRT_NET_CA582	probe	https://cirt.net/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_CITIZENEVIDENCE_ORG_616A1	probe	https://citizenevidence.org/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_FLARE_IO_37138	probe	https://flare.io/feed — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_FULLCONTACT_COM_41AF0	probe	https://www.fullcontact.com/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_PROJECT44_COM_F0FDA	probe	https://www.project44.com/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_SAYARI_COM_A0AEF	probe	https://sayari.com/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_SETAR_AW_D1076	probe	https://www.setar.aw/feed/ — ERR RemoteDisconnected: Remote end closed connection without res
+JO70_REF_UKDATA_COM_BE454	probe	https://ukdata.com/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_WEBZ_IO_EA5D4	probe	https://webz.io/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_WINDWARD_AI_0B99B	probe	https://windward.ai/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
+JO70_REF_POLITIFACT_COM_4F01A	probe	https://politifact.com/feed/ — CHALLENGE JS challenge (cf_chl_opt): no agent or pacing reaches it
