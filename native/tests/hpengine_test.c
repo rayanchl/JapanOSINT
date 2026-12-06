@@ -2206,6 +2206,33 @@ int main(void) {
     for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
     ok(rc == 0 && recs == 1, "10g: NASA_CMR_GRANULES asks for a collection's granules by short name"); }
 
+  /* 10h. TWO PARAMETERS FROM ONE ENTITY (2026-12-06). DEPSDEV_V3_PACKAGE
+   *      was /systems/{ql}/packages/{q} — the whole entity as the system AND
+   *      as the package; NBP_RATE_HISTORY /rates/a/{ql}/last/{qd} — the
+   *      currency code and a count from the same string. {qa}/{qb} split a
+   *      "system:name" entity; NBP's count is the API's own maximum. Both
+   *      shipped rows (hptest links hp3b19_cyber.c and hp3b19_finance.c). */
+  fx_reset();
+  fx_add("/v3/systems/npm/packages/%40types%2Fnode", 200,
+    "{\"packageKey\":{\"system\":\"NPM\",\"name\":\"@types/node\"},\"versions\":["
+    "{\"versionKey\":{\"version\":\"20.0.0\"}},{\"versionKey\":{\"version\":\"20.1.0\"}}]}");
+  rc = run_source("DEPSDEV_V3_PACKAGE", "npm:@types/node");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 2 && strstr(g_last_url, "/systems/npm/packages/%40types%2Fnode"),
+       "10h: DEPSDEV_V3_PACKAGE puts the system and the name in their own places"); }
+  fx_reset();
+  rc = run_source("DEPSDEV_V3_PACKAGE", "react");
+  ok(g_ncalls == 0, "10h: …and a bare name, with no system, is not asked");
+  fx_reset();
+  fx_add("/rates/a/usd/last/255", 200,
+    "{\"table\":\"A\",\"currency\":\"dolar ameryka\u0144ski\",\"code\":\"USD\",\"rates\":["
+    "{\"no\":\"233/A/NBP/2025\",\"effectiveDate\":\"2025-11-28\",\"mid\":3.6577}]}");
+  rc = run_source("NBP_RATE_HISTORY", "USD");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 1, "10h: NBP_RATE_HISTORY asks a currency code for the API's maximum of 255"); }
+
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
    *      notice — 3 records plus the notice, and no shape notice, because the

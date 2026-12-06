@@ -1012,7 +1012,11 @@ static const hp_source HP3B19_CYBER[] = {
     .record_type = "package-record",
     .tags = "\"supplychain\",\"depsdev\",\"dependency\",\"registry\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.deps.dev/v3/systems/{ql}/packages/{q}",
+    /* {qa}/{qb}: the entity is "system:name" (npm:react, pypi:requests).
+     * It was /systems/{ql}/packages/{q} — the SAME entity as the system and
+     * as the package, so only a package named like its own ecosystem could
+     * ever answer (2026-12-06; hptest 10h). */
+    .url = "https://api.deps.dev/v3/systems/{qa}/packages/{qb}",
     .array_path = "versions",
     .description = "Every known version of a package in one ecosystem with its "
       "default and deprecation flags, taken from Google's Open Source "
