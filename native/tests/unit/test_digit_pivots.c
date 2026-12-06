@@ -82,6 +82,8 @@ int main(void) {
     { "CARRIER_LOOKUP", "CVE-2021-44228" },
     { "CARRIER_LOOKUP", "35.6812,139.7671" },
     { "PHONE_LOOKUP", "CVE-2021-44228" },
+    { "RIPE_WHOIS_SEARCH", "320193" },          /* a CIK, not AS320193 */
+    { "RIPE_WHOIS_SEARCH", "8.8.8.8" },
     { NULL, NULL } };
   for (int i = 0; WRONG[i].id; i++) {
     int req = -1;
