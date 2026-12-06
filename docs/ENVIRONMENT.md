@@ -267,7 +267,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SANC_SDN_TAIL_MB` | `48` | `1..INT_MAX` | `collectors/sources/sanc_ofac_sdn_advanced.c` |
 | `JO_SCHED_BACKOFF_CAP_SEC` | `86400` | `1..LONG_MAX / 4` | `core/scheduler.c` |
 | `JO_SCHED_CANCEL_MAX_SEC` | `900` | `1..INT_MAX` | `core/scheduler.c` |
-| `JO_SCHED_DB_BUSY_MS` | `120000` | `1000..3600000` | `core/scheduler.c` |
+| `JO_SCHED_DB_BUSY_MS` | `120000` | `1000..3600000` | `core/db.c`, `core/scheduler.c` |
 | `JO_SCHED_DEADLINE_SEC` | `300` | `0..INT_MAX` | `core/scheduler.c` |
 | `JO_SCHED_HOST_INFLIGHT` | `2` | `1..64` | `core/scheduler.c` |
 | `JO_SCHED_HOST_SKIP_MAX` | `1000` | `1..1000000` | `core/scheduler.c` |
