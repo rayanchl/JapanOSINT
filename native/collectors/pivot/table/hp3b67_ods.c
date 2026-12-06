@@ -156,7 +156,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_13810FC13A", .name = "opendata.brussel.be - Consultations pour enfants de « Kind en "
       "Gezin » sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Consultations pour enfants de « Kind en Gezin » sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -195,7 +195,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2B81CB4074", .name = "opendata.brussel.be - Projection 2012-2024 de l'évolution de la "
       "population des seniors bruxellois",
     .name_ja = "opendata.brussel.be - Projection 2012-2024 de l'évolution de la population des seniors bruxellois",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -234,7 +234,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_0066142EBA", .name = "opendata.brussel.be - Population par groupe de nationalité "
       "d'origine (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Population par groupe de nationalité d'origine (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -274,7 +274,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_7B1CB2BB2B", .name = "opendata.brussel.be - Nombre d'électeurs belges et étrangers "
       "(Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Nombre d'électeurs belges et étrangers (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -389,7 +389,7 @@ static const hp_source HP3B67_ODS[] = {
       "de Bruxelles-Capitale et situées sur le territoire de la Ville "
       "de Bruxelles ou à proxi",
     .name_ja = "opendata.brussel.be - Bornes d’eau potable gérées par la Région de Bruxelles-Capitale et situées sur le territoire de la Ville de Bruxelles ou à proxi",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -488,7 +488,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D603791D1A", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2024 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2024 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -603,7 +603,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_BEB8BE12B9", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2020 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2020 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -816,7 +816,7 @@ static const hp_source HP3B67_ODS[] = {
       "hub.brussels et situées sur le territoire de la Ville de "
       "Bruxelles",
     .name_ja = "opendata.brussel.be - Auberges de jeunesse recensées par hub.brussels et situées sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1007,7 +1007,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_82F6CAE8B6", .name = "opendata.brussel.be - Mouvements de la population depuis 1992 "
       "(Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Mouvements de la population depuis 1992 (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1046,7 +1046,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_1C481A7B26", .name = "opendata.brussel.be - Consultations pour enfants de l'ONE sur le "
       "territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Consultations pour enfants de l'ONE sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_health", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1257,7 +1257,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_FEF48A9F90", .name = "opendata.brussel.be - Panneaux d'affichage publicitaire situés "
       "sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Panneaux d'affichage publicitaire situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1375,7 +1375,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_5228656D3C", .name = "opendata.brussel.be - Permis d'urbanisme délivrés (Ville de "
       "Bruxelles)",
     .name_ja = "opendata.brussel.be - Permis d'urbanisme délivrés (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_housing_planning", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1430,7 +1430,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_8D5A5B1CF3", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2021 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2021 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1467,7 +1467,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_813BDEDB4B", .name = "opendata.brussel.be - Établissements faisant partie du « Réseau "
       "gourde » de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Établissements faisant partie du « Réseau gourde » de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1623,7 +1623,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_B25D1AE809", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2025 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2025 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1680,7 +1680,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_953FDABEC1", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2023 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2023 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1807,7 +1807,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DE01ECBF57", .name = "opendata.brussel.be - Aide numérique sur le territoire de la "
       "Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Aide numérique sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_economy", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1847,7 +1847,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D446801D6B", .name = "opendata.brussel.be - Nombre de ménages par type, année et "
       "commune en Région de Bruxelles-Capitale (Statbel)",
     .name_ja = "opendata.brussel.be - Nombre de ménages par type, année et commune en Région de Bruxelles-Capitale (Statbel)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1975,7 +1975,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_44BC8971DD", .name = "opendata.brussel.be - Population par genre (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Population par genre (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2097,7 +2097,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_3A27CC1287", .name = "opendata.brussel.be - Projection 2025-2034 de l'évolution de la "
       "population bruxelloise par tranches d'âge",
     .name_ja = "opendata.brussel.be - Projection 2025-2034 de l'évolution de la population bruxelloise par tranches d'âge",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2117,7 +2117,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_33C8AE923D", .name = "opendata.brussel.be - Statistiques fiscales relatives aux "
       "habitants de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Statistiques fiscales relatives aux habitants de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2175,7 +2175,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_ABAA9B0CBE", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2019 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2019 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2308,7 +2308,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_9DE162BDEA", .name = "opendata.brussel.be - Inventaire des études réalisées en 2021 "
       "pour le compte de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des études réalisées en 2021 pour le compte de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2327,7 +2327,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E873ECB1FD", .name = "opendata.brussel.be - Projection 2012-2024 de l'évolution de la "
       "population bruxelloise par tranches d'âge",
     .name_ja = "opendata.brussel.be - Projection 2012-2024 de l'évolution de la population bruxelloise par tranches d'âge",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2364,7 +2364,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_3FF211034C", .name = "opendata.brussel.be - Projection 2025-2034 de l'évolution de la "
       "population bruxelloise par année",
     .name_ja = "opendata.brussel.be - Projection 2025-2034 de l'évolution de la population bruxelloise par année",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2403,7 +2403,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_AEF4A221A2", .name = "opendata.brussel.be - Points d’accès au wifi gratuit « "
       "wifi.brussels » sur le territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Points d’accès au wifi gratuit « wifi.brussels » sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_telecom", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2440,7 +2440,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_5DC20B7188", .name = "opendata.brussel.be - Inventaire des études réalisées en 2024 "
       "pour le compte de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des études réalisées en 2024 pour le compte de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2555,7 +2555,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_BB80B994CB", .name = "opendata.brussel.be - Top 20 des prénoms les plus populaires "
       "(Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Top 20 des prénoms les plus populaires (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2613,7 +2613,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_42FC31F8E3", .name = "opendata.brussel.be - Fontaines ornementales gérées par la Ville "
       "de Bruxelles",
     .name_ja = "opendata.brussel.be - Fontaines ornementales gérées par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2912,7 +2912,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F38BEDE835", .name = "opendata.brussel.be - Inventaire des études réalisées en 2022 "
       "pour le compte de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des études réalisées en 2022 pour le compte de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2991,7 +2991,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2C1239ED68", .name = "opendata.brussel.be - Prénoms les plus populaires des "
       "nouveaux-nés (Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Prénoms les plus populaires des nouveaux-nés (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3009,7 +3009,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_38CB0FB4BD", .name = "opendata.brussel.be - Webcams de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Webcams de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3028,7 +3028,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_E272E83D33", .name = "opendata.brussel.be - Centre administratif « Brucity » et "
       "bureaux de liaison de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Centre administratif « Brucity » et bureaux de liaison de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_telecom", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3181,7 +3181,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_0015061293", .name = "opendata.brussel.be - Inventaire des études réalisées en 2023 "
       "pour le compte de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des études réalisées en 2023 pour le compte de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3292,7 +3292,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_A91339CEFE", .name = "opendata.brussel.be - Inventaire des marchés publics attribués "
       "en 2022 par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des marchés publics attribués en 2022 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3309,7 +3309,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_D1B829DBDE", .name = "opendata.brussel.be - Inventaire des études réalisées en 2025 "
       "pour le compte de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des études réalisées en 2025 pour le compte de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3481,7 +3481,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_FA4143B650", .name = "opendata.brussel.be - Demandes de permis d'urbanisme introduites "
       "(Ville de Bruxelles)",
     .name_ja = "opendata.brussel.be - Demandes de permis d'urbanisme introduites (Ville de Bruxelles)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_housing_planning", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3614,7 +3614,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_4191D118D8", .name = "opendata.brussel.be - Plans Particuliers d'Affectation du Sol "
       "(PPAS) de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Plans Particuliers d'Affectation du Sol (PPAS) de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_housing_planning", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3689,7 +3689,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_F554A87F8C", .name = "opendata.brussel.be - Population de la Ville de Bruxelles par "
       "classe d’âge, genre, nationalité et état civil",
     .name_ja = "opendata.brussel.be - Population de la Ville de Bruxelles par classe d’âge, genre, nationalité et état civil",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3706,7 +3706,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_90E23C99D2", .name = "opendata.brussel.be - Infrastructures gérées par les Maisons de "
       "Quartier de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Infrastructures gérées par les Maisons de Quartier de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4168,7 +4168,7 @@ static const hp_source HP3B67_ODS[] = {
       "infrastructure and movement network overlay — Assets, "
       "infrastructure and movement",
     .name_ja = "www.data.brisbane.qld.gov.au - City Plan 2014 — Critical infrastructure and movement network overlay — Assets, infrastructure and movement",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_government", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5847,7 +5847,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_62E0DAD5F4", .name = "www.data.brisbane.qld.gov.au - Stormwater — Manhole — Existing",
     .name_ja = "www.data.brisbane.qld.gov.au - Stormwater — Manhole — Existing",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5977,7 +5977,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_747CAE9DB2", .name = "www.data.brisbane.qld.gov.au - Stormwater — End Structures — "
       "Existing",
     .name_ja = "www.data.brisbane.qld.gov.au - Stormwater — End Structures — Existing",
-    .category = "open-data", .portal = "https://www.data.brisbane.qld.gov.au/",
+    .category = "open-data", .collector = "hp3b67_ods_environment", .portal = "https://www.data.brisbane.qld.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

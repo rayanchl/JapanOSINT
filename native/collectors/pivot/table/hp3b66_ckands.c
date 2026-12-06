@@ -61,7 +61,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_033445A6B7", .name = "admin.opendata.dk - Pr. kvartal - ult. sept. 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. sept. 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -216,7 +216,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_216A529D5E", .name = "ckan.pbh.gov.br - mco-07-2026.xlsx",
     .name_ja = "ckan.pbh.gov.br - mco-07-2026.xlsx",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -420,7 +420,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_005FD41A1A", .name = "data.gov.lv - 6. Ēku un zemes vienību adreses",
     .name_ja = "data.gov.lv - 6. Ēku un zemes vienību adreses",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -438,7 +438,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_76E483EA50", .name = "data.kyivcity.gov.ua - timePeriodUnderground",
     .name_ja = "data.kyivcity.gov.ua - timePeriodUnderground",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -496,7 +496,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5BFCA051B4", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -679,7 +679,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1E7543C2BA", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2023.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2023.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -813,7 +813,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9357F55C74", .name = "opendata.com.pk - rural.csv",
     .name_ja = "opendata.com.pk - rural.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -887,7 +887,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_264EC22569", .name = "opendata.muenchen.de - 15 Minuten-Werte - August 2026 - Daten "
       "der Raddauerzählstellen",
     .name_ja = "opendata.muenchen.de - 15 Minuten-Werte - August 2026 - Daten der Raddauerzählstellen",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -946,7 +946,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D5A0959549", .name = "transparenz.karlsruhe.de - Paare mit Kind(ern) (Anteil)",
     .name_ja = "transparenz.karlsruhe.de - Paare mit Kind(ern) (Anteil)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1027,7 +1027,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_89D9CBA3A9", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Enero - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Enero - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1101,7 +1101,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_40EF2FA1CF", .name = "admin.opendata.dk - Pr. kvartal - ult. juni 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. juni 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1259,7 +1259,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_60EA11B78C", .name = "ckan.pbh.gov.br - mco-08-2026.xlsx",
     .name_ja = "ckan.pbh.gov.br - mco-08-2026.xlsx",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1444,7 +1444,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7BDF5CCEE1", .name = "data.gov.lv - 7. Telpu grupu adreses",
     .name_ja = "data.gov.lv - 7. Telpu grupu adreses",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1480,7 +1480,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_44A60E5671", .name = "data.kyivcity.gov.ua - stopTimesUnderground",
     .name_ja = "data.kyivcity.gov.ua - stopTimesUnderground",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1556,7 +1556,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_208E1E016A", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1738,7 +1738,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E908D9CAA1", .name = "data.zagreb.hr - Konsolidirani plan - prihodi 2023.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - prihodi 2023.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1892,7 +1892,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A84CABF97F", .name = "opendata.com.pk - rural_urban.csv",
     .name_ja = "opendata.com.pk - rural_urban.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1967,7 +1967,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_2D8431EC70", .name = "opendata.muenchen.de - Tageswerte und Wetter - August 2026 - "
       "Daten der Raddauerzählstellen München",
     .name_ja = "opendata.muenchen.de - Tageswerte und Wetter - August 2026 - Daten der Raddauerzählstellen München",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2027,7 +2027,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_4A106979D9", .name = "transparenz.karlsruhe.de - Haushalte von Alleinerziehenden",
     .name_ja = "transparenz.karlsruhe.de - Haushalte von Alleinerziehenden",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2108,7 +2108,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_E1491523DD", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Febrero - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Febrero - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2182,7 +2182,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_53BDFBD3C7", .name = "admin.opendata.dk - Pr. kvartal - ult. marts 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. marts 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2335,7 +2335,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E0E13D0DF1", .name = "ckan.pbh.gov.br - mco-09-2026.xlsx",
     .name_ja = "ckan.pbh.gov.br - mco-09-2026.xlsx",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2561,7 +2561,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A8625600C7", .name = "data.gov.lv - 8. Rajoni – vēsturiskie dati",
     .name_ja = "data.gov.lv - 8. Rajoni – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2597,7 +2597,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_481141EA6F", .name = "data.kyivcity.gov.ua - calendarUnderground",
     .name_ja = "data.kyivcity.gov.ua - calendarUnderground",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2672,7 +2672,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_4AE24F90B9", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2745,7 +2745,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_36B3DDF3F5", .name = "data.smartdublin.ie - 2020_Cycle Counter Data_Dublin City",
     .name_ja = "data.smartdublin.ie - 2020_Cycle Counter Data_Dublin City",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2857,7 +2857,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D27684C640", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2023.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2023.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3085,7 +3085,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_F38C21604E", .name = "opendata.muenchen.de - 15 Minuten-Werte - September 2026 - Daten "
       "der Raddauerzählstellen",
     .name_ja = "opendata.muenchen.de - 15 Minuten-Werte - September 2026 - Daten der Raddauerzählstellen",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3144,7 +3144,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_CBCA9E58B4", .name = "transparenz.karlsruhe.de - Haushalte von Alleinerziehenden "
       "(Anteil)",
     .name_ja = "transparenz.karlsruhe.de - Haushalte von Alleinerziehenden (Anteil)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3222,7 +3222,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_53C706DBA5", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Febrero - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Febrero - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3295,7 +3295,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0D94546B22", .name = "admin.opendata.dk - Pr. kvartal - ult. dec. 2020",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. dec. 2020",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3449,7 +3449,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A6FA22A4D5", .name = "ckan.pbh.gov.br - mco-10-2026.xlsx",
     .name_ja = "ckan.pbh.gov.br - mco-10-2026.xlsx",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3675,7 +3675,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_10BFC5DA6D", .name = "data.gov.lv - 9. Pilsētas – vēsturiskie dati",
     .name_ja = "data.gov.lv - 9. Pilsētas – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3711,7 +3711,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F7BF44E2FC", .name = "data.kyivcity.gov.ua - underground",
     .name_ja = "data.kyivcity.gov.ua - underground",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3786,7 +3786,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6C74D8E0AA", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3859,7 +3859,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CB58B6EB29", .name = "data.smartdublin.ie - 2020_Cycle Counter Data_Dublin City",
     .name_ja = "data.smartdublin.ie - 2020_Cycle Counter Data_Dublin City",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3993,7 +3993,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CDA5B6C519", .name = "data.zagreb.hr - Konsolidirani plan - prihodi 2024.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - prihodi 2024.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4242,7 +4242,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_158B1341C3", .name = "opendata.muenchen.de - Tageswerte und Wetter - September 2026 - "
       "Daten der Raddauerzählstellen München",
     .name_ja = "opendata.muenchen.de - Tageswerte und Wetter - September 2026 - Daten der Raddauerzählstellen München",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4301,7 +4301,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_FE12845FF5", .name = "transparenz.karlsruhe.de - Paare ohne Kind(er)",
     .name_ja = "transparenz.karlsruhe.de - Paare ohne Kind(er)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4379,7 +4379,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_C625DA14CE", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Marzo - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Marzo - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4453,7 +4453,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D3F67BF78A", .name = "admin.opendata.dk - Pr. kvartal - ult. dec. 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. dec. 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4626,7 +4626,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_817996D690", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Toronto Island Ferry "
       "Ticket Counts",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Toronto Island Ferry Ticket Counts",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4832,7 +4832,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_743570FDEF", .name = "data.gov.lv - 10. Novadi – vēsturiskie dati",
     .name_ja = "data.gov.lv - 10. Novadi – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4868,7 +4868,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7F4F30F1B7", .name = "data.kyivcity.gov.ua - agency.csv",
     .name_ja = "data.kyivcity.gov.ua - agency.csv",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4943,7 +4943,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_40804683FB", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5150,7 +5150,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5F5E36BD96", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2024.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2024.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5395,7 +5395,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_AC4697AA99", .name = "opendata.muenchen.de - Hallensportprogramm 2026 - 2027",
     .name_ja = "opendata.muenchen.de - Hallensportprogramm 2026 - 2027",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5453,7 +5453,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8292A4CC3F", .name = "transparenz.karlsruhe.de - Paare ohne Kind(er) (Anteil)",
     .name_ja = "transparenz.karlsruhe.de - Paare ohne Kind(er) (Anteil)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5531,7 +5531,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_1F5D8858DE", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Marzo - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Marzo - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5605,7 +5605,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_81A1A85AA3", .name = "admin.opendata.dk - Pr. kvartal - ult. sept. 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. sept. 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5984,7 +5984,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A8680E74FD", .name = "data.gov.lv - 11. Pagasti – vēsturiskie dati",
     .name_ja = "data.gov.lv - 11. Pagasti – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6021,7 +6021,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7DA0C1211B", .name = "data.kyivcity.gov.ua - agency.csv",
     .name_ja = "data.kyivcity.gov.ua - agency.csv",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6096,7 +6096,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_05B60A22C6", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6298,7 +6298,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_DD208FA116", .name = "data.zagreb.hr - Konsolidirani plan - prihodi 2024.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - prihodi 2024.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6523,7 +6523,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9B4F682C49", .name = "opendata.comune.bari.it - Affluenza 23 novembre 2025 ore 12:00",
     .name_ja = "opendata.comune.bari.it - Affluenza 23 novembre 2025 ore 12:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6542,7 +6542,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_03BEB51BFE", .name = "opendata.muenchen.de - Veränderungen im Tierbestand 2025",
     .name_ja = "opendata.muenchen.de - Veränderungen im Tierbestand 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6600,7 +6600,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E3F327143F", .name = "transparenz.karlsruhe.de - Sonstige Mehrpersonenhaushalte",
     .name_ja = "transparenz.karlsruhe.de - Sonstige Mehrpersonenhaushalte",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6678,7 +6678,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_B8ED03D5EF", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Abril - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Abril - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6753,7 +6753,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_67885E8EF4", .name = "admin.opendata.dk - Pr. kvartal - ult. juni 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. juni 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6982,7 +6982,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5DD1AA328C", .name = "ckan.pref.akita.lg.jp - 秋田県内幼稚園・保育所・認定こども園一覧（令和8年4月1日現在）",
     .name_ja = "ckan.pref.akita.lg.jp - 秋田県内幼稚園・保育所・認定こども園一覧（令和8年4月1日現在）",
-    .category = "open-data", .portal = "https://ckan.pref.akita.lg.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://ckan.pref.akita.lg.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7113,7 +7113,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_112A55D621", .name = "data.gov.lv - 12. Ciemi un mazciemi – vēsturiskie dati",
     .name_ja = "data.gov.lv - 12. Ciemi un mazciemi – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7226,7 +7226,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1AD9089AA1", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7376,7 +7376,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_4C9AD163E1", .name = "datos.magyp.gob.ar - Ley 25.080 de inversiones para bosques "
       "cultivados",
     .name_ja = "datos.magyp.gob.ar - Ley 25.080 de inversiones para bosques cultivados",
-    .category = "open-data", .portal = "https://datos.magyp.gob.ar",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://datos.magyp.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7414,7 +7414,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1A9EAD203B", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2024.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2024.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7643,7 +7643,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3376568F81", .name = "opendata.comune.bari.it - Affluenza 23 novembre 2025 ore 19:00",
     .name_ja = "opendata.comune.bari.it - Affluenza 23 novembre 2025 ore 19:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7662,7 +7662,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A628AA1DC1", .name = "opendata.muenchen.de - Tierbestand Wirbellose 2025",
     .name_ja = "opendata.muenchen.de - Tierbestand Wirbellose 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7721,7 +7721,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_198C82EA23", .name = "transparenz.karlsruhe.de - Sonstige Mehrpersonenhaushalte "
       "(Anteil)",
     .name_ja = "transparenz.karlsruhe.de - Sonstige Mehrpersonenhaushalte (Anteil)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7798,7 +7798,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_958E57B098", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Abril - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Abril - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7872,7 +7872,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D46C52577D", .name = "admin.opendata.dk - Pr. kvartal - ult. marts 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. marts 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8102,7 +8102,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5233100982", .name = "ckan.pref.akita.lg.jp - 秋田県内幼稚園・保育所・認定こども園一覧（令和7年4月1日現在）",
     .name_ja = "ckan.pref.akita.lg.jp - 秋田県内幼稚園・保育所・認定こども園一覧（令和7年4月1日現在）",
-    .category = "open-data", .portal = "https://ckan.pref.akita.lg.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://ckan.pref.akita.lg.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8270,7 +8270,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_284E623C82", .name = "data.gov.lv - 13. Ielas – vēsturiskie dati",
     .name_ja = "data.gov.lv - 13. Ielas – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8385,7 +8385,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A9D2EB87EE", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8571,7 +8571,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E9FE8F6216", .name = "data.zagreb.hr - Konsolidirani plan - prihodi 2025.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - prihodi 2025.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8798,7 +8798,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B988E110CB", .name = "opendata.comune.bari.it - Affluenza 23 novembre 2025 ore 23:00",
     .name_ja = "opendata.comune.bari.it - Affluenza 23 novembre 2025 ore 23:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8817,7 +8817,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0F639E577A", .name = "opendata.muenchen.de - Tierbestand Fischarten 2025",
     .name_ja = "opendata.muenchen.de - Tierbestand Fischarten 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8875,7 +8875,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C4358811DC", .name = "transparenz.karlsruhe.de - Wohngebaudebestand",
     .name_ja = "transparenz.karlsruhe.de - Wohngebaudebestand",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8953,7 +8953,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_3CFCE0D554", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Mayo- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Mayo- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9029,7 +9029,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CBD4AA95B1", .name = "admin.opendata.dk - Pr. kvartal - ult. dec. 2020",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. dec. 2020",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9372,7 +9372,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_C0CDC3AAF3", .name = "data.gov.lv - 14. Ēku un zemes vienību adreses – vēsturiskie "
       "dati",
     .name_ja = "data.gov.lv - 14. Ēku un zemes vienību adreses – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9487,7 +9487,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0C93B0FAFF", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9673,7 +9673,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D1B09A89CE", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2025.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2025.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9900,7 +9900,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5DF91E13DD", .name = "opendata.comune.bari.it - Affluenza 24 novembre 2025 finale",
     .name_ja = "opendata.comune.bari.it - Affluenza 24 novembre 2025 finale",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9919,7 +9919,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_33EA41F1BE", .name = "opendata.muenchen.de - Veränderungen im Tierbestand 2024",
     .name_ja = "opendata.muenchen.de - Veränderungen im Tierbestand 2024",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9977,7 +9977,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5893D40E1D", .name = "transparenz.karlsruhe.de - Wohngebäude mit einer Wohnung",
     .name_ja = "transparenz.karlsruhe.de - Wohngebäude mit einer Wohnung",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10035,7 +10035,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_39ADDFA4D4", .name = "www.opendata.nhs.scot - Waiting Times at Scotland Level",
     .name_ja = "www.opendata.nhs.scot - Waiting Times at Scotland Level",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10055,7 +10055,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_56B6D15CE0", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Mayo- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Mayo- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10131,7 +10131,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_69837F5C55", .name = "admin.opendata.dk - Pr. kvartal - ult. dec. 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. dec. 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10512,7 +10512,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2958034BF3", .name = "data.gov.lv - 15. Telpu grupu adreses – vēsturiskie dati",
     .name_ja = "data.gov.lv - 15. Telpu grupu adreses – vēsturiskie dati",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10626,7 +10626,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0E8DEB2070", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10811,7 +10811,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1C8526160A", .name = "data.zagreb.hr - Konsolidirani plan - prihodi 2026.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - prihodi 2026.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10830,7 +10830,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_DF85FDE4FB", .name = "donnees.montreal.ca - Ordres de travail émis",
     .name_ja = "donnees.montreal.ca - Ordres de travail émis",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11038,7 +11038,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B3FD37977C", .name = "opendata.comune.bari.it - Voti Liste",
     .name_ja = "opendata.comune.bari.it - Voti Liste",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11056,7 +11056,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9459BEB850", .name = "opendata.muenchen.de - Tierbestand Wirbellose 2024",
     .name_ja = "opendata.muenchen.de - Tierbestand Wirbellose 2024",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11115,7 +11115,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B6320B80EB", .name = "transparenz.karlsruhe.de - Wohngebäude mit zwei Wohnungen",
     .name_ja = "transparenz.karlsruhe.de - Wohngebäude mit zwei Wohnungen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11173,7 +11173,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9DB46B8E46", .name = "www.opendata.nhs.scot - Non-key tests Scotland",
     .name_ja = "www.opendata.nhs.scot - Non-key tests Scotland",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11193,7 +11193,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_736B1906A4", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Junio- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Junio- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11269,7 +11269,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B494F54EB0", .name = "admin.opendata.dk - Pr. kvartal - ult. sept. 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. sept. 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11461,7 +11461,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CC163D41B1", .name = "dados.es.gov.br - OrcamentosDespesa-2026.csv",
     .name_ja = "dados.es.gov.br - OrcamentosDespesa-2026.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11631,7 +11631,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6062E7C53A", .name = "data.gov.lv - 16. Rīgas adrešu sasaiste ar priekšpilsētām",
     .name_ja = "data.gov.lv - 16. Rīgas adrešu sasaiste ar priekšpilsētām",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11745,7 +11745,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D81DFA7A49", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11949,7 +11949,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2C6DC79B8A", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2026.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2026.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11968,7 +11968,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_EF6AEC8B07", .name = "donnees.montreal.ca - Actions posées sur les ordres de travail",
     .name_ja = "donnees.montreal.ca - Actions posées sur les ordres de travail",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12102,7 +12102,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_30363C923C", .name = "opendata.com.pk - US_Aid_Pakistan.csv",
     .name_ja = "opendata.com.pk - US_Aid_Pakistan.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12175,7 +12175,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_07A794079A", .name = "opendata.comune.bari.it - Voti Preferenza",
     .name_ja = "opendata.comune.bari.it - Voti Preferenza",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12193,7 +12193,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_68F738E860", .name = "opendata.muenchen.de - Tierbestand Fischarten 2024",
     .name_ja = "opendata.muenchen.de - Tierbestand Fischarten 2024",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12291,7 +12291,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_212B1B9D78", .name = "www.opendata.nhs.scot - Non-key tests by Board",
     .name_ja = "www.opendata.nhs.scot - Non-key tests by Board",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12311,7 +12311,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_E689948351", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Junio- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Junio- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12387,7 +12387,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9C53F9A58C", .name = "admin.opendata.dk - Pr. kvartal - ult. juni 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. juni 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12729,7 +12729,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E66157EECC", .name = "data.gov.lv - 17. Vietu centroidi",
     .name_ja = "data.gov.lv - 17. Vietu centroidi",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12842,7 +12842,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F2EE0C086C", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12992,7 +12992,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6098F61E52", .name = "dati.toscana.it - fasce-di-reddito-ai2024.csv",
     .name_ja = "dati.toscana.it - fasce-di-reddito-ai2024.csv",
-    .category = "open-data", .portal = "https://dati.toscana.it",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://dati.toscana.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13048,7 +13048,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A3E535B88B", .name = "data.zagreb.hr - Konsolidirani plan - prihodi 2027.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - prihodi 2027.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13276,7 +13276,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A5D989308D", .name = "opendata.comune.bari.it - Voti Presidente",
     .name_ja = "opendata.comune.bari.it - Voti Presidente",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13294,7 +13294,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_DD4BF80345", .name = "opendata.muenchen.de - Veränderungen im Tierbestand 2023",
     .name_ja = "opendata.muenchen.de - Veränderungen im Tierbestand 2023",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13354,7 +13354,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_81D9E62FAB", .name = "transparenz.karlsruhe.de - Wohngebäude mit drei bis sechs "
       "Wohnungen",
     .name_ja = "transparenz.karlsruhe.de - Wohngebäude mit drei bis sechs Wohnungen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13412,7 +13412,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_189F955445", .name = "www.opendata.nhs.scot - Activity at Scotland Level",
     .name_ja = "www.opendata.nhs.scot - Activity at Scotland Level",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13432,7 +13432,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_8C08DF5093", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Julio- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Julio- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13508,7 +13508,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0E38543E35", .name = "admin.opendata.dk - Pr. kvartal - ult. marts 2021",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. marts 2021",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13700,7 +13700,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_DCEC9CD5F0", .name = "dados.es.gov.br - Despesas-2025.csv",
     .name_ja = "dados.es.gov.br - Despesas-2025.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13866,7 +13866,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_51D29CCEED", .name = "data.gov.lv - 18. Dokumentu metadati par ēkām un zemes vienībām",
     .name_ja = "data.gov.lv - 18. Dokumentu metadati par ēkām un zemes vienībām",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13981,7 +13981,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E520493903", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14129,7 +14129,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_BB53BE6DFD", .name = "dati.toscana.it - imponibile-ai2024.csv",
     .name_ja = "dati.toscana.it - imponibile-ai2024.csv",
-    .category = "open-data", .portal = "https://dati.toscana.it",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://dati.toscana.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14184,7 +14184,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F8C5D62A0A", .name = "data.zagreb.hr - Konsolidirani plan - rashodi 2027.",
     .name_ja = "data.zagreb.hr - Konsolidirani plan - rashodi 2027.",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14203,7 +14203,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3A6F646013", .name = "donnees.montreal.ca - Places",
     .name_ja = "donnees.montreal.ca - Places",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14336,7 +14336,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_5D08314D8A", .name = "opendata.com.pk - Percentage distribution of population by sex "
       "in rural areas, Punjab, Pakistan Census 2017.csv",
     .name_ja = "opendata.com.pk - Percentage distribution of population by sex in rural areas, Punjab, Pakistan Census 2017.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14431,7 +14431,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_88E50DF593", .name = "opendata.muenchen.de - Tierbestand Wirbellose 2023",
     .name_ja = "opendata.muenchen.de - Tierbestand Wirbellose 2023",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14491,7 +14491,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_9543A927A1", .name = "transparenz.karlsruhe.de - Wohngebäude mit sieben und mehr "
       "Wohnungen",
     .name_ja = "transparenz.karlsruhe.de - Wohngebäude mit sieben und mehr Wohnungen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14569,7 +14569,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_54ACBFEDDE", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Agosto- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Agosto- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14645,7 +14645,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_28BDDE7F78", .name = "admin.opendata.dk - Pr. kvartal - ult. dec. 2020",
     .name_ja = "admin.opendata.dk - Pr. kvartal - ult. dec. 2020",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14799,7 +14799,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_79A67136C3", .name = "ckan.hoda.jp - 012220_population_202402.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202402.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14874,7 +14874,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_65672DE1D4", .name = "dados.es.gov.br - Despesas-2026.csv",
     .name_ja = "dados.es.gov.br - Despesas-2026.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15043,7 +15043,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8117CFB08A", .name = "data.gov.lv - 19. Dokumentu metadati par telpu grupām",
     .name_ja = "data.gov.lv - 19. Dokumentu metadati par telpu grupām",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15100,7 +15100,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_BEE53244ED", .name = "data.ontario.ca - Funding",
     .name_ja = "data.ontario.ca - Funding",
-    .category = "open-data", .portal = "https://data.ontario.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ontario.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15137,7 +15137,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8BF6B26F16", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15344,7 +15344,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5C11E95A4B", .name = "donnees.montreal.ca - Réglementations",
     .name_ja = "donnees.montreal.ca - Réglementations",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15574,7 +15574,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3998A088DB", .name = "opendata.muenchen.de - Tierbestand Fischarten 2023",
     .name_ja = "opendata.muenchen.de - Tierbestand Fischarten 2023",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15692,7 +15692,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_A501545763", .name = "www.opendata.nhs.scot - 2007 - 2019: Waiting Times At Scotland "
       "Level",
     .name_ja = "www.opendata.nhs.scot - 2007 - 2019: Waiting Times At Scotland Level",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15712,7 +15712,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_440682131B", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Agosto- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Agosto- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15940,7 +15940,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C31EE634A1", .name = "ckan.hoda.jp - 012220_population_202403.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202403.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16015,7 +16015,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2F54CABA4B", .name = "dados.es.gov.br - Ausencias.csv",
     .name_ja = "dados.es.gov.br - Ausencias.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16072,7 +16072,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7D51C9A2D3", .name = "data.boston.gov - Construction Off Hours",
     .name_ja = "data.boston.gov - Construction Off Hours",
-    .category = "open-data", .portal = "https://data.boston.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.boston.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16183,7 +16183,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F9E38EBBAA", .name = "data.gov.lv - 20. Dokumentu metadati par vietām",
     .name_ja = "data.gov.lv - 20. Dokumentu metadati par vietām",
-    .category = "open-data", .portal = "https://data.gov.lv",
+    .category = "open-data", .collector = "hp3b66_ckands_geo", .portal = "https://data.gov.lv",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16258,7 +16258,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E914D5539D", .name = "data.ontario.ca - Settlement agencies",
     .name_ja = "data.ontario.ca - Settlement agencies",
-    .category = "open-data", .portal = "https://data.ontario.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ontario.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16295,7 +16295,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CF78474775", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16522,7 +16522,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_BA6CA2591E", .name = "donnees.montreal.ca - EmplacementReglementation",
     .name_ja = "donnees.montreal.ca - EmplacementReglementation",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16749,7 +16749,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D203A4E779", .name = "opendata.muenchen.de - Daten Tierpark Hellabrunn",
     .name_ja = "opendata.muenchen.de - Daten Tierpark Hellabrunn",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16887,7 +16887,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_FEE6D109A9", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Septiembre - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Septiembre - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17114,7 +17114,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E5F6E874CC", .name = "ckan.hoda.jp - 012220_population_202404.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202404.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17190,7 +17190,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0B5CE616D0", .name = "dados.es.gov.br - CargosFuncoes.csv",
     .name_ja = "dados.es.gov.br - CargosFuncoes.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17432,7 +17432,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8C9DFE6E98", .name = "data.ontario.ca - Settlement agencies",
     .name_ja = "data.ontario.ca - Settlement agencies",
-    .category = "open-data", .portal = "https://data.ontario.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ontario.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17469,7 +17469,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C098557420", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17674,7 +17674,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_AC479CFFE8", .name = "donnees.montreal.ca - ReglementationPeriode",
     .name_ja = "donnees.montreal.ca - ReglementationPeriode",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17824,7 +17824,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_CE4E26D4BE", .name = "opendata.com.pk - "
       "preprocessed_metadata_pakistanterrorattacks.csv",
     .name_ja = "opendata.com.pk - preprocessed_metadata_pakistanterrorattacks.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18054,7 +18054,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_689AD8F3D8", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Septiembre - 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Septiembre - 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18130,7 +18130,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_4615F108F2", .name = "admin.opendata.dk - gronne-omrader.csv",
     .name_ja = "admin.opendata.dk - gronne-omrader.csv",
-    .category = "open-data", .portal = "https://admin.opendata.dk",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://admin.opendata.dk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18283,7 +18283,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_44A7B912FA", .name = "ckan.hoda.jp - 012220_population_202404.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202404.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18359,7 +18359,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_87187AE1D4", .name = "dados.es.gov.br - Cessoes.csv",
     .name_ja = "dados.es.gov.br - Cessoes.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18620,7 +18620,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C9E79BDB01", .name = "data.opendevelopmentcambodia.net - Cambodian citizenships",
     .name_ja = "data.opendevelopmentcambodia.net - Cambodian citizenships",
-    .category = "open-data", .portal = "https://data.opendevelopmentcambodia.net",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://data.opendevelopmentcambodia.net",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18639,7 +18639,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2AF9191A40", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18862,7 +18862,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D54588DE9C", .name = "donnees.montreal.ca - Periodes",
     .name_ja = "donnees.montreal.ca - Periodes",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19012,7 +19012,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C4C689DF9E", .name = "opendata.com.pk - Pakistan Available Job Dec 19 - Mar-21.csv",
     .name_ja = "opendata.com.pk - Pakistan Available Job Dec 19 - Mar-21.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19087,7 +19087,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_35B974AB31", .name = "opendata.comune.bari.it - Scheda 1 - Affluenza 8 giugno ore "
       "19:00",
     .name_ja = "opendata.comune.bari.it - Scheda 1 - Affluenza 8 giugno ore 19:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19223,7 +19223,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_A75F41FFBC", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Octubre- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Octubre- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19451,7 +19451,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_06F68C5384", .name = "ckan.hoda.jp - 012220_population_202405.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202405.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19527,7 +19527,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A39D802F57", .name = "dados.es.gov.br - Ferias.csv",
     .name_ja = "dados.es.gov.br - Ferias.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19787,7 +19787,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_532EBCE48D", .name = "data.opendevelopmentcambodia.net - Cambodian citizenships",
     .name_ja = "data.opendevelopmentcambodia.net - Cambodian citizenships",
-    .category = "open-data", .portal = "https://data.opendevelopmentcambodia.net",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://data.opendevelopmentcambodia.net",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19806,7 +19806,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_063205F3EC", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19956,7 +19956,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C5376D0043", .name = "datos.magyp.gob.ar - Tasa de ruralidad por radio censal",
     .name_ja = "datos.magyp.gob.ar - Tasa de ruralidad por radio censal",
-    .category = "open-data", .portal = "https://datos.magyp.gob.ar",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://datos.magyp.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20032,7 +20032,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E084693D87", .name = "donnees.montreal.ca - BornesSurRue",
     .name_ja = "donnees.montreal.ca - BornesSurRue",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20261,7 +20261,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_9483B5D1B2", .name = "opendata.comune.bari.it - Scheda 1 - Affluenza 8 giugno ore "
       "23:00",
     .name_ja = "opendata.comune.bari.it - Scheda 1 - Affluenza 8 giugno ore 23:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20397,7 +20397,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_7EA970C37E", .name = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución "
       "Presupuestaria - Octubre- 2026",
     .name_ja = "www.datosabiertos.gob.pa - SMV - DAF - Estructura y Ejecución Presupuestaria - Octubre- 2026",
-    .category = "open-data", .portal = "https://www.datosabiertos.gob.pa",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://www.datosabiertos.gob.pa",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20624,7 +20624,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8925749459", .name = "ckan.hoda.jp - 012220_population_202405.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202405.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20699,7 +20699,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D5D5D31A47", .name = "dados.es.gov.br - Licencas.csv",
     .name_ja = "dados.es.gov.br - Licencas.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20755,7 +20755,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_56BCF327D0", .name = "data.boston.gov - CityScore Full Metric List",
     .name_ja = "data.boston.gov - CityScore Full Metric List",
-    .category = "open-data", .portal = "https://data.boston.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://data.boston.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21054,7 +21054,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A9ED4D0112", .name = "data.smartdublin.ie - 2020_Pedestrian Footfall_Dublin City",
     .name_ja = "data.smartdublin.ie - 2020_Pedestrian Footfall_Dublin City",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21131,7 +21131,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_6A612F5827", .name = "datos.magyp.gob.ar - Referencias tasa de ruralidad por radio "
       "censal",
     .name_ja = "datos.magyp.gob.ar - Referencias tasa de ruralidad por radio censal",
-    .category = "open-data", .portal = "https://datos.magyp.gob.ar",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://datos.magyp.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21186,7 +21186,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_312E9A808C", .name = "data.zagreb.hr - Prazna garažno-parkirna mjesta 2022",
     .name_ja = "data.zagreb.hr - Prazna garažno-parkirna mjesta 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21205,7 +21205,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2586503A44", .name = "donnees.montreal.ca - BornesHorsRue",
     .name_ja = "donnees.montreal.ca - BornesHorsRue",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21434,7 +21434,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_09972DDAA6", .name = "opendata.comune.bari.it - Scheda 1 - Affluenza 9 giugno ore "
       "12:00",
     .name_ja = "opendata.comune.bari.it - Scheda 1 - Affluenza 9 giugno ore 12:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21817,7 +21817,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_97935E0F1A", .name = "ckan.hoda.jp - 012220_population_202406.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202406.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21894,7 +21894,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_4992DF680B", .name = "dados.es.gov.br - Requisicoes.csv",
     .name_ja = "dados.es.gov.br - Requisicoes.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21950,7 +21950,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9592CBB29A", .name = "data.boston.gov - CityScore Summary",
     .name_ja = "data.boston.gov - CityScore Summary",
-    .category = "open-data", .portal = "https://data.boston.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://data.boston.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22061,7 +22061,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7445C84664", .name = "data.gov.ie - Age profile Mainstream Special Classes 2021-2022",
     .name_ja = "data.gov.ie - Age profile Mainstream Special Classes 2021-2022",
-    .category = "open-data", .portal = "https://data.gov.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://data.gov.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22272,7 +22272,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7AE397BA99", .name = "data.smartdublin.ie - 2020_Pedestrian Footfall_Dublin City",
     .name_ja = "data.smartdublin.ie - 2020_Pedestrian Footfall_Dublin City",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22403,7 +22403,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_01BA798C97", .name = "data.zagreb.hr - Prazna garažno-parkirna mjesta 2022",
     .name_ja = "data.zagreb.hr - Prazna garažno-parkirna mjesta 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22422,7 +22422,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_47F3FB705E", .name = "donnees.montreal.ca - DateExportation",
     .name_ja = "donnees.montreal.ca - DateExportation",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22536,7 +22536,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B0542167B5", .name = "opencom.no - Aldershjem og sykehjem.csv",
     .name_ja = "opencom.no - Aldershjem og sykehjem.csv",
-    .category = "open-data", .portal = "https://opencom.no",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://opencom.no",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22650,7 +22650,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_D5C8B7E140", .name = "opendata.comune.bari.it - Scheda 1 - Affluenza 9 giugno ore "
       "15:00",
     .name_ja = "opendata.comune.bari.it - Scheda 1 - Affluenza 9 giugno ore 15:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22729,7 +22729,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E9455BFED4", .name = "transparenz.karlsruhe.de - Grundschulen",
     .name_ja = "transparenz.karlsruhe.de - Grundschulen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23033,7 +23033,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7C58B55ED9", .name = "ckan.hoda.jp - 012220_population_202406.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202406.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23108,7 +23108,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_72AFFC09C9", .name = "dados.es.gov.br - Vencimentos.csv",
     .name_ja = "dados.es.gov.br - Vencimentos.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23164,7 +23164,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B9169EC552", .name = "data.boston.gov - CityScore Full Metric List",
     .name_ja = "data.boston.gov - CityScore Full Metric List",
-    .category = "open-data", .portal = "https://data.boston.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://data.boston.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23575,7 +23575,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2F48F1AAA0", .name = "data.zagreb.hr - Prazne garaže 2022",
     .name_ja = "data.zagreb.hr - Prazne garaže 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23746,7 +23746,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_624FCE94CD", .name = "opendata.com.pk - Key Indicators of Population Welfare in "
       "Pakistan.csv",
     .name_ja = "opendata.com.pk - Key Indicators of Population Welfare in Pakistan.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23822,7 +23822,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_B74630F889", .name = "opendata.comune.bari.it - Scheda 2 - Affluenza 8 giugno ore "
       "19:00",
     .name_ja = "opendata.comune.bari.it - Scheda 2 - Affluenza 8 giugno ore 19:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23902,7 +23902,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_B9728BB38D", .name = "transparenz.karlsruhe.de - Gemeinschaftsschulen (nur "
       "Sekundarstufe I)",
     .name_ja = "transparenz.karlsruhe.de - Gemeinschaftsschulen (nur Sekundarstufe I)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24111,7 +24111,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5048941DBE", .name = "africaopendata.org - KEMSA price list-2017",
     .name_ja = "africaopendata.org - KEMSA price list-2017",
-    .category = "open-data", .portal = "https://africaopendata.org",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://africaopendata.org",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24187,7 +24187,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1EC4A51A49", .name = "ckan.hoda.jp - 012220_population_202407.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202407.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24243,7 +24243,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_364F3F890E", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Centreline - Version 2",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Centreline - Version 2",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24262,7 +24262,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0A20321975", .name = "dados.es.gov.br - VinculosServidores.csv",
     .name_ja = "dados.es.gov.br - VinculosServidores.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24318,7 +24318,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_446BBC61EE", .name = "data.boston.gov - CityScore Summary",
     .name_ja = "data.boston.gov - CityScore Summary",
-    .category = "open-data", .portal = "https://data.boston.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://data.boston.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24336,7 +24336,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B04501895B", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2022年11月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2022年11月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24541,7 +24541,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_FF381F60B8", .name = "data.gov.gr - Δεδομένα σταθμού",
     .name_ja = "data.gov.gr - Δεδομένα σταθμού",
-    .category = "open-data", .portal = "https://data.gov.gr",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.gov.gr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24728,7 +24728,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E87CA8BA9E", .name = "data.zagreb.hr - Prazne garaže 2022",
     .name_ja = "data.zagreb.hr - Prazne garaže 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24898,7 +24898,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_14DC5807B6", .name = "opendata.com.pk - Production of Major Manufactured Items, "
       "Pakistan and The Punjab.csv",
     .name_ja = "opendata.com.pk - Production of Major Manufactured Items, Pakistan and The Punjab.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24974,7 +24974,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_859DE551C5", .name = "opendata.comune.bari.it - Scheda 2 - Affluenza 8 giugno ore "
       "23:00",
     .name_ja = "opendata.comune.bari.it - Scheda 2 - Affluenza 8 giugno ore 23:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25054,7 +25054,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_833D46B898", .name = "transparenz.karlsruhe.de - Sonderpädagogische Bildungs- und "
       "Beratungszentren (SBBZ - Sonder-/Förderschulen)",
     .name_ja = "transparenz.karlsruhe.de - Sonderpädagogische Bildungs- und Beratungszentren (SBBZ - Sonder-/Förderschulen)",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25340,7 +25340,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6D6DB913D4", .name = "ckan.hoda.jp - 012220_population_202408.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202408.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25416,7 +25416,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3F74717A19", .name = "dados.es.gov.br - Remuneracoes-08_2020.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-08_2020.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25491,7 +25491,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_688418BDDC", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2022年12月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2022年12月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25509,7 +25509,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_FFE0DF43AB", .name = "data.ca.gov - APR Table A",
     .name_ja = "data.ca.gov - APR Table A",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25883,7 +25883,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2E10DBD052", .name = "data.zagreb.hr - Prazni poslovni prostori 2022",
     .name_ja = "data.zagreb.hr - Prazni poslovni prostori 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25998,7 +25998,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_ABA7E3F044", .name = "justicehub.in - Datasheet",
     .name_ja = "justicehub.in - Datasheet",
-    .category = "open-data", .portal = "https://justicehub.in",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://justicehub.in",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26129,7 +26129,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_3E8282F2AD", .name = "opendata.comune.bari.it - Scheda 2 - Affluenza 9 giugno ore "
       "12:00",
     .name_ja = "opendata.comune.bari.it - Scheda 2 - Affluenza 9 giugno ore 12:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26207,7 +26207,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9982A96A21", .name = "transparenz.karlsruhe.de - Realschulen",
     .name_ja = "transparenz.karlsruhe.de - Realschulen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26494,7 +26494,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8371E9339E", .name = "ckan.hoda.jp - 012220_population_202408.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202408.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26569,7 +26569,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1394743B90", .name = "dados.es.gov.br - Remuneracoes-07_2020.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-07_2020.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26643,7 +26643,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5DAB5EDD4F", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年1月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年1月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26661,7 +26661,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9499820D87", .name = "data.ca.gov - APR Table A2",
     .name_ja = "data.ca.gov - APR Table A2",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27034,7 +27034,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C95E0D35D3", .name = "data.zagreb.hr - Prazni poslovni prostori 2022",
     .name_ja = "data.zagreb.hr - Prazni poslovni prostori 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27149,7 +27149,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_041477066F", .name = "justicehub.in - Metadata",
     .name_ja = "justicehub.in - Metadata",
-    .category = "open-data", .portal = "https://justicehub.in",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://justicehub.in",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27282,7 +27282,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_B0D09EBDB5", .name = "opendata.comune.bari.it - Scheda 2 - Affluenza 9 giugno ore "
       "15:00",
     .name_ja = "opendata.comune.bari.it - Scheda 2 - Affluenza 9 giugno ore 15:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27359,7 +27359,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3A86A51B84", .name = "transparenz.karlsruhe.de - Gymnasien",
     .name_ja = "transparenz.karlsruhe.de - Gymnasien",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27664,7 +27664,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_66EC56B616", .name = "ckan.hoda.jp - 012220_population_202409.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202409.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27740,7 +27740,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_ABBE51AC7F", .name = "dados.es.gov.br - Remuneracoes-06_2020.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-06_2020.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27814,7 +27814,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F23D375FB2", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年2月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年2月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27832,7 +27832,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_353F3966CD", .name = "data.ca.gov - APR Table C",
     .name_ja = "data.ca.gov - APR Table C",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28076,7 +28076,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_FABDC98181", .name = "data.smartdublin.ie - Enterprise Centres",
     .name_ja = "data.smartdublin.ie - Enterprise Centres",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28188,7 +28188,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_064AA1EABF", .name = "data.zagreb.hr - Prazni poslovni prostori Sesvete-Novi Jelkovec "
       "2022",
     .name_ja = "data.zagreb.hr - Prazni poslovni prostori Sesvete-Novi Jelkovec 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28437,7 +28437,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_8D2A1E6979", .name = "opendata.comune.bari.it - Scheda 3 - Affluenza 8 giugno ore "
       "19:00",
     .name_ja = "opendata.comune.bari.it - Scheda 3 - Affluenza 8 giugno ore 19:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28515,7 +28515,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_94CDD14A61", .name = "transparenz.karlsruhe.de - Werkrealschulen",
     .name_ja = "transparenz.karlsruhe.de - Werkrealschulen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28821,7 +28821,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A319BFDDBE", .name = "ckan.hoda.jp - 012220_population_202409.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202409.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28896,7 +28896,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1BD0771D32", .name = "dados.es.gov.br - Remuneracoes-05_2020.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-05_2020.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28969,7 +28969,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_EBE5ABD2FA", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年3月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年3月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28987,7 +28987,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_58944D8AFA", .name = "data.ca.gov - APR Table D",
     .name_ja = "data.ca.gov - APR Table D",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29213,7 +29213,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2D2E656296", .name = "data.smartdublin.ie - Enterprise Centres DCC",
     .name_ja = "data.smartdublin.ie - Enterprise Centres DCC",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29328,7 +29328,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_8C558CD74E", .name = "data.zagreb.hr - Prazni poslovni prostori Sesvete-Novi Jelkovec "
       "2022",
     .name_ja = "data.zagreb.hr - Prazni poslovni prostori Sesvete-Novi Jelkovec 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29498,7 +29498,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_AF5E3E1399", .name = "opendata.com.pk - crimes_reported_in_pakistan.csv",
     .name_ja = "opendata.com.pk - crimes_reported_in_pakistan.csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_safety", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29575,7 +29575,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_AF32CDC78E", .name = "opendata.comune.bari.it - Scheda 3 - Affluenza 8 giugno ore "
       "23:00",
     .name_ja = "opendata.comune.bari.it - Scheda 3 - Affluenza 8 giugno ore 23:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29962,7 +29962,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_17D19B0DF4", .name = "ckan.hoda.jp - 012220_population_202410.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202410.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30038,7 +30038,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_936694EE75", .name = "dados.es.gov.br - Remuneracoes-01_2009.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-01_2009.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30112,7 +30112,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_95CAC41E87", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年4月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年4月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30130,7 +30130,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E8A4502858", .name = "data.ca.gov - APR Table E",
     .name_ja = "data.ca.gov - APR Table E",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30378,7 +30378,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_927BBBB0EF", .name = "data.smartdublin.ie - Data ESRI KBC Dublin current conditions",
     .name_ja = "data.smartdublin.ie - Data ESRI KBC Dublin current conditions",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30491,7 +30491,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_72C9654C31", .name = "data.zagreb.hr - Ne uvjetni prazni poslovni prostori 2022",
     .name_ja = "data.zagreb.hr - Ne uvjetni prazni poslovni prostori 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30663,7 +30663,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_8A7E337490", .name = "opendata.com.pk - Islamabad Maximum & Minimum Temp. and Heaviest "
       "Rainfall (1983-2022).csv",
     .name_ja = "opendata.com.pk - Islamabad Maximum & Minimum Temp. and Heaviest Rainfall (1983-2022).csv",
-    .category = "open-data", .portal = "https://opendata.com.pk",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://opendata.com.pk",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30738,7 +30738,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_81BDE6DB7F", .name = "opendata.comune.bari.it - Scheda 3 - Affluenza 9 giugno ore "
       "12:00",
     .name_ja = "opendata.comune.bari.it - Scheda 3 - Affluenza 9 giugno ore 12:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30817,7 +30817,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_4BC5BDB9D3", .name = "transparenz.karlsruhe.de - Übergangsquoten auf "
       "Haupt-/Werkrealschulen",
     .name_ja = "transparenz.karlsruhe.de - Übergangsquoten auf Haupt-/Werkrealschulen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31125,7 +31125,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C1ED26DBC9", .name = "ckan.hoda.jp - 012220_population_202410.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202410.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31200,7 +31200,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_83650A9336", .name = "dados.es.gov.br - Remuneracoes-02_2009.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-02_2009.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31255,7 +31255,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_011EAA738A", .name = "data.boston.gov - CSV",
     .name_ja = "data.boston.gov - CSV",
-    .category = "open-data", .portal = "https://data.boston.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://data.boston.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31273,7 +31273,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_ACA7295F09", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年5月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年5月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31291,7 +31291,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6FA1D56D82", .name = "data.ca.gov - APR Table F",
     .name_ja = "data.ca.gov - APR Table F",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31536,7 +31536,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7875764ADA", .name = "data.smartdublin.ie - Data ESRI KBC Dublin expectations",
     .name_ja = "data.smartdublin.ie - Data ESRI KBC Dublin expectations",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31649,7 +31649,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7C7485C859", .name = "data.zagreb.hr - Ne uvjetni prazni poslovni prostori 2022",
     .name_ja = "data.zagreb.hr - Ne uvjetni prazni poslovni prostori 2022",
-    .category = "open-data", .portal = "https://data.zagreb.hr",
+    .category = "open-data", .collector = "hp3b66_ckands_transport", .portal = "https://data.zagreb.hr",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31894,7 +31894,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_C2657CF2CB", .name = "opendata.comune.bari.it - Scheda 3 - Affluenza 9 giugno ore "
       "15:00",
     .name_ja = "opendata.comune.bari.it - Scheda 3 - Affluenza 9 giugno ore 15:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31973,7 +31973,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_65B151E5FA", .name = "transparenz.karlsruhe.de - Übergangsquoten auf "
       "Gemeinschaftsschulen",
     .name_ja = "transparenz.karlsruhe.de - Übergangsquoten auf Gemeinschaftsschulen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32032,7 +32032,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_34255F5C39", .name = "www.opendata.nhs.scot - Delayed Discharge Bed Days by Council "
       "Area",
     .name_ja = "www.opendata.nhs.scot - Delayed Discharge Bed Days by Council Area",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32281,7 +32281,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2B2CF63C2A", .name = "ckan.hoda.jp - 012220_population_202411.xlsx",
     .name_ja = "ckan.hoda.jp - 012220_population_202411.xlsx",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32357,7 +32357,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_8BBDE1E8FB", .name = "dados.es.gov.br - Remuneracoes-04_2009.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-04_2009.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32430,7 +32430,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CC16BF8E3E", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年6月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年6月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32448,7 +32448,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3D810E760D", .name = "data.ca.gov - APR Table F2",
     .name_ja = "data.ca.gov - APR Table F2",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32694,7 +32694,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D4B6BF51FD", .name = "data.smartdublin.ie - Data ESRI KBC Dublin sentiment overall",
     .name_ja = "data.smartdublin.ie - Data ESRI KBC Dublin sentiment overall",
-    .category = "open-data", .portal = "https://data.smartdublin.ie",
+    .category = "open-data", .collector = "hp3b66_ckands_economy", .portal = "https://data.smartdublin.ie",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33070,7 +33070,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_60AE9BC945", .name = "opendata.comune.bari.it - Scheda 4 - Affluenza 8 giugno ore "
       "19:00",
     .name_ja = "opendata.comune.bari.it - Scheda 4 - Affluenza 8 giugno ore 19:00",
-    .category = "open-data", .portal = "https://opendata.comune.bari.it",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://opendata.comune.bari.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33148,7 +33148,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6C68DE43F4", .name = "transparenz.karlsruhe.de - Übergangsquoten auf Realschulen",
     .name_ja = "transparenz.karlsruhe.de - Übergangsquoten auf Realschulen",
-    .category = "open-data", .portal = "https://transparenz.karlsruhe.de",
+    .category = "open-data", .collector = "hp3b66_ckands_education", .portal = "https://transparenz.karlsruhe.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33457,7 +33457,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_4FB9384C41", .name = "ckan.hoda.jp - 012220_population_202411.csv",
     .name_ja = "ckan.hoda.jp - 012220_population_202411.csv",
-    .category = "open-data", .portal = "https://ckan.hoda.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_population", .portal = "https://ckan.hoda.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33532,7 +33532,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_EF67481CE1", .name = "dados.es.gov.br - Remuneracoes-03_2009.csv",
     .name_ja = "dados.es.gov.br - Remuneracoes-03_2009.csv",
-    .category = "open-data", .portal = "https://dados.es.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://dados.es.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33606,7 +33606,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_26055F20E5", .name = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年7月）",
     .name_ja = "data.bodik.jp - 新規食品営業許可・届出施設一覧（2023年7月）",
-    .category = "open-data", .portal = "https://data.bodik.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://data.bodik.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33624,7 +33624,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_02D385C299", .name = "data.ca.gov - APR Table G",
     .name_ja = "data.ca.gov - APR Table G",
-    .category = "open-data", .portal = "https://data.ca.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://data.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34586,7 +34586,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_271B6766FC", .name = "admin.opendata.az - "
       "ehalinin_psixi_xesteliklerle_xestelenmesi_2000_2025_ci_iller",
     .name_ja = "admin.opendata.az - ehalinin_psixi_xesteliklerle_xestelenmesi_2000_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34626,7 +34626,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_28E2E2A70D", .name = "admin.opendata.az - "
       "mehmanxana_hotel_ve_mehmanxana_tipli_obyektlerin_esas_gostericileri",
     .name_ja = "admin.opendata.az - mehmanxana_hotel_ve_mehmanxana_tipli_obyektlerin_esas_gostericileri",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34686,7 +34686,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_32DBDE056C", .name = "admin.opendata.az - "
       "milli_parklarin_erazisinde_turizm_fealiyyeti_2010_2025_ci_iller",
     .name_ja = "admin.opendata.az - milli_parklarin_erazisinde_turizm_fealiyyeti_2010_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34745,7 +34745,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_42C3B78A38", .name = "admin.opendata.az - yasayis_evlerinin_istifadeye_verilmesi",
     .name_ja = "admin.opendata.az - yasayis_evlerinin_istifadeye_verilmesi",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_housing_planning", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34805,7 +34805,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_596702AA40", .name = "admin.opendata.az - "
       "ehalinin_alkoqolizm_narkomaniya_ve_toksikomaniya_ile_xestelenmesi_2000_2025_ci_iller",
     .name_ja = "admin.opendata.az - ehalinin_alkoqolizm_narkomaniya_ve_toksikomaniya_ile_xestelenmesi_2000_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34845,7 +34845,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_5DC6E75A47", .name = "admin.opendata.az - "
       "su_resurslari_ve_onlardan_istifade_edilmesi_milyon_kub_metr_2010_2025_ci_iller",
     .name_ja = "admin.opendata.az - su_resurslari_ve_onlardan_istifade_edilmesi_milyon_kub_metr_2010_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34885,7 +34885,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_629508525C", .name = "admin.opendata.az - "
       "ehalinin_anemiya_ile_xestelenmesi_2000_2025_ci_iller",
     .name_ja = "admin.opendata.az - ehalinin_anemiya_ile_xestelenmesi_2000_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34925,7 +34925,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_6FE98933D3", .name = "admin.opendata.az - Ovçuluq təsərrüfatlarının əsas iqtisadi "
       "göstəriciləri - CSV (3–6 ay ərzində silinəcək)",
     .name_ja = "admin.opendata.az - Ovçuluq təsərrüfatlarının əsas iqtisadi göstəriciləri - CSV (3–6 ay ərzində silinəcək)",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34946,7 +34946,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_739AEA1789", .name = "admin.opendata.az - "
       "korpelerin_ana_sudu_ile_qidalandirilmasi_2000_2025_ci_iller",
     .name_ja = "admin.opendata.az - korpelerin_ana_sudu_ile_qidalandirilmasi_2000_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34966,7 +34966,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_7AE099312A", .name = "admin.opendata.az - "
       "ovculuq_teserrufatlarinin_esas_iqtisadi_gostericileri",
     .name_ja = "admin.opendata.az - ovculuq_teserrufatlarinin_esas_iqtisadi_gostericileri",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35266,7 +35266,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_B706E8D91E", .name = "admin.opendata.az - Peşəkar teatrlar (ilin sonuna) - CSV (3–6 ay "
       "ərzində silinəcək)",
     .name_ja = "admin.opendata.az - Peşəkar teatrlar (ilin sonuna) - CSV (3–6 ay ərzində silinəcək)",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35306,7 +35306,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_C5188610D7", .name = "admin.opendata.az - "
       "pesekar_teatrlar_ilin_sonuna_1990_2025_ci_iller",
     .name_ja = "admin.opendata.az - pesekar_teatrlar_ilin_sonuna_1990_2025_ci_iller",
-    .category = "open-data", .portal = "https://admin.opendata.az",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://admin.opendata.az",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

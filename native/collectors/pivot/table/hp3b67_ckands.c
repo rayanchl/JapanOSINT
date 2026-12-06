@@ -594,7 +594,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_93376906A5", .name = "data.santamonica.gov - T_1_Bike_Volumes.csv",
     .name_ja = "data.santamonica.gov - T_1_Bike_Volumes.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -670,7 +670,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_13BF1042B1", .name = "data.santamonica.gov - ql_economicdemographics.csv",
     .name_ja = "data.santamonica.gov - ql_economicdemographics.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -689,7 +689,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D70CE5921C", .name = "data.santamonica.gov - QL_EducationAttainmentDemographics.csv",
     .name_ja = "data.santamonica.gov - QL_EducationAttainmentDemographics.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -727,7 +727,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A0C8C0C890", .name = "data.santamonica.gov - RC_3_MunicipalEnergyUse.csv",
     .name_ja = "data.santamonica.gov - RC_3_MunicipalEnergyUse.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -860,7 +860,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B70A59A27E", .name = "data.santamonica.gov - Community_Energy_Use.csv",
     .name_ja = "data.santamonica.gov - Community_Energy_Use.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -880,7 +880,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_6181AD4A13", .name = "data.santamonica.gov - "
       "CECP6_Sustainable_Community_Involvement.csv",
     .name_ja = "data.santamonica.gov - CECP6_Sustainable_Community_Involvement.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -919,7 +919,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B4EDC38726", .name = "data.santamonica.gov - HD_5_Youth_Education.csv",
     .name_ja = "data.santamonica.gov - HD_5_Youth_Education.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -938,7 +938,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DC5C14E25B", .name = "data.santamonica.gov - CECP1_Voter_Participation.csv",
     .name_ja = "data.santamonica.gov - CECP1_Voter_Participation.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_government", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -976,7 +976,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7766376EA3", .name = "data.santamonica.gov - SLE9_Sustainable_Business_Community3.csv",
     .name_ja = "data.santamonica.gov - SLE9_Sustainable_Business_Community3.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1014,7 +1014,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_94E32B8393", .name = "data.santamonica.gov - SLE_6_Ecconomic_Health.csv",
     .name_ja = "data.santamonica.gov - SLE_6_Ecconomic_Health.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1071,7 +1071,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_74118038B0", .name = "data.santamonica.gov - SLE_1_Wages.csv",
     .name_ja = "data.santamonica.gov - SLE_1_Wages.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1128,7 +1128,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7493F73068", .name = "data.santamonica.gov - OSLU2_Trees.csv",
     .name_ja = "data.santamonica.gov - OSLU2_Trees.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1147,7 +1147,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F7AFE2396F", .name = "data.santamonica.gov - T_6_Bike_Facilities.csv",
     .name_ja = "data.santamonica.gov - T_6_Bike_Facilities.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1185,7 +1185,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BAEC6B9B09", .name = "data.santamonica.gov - T_8_BBBRidership.csv",
     .name_ja = "data.santamonica.gov - T_8_BBBRidership.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1204,7 +1204,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7DDBDC0AD6", .name = "data.santamonica.gov - T_9_Alt_Fuel_Fleet.csv",
     .name_ja = "data.santamonica.gov - T_9_Alt_Fuel_Fleet.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1223,7 +1223,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4B68F97701", .name = "data.santamonica.gov - T_7_ElectricVehicles.csv",
     .name_ja = "data.santamonica.gov - T_7_ElectricVehicles.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1261,7 +1261,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B54C494268", .name = "data.santamonica.gov - EPH_BeachQuality.csv",
     .name_ja = "data.santamonica.gov - EPH_BeachQuality.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1280,7 +1280,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DC683E2E73", .name = "data.santamonica.gov - RC_1_Solid_Waste_2021.csv",
     .name_ja = "data.santamonica.gov - RC_1_Solid_Waste_2021.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1300,7 +1300,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_45B727C8FF", .name = "data.santamonica.gov - "
       "EPH_4_Residential_Household_Hazardous_Waste_2.csv",
     .name_ja = "data.santamonica.gov - EPH_4_Residential_Household_Hazardous_Waste_2.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1319,7 +1319,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BC3643BC8F", .name = "data.santamonica.gov - RC_2_Water_Use-2.csv",
     .name_ja = "data.santamonica.gov - RC_2_Water_Use-2.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3369,7 +3369,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C75A2A3AA8", .name = "data.chhs.ca.gov - Respiratory Virus Dashboard",
     .name_ja = "data.chhs.ca.gov - Respiratory Virus Dashboard",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3388,7 +3388,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8593202ECF", .name = "data.chhs.ca.gov - Respiratory Virus Dashboard Data Dictionary",
     .name_ja = "data.chhs.ca.gov - Respiratory Virus Dashboard Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3407,7 +3407,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CA99B10133", .name = "data.chhs.ca.gov - CSV",
     .name_ja = "data.chhs.ca.gov - CSV",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3905,7 +3905,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3795C7F08A", .name = "data.chhs.ca.gov - Facility Listing Data Dictionary",
     .name_ja = "data.chhs.ca.gov - Facility Listing Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4122,7 +4122,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_39BED88DB8", .name = "data.chhs.ca.gov - IDB PROVISIONAL COUNTS CURRENT Q",
     .name_ja = "data.chhs.ca.gov - IDB PROVISIONAL COUNTS CURRENT Q",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4263,7 +4263,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_319505244E", .name = "data.chhs.ca.gov - CDPH Mpox Dashboard Data",
     .name_ja = "data.chhs.ca.gov - CDPH Mpox Dashboard Data",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4282,7 +4282,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4AFC84253E", .name = "data.chhs.ca.gov - Data Dictionary - CDPH Mpox Dashboard Dataset",
     .name_ja = "data.chhs.ca.gov - Data Dictionary - CDPH Mpox Dashboard Dataset",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4385,7 +4385,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F1EFC8D6E5", .name = "data.santamonica.gov - EPH_3_Air_Quality.csv",
     .name_ja = "data.santamonica.gov - EPH_3_Air_Quality.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4404,7 +4404,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9B9F7D7B09", .name = "data.santamonica.gov - RC_5_GHG_Emissions.csv",
     .name_ja = "data.santamonica.gov - RC_5_GHG_Emissions.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4896,7 +4896,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E6F9D7125B", .name = "data.neolaiacampus.eu - OU EU Funded projects v2.0",
     .name_ja = "data.neolaiacampus.eu - OU EU Funded projects v2.0",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4915,7 +4915,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D19B13EFA5", .name = "data.neolaiacampus.eu - OSTRAVA EU funded projects 2021-2027.csv",
     .name_ja = "data.neolaiacampus.eu - OSTRAVA EU funded projects 2021-2027.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5054,7 +5054,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7A3BE88680", .name = "data.neolaiacampus.eu - NEOLAiA Degree programs 24-25",
     .name_ja = "data.neolaiacampus.eu - NEOLAiA Degree programs 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5073,7 +5073,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_5DEB01C986", .name = "data.neolaiacampus.eu - SVK Degree programs 24-25",
     .name_ja = "data.neolaiacampus.eu - SVK Degree programs 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5132,7 +5132,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E3485D0C10", .name = "data.neolaiacampus.eu - unisa-timeline v 2.0",
     .name_ja = "data.neolaiacampus.eu - unisa-timeline v 2.0",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5151,7 +5151,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_217450CC5F", .name = "data.neolaiacampus.eu - unisa-timeline",
     .name_ja = "data.neolaiacampus.eu - unisa-timeline",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5170,7 +5170,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E6A0C649DF", .name = "data.neolaiacampus.eu - UJA degree programs ay 24-25",
     .name_ja = "data.neolaiacampus.eu - UJA degree programs ay 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5272,7 +5272,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_01E7C1050E", .name = "data.neolaiacampus.eu - UT Dataset Degress_23-24",
     .name_ja = "data.neolaiacampus.eu - UT Dataset Degress_23-24",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5291,7 +5291,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C785457F4B", .name = "data.neolaiacampus.eu - OU Degree programs 24-25",
     .name_ja = "data.neolaiacampus.eu - OU Degree programs 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5310,7 +5310,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_542A6C66E7", .name = "data.neolaiacampus.eu - ORU degree programs aa 2024-2025",
     .name_ja = "data.neolaiacampus.eu - ORU degree programs aa 2024-2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5329,7 +5329,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6AEF19071D", .name = "data.neolaiacampus.eu - UNISA degree programs 24-25",
     .name_ja = "data.neolaiacampus.eu - UNISA degree programs 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5368,7 +5368,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1E26651ACC", .name = "data.neolaiacampus.eu - UNIC degree programs 2024_25",
     .name_ja = "data.neolaiacampus.eu - UNIC degree programs 2024_25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5387,7 +5387,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9BC6118889", .name = "data.neolaiacampus.eu - USV Degree Programs 24-25",
     .name_ja = "data.neolaiacampus.eu - USV Degree Programs 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5406,7 +5406,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6029E9C5E7", .name = "data.neolaiacampus.eu - UT – DEGREE PROGRAMS 2024-2025",
     .name_ja = "data.neolaiacampus.eu - UT – DEGREE PROGRAMS 2024-2025",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5702,7 +5702,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6982F786DD", .name = "openregina.ca - J Johnston R Morgan 2 October 5 2022 Attachment",
     .name_ja = "openregina.ca - J Johnston R Morgan 2 October 5 2022 Attachment",
-    .category = "open-data", .portal = "https://openregina.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://openregina.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6728,7 +6728,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6C082CE24E", .name = "opendata.gov.je - All long-standing indicators for all-sector",
     .name_ja = "opendata.gov.je - All long-standing indicators for all-sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6748,7 +6748,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5B77AF88D6", .name = "opendata.gov.je - All long-standing indicators for finance "
       "sector",
     .name_ja = "opendata.gov.je - All long-standing indicators for finance sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6768,7 +6768,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_27EC77CA24", .name = "opendata.gov.je - All long-standing indicators for non-finance "
       "sector",
     .name_ja = "opendata.gov.je - All long-standing indicators for non-finance sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6787,7 +6787,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_75D3A1013F", .name = "opendata.gov.je - 2009-2024 Indicators for all sectors",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for all sectors",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6806,7 +6806,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_63B49DAA5A", .name = "opendata.gov.je - 2009-2024 Indicators for the finance sector",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the finance sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6826,7 +6826,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_55423DAF61", .name = "opendata.gov.je - 2010-2024 Additional indicators for the "
       "finance sector",
     .name_ja = "opendata.gov.je - 2010-2024 Additional indicators for the finance sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6846,7 +6846,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B95ACF1856", .name = "opendata.gov.je - 2009-2024 Indicators for the non-finance "
       "sector",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the non-finance sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6866,7 +6866,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0DC9133D13", .name = "opendata.gov.je - 2009-2024 Indicators for the construction "
       "sector",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the construction sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6926,7 +6926,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A525441CB0", .name = "opendata.gov.je - 2009-2024 Indicators for the other non-finance "
       "sector",
     .name_ja = "opendata.gov.je - 2009-2024 Indicators for the other non-finance sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7145,7 +7145,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_765CB38E99", .name = "opendata.gov.je - Gluten Free Vouchers",
     .name_ja = "opendata.gov.je - Gluten Free Vouchers",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7480,7 +7480,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_24177E282F", .name = "opendata.gov.je - Employees by residential status and age",
     .name_ja = "opendata.gov.je - Employees by residential status and age",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7499,7 +7499,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_87D2F0A200", .name = "opendata.gov.je - Employees with a second job by sector",
     .name_ja = "opendata.gov.je - Employees with a second job by sector",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7519,7 +7519,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_4A6AD2AD61", .name = "opendata.gov.je - Employees with a second job by self-declared "
       "nationality",
     .name_ja = "opendata.gov.je - Employees with a second job by self-declared nationality",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7539,7 +7539,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D0AE57E2DE", .name = "opendata.gov.je - Contracted hours - mean",
     .name_ja = "opendata.gov.je - Contracted hours - mean",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7558,7 +7558,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F4B59BFABC", .name = "opendata.gov.je - Contracted hours - median",
     .name_ja = "opendata.gov.je - Contracted hours - median",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7577,7 +7577,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C52CFD241A", .name = "opendata.gov.je - Contracted hours - mode",
     .name_ja = "opendata.gov.je - Contracted hours - mode",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7986,7 +7986,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B7C23ED97D", .name = "opendata.gov.je - Annual median age of mothers",
     .name_ja = "opendata.gov.je - Annual median age of mothers",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8024,7 +8024,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4DF3D6AF0E", .name = "opendata.gov.je - Annual fertility rate",
     .name_ja = "opendata.gov.je - Annual fertility rate",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8043,7 +8043,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_94FE62D558", .name = "opendata.gov.je - Termination of pregnancy",
     .name_ja = "opendata.gov.je - Termination of pregnancy",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8063,7 +8063,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_41801EFCBC", .name = "opendata.gov.je - Termination of pregnancy to women under 20 and "
       "20-24",
     .name_ja = "opendata.gov.je - Termination of pregnancy to women under 20 and 20-24",
-    .category = "open-data", .portal = "https://opendata.gov.je",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://opendata.gov.je",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8542,7 +8542,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_28A3B25819", .name = "data.qld.gov.au - cps-locations",
     .name_ja = "data.qld.gov.au - cps-locations",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_energy_utilities", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8561,7 +8561,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D6F189D4FD", .name = "data.qld.gov.au - Colmslie",
     .name_ja = "data.qld.gov.au - Colmslie",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11028,7 +11028,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_DEBB11BCD1", .name = "data.qld.gov.au - Consultancies and contractors 2019/20 Office "
       "of the Information Commissioner",
     .name_ja = "data.qld.gov.au - Consultancies and contractors 2019/20 Office of the Information Commissioner",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11049,7 +11049,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_CC93D7C012", .name = "data.qld.gov.au - Consultancies and contractors 2018/19 Office "
       "of the Information Commissioner",
     .name_ja = "data.qld.gov.au - Consultancies and contractors 2018/19 Office of the Information Commissioner",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11070,7 +11070,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5A1DFDD4A1", .name = "data.qld.gov.au - Consultancies and contractors - financial year "
       "2012 to 2016",
     .name_ja = "data.qld.gov.au - Consultancies and contractors - financial year 2012 to 2016",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11090,7 +11090,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D442EEFDFB", .name = "data.qld.gov.au - Consultancies and contractors 2017/18",
     .name_ja = "data.qld.gov.au - Consultancies and contractors 2017/18",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11110,7 +11110,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8677727CF1", .name = "data.qld.gov.au - Consultancies and contractors report 2021-22",
     .name_ja = "data.qld.gov.au - Consultancies and contractors report 2021-22",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11130,7 +11130,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A838D9EFBC", .name = "data.qld.gov.au - Consultancies and contractors report 2022-23",
     .name_ja = "data.qld.gov.au - Consultancies and contractors report 2022-23",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11150,7 +11150,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BFED054A60", .name = "data.qld.gov.au - Consultancies and contractors report 2023-24",
     .name_ja = "data.qld.gov.au - Consultancies and contractors report 2023-24",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11170,7 +11170,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_811AB70D34", .name = "data.qld.gov.au - Consultancies and contractors 2024-25",
     .name_ja = "data.qld.gov.au - Consultancies and contractors 2024-25",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11190,7 +11190,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2818389D7D", .name = "data.qld.gov.au - Consultancies and contractors",
     .name_ja = "data.qld.gov.au - Consultancies and contractors",
-    .category = "open-data", .portal = "https://data.qld.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://data.qld.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14396,7 +14396,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5E8AA1DA51", .name = "donnees.ville.montreal.qc.ca - IQA détaillé par station en temps "
       "réel (Quotidien)",
     .name_ja = "donnees.ville.montreal.qc.ca - IQA détaillé par station en temps réel (Quotidien)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14417,7 +14417,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_44DEA8D8C0", .name = "donnees.ville.montreal.qc.ca - IQA par station en temps réel "
       "(Quotidien)",
     .name_ja = "donnees.ville.montreal.qc.ca - IQA par station en temps réel (Quotidien)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14535,7 +14535,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C314CD1812", .name = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (2022 à ce jour)",
     .name_ja = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (2022 à ce jour)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_government", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14556,7 +14556,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_ADA237E7D4", .name = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (archives 2019 à "
       "2021)",
     .name_ja = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (archives 2019 à 2021)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_government", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14577,7 +14577,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_7EFBD70F76", .name = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (archives 2014 à "
       "2016)",
     .name_ja = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (archives 2014 à 2016)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_government", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14598,7 +14598,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_AB795F34C7", .name = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (archives 2016 à "
       "2018)",
     .name_ja = "donnees.ville.montreal.qc.ca - Requêtes 3-1-1 (archives 2016 à 2018)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_government", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14997,7 +14997,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_05AA160367", .name = "donnees.ville.montreal.qc.ca - Résultats du dépistage des "
       "entrées de service en plomb",
     .name_ja = "donnees.ville.montreal.qc.ca - Résultats du dépistage des entrées de service en plomb",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15772,7 +15772,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FAF7785576", .name = "donnees.ville.montreal.qc.ca - Ordres de travail émis",
     .name_ja = "donnees.ville.montreal.qc.ca - Ordres de travail émis",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15793,7 +15793,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_852AE5FDFA", .name = "donnees.ville.montreal.qc.ca - Actions posées sur les ordres de "
       "travail",
     .name_ja = "donnees.ville.montreal.qc.ca - Actions posées sur les ordres de travail",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15832,7 +15832,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_ACF9AA7AEE", .name = "donnees.ville.montreal.qc.ca - Places",
     .name_ja = "donnees.ville.montreal.qc.ca - Places",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15851,7 +15851,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8F88342C1F", .name = "donnees.ville.montreal.qc.ca - Réglementations",
     .name_ja = "donnees.ville.montreal.qc.ca - Réglementations",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15870,7 +15870,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A71A061234", .name = "donnees.ville.montreal.qc.ca - EmplacementReglementation",
     .name_ja = "donnees.ville.montreal.qc.ca - EmplacementReglementation",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15890,7 +15890,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E3081A63C9", .name = "donnees.ville.montreal.qc.ca - ReglementationPeriode",
     .name_ja = "donnees.ville.montreal.qc.ca - ReglementationPeriode",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15910,7 +15910,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6F2436B0AF", .name = "donnees.ville.montreal.qc.ca - Periodes",
     .name_ja = "donnees.ville.montreal.qc.ca - Periodes",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15929,7 +15929,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B49FB08BEB", .name = "donnees.ville.montreal.qc.ca - BornesSurRue",
     .name_ja = "donnees.ville.montreal.qc.ca - BornesSurRue",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15948,7 +15948,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BA3B1F36A3", .name = "donnees.ville.montreal.qc.ca - BornesHorsRue",
     .name_ja = "donnees.ville.montreal.qc.ca - BornesHorsRue",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15967,7 +15967,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F23C030029", .name = "donnees.ville.montreal.qc.ca - DateExportation",
     .name_ja = "donnees.ville.montreal.qc.ca - DateExportation",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16379,7 +16379,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_05FB8B4ACF", .name = "donnees.ville.montreal.qc.ca - Mesure harmonisée des délais de "
       "permis",
     .name_ja = "donnees.ville.montreal.qc.ca - Mesure harmonisée des délais de permis",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_housing_planning", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16593,7 +16593,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E115F9A8F5", .name = "donnees.ville.montreal.qc.ca - Liste des fournisseurs",
     .name_ja = "donnees.ville.montreal.qc.ca - Liste des fournisseurs",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16612,7 +16612,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B1E2BCA579", .name = "donnees.ville.montreal.qc.ca - Catégories des fournisseurs",
     .name_ja = "donnees.ville.montreal.qc.ca - Catégories des fournisseurs",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16632,7 +16632,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_F8DBD1E1EA", .name = "donnees.ville.montreal.qc.ca - Permis de construction, "
       "transformation et démolition",
     .name_ja = "donnees.ville.montreal.qc.ca - Permis de construction, transformation et démolition",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_housing_planning", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16653,7 +16653,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_15CD867FEE", .name = "donnees.ville.montreal.qc.ca - Statistiques sur les permis de "
       "construction, transformation et démolition",
     .name_ja = "donnees.ville.montreal.qc.ca - Statistiques sur les permis de construction, transformation et démolition",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_housing_planning", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16878,7 +16878,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2F1FF51B2E", .name = "data.neolaiacampus.eu - UNISA Degree Programs 23-24 v 2.0",
     .name_ja = "data.neolaiacampus.eu - UNISA Degree Programs 23-24 v 2.0",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16897,7 +16897,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_AB330E269A", .name = "data.neolaiacampus.eu - UNISA - DEGREE PROGRAMS 23-24.csv",
     .name_ja = "data.neolaiacampus.eu - UNISA - DEGREE PROGRAMS 23-24.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16916,7 +16916,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4D4910A9A0", .name = "data.neolaiacampus.eu - SVAKO Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - SVAKO Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16935,7 +16935,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_B6850AEC01", .name = "data.neolaiacampus.eu - UNIBI Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - UNIBI Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16954,7 +16954,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_C78934EE89", .name = "data.neolaiacampus.eu - UNIC_degree dataset 23-24 v2.0.csv",
     .name_ja = "data.neolaiacampus.eu - UNIC_degree dataset 23-24 v2.0.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16973,7 +16973,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A7D2BE1405", .name = "data.neolaiacampus.eu - UNIC Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - UNIC Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16992,7 +16992,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_54B9B64431", .name = "data.neolaiacampus.eu - UJA Degree Dataset V2.0",
     .name_ja = "data.neolaiacampus.eu - UJA Degree Dataset V2.0",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17011,7 +17011,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9D353807D3", .name = "data.neolaiacampus.eu - UJA Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - UJA Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17030,7 +17030,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6C3A80E3ED", .name = "data.neolaiacampus.eu - ORU Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - ORU Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17049,7 +17049,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_6E55B84D70", .name = "data.neolaiacampus.eu - USV Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - USV Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17068,7 +17068,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BD80D62D38", .name = "data.neolaiacampus.eu - OU Dataset Degress_23-34.csv",
     .name_ja = "data.neolaiacampus.eu - OU Dataset Degress_23-34.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17087,7 +17087,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_031FB8EB10", .name = "data.neolaiacampus.eu - UNIBI Degree programs 24-25",
     .name_ja = "data.neolaiacampus.eu - UNIBI Degree programs 24-25",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17241,7 +17241,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_286916ADB4", .name = "data.neolaiacampus.eu - v 2.0_Universities_of_european_alliances",
     .name_ja = "data.neolaiacampus.eu - v 2.0_Universities_of_european_alliances",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17261,7 +17261,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_B6D7EF6D13", .name = "data.neolaiacampus.eu - v "
       "1.0_Universities_of_European_Alliances.csv",
     .name_ja = "data.neolaiacampus.eu - v 1.0_Universities_of_European_Alliances.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17281,7 +17281,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_0986262B92", .name = "data.neolaiacampus.eu - SVAKO Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - SVAKO Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17300,7 +17300,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A34534F993", .name = "data.neolaiacampus.eu - UT Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - UT Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17319,7 +17319,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DDDD6F5DC2", .name = "data.neolaiacampus.eu - USV Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - USV Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17338,7 +17338,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7AF968AD25", .name = "data.neolaiacampus.eu - UNIC Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - UNIC Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17357,7 +17357,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_3B0419B8F8", .name = "data.neolaiacampus.eu - UNIBI Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - UNIBI Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17376,7 +17376,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_138166FF40", .name = "data.neolaiacampus.eu - UJA Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - UJA Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17395,7 +17395,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_2D1381D4C0", .name = "data.neolaiacampus.eu - ORU Timeline v.2.0",
     .name_ja = "data.neolaiacampus.eu - ORU Timeline v.2.0",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17414,7 +17414,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_41237FB32C", .name = "data.neolaiacampus.eu - Orebro Uni Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - Orebro Uni Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17433,7 +17433,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A4F3F3BCC3", .name = "data.neolaiacampus.eu - OU Timeline.csv",
     .name_ja = "data.neolaiacampus.eu - OU Timeline.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17453,7 +17453,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_565A6EECF6", .name = "data.neolaiacampus.eu - "
       "NEOLAiA-Degree-Dataset-23-24-complete.csv",
     .name_ja = "data.neolaiacampus.eu - NEOLAiA-Degree-Dataset-23-24-complete.csv",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17472,7 +17472,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D7A0B70B5F", .name = "data.neolaiacampus.eu - v 3.0_european_alliances",
     .name_ja = "data.neolaiacampus.eu - v 3.0_european_alliances",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17491,7 +17491,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A39C8AFD29", .name = "data.neolaiacampus.eu - v 2.0_european_alliances",
     .name_ja = "data.neolaiacampus.eu - v 2.0_european_alliances",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17510,7 +17510,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FB088728EA", .name = "data.neolaiacampus.eu - v 1.0_european_alliances",
     .name_ja = "data.neolaiacampus.eu - v 1.0_european_alliances",
-    .category = "open-data", .portal = "https://data.neolaiacampus.eu",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.neolaiacampus.eu",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19591,7 +19591,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_053AD895A5", .name = "opendata.transport.nsw.gov.au - Fare Compliance Survey Results "
       "Data",
     .name_ja = "opendata.transport.nsw.gov.au - Fare Compliance Survey Results Data",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19671,7 +19671,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_13E944FF3B", .name = "opendata.transport.nsw.gov.au - IC-Hunter Line - Up",
     .name_ja = "opendata.transport.nsw.gov.au - IC-Hunter Line - Up",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19690,7 +19690,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_CF8A28048D", .name = "opendata.transport.nsw.gov.au - IC-Hunter Line - Dn",
     .name_ja = "opendata.transport.nsw.gov.au - IC-Hunter Line - Dn",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19709,7 +19709,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8DD1BF00B6", .name = "opendata.transport.nsw.gov.au - South Coast - diesels",
     .name_ja = "opendata.transport.nsw.gov.au - South Coast - diesels",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19728,7 +19728,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_BF00859FE5", .name = "opendata.transport.nsw.gov.au - Southern Highlands",
     .name_ja = "opendata.transport.nsw.gov.au - Southern Highlands",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19748,7 +19748,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_A9384CAC2E", .name = "opendata.transport.nsw.gov.au - West Blue Mountains (diesels 2N "
       "or WN sets)",
     .name_ja = "opendata.transport.nsw.gov.au - West Blue Mountains (diesels 2N or WN sets)",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19768,7 +19768,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4AC301C93A", .name = "opendata.transport.nsw.gov.au - North Coast services",
     .name_ja = "opendata.transport.nsw.gov.au - North Coast services",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19787,7 +19787,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_DA7DF2FD35", .name = "opendata.transport.nsw.gov.au - North West services",
     .name_ja = "opendata.transport.nsw.gov.au - North West services",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19806,7 +19806,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_80A24F5AF6", .name = "opendata.transport.nsw.gov.au - West and Broken Hill services",
     .name_ja = "opendata.transport.nsw.gov.au - West and Broken Hill services",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19825,7 +19825,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_910B3E710B", .name = "opendata.transport.nsw.gov.au - Canberra services",
     .name_ja = "opendata.transport.nsw.gov.au - Canberra services",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19844,7 +19844,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_75B61B11F1", .name = "opendata.transport.nsw.gov.au - Griffith services",
     .name_ja = "opendata.transport.nsw.gov.au - Griffith services",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19863,7 +19863,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7EB898C2F9", .name = "opendata.transport.nsw.gov.au - Melbourne services",
     .name_ja = "opendata.transport.nsw.gov.au - Melbourne services",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20362,7 +20362,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_5BC14CBA7D", .name = "opendata.transport.nsw.gov.au - Digital Equity and Inclusion in "
       "Western Parkland City - Data in CSV Format",
     .name_ja = "opendata.transport.nsw.gov.au - Digital Equity and Inclusion in Western Parkland City - Data in CSV Format",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_geo", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20403,7 +20403,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_FDD04C3F51", .name = "opendata.transport.nsw.gov.au - NSW Public Holidays",
     .name_ja = "opendata.transport.nsw.gov.au - NSW Public Holidays",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20764,7 +20764,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_9B8624DE66", .name = "donnees.ville.montreal.qc.ca - Offres d'emploi et statistiques "
       "de postulation",
     .name_ja = "donnees.ville.montreal.qc.ca - Offres d'emploi et statistiques de postulation",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_economy", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22129,7 +22129,7 @@ static const hp_source HP3B67_CKANDS[] = {
   { .id = "JO67_CKANDS_0AFFF0A0CB", .name = "opendata.transport.nsw.gov.au - Historic Alerts - June to "
       "December 2017",
     .name_ja = "opendata.transport.nsw.gov.au - Historic Alerts - June to December 2017",
-    .category = "open-data", .portal = "https://opendata.transport.nsw.gov.au",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://opendata.transport.nsw.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23894,7 +23894,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_089863131E", .name = "dados.portoalegre.rs.gov.br - Itinerário - Ônibus",
     .name_ja = "dados.portoalegre.rs.gov.br - Itinerário - Ônibus",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23913,7 +23913,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_F8599D75C9", .name = "dados.portoalegre.rs.gov.br - Tabela Horária - Ônibus",
     .name_ja = "dados.portoalegre.rs.gov.br - Tabela Horária - Ônibus",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23933,7 +23933,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E20A5AD7B9", .name = "dados.portoalegre.rs.gov.br - Frota - Ônibus",
     .name_ja = "dados.portoalegre.rs.gov.br - Frota - Ônibus",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23952,7 +23952,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_4852942127", .name = "dados.portoalegre.rs.gov.br - Frota - Lotação",
     .name_ja = "dados.portoalegre.rs.gov.br - Frota - Lotação",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23971,7 +23971,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_194E17485F", .name = "dados.portoalegre.rs.gov.br - Frota - Táxi",
     .name_ja = "dados.portoalegre.rs.gov.br - Frota - Táxi",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23990,7 +23990,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_82DAAC1C1C", .name = "dados.portoalegre.rs.gov.br - Frota Escolar",
     .name_ja = "dados.portoalegre.rs.gov.br - Frota Escolar",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24009,7 +24009,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1BCA87C545", .name = "dados.portoalegre.rs.gov.br - Pontos - Táxi",
     .name_ja = "dados.portoalegre.rs.gov.br - Pontos - Táxi",
-    .category = "open-data", .portal = "https://dados.portoalegre.rs.gov.br",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://dados.portoalegre.rs.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24919,7 +24919,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_7409DEE7BF", .name = "data.chhs.ca.gov - 2011-2018 Data Dictionary",
     .name_ja = "data.chhs.ca.gov - 2011-2018 Data Dictionary",
-    .category = "open-data", .portal = "https://data.chhs.ca.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_health", .portal = "https://data.chhs.ca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
