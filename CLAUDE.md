@@ -1606,7 +1606,163 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 114,418** (2026-12-05, `make source-count`, the
+**The registered count is 114,555** (2026-12-06, `make source-count` on the
+merge with main's 114,418, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors recomputed on the merged tree): main's
+114,418 plus **batch 70's 137 rows** — 119 the engine has read, 15 that need a
+credential, 3 registered down. It was 111,697 after the first pass (2026-12-04:
+111,604 plus 93), which is what the next paragraphs describe; the second pass
+follows them. The owner's
+instruction was "take all the sources OSINTsaas has that JapanOSINT lacks and
+add them to JapanOSINT". OSINTsaas is the sibling project `username_osint.c`
+was ported from: a 2,224-row catalogue (148 rows callable, the rest bare site
+URLs) and 112 hand-written handlers. **"All" came to 93, because most of it was
+already here and most of the rest is not a source under rule 1.** Every missing
+source was a candidate, what shipped is what passed the gates, and everything
+else is recorded with the stage that stopped it
+(`docs/rejected-sources-batch70.tsv`, 610 rows, and
+`docs/rejected-sources-batch70.reference.tsv`, one row for each of the 2,076
+reference rows). Four beats, in the order worked:
+
+* **`catalogue` — the 148 callable rows: 23 ship as 16 pivots**
+  (`hp3b70_catalogue.c`). Compared at ENDPOINT level with
+  `batch_exclusions.norm` against `--dump-urls`, not by domain: 61 exact, 40
+  the same host and path, 30 the same host, 17 absent. Read one by one, 104
+  were already registered (a different page size or parameter order is not a
+  new source), 13 need a key that is not set here and were not called
+  (`credential`), 5 failed the probe (three 404s, a 302 to a validation error,
+  an Akamai 403), 2 take a coordinate pair that no engine token splits, and 1
+  (keys.openpgp.org) answers an armored key block no mode reads. Shipped: SSL
+  Labs, binlist, openIBAN, proxycheck, Local Calling Guide, ReceitaWS, arXiv by
+  id, the ORCID record, HackerTarget reverse IP, OpenAlex by DOI and by ORCID,
+  Semantic Scholar by DOI, Open Library by ISBN, the npm latest manifest,
+  Arquivo.pt's CDX index, and OSV by package URL. Engine reading: 16 of 16
+  `OK`, emitted equal to available.
+* **Three things that beat taught.** (1) **Eight catalogue rows were one
+  endpoint**: `POST api.osv.dev/v1/query` with a different ecosystem word, which
+  `batch_exclusions` reads as seven duplicates. They ship as one row whose
+  entity is a package URL (`pkg:npm/lodash`), which names the ecosystem itself.
+  (2) **A POST-body pivot could not be proven by either gate**: the probe asked
+  it about the fixed word "tokyo" and `audit_batch_emit.py` ran it with no
+  entity (`NO_ENTITY_RECOVERED`). `probe_entity=` is a documentation opt both
+  tools now read (`gen_hp_batch.py` `DOC_OPTS`); the engine never sees it.
+  (3) **A single-object answer needs `array_path=.`**: without it the engine
+  took the densest array inside the object, and the first engine run emitted
+  ReceitaWS's 41 partners, OpenAlex's 105 affiliations and Semantic Scholar's 8
+  authors as the records, each `OK` and each the wrong thing. The probe's
+  `json:qsa 41` was the tell. 11 of the 16 rows carry it.
+* **`--check-filter` could not make its comparison on 10 of the 16**, and the
+  TSV says so per row (`FILTER_UNCHECKED`) rather than `PASS`: an identifier
+  lookup refuses an impossible identifier with a 400, or answers one object
+  either way. No row read `FILTER_IGNORED`. Two readings on that beat were of
+  THIS ENVIRONMENT's address, not of the source: proxycheck answered "100
+  queries exhausted" and HackerTarget "API count exceeded" on 2026-12-04 and
+  both passed from another egress address the next day.
+* **`handlers` — 1,072 distinct URLs in `osint_tools/*.c`: 2 ship**
+  (`hp3b70_handlers.c`). 647 are registered at exact-endpoint level. Of the
+  other 425, nine API-shaped endpoints were authored as rows: vPIC `decodewmi`
+  and EDGAR's company-name search ship (the second walks `start=`, 262 of 262
+  over 8 pages for a broad name); six failed the probe (Ahmia, GDELT GEO
+  without a mode, GeoGratis, HMRC VAT v1 and an OFAC path all 404, BGPView
+  unreachable); ARIN Whois-RWS passed every gate and was held back by hand as
+  the registered RDAP record in another serialisation. The remainder are
+  recorded by URL shape and were NOT fetched: 239 HTML search or profile pages
+  the handler hands to a model or returns as a link (rule 1), 128 parameter or
+  documentation variants on a registered host, 32 keyed, 8 inexpressible, 4
+  not authored.
+* **Username sites: nothing to add.** `username_osint_platforms.inc` holds 511
+  entries and OSINTsaas's table holds 511; a template-level diff of its five
+  username handlers against this tree's lists leaves 11 URLs, all API calls
+  that are registered, keyed, or two-part (WebFinger).
+* **`reffeeds` — the 2,076 reference rows: 75 feeds ship**
+  (`hp3b70_reffeeds.c`). These rows have no request template, so the only
+  honest candidate is what the site itself declares. 477 hosts are already
+  read. `--discover-feeds` over the other 1,599: 1,034 homepages answered, 135
+  feeds declared on 115 hosts, 110 `PASS`. Read by hand before authoring, 23
+  did not go on: 5 takeovers (the Anguilla FSC's lapsed domain serving a
+  Swedish cleaning company, OpenGrey's serving supplement reviews), 1 suspect,
+  2 placeholders, 6 format twins, 7 rankings of a collection a sibling row
+  reads, a 48,000-item listing sitemap and a third-party generated feed. Of
+  the 87 authored, 11 met a Cloudflare JS challenge and 1 a dropped
+  connection at the probe; 75 passed and the engine read 75 of 75 (`OK`, one
+  after a first-reading HTTP 500). 1,244 hosts answered and declare no feed,
+  241 did not answer.
+
+**The second pass (2026-12-06), and why unproven rows were admitted.** The
+owner read "93" and answered: "Redo the sources, I want you to recover a
+maximum; I know you have not tested them; we want the whole OSINTsaas package
+if possible." So a row that could not be PROVEN from this container is no
+longer rejected for that alone. It is registered in the forms this file already
+has for it, and nothing new was invented: a keyed row declares `key_env` and
+stores the needs-credential notice (rule 1) until the variable is set; a row
+that refused us is kept under rule 1b with a line in `docs/down-sources.tsv`.
+`docs/unproven-sources-batch70.tsv` lists all 18 with what would prove each.
+What stayed out is what is wrong rather than unproven. Counts added in that
+pass, measured:
+
+* **Proven, 26.** 12 feeds the first pass rejected at the probe; 2 coordinate
+  lookups; 11 site searches and 1 more feed found by discovery.
+* **Needs a credential, 15** (`hp3b70_keyed.c`, and OpenWeatherMap in
+  `hp3b70_coords.c`): Shodan host, Chainalysis, FEC by employer, Triage, EPO
+  OPS biblio, Libraries.io, Kaspersky OpenTIP, SecurityTrails (two), WeatherAPI,
+  Snusbase, Whoxy, Hybrid Analysis, GitLab code search. Each was run through
+  the binary and stores exactly one notice and makes no request. **Their field
+  names come from the publishers' documentation, not from an answer**, and each
+  description says so. Not registered: ACLED and Twilio (two credentials, and
+  `{keyb64}` encodes one), IMEI.info (the catalogue names a key and no place to
+  put it), ABN details (JSONP), Proxycurl and UniCourt (auth form unknown).
+* **Down, 3**: AnnualReports' company search (curl read 22 results, then the
+  probe and the engine were refused the same hour) and two declared feeds that
+  refused both discovery readings; their RSS shape is assumed.
+* **THE PROBE'S `CHALLENGE` WAS THE PROBE'S.** Eleven feeds read "JS challenge
+  (cf_chl_opt): no agent or pacing reaches it" on both passes. The engine read
+  all eleven, and the dropped connection beside them, 12 of 12 `OK`. The probe
+  is Python's TLS client and the engine is libcurl, and a CDN that fingerprints
+  the client tells them apart. **A `CHALLENGE` from `probe_hp_batch.py` is a
+  reading of urllib; give the row an engine run before rejecting it.**
+  `tools/classify_search_candidates.py` fetches through curl for that reason.
+* **Two engine additions, both small and tested.** `{qlat}`/`{qlon}` split a
+  "lat,lon" entity into the two parameters a reverse geocoder takes, and a row
+  using them does not fire for an entity that is not a pair (`hptest` 64–64e).
+  USGS events near a point and Nominatim reverse, both recorded as
+  inexpressible in the first pass, ship on it. `next_body` spends a cursor in
+  the BODY of the next POST (`hptest` 65–65c), so the OSV row follows
+  `next_page_token` instead of stopping at page 1; no live answer carried a
+  token (pkg:pypi/tensorflow: 861 of 861 in one page), so the fixture is the
+  only proof. `probe_entity` now also states the entity for a two-token URL.
+  Still inexpressible: a PTR lookup (reversed octets), OpenCorporates by
+  jurisdiction and number, OpenSky's epoch window, two QR-image readers.
+* **The 250 handler URLs classified by shape were fetched**, each with a real
+  entity and an impossible one: 75 are behind a bot wall or captcha for the
+  engine's client too (the people-search and phone directories), 39 are gone
+  (404/410), 33 did not connect, 15 refused otherwise, 12 answered JSON or XML
+  and are variants of registered endpoints, 72 are pages where no block of
+  links separates a real entity from an impossible one. **Three returned real
+  result rows** and two ship (Ghostarchive, onion.live); BAILII was already
+  read by `reg_courts.c`. A directory behind a captcha is not a source.
+* **The 1,484 feedless or unanswered reference hosts were asked what they
+  serve** (`tools/discover_search_endpoints.py`, ten shards): 923 roots
+  answered 200, 280 carry a search form, 124 a GET form with a recognisable
+  query field. Each of the 124 was asked a real word and an impossible one: 19
+  showed result links the impossible page lacks, 89 did not, 10 were walled.
+  9 of those ship as HTML pivots with the measured result prefix as
+  `href_must` (`hp3b70_refsearch.c`, beside the two handler searches), a tenth
+  is the down row, Data.gov's was re-pointed at its CKAN action and that
+  answered 404, and 8 were held back by hand (a prefix that was a category
+  menu, partial result sets, a metasearch). The retry of the 263
+  unanswered or failed homepages reached 27 and found one more feed.
+
+**What is still NOT done.** 1,200 API-worded links on those hosts
+(`swagger`, `developer`, `/api`) were collected and not read. The 89 forms
+that showed no result block were asked two generic words ("data", "bank"), so
+a register that only answers a name or a number reads as empty. POST forms were
+not tried. No WordPress route sweep was run over the reference hosts. The HTML
+pivots read the first result page. `BINLIST_BIN_LOOKUP` still sends every digit
+it is given (no engine token truncates), and SSL Labs has no cache-only form of
+`analyze`, so both remain described rather than constrained. `hptest` and the static gates were run on the final tree; the sanitizer and
+macOS jobs were not.
+
+**Main's count was 114,418** (2026-12-05, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 111,604 plus 69 NHSBSA tables restored and **batch 71's
 2,745 Socrata datasets** (`collectors/pivot/table/hp3b71_socrata.c`,
