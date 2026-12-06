@@ -2111,6 +2111,28 @@ int main(void) {
     ok(rc == 0 && got_addr && !shape, what);
   }
 
+  /* 10d. callook.info's answer for a callsign that is not licensed is
+   *      {"status":"INVALID"} at HTTP 200, and with nothing requiring a
+   *      licence field the engine stored it as one radio-licence record,
+   *      success=1 (pivot sweep 2026-12-04, finding C, for "Toyota"). The
+   *      measured bodies, on the shipped row. */
+  fx_reset();
+  fx_add("callook.info/TOYOTA/json", 200, "{\n    \"status\": \"INVALID\"\n}");
+  rc = run_source("CALLOOK_FCC_CALLSIGN", "Toyota");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 0, "10d: callook's INVALID answer is not a licence record"); }
+  fx_reset();
+  fx_add("callook.info/W1AW/json", 200,
+    "{\"status\":\"VALID\",\"type\":\"CLUB\",\"current\":{\"callsign\":\"W1AW\","
+    "\"operClass\":\"\"},\"name\":\"ARRL HQ OPERATORS CLUB\"}");
+  rc = run_source("CALLOOK_FCC_CALLSIGN", "W1AW");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 1, "10d: …and a VALID licence still is one"); }
+
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
    *      notice — 3 records plus the notice, and no shape notice, because the
