@@ -44,6 +44,11 @@ struct SourceDetailView: View {
     @State private var summaryLoading = false
     @State private var summaryError: String?
 
+    /// Runs read past the detail's latest 20 (`/api/sources/:id/logs`).
+    @State private var olderRuns: [SourceRunRow] = []
+    @State private var loadingOlderRuns = false
+    @State private var olderRunsError: String?
+
     @State private var running = false
     @State private var runNote: String?
     @State private var entityText = ""
@@ -103,6 +108,8 @@ struct SourceDetailView: View {
         healthSection(d)
         runSection(d)
         dataSection(d)
+        shapeSection(d)
+        mechanismSection(d)
         mapSection(d)
         scheduleSection(d)
         noticesSection(d)
@@ -415,6 +422,63 @@ struct SourceDetailView: View {
         }
     }
 
+    // MARK: - Data shape and mechanism
+
+    private func histText(_ values: [SourceCountedValue]?, shown: Int?, total: Int?) -> String {
+        let vs = values ?? []
+        if vs.isEmpty { return "none stored" }
+        var s = vs.map { $0.name + " " + SourceFormat.count($0.count) }.joined(separator: ", ")
+        if let t = total, t > vs.count {
+            s += " (top " + String(vs.count) + " of " + t.formatted() + ")"
+        }
+        return s
+    }
+
+    /// What was actually stored, by shape: record types, languages and the
+    /// property keys present on the most recent records, plus the bounding box
+    /// of the geocoded ones. All measured over this source's own rows.
+    @ViewBuilder
+    private func shapeSection(_ d: SourceDetailEnvelope) -> some View {
+        let x = d.data
+        if (x?.item_count ?? 0) > 0 {
+            section("Data shape") {
+                kv("Record types", histText(x?.record_types?.values, shown: x?.record_types?.shown, total: x?.record_types?.total))
+                kv("Languages", histText(x?.languages, shown: nil, total: nil))
+                let fields = x?.field_inventory
+                kv("Fields (sample of \(fields?.sample_size ?? 0))",
+                   histText(fields?.fields?.values, shown: fields?.fields?.shown, total: fields?.fields?.total))
+                if let b = x?.bbox, let a = b.min_lat, let o = b.min_lon, let c = b.max_lat, let e = b.max_lon {
+                    kv("Bounding box", String(format: "%.3f, %.3f → %.3f, %.3f", a, o, c, e))
+                } else {
+                    kv("Bounding box", "no geocoded records")
+                }
+                if let n = x?.db_text_bytes {
+                    kv("Stored text", Int(n).formatted() + " bytes (title + body + properties; not transfer size)")
+                }
+            }
+        }
+    }
+
+    /// How the source is fetched and parsed, as the server declares it: for an
+    /// hpengine row the request template, entity tokens, parsing keys, detail
+    /// hop and paging; for a hand-written collector the engine and its note.
+    @ViewBuilder
+    private func mechanismSection(_ d: SourceDetailEnvelope) -> some View {
+        let lines = d.engine?.lines() ?? []
+        section("Mechanism") {
+            if lines.isEmpty {
+                Text("The server did not declare a mechanism for this source.")
+                    .font(.caption2).foregroundStyle(theme.textMuted)
+                    .padding(8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(theme.surfaceElevated)
+            }
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                kv(line.label, line.text)
+            }
+        }
+    }
+
     // MARK: - Map
 
     /// Which map layer this source's records are drawn on, and how many of
@@ -580,7 +644,7 @@ struct SourceDetailView: View {
 
     @ViewBuilder
     private func runsSection(_ d: SourceDetailEnvelope) -> some View {
-        let runs = d.runs?.recent ?? []
+        let runs = (d.runs?.recent ?? []) + olderRuns
         section("Recent runs") {
             if runs.isEmpty {
                 Text("No runs recorded yet.")
@@ -614,12 +678,41 @@ struct SourceDetailView: View {
                 .background(theme.surfaceElevated)
             }
             if let total = d.runs?.total, total > runs.count {
-                Text("Showing the latest \(runs.count) of \(total.formatted()) runs.")
-                    .font(.caption2).foregroundStyle(theme.textMuted)
-                    .padding(8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(theme.surfaceElevated)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Showing the latest \(runs.count) of \(total.formatted()) runs.")
+                        .font(.caption2).foregroundStyle(theme.textMuted)
+                    if let e = olderRunsError {
+                        Text(e).font(.caption2).foregroundStyle(theme.danger)
+                    }
+                    Button {
+                        Task { await loadOlderRuns(have: runs.count) }
+                    } label: {
+                        if loadingOlderRuns { ProgressView().controlSize(.mini) }
+                        else { Text("Load older runs").font(.caption) }
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(loadingOlderRuns)
+                }
+                .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(theme.surfaceElevated)
             }
+        }
+    }
+
+    /// The next 50 older runs from `/api/sources/:id/logs`.
+    private func loadOlderRuns(have: Int) async {
+        loadingOlderRuns = true
+        olderRunsError = nil
+        defer { loadingOlderRuns = false }
+        do {
+            let env = try await apiClient.api.sourceLogs(sourceId, limit: 50, offset: have)
+            let rows = env.data ?? []
+            if rows.isEmpty { olderRunsError = "The server returned no older runs." }
+            olderRuns.append(contentsOf: rows)
+        } catch {
+            olderRunsError = "Could not load older runs: \(error.localizedDescription)"
         }
     }
 
@@ -769,6 +862,7 @@ struct SourceDetailView: View {
         async let cadenceTask = api.cadencePolicy()
         do {
             detail = try await api.sourceDetail(id)
+            olderRuns = []        // the offsets moved if a run just landed
             loadError = nil
         } catch {
             loadError = error.localizedDescription

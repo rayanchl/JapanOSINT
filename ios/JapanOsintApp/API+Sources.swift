@@ -97,6 +97,15 @@ extension API {
         try await get("/api/sources/\(API.pathEscape(id))/detail")
     }
 
+    /// Older runs of one source, newest first. The detail carries the latest
+    /// 20 and says how many exist; this is how the rest is read.
+    func sourceLogs(_ id: String, limit: Int = 50, offset: Int = 0) async throws -> SourceLogsEnvelope {
+        try await get("/api/sources/\(API.pathEscape(id))/logs", query: [
+            URLQueryItem(name: "limit", value: String(limit)),
+            URLQueryItem(name: "offset", value: String(offset)),
+        ])
+    }
+
     /// The small-model summary. Slow on a cold cache (it calls a model), so
     /// it gets its own generous timeout.
     func sourceSummary(_ id: String, refresh: Bool = false) async throws -> SourceSummaryResponse {
