@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EVID = os.path.join(HERE, '..', '..', 'docs', 'audit-2026-11-14', 'reaudit-2026-12-02', 'opendata-publisher-categories.tsv')
 HOSTS = os.path.join(CACHE, 'hosts.json')
 DELAY = 0.3
-UA = 'JapanOSINT-od-categories/1.0 (open-data classification audit)'
+UA = 'Mozilla/5.0 (compatible; JapanOSINT-od-categories/1.1; open-data classification audit)'   # 1.0 without the Mozilla prefix drew 403s
 SOC_RX = re.compile(r'/resource/([a-z0-9]{4}-[a-z0-9]{4})\.json')
 ODS_RX = re.compile(r'/api/explore/v2\.1/catalog/datasets/([^/?]+)/(?:records|exports)')
 CKAN_RX = re.compile(r'[?&]resource_id=([^&]+)')
@@ -59,7 +59,7 @@ def unplaced():
         yield r
 
 
-def cmd_plan():
+def cmd_plan_counts():
     c = collections.Counter(); h = collections.Counter()
     for r in unplaced():
         c[(r['table'], r['platform'])] += 1
@@ -507,12 +507,18 @@ def cmd_plan(out):
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['plan']:
-        cmd_plan()
+        cmd_plan_counts()
     elif sys.argv[1:2] == ['plan-file']:
         cmd_plan(sys.argv[2])
     elif sys.argv[1:2] == ['map']:
         a = sys.argv[2:]
         cmd_map(a[a.index('--table') + 1:a.index('--table') + 2] if '--table' in a else [])
+    elif sys.argv[1:2] == ['retry-hosts']:
+        # forget blocked/unreachable verdicts (pass 3: retried with the 1.1 user agent)
+        hs = load_hosts()
+        for h in [h for h, v in hs.items() if v['state'] != 'ok']:
+            del hs[h]
+        save_hosts(hs)
     elif sys.argv[1:2] == ['fetch']:
         a = sys.argv[2:]
         cmd_fetch(a[a.index('--table') + 1:a.index('--table') + 2] if '--table' in a else TABLE_ORDER)
