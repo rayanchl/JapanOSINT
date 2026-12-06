@@ -724,6 +724,12 @@ int hp_source_uses_entity(const char *id);
  * every row cache the answer. */
 const hp_source *hp_spec_get(const char *id);
 
+/* Would a row whose shape gate is `w` fire for `entity`? Exactly the test
+ * hp_run applies before spending a request (1 yes, 0 "entity shape mismatch —
+ * skipped"). HP_ANY is always 1. And the gate's name ("domain", "ip", …). */
+int hp_want_matches(hp_want w, const char *entity);
+const char *hp_want_label(hp_want w);
+
 /* XML text → the characters it denotes, in place: unwraps every CDATA section
  * (payload verbatim), decodes the five predefined entities and numeric
  * character references to UTF-8, leaves anything undecodable literal, never

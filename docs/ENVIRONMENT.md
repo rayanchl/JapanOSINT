@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-452 variables. A first-boot subset, with example values, is in `.env.example`.
+453 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -244,6 +244,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_ROUTE_BUILD_INLINE` |  | `core/service_vec.c` |
 | `JO_ROUTE_SEMANTIC` |  | `core/service_vec.c`, `core/service_vec_pod.c` |
 | `JO_ROUTE_TOPK` |  | `core/service_vec.c` |
+| `JO_ROUTE_TYPED` |  | `core/pipeline.c` |
 | `JO_RSS_MAX_ITEMS` |  | `collectors/feed/generated/vsrc16_jp_research_1.c`, `lib/rss_atom.c` |
 | `JO_SANC_MAX_ITEMS` | `2000` | `collectors/sources/sanc_common.inc` |
 | `JO_SANC_MAX_ROWS` | `5000` | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_hhs_oig_exclusions.c`, `collectors/sources/sanc_ofac_consolidated.c` and 3 more |
