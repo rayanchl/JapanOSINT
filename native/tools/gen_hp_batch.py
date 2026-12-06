@@ -109,7 +109,7 @@ WANT = {"any": "HP_ANY", "domain": "HP_DOMAIN", "ip": "HP_IP",
         "asn": "HP_ASN"}
 
 STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", "link_tmpl",
-            "charset", "next_tmpl",
+            "charset", "next_tmpl", "next_body",
             # A JSON "table": records that are ARRAYS, with the column names in
             # a sibling array this names. Without it such rows key on POSITIONS.
             # Added here in the same change as the engine field, because this

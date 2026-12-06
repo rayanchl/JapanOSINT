@@ -415,6 +415,9 @@ def is_enveloped_error(text):
 # ignored returns the same collection it just returned for the real entity.
 IMPOSSIBLE = {
     "q":  "zzqx9nonexistent7q",
+    # A coordinate cannot be "nonexistent"; the remotest point there is — the
+    # South Pacific pole of inaccessibility — is the nearest thing to it.
+    "qlat": "-48.8767", "qlon": "-123.3933",
     "qd": "99999999999999999",
     "qc": "9999999999",
     "qh": "zzqx9nonexistent7q.invalid",
@@ -432,7 +435,7 @@ IMPOSSIBLE = {
 # --check-filter silently skipped the honoured-filter check for it entirely
 # -- a PASS that never actually asked the question, which is exactly the
 # failure class rule 4d exists to catch.
-TOKEN_RE = re.compile(r"\{(q[cdhlnuU]?|Q)\}")
+TOKEN_RE = re.compile(r"\{(qlat|qlon|q[cdhlnuU]?|Q)\}")
 # What a pivot row's POST body is probed with. The manifest's `probe` field
 # carries a URL with the author's entity already inlined, but a body template
 # has no such field, so it gets one fixed, common term.

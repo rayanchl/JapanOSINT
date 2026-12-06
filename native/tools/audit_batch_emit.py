@@ -161,6 +161,11 @@ def entity_of(r):
     the common prefix and suffix bracket the entity exactly.
     """
     url, probe = r["url"], r["probe"]
+    # A row that states its entity is believed: a two-token URL ({qlat} and
+    # {qlon}) cannot be recovered by diffing, which finds the first token only.
+    o0, _d0, _j0 = parse_opts(r.get("opts") or "")
+    if o0.get("probe_entity"):
+        return o0["probe_entity"]
     m = TOKEN.search(url)
     if not m:
         # A POST pivot carries its token in the BODY and its probe URL is the
