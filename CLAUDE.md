@@ -1745,9 +1745,11 @@ pass, measured:
   answered 200, 280 carry a search form, 124 a GET form with a recognisable
   query field. Each of the 124 was asked a real word and an impossible one: 19
   showed result links the impossible page lacks, 89 did not, 10 were walled.
-  11 ship as HTML pivots with the measured result prefix as `href_must`
-  (`hp3b70_refsearch.c`); 8 were held back by hand (a prefix that was a
-  category menu, partial result sets, a metasearch). The retry of the 263
+  9 of those ship as HTML pivots with the measured result prefix as
+  `href_must` (`hp3b70_refsearch.c`, beside the two handler searches), a tenth
+  is the down row, Data.gov's was re-pointed at its CKAN action and that
+  answered 404, and 8 were held back by hand (a prefix that was a category
+  menu, partial result sets, a metasearch). The retry of the 263
   unanswered or failed homepages reached 27 and found one more feed.
 
 **What is still NOT done.** 1,200 API-worded links on those hosts
@@ -1757,8 +1759,8 @@ a register that only answers a name or a number reads as empty. POST forms were
 not tried. No WordPress route sweep was run over the reference hosts. The HTML
 pivots read the first result page. `BINLIST_BIN_LOOKUP` still sends every digit
 it is given (no engine token truncates), and SSL Labs has no cache-only form of
-`analyze`, so both remain described rather than constrained. `make unit` and
-`hptest` were run on the final tree; the sanitizer and macOS jobs were not.
+`analyze`, so both remain described rather than constrained. `hptest` and the static gates were run on the final tree; the sanitizer and
+macOS jobs were not.
 
 **Main's count was 114,418** (2026-12-05, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
