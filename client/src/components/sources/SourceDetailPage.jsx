@@ -11,7 +11,7 @@ import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
   measured, fmtInterval, fmtBytes, fmtCount, fmtPct, kindLabel, engineLabel,
-  statusTone, gradeTone, splitTemplate, policyLabel, NOT_MEASURED,
+  statusTone, gradeTone, splitTemplate, policyLabel, isNoticeType, noticeTone, NOT_MEASURED,
 } from '../../utils/sourceFormat.js';
 
 /* /console/sources/:id — one source, in the order the audit asked for: what
@@ -546,6 +546,7 @@ export default function SourceDetailPage() {
               {sampleItems.map((it) => (
                 <li key={it.uid} className="text-[11px]">
                   <Link to={`/intel/items/${encodeURIComponent(it.uid)}`} className="text-osint-text hover:text-accent">{it.title || it.uid}</Link>
+                  {isNoticeType(it.record_type) && <Pill tone={noticeTone(it.record_type)} className="ml-2" title="The engine's own note about this source's fetch, not a finding">notice</Pill>}
                   <span className="text-osint-muted font-mono ml-2">{it.record_type}{it.published_at ? ` · ${it.published_at}` : ''}</span>
                 </li>
               ))}
@@ -570,7 +571,7 @@ export default function SourceDetailPage() {
             <ul className="space-y-2">
               {d.notices.latest.map((n) => (
                 <li key={n.uid || n.kind} className="text-[11px]">
-                  <Pill tone={n.kind === 'collector-fetch-failure' ? 'danger' : 'warning'}>{n.kind}</Pill>
+                  <Pill tone={noticeTone(n.kind)}>{n.kind}</Pill>
                   <span className="ml-2 text-osint-text">{n.title}</span>
                   <span className="ml-2 text-osint-muted font-mono">{relativeTime(n.fetched_at)}</span>
                   {n.properties && <pre className="mt-1 text-[10px] font-mono text-osint-muted whitespace-pre-wrap break-all max-h-32 overflow-auto">{JSON.stringify(n.properties, null, 1)}</pre>}
