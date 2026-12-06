@@ -7,6 +7,7 @@
 #include <limits.h>
 #include "../source.h"
 #include "intel.h"
+#include "supersede.h"
 #include "evidence.h"
 #include "content_change.h"
 #include "maint_detect.h"
@@ -487,6 +488,14 @@ static void sched_resume_out(const source_ctx *ctx, const char *token) {
   if (ctx) sched_resume_store(ctx->db, ctx->source_id, token);
 }
 
+/* A snapshot row read a whole edition: replace the previous one (source.h). */
+static long long sched_supersede(const source_ctx *ctx, long long cycle_start) {
+  if (!ctx || !ctx->db || !ctx->source_id || cycle_start <= 0) return -1;
+  char iso[40];
+  jo_iso_fmt((time_t)cycle_start, 0, iso, sizeof iso);   /* the stored shape */
+  return intel_supersede(ctx->db, ctx->source_id, iso);
+}
+
 int sched_state_save(db_handle *db, const char *id, const sched_state *st,
                      long declared, time_t now) {
   if (!db || !db->h) return -1;
@@ -930,6 +939,7 @@ int scheduler_run_source(db_handle *db, const source_def *d,
   if (!entity && sched_resume_load(db, d->id, resume_tok, sizeof resume_tok))
     ctx.resume_in = resume_tok;
   if (!entity) ctx.resume_out = sched_resume_out;
+  if (!entity) ctx.supersede = sched_supersede;
   struct timespec t0, t1;
   clock_gettime(CLOCK_MONOTONIC, &t0);
   /* Bind the evidence scope (roadmap 17) around the collector run. httpclient.c

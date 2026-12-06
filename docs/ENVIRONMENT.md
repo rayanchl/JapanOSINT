@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers, and for the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-513 variables. A first-boot subset, with example values, is in `.env.example`.
+514 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -402,6 +402,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ODPT_CONSUMER_KEY` |  | `collectors/pivot/table/hp3b31_survtransport.c`, `collectors/sources/odpt_bus.c`, `collectors/sources/odpt_flight.c` and 2 more |
 | `ODPT_TOKEN` |  | `collectors/sources/odpt_bus.c`, `collectors/sources/odpt_flight.c`, `collectors/sources/odpt_station.c`, `collectors/sources/odpt_train.c` |
 | `OHGO_API_KEY` |  | `collectors/pivot/table/hp3b31_survcam.c` |
+| `ONTARIO_511_API_KEY` |  | `collectors/sources/trn_511_ontario_events.c` |
 | `ONYPHE_API_KEY` |  | `collectors/pivot/table/hp3b31_survnet.c`, `collectors/sources/attacksurface_world.c` |
 | `OPENALEX_API_KEY` |  | `collectors/feed/generated/hp16_jp_research_1.c`, `collectors/feed/generated/hp16_us_research_1.c`, `collectors/pivot/table/hp3b22_deeparchive.c` and 6 more |
 | `OPENAPIRO_KEY` |  | `collectors/sources/reg_ro.c` |

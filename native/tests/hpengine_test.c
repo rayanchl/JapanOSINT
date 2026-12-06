@@ -273,16 +273,27 @@ static void res_capture(const struct source_ctx *ctx, const char *token) {
   g_res_set = 1;
   snprintf(g_res_out, sizeof g_res_out, "%s", token ? token : "");
 }
+static int g_sup_calls;
+static long long g_sup_start;
+static long long sup_capture(const struct source_ctx *ctx, long long cycle_start) {
+  (void)ctx;
+  g_sup_calls++;
+  g_sup_start = cycle_start;
+  return 7;
+}
 static int run_source_resume(const char *id, const char *entity,
                              const char *resume_in) {
   g_ncap = 0;
   g_res_set = 0;
   g_res_out[0] = 0;
+  g_sup_calls = 0;
+  g_sup_start = 0;
   const source_def *d = find_def(id);
   if (!d) { printf("FAIL  no such source %s\n", id); g_fail++; return -99; }
   intel_sink sink = { .ctx = NULL, .emit = cap_emit };
   source_ctx ctx = { .source_id = id, .entity = entity,
-                     .resume_in = resume_in, .resume_out = res_capture };
+                     .resume_in = resume_in, .resume_out = res_capture,
+                     .supersede = sup_capture };
   return d->run(&ctx, &sink);
 }
 
@@ -371,6 +382,19 @@ static const hp_source T[] = {
     .next_path = "next_page_token",
     .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
     .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+  /* 66. A snapshot of one EDITION: the edition is read off an index page
+   * (index_capture), the walk cycles, and a completed cycle supersedes. */
+  { .id = "T_SNAP", .name = "snapshot of the newest edition",
+    .index_url = "https://x.test/edidx", .index_href_must = "/ed_", .index_capture = "/ed_",
+    .url = "https://x.test/sn?ed={idx}&all=1",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .page_param = "offset", .page_size = 2, .page_max = 2, .page_resume = 1,
+    .snapshot = 1, .interval = 3600,
+    .record_type = "t-snap", .free_tier = 1, .description = "d" },
+  /* 66f. An entity inside a quoted SQL string. */
+  { .id = "T_QSQL", .name = "sql literal", .url = "https://x.test/sql?w='{qsql}'",
+    .array_path = "rows", .id_keys = "id", .record_type = "t-qsql",
+    .free_tier = 1, .description = "d" },
   /* 65c. The control: the same row without next_body. */
   { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
     .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
@@ -6269,6 +6293,62 @@ int main(void) {
   fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
   g_ncap = 0; rc = run_source("T_BODY_CURSOR_OFF", "pkg:npm/x");
   ok(g_ncap == 2 && g_ncalls == 1, "65c: without next_body the walk stops at page 1 (the control)");
+
+  /* 66. index_capture: the newest edition named by the index page becomes
+   *     {idx}; a snapshot row stores "s=<cycle start> <url>" and does not
+   *     supersede a cycle it has not finished. */
+  const char *IDX = "<a href=\"/files/ed_202506.csv\">June</a><a href=\"/files/ed_202505.csv\">May</a>";
+  const char *P1 = "{\"items\":[{\"name\":\"a\",\"id\":\"1\"},{\"name\":\"b\",\"id\":\"2\"}]}";
+  const char *P2 = "{\"items\":[{\"name\":\"c\",\"id\":\"3\"},{\"name\":\"d\",\"id\":\"4\"}]}";
+  fx_reset();
+  fx_add("offset=4", 200, "{\"items\":[]}");
+  fx_add("offset=2", 200, P2);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, NULL);
+  ok(rc == 0 && cap_count("t-snap", NULL) == 4 && strstr(g_last_url, "ed=202506"),
+     "66: the edition the index names first is the one read");
+  ok(g_res_set && !strncmp(g_res_out, "s=", 2) && strstr(g_res_out, " https://x.test/sn?ed=202506") &&
+     strstr(g_res_out, "offset=4") && g_sup_calls == 0,
+     "66: the position carries the cycle start, and an unfinished cycle supersedes nothing");
+  /* 66b. The run that finds the end supersedes, with the cycle start it was
+   *      handed, and clears the position. */
+  rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202506&all=1&offset=2");
+  ok(rc == 0 && g_sup_calls == 1 && g_sup_start == 12345 && g_res_set && g_res_out[0] == 0,
+     "66b: a completed cycle supersedes everything not seen since it began");
+  /* 66c. A position for another edition is dropped: the new edition starts at
+   *      its first page with a new cycle start. */
+  rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202505&all=1&offset=2");
+  ok(rc == 0 && g_cap_ids_has("1") && g_sup_calls == 0 &&
+     !strncmp(g_res_out, "s=", 2) && strtoll(g_res_out + 2, NULL, 10) > 12345,
+     "66c: a stored position of another edition starts a new cycle");
+  /* 66d. A transient failure keeps the failed page as the position; nothing
+   *      is superseded, because the edition was not read whole. */
+  fx_reset();
+  fx_add("offset=2", 503, NULL);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
+  ok(g_sup_calls == 0 && g_res_set && !strncmp(g_res_out, "s=99 ", 5) && strstr(g_res_out, "offset=2"),
+     "66d: a 503 keeps the page that failed, with the same cycle start");
+  /* 66e. THE CONTROL: a 400 is not transient and clears, as for any cycle. */
+  fx_reset();
+  fx_add("offset=2", 400, NULL);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
+  ok(g_sup_calls == 0 && g_res_set && g_res_out[0] == 0,
+     "66e: a 400 clears the position and supersedes nothing (the control)");
+  /* 66e-ii. No index match: the row fails rather than reading a stale URL. */
+  fx_reset();
+  fx_add("/edidx", 200, "<a href=\"/other.csv\">x</a>");
+  rc = run_source_resume("T_SNAP", NULL, NULL);
+  ok(rc < 0 && g_ncalls == 1 && g_sup_calls == 0, "66e-ii: no edition on the index page is a failure");
+  /* 66f. {qsql}: a quote and a backslash are escaped before URL encoding. */
+  fx_reset();
+  fx_add("w='O%5C%27Br%5C%5Cien'", 200, "{\"rows\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_QSQL", "O'Br\\ien");
+  ok(rc == 0 && g_ncap == 1, "66f: {qsql} escapes a quote and a backslash for a SQL literal");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

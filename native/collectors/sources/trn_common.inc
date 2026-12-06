@@ -20,6 +20,7 @@
 #include "lib/feedlib.h"
 #include "third_party/cJSON.h"
 #include "_timefmt.inc"
+#include "_credential_notice.inc"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -567,11 +568,30 @@ static inline int trn_gbfs_vehicles(const source_ctx *ctx, intel_sink *sink,
  * emitter serves both. Only views whose Status is "Enabled" carry live imagery,
  * and that is recorded rather than assumed. Returns the number emitted, or -1
  * when the fetch/parse failed. */
+/* The API asks for a developer key since 2026 — every one of these hosts
+ * answers `<Error><Message>Invalid Key</Message></Error>` (HTTP 400) to a
+ * request without one (measured 2026-12-06 on 511on.ca, 511.alberta.ca and
+ * www.drivenc.gov). The key is free, issued on each site's own registration
+ * page, and read through jo_getenv() so a workspace's key reaches it too.
+ * Without one the run files the needs-credential notice and makes no request. */
 static inline int trn_511_cameras(const source_ctx *ctx, intel_sink *sink,
                                   const char *sid, const char *url,
                                   const char *jurisdiction,
-                                  const char *tags_json) {
-  cJSON *doc = feed_get_json_h(ctx->http, url, NULL, 30000);
+                                  const char *tags_json,
+                                  const char *key_env, const char *how) {
+  const char *key = key_env ? jo_getenv(key_env) : NULL;
+  if (key_env && (!key || !*key))
+    return jo_needs_credential(sink, sid, jurisdiction,
+                               (const char *[]){ key_env, NULL }, url, how);
+  char full[1024];
+  if (key && *key) {
+    char *ek = trn_urlencode(key);
+    snprintf(full, sizeof full, "%s?format=json&key=%s", url, ek ? ek : key);
+    free(ek);
+  } else {
+    snprintf(full, sizeof full, "%s", url);
+  }
+  cJSON *doc = feed_get_json_h(ctx->http, full, NULL, 30000);
   if (!doc || !cJSON_IsArray(doc)) {
     fprintf(stderr, "[%s] fetch/parse failed\n", sid);
     cJSON_Delete(doc);
