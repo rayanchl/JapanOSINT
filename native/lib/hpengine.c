@@ -3008,6 +3008,7 @@ static int hp_run_json_stream(hp_run_state *st, const char *body) {
       st->page_records = 0;
       free(it.buf); cJSON_Delete(head); cJSON_Delete(skel);
       free(cm.k); free(cm.ck);
+      __atomic_add_fetch(&g_hp_streamed_pages, 1, __ATOMIC_RELAXED);
       return st->emitted;
     }
     st->rec_fp = fp;

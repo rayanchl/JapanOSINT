@@ -755,6 +755,29 @@ static const hp_source T[] = {
     .interval = 3600, .array_path = ".", .id_keys = ":id", .title_keys = "name",
     .record_type = "t-reckey", .free_tier = 1, .description = "d" },
 
+  /* 65: rows for the incremental array reader (hp_run_json_stream). */
+  { .id = "T_S_ROOT", .name = "stream: root array", .url = "https://x.test/s_root", .interval = 3600,
+    .array_path = ".", .id_keys = "meta.id+code", .title_keys = "name",
+    .record_type = "t-s", .free_tier = 1, .description = "d" },
+  { .id = "T_S_KEYED", .name = "stream: keyed array", .url = "https://x.test/s_keyed", .interval = 3600,
+    .array_path = "results", .id_keys = "meta.id", .title_keys = "name",
+    .record_type = "t-s", .free_tier = 1, .description = "d" },
+  { .id = "T_S_KEYED_LAST", .name = "stream: cursor from the last record",
+    .url = "https://x.test/s_keyedl", .interval = 3600,
+    .array_path = "results", .id_keys = "meta.id", .title_keys = "name",
+    .next_path = "results.$last.meta.next", .page_param = "offset", .page_size = 2,
+    .record_type = "t-s", .free_tier = 1, .description = "d" },
+  { .id = "T_S_OCC", .name = "stream: occurrence rows", .url = "https://x.test/s_occ", .interval = 3600,
+    .array_path = ".", .title_keys = "name", .occurrence_rows = 1,
+    .record_type = "t-s", .free_tier = 1, .description = "d" },
+  { .id = "T_S_PAGED", .name = "stream: offset paging", .url = "https://x.test/s_paged?q={q}",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .page_param = "offset", .page_size = 2,
+    .record_type = "t-s", .free_tier = 1, .description = "d" },
+  { .id = "T_S_HEADER", .name = "stream: header path", .url = "https://x.test/s_hdr", .interval = 3600,
+    .array_path = "rows", .row_header_path = "cols", .id_keys = "a", .title_keys = "b",
+    .record_type = "t-s", .free_tier = 1, .description = "d" },
+
   /* `comma` is the obvious spelling of the default and nothing accepted it:
    * the engine took the first character of an unrecognised value, so 87 rows
    * split their files on the letter **c**. Both fixture bodies below contain
@@ -1336,6 +1359,63 @@ static int g_cap_ids_has(const char *id) {
 
 static const char *hp_ws_resolver(void *ctx, const char *name) {
   (void)ctx; return !strcmp(name, "HP_TEST_KEY") ? "wskey" : NULL;
+}
+
+/* ── tree vs stream: the same body through both readers ───────────────────── */
+static char *snap_caps(void) {
+  size_t cap = 1024, n = 0;
+  char *o = malloc(cap);
+  o[0] = 0;
+  char hdr[64];
+  snprintf(hdr, sizeof hdr, "n=%d\n", g_ncap);
+  for (int i = -1; i < g_ncap; i++) {
+    const char *parts[4];
+    if (i < 0) { parts[0] = hdr; parts[1] = parts[2] = parts[3] = ""; }
+    else { parts[0] = g_cap[i].key; parts[1] = g_cap[i].title; parts[2] = g_cap[i].rtype;
+           parts[3] = g_full[i] ? g_full[i] : ""; }
+    for (int k = 0; k < 4; k++) {
+      size_t l = strlen(parts[k]) + 2;
+      while (n + l + 1 > cap) { cap *= 2; o = realloc(o, cap); }
+      memcpy(o + n, parts[k], l - 2); n += l - 2;
+      o[n++] = k == 3 ? '\n' : '\t'; o[n] = 0;
+    }
+  }
+  return o;
+}
+/* Run `id` against the fixtures already added, once forced onto the tree and
+ * once forced onto the stream. Returns 1 when the two captures are
+ * byte-identical; *streamed is how many pages the stream run read as a stream
+ * (the tree run must read none). */
+static int both_readers(const char *id, const char *entity, long *streamed, int *ncap_out) {
+  setenv("JO_HP_STREAM_MIN_BYTES", "2000000000", 1);
+  long s0 = hp_json_streamed_pages();
+  run_source(id, entity);
+  char *a = snap_caps();
+  int tree_streamed = (int)(hp_json_streamed_pages() - s0);
+  int nc = g_ncap;
+  setenv("JO_HP_STREAM_MIN_BYTES", "0", 1);
+  s0 = hp_json_streamed_pages();
+  run_source(id, entity);
+  char *b = snap_caps();
+  *streamed = hp_json_streamed_pages() - s0;
+  unsetenv("JO_HP_STREAM_MIN_BYTES");
+  int same = !strcmp(a, b) && tree_streamed == 0 && nc == g_ncap;
+  if (!same) {
+    fprintf(stderr, "---- tree ----\n%.3000s\n---- stream ----\n%.3000s\n", a, b);
+  }
+  if (ncap_out) *ncap_out = g_ncap;
+  if (getenv("HPT_DEBUG")) { fprintf(stderr, "[both] %s same=%d nc=%d streamed=%ld\n", id, same, g_ncap, *streamed); if (getenv("HPT_DEBUG")[0]=='2') for (int i=0;i<g_ncap;i++) fprintf(stderr, "   %s | %s | %.200s\n", g_cap[i].rtype, g_cap[i].key, g_cap[i].props); }
+  free(a); free(b);
+  return same;
+}
+/* A record body of ~`pad` bytes of awkward text: braces, brackets, escaped
+ * quotes, a backslash at the end of a string, multibyte. */
+static void s_rec(char *o, size_t cap, int i, int dupid) {
+  snprintf(o, cap,
+    "{\"name\":\"rec %d {x} [y] \\\" \\\\ \xe6\x97\xa5\xe6\x9c\xac\",\"code\":\"c%d\","
+    "\"meta\":{\"id\":%d,\"tags\":[\"a\",\"b]\"],\"deep\":{\"k\":[1,2,{\"z\":null}]}},"
+    "\"big\":1234567890123456789,\"empty\":\"\",\"flag\":true}",
+    i, i, dupid >= 0 ? dupid : i);
 }
 
 int main(void) {
@@ -6261,6 +6341,160 @@ int main(void) {
     if (g_ncap) snprintf(c2, sizeof c2, "%s", g_cap[0].key);
     ok(*c1 && *c2 && strcmp(c1, c2) != 0,
        "63d: keyed on :id the unchanged record is re-keyed (the control)");
+  }
+
+  /* 65. THE INCREMENTAL ARRAY READER. A body over JO_HP_STREAM_MIN_BYTES whose
+   *     records are the root array, or one top-level key's array, is read one
+   *     record at a time instead of as one tree (hp_run_json_stream). The
+   *     contract is that nothing downstream can tell: the same body is run
+   *     through the tree (threshold above the body) and through the stream
+   *     (threshold 0) and every captured row — key, title, type and the whole
+   *     properties_json — must be byte-identical, and the fallback shapes must
+   *     NOT stream. `streamed` is hp_json_streamed_pages()'s delta. */
+  { char body[16384], rec[512];
+    long streamed = 0; int nc = 0;
+
+    /* 65a. root array, nested objects, dotted+composed id keys, a >2^53 integer */
+    { size_t n = 0;
+      n += snprintf(body + n, sizeof body - n, "[");
+      for (int i = 0; i < 20; i++) { s_rec(rec, sizeof rec, i, -1);
+        n += snprintf(body + n, sizeof body - n, "%s%s", i ? ", \n " : "", rec); }
+      snprintf(body + n, sizeof body - n, " ]");
+      fx_reset(); fx_add("x.test/s_root", 200, body);
+      ok(both_readers("T_S_ROOT", NULL, &streamed, &nc) && nc == 20 && streamed == 1,
+         "65a: a root array streams, and emits exactly what the tree emits"); }
+
+    /* 65b. keyed array: members BEFORE and AFTER it, including a decoy key whose
+     *      value holds the array's own name, and a total after the records. */
+    { size_t n = 0;
+      n += snprintf(body + n, sizeof body - n,
+        "{\"note\":\"results [ ] {\",\"count\":20,\"meta\":{\"results\":[1,2]},\"results\":[");
+      for (int i = 0; i < 20; i++) { s_rec(rec, sizeof rec, i, -1);
+        n += snprintf(body + n, sizeof body - n, "%s%s", i ? "," : "", rec); }
+      snprintf(body + n, sizeof body - n, "],\"total_count\":97,\"next\":null}");
+      fx_reset(); fx_add("x.test/s_keyed", 200, body);
+      int same = both_readers("T_S_KEYED", NULL, &streamed, &nc);
+      ok(same && nc == 21 && streamed == 1,
+         "65b: a keyed array streams (decoy keys, members before and after)");
+      /* 65b-ii. THE TOTAL AFTER THE ARRAY is still read: the 21st row is the
+       *         truncation notice declaring 97, in the stream run as in the tree. */
+      const cap *tn = NULL;
+      ok(cap_count("collector-truncation-notice", &tn) == 1 && tn &&
+         strstr(tn->props, "\"records_available\":97") != NULL,
+         "65b-ii: a total_count that FOLLOWS the array is read by the stream (notice says 97)"); }
+
+    /* 65c. $record keys + the in-page duplicate guard (two records sharing an id) */
+    { size_t n = 0;
+      n += snprintf(body + n, sizeof body - n, "[");
+      for (int i = 0; i < 12; i++) { s_rec(rec, sizeof rec, i, i % 3);   /* ids 0,1,2 x4 */
+        n += snprintf(body + n, sizeof body - n, "%s%s", i ? "," : "", rec); }
+      snprintf(body + n, sizeof body - n, "]");
+      fx_reset(); fx_add("x.test/s_root", 200, body);
+      int same = both_readers("T_S_ROOT", NULL, &streamed, &nc);
+      int distinct = 1;
+      for (int i = 0; i < g_ncap; i++) for (int j = i + 1; j < g_ncap; j++)
+        if (!strcmp(g_cap[i].key, g_cap[j].key)) distinct = 0;
+      ok(same && nc == 12 && streamed == 1 && distinct,
+         "65c: colliding ids are guarded identically by the stream (12 records, 12 distinct uids)");
+      fx_reset();
+      fx_add("x.test/rk", 200,
+             "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10},"
+             "{\":id\":\"row-bbbb\",\"name\":\"Brix\",\"amount\":20},"
+             "{\":id\":\"row-cccc\",\"name\":\"Acme\",\"amount\":10}]");
+      ok(both_readers("T_RECKEY", NULL, &streamed, &nc) && nc == 3 && streamed == 1,
+         "65c-ii: $record keys are identical through the stream"); }
+
+    /* 65d. occurrence_rows: a register of repeated events */
+    fx_reset();
+    fx_add("x.test/s_occ", 200,
+           "[{\"name\":\"ev\",\"k\":1},{\"name\":\"ev\",\"k\":1},{\"name\":\"ev\",\"k\":1},"
+           "{\"name\":\"other\",\"k\":2},{\"name\":\"ev\",\"k\":1}]");
+    ok(both_readers("T_S_OCC", NULL, &streamed, &nc) && nc == 5 && streamed == 1,
+       "65d: occurrence_rows numbers repeats identically through the stream");
+
+    /* 65e. refusals and non-arrays served 200 are NOT streamed: they reach the
+     *      tree path, which reads and discloses them (refusal detection). */
+    fx_reset();
+    fx_add("x.test/s_root", 200,
+           "<html><head><title>Too many requests</title></head><body>rate limit "
+           "exceeded, slow down</body></html>");
+    { int same = both_readers("T_S_ROOT", NULL, &streamed, &nc);
+      ok(same && streamed == 0 && cap_count("collector-fetch-failure", NULL) == 1 && cap_count("t-s", NULL) == 0,
+         "65e: an HTML refusal body is not streamed and is disclosed as a fetch failure, no record");
+      fx_reset();
+      fx_add("x.test/s_root", 200, "[{\"name\":\"a\"}");
+      same = both_readers("T_S_ROOT", NULL, &streamed, &nc);
+      ok(same && streamed == 0 && cap_count("collector-fetch-failure", NULL) == 1 &&
+         cap_count("t-s", NULL) == 0,
+         "65f: a body truncated mid-array is not streamed and is disclosed as a fetch failure (no prefix filed as complete)");
+      fx_reset();
+      fx_add("x.test/s_keyed", 200, "{\"error\":\"quota exceeded\",\"code\":429}");
+      same = both_readers("T_S_KEYED", NULL, &streamed, &nc);
+      ok(same && streamed == 0, "65g: an {\"error\"} body on a keyed row is not streamed");
+      fx_reset();
+      fx_add("x.test/s_keyed", 200, "{\"results\":[{\"name\":\"a\",\"meta\":{\"id\":1}},"
+                                     "{\"name\":\"b\",\"meta\":{\"id\":2}} {\"name\":\"c\"}]}");
+      same = both_readers("T_S_KEYED", NULL, &streamed, &nc);
+      ok(same && streamed == 0, "65h: a missing separator is not streamed (the tree rejects it)");
+      fx_reset();
+      fx_add("x.test/s_keyed", 200, "{\"results\":[{\"name\":\"a\",\"meta\":{\"id\":1}},"
+                                     "{\"name\":\"b\",\"meta\":{\"id\":}]}");
+      same = both_readers("T_S_KEYED", NULL, &streamed, &nc);
+      ok(same && streamed == 0, "65i: a record cJSON refuses is not streamed (whole body falls back)");
+      fx_reset();
+      fx_add("x.test/s_keyed", 200, "{\"other\":[{\"name\":\"a\"}]}");
+      same = both_readers("T_S_KEYED", NULL, &streamed, &nc);
+      ok(same && streamed == 0, "65j: the declared key absent is not streamed (array-path notice path)");
+    }
+
+    /* 65k. empty array and a single record still stream (below the n<2 guard) */
+    fx_reset(); fx_add("x.test/s_root", 200, "[]");
+    ok(both_readers("T_S_ROOT", NULL, &streamed, &nc) && nc == 0 && streamed == 1,
+       "65k: an empty array streams and emits nothing");
+    fx_reset(); fx_add("x.test/s_root", 200, "[{\"name\":\"only\",\"code\":\"z\",\"meta\":{\"id\":9}}]");
+    ok(both_readers("T_S_ROOT", NULL, &streamed, &nc) && nc == 1 && streamed == 1,
+       "65k-ii: a one-record array streams");
+
+    /* 65l. shapes that must keep the tree */
+    fx_reset();
+    fx_add("x.test/s_keyedl", 200,
+           "{\"results\":[{\"name\":\"a\",\"meta\":{\"id\":1,\"next\":\"n1\"}},"
+           "{\"name\":\"b\",\"meta\":{\"id\":2,\"next\":\"n2\"}}]}");
+    ok(both_readers("T_S_KEYED_LAST", NULL, &streamed, &nc) && streamed == 0,
+       "65l: a next_path into the array ($last) keeps the tree");
+    fx_reset();
+    fx_add("x.test/s_hdr", 200,
+           "{\"cols\":[\"a\",\"b\"],\"rows\":[[\"1\",\"one\"],[\"2\",\"two\"]]}");
+    ok(both_readers("T_S_HEADER", NULL, &streamed, &nc) && nc == 2 && streamed == 0,
+       "65m: row_header_path keeps the tree");
+    fx_reset();
+    fx_add("/auto?q=", 200,
+           "{\"meta\":{\"n\":2},\"payload\":{\"rows\":[{\"name\":\"R1\",\"id\":\"a\"},"
+           "{\"name\":\"R2\",\"id\":\"b\"}]}}");
+    ok(both_readers("T_AUTO", "x", &streamed, &nc) && nc == 2 && streamed == 0,
+       "65n: no declared array_path (densest-array mining) keeps the tree");
+
+    /* 65o. a PAGED row: three pages, then the same page served again (the
+     *      cursor-ignored guard reads the first eight records of the stream). */
+    fx_reset();
+    fx_add("offset=6", 200, "{\"items\":[],\"total\":5}");
+    fx_add("offset=4", 200, "{\"items\":[{\"name\":\"p5\",\"id\":\"5\"}],\"total\":5}");
+    fx_add("offset=2", 200, "{\"items\":[{\"name\":\"p3\",\"id\":\"3\"},{\"name\":\"p4\",\"id\":\"4\"}],\"total\":5}");
+    fx_add("/s_paged?q=", 200, "{\"items\":[{\"name\":\"p1\",\"id\":\"1\"},{\"name\":\"p2\",\"id\":\"2\"}],\"total\":5}");
+    { int same = both_readers("T_S_PAGED", "x", &streamed, &nc);
+      ok(same && cap_count("t-s", NULL) == 5 && streamed == 4, "65o: a paged walk streams every page and emits 5 of 5"); }
+    fx_reset();
+    fx_add("offset=2", 200, "{\"took\":7,\"items\":[{\"name\":\"p1\",\"id\":\"1\"},{\"name\":\"p2\",\"id\":\"2\"}],\"total\":9}");
+    fx_add("/s_paged?q=", 200, "{\"items\":[{\"name\":\"p1\",\"id\":\"1\"},{\"name\":\"p2\",\"id\":\"2\"}],\"total\":9}");
+    { int same = both_readers("T_S_PAGED", "x", &streamed, &nc);
+      ok(same && streamed == 2, "65p: a page served again is stopped by the repeat guard on the stream path too"); }
+
+    /* 65q. the default threshold: a small body does not stream */
+    fx_reset(); fx_add("x.test/s_root", 200, "[{\"name\":\"a\",\"code\":\"1\",\"meta\":{\"id\":1}}]");
+    { long s0 = hp_json_streamed_pages();
+      unsetenv("JO_HP_STREAM_MIN_BYTES");
+      run_source("T_S_ROOT", NULL);
+      ok(g_ncap == 1 && hp_json_streamed_pages() == s0, "65q: a body under the default 1 MiB threshold is read as a tree"); }
   }
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
