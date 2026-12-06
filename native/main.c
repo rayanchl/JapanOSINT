@@ -71,6 +71,19 @@ static void load_dotenv(void) {
     char *key = s, *val = eq + 1;
     char *end = key + strlen(key);
     while (end > key && (end[-1] == ' ' || end[-1] == '\t')) *--end = '\0';
+    /* A trailing comment is not part of the value. The template writes
+     * `KEY=          # what it is` for an unset key, and until 2026-12-06 this
+     * parser kept the comment as the VALUE: an unset API key read as set
+     * (to its own description), PLATFORM_OPERATOR_EMAILS read as
+     * "# comma-separated, e.g. you@example.com" so no one was an operator,
+     * and an unset BREAK_GLASS_JWT_SECRET became a string published in the
+     * template. An unquoted value ends at a '#' that starts it or follows a
+     * blank; a '#' inside a value (a URL fragment, a password) is kept. */
+    while (*val == ' ' || *val == '\t') val++;
+    if (*val != '"' && *val != '\'') {
+      for (char *h = val; *h; h++)
+        if (*h == '#' && (h == val || h[-1] == ' ' || h[-1] == '\t')) { *h = '\0'; break; }
+    }
     size_t vl = strlen(val);
     while (vl && (val[vl - 1] == '\n' || val[vl - 1] == '\r' ||
                   val[vl - 1] == ' ' || val[vl - 1] == '\t')) val[--vl] = '\0';
