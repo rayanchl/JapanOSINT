@@ -10,6 +10,7 @@ import { currentStageTitle, roundSuffix, isTerminal, serviceDisplayName } from '
 const STATUS_COLOR = {
   pending: 'text-osint-muted', running: 'text-neon-cyan', completed: 'text-neon-green',
   failed: 'text-neon-red', error: 'text-neon-red', skipped: 'text-osint-muted',
+  empty: 'text-osint-muted', gated: 'text-amber-300',
 };
 
 // How much of a raw service payload the card renders inline.
