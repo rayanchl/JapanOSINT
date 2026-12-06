@@ -56,6 +56,10 @@ typedef struct {
 /* GET /api/sources/search — {data, page, facets, meta}. Never NULL. */
 char *sourceapi_search(db_handle *db, const sourceapi_query *q);
 
+/* GET /api/sources/category-values — every category with its source count,
+ * `q` substring filter, offset-paged: {data:[{key,count}], page, meta}. */
+char *sourceapi_category_values(db_handle *db, const char *q, int limit, int offset);
+
 /* GET /api/collectors — every collector key with its tallies. Never NULL. */
 char *sourceapi_collectors(db_handle *db);
 /* Same, with an optional case-insensitive substring filter `q` on the

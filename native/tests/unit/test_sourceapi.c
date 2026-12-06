@@ -167,6 +167,48 @@ int main(void) {
   cJSON_Delete(o1); cJSON_Delete(o2);
   printf("  search ok\n");
 
+  /* 2b. category-values: EVERY category, paged, filterable — the search
+   * facet carries only the top 60, so a picker built on it could not reach
+   * the rest. The pages tile the whole list with no overlap and no gap. */
+  {
+    js = sourceapi_category_values(&db, NULL, 7, 0);
+    o = cJSON_Parse(js); free(js);
+    assert(o);
+    double total = num(o, "page.total");
+    assert(total > 60 && "more categories than the facet's top 60");
+    assert(num(o, "meta.categories_total") == total);
+    assert(num(o, "page.count") == 7 && get(o, "page.has_more")->type == cJSON_True);
+    cJSON_Delete(o);
+    long seen = 0; int off = 0; char *first_key = NULL;
+    for (;;) {
+      js = sourceapi_category_values(&db, NULL, 50, off);
+      o = cJSON_Parse(js); free(js);
+      assert(o);
+      int n = (int)num(o, "page.count");
+      if (!first_key && n) first_key = strdup(str(cJSON_GetArrayItem(get(o, "data"), 0), "key"));
+      seen += n; off += n;
+      int more = get(o, "page.has_more")->type == cJSON_True;
+      cJSON_Delete(o);
+      if (!more) break;
+      assert(n > 0);
+    }
+    assert(seen == (long)total && "paging reaches every category exactly once");
+    /* a substring narrows, case-insensitively, and the total says so */
+    char up[128]; snprintf(up, sizeof up, "%s", first_key);
+    for (char *c = up; *c; c++) if (*c >= 'a' && *c <= 'z') *c = (char)(*c - 32);
+    js = sourceapi_category_values(&db, up, 500, 0);
+    o = cJSON_Parse(js); free(js);
+    assert(num(o, "page.total") >= 1 && num(o, "page.total") < total);
+    assert(!strcmp(str(o, "meta.q"), up));
+    cJSON_Delete(o);
+    js = sourceapi_category_values(&db, "zz-no-such-category-zz", 10, 0);
+    o = cJSON_Parse(js); free(js);
+    assert(num(o, "page.total") == 0 && cJSON_GetArraySize(get(o, "data")) == 0);
+    cJSON_Delete(o);
+    free(first_key);
+    printf("  category-values ok\n");
+  }
+
   /* 3. collectors partition the registry */
   js = sourceapi_collectors(&db); o = cJSON_Parse(js); free(js);
   assert(o);

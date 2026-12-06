@@ -140,3 +140,18 @@ export function searchPath(params, { limit } = {}) {
   const qs = sp.toString();
   return `/api/sources/search${qs ? `?${qs}` : ''}`;
 }
+
+/* Engine notices are stored beside findings but are not findings: a fetch
+ * failure, a truncation, a shape surprise, a credential gate. Their
+ * record_type starts `collector-` (hpengine, sched_disclose_fetch_failure,
+ * jo_needs_credential, pagewalk). A list that shows both says which is which. */
+export function isNoticeType(recordType) {
+  return typeof recordType === 'string' && recordType.startsWith('collector-');
+}
+/** Pill tone for a notice: failures are danger, gates and truncation warn. */
+export function noticeTone(recordType) {
+  const t = String(recordType || '');
+  if (/fetch-(failure|error)/.test(t)) return 'danger';
+  if (/needs-credential|truncation|shape|not-implemented/.test(t)) return 'warning';
+  return 'neutral';
+}

@@ -38,6 +38,17 @@ export function writeFilters(f) {
   return sp;
 }
 
+/* How many choices a typeahead lists at once; the footer says how many more
+ * the server holds, so a bounded list never reads as the whole set. */
+export const CHOICE_LIMIT = 40;
+export function categoryOptions(j) {
+  return (Array.isArray(j?.data) ? j.data : []).map((c) => ({ value: c.key, label: c.key, sub: `${fmtCount(c.count)} sources` }));
+}
+export function categoryFooter(j) {
+  const total = j?.page?.total, n = Array.isArray(j?.data) ? j.data.length : 0;
+  return Number.isFinite(total) && total > n ? `${fmtCount(n)} of ${fmtCount(total)} categories shown — type to narrow` : null;
+}
+
 function Tile({ label, value, sub, tone }) {
   return (
     <Card className="flex flex-col">
@@ -176,6 +187,8 @@ export default function SourcesListPage() {
   // AuthContext exports that fact as `isPlatformAdmin` (never `isPlatformOperator`).
   const canEditCadence = auth?.isPlatformAdmin === true;
   const facets = list.meta?.facets;
+  // the registry's own count (search/collectors meta), not the status table's, which also carries the breach catalog
+  const registryTotal = list.meta?.registry_total ?? collectors.data?.meta?.registry_total ?? null;
 
   return (
     <Page wide title="Sources"
@@ -190,7 +203,7 @@ export default function SourcesListPage() {
 
       {summary.error && <ErrorNotice error={summary.error} title="Could not load the fleet summary" onRetry={summary.reload} />}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
-        <Tile label="Registered" value={sum ? fmtCount(sum.total) : NOT_MEASURED} sub={collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : undefined} />
+        <Tile label="Registered" value={registryTotal != null ? fmtCount(registryTotal) : NOT_MEASURED} sub={[collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : null, sum && registryTotal != null && sum.total !== registryTotal ? `status tallies cover ${fmtCount(sum.total)} rows (incl. breach catalog)` : null].filter(Boolean).join(' · ') || undefined} />
         <Tile label="Online" value={sum ? fmtCount(sum.online) : NOT_MEASURED} tone="text-neon-green" sub="last run stored records" />
         <Tile label="Degraded" value={sum ? fmtCount(sum.degraded) : NOT_MEASURED} tone="text-accent" sub="last run stored nothing" />
         <Tile label="Offline" value={sum ? fmtCount(sum.offline) : NOT_MEASURED} tone="text-neon-red" sub="last run failed" />
@@ -214,7 +227,13 @@ export default function SourcesListPage() {
           pathFor={(t) => `/api/collectors${t ? `?q=${encodeURIComponent(t)}` : ''}`}
           note={(j) => { const n = Array.isArray(j?.data) ? j.data.length : 0; const t = j?.meta?.total ?? n; return n > 30 ? `showing 30 of ${fmtCount(t)} collectors — type to narrow` : null; }}
           pick={(j) => (Array.isArray(j?.data) ? j.data : []).slice(0, 30).map((c) => ({ value: c.key, label: c.label || c.key, sub: `${c.key}${c.sources != null ? ` · ${fmtCount(c.sources)} sources` : ''}` }))} />
-        <FacetSelect label="all categories" value={filters.category} onChange={(v) => set({ category: v })} facet={facets?.categories} />
+        {/* The search facet carries only the top 60 categories; this pages the
+            server's full list (GET /api/sources/category-values). */}
+        <Typeahead label="Category" value={filters.category} clearLabel="all categories" placeholder="all categories — type to search" className="w-[200px]"
+          onChange={(v) => set({ category: v })}
+          pathFor={(t) => `/api/sources/category-values?limit=${CHOICE_LIMIT}${t ? `&q=${encodeURIComponent(t)}` : ''}`}
+          pick={(j) => categoryOptions(j)}
+          note={(j) => categoryFooter(j)} />
         <FacetSelect label="all engines" value={filters.engine} onChange={(v) => set({ engine: v })} facet={facets?.engines} />
         <FacetSelect label="all kinds" value={filters.kind} onChange={(v) => set({ kind: v })} facet={facets?.kinds} />
         <FacetSelect label="all statuses" value={filters.status} onChange={(v) => set({ status: v })} facet={facets?.statuses} />

@@ -710,7 +710,12 @@ static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_quer
   if (nonempty(q->kind) && strcmp(e->kind, q->kind)) return 0;
   const src_meta *m = src_meta_get(d->id);
   const char *cat = (m && m->category) ? m->category : d->category;
-  if (nonempty(q->category) && !streq(cat, q->category)) return 0;
+  if (nonempty(q->category)) {
+    /* the facet reports a source with no category as "(none)"; choosing that
+     * facet value must find those sources, not nothing */
+    if (!strcmp(q->category, "(none)")) { if (nonempty(cat)) return 0; }
+    else if (!streq(cat, q->category)) return 0;
+  }
   const agg_t *a = snap_agg(s, d->id);
   if (q->has_items && !(a && a->items > 0)) return 0;
   const srow_t *r = snap_srow(s, d->id);
@@ -841,6 +846,61 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
 char *sourceapi_search(db_handle *db, const sourceapi_query *q) {
   sourceapi_query z = {0};
   cJSON *o = search_obj(db, q ? q : &z, NULL);
+  char *js = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return js ? js : strdup("{\"error\":\"out_of_memory\"}");
+}
+
+/* GET /api/sources/category-values?q=&limit=&offset= — EVERY category the
+ * registry carries, with its source count, filtered by a case-insensitive
+ * substring and paged. The search route's `facets.categories` is the top 60
+ * only (a summary beside a result page); a picker built on it could not reach
+ * the rest. This is the route a typeahead pages through, so no category is
+ * unreachable. Counts are over the whole registry, not over a filter set. */
+char *sourceapi_category_values(db_handle *db, const char *fq, int limit, int offset) {
+  (void)db;
+  if (fq && !*fq) fq = NULL;
+  reg_build();
+  int lim = limit > 0 ? limit : 50; if (lim > 500) lim = 500;
+  int off = offset > 0 ? offset : 0;
+  facets f = {0};
+  for (int i = 0; i < g_nreg; i++) {
+    const source_def *d = g_reg[i].d;
+    const src_meta *m = src_meta_get(d->id);
+    const char *cat = (m && m->category && m->category[0]) ? m->category
+                    : (d->category && d->category[0]) ? d->category : "(none)";
+    facet_add(&f, cat);
+  }
+  long all = f.n;
+  qsort(f.v, (size_t)f.n, sizeof *f.v, facet_cmp);
+  cJSON *o = cJSON_CreateObject();
+  cJSON *arr = cJSON_CreateArray();
+  long match = 0; int served = 0;
+  for (int i = 0; i < f.n; i++) {
+    if (fq && !jo_strcasestr(f.v[i].key, fq)) continue;
+    if (match >= off && served < lim) {
+      cJSON *e = cJSON_CreateObject();
+      cJSON_AddStringToObject(e, "key", f.v[i].key);
+      cJSON_AddNumberToObject(e, "count", (double)f.v[i].n);
+      cJSON_AddItemToArray(arr, e);
+      served++;
+    }
+    match++;
+  }
+  cJSON_AddItemToObject(o, "data", arr);
+  cJSON *page = cJSON_CreateObject();
+  cJSON_AddNumberToObject(page, "limit", lim);
+  cJSON_AddNumberToObject(page, "offset", off);
+  cJSON_AddNumberToObject(page, "count", served);
+  cJSON_AddNumberToObject(page, "total", (double)match);
+  cJSON_AddBoolToObject(page, "has_more", (long)off + served < match);
+  cJSON_AddItemToObject(o, "page", page);
+  cJSON *meta = cJSON_CreateObject();
+  cJSON_AddNumberToObject(meta, "categories_total", (double)all);
+  cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
+  if (fq) cJSON_AddStringToObject(meta, "q", fq);
+  cJSON_AddItemToObject(o, "meta", meta);
+  free(f.v);
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
   return js ? js : strdup("{\"error\":\"out_of_memory\"}");
