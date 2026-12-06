@@ -156,8 +156,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   sink->emit(sink, &it);
 
   free(pj);
-  cJSON_Delete(doc);
+  /* before the delete: `code` points into doc (2026-12-04; ASan,
+   * `--dispatch SOTA_SUMMIT G/LD-001`) */
   fprintf(stderr, "[SOTA_SUMMIT] emitted 1 (%s)\n", code ? code : ref);
+  cJSON_Delete(doc);
   return 0;
 }
 

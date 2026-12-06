@@ -4785,6 +4785,8 @@ says why.
 | `tools/discover_search_endpoints.py` | where a stale SEARCH path went, asked of the HOST rather than guessed: its own search form with the field names a pivot must send, its API/developer links, its declared sitemaps. Batch 42's and 46's lesson one level over. **Read, never gated, and a candidate is not a fix** — of the eight it found for B2's 44 rows that answered 200 with a plausible page, SIX ignore the query parameter (`docs/b2-path-stale-triage-2026-10-21.md`). Everything it finds goes through `--check-filter` first |
 | `tools/audit_batch_emit.py` | rule 4 below: runs each MANIFEST row through the real binary and reads back `emitted N of M`. `--timeout S` moves the kill line; a run that hits it is **`SLOW`**, carrying its partial counts — unmeasured, not failed. **`--file-limit MB` is the OTHER kill line** (2026-11-12): it caps a run's writes through `tools/jo_ulimit.py`'s measured block size, a run that hits it is **`SIZE_CAPPED`**, and the verdict is necessary rather than cosmetic — this tool reads no database, so such a kill used to fall through to the FATAL `NO_RUN_LINE` and blame the batch for a limit the tool imposed. Each run gets a scratch DB from a warm template (it used to write the developer's live DB), and it exits non-zero on UNREGISTERED, UNPARSEABLE, NO_RUN_LINE or when nothing was measured |
 | `tools/audit_registry_emit.py` | rule 4 **and** 4b for the whole REGISTRY, manifest or not — `--list-sources` is the source list, so nothing registered can hide. Measures emitted *and* stored, per run, against a fresh copy of a warm template DB. `--scheduled`/`--match`/`--only`/`--ids-file`, `--jobs`, `--timeout`, TSV out, `--resume`. A MAINTENANCE POD is reported `POD` and not run (2026-10-22): a collector whose name begins with `_` writes its own tables and nothing to `intel_items` by design, so the first registry-wide sweep reported eight of them — the embedding backfill, the translator, the camera stills lane, the vector indexers — as EMITS_NOTHING, which is this tool making the very confusion that verdict exists to expose. **`GATED`** is the same correction for a key-gated row (2026-10-23): it stores one `collector-status-notice` naming the env var it needs — rule 1's gated note — and until the database read mirrored the ENGINE's definition of a notice (`collector-%-notice` plus `collector-fetch-failure`, not a copied list of three kinds) the run line counted that row as a notice while this tool counted it as a RECORD, and the verdict was `SINK_MISMATCH`: "a collector emitting under another id, or a bug", about two rows behaving exactly as designed |
+| `tools/audit-harness/pivot_sweep.py` | the ENTITY PIVOTS, which the scheduler never runs and the registry sweep therefore never executes: each row of `--list-pivots` called once through `--dispatch` under ASan + UBSan (`make sweep-san`), in its own process, against a fresh copy of a warm template DB, one call in flight per upstream host. JSONL out: the dispatcher's verdict and the numbers it was decided from, what the scratch DB holds, every sanitizer report by first in-tree frame. `rejudge` replays a recorded sweep through `osint_rejudge()` with no network and prints what changed; `run --probe-shapes` offers every unlabelled pivot that refused its sample eight entity shapes. Makes real requests and is not in `make unit`; its `--self-test` is in `make tools-selftest`. See "Pivot sweep under sanitizers" below |
+| `make lint-sources` / `use-after-delete` | a `jo_sv()` string — a pointer INTO its cJSON tree — used after `cJSON_Delete()` of that tree. UNBASELINED: six when written (2026-12-04), all in a closing log line, two of them in SCHEDULED feeds that read freed memory at the end of every run; zero now. A narrow reader (one child-node hop, one alias, six lines, stops where control leaves), not an analyser |
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
 | `tools/wp_routes_sweep.py` | the WordPress method as a tool: `sweep` asks each host for its REST root (the homepage's `Link rel="https://api.w.org/"`, else `/wp-json`), its post types and one page of each collection, writing routes.tsv/probe.tsv; `manifest` turns probe.tsv into host-type beats and a rejected TSV. Hosts are normalised (`www.` dropped, one row per REST root) because `funq.jp` and `www.funq.jp` reached the same site and only `batch_exclusions.py` noticed |
@@ -6644,6 +6646,94 @@ entity pivot. There is no separate "service" type. Dispatch resolves a
 misspelled id to the nearest ENTITY PIVOT only, and runs it under the resolved
 id; it used to run under the misspelling and log the failure against the
 healthy source.
+
+## Pivot sweep under sanitizers (2026-12-04)
+
+**An entity pivot is code nothing runs until somebody asks.** The scheduler
+does not run it, so `audit_registry_emit.py` does not either, and the unit
+suite runs fixtures. What a pivot does with a real answer had only ever been
+executed for the entities people happened to type — on a plain build, where a
+use-after-free reads the bytes that are usually still there and reports a
+clean run. The sibling project's version of this found four use-after-frees
+in 112 handlers; this is the same question asked of 2,231.
+
+```sh
+cd native && make sweep-san                       # bin/japanosint-san: ASan + UBSan, its own obj-san tree
+S=tools/audit-harness/pivot_sweep.py
+python3 $S run     --bin bin/japanosint-san --out .run/pivot-sweep.jsonl --jobs 6 --resume
+python3 $S run     --bin bin/japanosint-san --out .run/pivot-sweep.jsonl --probe-shapes
+python3 $S rejudge --bin bin/japanosint .run/pivot-sweep.jsonl      # offline; prints CHANGED lines
+python3 $S summary .run/pivot-sweep.jsonl --tsv ../docs/pivot-sweep-<date>.tsv
+```
+
+**What it enforces.** The work list is `./bin/japanosint --list-pivots` —
+`registry_is_entity_pivot()`, the one definition, with the entity types each
+card derives — so nothing registered as a pivot can be left out, and a pivot
+the card leaves unlabelled is called anyway and says so. Each call is its own
+process with a time limit, a file-size limit and a scratch database, so a
+hang, a crash or a sanitizer abort costs one line. A sanitizer report is
+filed by its first frame INSIDE this tree (the first frame of a
+use-after-free is `strlen`). The per-host gate is kept by the tool, because
+`core/hostgate.c` lives in one process and the sweep is 2,231 of them: one
+call in flight per upstream host, a gap between starts, a 429 doubling it,
+and `--shard i/n` splitting by HOST. An unset key is not worked around — the
+gate is the code under test, makes no request, and the line is `GATED`.
+
+**The verdict is replayable.** `osint_result` now carries what `success` and
+`error` were decided from (`run_rc`, `emitted`, `refused`, `hosts`,
+`hosts_ok`; `--dispatch` prints them last), and the decision itself is
+`dispatch_verdict()`, called by the live path and by `osint_rejudge()` —
+`./bin/japanosint --rejudge <jsonl>`, no database, no network. `test_rejudge.c`
+dispatches seven fixture pivots for real and requires each replay to agree,
+so "0 changed" means the deciding code did not change and not that the replay
+is a different function. A change to what counts as a record is measured
+against every recorded answer in seconds. **Relevance is the exception**:
+`relevance-suspect` needs the embedding half, so offline only the
+deterministic step runs (`relev_lexical()`, which `relev_check()` now calls
+too) and it is reported as a count, never as that verdict.
+
+**What the first run found** (`docs/pivot-sweep-2026-12-04.md`, table beside
+it). 2,231 calls: 697 `DATA`, 614 `NO_DATA`, 459 `FETCH_FAILED`, 194 `GATED`,
+170 `SERVICE_ERROR`, 79 `NOT_ASKED`, 18 `TIMEOUT`. Seven memory-safety
+defects, all fixed:
+
+* **A heap overflow on the write side in `lib/jsonbig.h`**, on the path every
+  JSON-mode hpengine body takes before anything has decided it is JSON. The
+  function sized its output in one pass and wrote it in another, and the two
+  disagreed about where a quoted literal ends. **Two passes over one input
+  are two readers of one thing (rule 4c) — give them one scanner.**
+* **Six use-after-frees of one shape**, a `jo_sv()` string printed after
+  `cJSON_Delete()` of its tree. **`jo_sv()` returns a pointer into the tree:
+  log before you delete.** Two of the six are scheduled feeds
+  (`aws-ip-ranges`, `gcp-ip-ranges`) and ended every run that way; the
+  `use-after-delete` lint written from the first three found them.
+
+None of the six was provoked by the first pass. They are hand-written pivots
+that refuse a word, and **2,081 of the 2,231 pivots carry no entity type on
+their card**, so a word is what the sweep had to ask. The probe pass exists
+because of that: 79 pivots made no request for their sample, and offered
+eight shapes 56 of them made one — which is both where three of the defects
+were and a per-pivot record of what each card could declare.
+
+Behavioural findings are in the docs file and are NOT fixed: the four
+`BREACH_INDEX_*` services answer `{"found":false}` as a successful record
+(`BREACH_INDEX_PHONE` for an IP address and a CVE id as well); a family of
+pivots takes the DIGITS of any entity (`8.8.8.8` returned the Romanian company
+with CUI 8888 and Swiss postcode 8888); `param:address` labels seven
+blockchain-address rows as taking a `place`; `CLOUDFLARE_DNS_QUERY` mines the
+echoed `Question` and discards `Answer`.
+
+**What it does not cover.** One sample per pivot, and for 1,864 of them a
+word: a `FETCH_FAILED` there is as often a 404 for an id that does not exist
+as a dead source — 270 of the 459 are HTTP 404 or 400. Pages past
+`--page-max` (3). Leaks (`detect_leaks=0`; a one-shot process leaks its
+registry by design). Races (`make tsan`). The scheduled registry — where two
+of the seven defects were. Anything behind a key: 194 pivots answered
+`needs_credential` and their parse code never ran. `link_only`,
+`says_failed`, `no_fetch` and the lexical count are heuristics for a human.
+`local_egress` (55 calls here) is a verdict about the machine the sweep ran
+on. And a recoverable UBSan report in vendored `third_party/sqlite3.c`
+(`balance_nonroot`) is carried as a flag, not as a finding against this tree.
 
 ## Embedding pipeline and tenancy (audit of 2026-10-02)
 

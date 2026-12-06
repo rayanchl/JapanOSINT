@@ -768,6 +768,94 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
                          intel_sink *persist, osint_result *out,
                          int operator_call, const char *tenant_id);
 
+/* THE verdict on one dispatch, from what the run returned and what the sink
+ * counted: success needs a non-negative return AND at least one RECORD (a
+ * notice or a fetch-failure disclosure is not one — dual_emit). Returns the
+ * error to report when it is not a success, NULL when it is. A notice-only
+ * run says what the notice said (needs_credential, fetch_failed), not a
+ * generic no_data: that is the actionable fact.
+ *
+ * One function because two callers must agree: dispatch_impl() on a live run
+ * and osint_rejudge() on a recorded one. It was inline in the former. */
+static const char *dispatch_verdict(int rc, int n_emit, const char *notice_status,
+                                    int *success, int *confidence) {
+  *success    = (rc >= 0 && n_emit > 0) ? 1 : 0;
+  *confidence = *success ? 70 : 0;             /* JS default */
+  if (*success) return NULL;
+  return rc < 0 ? "service_error"
+       : (notice_status && notice_status[0]) ? notice_status : "no_data";
+}
+
+cJSON *osint_rejudge(const cJSON *rec) {
+  if (!cJSON_IsObject(rec)) return NULL;
+  const cJSON *items = cJSON_GetObjectItem(rec, "items");
+  const cJSON *jent = cJSON_GetObjectItem(rec, "entity");
+  const cJSON *jrc = cJSON_GetObjectItem(rec, "rc");
+  const cJSON *jh = cJSON_GetObjectItem(rec, "hosts");
+  const cJSON *jho = cJSON_GetObjectItem(rec, "hosts_ok");
+  if (!cJSON_IsNumber(jrc) || (items && !cJSON_IsArray(items))) return NULL;
+  const char *entity = cJSON_IsString(jent) ? jent->valuestring : NULL;
+  int rc = jrc->valueint;
+  int hosts = cJSON_IsNumber(jh) ? jh->valueint : 0;
+  int hosts_ok = cJSON_IsNumber(jho) ? jho->valueint : 0;
+
+  dual_sink ds = {0};
+  ds.base.ctx = &ds;
+  ds.base.emit = dual_emit;                    /* real == NULL: nothing stored */
+  relev_sample lex = {0};
+  const cJSON *row;
+  cJSON_ArrayForEach(row, items) {
+    if (!cJSON_IsObject(row)) continue;
+#define RJ_STR(k) (cJSON_IsString(cJSON_GetObjectItem(row, k)) \
+                   ? cJSON_GetObjectItem(row, k)->valuestring : NULL)
+    intel_item it = {0};
+    it.record_type     = RJ_STR("record_type");
+    it.title           = RJ_STR("title");
+    it.summary         = RJ_STR("summary");
+    it.body            = RJ_STR("body");
+    it.properties_json = RJ_STR("properties");
+    it.sub_source_id   = RJ_STR("sub_source_id");
+#undef RJ_STR
+    const cJSON *jn = cJSON_GetObjectItem(row, "n");
+    int n = cJSON_IsNumber(jn) && jn->valueint > 0 ? jn->valueint : 1;
+    for (int k = 0; k < n; k++) {
+      int before = ds.n_emit;
+      dual_emit(&ds.base, &it);
+      if (ds.n_emit > before) relev_sample_add_offline(&lex, &it);
+    }
+  }
+
+  int success = 0, confidence = 0;
+  const char *err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
+                                     &success, &confidence);
+  const char *why = NULL;
+  const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
+
+  cJSON *o = cJSON_CreateObject();
+  cJSON_AddBoolToObject(o, "success", success);
+  if (err) cJSON_AddStringToObject(o, "error", err);
+  else cJSON_AddNullToObject(o, "error");
+  cJSON_AddNumberToObject(o, "records", ds.n_emit);
+  cJSON_AddNumberToObject(o, "notices", ds.n_notices);
+  cJSON_AddStringToObject(o, "status", status);
+  if (why) cJSON_AddStringToObject(o, "why", why);
+  else cJSON_AddNullToObject(o, "why");
+  int carrying = success ? relev_lexical(&lex, entity) : -1;
+  if (carrying >= 0) {
+    cJSON *l = cJSON_AddObjectToObject(o, "lexical");
+    cJSON_AddNumberToObject(l, "sampled", lex.n);
+    cJSON_AddNumberToObject(l, "carrying", carrying);
+  } else cJSON_AddNullToObject(o, "lexical");
+
+  relev_sample_free(&lex);
+  relev_sample_free(&ds.rs);
+  for (int i = 0; i < ds.n_srcs; i++) free(ds.srcs[i].name);
+  free(ds.srcs);
+  cJSON_Delete(ds.caps);
+  cJSON_Delete(ds.notes);
+  return o;
+}
+
 int osint_dispatch(db_handle *db, llm_client *llm, const char *service,
                    const char *entity, const char *entity_type,
                    intel_sink *persist, osint_result *out) {
@@ -1072,8 +1160,10 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   int lazy_used = lazy && wkr.used;
   ws_key_resolver_free(&wkr);
 
-  out->success    = (rc >= 0 && ds.n_emit > 0) ? 1 : 0;
-  out->confidence = out->success ? 70 : 0;     /* JS default */
+  const char *verdict_err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
+                                             &out->success, &out->confidence);
+  out->run_rc = rc; out->emitted = ds.n_emit; out->refused = ds.n_refused;
+  out->hosts = hosts; out->hosts_ok = hosts_ok;
   /* House rule 4d at run time: did the upstream answer THE QUESTION, or hand
    * back its whole collection? A disclosure beside the records, never a
    * filter on them. NULL (no note) without an embedding server. */
@@ -1106,11 +1196,8 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
     out->data = cJSON_PrintUnformatted(wrap);
     cJSON_Delete(wrap);
   }
-  /* A notice-only run says what the notice said (needs_credential), not a
-   * generic no_data: that is the actionable fact. */
-  if (!out->success && !out->error)
-    out->error = strdup(rc < 0 ? "service_error"
-                        : ds.notice_status[0] ? ds.notice_status : "no_data");
+  if (!out->success && !out->error)            /* see dispatch_verdict() */
+    out->error = strdup(verdict_err);
 
   /* Build the source attribution array, in precedence order:
    *  1. explicit sub_source_id labels from the emits (corpus per-source,

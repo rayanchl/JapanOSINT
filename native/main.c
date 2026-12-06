@@ -10,6 +10,8 @@
  *   --list-sources        list the registered sources and exit
  *   --schedule            how each source is actually scheduled, as TSV
  *   --dump-source-cards   print every source's index card (core/source_card.h)
+ *   --list-pivots         every entity pivot with its entity types, as TSV
+ *   --rejudge <file>      re-decide recorded dispatch answers offline
  *   --ingest <id> <file> [--type email|username|phone|password|auto]
  *                         offline breach-dump ingest (no DB, no network)
  *   --help                print the usage text and exit
@@ -35,6 +37,7 @@
 #include "core/evidence.h"
 #include "core/source_card.h"
 #include "core/feeddisc.h"
+#include "lib/hpengine.h"       /* hp_spec_get — --list-pivots */
 #include "source.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -97,6 +100,12 @@ static void usage(FILE *out) {
     "  --dump-source-cards        print id<TAB>kind<TAB>category<TAB>card for every\n"
     "                             source: the exact text the service index embeds\n"
     "                             (\\n \\t \\\\ escaped), for tools/batch_exclusions.py\n"
+    "  --list-pivots              TSV of every entity pivot: id, collector, engine,\n"
+    "                             entity types and their provenance, hp shape gate,\n"
+    "                             key_env, method, url; no database, no network\n"
+    "  --rejudge <file>           re-decide recorded dispatch answers (JSONL, one\n"
+    "                             osint_rejudge() input per line) with today's code;\n"
+    "                             no source is run, no database, no network\n"
     "  --host-agents              the per-host User-Agent table (core/host_agents.def) as TSV\n"
     "  --discover-feeds <file> [--jobs N]\n"
     "                             ask each site in <file> (URL or host per line) which\n"
@@ -167,7 +176,7 @@ int main(int argc, char **argv) {
   static const char *KNOWN[] = {
     "--serve", "--sched", "--list-sources", "--schedule", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
-    "--run", "--dispatch",
+    "--run", "--dispatch", "--list-pivots", "--rejudge",
     "--ingest", "--type", "--materialize", "--dry-run",
     "--selftest", "--help", "-h", NULL
   };
@@ -190,6 +199,7 @@ int main(int argc, char **argv) {
     int need = !strcmp(argv[i], "--run")      ? 1
              : !strcmp(argv[i], "--dispatch") ? 2
              : !strcmp(argv[i], "--ingest")   ? 2
+             : !strcmp(argv[i], "--rejudge")  ? 1
              : !strcmp(argv[i], "--type")     ? 1 : 0;
     for (int n = 1; n <= need; n++) {
       if (i + n >= argc || is_flag(argv[i + n])) {
@@ -237,6 +247,80 @@ int main(int argc, char **argv) {
       }
       putchar('\n');
     }
+    return 0;
+  }
+
+  /* --list-pivots: no database, no network. THE list the pivot sweep
+   * (tools/audit-harness/pivot_sweep.py) takes its work from: every row
+   * registry_is_entity_pivot() accepts — the one definition the dispatcher and
+   * the service index use — with the entity types its card derives and the
+   * facts they were derived from (core/source_card.h). `want`, `key_env`,
+   * `method` and the url template are the hp row's own declaration; a
+   * hand-written collector has none and prints "-". Nothing here is inferred:
+   * an unlabelled pivot prints an empty type list, as the card holds it. */
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--list-pivots")) continue;
+    static const char *const WANT[] = { "any", "domain", "ip", "email", "numeric",
+      "hash", "icao24", "eth", "btc", "asn" };
+    const source_card *cards = NULL;
+    int n = source_cards_all(&cards);
+    printf("id\tcollector\tengine\tentity_types\tprovenance\twant\tkey_env\tmethod\turl\n");
+    for (int k = 0; cards && k < n; k++) {
+      const source_def *d = cards[k].def;
+      if (!registry_is_entity_pivot(d)) continue;
+      const hp_source *h = hp_spec_get(d->id);
+      printf("%s\t%s\t%s\t", d->id, d->collector ? d->collector : "-",
+             d->engine ? d->engine : "native");
+      int first = 1;
+      for (int b = 0; b < SC_ET_COUNT; b++)
+        if (cards[k].entity_types & (1u << b)) {
+          printf("%s%s", first ? "" : ",", source_entity_type_name(b));
+          first = 0;
+        }
+      const char *url = h && h->url ? h->url : d->url ? d->url : "-";
+      printf("\t%s\t%s\t%s\t%s\t",
+             cards[k].entity_provenance ? cards[k].entity_provenance : "",
+             h ? ((unsigned)h->want < sizeof WANT / sizeof *WANT ? WANT[h->want] : "?") : "-",
+             h && h->key_env ? h->key_env : "-",
+             h ? (h->post_body ? "POST" : "GET") : "-");
+      for (const char *p = url; *p; p++)        /* a url never holds these; a row must stay a row */
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      putchar('\n');
+    }
+    return 0;
+  }
+
+  /* --rejudge <file>: no database, no network, no source run. Each input
+   * line is one osint_rejudge() object (core/osint_dispatch.h) plus an opaque
+   * "key" that is echoed back, so the caller can join the answer to its own
+   * record. One output line per input line, in order; a line that does not
+   * parse answers {"key":…,"rejudge_error":…} rather than being skipped — a
+   * replay that silently judged fewer lines than it was given would report
+   * "nothing changed" about answers it never read. */
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--rejudge")) continue;
+    FILE *f = fopen(argv[i + 1], "r");        /* /dev/stdin for a pipe */
+    if (!f) { fprintf(stderr, "japanosint: cannot open %s\n", argv[i + 1]); return 1; }
+    char *line = NULL; size_t cap = 0; ssize_t len;
+    while ((len = getline(&line, &cap, f)) >= 0) {
+      if (len == 0 || line[0] == '\n') continue;
+      cJSON *rec = cJSON_Parse(line);
+      cJSON *out = rec ? osint_rejudge(rec) : NULL;
+      if (!out) {
+        out = cJSON_CreateObject();
+        cJSON_AddStringToObject(out, "rejudge_error",
+                                rec ? "not a rejudge record" : "not JSON");
+      }
+      const cJSON *key = rec ? cJSON_GetObjectItem(rec, "key") : NULL;
+      if (cJSON_IsString(key)) cJSON_AddStringToObject(out, "key", key->valuestring);
+      char *txt = cJSON_PrintUnformatted(out);
+      if (txt) puts(txt);
+      free(txt);
+      cJSON_Delete(out);
+      cJSON_Delete(rec);
+    }
+    free(line);
+    fclose(f);
     return 0;
   }
 
@@ -353,6 +437,11 @@ int main(int argc, char **argv) {
              r.success, r.records, r.notices, r.data ? r.data : "(no data)");
       if (r.resolved_from) printf("resolved_from=%s\n", r.resolved_from);
       if (r.error) printf("error=%s\n", r.error);
+      /* What the verdict above was decided from, LAST so the lines before it
+       * keep their positions: the pivot sweep records it and `--rejudge`
+       * replays it (osint_result.run_rc). */
+      printf("run: rc=%d emitted=%d refused=%d hosts=%d hosts_ok=%d\n",
+             r.run_rc, r.emitted, r.refused, r.hosts, r.hosts_ok);
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);
