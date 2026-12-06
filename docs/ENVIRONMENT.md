@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers, and for the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-505 variables. A first-boot subset, with example values, is in `.env.example`.
+513 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `CENSYS_API_SECRET` |  | `collectors/sources/censys_japan.c`, `collectors/sources/censys_search.c` |
 | `CERTSPOTTER_TOKEN` |  | `collectors/sources/domains_world.c` |
 | `CERTSTREAM_WINDOW_MS` |  | `collectors/sources/certstream_jp.c` |
+| `CHAINALYSIS_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `CHILECOMPRA_TICKET` |  | `collectors/sources/reg2_cl_mercadopublico.c` |
 | `CIRCL_AUTH` |  | `collectors/sources/domains_world.c` |
 | `CLOUDFLARE_API_TOKEN` |  | `collectors/pivot/table/hp3b31_survnet.c` |
@@ -90,7 +91,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `EMAILREP_KEY` |  | `collectors/sources/contact_world.c` |
 | `ENTITY_BACKFILL_BATCH` | `50` | `core/entity_enrich.c` |
 | `ENTITY_RESOLVE_BATCH` | `40` | `core/entity_enrich.c` |
-| `EPO_OPS_KEY` |  | `collectors/sources/patents_world.c` |
+| `EPO_OPS_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c`, `collectors/sources/patents_world.c` |
 | `EQUASIS_PASS` |  | `collectors/sources/maritime_world.c` |
 | `EQUASIS_USER` |  | `collectors/sources/maritime_world.c` |
 | `ESTAT_APP_ID` |  | `collectors/pivot/table/hp3b31_jpgov.c`, `collectors/sources/estat_census.c`, `collectors/sources/estat_crime.c` and 5 more |
@@ -104,7 +105,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `FACEBOOK_ACCESS_TOKEN` |  | `collectors/sources/facebook_geo.c`, `collectors/sources/social_platforms.c` |
 | `FCA_API_KEY` |  | `collectors/pivot/table/hp3b31_ukie.c` |
 | `FCC_API_KEY` |  | `collectors/pivot/table/hp3b19_northam.c`, `collectors/pivot/table/hp3b31_usfed.c` |
-| `FEC_API_KEY` |  | `collectors/pivot/table/hp3b19_northam.c`, `collectors/pivot/table/hp3b31_usfed.c`, `collectors/pivot/table/hp3b38_usa.c`, `collectors/pivot/table/hp_americas_deep.c` |
+| `FEC_API_KEY` |  | `collectors/pivot/table/hp3b19_northam.c`, `collectors/pivot/table/hp3b31_usfed.c`, `collectors/pivot/table/hp3b38_usa.c` and 2 more |
 | `FINNHUB_KEY` |  | `collectors/sources/finance_world2.c` |
 | `FIRMS_DAYS` |  | `collectors/sources/nasa_firms_jp.c` |
 | `FIRMS_MAP_KEY` |  | `collectors/pivot/table/hp3b31_survsensor.c`, `collectors/sources/hazard_world.c`, `collectors/sources/nasa_firms_jp.c` |
@@ -125,6 +126,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `GITHUB_API_TOKEN` |  | `collectors/sources/code_search.c`, `collectors/sources/credential_leak.c` |
 | `GITHUB_LEAK_PER_QUERY` | `20` | `collectors/sources/github_leaks_jp.c` |
 | `GITHUB_TOKEN` |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/code_search.c`, `collectors/sources/code_world2.c` and 8 more |
+| `GITLAB_TOKEN` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `GNEWS_API_KEY` |  | `collectors/sources/news_world2.c` |
 | `GOOGLE_CSE_CX` |  | `collectors/sources/google_dorking.c` |
 | `GOOGLE_CSE_KEY` |  | `collectors/sources/google_dorking.c` |
@@ -145,7 +147,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `HOUMUKYOKU_API_KEY` |  | `collectors/sources/houmukyoku_commercial.c` |
 | `HOUMUKYOKU_WATCHLIST` |  | `collectors/sources/houmukyoku_commercial.c` |
 | `HUNTER_API_KEY` |  | `collectors/sources/email_validator.c`, `collectors/sources/infra_sensing.c` |
-| `HYBRIDANALYSIS_API_KEY` |  | `collectors/sources/malware_world.c` |
+| `HYBRIDANALYSIS_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c`, `collectors/sources/malware_world.c` |
 | `IATI_API_KEY` |  | `collectors/pivot/table/hp_procurement_aid.c` |
 | `INDIA_DATA_KEY` |  | `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_in_mca.c` |
 | `INDIA_MCA_RESOURCE_ID` |  | `collectors/sources/reg_in_mca.c` |
@@ -324,6 +326,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_XLSX_MAX_CELLS` |  | `lib/xlsx.c` |
 | `JO_ZIP_MAX_OUT` |  | `lib/zipread.c` |
 | `JSTAT_MAP_STATS_DATA_ID` |  | `collectors/sources/jstat_map.c` |
+| `KASPERSKY_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `KR_DATA_GO_KR_KEY` |  | `collectors/pivot/table/hp2_asia_east.c` |
 | `KR_ITS_API_KEY` |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `KR_ODCLOUD_KEY` |  | `collectors/pivot/table/hp2_asia_east.c` |
@@ -331,6 +334,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `LAW_GO_KR_OC` |  | `collectors/feed/generated/hp17_kr_courts_1.c`, `collectors/feed/generated/hp17_kr_legal_1.c`, `collectors/pivot/table/hp3b19_apac.c` |
 | `LEAKIX_API_KEY` |  | `collectors/pivot/table/hp3b31_survnet.c` |
 | `LENS_TOKEN` |  | `collectors/sources/patents_world.c` |
+| `LIBRARIES_IO_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `LINKEDIN_COOKIE` |  | `collectors/sources/linkedin_jp_search.c` |
 | `LLM_BASE_URL` |  | `core/llm.c`, `core/station_merges.c` |
 | `LLM_ENABLED` |  | `collectors/pod/anomaly_triage.c`, `collectors/pod/collector_repair.c`, `collectors/pod/llm_enricher.c`, `core/translate.c` |
@@ -413,7 +417,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENSKY_CLIENT_ID` |  | `collectors/sources/flight_adsb.c` |
 | `OPENSKY_CLIENT_SECRET` |  | `collectors/sources/flight_adsb.c` |
 | `OPENSKY_CREDENTIALS` |  | `collectors/pivot/table/hp3b31_survtransport.c` |
-| `OPENWEATHERMAP_API_KEY` |  | `collectors/sources/weather_service.c` |
+| `OPENWEATHERMAP_API_KEY` |  | `collectors/pivot/table/hp3b70_coords.c`, `collectors/sources/weather_service.c` |
 | `OPEN_SUPPLY_HUB_TOKEN` |  | `collectors/pivot/table/hp2_world_critical.c` |
 | `OSV_PACKAGES` |  | `collectors/sources/osv_dev.c` |
 | `OTX_API_KEY` |  | `collectors/pivot/table/hp_netintel_deep.c`, `collectors/sources/threat_feed.c` |
@@ -450,14 +454,15 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `SAM_GOV_API_KEY` |  | `collectors/pivot/table/hp3b31_usfed.c`, `collectors/sources/procure_pivot.c` |
 | `SATELLITE_OBSERVER` |  | `collectors/sources/satellite_tracker.c` |
 | `SECRETS_MASTER_KEY` |  | `core/breach_index.c`, `core/keysapi.c` |
-| `SECURITYTRAILS_API_KEY` |  | `collectors/sources/reverse_whois.c` |
+| `SECURITYTRAILS_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c`, `collectors/sources/reverse_whois.c` |
 | `SEC_CONTACT_UA` |  | `core/httpclient.c` |
 | `SENTINELHUB_CLIENT_ID` |  | `collectors/sources/sentinel_japan.c` |
 | `SENTINELHUB_CLIENT_SECRET` |  | `collectors/sources/sentinel_japan.c` |
 | `SERPAPI_KEY` |  | `collectors/sources/google_dorking.c`, `collectors/sources/search_world.c` |
 | `SHADOWSERVER_DAYS` |  | `collectors/sources/shadowserver_jp.c` |
 | `SHIKIHO_API_KEY` |  | `collectors/sources/corp_financials.c` |
-| `SHODAN_API_KEY` |  | `collectors/sources/shodan_cameras_jp.c`, `collectors/sources/shodan_iot.c`, `collectors/sources/shodan_japan.c` and 2 more |
+| `SHODAN_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c`, `collectors/sources/shodan_cameras_jp.c`, `collectors/sources/shodan_iot.c` and 3 more |
+| `SNUSBASE_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `SOFTBANK_CROWD_API_KEY` |  | `collectors/sources/softbank_crowd.c` |
 | `SPACETRACK_PASS` |  | `collectors/sources/space_world.c` |
 | `SPACETRACK_USER` |  | `collectors/sources/space_world.c` |
@@ -484,6 +489,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `TRANSLATE_MAX_TOKENS` | `3072` | `core/translate.c` |
 | `TRANSLATE_RESYNC_BATCH` | `2000` | `core/translate.c` |
 | `TRANSLATE_TIMEOUT_MS` | `120000` | `core/translate.c` |
+| `TRIAGE_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `TRIAGE_BATCH` | `5` | `collectors/pod/anomaly_triage.c` |
 | `TRIAGE_REFETCH_TIMEOUT_MS` | `10000` | `collectors/pod/anomaly_triage.c` |
 | `TRICKEST_CVE_LIMIT` |  | `collectors/sources/trickest_cve.c` |
@@ -498,9 +504,11 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `VIRUSTOTAL_API_KEY` |  | `collectors/sources/hash_lookup.c`, `collectors/sources/malware_world.c` |
 | `W3W_API_KEY` |  | `collectors/sources/geopremium_world.c` |
 | `WDCGG_REGISTRY_URL` |  | `collectors/sources/wdcgg_co2.c` |
+| `WEATHERAPI_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `WHALE_ALERT_API_KEY` |  | `collectors/sources/whale_monitor.c` |
 | `WHOISFREAKS_API_KEY` |  | `collectors/sources/domain_world2.c` |
 | `WHOISXML_API_KEY` |  | `collectors/sources/reverse_whois.c` |
+| `WHOXY_API_KEY` |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `WIGLE_API_KEY` |  | `collectors/sources/wifi_networks_wigle.c` |
 | `WIGLE_API_NAME` |  | `collectors/sources/wifi_lookup.c` |
 | `WIGLE_API_TOKEN` |  | `collectors/pivot/table/hp3b31_survnet.c`, `collectors/sources/wifi_lookup.c` |
