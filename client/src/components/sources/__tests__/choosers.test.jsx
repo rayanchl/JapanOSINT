@@ -8,6 +8,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Typeahead from '../../ui/Typeahead.jsx';
 import IntelItemRow from '../../intel/IntelItemRow.jsx';
 import { categoryOptions, categoryFooter, collectorOptions, collectorFooter, CHOICE_LIMIT } from '../SourcesListPage.jsx';
+import { MapLayerNote } from '../SourceDetailPage.jsx';
 import { isNoticeType, noticeTone } from '../../../utils/sourceFormat.js';
 
 vi.mock('../../panels/SourcesPanel.jsx', () => ({ default: () => null }));
@@ -72,5 +73,15 @@ describe('engine notices are not findings', () => {
     wrap({ uid: 'f1', source_id: 's', record_type: 'news', title: 'A finding' });
     expect(screen.queryByText('engine notice')).toBeNull();
     expect(screen.getByTestId('save')).toBeTruthy();
+  });
+});
+
+describe('MapLayerNote', () => {
+  const text = (el) => { const r = render(<MemoryRouter>{el}</MemoryRouter>); const t = r.container.textContent; r.unmount(); return t; };
+  it('says plainly when a source cannot appear on the map, and when it is not yet known', () => {
+    expect(text(<MapLayerNote layerId="research" geocoded={0} itemCount={40} />)).toMatch(/none of its 40 stored records has coordinates: it cannot appear on the map/);
+    expect(text(<MapLayerNote layerId="research" geocoded={0} itemCount={0} />)).toMatch(/nothing stored yet/);
+    expect(text(<MapLayerNote layerId="quakes" geocoded={12} itemCount={20} />)).toMatch(/quakes.*open on the map.*12 geocoded/);
+    expect(text(<MapLayerNote layerId={null} geocoded={5} itemCount={5} />)).toMatch(/catch-all layer/);
   });
 });

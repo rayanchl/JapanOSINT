@@ -187,6 +187,8 @@ export default function SourcesListPage() {
   // AuthContext exports that fact as `isPlatformAdmin` (never `isPlatformOperator`).
   const canEditCadence = auth?.isPlatformAdmin === true;
   const facets = list.meta?.facets;
+  // the registry's own count (search/collectors meta), not the status table's, which also carries the breach catalog
+  const registryTotal = list.meta?.registry_total ?? collectors.data?.meta?.registry_total ?? null;
 
   return (
     <Page wide title="Sources"
@@ -201,7 +203,7 @@ export default function SourcesListPage() {
 
       {summary.error && <ErrorNotice error={summary.error} title="Could not load the fleet summary" onRetry={summary.reload} />}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
-        <Tile label="Registered" value={sum ? fmtCount(sum.total) : NOT_MEASURED} sub={collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : undefined} />
+        <Tile label="Registered" value={registryTotal != null ? fmtCount(registryTotal) : NOT_MEASURED} sub={[collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : null, sum && registryTotal != null && sum.total !== registryTotal ? `status tallies cover ${fmtCount(sum.total)} rows (incl. breach catalog)` : null].filter(Boolean).join(' · ') || undefined} />
         <Tile label="Online" value={sum ? fmtCount(sum.online) : NOT_MEASURED} tone="text-neon-green" sub="last run stored records" />
         <Tile label="Degraded" value={sum ? fmtCount(sum.degraded) : NOT_MEASURED} tone="text-accent" sub="last run stored nothing" />
         <Tile label="Offline" value={sum ? fmtCount(sum.offline) : NOT_MEASURED} tone="text-neon-red" sub="last run failed" />

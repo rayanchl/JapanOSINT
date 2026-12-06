@@ -336,11 +336,15 @@ export function RunHistory({ sourceId }) {
 
 /* Which map layer this source feeds, from the server's resolved layer id, and
  * the plain fact that a source with no geocoded record can never be on the map. */
-export function MapLayerNote({ layerId, geocoded }) {
-  if (geocoded === 0) return <span>no geocoded records: not on the map{layerId ? ` (it would feed layer ${layerId})` : ''}</span>;
-  if (layerId) return <Link to={`/?layer=${encodeURIComponent(layerId)}`} className="text-accent hover:underline">{layerId} → open on the map</Link>;
+export function MapLayerNote({ layerId, geocoded, itemCount }) {
   if (geocoded == null) return <span>{NOT_MEASURED}</span>;
-  return <span>no layer resolved by the server (it has {fmtCount(geocoded)} geocoded records)</span>;
+  if (geocoded === 0) {
+    // 0 geocoded of 0 stored says nothing about the source: it has not produced rows to judge
+    if (!itemCount) return <span>nothing stored yet, so whether it has coordinates is not known{layerId ? ` (it would feed layer ${layerId})` : ''}</span>;
+    return <span>none of its {fmtCount(itemCount)} stored records has coordinates: it cannot appear on the map{layerId ? ` (layer ${layerId})` : ''}</span>;
+  }
+  if (layerId) return <Link to={`/?layer=${encodeURIComponent(layerId)}`} className="text-accent hover:underline">{layerId} → open on the map ({fmtCount(geocoded)} geocoded)</Link>;
+  return <span>{fmtCount(geocoded)} geocoded records, served by the catch-all layer (no curated layer names this source)</span>;
 }
 
 /* Where a missing credential is set (the Keys page, App.jsx route). */
@@ -509,7 +513,7 @@ export default function SourceDetailPage() {
             ['portal', reg.url && isSafeUrl(reg.url) ? <a href={reg.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{reg.url}</a> : (reg.url || NOT_MEASURED)],
             ['fetch host', reg.host || NOT_MEASURED],
             ['license', reg.license || NOT_MEASURED],
-            ['map layer', <MapLayerNote key="v" layerId={d.layer_id ?? reg.layer ?? null} geocoded={d.records_geocoded ?? data.geocoded} />],
+            ['map layer', <MapLayerNote key="v" layerId={d.layer_id ?? reg.layer ?? null} geocoded={d.records_geocoded ?? data.geocoded} itemCount={data.item_count} />],
             ['geocoded records', `${fmtCount(data.geocoded)} of ${fmtCount(data.item_count)}`],
             ['bounding box', data.bbox ? `${data.bbox.min_lat.toFixed(3)},${data.bbox.min_lon.toFixed(3)} → ${data.bbox.max_lat.toFixed(3)},${data.bbox.max_lon.toFixed(3)}` : 'no geocoded records'],
           ]} />
