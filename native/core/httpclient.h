@@ -168,6 +168,9 @@ int  http_client_host_count(http_client *c);
  * out of range. The pointer is owned by the client. */
 const char *http_client_host_at(http_client *c, int i,
                                  int *out_requests, int *out_ok);
+/* The last HTTP status the i-th host answered; 0 when no exchange with it
+ * completed (transport failure) or i is out of range. */
+long http_client_host_status(http_client *c, int i);
 /* Response body bytes received through this client over its lifetime (every
  * attempt, retries included) and the number of attempts. The scheduler makes
  * one client per run, so these are the run's transfer size — the figure

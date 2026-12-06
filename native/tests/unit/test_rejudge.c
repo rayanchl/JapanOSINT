@@ -72,6 +72,19 @@ static int run_mixed(const source_ctx *c, intel_sink *s) {
                    "{\"records_used\":3,\"q\":\"%s\",\"n\":%d}");
 }
 
+/* THE TWO SHAPES THE OLD VERDICT CALLED SUCCESS (2026-12-07): one record
+ * that is only the entity and a link back to a search page, and one record
+ * that is the upstream saying "not found". Both were success=1, confidence 70
+ * under `rc >= 0 && records > 0`. */
+static int run_linkonly(const source_ctx *c, intel_sink *s) {
+  return emit_rows(c, s, 1, "record", "%s%.0d",
+                   "{\"query\":\"%s\",\"url\":\"https://example.org/search?n=%d\"}");
+}
+static int run_notfound(const source_ctx *c, intel_sink *s) {
+  return emit_rows(c, s, 1, "record", "%s%.0d",
+                   "{\"query\":\"%s\",\"found\":false,\"count\":%d}");
+}
+
 #define FIX(sym, ID, fn) \
   static const source_def sym = { .id = ID, .collector = "osint", .name = "t", \
     .update_interval_sec = 0, .run = fn, .category = "test" }; \
@@ -83,6 +96,8 @@ FIX(t_refused, "TEST_RJ_REFUSED", run_refused)
 FIX(t_nothing, "TEST_RJ_NOTHING", run_nothing)
 FIX(t_error, "TEST_RJ_ERROR", run_error)
 FIX(t_mixed, "TEST_RJ_MIXED", run_mixed)
+FIX(t_linkonly, "TEST_RJ_LINKONLY", run_linkonly)
+FIX(t_notfound, "TEST_RJ_NOTFOUND", run_notfound)
 
 /* The recording the sweep makes: the run's inputs from osint_result, the rows
  * from the database it stored them in. */
@@ -125,12 +140,14 @@ static const char *jstr(const cJSON *o, const char *k) {
 
 /* Dispatch `id` live, replay what it stored, and require the two to agree. */
 static void live_vs_replay(db_handle *db, intel_sink *ps, const char *id,
-                           int want_success, const char *want_error) {
+                           int want_success, const char *want_error,
+                           const char *want_outcome) {
   const char *entity = "acme shipping";
   osint_result r;
   osint_dispatch(db, NULL, id, entity, "company", ps, &r);
   assert(r.success == want_success);
   assert(want_error ? (r.error && !strcmp(r.error, want_error)) : r.error == NULL);
+  assert(r.outcome && !strcmp(r.outcome, want_outcome));
   cJSON *rec = record(db, id, entity, &r);
   cJSON *v = osint_rejudge(rec);
   assert(v);
@@ -139,8 +156,9 @@ static void live_vs_replay(db_handle *db, intel_sink *ps, const char *id,
   assert(r.error ? (e && !strcmp(e, r.error)) : e == NULL);
   assert(cJSON_GetObjectItem(v, "records")->valueint == r.emitted);
   assert(cJSON_GetObjectItem(v, "notices")->valueint == r.notices);
-  printf("  %-20s live success=%d error=%s records=%d notices=%d == replay: ok\n",
-         id, r.success, r.error ? r.error : "-", r.emitted, r.notices);
+  assert(!strcmp(jstr(v, "outcome"), r.outcome));          /* one judge, two callers */
+  printf("  %-20s live success=%d error=%s outcome=%s records=%d notices=%d == replay: ok\n",
+         id, r.success, r.error ? r.error : "-", r.outcome, r.emitted, r.notices);
   cJSON_Delete(v); cJSON_Delete(rec);
   osint_result_free(&r);
 }
@@ -160,13 +178,34 @@ int main(void) {
   intel_sink ps = intel_sink_make(&db, "osint-search", "legacy");
 
   /* 1 + 2: live == replay, per class */
-  live_vs_replay(&db, &ps, "TEST_RJ_DATA", 1, NULL);
-  live_vs_replay(&db, &ps, "TEST_RJ_MIXED", 1, NULL);
-  live_vs_replay(&db, &ps, "TEST_RJ_GATED", 0, "needs_credential");
-  live_vs_replay(&db, &ps, "TEST_RJ_REFUSED", 0, "fetch_failed");
-  live_vs_replay(&db, &ps, "TEST_RJ_NOTHING", 0, "no_data");
-  live_vs_replay(&db, &ps, "TEST_RJ_ERROR", 0, "service_error");
-  live_vs_replay(&db, &ps, "TEST_RJ_UNFILTERED", 1, NULL);
+  live_vs_replay(&db, &ps, "TEST_RJ_DATA", 1, NULL, "data");
+  live_vs_replay(&db, &ps, "TEST_RJ_MIXED", 1, NULL, "data");
+  live_vs_replay(&db, &ps, "TEST_RJ_GATED", 0, "needs_credential", "not_obtained");
+  live_vs_replay(&db, &ps, "TEST_RJ_REFUSED", 0, "fetch_failed", "not_obtained");
+  live_vs_replay(&db, &ps, "TEST_RJ_NOTHING", 0, "no_data", "empty");
+  live_vs_replay(&db, &ps, "TEST_RJ_ERROR", 0, "service_error", "not_obtained");
+  live_vs_replay(&db, &ps, "TEST_RJ_UNFILTERED", 1, NULL, "data");
+  /* 2026-12-07: these two were success=1, confidence 70 */
+  live_vs_replay(&db, &ps, "TEST_RJ_LINKONLY", 0, "not_obtained", "not_obtained");
+  live_vs_replay(&db, &ps, "TEST_RJ_NOTFOUND", 0, "no_data", "empty");
+  { osint_result r;
+    osint_dispatch(&db, NULL, "TEST_RJ_LINKONLY", "acme shipping", "company", &ps, &r);
+    assert(r.confidence == 0 && !strcmp(r.outcome_why, "link_only"));
+    cJSON *pv = osint_provenance_json(&r);
+    assert(!strcmp(jstr(pv, "obtained"), "link_only"));
+    assert(cJSON_IsFalse(cJSON_GetObjectItem(pv, "is_evidence")));
+    cJSON_Delete(pv);
+    osint_result_free(&r);
+    osint_dispatch(&db, NULL, "TEST_RJ_DATA", "acme shipping", "company", &ps, &r);
+    pv = osint_provenance_json(&r);
+    /* no request was made: not a live query, and not claimed to be one */
+    assert(!strcmp(jstr(pv, "obtained"), "unknown"));
+    assert(cJSON_IsFalse(cJSON_GetObjectItem(pv, "is_evidence")));
+    assert(cJSON_IsNull(cJSON_GetObjectItem(pv, "host")));
+    assert(cJSON_IsString(cJSON_GetObjectItem(pv, "observed_at")));
+    cJSON_Delete(pv);
+    osint_result_free(&r);
+    printf("  link-only answer: confidence 0, provenance link_only, not evidence: ok\n"); }
   intel_sink_free(&ps);
   db_close(&db);
 

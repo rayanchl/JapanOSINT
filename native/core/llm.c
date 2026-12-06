@@ -49,6 +49,12 @@ static char *url_join(const char *base, const char *path) {
 
 static __thread long g_last_queued_ms, g_last_http_ms;
 
+/* Generation requests made from this thread (llm_complete, llm_chat_ex).
+ * Read around a collector's run by the dispatcher, which labels an answer
+ * that involved one `model_inferred` — see llm.h. */
+static __thread long g_gen_calls;
+long llm_generation_count(void) { return g_gen_calls; }
+
 void llm_last_call_timing(long *queued_ms, long *http_ms) {
   if (queued_ms) *queued_ms = g_last_queued_ms;
   if (http_ms)   *http_ms = g_last_http_ms;
@@ -260,6 +266,7 @@ size_t llm_ctx_chars(llm_client *c, int reserve_tokens) {
 
 char *llm_complete(llm_client *c, const char *prompt, const char *grammar,
                    int max_tokens, double temperature, int timeout_ms) {
+  g_gen_calls++;
   cJSON *b = cJSON_CreateObject();
   cJSON_AddStringToObject(b, "prompt", prompt);
   cJSON_AddNumberToObject(b, "n_predict", max_tokens > 0 ? max_tokens : 2048);
@@ -289,6 +296,7 @@ char *llm_chat(llm_client *c, const char *messages_json, const char *json_schema
 char *llm_chat_ex(llm_client *c, const char *messages_json,
                   const char *json_schema, int max_tokens, double temperature,
                   int timeout_ms, llm_status *out_status, long *out_http) {
+  g_gen_calls++;
   if (out_status) *out_status = LLM_ERR_BAD_REQUEST;
   if (out_http)   *out_http = 0;
   cJSON *msgs = cJSON_Parse(messages_json);

@@ -561,7 +561,10 @@ def run_one(a, tmpl, item, slot):
 ERR_CLASS = {"needs_credential": "GATED", "fetch_failed": "FETCH_FAILED",
              "service_error": "SERVICE_ERROR", "no_data": "NO_DATA",
              "quarantined": "QUARANTINED", "not_a_pivot": "NOT_A_PIVOT",
-             "not_implemented": "NOT_IMPLEMENTED"}
+             "not_implemented": "NOT_IMPLEMENTED",
+             # core/result_judge.h (2026-12-07): records came back and none of
+             # them was a finding — only links, the entity echoed, an error
+             "not_obtained": "NOT_OBTAINED"}
 
 
 def classify(rec, success=None, error=None):

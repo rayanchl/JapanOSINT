@@ -28,6 +28,14 @@ typedef struct {
 
 void llm_init(llm_client *c, http_client *http); /* base from LLM_BASE_URL */
 
+/* How many GENERATION requests (llm_complete, llm_chat, llm_chat_ex — not
+ * embeddings) this thread has made since it started. A running count, read
+ * before and after a piece of work: core/osint_dispatch.c does so around a
+ * collector's run, and an answer the model had a hand in is labelled
+ * `model_inferred` rather than `live_query` in its provenance. A collector
+ * that generates on a thread of its own is not seen. */
+long llm_generation_count(void);
+
 /* Suggestion path: base from LLM_SUGGEST_BASE_URL, else LLM_BASE_URL, else
  * default — lets /api/search/suggest hit a dedicated small-model server so it
  * never contends with the pipeline's llama-server. */

@@ -330,8 +330,18 @@ static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
   if (r.resolved_from && r.resolver)
     cJSON_AddStringToObject(sr, "resolver", r.resolver);
   cJSON_AddStringToObject(sr, "entity", t->entity);
+  /* The type the pivot was asked for — what the graph needs to name the
+   * entity a finding is about (record_findings_graph). */
+  cJSON_AddStringToObject(sr, "entity_type", t->type ? t->type : "unknown");
   cJSON_AddBoolToObject(sr, "success", r.success);
   cJSON_AddNumberToObject(sr, "confidence", r.confidence);
+  /* data | empty | not_obtained, and why (core/result_judge.h). `success`
+   * stays — every client reads it — and now means outcome == data. */
+  cJSON_AddStringToObject(sr, "outcome", r.outcome ? r.outcome : "not_obtained");
+  if (r.outcome_why[0]) cJSON_AddStringToObject(sr, "outcome_why", r.outcome_why);
+  /* How this answer was obtained, from where, with what status, when, and
+   * whether it is evidence (osint_provenance_json). */
+  cJSON_AddItemToObject(sr, "provenance", osint_provenance_json(&r));
   if (r.data) {
     cJSON *d = cJSON_Parse(r.data);              /* keep structure if JSON */
     cJSON_AddItemToObject(sr, "data", d ? d : cJSON_CreateString(r.data));
