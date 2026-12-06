@@ -1606,7 +1606,96 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 111,604** (2026-12-01, `make source-count` on the
+**The registered count is 111,697** (2026-12-04, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 111,604 plus **batch 70's 93 rows**. The owner's
+instruction was "take all the sources OSINTsaas has that JapanOSINT lacks and
+add them to JapanOSINT". OSINTsaas is the sibling project `username_osint.c`
+was ported from: a 2,224-row catalogue (148 rows callable, the rest bare site
+URLs) and 112 hand-written handlers. **"All" came to 93, because most of it was
+already here and most of the rest is not a source under rule 1.** Every missing
+source was a candidate, what shipped is what passed the gates, and everything
+else is recorded with the stage that stopped it
+(`docs/rejected-sources-batch70.tsv`, 610 rows, and
+`docs/rejected-sources-batch70.reference.tsv`, one row for each of the 2,076
+reference rows). Four beats, in the order worked:
+
+* **`catalogue` — the 148 callable rows: 23 ship as 16 pivots**
+  (`hp3b70_catalogue.c`). Compared at ENDPOINT level with
+  `batch_exclusions.norm` against `--dump-urls`, not by domain: 61 exact, 40
+  the same host and path, 30 the same host, 17 absent. Read one by one, 104
+  were already registered (a different page size or parameter order is not a
+  new source), 13 need a key that is not set here and were not called
+  (`credential`), 5 failed the probe (three 404s, a 302 to a validation error,
+  an Akamai 403), 2 take a coordinate pair that no engine token splits, and 1
+  (keys.openpgp.org) answers an armored key block no mode reads. Shipped: SSL
+  Labs, binlist, openIBAN, proxycheck, Local Calling Guide, ReceitaWS, arXiv by
+  id, the ORCID record, HackerTarget reverse IP, OpenAlex by DOI and by ORCID,
+  Semantic Scholar by DOI, Open Library by ISBN, the npm latest manifest,
+  Arquivo.pt's CDX index, and OSV by package URL. Engine reading: 16 of 16
+  `OK`, emitted equal to available.
+* **Three things that beat taught.** (1) **Eight catalogue rows were one
+  endpoint**: `POST api.osv.dev/v1/query` with a different ecosystem word, which
+  `batch_exclusions` reads as seven duplicates. They ship as one row whose
+  entity is a package URL (`pkg:npm/lodash`), which names the ecosystem itself.
+  (2) **A POST-body pivot could not be proven by either gate**: the probe asked
+  it about the fixed word "tokyo" and `audit_batch_emit.py` ran it with no
+  entity (`NO_ENTITY_RECOVERED`). `probe_entity=` is a documentation opt both
+  tools now read (`gen_hp_batch.py` `DOC_OPTS`); the engine never sees it.
+  (3) **A single-object answer needs `array_path=.`**: without it the engine
+  took the densest array inside the object, and the first engine run emitted
+  ReceitaWS's 41 partners, OpenAlex's 105 affiliations and Semantic Scholar's 8
+  authors as the records, each `OK` and each the wrong thing. The probe's
+  `json:qsa 41` was the tell. 11 of the 16 rows carry it.
+* **`--check-filter` could not make its comparison on 10 of the 16**, and the
+  TSV says so per row (`FILTER_UNCHECKED`) rather than `PASS`: an identifier
+  lookup refuses an impossible identifier with a 400, or answers one object
+  either way. No row read `FILTER_IGNORED`. Two readings on that beat were of
+  THIS ENVIRONMENT's address, not of the source: proxycheck answered "100
+  queries exhausted" and HackerTarget "API count exceeded" on 2026-12-04 and
+  both passed from another egress address the next day.
+* **`handlers` — 1,072 distinct URLs in `osint_tools/*.c`: 2 ship**
+  (`hp3b70_handlers.c`). 647 are registered at exact-endpoint level. Of the
+  other 425, nine API-shaped endpoints were authored as rows: vPIC `decodewmi`
+  and EDGAR's company-name search ship (the second walks `start=`, 262 of 262
+  over 8 pages for a broad name); six failed the probe (Ahmia, GDELT GEO
+  without a mode, GeoGratis, HMRC VAT v1 and an OFAC path all 404, BGPView
+  unreachable); ARIN Whois-RWS passed every gate and was held back by hand as
+  the registered RDAP record in another serialisation. The remainder are
+  recorded by URL shape and were NOT fetched: 239 HTML search or profile pages
+  the handler hands to a model or returns as a link (rule 1), 128 parameter or
+  documentation variants on a registered host, 32 keyed, 8 inexpressible, 4
+  not authored.
+* **Username sites: nothing to add.** `username_osint_platforms.inc` holds 511
+  entries and OSINTsaas's table holds 511; a template-level diff of its five
+  username handlers against this tree's lists leaves 11 URLs, all API calls
+  that are registered, keyed, or two-part (WebFinger).
+* **`reffeeds` — the 2,076 reference rows: 75 feeds ship**
+  (`hp3b70_reffeeds.c`). These rows have no request template, so the only
+  honest candidate is what the site itself declares. 477 hosts are already
+  read. `--discover-feeds` over the other 1,599: 1,034 homepages answered, 135
+  feeds declared on 115 hosts, 110 `PASS`. Read by hand before authoring, 23
+  did not go on: 5 takeovers (the Anguilla FSC's lapsed domain serving a
+  Swedish cleaning company, OpenGrey's serving supplement reviews), 1 suspect,
+  2 placeholders, 6 format twins, 7 rankings of a collection a sibling row
+  reads, a 48,000-item listing sitemap and a third-party generated feed. Of
+  the 87 authored, 11 met a Cloudflare JS challenge and 1 a dropped
+  connection at the probe; 75 passed and the engine read 75 of 75 (`OK`, one
+  after a first-reading HTTP 500). 1,244 hosts answered and declare no feed,
+  241 did not answer.
+
+**What is NOT done, so nobody reads 93 as the ceiling.** The 45 keyed
+URLs (13 catalogue rows, 32 handler URLs) are unproven,
+not rejected on merit: set the key named in the TSV and re-run the gates.
+`tools/discover_search_endpoints.py` was not run over the 1,244 feedless
+reference hosts, which is where any remaining API or search form would be
+found. The 12 probe failures on `reffeeds` are one reading each. The OSV row
+stops at its first page when an answer carries `next_page_token` (the token
+goes in the next POST body, which no engine opt can spend); its manifest says
+so. `BINLIST_BIN_LOOKUP` sends every digit it is given to a third party, and
+its description tells the analyst to give it six to eight.
+
+**The registered count was 111,604** (2026-12-01, `make source-count` on the
 merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
 0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
 that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
