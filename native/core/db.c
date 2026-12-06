@@ -419,6 +419,144 @@ static void db_apply_pragmas(sqlite3 *h) {
   sqlite3_exec(h, "PRAGMA journal_size_limit=268435456;", NULL, NULL, NULL);
 }
 
+/* ---- every open connection, so a skipped checkpoint can name its reader ----
+ *
+ * A TRUNCATE checkpoint waits for whichever connection still holds a snapshot,
+ * and the wal-checkpoint pod only knows its own connection: its "held open
+ * by" line listed every source occupying a worker slot, which on a busy fleet
+ * is forty names and no answer. Every connection this process opens goes
+ * through db_open()/db_attach(), so they are listed here and
+ * db_readers_summary() asks each one whether it is inside a transaction and
+ * which statement it has not finished. */
+#define DB_REG_MAX 1024
+#define DB_REG_STMTS 6
+
+/* One open connection and the statements it has started and not finished.
+ * Filled by SQLite's own trace hook (STMT when a statement first steps,
+ * PROFILE when it finishes or is reset), under the entry's own mutex — never
+ * the connection's. That matters: the first version asked the connection
+ * (sqlite3_next_stmt under sqlite3_db_mutex) and on the live server every one
+ * of 41 connections was inside a call, so it could name nothing. A statement
+ * that is stepped to a row and then left un-reset stays listed, which is the
+ * other way a snapshot is held. */
+typedef struct {
+  sqlite3 *h;
+  pthread_mutex_t mu;
+  struct { sqlite3_stmt *st; time_t t0; char sql[112]; } run[DB_REG_STMTS];
+} db_reg_entry;
+
+static pthread_mutex_t g_reg_mu = PTHREAD_MUTEX_INITIALIZER;
+static db_reg_entry *g_reg[DB_REG_MAX];
+static int g_reg_n;
+
+static int reg_trace(unsigned what, void *ctx, void *p, void *x) {
+  (void) x;
+  db_reg_entry *e = ctx;
+  sqlite3_stmt *st = p;
+  pthread_mutex_lock(&e->mu);
+  if (what == SQLITE_TRACE_STMT) {
+    int slot = -1;
+    for (int i = 0; i < DB_REG_STMTS; i++) {
+      if (e->run[i].st == st) { slot = -2; break; }      /* already listed */
+      if (slot < 0 && !e->run[i].st) slot = i;
+    }
+    if (slot >= 0) {
+      const char *sql = sqlite3_sql(st);
+      e->run[slot].st = st;
+      e->run[slot].t0 = time(NULL);
+      snprintf(e->run[slot].sql, sizeof e->run[slot].sql, "%s", sql ? sql : "?");
+    }
+  } else {                                               /* PROFILE: finished */
+    for (int i = 0; i < DB_REG_STMTS; i++)
+      if (e->run[i].st == st) e->run[i].st = NULL;
+  }
+  pthread_mutex_unlock(&e->mu);
+  return 0;
+}
+
+static void reg_add(sqlite3 *h) {
+  if (!h) return;
+  db_reg_entry *e = calloc(1, sizeof *e);
+  if (!e) return;
+  e->h = h;
+  pthread_mutex_init(&e->mu, NULL);
+  pthread_mutex_lock(&g_reg_mu);
+  int ok = g_reg_n < DB_REG_MAX;
+  if (ok) g_reg[g_reg_n++] = e;
+  pthread_mutex_unlock(&g_reg_mu);
+  if (!ok) { pthread_mutex_destroy(&e->mu); free(e); return; }
+  sqlite3_trace_v2(h, SQLITE_TRACE_STMT | SQLITE_TRACE_PROFILE, reg_trace, e);
+}
+
+/* Unhook and forget the connection; call before closing it. */
+static void reg_del(sqlite3 *h) {
+  db_reg_entry *e = NULL;
+  pthread_mutex_lock(&g_reg_mu);
+  for (int i = 0; i < g_reg_n; i++)
+    if (g_reg[i]->h == h) { e = g_reg[i]; g_reg[i] = g_reg[--g_reg_n]; break; }
+  pthread_mutex_unlock(&g_reg_mu);
+  if (!e) return;
+  sqlite3_trace_v2(h, 0, NULL, NULL);     /* no callback can start after this */
+  pthread_mutex_destroy(&e->mu);
+  free(e);
+}
+
+int db_readers_summary(char *buf, size_t cap, sqlite3 *self, int min_age_sec) {
+  if (!buf || cap == 0) return 0;
+  buf[0] = '\0';
+  size_t used = 0;
+  int found = 0;
+  time_t now = time(NULL);
+  pthread_mutex_lock(&g_reg_mu);
+  for (int i = 0; i < g_reg_n; i++) {
+    db_reg_entry *e = g_reg[i];
+    if (e->h == self) continue;
+    pthread_mutex_lock(&e->mu);
+    for (int k = 0; k < DB_REG_STMTS; k++) {
+      if (!e->run[k].st) continue;
+      long age = (long) (now - e->run[k].t0);
+      if (age < min_age_sec) continue;
+      found++;
+      if (used + 1 < cap) {
+        int n = snprintf(buf + used, cap - used, "%s[%lds] %s",
+                         used ? " | " : "", age, e->run[k].sql);
+        if (n > 0) used += (size_t) n < cap - used ? (size_t) n : cap - used - 1;
+      }
+    }
+    pthread_mutex_unlock(&e->mu);
+  }
+  pthread_mutex_unlock(&g_reg_mu);
+  /* a newline inside a statement would break the one-line log record */
+  for (char *c = buf; *c; c++) if (*c == '\n' || *c == '\r' || *c == '\t') *c = ' ';
+  return found;
+}
+
+int db_boot_checkpoint(db_handle *db) {
+  if (!db || !db->h) return -1;
+  const char *off = getenv("JO_NO_BOOT_CHECKPOINT");
+  if (off && *off && strcmp(off, "0")) return 0;
+  struct timespec t0, t1;
+  clock_gettime(CLOCK_MONOTONIC, &t0);
+  int nlog = -1, nckpt = -1;
+  /* Another process may have the database open (a second server, a CLI
+   * run); TRUNCATE then waits busy_timeout and gives up, which is fine. */
+  int rc = sqlite3_wal_checkpoint_v2(db->h, "main", SQLITE_CHECKPOINT_TRUNCATE,
+                                     &nlog, &nckpt);
+  clock_gettime(CLOCK_MONOTONIC, &t1);
+  long secs = (long) (t1.tv_sec - t0.tv_sec);
+  if (rc != SQLITE_OK) {
+    fprintf(stderr, "[db] boot checkpoint did not complete (%s) after %ld s; "
+                    "the write-ahead log keeps its size\n",
+            sqlite3_errmsg(db->h), secs);
+    return -1;
+  }
+  if (nlog > 0 || secs >= 2)
+    fprintf(stderr, "[db] boot checkpoint: %d frame(s) folded into the database "
+                    "and the write-ahead log truncated in %ld s\n",
+            nlog > 0 ? nlog : 0, secs);
+  return 0;
+}
+
 /* Secondary connection — see db_attach() in db.h. Deliberately does NOT apply
  * schema.sql or the boot migrations: those ran on the primary handle at boot,
  * and re-running them from a worker thread while the event loop is serving
@@ -438,6 +576,7 @@ int db_attach(db_handle *db, const char *db_path) {
   /* The same set as the primary handle — these are per-connection, and this
    * is the connection kind that does the bulk of the reading. */
   db_apply_pragmas(db->h);
+  reg_add(db->h);
   return 0;
 }
 
@@ -538,6 +677,7 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
   }
   /* Mirror database.js: WAL + sane pragmas. */
   db_apply_pragmas(db->h);
+  reg_add(db->h);
 
   int file_ver = db_user_version(db);
   if (file_ver > JO_SCHEMA_VERSION) {
@@ -545,8 +685,7 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
                     "binary only understands up to %d. Run a newer build, or "
                     "restore a backup made by this one.\n",
             dbp, file_ver, JO_SCHEMA_VERSION);
-    sqlite3_close_v2(db->h);
-    db->h = NULL;
+    db_close(db);
     return 1;
   }
 
@@ -750,7 +889,11 @@ void db_close(db_handle *db) {
   /* close_v2: a statement some caller forgot to finalize (an intel sink
    * never freed) turns the connection into a zombie that closes with its last
    * statement, instead of sqlite3_close()'s SQLITE_BUSY and a leaked handle. */
-  if (db && db->h) { sqlite3_close_v2(db->h); db->h = NULL; }
+  if (db && db->h) {
+    reg_del(db->h);
+    sqlite3_close_v2(db->h);
+    db->h = NULL;
+  }
 }
 
 int db_integrity_ok(db_handle *db, char *out, int out_sz) {

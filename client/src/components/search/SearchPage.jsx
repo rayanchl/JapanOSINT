@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LuHistory, LuSearch, LuSparkles } from 'react-icons/lu';
 import { useSearchStore, useSearchSuggestions } from '../../hooks/useSearch.js';
-import { attachRun } from '../../store/searchStore.js';
+import { attachRun, resumeRunningSearches } from '../../store/searchStore.js';
 import { api } from '../../api/client.js';
 import SearchCard from './SearchCard.jsx';
 import SearchAura from './SearchAura.jsx';
@@ -53,6 +53,9 @@ export default function SearchPage() {
     e.preventDefault();
     sugg.expand();
   };
+
+  // After a reload the tab has forgotten its runs; the server has not.
+  useEffect(() => { resumeRunningSearches(); }, []);
 
   // Consume a deep link exactly once, then strip it so a refresh doesn't
   // replay the run.

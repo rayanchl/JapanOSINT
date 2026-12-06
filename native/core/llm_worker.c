@@ -4,6 +4,8 @@
  * value. The registry is append-only (≤ a handful of servers), guarded by one
  * mutex; worker threads live for the process lifetime. */
 #include "llm_worker.h"
+#include "hostgate.h"
+#include "reqcancel.h"
 #include <errno.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -23,21 +25,32 @@ typedef struct llm_job {
   long long deadline_ms;      /* whole-call bound (max_wait_ms); 0 = none */
   long http_ms;
   int attempts, transport;
+  int is_lo;                  /* queued in the background lane */
+  long cost;                  /* req->cost_tokens, clamped to >= 0 */
+  volatile int abort;         /* set by the caller: its client went away */
   pthread_mutex_t mu;
   pthread_cond_t cv;
   struct llm_job *next;
 } llm_job;
 
-typedef struct {
+#define LLM_MAX_PARALLEL 8
+
+typedef struct llm_worker {
   char *base_url;
-  http_client *http;          /* worker-owned: one keep-alive pool per server */
-  pthread_t thread;
+  int nthreads;               /* exchanges this server runs at once */
+  http_client *http[LLM_MAX_PARALLEL]; /* one keep-alive pool per thread */
+  pthread_t thread[LLM_MAX_PARALLEL];
   pthread_mutex_t mu;
-  pthread_cond_t cv;          /* signaled when a job is enqueued */
+  pthread_cond_t cv;          /* a job was enqueued, or one finished */
   llm_job *head_hi, *tail_hi; /* interactive lane (drained first) */
   llm_job *head_lo, *tail_lo; /* background lane */
-  int n_hi, n_lo;             /* jobs WAITING in each lane (not the one running) */
+  int n_hi, n_lo;             /* jobs WAITING in each lane (not the ones running) */
+  int running, running_lo;    /* jobs in flight; how many of them background */
+  long pool_tokens;           /* shared-context budget; 0 = none */
+  long inflight_tokens;       /* cost of the jobs in flight */
 } llm_worker;
+
+typedef struct { llm_worker *w; int idx; } llm_thread_arg;
 
 #define MAX_WORKERS 4
 static llm_worker g_workers[MAX_WORKERS];
@@ -101,27 +114,92 @@ static int run_job(llm_job *j, http_client *http) {
   return rc;
 }
 
+/* How many exchanges the server at `base_url` takes at once, and (main server
+ * only) the context its slots share. See llm_worker.h. */
+static int parallel_for(const char *base_url, long *pool_tokens) {
+  const char *m = getenv("LLM_BASE_URL"), *s = getenv("LLM_SUGGEST_BASE_URL");
+  if (!m || !*m) m = "http://localhost:8080";       /* llm_init's own default */
+  long n = 1;
+  *pool_tokens = 0;
+  if (!strcmp(m, base_url)) {
+    n = env_long("JO_LLM_PARALLEL", 1, 1);
+    if (n > 1) *pool_tokens = env_long("JO_LLM_CTX_POOL_TOKENS", 0, 0);
+  } else if (s && *s && !strcmp(s, base_url)) {
+    n = env_long("JO_LLM_SUGGEST_PARALLEL", 1, 1);
+  }
+  return n > LLM_MAX_PARALLEL ? LLM_MAX_PARALLEL : (int)n;
+}
+
+/* The next job a free thread may start, dequeued; NULL when none may start
+ * now. Caller holds w->mu.
+ *
+ * Interactive first. A background job is taken only while that leaves a
+ * thread free (running_lo < nthreads - 1), so a backlog cannot occupy every
+ * slot — with one thread there is nothing to reserve and the lanes simply
+ * drain in priority order, as before.
+ *
+ * The context pool is strict about ORDER: when the job at the head does not
+ * fit beside what is running, nothing behind it is tried. Letting smaller
+ * jobs slip past would starve a large analysis for as long as small ones keep
+ * arriving. */
+static llm_job *pick_locked(llm_worker *w) {
+  llm_job *j = NULL;
+  int lo = 0;
+  if (w->head_hi) j = w->head_hi;
+  else if (w->head_lo &&
+           (w->nthreads == 1 || w->running_lo < w->nthreads - 1)) {
+    j = w->head_lo; lo = 1;
+  }
+  if (!j) return NULL;
+  if (w->pool_tokens > 0 && w->running > 0 &&
+      w->inflight_tokens + j->cost > w->pool_tokens)
+    return NULL;
+  if (lo) {
+    w->head_lo = j->next;
+    if (!w->head_lo) w->tail_lo = NULL;
+    w->n_lo--;
+  } else {
+    w->head_hi = j->next;
+    if (!w->head_hi) w->tail_hi = NULL;
+    w->n_hi--;
+  }
+  return j;
+}
+
 static void *worker_main(void *vp) {
-  llm_worker *w = vp;
+  llm_thread_arg *ta = vp;
+  llm_worker *w = ta->w;
+  http_client *http = w->http[ta->idx];
+  free(ta);
   for (;;) {
     pthread_mutex_lock(&w->mu);
-    while (!w->head_hi && !w->head_lo) pthread_cond_wait(&w->cv, &w->mu);
     llm_job *j;
-    if (w->head_hi) {                       /* interactive lane wins */
-      j = w->head_hi; w->head_hi = j->next;
-      if (!w->head_hi) w->tail_hi = NULL;
-      w->n_hi--;
-    } else {
-      j = w->head_lo; w->head_lo = j->next;
-      if (!w->head_lo) w->tail_lo = NULL;
-      w->n_lo--;
-    }
+    while (!(j = pick_locked(w))) pthread_cond_wait(&w->cv, &w->mu);
     j->started = 1;             /* under w->mu: the caller's withdraw checks it */
     j->pick_ms = jo_mono_ms();
+    int lo = j->is_lo;
+    long cost = j->cost;
+    w->running++;
+    w->running_lo += lo;
+    w->inflight_tokens += cost;
     pthread_mutex_unlock(&w->mu);
 
-    /* the one and only generation call for this server, run serially */
-    int rc = run_job(j, w->http);
+    /* One exchange on this thread's own connection pool. The job's abort flag
+     * is this thread's cancel flag for the duration: the caller sets it when
+     * its client goes away, and the HTTP client then drops the exchange —
+     * which is what makes llama-server stop generating and free the slot. */
+    hostgate_set_cancel(&j->abort);
+    int rc = run_job(j, http);
+    hostgate_set_cancel(NULL);
+
+    pthread_mutex_lock(&w->mu);
+    w->running--;
+    w->running_lo -= lo;
+    w->inflight_tokens -= cost;
+    /* A slot, a background allowance or pool room just came back: every idle
+     * thread re-evaluates, not one. */
+    pthread_cond_broadcast(&w->cv);
+    pthread_mutex_unlock(&w->mu);
 
     pthread_mutex_lock(&j->mu);
     j->rc = rc; j->done = 1;
@@ -141,19 +219,37 @@ static llm_worker *worker_for(const char *base_url) {
     if (!strcmp(g_workers[i].base_url, base_url)) { w = &g_workers[i]; break; }
   if (!w && g_nworkers < MAX_WORKERS) {
     w = &g_workers[g_nworkers];
+    memset(w, 0, sizeof *w);
     w->base_url = strdup(base_url);
-    w->http = http_client_new();
     pthread_mutex_init(&w->mu, NULL);
     pthread_cond_init(&w->cv, NULL);
-    w->head_hi = w->tail_hi = w->head_lo = w->tail_lo = NULL;
-    w->n_hi = w->n_lo = 0;
-    if (w->base_url && w->http &&
-        pthread_create(&w->thread, NULL, worker_main, w) == 0) {
-      pthread_detach(w->thread);
+    long pool = 0;
+    int want = parallel_for(base_url, &pool);
+    /* As many threads as start; a server asked for 4 that gets 2 still works.
+     * nthreads is final before the registry lock is released, and no job can
+     * be queued on this worker until then. */
+    for (int i = 0; w->base_url && i < want; i++) {
+      llm_thread_arg *ta = malloc(sizeof *ta);
+      http_client *h = ta ? http_client_new() : NULL;
+      if (!ta || !h) { free(ta); if (h) http_client_free(h); break; }
+      ta->w = w; ta->idx = w->nthreads;
+      w->http[w->nthreads] = h;
+      if (pthread_create(&w->thread[w->nthreads], NULL, worker_main, ta) != 0) {
+        w->http[w->nthreads] = NULL;
+        http_client_free(h); free(ta);
+        break;
+      }
+      pthread_detach(w->thread[w->nthreads]);
+      w->nthreads++;
+    }
+    if (w->nthreads > 0) {
+      w->pool_tokens = w->nthreads > 1 ? pool : 0;
+      if (w->nthreads > 1)
+        fprintf(stderr, "[llm] %s: %d parallel slots%s\n", w->base_url,
+                w->nthreads, w->pool_tokens > 0 ? " over one shared context" : "");
       g_nworkers++;
     } else {
       free(w->base_url); w->base_url = NULL;
-      if (w->http) { http_client_free(w->http); w->http = NULL; }
       w = NULL;
     }
   }
@@ -240,6 +336,8 @@ int llm_worker_call(const char *base_url, const llm_worker_req *req,
     return 1;
   }
   j.next = NULL;
+  j.is_lo = !req->high_priority;
+  j.cost = req->cost_tokens > 0 ? req->cost_tokens : 0;
   if (req->high_priority) {
     if (w->tail_hi) w->tail_hi->next = &j; else w->head_hi = &j;
     w->tail_hi = &j;
@@ -258,31 +356,48 @@ int llm_worker_call(const char *base_url, const llm_worker_req *req,
    * queue deadline; if the worker has not picked the job up by then, take it
    * back out of the queue and report LLM_Q_TIMEOUT. A job the worker HAS
    * started cannot be withdrawn (its stack frame is in use), so that case
-   * waits for completion, which the exchange's own timeout bounds. */
-  struct timespec abs;
-  abs_after(&abs, queue_deadline - jo_mono_ms());
-  pthread_mutex_lock(&j.mu);
-  int to = 0;
-  while (!j.done && !to)
-    to = (pthread_cond_timedwait(&j.cv, &j.mu, &abs) == ETIMEDOUT);
-  int done = j.done;
-  pthread_mutex_unlock(&j.mu);
-  if (!done) {
+   * waits for completion, which the exchange's own timeout bounds.
+   *
+   * THE CALLER'S CLIENT CAN ALSO LEAVE (core/reqcancel.h). The wait is taken
+   * in short slices so that is noticed: a job still queued is withdrawn at
+   * once, and one already running has its abort flag set — the worker thread
+   * drops the exchange and reports it done, which this loop then sees. A
+   * thread bound to no request never reads as cancelled, so every background
+   * caller waits exactly as before. */
+  int gave_up = 0;                /* the queue deadline was already acted on */
+  for (;;) {
+    long long now = jo_mono_ms();
+    long long slice = 200;
+    if (!gave_up && queue_deadline - now < slice) slice = queue_deadline - now;
+    struct timespec abs;
+    abs_after(&abs, slice);
+    pthread_mutex_lock(&j.mu);
+    if (!j.done) pthread_cond_timedwait(&j.cv, &j.mu, &abs);
+    int done = j.done;
+    pthread_mutex_unlock(&j.mu);
+    if (done) break;
+
+    int cancelled = reqcancel_cancelled();
+    int expired = !gave_up && jo_mono_ms() >= queue_deadline;
+    if (!cancelled && !expired) continue;
     pthread_mutex_lock(&w->mu);
     int withdrawn = !j.started && withdraw_locked(w, &j);
+    /* Its place in the queue was holding the head of a lane: let an idle
+     * thread look at what is behind it. */
+    if (withdrawn) pthread_cond_broadcast(&w->cv);
     pthread_mutex_unlock(&w->mu);
     if (withdrawn) {
       pthread_mutex_destroy(&j.mu);
       pthread_cond_destroy(&j.cv);
-      info->verdict = LLM_Q_TIMEOUT;
+      info->verdict = cancelled ? LLM_Q_CANCELLED : LLM_Q_TIMEOUT;
       info->queued_ms = (long)(jo_mono_ms() - j.enq_ms);
       return 1;                   /* never sent: nothing to free */
     }
+    /* Started: it cannot be taken back. Stop it if nobody is waiting for the
+     * answer; otherwise let the exchange's own timeout bound it. */
+    if (cancelled) __atomic_store_n((int *)&j.abort, 1, __ATOMIC_RELEASE);
+    if (expired) gave_up = 1;
   }
-
-  pthread_mutex_lock(&j.mu);
-  while (!j.done) pthread_cond_wait(&j.cv, &j.mu);   /* predicate guards lost wakeup */
-  pthread_mutex_unlock(&j.mu);
 
   *out = j.out;
   info->verdict = LLM_Q_RAN;

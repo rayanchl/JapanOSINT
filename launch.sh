@@ -37,6 +37,26 @@ BIN="$NATIVE/bin/japanosint"
 # the environment, and it did not.
 : "${RUN:=$NATIVE/.run}"
 mkdir -p "$RUN"
+# Model switching from the admin panel (core/modelsapi.c). The server runs
+# `launch.sh switch-main|switch-suggest`; that run must start the pod the way
+# the stack was started (same llama-server, ports, context), so the settings in
+# force are saved by pods_env_save and read back here, before the defaults.
+# Which model is the operator's choice, kept beside the models:
+#   $JO_MODELS_DIR/.choice-main, .choice-suggest   one line, a file name
+# It wins over the built-in default; LLAMA_MODEL in the environment or --model
+# still wins over it for that launch.
+: "${JO_MODELS_DIR:=$REPO/models}"
+case "${1:-}" in switch-main|switch-suggest)
+  unset LLAMA_MODEL LLAMA_SUGGEST_MODEL
+  # shellcheck disable=SC1091
+  [ -f "$RUN/pods.env" ] && . "$RUN/pods.env" ;;
+esac
+model_choice(){ local f="$JO_MODELS_DIR/.choice-$1" n
+  [ -f "$f" ] || return 1
+  n="$(head -1 "$f" | tr -d '\r\n')"
+  case "$n" in ''|*/*|.*) return 1 ;; esac
+  [ -f "$JO_MODELS_DIR/$n" ] || return 1
+  printf '%s' "$JO_MODELS_DIR/$n"; }
 
 # ---- launch tags (env wins → flags override → these prod defaults) ---------
 # Runtime / server pod
@@ -58,17 +78,57 @@ JO_DB_FROM_CALLER="${JO_DB:-}"
 : "${LLM_ENABLED:=true}"                            # gate enricher+pipeline
 : "${LLM_BASE_URL:=http://127.0.0.1:8080}"          # llama-server endpoint
 : "${LLM_MODEL:=}"                                  # optional model-name pin
-: "${LLAMA_BIN:=$NATIVE/llama/llama-server}"
-: "${LLAMA_MODEL:=$REPO/models/Qwen3.8-27B-Q8_0.gguf}"
+# Which llama-server. native/llama/llama-server is a CPU-only build (it lists
+# no devices), so with it the 12 GB card sat idle and the 27B model ran at
+# ~3.5 tokens/s. scripts/fetch-llama-cuda.sh installs the official CUDA build
+# under ~/.local/share/japanosint/llama-cuda; it is used whenever it is there
+# and an NVIDIA GPU answers, for all three llama pods. llama-server then
+# offloads as many layers as fit in free VRAM by itself (--fit, on by default)
+# — no --n-gpu-layers to keep in step with the model or the card.
+# LLAMA_BIN set by the caller always wins; LLAMA_GPU=0 forces the CPU build.
+: "${LLAMA_GPU:=1}"
+: "${LLAMA_GPU_BIN:=${XDG_DATA_HOME:-$HOME/.local/share}/japanosint/llama-cuda/llama-server}"
+if [ -z "${LLAMA_BIN:-}" ]; then
+  if [ "$LLAMA_GPU" != 0 ] && [ -x "$LLAMA_GPU_BIN" ] \
+     && command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1; then
+    LLAMA_BIN="$LLAMA_GPU_BIN"
+  else
+    LLAMA_BIN="$NATIVE/llama/llama-server"
+  fi
+fi
+# The suggest and embedding models stay on the CPU by default. The main model
+# (16 GB) does not fit a 12 GB card as it is, so every MiB the two small ones
+# take is a layer of the big one pushed back to the CPU — measured 2026-12-02:
+# with all three on the card the main model generated at ~6 tokens/s. The small
+# models are quick on the CPU. LLAMA_AUX_GPU=1 puts them on the card too (a
+# bigger card, or a smaller main model).
+: "${LLAMA_AUX_GPU:=0}"
+AUXDEV=()
+[ "$LLAMA_BIN" = "$LLAMA_GPU_BIN" ] && [ "$LLAMA_AUX_GPU" = 0 ] && AUXDEV=( --device none )
+[ -z "${LLAMA_MODEL:-}" ] && LLAMA_MODEL="$(model_choice main || true)"
+: "${LLAMA_MODEL:=$REPO/models/Qwen3.8-27B-Q4_K_M.gguf}"
 : "${LLAMA_PORT:=8080}"
-: "${LLAMA_CTX:=16384}"
+: "${LLAMA_CTX:=32768}"
 : "${LLAMA_HOST:=127.0.0.1}"
+# Generations the main server runs at once. The slots SHARE the one context
+# (--kv-unified), so this costs no extra memory: LLAMA_CTX stays the size of
+# the whole pool, and one request alone may still use all of it. The binary is
+# told both numbers (JO_LLM_PARALLEL, JO_LLM_CTX_POOL_TOKENS) and starts a
+# second request only if it fits beside the first — two full search analyses
+# (~21k tokens each) do not fit in 32768 and take turns as before; an analysis
+# plus smaller calls do. Raise LLAMA_CTX to 65536 if you have the memory and
+# want two analyses to overlap. 1 = the old one-at-a-time behaviour.
+: "${LLAMA_PARALLEL:=2}"
 # Suggest LLM pod — dedicated small/fast model for /api/search/suggest so it
 # never contends with the pipeline's 20B (falls back to LLM_BASE_URL in-binary)
 : "${LLM_SUGGEST_BASE_URL:=http://127.0.0.1:8081}"  # binary reads this for suggest
+[ -z "${LLAMA_SUGGEST_MODEL:-}" ] && LLAMA_SUGGEST_MODEL="$(model_choice suggest || true)"
 : "${LLAMA_SUGGEST_MODEL:=$REPO/models/qwen2.5-1.5b-instruct-q4_k_m.gguf}"
 : "${LLAMA_SUGGEST_PORT:=8081}"
 : "${LLAMA_SUGGEST_CTX:=4096}"
+# Suggest requests answered at once. Per-slot context: the server is started
+# with LLAMA_SUGGEST_CTX x this (a 1.5B model, so the extra context is small).
+: "${LLAMA_SUGGEST_PARALLEL:=2}"
 # optional embedding pod (hybrid semantic search, core/embed_pod.c). The C
 # binary's pod is inert unless JO_EMBED_URL is set, and it is set below ONLY
 # when this pod actually starts — so a missing model means an honest
@@ -114,6 +174,15 @@ JO_DB_FROM_CALLER="${JO_DB:-}"
 : "${EXPECT_SOURCES:=}"                             # warn if registry differs
 : "${LLAMA_WAIT:=600}"                              # s to wait for model load (27G Qwen over /mnt/c)
 : "${SERVER_WAIT:=30}"                              # s to wait for httpd listen
+# A server that starts beside a large write-ahead log replays and folds it
+# before it listens (db_boot_checkpoint): minutes per 10 GB on /mnt/c. The 30 s
+# above then gave up, the launch stopped before the web and llama pods, and
+# the natural reaction — launching again — killed the server mid-fold, so the
+# log was never folded and every start paid for it again (2026-12-06, 11 GB).
+# When the -wal is larger than this many MB the wait is SERVER_FOLD_WAIT, and
+# it ends early only if the server process exits.
+: "${SERVER_FOLD_MB:=256}"
+: "${SERVER_FOLD_WAIT:=7200}"
 
 DO_BUILD=1 DO_SERVER=1 DO_WEB=1 DO_LLAMA=1 DO_SUGGEST_LLAMA=1 DO_EMBED_LLAMA=1 DO_VISION=1 DO_MAINT=0 REBUILD=0 FORCE=0
 
@@ -199,7 +268,17 @@ fi
 binenv(){ BINENV=( "PORT=$PORT" "JO_DB=$JO_DB" "JO_SCHEMA=$JO_SCHEMA"
     "JO_ENV_FILE=$JO_ENV_FILE" "LLM_ENABLED=$LLM_ENABLED" "LLM_BASE_URL=$LLM_BASE_URL"
     "LLM_SUGGEST_BASE_URL=$LLM_SUGGEST_BASE_URL" )
-  [ -n "${JO_NO_SCHED:-}" ]        && BINENV+=( "JO_NO_SCHED=$JO_NO_SCHED" )
+  # How many requests each llama-server takes at once (core/llm_worker.h). An
+  # operator's own JO_LLM_* wins — e.g. pointing LLM_BASE_URL at a server this
+  # script did not start.
+  BINENV+=( "JO_LLM_PARALLEL=${JO_LLM_PARALLEL:-$LLAMA_PARALLEL}"
+            "JO_LLM_SUGGEST_PARALLEL=${JO_LLM_SUGGEST_PARALLEL:-$LLAMA_SUGGEST_PARALLEL}"
+            "JO_LLM_CTX_POOL_TOKENS=${JO_LLM_CTX_POOL_TOKENS:-$LLAMA_CTX}" )
+  # Admin model picker (core/modelsapi.c): where the models are, where the
+  # pods' state is, and the script that restarts one pod.
+  BINENV+=( "JO_MODELS_DIR=$JO_MODELS_DIR" "JO_MODEL_STATE_DIR=$RUN"
+            "JO_MODEL_SWITCH_CMD=$REPO/launch.sh" )
+  [ -n "${JO_NO_SCHED:-}" ]       && BINENV+=( "JO_NO_SCHED=$JO_NO_SCHED" )
   [ -n "${SUPABASE_URL:-}" ]       && BINENV+=( "SUPABASE_URL=$SUPABASE_URL" )
   [ -n "${SUPABASE_JWT_SECRET:-}" ]&& BINENV+=( "SUPABASE_JWT_SECRET=$SUPABASE_JWT_SECRET" )
   [ -n "${SUPABASE_AUD:-}" ]       && BINENV+=( "SUPABASE_AUD=$SUPABASE_AUD" )
@@ -213,10 +292,15 @@ wait_log(){ local f="$1" re="$2" t="$3" e=$((SECONDS+$3))
   while [ $SECONDS -lt $e ]; do grep -qE "$re" "$f" 2>/dev/null && return 0; sleep 1; done
   return 1; }
 # poll an http url for 200/expected until ok or $2 seconds
-wait_http(){ local url="$1" t="$2" e=$((SECONDS+$2)) code
+# Optional third argument: the pod that should answer. A llama-server given a
+# file it cannot load exits within a second; without this the wait ran its
+# whole budget (10 minutes) against a process that was already gone.
+wait_http(){ local url="$1" t="$2" e=$((SECONDS+$2)) code pod="${3:-}"
   while [ $SECONDS -lt $e ]; do
     code=$(curl -fsS -m3 -o /dev/null -w '%{http_code}' "$url" 2>/dev/null || true)
-    [ "$code" = "200" ] && return 0; sleep 2
+    [ "$code" = "200" ] && return 0
+    [ -n "$pod" ] && ! alive "$pod" && return 1
+    sleep 2
   done; return 1; }
 
 # ---- tags reference (auto-derived so it can't go stale) --------------------
@@ -267,8 +351,10 @@ ${G}LLM / LLAMA POD${NC}
   LLAMA_BIN=$LLAMA_BIN
   LLAMA_MODEL=$LLAMA_MODEL
   LLAMA_PORT=$LLAMA_PORT  LLAMA_CTX=$LLAMA_CTX  LLAMA_HOST=$LLAMA_HOST
+  LLAMA_PARALLEL=$LLAMA_PARALLEL  (generations at once, sharing LLAMA_CTX)   LLAMA_SUGGEST_PARALLEL=$LLAMA_SUGGEST_PARALLEL
   launch args: -m <model> --port $LLAMA_PORT --host $LLAMA_HOST \\
-               --ctx-size $LLAMA_CTX --jinja --reasoning-format auto -fa auto
+               --ctx-size $LLAMA_CTX --parallel $LLAMA_PARALLEL --kv-unified \\
+               --jinja --reasoning-format auto -fa auto
 
 ${G}MAINTENANCE / ENRICH POD${NC}
   In-process: the server scheduler runs source 'llm-enricher' every 300s
@@ -308,8 +394,9 @@ cmd_freeze(){
       sleep 0.25
     done
   fi
-  pkill -f "llama-server.*Qwen3.8-27B"   2>/dev/null && ok "killed stray llama-server"        || true
-  pkill -f "llama-server.*qwen2.5-1.5b"  2>/dev/null && ok "killed stray suggest llama-server" || true
+  # By port, not by model name: the model is the operator's choice now.
+  pkill -f "llama-server.* --port $LLAMA_PORT "         2>/dev/null && ok "killed stray llama-server"         || true
+  pkill -f "llama-server.* --port $LLAMA_SUGGEST_PORT " 2>/dev/null && ok "killed stray suggest llama-server" || true
   web_stop
   # concurrent build guard (don't trample another editor/agent compiling native/)
   if pgrep -fl "make .*-j|cc1 .*native|clang .*native/" >/dev/null 2>&1; then
@@ -320,10 +407,24 @@ cmd_freeze(){
 }
 
 # ---- build: incremental; verify registry ----------------------------------
+# Is bin/japanosint current? A bare `make -q` can never say yes: the Makefile's
+# obj/.objlist depends on FORCE (so that deleting a collector relinks), and -q
+# counts a target whose recipe WOULD run as out of date, so it returned 1 on
+# every start and the "up-to-date, skipping" branch below was dead code.
+# So: refresh the object list for real (it only gets a new mtime when its
+# content changed), ask -q about everything else with that one file held
+# fixed (-o), and compare the list against the binary by hand.
+build_current(){
+  local objlist="$NATIVE/obj/.objlist"
+  [ -x "$BIN" ] || return 1
+  make -C "$NATIVE" obj/.objlist >/dev/null 2>&1 || return 1
+  [ -f "$objlist" ] && [ ! "$objlist" -nt "$BIN" ] || return 1
+  make -C "$NATIVE" -q -o obj/.objlist >/dev/null 2>&1
+}
 cmd_build(){
   command -v make >/dev/null || die "make not found"
   if [ "$REBUILD" = 1 ]; then say "build: make clean && make (--rebuild)"; make -C "$NATIVE" clean >/dev/null
-  elif make -C "$NATIVE" -q >/dev/null 2>&1 && [ -x "$BIN" ]; then
+  elif build_current; then
     ok "build: up-to-date, skipping (bin/japanosint current)"; cmd_build_verify; return
   else say "build: incremental make (sources changed)"; fi
   # make's exit status is the ONLY honest signal here. This used to put make
@@ -438,9 +539,22 @@ cmd_serve(){
   # Prefer the server's OWN reason when it named one. A bare `tail -20` of a
   # log another process may also be appending to is how a bind failure got
   # reported as unrelated scheduler warnings.
-  wait_log "$lg" '\[httpd\] listening on' "$SERVER_WAIT" \
+  local swait="$SERVER_WAIT" walmb=0
+  [ -f "$JO_DB-wal" ] && walmb=$(( $(stat -c %s "$JO_DB-wal" 2>/dev/null || echo 0) / 1048576 ))
+  if [ "$walmb" -gt "$SERVER_FOLD_MB" ]; then
+    swait="$SERVER_FOLD_WAIT"
+    warn "write-ahead log is $walmb MB: the server folds it into the database before it listens. Waiting up to ${swait}s — do not relaunch, that restarts the fold."
+  fi
+  local e=$((SECONDS+swait)) up=0
+  while [ $SECONDS -lt $e ]; do
+    grep -qE '\[httpd\] listening on' "$lg" 2>/dev/null && { up=1; break; }
+    alive server || break
+    sleep 1
+  done
+  [ "$up" = 1 ] \
     || { grep -m1 -a -E '\[httpd\] cannot bind|\[db\] open failed' "$lg" >&2 || tail -20 "$lg"
-         die "httpd did not report listening in ${SERVER_WAIT}s"; }
+         alive server || die "the server process exited before it listened"
+         die "httpd did not report listening in ${swait}s"; }
   ok "$(grep -m1 '\[httpd\] listening on' "$lg" | sed 's/^/   /')"
   if [ -n "$JO_NO_SCHED" ]; then warn "scheduler disabled (JO_NO_SCHED set)"
   elif wait_log "$lg" '\[sched\] (background scheduler started|[0-9]+ sources registered)' 8; then
@@ -448,6 +562,42 @@ cmd_serve(){
   else warn "no [sched] line yet (scheduler thread may still be spinning up)"; fi
   if wait_http "http://127.0.0.1:$PORT/api/health" 10; then ok "GET /api/health → 200"
   else warn "/api/health not 200 yet (check $lg)"; fi
+}
+
+# ---- model switch (admin panel) --------------------------------------------
+# The settings a later `switch-*` run needs to start a pod the same way.
+pods_env_save(){ local v
+  for v in LLAMA_BIN LLAMA_GPU LLAMA_AUX_GPU LLAMA_HOST LLAMA_PORT LLAMA_CTX \
+           LLAMA_PARALLEL LLAMA_SUGGEST_PORT LLAMA_SUGGEST_CTX \
+           LLAMA_SUGGEST_PARALLEL LLAMA_WAIT; do
+    printf '%s=%q\n' "$v" "${!v}"
+  done >"$RUN/pods.env"; }
+# switch-main | switch-suggest: stop that one pod and start it on the model
+# named in $JO_MODELS_DIR/.choice-<role> (already resolved into LLAMA_MODEL /
+# LLAMA_SUGGEST_MODEL above). The outcome goes to $RUN/model-switch.status for
+# the server to report: "ok", or "failed: <why>". If the new model does not come
+# up, the previous one is started again — a wrong pick must not leave the stack
+# with no model at all.
+cmd_switch(){ local role="$1" pod=llama port="$LLAMA_PORT" start=cmd_llama
+  [ "$role" = suggest ] && { pod=llama-suggest; port="$LLAMA_SUGGEST_PORT"; start=cmd_llama_suggest; }
+  local st="$RUN/model-switch.status" prev=""
+  [ -f "$RUN/model-$role.active" ] && prev="$(head -1 "$RUN/model-$role.active" | tr -d '\r\n')"
+  echo switching >"$st"
+  stop_one(){ if alive "$pod"; then kill "$(cat "$(pidfile "$pod")")" 2>/dev/null || true; fi
+    rm -f "$(pidfile "$pod")"
+    pkill -f "llama-server.* --port $port " 2>/dev/null || true
+    for _ in $(seq 1 80); do pgrep -f "llama-server.* --port $port " >/dev/null 2>&1 || break; sleep 0.25; done; }
+  stop_one
+  if ( "$start" ); then echo ok >"$st"; return 0; fi
+  local want; want="$(head -1 "$JO_MODELS_DIR/.choice-$role" 2>/dev/null | tr -d '\r\n')"
+  if [ -n "$prev" ] && [ "$prev" != "$want" ] && [ -f "$JO_MODELS_DIR/$prev" ]; then
+    warn "$want did not come up — going back to $prev"
+    stop_one; echo "$prev" >"$JO_MODELS_DIR/.choice-$role"
+    if [ "$role" = suggest ]; then LLAMA_SUGGEST_MODEL="$JO_MODELS_DIR/$prev"; else LLAMA_MODEL="$JO_MODELS_DIR/$prev"; fi
+    if ( "$start" ); then echo "failed: $want did not load; $prev is running again" >"$st"; exit 1; fi
+    echo "failed: $want did not load, and neither did the previous model $prev" >"$st"; exit 1
+  fi
+  echo "failed: $want did not load (see $(logfile "$pod"))" >"$st"; exit 1
 }
 
 # ---- llama pod -------------------------------------------------------------
@@ -462,13 +612,22 @@ cmd_llama(){
   # llama-server, all exec, no fork) so $! is the real llama-server, not a
   # wrapper/subshell. $! is read OUTSIDE the ( )& (precedence-safe).
   local libdir; libdir="$(dirname "$LLAMA_BIN")"
-  ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" \
+  # --parallel with --kv-unified: N slots over ONE context of LLAMA_CTX tokens,
+  # not LLAMA_CTX/N each. Without --kv-unified an explicit --parallel divides
+  # the context, and half of 32768 does not hold the search analysis prompt.
+  local par="$LLAMA_PARALLEL"; [ "$par" -ge 1 ] 2>/dev/null || par=1
+  local slots=( --parallel "$par" ); [ "$par" -gt 1 ] && slots+=( --kv-unified )
+  ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" "LD_LIBRARY_PATH=$libdir:${LD_LIBRARY_PATH:-}" \
       "$LLAMA_BIN" -m "$LLAMA_MODEL" --port "$LLAMA_PORT" --host "$LLAMA_HOST" \
-      --ctx-size "$LLAMA_CTX" --jinja --reasoning-format auto -fa auto \
+      --ctx-size "$LLAMA_CTX" "${slots[@]}" --jinja --reasoning-format auto -fa auto \
       >>"$lg" 2>&1 ) &
   echo $! >"$(pidfile llama)"
+  pods_env_save
   say "llama: loading $(du -h "$LLAMA_MODEL" 2>/dev/null | cut -f1) model — waiting up to ${LLAMA_WAIT}s for /health"
-  if wait_http "http://$LLAMA_HOST:$LLAMA_PORT/health" "$LLAMA_WAIT"; then
+  if wait_http "http://$LLAMA_HOST:$LLAMA_PORT/health" "$LLAMA_WAIT" llama; then
+    # Recorded only once it answers: this is what the admin panel calls
+    # "running", and what a failed switch goes back to.
+    basename "$LLAMA_MODEL" >"$RUN/model-main.active"
     ok "llama /health → 200 (model ready @ http://$LLAMA_HOST:$LLAMA_PORT)"
   else tail -15 "$lg"; die "llama /health not ready in ${LLAMA_WAIT}s (see $lg)"; fi
 }
@@ -484,13 +643,18 @@ cmd_llama_suggest(){
   # chat template (osint_suggest uses llm_chat). No --reasoning-format: qwen is
   # a plain instruct model, not a reasoning model.
   local libdir; libdir="$(dirname "$LLAMA_BIN")"
-  ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" \
+  # llama-server divides --ctx-size across --parallel slots, so the total is
+  # the per-slot context times the slots (same rule as cmd_llama_embed).
+  local par="$LLAMA_SUGGEST_PARALLEL"; [ "$par" -ge 1 ] 2>/dev/null || par=1
+  ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" "LD_LIBRARY_PATH=$libdir:${LD_LIBRARY_PATH:-}" \
       "$LLAMA_BIN" -m "$LLAMA_SUGGEST_MODEL" --port "$LLAMA_SUGGEST_PORT" --host "$LLAMA_HOST" \
-      --ctx-size "$LLAMA_SUGGEST_CTX" --jinja -fa auto \
+      --parallel "$par" --ctx-size "$((LLAMA_SUGGEST_CTX * par))" --jinja -fa auto "${AUXDEV[@]}" \
       >>"$lg" 2>&1 ) &
   echo $! >"$(pidfile llama-suggest)"
+  pods_env_save
   say "suggest-llama: loading model — waiting up to ${LLAMA_WAIT}s for /health"
-  if wait_http "http://$LLAMA_HOST:$LLAMA_SUGGEST_PORT/health" "$LLAMA_WAIT"; then
+  if wait_http "http://$LLAMA_HOST:$LLAMA_SUGGEST_PORT/health" "$LLAMA_WAIT" llama-suggest; then
+    basename "$LLAMA_SUGGEST_MODEL" >"$RUN/model-suggest.active"
     ok "suggest-llama /health → 200 (ready @ http://$LLAMA_HOST:$LLAMA_SUGGEST_PORT)"
   else tail -15 "$lg"; die "suggest-llama /health not ready in ${LLAMA_WAIT}s (see $lg)"; fi
 }
@@ -533,12 +697,13 @@ cmd_llama_embed(){
   # That rule is PER SLOT: llama-server splits --ctx-size across --parallel
   # slots, so the total is LLAMA_EMBED_CTX x LLAMA_EMBED_PARALLEL.
   local par="$LLAMA_EMBED_PARALLEL"; [ "$par" -ge 1 ] 2>/dev/null || par=1
-  ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" \
+  ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" "LD_LIBRARY_PATH=$libdir:${LD_LIBRARY_PATH:-}" \
       "$LLAMA_BIN" -m "$LLAMA_EMBED_MODEL" --port "$LLAMA_EMBED_PORT" --host "$LLAMA_HOST" \
-      --embedding --parallel "$par" --ctx-size "$((LLAMA_EMBED_CTX * par))" \
+      --embedding --parallel "$par" --ctx-size "$((LLAMA_EMBED_CTX * par))" "${AUXDEV[@]}" \
       --batch-size "$LLAMA_EMBED_CTX" --ubatch-size "$LLAMA_EMBED_CTX" "${pool[@]}" \
       >>"$lg" 2>&1 ) &
   echo $! >"$(pidfile llama-embed)"
+  basename "$LLAMA_EMBED_MODEL" >"$RUN/model-embed.active"
   say "embed-llama: loading model — waiting up to ${LLAMA_WAIT}s for /health"
   if wait_http "http://$LLAMA_HOST:$LLAMA_EMBED_PORT/health" "$LLAMA_WAIT"; then
     JO_EMBED_URL="http://$LLAMA_HOST:$LLAMA_EMBED_PORT"
@@ -925,6 +1090,8 @@ case "$CMD" in
   web-stop)     web_stop ;;
   llama)        cmd_llama ;;
   llama-suggest) cmd_llama_suggest ;;
+  switch-main)    cmd_switch main ;;
+  switch-suggest) cmd_switch suggest ;;
   llama-embed)  cmd_llama_embed ;;
   vision)       cmd_vision ;;
   maint)        cmd_maint ;;

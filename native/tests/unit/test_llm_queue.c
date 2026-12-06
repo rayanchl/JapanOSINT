@@ -20,6 +20,7 @@
  * which counts the requests it RECEIVED — the number a retry inflates. */
 #include "../../core/llm_worker.c"
 #include "../../core/llm.h"
+#include "../../lib/vecindex.h"
 
 #include <arpa/inet.h>
 #include <assert.h>
@@ -30,6 +31,8 @@
 static atomic_int g_delay_ms = 0;
 static atomic_int g_hits = 0;
 static int g_port = 0;
+static pthread_mutex_t g_body_mu = PTHREAD_MUTEX_INITIALIZER;
+static char g_last_body[8192];
 
 static void *serve_one(void *vp) {
   int fd = (int)(intptr_t)vp;
@@ -47,6 +50,10 @@ static void *serve_one(void *vp) {
     }
     if (need >= 0 && (long)got >= need) break;
   }
+  { char *eoh = strstr(buf, "\r\n\r\n");            /* keep the last body */
+    pthread_mutex_lock(&g_body_mu);
+    snprintf(g_last_body, sizeof g_last_body, "%s", eoh ? eoh + 4 : "");
+    pthread_mutex_unlock(&g_body_mu); }
   atomic_fetch_add(&g_hits, 1);
   int d = atomic_load(&g_delay_ms);
   if (d > 0) usleep((useconds_t)d * 1000);
@@ -91,16 +98,26 @@ static int listen_any(int *port) {
 static long long now_ms(void) { return jo_mono_ms(); }
 
 /* ---- a background job that occupies the worker ---------------------------- */
-typedef struct { const char *base; int timeout, hi; int rc; llm_worker_info wi; } bg;
+typedef struct {
+  const char *base; int timeout, hi; int rc; llm_worker_info wi;
+  long cost;              /* cost_tokens */
+  unsigned long cid;      /* != 0: the caller is a request bound to this conn */
+  long long took;
+} bg;
 static char g_base[64], g_url[96];
 static const char *HDRS[] = { "Content-Type: application/json", NULL };
 static void *bg_call(void *vp) {
   bg *b = vp;
   llm_worker_req q = { .method = "POST", .url = g_url, .headers = HDRS,
                        .body = "{}", .body_len = 2, .timeout_ms = b->timeout,
-                       .retry = 1, .high_priority = b->hi };
+                       .retry = 1, .high_priority = b->hi,
+                       .cost_tokens = b->cost };
   http_response r = {0};
-  b->rc = llm_worker_call(g_base, &q, &r, &b->wi);
+  if (b->cid) reqcancel_bind(b->cid);
+  long long t0 = jo_mono_ms();
+  b->rc = llm_worker_call(b->base ? b->base : g_base, &q, &r, &b->wi);
+  b->took = jo_mono_ms() - t0;
+  if (b->cid) reqcancel_unbind();
   http_response_free(&r);
   return NULL;
 }
@@ -247,6 +264,149 @@ static void test_timeout_named_from_http_time(void) {
   printf("  connected exchange past its budget: llm_timeout: ok\n");
 }
 
+/* A prompt quoting a Shift_JIS page carries bytes that are not UTF-8, and
+ * llama-server answers such a request with a 400 for the whole body. What goes
+ * on the wire must be well-formed, with the rest of the text untouched. */
+static void test_request_is_valid_utf8(void) {
+  llm_client c = { .http = NULL, .base_url = g_base, .interactive = 1 };
+  llm_status st = LLM_ERR_HTTP;
+  /* "東京" in UTF-8, then "東京" in Shift_JIS (93 8C 8B 9E), then ASCII. */
+  char *out = llm_chat_ex(&c,
+      "[{\"role\":\"user\",\"content\":\"\xE6\x9D\xB1\xE4\xBA\xAC "
+      "\x93\x8C\x8B\x9E tail\"}]", NULL, 8, 0, 3000, &st, NULL);
+  assert(out && st == LLM_OK);
+  free(out);
+  pthread_mutex_lock(&g_body_mu);
+  char *again = vecindex_utf8_sanitize(g_last_body, NULL);
+  assert(again && strcmp(again, g_last_body) == 0);       /* nothing left to fix */
+  assert(strstr(g_last_body, "\xE6\x9D\xB1\xE4\xBA\xAC "));   /* good text kept */
+  assert(strstr(g_last_body, "\xEF\xBF\xBD"));
+  assert(strstr(g_last_body, " tail\""));
+  assert(!strstr(g_last_body, "\x93\x8C"));
+  free(again);
+  pthread_mutex_unlock(&g_body_mu);
+  printf("  ill-formed UTF-8 in a prompt is replaced before sending: ok\n");
+}
+
+/* ---- more than one exchange at a time (llm_worker.h, "HOW MANY AT ONCE") ----
+ *
+ * g_par names the same loopback server under a key of its own (a trailing
+ * '/'), announced as LLM_BASE_URL with JO_LLM_PARALLEL=2 and a 1000-token
+ * shared context BEFORE its worker is first used — the registry reads those
+ * once, when it creates the worker. */
+static char g_par[64];
+
+static void test_parallel_slots(void) {
+  atomic_store(&g_delay_ms, 600);
+  bg a = { .base = g_par, .timeout = 5000, .hi = 1 },
+     b = { .base = g_par, .timeout = 5000, .hi = 1 };
+  pthread_t ta, tb;
+  long long t0 = now_ms();
+  assert(pthread_create(&ta, NULL, bg_call, &a) == 0);
+  assert(pthread_create(&tb, NULL, bg_call, &b) == 0);
+  pthread_join(ta, NULL);
+  pthread_join(tb, NULL);
+  long long took = now_ms() - t0;
+  assert(a.rc == 0 && b.rc == 0);
+  assert(took < 1050 && "two slots: two 600 ms exchanges overlap");
+  printf("  parallel: two 600 ms exchanges in %lld ms: ok\n", took);
+
+  /* Background work may hold all but one slot: the second background job
+   * waits for the first, and an interactive one arriving meanwhile does not. */
+  bg l1 = { .base = g_par, .timeout = 5000 }, l2 = { .base = g_par, .timeout = 5000 },
+     h  = { .base = g_par, .timeout = 5000, .hi = 1 };
+  pthread_t t1, t2, t3;
+  assert(pthread_create(&t1, NULL, bg_call, &l1) == 0);
+  usleep(100 * 1000);
+  assert(pthread_create(&t2, NULL, bg_call, &l2) == 0);
+  usleep(100 * 1000);
+  assert(pthread_create(&t3, NULL, bg_call, &h) == 0);
+  pthread_join(t1, NULL); pthread_join(t2, NULL); pthread_join(t3, NULL);
+  assert(l1.rc == 0 && l2.rc == 0 && h.rc == 0);
+  assert(l2.wi.queued_ms >= 350 && "the second background job waited its turn");
+  assert(h.wi.queued_ms < 200 && "the reserved slot took the interactive job");
+  printf("  reserve: background queued %ld ms, interactive %ld ms: ok\n",
+         l2.wi.queued_ms, h.wi.queued_ms);
+  atomic_store(&g_delay_ms, 0);
+}
+
+static void test_shared_context_pool(void) {
+  atomic_store(&g_delay_ms, 500);
+  /* 600 + 600 > 1000: they take turns although a slot is free. */
+  bg a = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 600 },
+     b = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 600 };
+  pthread_t ta, tb;
+  assert(pthread_create(&ta, NULL, bg_call, &a) == 0);
+  usleep(100 * 1000);
+  assert(pthread_create(&tb, NULL, bg_call, &b) == 0);
+  pthread_join(ta, NULL); pthread_join(tb, NULL);
+  assert(a.rc == 0 && b.rc == 0);
+  assert(b.wi.queued_ms >= 300 && "it did not fit beside the first");
+  /* 600 + 300 <= 1000: together. */
+  bg c = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 600 },
+     d = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 300 };
+  assert(pthread_create(&ta, NULL, bg_call, &c) == 0);
+  usleep(100 * 1000);
+  assert(pthread_create(&tb, NULL, bg_call, &d) == 0);
+  pthread_join(ta, NULL); pthread_join(tb, NULL);
+  assert(c.rc == 0 && d.rc == 0);
+  assert(d.wi.queued_ms < 200 && "it fits: no wait");
+  /* Larger than the whole pool: still runs, alone. */
+  bg e = { .base = g_par, .timeout = 5000, .hi = 1, .cost = 5000 };
+  bg_call(&e);
+  assert(e.rc == 0 && e.wi.verdict == LLM_Q_RAN);
+  atomic_store(&g_delay_ms, 0);
+  printf("  shared context: 600+600 took turns (%ld ms queued), 600+300 "
+         "overlapped (%ld ms): ok\n", b.wi.queued_ms, d.wi.queued_ms);
+}
+
+/* ---- the caller's client goes away (core/reqcancel.h) --------------------- */
+static void test_cancel_queued_and_running(void) {
+  /* Queued behind somebody else's exchange on the one-slot worker: withdrawn
+   * at once, never sent. */
+  atomic_store(&g_delay_ms, 1500);
+  atomic_store(&g_hits, 0);
+  bg a = { .timeout = 5000 };
+  bg q = { .timeout = 5000, .hi = 1, .cid = 9001 };
+  pthread_t ta, tq;
+  assert(pthread_create(&ta, NULL, bg_call, &a) == 0);
+  usleep(200 * 1000);
+  assert(pthread_create(&tq, NULL, bg_call, &q) == 0);
+  usleep(200 * 1000);
+  reqcancel_fire(9001);
+  pthread_join(tq, NULL);
+  assert(q.rc != 0 && q.wi.verdict == LLM_Q_CANCELLED && q.wi.attempts == 0);
+  assert(q.took < 900 && "withdrawn when the client left, not when a slot came");
+  pthread_join(ta, NULL);
+  assert(a.rc == 0 && "somebody else's exchange is untouched");
+  assert(atomic_load(&g_hits) == 1 && "the cancelled job was never sent");
+
+  /* Already generating: the exchange is dropped, which frees the slot. */
+  atomic_store(&g_delay_ms, 4000);
+  bg r = { .timeout = 10000, .hi = 1, .cid = 9002 };
+  pthread_t tr;
+  assert(pthread_create(&tr, NULL, bg_call, &r) == 0);
+  usleep(300 * 1000);
+  reqcancel_fire(9002);
+  pthread_join(tr, NULL);
+  assert(r.rc != 0 && r.wi.verdict == LLM_Q_RAN && r.wi.attempts == 1);
+  assert(r.took < 2500 && "aborted mid-exchange, not after its 4 s");
+  atomic_store(&g_delay_ms, 0);
+  /* the slot is free again for the next caller */
+  bg n = { .timeout = 3000, .hi = 1 };
+  bg_call(&n);
+  assert(n.rc == 0 && n.wi.queued_ms < 500);
+
+  /* A close that lands BEFORE the worker binds is still seen. */
+  reqcancel_fire(9003);
+  reqcancel_bind(9003);
+  assert(reqcancel_cancelled());
+  reqcancel_unbind();
+  assert(!reqcancel_cancelled());
+  printf("  cancel: queued withdrawn in %lld ms, running aborted in %lld ms: ok\n",
+         q.took, r.took);
+}
+
 int main(void) {
   http_client_global_init();
   int ls = listen_any(&g_port);
@@ -267,6 +427,15 @@ int main(void) {
   test_queue_full();
   test_queue_deadline_unbounded_caller();
   test_timeout_named_from_http_time();
+  test_request_is_valid_utf8();
+
+  test_cancel_queued_and_running();
+  snprintf(g_par, sizeof g_par, "%s/", g_base);
+  setenv("LLM_BASE_URL", g_par, 1);
+  setenv("JO_LLM_PARALLEL", "2", 1);
+  setenv("JO_LLM_CTX_POOL_TOKENS", "1000", 1);
+  test_parallel_slots();
+  test_shared_context_pool();
   printf("test_llm_queue: all ok\n");
   return 0;
 }

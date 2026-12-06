@@ -44,12 +44,13 @@ static cJSON *extract_json(const char *raw) {
  * CPU-only one: prompt-eval of the ~18k-token analysis request runs about 100 s
  * at 190 tok/s, so every analysis timed out — and, before the status split in
  * llm.c, reported itself as "llama-server is not running". Env-overridable so
- * the operator can match it to their host without a rebuild; the default is
- * unchanged so no existing deployment moves. */
+ * the operator can match it to their host without a rebuild. The default is
+ * 10 minutes: a model that does not fit the GPU reads the ~26k-token analysis
+ * prompt in about a minute and then writes up to 2048 tokens at ~6 tok/s. */
 static int llm_timeout_ms(void) {
   const char *e = getenv("JO_LLM_TIMEOUT_MS");
   int v = (e && *e) ? atoi(e) : 0;
-  return v > 0 ? v : 60000;
+  return v > 0 ? v : 600000;
 }
 
 /* A bounded, single-line, printable excerpt of whatever the model DID say, for

@@ -58,6 +58,9 @@
 #include <sys/stat.h>
 #include <string.h>
 #include <time.h>
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdlib.h>
 #include "source.h"
 #include "core/db.h"
 #include "core/scheduler.h"
@@ -69,6 +72,15 @@
  * their writes fail. */
 #define WAL_TRUNC_WAIT_MS 1000
 #define WAL_TRUNC_TRIES   3
+/* ONE SECOND IS TOO SHORT ONCE THE LOG IS LARGE, AND THEN IT STAYS LARGE.
+ * Measured 2026-12-06 with no long reader left (PASSIVE was folding 96% of
+ * the log on every pass): 0 of 30 TRUNCATEs completed and the -wal went from
+ * 54 MB to 1.9 GB in fifteen minutes. A TRUNCATE has to outwait every read
+ * that was in flight when it took the writer lock, and on a 117 GB database
+ * an ordinary per-run read takes longer than a second. So past WAL_LOUD_MB
+ * each attempt may hold the lock for WAL_TRUNC_WAIT_LOUD_MS — still under the
+ * 5 s every other connection will wait, which is the bound that matters. */
+#define WAL_TRUNC_WAIT_LOUD_MS 4000
 #define WAL_TRUNC_GAP_MS  500   /* writers queued behind an attempt run here */
 #define WAL_LOUD_MB 1024LL   /* a WAL past this after a failed checkpoint is an incident */
 
@@ -97,9 +109,23 @@ static void sleep_ms(int ms) {
   nanosleep(&ts, NULL);
 }
 
+/* One checkpoint at a time in this process: the scheduled pod and the
+ * dedicated thread below can both come due, and the second one would only get
+ * SQLITE_BUSY from the first and report a reader that is not there. */
+static atomic_flag g_ckpt_running = ATOMIC_FLAG_INIT;
+
+static int run_locked(const source_ctx *ctx);
+
 static int run(const source_ctx *ctx, intel_sink *sink) {
   (void)sink;
   if (!ctx || !ctx->db || !ctx->db->h) return -1;
+  if (atomic_flag_test_and_set(&g_ckpt_running)) return 0;
+  int rc = run_locked(ctx);
+  atomic_flag_clear(&g_ckpt_running);
+  return rc;
+}
+
+static int run_locked(const source_ctx *ctx) {
   sqlite3 *h = ctx->db->h;
   long long before = wal_bytes(h);
 
@@ -119,13 +145,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int saved = busy_timeout_of(h);
   if (saved < 0) saved = 5000;               /* db.c's default */
   int rc = SQLITE_BUSY, nlog = -1, nckpt = -1, tries = 0;
+  int wait_ms = (before >> 20) > WAL_LOUD_MB ? WAL_TRUNC_WAIT_LOUD_MS : WAL_TRUNC_WAIT_MS;
   while (tries < WAL_TRUNC_TRIES) {
     if (tries > 0) {
       if (ctx->cancel && *ctx->cancel) break;
       sleep_ms(WAL_TRUNC_GAP_MS);
     }
     tries++;
-    sqlite3_busy_timeout(h, WAL_TRUNC_WAIT_MS);
+    sqlite3_busy_timeout(h, wait_ms);
     rc = sqlite3_wal_checkpoint_v2(h, "main", SQLITE_CHECKPOINT_TRUNCATE,
                                    &nlog, &nckpt);
     sqlite3_busy_timeout(h, saved);
@@ -161,16 +188,72 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[wal] TRUNCATE skipped after %d x %d ms: a reader is holding a "
             "snapshot open. PASSIVE folded %d of %d frames%s; "
             "-wal is %lld MB%s\n",
-            tries, WAL_TRUNC_WAIT_MS, pckpt, plog,
+            tries, wait_ms, pckpt, plog,
             all_folded ? " (the log is reused once those readers move on)" : "",
             after >> 20,
             (after >> 20) > WAL_LOUD_MB ? " — this is how the disk filled on 2026-09-21" : "");
     if (!all_folded)
       fprintf(stderr, "[wal]   held open by: %s\n", running);
+    /* The list above is every source holding a worker slot. This one is the
+     * statements themselves (core/db.c): whichever has been running, or left
+     * un-reset, the longest is the snapshot the log cannot be folded past. */
+    char readers[3072];
+    if (db_readers_summary(readers, sizeof readers, h, 5) > 0)
+      fprintf(stderr, "[wal]   statements open for 5 s or more: %s\n", readers);
     return all_folded ? 0 : -1;
   }
   fprintf(stderr, "[wal] checkpoint failed rc=%d (%s), -wal %lld MB\n", rc, sqlite3_errstr(rc), before >> 20);
   return -1;
+}
+
+/* THE CHECKPOINT HAS ITS OWN THREAD, because the lane it was scheduled on is
+ * not its own. The maintenance lane has two workers and the pods that share
+ * it run for a long time — embedding-backfill held one for 3,965 s — so on
+ * 2026-12-06 this pod, due every 300 s, ran TWICE in two hours while the -wal
+ * went from 20 KB to 20 GB. A job whose whole purpose is to bound a file must
+ * not wait behind the work that grows it.
+ *
+ * The thread owns its connection, runs the same run_locked() every
+ * WAL_THREAD_SEC, and every WAL_THREAD_FAST_SEC while the log is past
+ * WAL_LOUD_MB. The scheduled pod stays registered (it is how the source pages
+ * show the job); whichever comes due second returns at once. */
+#define WAL_THREAD_SEC       300
+#define WAL_THREAD_FAST_SEC   60
+
+static void *wal_thread(void *vp) {
+  (void) vp;
+  db_handle own;
+  db_handle *db = db_worker_open(&own, NULL);
+  if (!db) {
+    fprintf(stderr, "[wal] checkpoint thread could not open a connection; "
+                    "only the scheduled pod will run\n");
+    return NULL;
+  }
+  source_ctx ctx = {0};
+  ctx.source_id = "wal-checkpoint";
+  ctx.db = db;
+  int wait = WAL_THREAD_FAST_SEC;          /* first pass a minute after boot */
+  for (;;) {
+    sleep_ms(wait * 1000);
+    if (!atomic_flag_test_and_set(&g_ckpt_running)) {
+      run_locked(&ctx);
+      atomic_flag_clear(&g_ckpt_running);
+    }
+    long long mb = wal_bytes(db->h) >> 20;
+    wait = mb > WAL_LOUD_MB ? WAL_THREAD_FAST_SEC : WAL_THREAD_SEC;
+  }
+  return NULL;
+}
+
+void wal_checkpoint_thread_start(void) {
+  static atomic_flag started = ATOMIC_FLAG_INIT;
+  if (atomic_flag_test_and_set(&started)) return;
+  const char *off = getenv("JO_NO_WAL_THREAD");
+  if (off && *off && strcmp(off, "0")) return;
+  pthread_t th;
+  if (pthread_create(&th, NULL, wal_thread, NULL) == 0) pthread_detach(th);
+  else fprintf(stderr, "[wal] checkpoint thread not started; only the "
+                       "scheduled pod will run\n");
 }
 
 static const source_def wal_checkpoint_def = {

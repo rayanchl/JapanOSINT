@@ -1,8 +1,11 @@
 #include "llm.h"
 #include "llm_worker.h"
+#include "reqcancel.h"
 #include "httpclient.h"
 #include "../third_party/cJSON.h"
+#include "../lib/vecindex.h"
 #include <math.h>
+#include <stdatomic.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -81,6 +84,21 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
   if (http) *http = 0;
   char *url = url_join(c->base_url, path);
   char *payload = cJSON_PrintUnformatted(body);
+  /* cJSON copies string bytes through as they are, and llama-server refuses a
+   * whole request over one ill-formed UTF-8 byte (HTTP 400, "invalid string").
+   * Prompts quote fetched pages, and Japanese sites still serve Shift_JIS and
+   * EUC-JP, so that byte does arrive. Outside ASCII the only place it can sit
+   * in the serialized text is inside a string, so replacing it here (U+FFFD,
+   * one per bad byte) keeps the JSON structure intact. */
+  if (payload) {
+    size_t bad = 0;
+    char *clean = vecindex_utf8_sanitize(payload, &bad);
+    if (clean && bad) {
+      fprintf(stderr, "[llm] %s%s: replaced %zu ill-formed UTF-8 byte(s) in "
+                      "the request\n", c->base_url, path, bad);
+      free(payload); payload = clean;
+    } else free(clean);
+  }
   if (!url || !payload) { free(url); free(payload); cJSON_Delete(body); return NULL; }
   const char *hdrs[] = { "Content-Type: application/json", NULL };
   http_response r = {0};
@@ -88,6 +106,14 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
    * base_url, so callers queue here instead of contending on the server (or
    * blocking the request thread). c->http is no longer used for generation. */
   int budget = timeout_ms > 0 ? timeout_ms : 30000;
+  /* What this exchange will occupy of a context its server's slots share
+   * (llm_worker.h, JO_LLM_CTX_POOL_TOKENS): the request at the same
+   * bytes-per-token every prompt budget here uses, plus the completion it
+   * asks for. An over-estimate only makes two large calls take turns. */
+  long cost = (long)(strlen(payload) / LLM_BYTES_PER_TOKEN);
+  { const cJSON *np = cJSON_GetObjectItem(body, "n_predict");
+    if (!cJSON_IsNumber(np)) np = cJSON_GetObjectItem(body, "max_tokens");
+    cost += (cJSON_IsNumber(np) && np->valueint > 0) ? np->valueint : 2048; }
   llm_worker_req q = {
     .method = "POST", .url = url, .headers = hdrs, .body = payload,
     .body_len = strlen(payload), .timeout_ms = budget,
@@ -96,6 +122,7 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
     .retry = 1,
     .high_priority = c->interactive,
     .max_wait_ms = c->bound_queue_wait ? budget : 0,
+    .cost_tokens = cost,
   };
   llm_worker_info wi;
   int rc = llm_worker_call(c->base_url, &q, &r, &wi);
@@ -103,6 +130,12 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
   g_last_http_ms = wi.http_ms;
   free(url); free(payload); cJSON_Delete(body);
   if (http) *http = r.status;
+  if (wi.verdict == LLM_Q_CANCELLED) {
+    /* The caller's client went away while this sat in the queue. Nobody reads
+     * the status; "never sent" is the truthful one of those there are. */
+    if (st) *st = LLM_ERR_QUEUE_TIMEOUT;
+    return NULL;
+  }
   if (wi.verdict == LLM_Q_TIMEOUT || wi.verdict == LLM_Q_FULL) {
     if (st) *st = wi.verdict == LLM_Q_FULL ? LLM_ERR_QUEUE_FULL
                                            : LLM_ERR_QUEUE_TIMEOUT;
@@ -110,6 +143,13 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
             c->base_url, path, wi.verdict == LLM_Q_FULL ? "queue full"
                                                         : "queue deadline",
             wi.queued_ms);
+    return NULL;
+  }
+  if ((rc != 0 || r.status == 0) && reqcancel_cancelled()) {
+    /* Aborted mid-generation because the client left: not "unreachable" and
+     * not "too slow", and not worth an operator's attention in the log. */
+    if (st) *st = LLM_ERR_QUEUE_TIMEOUT;
+    http_response_free(&r);
     return NULL;
   }
   if (rc != 0 || r.status == 0) {
@@ -279,58 +319,110 @@ char *llm_chat(llm_client *c, const char *messages_json, const char *json_schema
                      timeout_ms, NULL, NULL);
 }
 
+/* A THINKING MODEL CAN SPEND THE WHOLE ANSWER BUDGET THINKING.
+ *
+ * max_tokens covers the reasoning channel and the answer together. Measured
+ * 2026-12-06 on Qwen3.5-9B: a one-line extraction used all of its tokens on
+ * "Thinking Process: ..." and returned finish_reason "length" with an EMPTY
+ * content, so every search analysis and synthesis read llm_empty_response.
+ * The same request with chat_template_kwargs.enable_thinking=false answered
+ * in 14 tokens.
+ *
+ * So: when a reply is empty, was cut by length and carries reasoning, the
+ * request is sent once more with thinking switched off. For the next
+ * THINK_SKIP_SEC seconds requests of at least that size go without thinking
+ * from the start, so one overrun is not paid for on every call; after that
+ * thinking is tried again (the operator may have switched models).
+ *   JO_LLM_THINKING=0  never think      JO_LLM_THINKING=1  never retry
+ *   unset / auto       the behaviour above
+ * A template with no enable_thinking switch ignores the field. */
+#define THINK_SKIP_SEC 600
+static _Atomic long g_think_skip_until;    /* time() until which thinking is skipped */
+
+static int think_mode(void) {              /* 0 never, 1 always, 2 auto */
+  const char *e = getenv("JO_LLM_THINKING");
+  if (e && !strcmp(e, "0")) return 0;
+  if (e && !strcmp(e, "1")) return 1;
+  return 2;
+}
+
 char *llm_chat_ex(llm_client *c, const char *messages_json,
                   const char *json_schema, int max_tokens, double temperature,
                   int timeout_ms, llm_status *out_status, long *out_http) {
   if (out_status) *out_status = LLM_ERR_BAD_REQUEST;
   if (out_http)   *out_http = 0;
-  cJSON *msgs = cJSON_Parse(messages_json);
-  if (!msgs) return NULL;
-  cJSON *b = cJSON_CreateObject();
-  const char *model = getenv("LLM_MODEL");
-  cJSON_AddStringToObject(b, "model", model && *model ? model : "local-model");
-  cJSON_AddItemToObject(b, "messages", msgs);
-  cJSON_AddNumberToObject(b, "max_tokens", max_tokens > 0 ? max_tokens : 2048);
-  cJSON_AddNumberToObject(b, "temperature", temperature >= 0 ? temperature : 0.1);
-  add_sampler_defaults(b);
-  /* Constrain the FINAL channel via response_format json_schema (NOT a raw
-   * `grammar`): on a reasoning model launched with --jinja --reasoning-format,
-   * llama.cpp applies the schema lazily once the harmony final channel begins,
-   * so the model still reasons in its own channel — a raw grammar engages from
-   * token 0 and suppresses reasoning, collapsing extraction quality. */
-  if (json_schema && *json_schema) {
-    cJSON *schema = cJSON_Parse(json_schema);
-    if (schema) {
-      cJSON *rf = cJSON_CreateObject();
-      cJSON_AddStringToObject(rf, "type", "json_schema");
-      cJSON *js = cJSON_CreateObject();
-      cJSON_AddStringToObject(js, "name", "structured_output");
-      cJSON_AddBoolToObject(js, "strict", 1);
-      cJSON_AddItemToObject(js, "schema", schema);  /* takes ownership */
-      cJSON_AddItemToObject(rf, "json_schema", js);
-      cJSON_AddItemToObject(b, "response_format", rf);
+  int mode = think_mode();
+  int think = mode == 1 || (mode == 2 && (long) time(NULL) >= g_think_skip_until);
+  for (int attempt = 0; attempt < 2; attempt++) {
+    cJSON *msgs = cJSON_Parse(messages_json);
+    if (!msgs) return NULL;
+    cJSON *b = cJSON_CreateObject();
+    const char *model = getenv("LLM_MODEL");
+    cJSON_AddStringToObject(b, "model", model && *model ? model : "local-model");
+    cJSON_AddItemToObject(b, "messages", msgs);
+    cJSON_AddNumberToObject(b, "max_tokens", max_tokens > 0 ? max_tokens : 2048);
+    cJSON_AddNumberToObject(b, "temperature", temperature >= 0 ? temperature : 0.1);
+    add_sampler_defaults(b);
+    if (!think) {
+      cJSON *kw = cJSON_CreateObject();
+      cJSON_AddBoolToObject(kw, "enable_thinking", 0);
+      cJSON_AddItemToObject(b, "chat_template_kwargs", kw);
     }
+    /* Constrain the FINAL channel via response_format json_schema (NOT a raw
+     * `grammar`): on a reasoning model launched with --jinja --reasoning-format,
+     * llama.cpp applies the schema lazily once the harmony final channel begins,
+     * so the model still reasons in its own channel — a raw grammar engages from
+     * token 0 and suppresses reasoning, collapsing extraction quality. */
+    if (json_schema && *json_schema) {
+      cJSON *schema = cJSON_Parse(json_schema);
+      if (schema) {
+        cJSON *rf = cJSON_CreateObject();
+        cJSON_AddStringToObject(rf, "type", "json_schema");
+        cJSON *js = cJSON_CreateObject();
+        cJSON_AddStringToObject(js, "name", "structured_output");
+        cJSON_AddBoolToObject(js, "strict", 1);
+        cJSON_AddItemToObject(js, "schema", schema);  /* takes ownership */
+        cJSON_AddItemToObject(rf, "json_schema", js);
+        cJSON_AddItemToObject(b, "response_format", rf);
+      }
+    }
+    char *raw = post_json(c, "/v1/chat/completions", b, timeout_ms, out_status,
+                          out_http);
+    if (!raw) return NULL;
+    /* From here on the exchange succeeded, so any remaining failure is a body we
+     * could not use — a distinct verdict from "the host is down", and the one a
+     * caller answers by fixing the prompt/schema rather than the deployment. */
+    cJSON *j = cJSON_Parse(raw);
+    free(raw);
+    if (!j) { if (out_status) *out_status = LLM_ERR_EMPTY; return NULL; }
+    char *out = NULL;
+    cJSON *choices = cJSON_GetObjectItem(j, "choices");
+    cJSON *ch0 = choices ? cJSON_GetArrayItem(choices, 0) : NULL;
+    cJSON *msg = ch0 ? cJSON_GetObjectItem(ch0, "message") : NULL;
+    cJSON *content = msg ? cJSON_GetObjectItem(msg, "content") : NULL;
+    if (content && cJSON_IsString(content) && content->valuestring &&
+        content->valuestring[0])
+      out = strdup(content->valuestring);
+    cJSON *fin = ch0 ? cJSON_GetObjectItem(ch0, "finish_reason") : NULL;
+    cJSON *rsn = msg ? cJSON_GetObjectItem(msg, "reasoning_content") : NULL;
+    int overran = !out && think && mode == 2 &&
+                  cJSON_IsString(fin) && !strcmp(fin->valuestring, "length") &&
+                  cJSON_IsString(rsn) && rsn->valuestring && rsn->valuestring[0];
+    cJSON_Delete(j);
+    if (overran) {
+      g_think_skip_until = (long) time(NULL) + THINK_SKIP_SEC;
+      fprintf(stderr, "[llm] %s: the model spent all %d tokens reasoning and "
+              "gave no answer; asking again with thinking off, and skipping "
+              "thinking for %d s (JO_LLM_THINKING=0|1 fixes the choice)\n",
+              c->base_url, max_tokens > 0 ? max_tokens : 2048, THINK_SKIP_SEC);
+      think = 0;
+      continue;
+    }
+    if (out_status) *out_status = out ? LLM_OK : LLM_ERR_EMPTY;
+    return out;
   }
-  char *raw = post_json(c, "/v1/chat/completions", b, timeout_ms, out_status,
-                        out_http);
-  if (!raw) return NULL;
-  /* From here on the exchange succeeded, so any remaining failure is a body we
-   * could not use — a distinct verdict from "the host is down", and the one a
-   * caller answers by fixing the prompt/schema rather than the deployment. */
-  cJSON *j = cJSON_Parse(raw);
-  free(raw);
-  if (!j) { if (out_status) *out_status = LLM_ERR_EMPTY; return NULL; }
-  char *out = NULL;
-  cJSON *choices = cJSON_GetObjectItem(j, "choices");
-  cJSON *ch0 = choices ? cJSON_GetArrayItem(choices, 0) : NULL;
-  cJSON *msg = ch0 ? cJSON_GetObjectItem(ch0, "message") : NULL;
-  cJSON *content = msg ? cJSON_GetObjectItem(msg, "content") : NULL;
-  if (content && cJSON_IsString(content) && content->valuestring &&
-      content->valuestring[0])
-    out = strdup(content->valuestring);
-  cJSON_Delete(j);
-  if (out_status) *out_status = out ? LLM_OK : LLM_ERR_EMPTY;
-  return out;
+  if (out_status) *out_status = LLM_ERR_EMPTY;
+  return NULL;
 }
 
 int llm_healthy(llm_client *c) {

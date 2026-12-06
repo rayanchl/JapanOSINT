@@ -16,6 +16,10 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
   const [loading, setLoading] = useState(Boolean(path) && enabled);
   const [loadedAt, setLoadedAt] = useState(null);
   const seq = useRef(0);
+  // The request in flight. A newer load, a changed path or leaving the page
+  // aborts it: the browser closes the connection and the server stops working
+  // on an answer nobody will read (native/core/reqcancel.h).
+  const inflight = useRef(null);
   const transformRef = useRef(transform);
   transformRef.current = transform;
 
@@ -26,9 +30,12 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
   const load = useCallback(async ({ silent = false, query } = {}) => {
     if (!path || !enabled) { setLoading(false); return; }
     const my = ++seq.current;
+    inflight.current?.abort();
+    const ctl = new AbortController();
+    inflight.current = ctl;
     if (!silent) setLoading(true);
     try {
-      const j = await api.get(path, query ? { query } : undefined);
+      const j = await api.get(path, query ? { query, signal: ctl.signal } : { signal: ctl.signal });
       if (my !== seq.current) return;
       setData(transformRef.current ? transformRef.current(j) : j);
       setError(null);
@@ -42,7 +49,12 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, enabled, ...deps]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+    // Unmount, or `load` replaced by a new path/deps: drop the old request.
+    // Bumping `seq` keeps its late settle from touching state.
+    return () => { seq.current += 1; inflight.current?.abort(); inflight.current = null; };
+  }, [load]);
 
   useEffect(() => {
     if (!poll || !path || !enabled) return undefined;

@@ -82,14 +82,29 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
   const seq = useRef(0);
   const shown = useRef(0);
   shown.current = rows.length;
+  // Requests in flight (a reload and/or a "load more"). Leaving the page or
+  // replacing the list aborts them, so the server stops building pages nobody
+  // will read (native/core/reqcancel.h).
+  const inflight = useRef(new Set());
+  const tracked = useCallback(() => {
+    const ctl = new AbortController();
+    inflight.current.add(ctl);
+    return ctl;
+  }, []);
+  const abortAll = useCallback(() => {
+    inflight.current.forEach((c) => c.abort());
+    inflight.current.clear();
+  }, []);
 
   const reload = useCallback(async ({ silent = false } = {}) => {
     if (!path || !enabled) { setLoading(false); return; }
     const my = ++seq.current;
+    abortAll();
+    const ctl = tracked();
     if (!silent) setLoading(true);
     const size = silent ? Math.min(maxPage, Math.max(pageSize, shown.current)) : pageSize;
     try {
-      const j = await api.get(pageUrl(path, size, 0));
+      const j = await api.get(pageUrl(path, size, 0), { signal: ctl.signal });
       if (my !== seq.current) return;
       setRows(Array.isArray(j?.data) ? j.data : []);
       setPage(j?.page ?? null);
@@ -101,19 +116,26 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
       if (my !== seq.current || e?.name === 'AbortError') return;
       setError(e);
     } finally {
+      inflight.current.delete(ctl);
       if (my === seq.current) setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, enabled, pageSize, maxPage, ...deps]);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    reload();
+    // Unmount, or a new path/deps: drop what is in flight. Bumping `seq`
+    // keeps a late settle from touching state.
+    return () => { seq.current += 1; abortAll(); };
+  }, [reload, abortAll]);
 
   const loadMore = useCallback(async () => {
     if (!path || !pageBound(page, shown.current).hasMore) return;
     const my = seq.current;
+    const ctl = tracked();
     setLoadingMore(true);
     try {
-      const j = await api.get(pageUrl(path, pageSize, nextOffset(page, shown.current)));
+      const j = await api.get(pageUrl(path, pageSize, nextOffset(page, shown.current)), { signal: ctl.signal });
       if (my !== seq.current) return;              // a reload replaced the list
       setRows((prev) => appendPage(prev, Array.isArray(j?.data) ? j.data : [], key));
       setPage(j?.page ?? null);
@@ -121,9 +143,12 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     } catch (e) {
       if (my === seq.current && e?.name !== 'AbortError') setMoreError(e);
     } finally {
-      if (my === seq.current) setLoadingMore(false);
+      inflight.current.delete(ctl);
+      // An aborted "load more" belongs to a list that was replaced or left;
+      // the spinner is cleared either way.
+      setLoadingMore(false);
     }
-  }, [path, page, pageSize, key]);
+  }, [path, page, pageSize, key, tracked]);
 
   const { total, hasMore } = pageBound(page, rows.length);
   return { rows, page, meta, total, hasMore, error, moreError, loading, loaded, loadingMore, loadMore, reload, setRows };

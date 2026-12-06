@@ -322,9 +322,26 @@ int main(int argc, char **argv) {
     }
   }
 
+  /* --list-sources: the registry is compiled in, so this needs no database.
+   * It used to run after db_open() below, and launch.sh calls it on every
+   * start to count the registered sources — so each start opened the live
+   * database first, and with a large write-ahead log left by an unclean stop
+   * that meant reading the whole log (66 GB, about half an hour over /mnt/c,
+   * measured 2026-12-05) before the launcher could even start the server.
+   * `interval` is the compiled-in default, as it always was here; --schedule
+   * is the command that reports the interval that actually runs. */
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--list-sources")) continue;
+    const source_def **a = registry_all();
+    for (int k = 0; k < registry_count(); k++)
+      printf("%-22s collector=%-12s interval=%d\n",
+             a[k]->id, a[k]->collector, a[k]->update_interval_sec);
+    return 0;
+  }
+
   db_handle db = {0};
   if (db_open(&db, NULL, NULL) != 0) return 1;
-  cadence_init(&db);          /* the system-wide cadence policy (core/cadence.h) */
+  cadence_init(&db);         /* the system-wide cadence policy (core/cadence.h) */
   source_interval_init(&db);  /* per-source interval overrides (core/source_interval.h) */
   url_override_reload(&db);   /* apply any verified collector URL-swap repairs */
 
@@ -356,14 +373,6 @@ int main(int argc, char **argv) {
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);
-      db_close(&db);
-      return 0;
-    }
-    if (!strcmp(argv[i], "--list-sources")) {
-      const source_def **a = registry_all();
-      for (int k = 0; k < registry_count(); k++)
-        printf("%-22s collector=%-12s interval=%d\n",
-               a[k]->id, a[k]->collector, a[k]->update_interval_sec);
       db_close(&db);
       return 0;
     }
@@ -453,6 +462,11 @@ int main(int argc, char **argv) {
      * delay the listener). PORT env overrides; default 4000. */
     const char *pe = getenv("PORT");
     int port = pe && *pe ? atoi(pe) : 4000;
+    /* Fold the write-ahead log back now, while this is the only connection
+     * in the process (see db_boot_checkpoint). */
+    fprintf(stderr, "[db] database open; folding the write-ahead log before "
+                    "listening\n");
+    db_boot_checkpoint(&db);
     /* Best-effort: load the breach catalog so breaches surface as intel sources.
      * Idempotent upsert; a missing file just logs and continues. The committed
      * seed TSV is the source of truth and needs no Node preprocessing step, so
@@ -471,6 +485,10 @@ int main(int argc, char **argv) {
      * fire. WITHOUT THIS LINE, WATCHLISTS DO NOT WORK. */
     alert_eval_sweep_start(&db);
     scheduler_start_background(&db);   /* serve + refresh collectors (Node parity) */
+    /* Only beside a scheduler: a server started with JO_NO_SCHED writes
+     * little, and is often a second process next to the one that owns this. */
+    { const char *ns = getenv("JO_NO_SCHED");
+      if (!(ns && *ns)) wal_checkpoint_thread_start(); }
     /* Alert delivery worker (P0.2). Started after the scheduler so a matched
      * event can be delivered as soon as ingest produces it; stopped BEFORE
      * db_close() so the worker is never holding a statement on a closed
