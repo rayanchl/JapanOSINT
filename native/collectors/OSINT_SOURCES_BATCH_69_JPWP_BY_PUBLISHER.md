@@ -16,9 +16,17 @@ This batch reads each host's own homepage and classifies it by what the site
 says it is (`tools/classify_staged_hosts.py`,
 `docs/batch69-host-classes.tsv`): the `<title>` / site name first, then the
 JPRS-attested domain type (only a company holds `.co.jp`, only a school
-`.ed.jp`), then the meta description. A host none of those classifies stays
-staged (`docs/staging-sources-batch69.unclassified.txt`, 382 rows) — never a
-guessed beat. The "media" beat of batch 57 turned out to be mostly museums and
+`.ed.jp`), then the meta description. A host none of those classifies was
+staged, never given a guessed beat — and on 2026-12-01 those 382 rows (97
+hosts) were read BY HAND from each site's own WordPress name and homepage
+title (`hp3b69_jpstaged.c`, the hand rows in `docs/batch69-host-classes.tsv`):
+346 registered, each row naming its publisher's batch-69 collector, 74 of them
+under the residue collector `hp3b69_jpother` where the host names a body but
+not its type; 36 dropped (8 taken-over or spam domains, 3 shops, 6 placeholder
+`posts` collections — `docs/rejected-sources-batch69.tsv`). Engine reading the
+same day: 334 store records (23,484 stored), 15 on three hosts failed twice
+and are kept marked down (`docs/down-sources.tsv`, rule 1b). The staging file
+is gone because nothing is staged. The "media" beat of batch 57 turned out to be mostly museums and
 hospitals.
 
 | table | rows | publisher class | group |

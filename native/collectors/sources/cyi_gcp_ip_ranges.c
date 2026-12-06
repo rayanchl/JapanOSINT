@@ -66,8 +66,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     free(pj);
   }
 
-  cJSON_Delete(doc);
+  /* before the delete: `sync` points into doc. Printed after it, this read
+   * freed memory at the end of EVERY scheduled run (2026-12-04; ASan,
+   * `--run gcp-ip-ranges`). */
   fprintf(stderr, "[gcp-ip-ranges] emitted %d (syncToken %s)\n", n, sync ? sync : "n/a");
+  cJSON_Delete(doc);
   return 0;
 }
 

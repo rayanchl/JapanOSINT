@@ -178,8 +178,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   it.tags_json       = "[\"osint-search\",\"maritime\",\"tide-gauge\"]";
   sink->emit(sink, &it);
   free(pj);
-  cJSON_Delete(doc);
+  /* before the delete: `sid` points into doc (pivot sweep, 2026-12-04:
+   * heap-use-after-free on every successful reading) */
   fprintf(stderr, "[NOAA_COOPS_WATER_LEVEL] emitted 1 (%s)\n", sid);
+  cJSON_Delete(doc);
   return 0;
 }
 

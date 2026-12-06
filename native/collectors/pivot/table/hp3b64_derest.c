@@ -15903,7 +15903,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -15930,7 +15930,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -15957,7 +15957,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16052,7 +16052,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16101,7 +16101,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16195,7 +16195,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16221,7 +16221,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16247,7 +16247,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16273,7 +16273,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16299,7 +16299,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16325,7 +16325,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16351,7 +16351,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,
@@ -16377,7 +16377,7 @@ static const hp_source HP3B64_DEREST[] = {
     /* ESRI_OID is generated per request on this layer: two identical
      * requests returned the same records under different ids (measured
      * 2026-12-02, docs/esri-oid-stability-2026-12-02.tsv). */
-    .id_keys = "#record-ESRI_OID",
+    .id_keys = "$record-ESRI_OID",
     .interval = 86400,
     .page_param = "resultOffset",
     .page_resume = 1,

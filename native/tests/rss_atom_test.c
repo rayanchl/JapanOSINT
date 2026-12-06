@@ -56,7 +56,7 @@ int http_request(http_client *c, const char *method, const char *url,
 void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NULL; } }
 int http_last_transport_error(void) { return HTTP_TE_NONE; }
 int http_last_tls_cause(void) { return HTTP_TLS_NONE; }
-int http_last_body_over(void) { return 0; }
+const char *http_last_effective_host(void) { return ""; }
 const char *http_tls_cause_label(int cause) { (void)cause; return ""; }
 const char *http_tls_cause_remedy(int cause) { (void)cause; return ""; }
 /* lib/hpengine.c's fetch-failure record names the TLS cause by its short name
@@ -67,14 +67,6 @@ const char *http_tls_cause_name(int cause) { (void)cause; return ""; }
  * client and the registry. None of that is exercised here — every fetch in this
  * test goes through the http_request above — so they are stubbed rather than
  * dragged in, exactly as tests/hpengine_test.c stubs the same two. */
-int http_request_max(http_client *c, const char *method, const char *url,
-                     const char *const *headers, const char *body, size_t body_len,
-                     int timeout_ms, int retries, size_t max_body,
-                     http_response *out) {
-  (void)max_body;
-  return http_request(c, method, url, headers, body, body_len, timeout_ms,
-                      retries, out);
-}
 http_client *http_client_new(void) { return NULL; }
 void http_client_free(http_client *c) { (void)c; }
 const char *url_override_apply(const char *url) { return url; }

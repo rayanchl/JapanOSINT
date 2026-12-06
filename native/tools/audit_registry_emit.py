@@ -455,10 +455,6 @@ def fetch_failure_reason(db, sid):
             bits.append(str(p["tls_detail"])[:60])
     if te and te not in ("none", "ok"):
         bits.append("transport %s" % te)
-    if p.get("body_ceiling_hit"):
-        bits.append("RESPONSE LARGER THAN THE BODY CEILING in force; the "
-                    "client aborted the transfer (not a network finding)")
-        bare = False
     if bare and not st:
         bits.append("NO CERTIFICATE WAS JUDGED and no status was measured, "
                     "which is also what this container's own egress looks "

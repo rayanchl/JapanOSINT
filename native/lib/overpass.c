@@ -15,8 +15,12 @@ static const char *ENDPOINTS[] = {
   "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.openstreetmap.ru/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  /* VK Maps' public instance. Added 2026-11-29: the only mirror that answered
+   * from the measuring container that day (status 200, 8 slots), and the one
+   * the remark wording below was measured on. Last, so the JS order holds. */
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 };
-#define N_ENDPOINTS 4
+#define N_ENDPOINTS 5
 
 /* JAPAN_TILES [south,west,north,east], exact values from _liveHelpers.js. */
 static const double TILES[12][4] = {
@@ -46,7 +50,25 @@ static char *uri_encode(const char *s) {
   return o;
 }
 
-/* POST data=<urlencoded query>; return parsed JSON doc or NULL. */
+/* Overpass reports a query that DIED as HTTP 200 with a parseable document:
+ * `"elements": [ ]` (or a partial list) plus a top-level `remark`. Measured
+ * 2026-11-29 on maps.mail.ru (Overpass API 0.7.62.4), both wordings:
+ *   "runtime error: Query timed out in \"query\" at line 1 after 2 seconds."
+ *   "runtime error: Query ran out of memory in \"query\" at line 1. It would
+ *    need at least 32 MB of RAM to continue."
+ * Read as a document, that is an honest empty; it is a failed query. Only the
+ * "runtime error" prefix counts: a remark is free text and another kind may be
+ * informational. A syntax error is HTTP 400 with an HTML page and never
+ * reaches here. Returns the remark text, or NULL when the doc is fine. */
+const char *overpass_doc_runtime_error(const cJSON *doc) {
+  const cJSON *r = doc ? cJSON_GetObjectItemCaseSensitive(doc, "remark") : NULL;
+  if (!r || !cJSON_IsString(r) || !r->valuestring) return NULL;
+  return strncmp(r->valuestring, "runtime error", 13) == 0 ? r->valuestring : NULL;
+}
+
+/* POST data=<urlencoded query>; return parsed JSON doc or NULL. A document
+ * whose remark says the query died is NULL too, so the caller tries the next
+ * mirror and, when every mirror fails, reports a failed fetch. */
 static cJSON *overpass_post(http_client *http, const char *endpoint,
                             const char *query, int timeout_ms) {
   char *enc = uri_encode(query);
@@ -68,6 +90,13 @@ static cJSON *overpass_post(http_client *http, const char *endpoint,
   if (rc == 0 && r.status >= 200 && r.status < 300 && r.body)
     doc = cJSON_Parse(r.body);
   http_response_free(&r);
+  const char *err = overpass_doc_runtime_error(doc);
+  if (err) {
+    fprintf(stderr, "[overpass] %s answered 200 with a failed query: %s\n",
+            endpoint, err);
+    cJSON_Delete(doc);
+    doc = NULL;
+  }
   return doc;
 }
 

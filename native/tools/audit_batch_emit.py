@@ -84,7 +84,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from manifest import COLS, iter_lines, opt                  # noqa: E402
+from manifest import COLS, iter_lines, opt, parse_opts      # noqa: E402
 import jo_ulimit                                            # noqa: E402
 
 # Every entity token hp_uses_entity() recognises starts "{q" EXCEPT the raw
@@ -182,8 +182,16 @@ def entity_of(r):
     row that was never asked anything. It gets BODY_PROBE_ENTITY now.
     """
     url, probe = r["url"], r["probe"]
+    # A row that states its entity is believed: a two-token URL ({qlat} and
+    # {qlon}) cannot be recovered by diffing, which finds the first token only.
+    if opt(r, "probe_entity", ""):
+        return opt(r, "probe_entity", "")
     m = TOKEN.search(url)
     if not m:
+        # A POST pivot carries its token in the BODY and its probe URL is the
+        # bare endpoint, so there is nothing to diff. A row that states its
+        # entity (`probe_entity`, gen_hp_batch.py DOC_OPTS) is asked that;
+        # otherwise BODY_PROBE_ENTITY.
         if TOKEN.search(opt(r, "post_body", "") or ""):
             return BODY_PROBE_ENTITY
         return None

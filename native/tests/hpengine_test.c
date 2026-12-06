@@ -172,7 +172,6 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
 int http_last_tls_cause(void) { return g_fx_tls; }
 static const char *g_fx_eff_host = "";
 const char *http_last_effective_host(void) { return g_fx_eff_host; }
-int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }
@@ -364,6 +363,20 @@ static const hp_source T[] = {
   { .id = "T_POST", .name = "post body", .url = "https://x.test/p",
     .post_body = "{\"q\":\"{Q}\"}", .array_path = "hits",
     .record_type = "t-post", .free_tier = 1, .description = "d" },
+
+  /* 64. A coordinate entity split into two parameters. */
+  { .id = "T_LATLON", .name = "coordinate pair", .url = "https://x.test/near?lat={qlat}&lon={qlon}&r=5",
+    .array_path = "hits", .record_type = "t-latlon", .free_tier = 1, .description = "d" },
+  /* 65. A cursor spent in the BODY of the next POST (OSV's page_token). */
+  { .id = "T_BODY_CURSOR", .name = "body cursor", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .next_path = "next_page_token",
+    .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+  /* 65c. The control: the same row without next_body. */
+  { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
 
   { .id = "T_ICAO", .name = "icao24 gated", .url = "https://x.test/i?h={ql}",
     .want = HP_ICAO24, .array_path = "ac", .title_keys = "r", .id_keys = "hex",
@@ -740,6 +753,15 @@ static const hp_source T[] = {
     .array_path = "items", .id_keys = "id", .title_keys = "name",
     .record_type = "t-bigid", .free_tier = 1, .description = "d" },
 
+  /* `$record`: a register with no identifier on a platform that mints a new
+   * row id for every row on each refresh (Socrata's `:id`). */
+  { .id = "T_RECKEY", .name = "record-hash key", .url = "https://x.test/rk", .interval = 3600,
+    .array_path = ".", .id_keys = "$record", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+  { .id = "T_RECKEY_OFF", .name = "same body keyed on the row id", .url = "https://x.test/rk",
+    .interval = 3600, .array_path = ".", .id_keys = ":id", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+
   /* `comma` is the obvious spelling of the default and nothing accepted it:
    * the engine took the first character of an unrecognised value, so 87 rows
    * split their files on the letter **c**. Both fixture bodies below contain
@@ -773,7 +795,7 @@ static const hp_source T[] = {
    * BrandMeister's id). cJSON_IsString alone was blind to every one of them. */
   { .id = "T_RECID", .name = "record identity", .url = "https://x.test/rid?q={q}",
     .array_path = "items", .record_type = "t-recid", .title_keys = "name",
-    .id_keys = "#record-oid", .free_tier = 1, .description = "d" },
+    .id_keys = "$record-oid", .free_tier = 1, .description = "d" },
   { .id = "T_NUM_ID", .name = "numeric identifier", .url = "https://x.test/n?q={q}",
     .array_path = "items", .record_type = "t-num",
     .free_tier = 1, .description = "d" },
@@ -6011,7 +6033,7 @@ int main(void) {
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
 
 
-  /* ── 63. AN HTTP-200 ERROR DOCUMENT IS A REFUSAL, AND IT WAS A SILENT ONE.
+  /* ── 66. AN HTTP-200 ERROR DOCUMENT IS A REFUSAL, AND IT WAS A SILENT ONE.
    *
    * Test 13 made the engine store nothing for {"error":{"code":400,...}}
    * served with HTTP 200 — and nothing is all it did: the body PARSES, so
@@ -6029,14 +6051,14 @@ int main(void) {
        strstr(nt->props, "\"http_status\":200") != NULL &&
        strstr(nt->props, "\"body_error_code\":400") != NULL &&
        strstr(nt->props, "\"body_error_message\":\"Invalid query parameters\"") != NULL,
-       "63: an HTTP-200 error document on page 1 files one fetch-failure record "
+       "66: an HTTP-200 error document on page 1 files one fetch-failure record "
        "naming the body's own code and message beside http_status 200"); }
   /* 63b. The control: a served, parsed, EMPTY result stays silent. */
   fx_reset();
   fx_add("/ed?q=", 200, "{\"results\":[]}");
   rc = run_source("T_ERRDOC", "x");
   ok(rc == 0 && g_ncap == 0,
-     "63b: an honest empty result array still files nothing at all");
+     "66b: an honest empty result array still files nothing at all");
   /* 63c. And a run that got records is untouched by an `error` member. */
   fx_reset();
   fx_add("/ed?q=", 200,
@@ -6045,10 +6067,10 @@ int main(void) {
   rc = run_source("T_ERRDOC", "x");
   ok(rc == 0 && cap_count("t-errdoc", NULL) == 1 &&
      cap_count("collector-fetch-failure", NULL) == 0,
-     "63c: an envelope carrying records AND an error member keeps its records "
+     "66c: an envelope carrying records AND an error member keeps its records "
      "and files no fetch-failure");
 
-  /* ── 64. A WINDOW THAT WAS NOT SERVED DOES NOT ADVANCE, WHATEVER ITS STATUS.
+  /* ── 67. A WINDOW THAT WAS NOT SERVED DOES NOT ADVANCE, WHATEVER ITS STATUS.
    *
    * 41b-iv pins this for an HTTP 500. `served` keyed on first_status == 200,
    * which is what the status is after ANY HTTP-200 parse attempt — so a wall
@@ -6060,22 +6082,22 @@ int main(void) {
          "<body>Too many requests</body></html>");
   rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
   ok(g_res_set && strcmp(g_res_out, "w=2020-03-04") == 0,
-     "64: a window answered 200 with an unreadable page is re-read, not skipped");
+     "67: a window answered 200 with an unreadable page is re-read, not skipped");
   fx_reset();
   fx_add("/wz?from=", 200,
          "{\"error\":{\"code\":400,\"message\":\"Invalid query parameters\"}}");
   rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
   ok(g_res_set && strcmp(g_res_out, "w=2020-03-04") == 0,
-     "64b: a window answered 200 with an error document is re-read, not skipped");
+     "67b: a window answered 200 with an error document is re-read, not skipped");
   /* 64c. The control is 41b-ii's, repeated beside these: an empty window that
    *      WAS served still advances, or the cycle stalls on a quiet week. */
   fx_reset();
   fx_add("/wz?from=", 200, "{\"items\":[]}");
   rc = run_source_resume("T_WINDOW", NULL, "w=2020-03-04");
   ok(rc == 0 && g_res_set && strcmp(g_res_out, "w=2020-03-11") == 0,
-     "64c: a served empty window still advances");
+     "67c: a served empty window still advances");
 
-  /* ── 65. THE FIRST ENTRY OF A ZIP MADE FROM A FOLDER IS THE FOLDER.
+  /* ── 68. THE FIRST ENTRY OF A ZIP MADE FROM A FOLDER IS THE FOLDER.
    *
    * zip_first_entry() read a stored entry declaring 0 bytes as "the rest of
    * the archive", so a leading directory entry came back as the following
@@ -6093,7 +6115,7 @@ int main(void) {
     rc = run_source("T_ZIPCSV", "");
     const cap *r = NULL;
     ok(rc == 0 && cap_count("t-zip", &r) == 2 && r && !strcmp(r->title, "alpha"),
-       "65: a ZIP whose first entry is a directory reads the first FILE (2 records)");
+       "68: a ZIP whose first entry is a directory reads the first FILE (2 records)");
     free(z);
 
     /* 65b. A first entry that cannot be opened (a compression method this
@@ -6112,12 +6134,12 @@ int main(void) {
        cap_count("collector-fetch-failure", &nt) == 1 && nt &&
        strstr(nt->props, "\"body_parsed\":false") != NULL &&
        strstr(nt->props, "ZIP archive whose first file entry") != NULL,
-       "65b: a ZIP whose first entry will not open files one fetch-failure "
+       "68b: a ZIP whose first entry will not open files one fetch-failure "
        "record instead of parsing archive bytes");
     free(z);
   }
 
-  /* ── 66. A BODY OF THE WRONG SHAPE FROM ANOTHER HOST IS A REDIRECT.
+  /* ── 69. A BODY OF THE WRONG SHAPE FROM ANOTHER HOST IS A REDIRECT.
    *
    * Nine OpenGov-hosted CKAN portals redirected every API call to the
    * vendor's status page, which answers a JSON client with its own
@@ -6130,7 +6152,7 @@ int main(void) {
     ok(cap_count("collector-shape-notice", &nt) >= 1 && nt &&
        strstr(nt->props, "\"redirected_to_host\":\"status.vendor.test\"") != NULL &&
        strstr(nt->props, "re-point array_path in the manifest") == NULL,
-       "66: a wrong-shaped body answered by another host names the redirect, "
+       "69: a wrong-shaped body answered by another host names the redirect, "
        "not a changed envelope"); }
   /* 66b. The control: the same body from the row's own host (www. or not)
    * keeps the envelope remedy. */
@@ -6142,10 +6164,10 @@ int main(void) {
     ok(cap_count("collector-shape-notice", &nt) >= 1 && nt &&
        strstr(nt->props, "redirected_to_host") == NULL &&
        strstr(nt->props, "re-point array_path in the manifest") != NULL,
-       "66b: the same body from the row's own host keeps the envelope remedy"); }
+       "69b: the same body from the row's own host keeps the envelope remedy"); }
   g_fx_eff_host = "";
 
-  /* ── 67. `#record`: THE RECORD IS ITS OWN IDENTITY when the upstream's id
+  /* ── 70. `$record-<field>`: THE RECORD IS ITS OWN IDENTITY when the upstream's id
    * is regenerated per request (ESRI_OID on a query layer: two identical
    * requests return the same records under different ids). */
   { char k1[2][256];
@@ -6162,9 +6184,103 @@ int main(void) {
     rc = run_source("T_RECID", "x");
     ok(n1 == 2 && cap_count("t-recid", NULL) == 2 && k1[0][0] &&
        strcmp(k1[0], k1[1]) != 0 && !strcmp(g_cap[0].key, k1[0]),
-       "67: with id_keys \"#record-oid\" the same record keeps its uid when only the excluded id changed");
+       "70: with id_keys \"$record-oid\" the same record keeps its uid when only the excluded id changed");
     ok(strcmp(g_cap[1].key, k1[1]) != 0,
-       "67b: and a record whose own field changed is a different uid"); }
+       "70b: and a record whose own field changed is a different uid"); }
+  /* 63. `$record` keys a record on its own fields, not on the platform's row
+   *     id. The same two rows are served twice with different `:id`s and a
+   *     different column order (a wholesale dataset replace): the keys must
+   *     not move. A changed field must move its key. */
+  { char k1[2][256], k2[2][256];
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-bbbb\",\"name\":\"Brix\",\"amount\":20}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63: two different records get two different $record keys");
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k1[i], sizeof k1[i], "%s", g_cap[i].key);
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"amount\":10,\"name\":\"Acme\",\":id\":\"row-cccc\"},"
+           "{\":id\":\"row-dddd\",\"name\":\"Brix\",\"amount\":21}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k2[i], sizeof k2[i], "%s", g_cap[i].key);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(k1[0], k2[0]),
+       "63b: a new :id and a new column order leave the $record key unchanged");
+    ok(g_ncap == 2 && strcmp(k1[1], k2[1]) != 0,
+       "63c: a changed field changes the $record key");
+    /* 63e. Two rows identical but for :id, in ONE page, are one record: the
+     *      in-page guard's content suffix (which hashes :id) must not apply. */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-1\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-2\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(g_cap[0].key, g_cap[1].key) && !strcmp(g_cap[0].key, k1[0]),
+       "63e: rows identical but for :id share one $record key, with no content suffix");
+    /* 63f. Two records whose figures differ by +1 in one column and -1 in
+     *      another are two records. An unmixed sum of FNV field hashes gave
+     *      them one key (Oakland Form 460: 83,609 stored of 97,258 distinct). */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"name\":\"Acme\",\"amount\":\"11\",\"total\":\"20\"},"
+           "{\"name\":\"Acme\",\"amount\":\"10\",\"total\":\"21\"}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63f: offsetting last-digit changes in two fields do not cancel in the key");
+    /* 63d. THE CONTROL: the same two bodies keyed on :id re-key the unchanged
+     *      record, which is the defect the token exists for. */
+    char c1[256] = "", c2[256] = "";
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c1, sizeof c1, "%s", g_cap[0].key);
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-cccc\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c2, sizeof c2, "%s", g_cap[0].key);
+    ok(*c1 && *c2 && strcmp(c1, c2) != 0,
+       "63d: keyed on :id the unchanged record is re-keyed (the control)");
+  }
+
+  /* 64. {qlat}/{qlon}: a reverse geocoder takes two parameters and an entity
+   *     is one string. Before these tokens such a row could not be written. */
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "35.6812, 139.7671");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "lat=35.6812&lon=139.7671&r=5") != NULL,
+     "64: a \"lat, lon\" entity fills {qlat} and {qlon}");
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "-33.86 151.21");
+  ok(g_ncalls == 1 && strstr(g_last_url, "lat=-33.86&lon=151.21") != NULL,
+     "64b: a space separates as well as a comma, and a sign survives");
+  /* 64c-e. NOT a pair: a name, one number, a latitude out of range. The row
+   *        must not fire a half-built URL — {qd}'s contract. */
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "Tokyo Station");
+  ok(g_ncalls == 0, "64c: a place name does not fire a {qlat} row");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "35.6812");
+  ok(g_ncalls == 0, "64d: one number is not a coordinate pair");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "135.0,35.0");
+  ok(g_ncalls == 0, "64e: a latitude beyond 90 is refused rather than sent");
+
+  /* 65. next_body: page 1 carries a token, page 2 is asked for with the token
+   *     in the POST body at the SAME url, page 2 carries none and ends it. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR", "pkg:npm/x");
+  ok(rc == 0 && g_ncap == 3 && g_ncalls == 2,
+     "65: a body cursor is followed — 3 records over 2 requests");
+  ok(!strcmp(g_last_body, "{\"pkg\":\"pkg:npm/x\",\"page_token\":\"tok+A/b==\"}"),
+     "65b: the token goes into the body as sent, not URL-encoded, and the entity stays");
+  /* 65c. THE CONTROL: without next_body the same upstream is read to page 1. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR_OFF", "pkg:npm/x");
+  ok(g_ncap == 2 && g_ncalls == 1, "65c: without next_body the walk stops at page 1 (the control)");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

@@ -77,8 +77,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   n += emit_arr(sink, cJSON_GetObjectItem(doc, "ipv6_prefixes"), "ipv6_prefix",
                 "ipv6", sync, created);
 
-  cJSON_Delete(doc);
+  /* before the delete: `sync` points into doc. Printed after it, this read
+   * freed memory at the end of EVERY scheduled run (2026-12-04; ASan,
+   * `--run aws-ip-ranges`). */
   fprintf(stderr, "[aws-ip-ranges] emitted %d (syncToken %s)\n", n, sync ? sync : "n/a");
+  cJSON_Delete(doc);
   return 0;
 }
 

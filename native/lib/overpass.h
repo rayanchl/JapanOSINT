@@ -36,6 +36,11 @@ typedef void (*overpass_bodyfn)(const char *bbox, char *out, size_t n,
  * Use `ov_tag(el,"name") ? ... : "Hospital"` to mirror `tags?.name || 'X'`. */
 const char *ov_tag(cJSON *el, const char *k);
 
+/* The text of a top-level `remark` that says the query died ("runtime error:
+ * …"), or NULL. Overpass serves that as HTTP 200 with an empty element list,
+ * so without this a timed-out query reads as an honest empty. */
+const char *overpass_doc_runtime_error(const cJSON *doc);
+
 /* Per-feature consumer for overpass_collect_via(). Called once per mapped
  * Feature, in element order. OWNERSHIP: `f` is borrowed — the toolkit frees it
  * after the call, exactly as it would after geojson_emit_features(). Return >=0

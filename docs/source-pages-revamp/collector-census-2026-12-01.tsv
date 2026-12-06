@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 111256 sources)
+# collector census - ./bin/japanosint --collector-census (registry 111604 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -416,12 +416,13 @@ hp3b68_asia	772	government:388;corporate:272;news:43
 hp3b68_jpdisaster	4199	safety:1707;environment:1648;infrastructure:803
 hp3b68_webcams	86	infrastructure:81;webcam:5
 hp3b69_jpacad	39	research:39
-hp3b69_jpcorp	92	corporate:92
-hp3b69_jpculture	753	culture:753
-hp3b69_jpgov	80	government:80
-hp3b69_jpheal	451	health:451
-hp3b69_jplib	129	library:129
-hp3b69_jpmedia	29	media:29
+hp3b69_jpcorp	116	corporate:116
+hp3b69_jpculture	842	culture:842
+hp3b69_jpgov	116	government:116
+hp3b69_jpheal	477	health:477
+hp3b69_jplib	140	library:140
+hp3b69_jpmedia	38	media:38
+hp3b69_jpother	74	organization:74
 hp3b69_jpprefedu	20	education:20
 hp3b69_jpprefgov	36	government:36
 hp3b69_jpprefhealth	1	health:1
@@ -430,12 +431,12 @@ hp3b69_jpprefopendata	1	open-data:1
 hp3b69_jpprefpolice	23	police:23
 hp3b69_jppreftransport	19	transport:19
 hp3b69_jpschool	9	education:9
-hp3b69_jptourism	74	tourism:74
+hp3b69_jptourism	151	tourism:151
 hp3b69_wwacadfeeds	7	research:7
-hp3b69_wwcivicfeeds	6	government:6
+hp3b69_wwcivicfeeds	8	government:6;legal:1;telecom:1
 hp3b69_wwecofeeds	4	economy:4
 hp3b69_wwenvfeeds	15	environment:15
-hp3b69_wwforumfeeds	25	social:25
+hp3b69_wwforumfeeds	26	social:26
 hp3b69_wwgovfeeds	10	government:10
 hp3b69_wwgovwp	58	government:58
 hp3b69_wwhealthfeeds	1	health:1
@@ -594,7 +595,7 @@ osint_disaster	1	disaster:1
 osint_economy	25	economy:25
 osint_environment	12	environment:12
 osint_geospatial	28	geospatial:28
-osint_government	143	government:143
+osint_government	142	government:142
 osint_health	10	health:10
 osint_industry	2	industry:2
 osint_infrastructure	6	infrastructure:6

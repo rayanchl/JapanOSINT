@@ -120,11 +120,45 @@ static char *hp_b64_userpass(const char *s) {
   return out;
 }
 
+/* A coordinate entity: exactly two decimal numbers, "35.68,139.76" or
+ * "35.68 139.76", latitude first, each within its range. Anything else leaves
+ * both NULL, and hp_needs_missing() then keeps a {qlat}/{qlon} row from firing
+ * a half-built URL — the same contract {qd} and {qh} have. It exists because a
+ * reverse geocoder or a radius query takes latitude and longitude as TWO
+ * parameters and an entity is ONE string: before it such an endpoint could not
+ * be written as a row at all (batch 70 recorded five as inexpressible). */
+static void hp_latlon_of(const char *e, char **lat, char **lon) {
+  *lat = *lon = NULL;
+  if (!e) return;
+  char *end1 = NULL, *end2 = NULL;
+  while (*e == ' ') e++;
+  const char *a = e;
+  double la = strtod(a, &end1);
+  if (end1 == a) return;
+  const char *b = end1;
+  while (*b == ' ' || *b == ',' || *b == ';') b++;
+  if (b == end1) return;                       /* no separator at all */
+  double lo = strtod(b, &end2);
+  if (end2 == b) return;
+  while (*end2 == ' ') end2++;
+  if (*end2) return;                           /* trailing text: not a pair */
+  if (la < -90.0 || la > 90.0 || lo < -180.0 || lo > 180.0) return;
+  for (const char *p = a; p < end1; p++) if (!strchr("+-.0123456789", *p)) return;
+  for (const char *p = b; p < end2 && *p != ' '; p++) if (!strchr("+-.0123456789", *p)) return;
+  size_t n1 = (size_t)(end1 - a), n2 = 0;
+  while (b[n2] && b[n2] != ' ') n2++;
+  *lat = malloc(n1 + 1); *lon = malloc(n2 + 1);
+  if (!*lat || !*lon) { free(*lat); free(*lon); *lat = *lon = NULL; return; }
+  memcpy(*lat, a, n1); (*lat)[n1] = 0;
+  memcpy(*lon, b, n2); (*lon)[n2] = 0;
+}
+
 /* Derived forms of the pivot entity. Every pointer member is malloc'd or NULL.
  * The scalars below them drive the {date…} and {page}/{offset…} tokens. */
 typedef struct {
   char *raw, *enc, *digits, *cik10, *host, *user, *lower, *upper, *nospace,
        *key, *keyb64;
+  char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
   int    tz_min;     /* minutes east of UTC the date is rendered in          */
   int    day_shift;  /* steps taken back by date_back …                      */
@@ -222,6 +256,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->raw); free(v->enc); free(v->digits); free(v->cik10); free(v->host);
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
+  free(v->lat); free(v->lon);
   memset(v, 0, sizeof *v);
 }
 
@@ -401,6 +436,7 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *l = hp_case_of(entity, 0); if (l) { v->lower = hp_urlenc(l); free(l); }
   char *U = hp_case_of(entity, 1); if (U) { v->upper = hp_urlenc(U); free(U); }
   char *ns = hp_nospace_of(entity); if (ns) { v->nospace = hp_urlenc(ns); free(ns); }
+  hp_latlon_of(entity, &v->lat, &v->lon);
   if (key) { v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key); }
 }
 
@@ -573,6 +609,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "ql"))     sub = v->lower;
         else if (!strcmp(tok, "qU"))     sub = v->upper;
         else if (!strcmp(tok, "qn"))     sub = v->nospace;
+        else if (!strcmp(tok, "qlat"))   sub = v->lat;
+        else if (!strcmp(tok, "qlon"))   sub = v->lon;
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
         else if (extra_name && !strcmp(tok, extra_name)) sub = extra_val;
@@ -596,8 +634,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
 /* Does a template need a token we could not derive? (e.g. {qh} on a person's
  * name). Such a row must not fire a request against a half-built URL. */
 static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
-  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", NULL };
-  const char *vals[] = { v->digits, v->cik10, v->host, v->user };
+  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}", NULL };
+  const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon };
   if (!tmpl) return 0;
   for (int i = 0; toks[i]; i++)
     if (strstr(tmpl, toks[i]) && !vals[i]) return 1;
@@ -1140,46 +1178,6 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
                              const char *const *fallback,
                              char *scratch, size_t cap, int ident) {
   char buf[512];
-  /* `id_keys = "#record"` or `"#record-ESRI_OID,Shape__Area"`: the identity
-   * is the RECORD ITSELF — a hash of its own fields, minus the ones named.
-   * For an upstream whose only "id" is generated per request: on 65 BfG
-   * query layers ESRI_OID differs between two identical requests (418 of
-   * 1,000 shared, the records themselves identical — measured 2026-12-02),
-   * so keying on it re-keys the whole layer every run and collapses pages
-   * onto each other. Names match a flattened key's LAST dotted segment, as
-   * hp_flat_get does. The engine's own annotations (`_x`) and a merged detail
-   * (`detail.`) are never part of it, so the uid does not depend on whether
-   * a hop was reached. The guard and the emitter both come through here. */
-  if (ident && csv_keys && !strncmp(csv_keys, "#record", 7) &&
-      (csv_keys[7] == 0 || csv_keys[7] == '-') && flat && cap >= 17) {
-    const char *ex = csv_keys[7] == '-' ? csv_keys + 8 : "";
-    unsigned long long h = 1469598103934665603ULL;
-    const cJSON *c;
-    cJSON_ArrayForEach(c, flat) {
-      const char *k = c->string;
-      if (!k || k[0] == '_' || !strncmp(k, "detail.", 7)) continue;
-      const char *seg = strrchr(k, '.');
-      seg = seg ? seg + 1 : k;
-      size_t sl = strlen(seg);
-      int skip = 0;
-      for (const char *e = ex; *e && !skip; ) {
-        const char *ce = strchr(e, ',');
-        size_t el = ce ? (size_t)(ce - e) : strlen(e);
-        if (el == sl && !strncasecmp(e, seg, el)) skip = 1;
-        e = ce ? ce + 1 : e + el;
-      }
-      if (skip) continue;
-      char *vs = cJSON_IsString(c) ? NULL : cJSON_PrintUnformatted(c);
-      const char *v = cJSON_IsString(c) ? c->valuestring : vs;
-      for (const char *q = k; *q; q++) { h ^= (unsigned char)*q; h *= 1099511628211ULL; }
-      h ^= '='; h *= 1099511628211ULL;
-      for (const char *q = v ? v : ""; *q; q++) { h ^= (unsigned char)*q; h *= 1099511628211ULL; }
-      h ^= '\n'; h *= 1099511628211ULL;
-      free(vs);
-    }
-    snprintf(scratch, cap, "%016llx", h);
-    return scratch;
-  }
   if (csv_keys && *csv_keys) {
     snprintf(buf, sizeof buf, "%s", csv_keys);
     /* strtok_r: hp_pick runs for every record on every concurrent dispatch
@@ -1188,6 +1186,65 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
     for (char *tok = strtok_r(buf, ",", &save); tok;
          tok = strtok_r(NULL, ",", &save)) {
       while (*tok == ' ') tok++;
+      /* `$record` (identity picks only): the key is a hash of the record's OWN
+       * fields. For a register that publishes no identifier AND is replaced
+       * wholesale on each refresh — where the platform's row id (Socrata's
+       * `:id`) is minted anew for every row, so a row keyed on it stores the
+       * whole dataset again each time. Skipped: a name beginning with ':' (the
+       * platform's system fields), '_' (engine annotations) and `detail.` (a
+       * merged second hop). Two byte-identical rows are one record under this
+       * key, which is the ceiling any key has. */
+      if (ident && (!strcmp(tok, "$record") || !strncmp(tok, "$record-", 8))) {
+        /* `$record-A-B`: also leave out fields A and B, matched against a
+         * flattened key's LAST dotted segment, case-insensitively, as
+         * hp_flat_get matches. For an upstream whose "id" is generated per
+         * REQUEST rather than per row: on BfG's ArcGIS query layers ESRI_OID
+         * differs between two identical requests (418 of 1,000 shared, the
+         * records themselves identical — measured 2026-12-02), so a key that
+         * includes it re-keys the layer every run. A field whose name contains
+         * '-' cannot be excluded this way. */
+        const char *ex = tok[7] == '-' ? tok + 8 : "";
+        /* Per-field hashes are SUMMED, so the key does not depend on the order
+         * the upstream happens to serialise its columns in. */
+        unsigned long long h = 0; int present = 0;
+        for (const cJSON *f = flat ? flat->child : NULL; f; f = f->next) {
+          if (!f->string || f->string[0] == ':' || f->string[0] == '_' ||
+              !strncmp(f->string, "detail.", 7)) continue;
+          if (*ex) {
+            const char *seg = strrchr(f->string, '.');
+            seg = seg ? seg + 1 : f->string;
+            size_t sl = strlen(seg); int skip = 0;
+            for (const char *e = ex; *e && !skip; ) {
+              const char *ce = strchr(e, '-');
+              size_t el = ce ? (size_t)(ce - e) : strlen(e);
+              if (el == sl && !strncasecmp(e, seg, el)) skip = 1;
+              e = ce ? ce + 1 : e + el;
+            }
+            if (skip) continue;
+          }
+          char ps[64];
+          const char *v = hp_scalar_str(f, ps, sizeof ps);
+          if (!v || !*v) continue;
+          present++;
+          unsigned long long fh = 1469598103934665603ULL;
+          for (const unsigned char *c = (const unsigned char *)f->string; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+          fh ^= 0x1f; fh *= 1099511628211ULL;
+          for (const unsigned char *c = (const unsigned char *)v; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+          /* FINALISE before summing. FNV's last step is linear, so two raw
+           * field hashes whose values differ in their last character differ by
+           * a multiple of the prime — and one figure ending one digit higher
+           * beside another ending one lower then sums to the SAME key.
+           * Measured 2026-12-01 on Oakland's Form 460 summary: 100,032 rows,
+           * 97,258 distinct, 83,609 stored under the unmixed sum. */
+          fh ^= fh >> 30; fh *= 0xbf58476d1ce4e5b9ULL;
+          fh ^= fh >> 27; fh *= 0x94d049bb133111ebULL;
+          fh ^= fh >> 31;
+          h += fh;
+        }
+        if (!present) continue;
+        snprintf(scratch, cap, "r:%016llx", (unsigned long long)h);
+        return scratch;
+      }
       /* `a+b+c` is a COMPOSITE: every named part joined with '|', in order.
        * `,` remains a PRECEDENCE list (first present wins) because ~existing
        * rows rely on it as a fallback chain (`id,uid,code`), so the two
@@ -2316,7 +2373,18 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   char khash[17];
   if (strlen(kpart) > 120) { hp_fnv_hex(kpart, khash); kpart = khash; }
 
-  if (st->dup_map && st->dup_map[st->rec_idx]) {
+  /* A row keyed on `$record` alone: two records sharing that key ARE the same
+   * record by construction (every field but the platform's own agrees), so the
+   * guard's content suffix must not be added — it hashes the whole flattened
+   * record, platform row id included, and would re-key those rows on every
+   * dataset replace, which is the defect the token exists to end. Measured
+   * 2026-12-01 before this line: Hawaii's non-candidate expenditures stored
+   * 28,329 for 24,889 distinct records. (`occurrence_rows` does not combine
+   * with `$record`: its occurrence numbers hash the row id too.) */
+  int record_keyed = s->id_keys &&
+                     (!strcmp(s->id_keys, "$record") || !strncmp(s->id_keys, "$record-", 8)) &&
+                     !strchr(s->id_keys, ',') && !strncmp(kpart, "r:", 2);
+  if (!record_keyed && st->dup_map && st->dup_map[st->rec_idx]) {
     char *js = cJSON_PrintUnformatted(flat);
     char chash[17];
     hp_fnv_hex(js ? js : title, chash);
@@ -6269,6 +6337,18 @@ dated_restart:;
         char *ev = hp_urlenc(st.next_url);
         nextp = hp_expand(s->next_tmpl, &vars, "v", ev ? ev : st.next_url);
         free(ev);
+        if (s->next_body && *s->next_body && body) {
+          free(page_body);
+          page_body = hp_expand(s->next_body, &vars, "v", st.next_url);
+        }
+        free(st.next_url);
+      } else if (s->next_body && *s->next_body && body) {
+        /* The cursor is spent in the BODY of the next POST and the URL does
+         * not change (OSV: {"page_token":"…"}). {v} is the token as the
+         * upstream sent it, not URL-encoded: it is going into a body. */
+        free(page_body);
+        page_body = hp_expand(s->next_body, &vars, "v", st.next_url);
+        nextp = strdup(page_url);
         free(st.next_url);
       } else {
         nextp = st.next_url;
@@ -6834,11 +6914,6 @@ date_step_back:
       /* the scheduler's record carried this and hp's did not */
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(first_tls));
     }
-    /* Our own ceiling aborting a transfer is not a transport finding. */
-    if (first_status <= 0 && http_last_body_over()) {
-      cJSON_AddBoolToObject(p, "body_ceiling_hit", 1);
-      cJSON_AddStringToObject(p, "body_ceiling_remedy", "the response was larger than the body ceiling in force ($JO_HTTP_MAX_BODY, this source's own response size limit, or a ceiling its collector passes) and the transfer was aborted by this client, not by the network: raise or clear that limit");
-    }
     cJSON_AddStringToObject(p, "outcome",
       first_status == 0
         ? "the request was never made — the row needed a token it could not build"
@@ -7370,6 +7445,7 @@ char *hp_describe_json(const char *id) {
   cJSON_AddStringToObject(pg, "strategy", strategy);
   hp_desc_str(pg, "next_path", s->next_path);
   hp_desc_str(pg, "next_tmpl", s->next_tmpl);
+  hp_desc_str(pg, "next_body", s->next_body);
   hp_desc_str(pg, "page_param", s->page_param);
   hp_desc_int(pg, "page_start", s->page_start);
   hp_desc_int(pg, "page_zero_based", s->page_zero_based);

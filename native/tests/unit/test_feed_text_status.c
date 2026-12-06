@@ -113,7 +113,7 @@ int main(void) {
 
   /* 5: an ordinary 404 is recorded and is NOT maintenance. */
   snprintf(url, sizeof url, "http://127.0.0.1:%d/gone", port);
-  t = feed_get_text_max(NULL, url, 5000, 0);
+  t = feed_get_text(NULL, url, 5000);
   assert(t == NULL);
   assert(feed_last_json_status() == 404);
   assert(feed_last_failed_body() != NULL);
