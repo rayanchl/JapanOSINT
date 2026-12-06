@@ -209,6 +209,12 @@ jobs:
         working-directory: native
         run: make env-doc-check
 
+      # core/also_listed.def is generated from the pass 3 evidence TSV: a
+      # hand edit or a changed mapping without a regenerated file fails here.
+      - name: Also-listed table is current
+        working-directory: native
+        run: make also-listed-check
+
       # A collector that moves out of the build glob stops registering with no
       # error: the build succeeds, the binary links, and only the source count
       # drops. That happened during the collectors/ reorganisation — four
