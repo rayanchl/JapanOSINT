@@ -34,8 +34,10 @@
  * were OVERFLOW-dropped — found only because the beat's own registration count
  * (8,629) was compared against its table (11,021) before the emit audit was
  * believed. 32768 -> 131072 (1 MB in .bss): room to triple again, and raised
- * BEFORE the next batch rather than after it. */
-#define MAX_SOURCES 131072
+ * BEFORE the next batch rather than after it.
+ * 2026-12-06: 131072 -> 524288 (4 MB in .bss) before batch 74's Socrata
+ * tranche, which would have taken 114,560 toward the old cap's last margin. */
+#define MAX_SOURCES 524288
 static const source_def *g_srcs[MAX_SOURCES];
 static int g_n = 0;
 

@@ -2969,7 +2969,7 @@ The lessons from batches 43–48 that a new batch must not relearn:
 
 * **A registration count is not a website, and a build is not a registry.**
   A quarter of any official-domain register has no server at the root; and
-  `MAX_SOURCES` (`registry.c`, now 131,072) silently dropped 2,392 rows at
+  `MAX_SOURCES` (`registry.c`, now 524,288) silently dropped 2,392 rows at
   43,453 with a clean build — compare a beat's registration count with its
   table, and run `make registry-floor`, before believing an audit.
 * **The engine's measurement outranks the probe, in both directions.** Generate
