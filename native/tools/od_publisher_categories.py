@@ -126,10 +126,17 @@ def get(url, hosts):
     return j
 
 
+def txt(x):
+    """A CKAN title/name may be a multilingual dict: flatten to one string."""
+    if isinstance(x, dict):
+        return ' / '.join(str(v) for v in x.values() if v)
+    return '' if x is None else str(x)
+
+
 def _ods_one(d):
     m = (d.get('metas') or {}).get('default') or {}
     return dict(dataset_id=d.get('dataset_id'), metas=dict(default=dict(
-        title=m.get('title'), theme=m.get('theme'), keyword=m.get('keyword') or m.get('keywords'))))
+        title=txt(m.get('title')), theme=m.get('theme'), keyword=m.get('keyword') or m.get('keywords'))))
 
 
 def trim(url, j):
@@ -189,8 +196,8 @@ def ckan_meta(host, hosts):
         if not pk:
             break
         for p in pk:
-            info = dict(pkg=p.get('name', ''), groups=[g.get('title') or g.get('name') for g in p.get('groups', [])],
-                        tags=[t.get('name') for t in p.get('tags', [])], org=(p.get('organization') or {}).get('title', ''))
+            info = dict(pkg=p.get('name', ''), groups=[txt(g.get('title')) or txt(g.get('name')) for g in p.get('groups', [])],
+                        tags=[txt(t.get('name')) for t in p.get('tags', [])], org=txt((p.get('organization') or {}).get('title')))
             for rs in p.get('resources', []):
                 out[(rs.get('id') or '').lower()] = info
         start += rows
@@ -292,8 +299,8 @@ def ckan_row(h, rid, hosts):
     if not j or not j.get('success'):
         return None
     p = j['result']
-    return dict(pkg=p.get('name', ''), groups=[g.get('title') or g.get('name') for g in p.get('groups', [])],
-                tags=[t.get('name') for t in p.get('tags', [])], org=(p.get('organization') or {}).get('title', ''))
+    return dict(pkg=p.get('name', ''), groups=[txt(g.get('title')) or txt(g.get('name')) for g in p.get('groups', [])],
+                tags=[txt(t.get('name')) for t in p.get('tags', [])], org=txt((p.get('organization') or {}).get('title')))
 
 
 def ods_listing_or_none(h, hosts):
