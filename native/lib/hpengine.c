@@ -159,6 +159,8 @@ typedef struct {
   char *raw, *enc, *digits, *cik10, *host, *user, *lower, *upper, *nospace,
        *key, *keyb64;
   char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
+  char *idx;         /* {idx}: the edition index_capture read off the index  */
+  char *sqls;        /* {qsql}: the entity as a SQL string literal's inside  */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
   int    tz_min;     /* minutes east of UTC the date is rendered in          */
   int    day_shift;  /* steps taken back by date_back …                      */
@@ -256,7 +258,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->raw); free(v->enc); free(v->digits); free(v->cik10); free(v->host);
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
-  free(v->lat); free(v->lon);
+  free(v->lat); free(v->lon); free(v->idx); free(v->sqls);
   memset(v, 0, sizeof *v);
 }
 
@@ -437,6 +439,27 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *U = hp_case_of(entity, 1); if (U) { v->upper = hp_urlenc(U); free(U); }
   char *ns = hp_nospace_of(entity); if (ns) { v->nospace = hp_urlenc(ns); free(ns); }
   hp_latlon_of(entity, &v->lat, &v->lon);
+  /* {qsql}: for an entity placed INSIDE a quoted SQL string ('{qsql}'). A
+   * quote or backslash is backslash-escaped (BigQuery and MySQL string
+   * syntax), control characters are dropped, then the whole is URL-encoded
+   * like {q}. Without it an entity carrying an apostrophe - "ST. LUKE'S
+   * SURGERY", O'Brien - ended the literal and the query failed, or worse,
+   * read the rest of the entity as SQL. */
+  if (entity) {
+    size_t n = strlen(entity);
+    char *e = malloc(n * 2 + 1);
+    if (e) {
+      char *o = e;
+      for (const unsigned char *p = (const unsigned char *)entity; *p; p++) {
+        if (*p < 0x20 || *p == 0x7f) continue;
+        if (*p == '\'' || *p == '\\') *o++ = '\\';
+        *o++ = (char)*p;
+      }
+      *o = 0;
+      v->sqls = hp_urlenc(e);
+      free(e);
+    }
+  }
   if (key) { v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key); }
 }
 
@@ -541,6 +564,23 @@ static int hp_url_declared_size(const char *url) {
  * and tells you nothing new. `since={ago:7200}` makes the same row the live
  * publish tail. Evaluated once per run when the URL is expanded, not per
  * page, so a walk cannot slide out from under its own cursor. */
+/* Every literal `tok` in `s` replaced by `val`; a new string, or NULL. */
+static char *hp_str_replace_tok(const char *s, const char *tok, const char *val) {
+  if (!s || !tok || !*tok || !val) return NULL;
+  size_t tl = strlen(tok), vl = strlen(val), n = 0;
+  for (const char *p = strstr(s, tok); p; p = strstr(p + tl, tok)) n++;
+  char *out = malloc(strlen(s) + n * vl + 1), *o = out;
+  if (!out) return NULL;
+  for (const char *p = s;;) {
+    const char *h = strstr(p, tok);
+    if (!h) { strcpy(o, p); break; }
+    memcpy(o, p, (size_t)(h - p)); o += h - p;
+    memcpy(o, val, vl); o += vl;
+    p = h + tl;
+  }
+  return out;
+}
+
 static char *hp_expand(const char *tmpl, const hp_vars *v,
                        const char *extra_name, const char *extra_val) {
   if (!tmpl) return NULL;
@@ -613,6 +653,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "qlon"))   sub = v->lon;
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
+        else if (!strcmp(tok, "idx"))    sub = v->idx;
+        else if (!strcmp(tok, "qsql"))   sub = v->sqls;
         else if (extra_name && !strcmp(tok, extra_name)) sub = extra_val;
         if (sub) skip = tn + 2;
       }
@@ -5504,6 +5546,17 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
         memcpy(href, a.href, hn);
         href[hn] = 0;
         if (!strstr(href, s->index_href_must)) continue;
+        if (s->index_capture && s->index_capture[0]) {
+          /* The edition, not a URL: see index_capture in hpengine.h. */
+          const char *c = strstr(href, s->index_capture);
+          if (!c) continue;
+          c += strlen(s->index_capture);
+          size_t cn = strspn(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-");
+          if (!cn) continue;
+          found = malloc(cn + 1);
+          if (found) { memcpy(found, c, cn); found[cn] = 0; }
+          break;
+        }
         char abs[2048];
         hp_url_resolve(s->index_url, href, abs, sizeof abs);  /* RFC 3986 §5.2 */
         found = hp_dup(abs);
@@ -5528,8 +5581,20 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
       return -1;
     }
     fprintf(stderr, "[hp:%s] index %s -> %s\n", s->id, s->index_url, found);
-    free(url);
-    url = found;
+    if (s->index_capture && s->index_capture[0]) {
+      /* `url` and `body` were expanded before the edition was known, so their
+       * {idx} is still literal; expand just that token now. */
+      vars.idx = found;
+      char *u2 = hp_str_replace_tok(url, "{idx}", found);
+      if (u2) { free(url); url = u2; }
+      if (body) {
+        char *b2 = hp_str_replace_tok(body, "{idx}", found);
+        if (b2) { free(body); body = b2; }
+      }
+    } else {
+      free(url);
+      url = found;
+    }
   }
 
   /* ── the page walk ──────────────────────────────────────────────────────
@@ -5725,11 +5790,33 @@ dated_restart:;
    * different server. A token that fails it is dropped and the run starts from
    * the row's own URL, which is always safe. */
   int resumed_from_token = 0;
-  if (resume_on && ctx->resume_in && ctx->resume_in[0] && !vars.day_shift) {
-    char *want = hp_host_of(url), *got = hp_host_of(ctx->resume_in);
+  /* A snapshot row's position is "s=<epoch> <url>": the instant its cycle
+   * began, then the URL (hpengine.h's `snapshot`). Any other shape is a
+   * position from before the row was a snapshot and starts a new cycle. */
+  long long cycle_start = (long long)time(NULL);
+  const char *resume_url = (resume_on && ctx->resume_in) ? ctx->resume_in : NULL;
+  if (resume_url && s->snapshot) {
+    char *sp = NULL;
+    long long cs = 0;
+    if (!strncmp(resume_url, "s=", 2) && (cs = strtoll(resume_url + 2, &sp, 10)) > 0 &&
+        sp && *sp == ' ' && sp[1]) {
+      resume_url = sp + 1;
+      if (vars.idx && !strstr(resume_url, vars.idx)) {
+        fprintf(stderr, "[hp:%s] stored position belongs to another edition "
+                        "(not %s) — a new cycle starts\n", s->id, vars.idx);
+        resume_url = NULL;
+      } else {
+        cycle_start = cs;
+      }
+    } else {
+      resume_url = NULL;
+    }
+  }
+  if (resume_on && resume_url && resume_url[0] && !vars.day_shift) {
+    char *want = hp_host_of(url), *got = hp_host_of(resume_url);
     if (want && got && strcmp(want, got) == 0) {
       free(page_url);
-      page_url = strdup(ctx->resume_in);
+      page_url = strdup(resume_url);
       resumed_from_token = 1;
       /* THE URL IS NOT ENOUGH ON ITS OWN for a page_param walk. The next page
        * is computed as page_start + (page+1)*step from the ROW's url, not from
@@ -6406,13 +6493,41 @@ dated_restart:;
   if (resume_on && ctx->resume_out) {
     const char *keep = (st.truncated && !failed_midwalk && page_url)
                          ? page_url : NULL;
-    ctx->resume_out(ctx, keep);
+    /* A snapshot keeps the page that failed transiently: see hpengine.h. */
+    int snap_retry = 0;
+    if (s->snapshot && failed_midwalk && failed_url &&
+        (failed_status < 0 || failed_status == 408 || failed_status == 409 ||
+         failed_status == 429 || failed_status >= 500)) {
+      keep = failed_url;
+      snap_retry = 1;
+    }
+    if (s->snapshot && keep) {
+      size_t n = strlen(keep) + 32;
+      char *tok = malloc(n);
+      if (tok) {
+        snprintf(tok, n, "s=%lld %s", cycle_start, keep);
+        ctx->resume_out(ctx, tok);
+        free(tok);
+      }
+    } else {
+      ctx->resume_out(ctx, keep);
+    }
     if (keep) {
       resume_next = strdup(keep);
-      fprintf(stderr, "[hp:%s] the next run resumes at %s\n", s->id, keep);
+      fprintf(stderr, "[hp:%s] the next run %s at %s\n", s->id,
+              snap_retry ? "retries the page that failed" : "resumes", keep);
     } else if (resumed_from_token) {
       fprintf(stderr, "[hp:%s] the cycle completed; the next run starts over\n",
               s->id);
+    }
+    /* The edition is whole: replace the previous one. Only on the upstream's
+     * own end of data — a ceiling, a cut page or a hard error is not a
+     * complete read, and deleting on one would be deleting real records. */
+    if (s->snapshot && !keep && !failed_midwalk && !hard_error && !st.truncated &&
+        out > 0 && ctx->supersede) {
+      long long del = ctx->supersede(ctx, cycle_start);
+      fprintf(stderr, "[hp:%s] snapshot complete (cycle began %lld): %lld record(s) "
+                      "of the previous edition removed\n", s->id, cycle_start, del);
     }
   }
   free(page_url);
@@ -7218,7 +7333,8 @@ static void hp_desc_int(cJSON *o, const char *k, int v) {
  * POST-body form; the rest are the {q…} family hp_vars renders. */
 static void hp_desc_tokens(cJSON *arr, const char *tmpl) {
   static const char *toks[] = { "{q}", "{qd}", "{qc}", "{qh}", "{qu}", "{ql}",
-                                "{qU}", "{qn}", "{Q}", NULL };
+                                "{qU}", "{qn}", "{qsql}", "{qlat}", "{qlon}",
+                                "{Q}", NULL };
   if (!tmpl) return;
   for (int i = 0; toks[i]; i++) {
     if (!strstr(tmpl, toks[i])) continue;
@@ -7279,6 +7395,7 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(req, "key_env", s->key_env);
   hp_desc_str(req, "index_url", s->index_url);
   hp_desc_str(req, "index_href_must", s->index_href_must);
+  hp_desc_str(req, "index_capture", s->index_capture);
   hp_desc_str(req, "charset", s->charset);
   hp_desc_int(req, "timeout_ms", s->timeout_ms);
   hp_desc_int(req, "tz_minutes", s->tz_minutes);
@@ -7357,6 +7474,7 @@ char *hp_describe_json(const char *id) {
    * row as reading 20 pages, full stop, which is the misreading the truncation
    * notice's own title had to be rewritten to avoid. */
   hp_desc_int(pg, "page_resume", s->page_resume);
+  hp_desc_int(pg, "snapshot", s->snapshot);
   /* The engine refuses page_resume on four static shapes (hp_run's resume_on
    * block), and this description used to promise a cycle for every row that
    * merely DECLARED it — PNCP_BR_ARMY_CONTRACTS and BR_PNCP_CONTRATACOES carry

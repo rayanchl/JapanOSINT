@@ -4,7 +4,7 @@
  * travel, the free-text description, EventType/EventSubType, the full-closure
  * flag, lanes affected, the reported and planned-end timestamps, height/weight
  * restrictions and the far end of the affected segment when published, pinned
- * on the event's own Latitude/Longitude. Keyless.
+ * on the event's own Latitude/Longitude. Needs $ONTARIO_511_API_KEY since 2026.
  * Licence: Ontario MTO 511 open API — Open Government Licence – Ontario.
  *
  * Parse notes: top-level array. Reported / PlannedEndDate / LastUpdated are
@@ -18,8 +18,20 @@
 #include "trn_common.inc"
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
-  cJSON *doc = feed_get_json(ctx->http, "https://511on.ca/api/v2/get/event",
-                             30000);
+  /* A developer key since 2026: without one the API answers HTTP 400
+   * "Invalid Key" (measured 2026-12-06), so the run is gated instead. */
+  const char *key = jo_getenv("ONTARIO_511_API_KEY");
+  if (!key || !*key)
+    return jo_needs_credential(sink, "511-ontario-events", "Ontario MTO (511)",
+                               (const char *[]){ "ONTARIO_511_API_KEY", NULL },
+                               "https://511on.ca/api/v2/get/event",
+                               "free developer key from 511on.ca (My 511 > Developer)");
+  char url[512];
+  char *ek = trn_urlencode(key);
+  snprintf(url, sizeof url, "https://511on.ca/api/v2/get/event?format=json&key=%s",
+           ek ? ek : key);
+  free(ek);
+  cJSON *doc = feed_get_json(ctx->http, url, 30000);
   if (!doc || !cJSON_IsArray(doc)) {
     fprintf(stderr, "[511-ontario-events] fetch/parse failed\n");
     cJSON_Delete(doc);

@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-453 variables. A first-boot subset, with example values, is in `.env.example`.
+454 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -357,6 +357,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ODPT_CHALLENGE_TOKEN` |  | `collectors/sources/odpt_bus.c`, `collectors/sources/odpt_flight.c`, `collectors/sources/odpt_station.c`, `collectors/sources/odpt_train.c` |
 | `ODPT_CONSUMER_KEY` |  | `collectors/sources/odpt_bus.c`, `collectors/sources/odpt_flight.c`, `collectors/sources/odpt_station.c`, `collectors/sources/odpt_train.c` |
 | `ODPT_TOKEN` |  | `collectors/sources/odpt_bus.c`, `collectors/sources/odpt_flight.c`, `collectors/sources/odpt_station.c`, `collectors/sources/odpt_train.c` |
+| `ONTARIO_511_API_KEY` |  | `collectors/sources/trn_511_ontario_events.c` |
 | `ONYPHE_API_KEY` |  | `collectors/sources/attacksurface_world.c` |
 | `OPENALEX_API_KEY` |  | `core/httpclient.c` |
 | `OPENAPIRO_KEY` |  | `collectors/sources/reg_ro.c` |

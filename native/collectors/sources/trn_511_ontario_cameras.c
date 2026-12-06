@@ -3,7 +3,8 @@
  * Emits: one intel row per MTO highway camera — camera Id, Source (e.g. RWIS),
  * SourceId, Roadway, Direction and Location, plus every published view with its
  * image URL, status and description, pinned on the camera's own coordinates.
- * Keyless.
+ * Needs a free developer key since 2026 ($ONTARIO_511_API_KEY): without it the API answers
+ * HTTP 400 "Invalid Key" and the run files a needs-credential notice.
  * Licence: Ontario Ministry of Transportation 511 open API — Open Government
  * Licence – Ontario.
  *
@@ -18,7 +19,8 @@
 static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = trn_511_cameras(ctx, sink, "511-ontario-cameras",
       "https://511on.ca/api/v2/get/cameras", "Ontario MTO (511)",
-      "[\"transport\",\"camera\",\"ontario\",\"road\"]");
+      "[\"transport\",\"camera\",\"ontario\",\"road\"]",
+      "ONTARIO_511_API_KEY", "free developer key from 511on.ca (My 511 > Developer)");
   if (n < 0) return -1;                     /* the fetch itself failed */
   fprintf(stderr, "[511-ontario-cameras] emitted %d\n", n);
   return 0;                                 /* parsed fine → 0 (R3) */

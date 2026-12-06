@@ -1606,7 +1606,29 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 114,555** (2026-12-06, `make source-count` on the
+**The registered count is 114,560** (2026-12-06, `make source-count`, both
+floors re-recorded): 114,555 plus **batch 72's five NHS prescribing rows**
+(`collectors/pivot/table/hp3b72_nhsbsa_epd.c`,
+`docs/verified-sources-batch72.tsv`). The English Prescribing Data is one
+~18-million-line table a month, too large for one response, so it is read
+through the NHSBSA portal's SQL endpoint, which answers one table per request:
+every line of the newest month as a keyset walk on a SHA-256 of each line
+(18,028,354 distinct of 18,028,356 in June 2025), 20,000 lines a request over
+a cycle of runs; monthly totals per prescriber and per substance for every
+month since January 2014, walking back one month a request on a computed
+`PREV_MONTH`; and lookups by prescriber and by drug. Three engine additions,
+each in `hptest` 66–66f: **`index_capture`** turns the edition a landing page
+names into `{idx}`; **`snapshot`** makes a cycling row a mirror of one edition —
+the position carries the cycle's start, and when the edition has been read
+whole the source's rows not seen since then are deleted (`core/supersede.c`,
+`source_ctx.supersede`, `test_supersede`), keeping any row a case, annotation,
+alert, evidence or media row references; **`{qsql}`** escapes an entity for a
+quoted SQL string. **A snapshot row holds one month, about 55 GB, and both
+months coexist while the new one is read.** Not measured: a whole-month cycle
+end to end (~902 requests over about nine runs), and what the embedding pod does
+with 18 million new rows a month.
+
+**The registered count was 114,555** (2026-12-06, `make source-count` on the
 merge with main's 114,418, the binary's registry agreeing with 0 duplicates,
 0 dropped and 0 never-runs, both floors recomputed on the merged tree): main's
 114,418 plus **batch 70's 137 rows** — 119 the engine has read, 15 that need a
