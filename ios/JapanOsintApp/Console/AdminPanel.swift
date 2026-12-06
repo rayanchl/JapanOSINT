@@ -78,9 +78,6 @@ struct AdminPanel: View {
         navRow(icon: "calendar.badge.clock",
                title: "Scheduler",
                subtitle: "Collection cadence") { SchedulerTab() }
-        navRow(icon: "slider.horizontal.3",
-               title: "Source scheduling",
-               subtitle: "Per-source map-cron vs search-only") { SourceScheduleSettingsView() }
         navRow(icon: "scroll",
                title: "Follow log",
                subtitle: "Live activity stream") { FollowLogTab() }

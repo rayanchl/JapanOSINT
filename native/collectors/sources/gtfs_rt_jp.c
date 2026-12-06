@@ -361,8 +361,7 @@ static long discover(const source_ctx *ctx, sqlite3 *h, long *discontinued) {
 static void fetch_one(const source_ctx *ctx, grt_src *s) {
   http_response r = {0};
   s->ok = 0; s->status = 0; s->bytes = 0; s->err[0] = 0;
-  int rc = http_request_max(ctx->http, "GET", s->url, NULL, NULL, 0, 30000, 1,
-                            ctx->body_ceiling, &r);
+  int rc = http_request(ctx->http, "GET", s->url, NULL, NULL, 0, 30000, 1, &r);
   s->status = r.status;
   s->bytes = r.body_len;
   if (rc != 0) {

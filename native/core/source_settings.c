@@ -16,10 +16,9 @@
  * the setting is absent or disabled, and a one-line explanation the settings
  * page shows so an operator is not guessing what they are changing.
  *
- * `lo` is a real floor, not decoration: a body ceiling below the 64 MB default
- * would be a setting that makes a source fetch LESS while reading as an
- * allowance, so the minimum is the default itself. Lowering the global bound is
- * $JO_HTTP_MAX_BODY's job and it still wins over anything here. */
+ * No response-size key: it was `http_body_ceiling_bytes` until 2026-12-02,
+ * when every response-size limit was removed (core/httpclient.c). A stored
+ * row under that name is an unknown key now and is ignored. */
 typedef struct {
   const char *key;
   long lo, hi, def;
@@ -31,15 +30,9 @@ typedef struct {
 #define MB (1024L * 1024L)
 
 static const srcset_key KEYS[] = {
-  { SRCSET_BODY_CEILING, 64 * MB, 512 * MB, 64 * MB, "bytes",
-    "Large response allowance",
-    "How large a single response body this source may hold in memory. The "
-    "default 64 MB is a security bound against a compressed body that "
-    "inflates to many gigabytes, so raise it only for a source whose "
-    "complete answer is one known-large file — ods-public-geonames needs "
-    "~111 MB for the 171,176-record export it cannot page. The ceiling is "
-    "still enforced on the decompressed stream, and an explicit "
-    "$JO_HTTP_MAX_BODY caps this." },
+#ifdef SRCSET_TEST_KEYS   /* a unit test's own generic key; none ships */
+  SRCSET_TEST_KEYS
+#endif
   { SRCSET_INTERVAL, SI_MIN_SEC, SI_MAX_SEC, 0, "seconds",
     "Collection interval",
     "How often this source runs, set for this source alone. It outranks the "

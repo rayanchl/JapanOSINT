@@ -124,8 +124,10 @@ struct SavedSearchesView: View {
     /// Non-nil ⇒ the "Save current search" affordance appears, pre-filled.
     var currentSearch: SavedSearchDraft? = nil
     /// Called after the run counter is bumped, so the host can actually
-    /// re-issue the query. The server does not execute anything.
-    var onRun: ((SavedSearch) -> Void)? = nil
+    /// re-issue the query. The server does not execute anything. Returns
+    /// whether the host did re-issue it (false ⇒ no surface on this device can
+    /// take a search of that kind, and the list says so).
+    var onRun: ((SavedSearch) -> Bool)? = nil
 
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var auth: AuthSession
@@ -501,8 +503,9 @@ struct SavedSearchesView: View {
         do {
             try await apiClient.api.savedSearchRun(search.id)
             error = nil
-            if onRun == nil {
-                // No host to execute it — say so rather than leaving the user
+            let executed = onRun?(search) ?? false
+            if !executed {
+                // Nothing executed it — say so rather than leaving the user
                 // waiting for results that are never coming.
                 let where_ = SearchKindStyle.label(search.kind).lowercased()
                 notice = "Marked as run. The server records the run but does not execute it — re-issue it from the \(where_) surface to see results."
@@ -510,7 +513,6 @@ struct SavedSearchesView: View {
                 notice = nil
             }
             Haptics.success()
-            onRun?(search)
             await reload()
         } catch {
             self.error = ServerError.message(error)

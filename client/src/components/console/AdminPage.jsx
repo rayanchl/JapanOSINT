@@ -227,7 +227,7 @@ function OperatorLinks() {
   const links = [
     { to: '/console/database', icon: LuDatabase, label: 'Database', sub: 'Browse collected tables' },
     { to: '/console/scheduler', icon: LuClock, label: 'Scheduler', sub: 'Collection cadence' },
-    { to: '/console/settings', icon: LuWrench, label: 'Source scheduling', sub: 'Per-source map-cron vs search-only' },
+    { to: '/console/sources', icon: LuWrench, label: 'Source scheduling', sub: 'Interval and mode, on each source page' },
     { to: '/console/follow', icon: LuScrollText, label: 'Follow log', sub: 'Live activity stream' },
     { to: '/console/api-keys?scope=platform', icon: LuKey, label: 'Platform API keys', sub: 'Server-wide default credentials' },
   ];

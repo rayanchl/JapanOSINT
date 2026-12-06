@@ -55,3 +55,413 @@ JO69_WP_VILLKOUZUSHIMATOKYO_BLOG	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 
 JO69_WP_VILLKOUZUSHIMATOKYO_PAGES	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
 JO69_WP_VILLKOUZUSHIMATOKYO_POSTS	emit	FETCH_FAILED twice (2026-11-29): HTTP 401 | remedy: the upstream refused this client with no wall wording in the body, which is the minority ca
 JO69_WP_WATART_POSTS	placeholder	the posts collection holds only the WordPress default "Hello world!" post
+JO69_WP_GIKAICITYFUKUOKA_USERS	shape	WordPress author list (staff login names), not a publication; measured OK and deliberately not registered
+JO69_WP_KOBEWB_BLOG	emit	FETCH_FAILED (2026-11-29): HTTP 202 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KOBEWB_PAGES	emit	FETCH_FAILED (2026-11-29): HTTP 202 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KOBEWB_NEWS	emit	FETCH_FAILED (2026-11-29): HTTP 202 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KOBEWB_USERS	emit	FETCH_FAILED (2026-11-29): HTTP 202 | remedy: re-run; if the status persists the endpoint has moved or retired
+JO69_WP_KOTSUCITYKOBE_USERS	shape	WordPress author list (staff login names), not a publication; measured OK and deliberately not registered
+JO69_WP_KOTSUCITYSENDAI_USERS	shape	WordPress author list (staff login names), not a publication; measured OK and deliberately not registered
+JO69_GOV_SEJM_GOV_PL_B9CD6	emit	FETCH_FAILED (2026-11-29): HTTP 200; body did not parse | remedy: re-read the body by hand: the endpoint may have moved, started redirecting to an HTML page, or changed shape
+JO69_GOVWP_WPCOUNCILSNSWGOVAU_WPSLSTORES	emit	FETCH_FAILED (2026-11-29): HTTP 403 | remedy: the upstream refused this client with no wall wording in the body, which is the minority case (4 of 27 sampled): check whether the row needs 
+https://www.bahia.gob.ar/feed/	refetch	validation fetch HTTP 000 curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received (unmeasured, not dead)
+https://bythenumbers.sco.ca.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://cohesiondata.ec.europa.eu/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://corstat.coronaca.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://covid19.buffalony.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://dashboard.plano.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.austintexas.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.auburnwa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.bloomington.in.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.brla.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.bts.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cambridgema.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.buffalony.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cdc.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cincinnati-oh.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.coloradosprings.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.colorado.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cstx.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.ct.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.delaware.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.dumfriesva.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.everettwa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.framinghamma.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.fultoncountyga.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.gov.rs/sr/datasets/recent.atom	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.honolulu.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.illinois.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.kingcounty.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.macoupincountyil.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.marincounty.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.mesaaz.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.michigan.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.mo.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.montgomerycountymd.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.napacounty.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.norfolk.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.nj.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.oaklandca.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.ny.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.oce.pr.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.ohiocourtofclaims.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.pa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.princegeorgescountymd.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.providenceri.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.permits.performance.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.oregon.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.sandiegocounty.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.seattle.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.somervillema.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.sonomacounty.ca.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.transportation.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.readingpa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.va.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.sf.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.vermont.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.wa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.texas.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://datadiscovery.nlm.nih.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://datainsights.encinitasca.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://datamgmt.nassaucountyny.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://www.datos.gov.co/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://educationtocareer.data.mass.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://fiscalfocus.pittsburghpa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://healthdata.nj.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://healthdata.tn.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://internal-data.ct.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://open.piercecountywa.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://opendata.howardcountymd.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://opendata.ramseycountymn.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.cookcountyil.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.franklintn.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.fultoncountyga.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.princegeorgescountymd.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://policeview.johnscreekga.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://policedata.coloradosprings.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://transparencyarchive.michigan.gov/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://bronx.lehman.cuny.edu/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://analisi.transparenciacatalunya.cat/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.calgary.ca/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cityofberkeley.info/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cityoforlando.net/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cityofgainesville.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.cityofchicago.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.countyofriverside.us/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.datacenterresearch.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.edmonton.ca/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.kcmo.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.lacity.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.modestogov.com/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.montgomeryschoolsmd.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.novascotia.ca/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.orcities.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.richmondgov.com/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.public.lu/fr/datasets/recent.atom	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.roseville.ca.us/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.sccgov.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.smcgov.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.sustainablesm.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.tompsc.com/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.wcad.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.winnipeg.ca/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.waterpointdata.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://data.weho.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://datahub.smcgov.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://datahub.usac.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://forum.snapcraft.io/posts.rss	takeover-suspect	item titles: Dsharp-messenger: dbus slot and audio-record auto-connection / Bunto-pdv: dbus slot com.bunto.pdv.SingleInstance (session bus) / Bunto-pdv: dbus slot com.bunto.pdv.SingleInstance (session bus)
+https://forum.snapcraft.io/latest.rss	takeover-suspect	item titles: Bunto-pdv: dbus slot com.bunto.pdv.SingleInstance (session bus) / Request: dbus slot and auto-connections for edgely-database-manager / Request: allow a dbus session slot for lumenview (com.nicholasxe
+https://gdprhub.eu/index.php?title=Special:NewPages&feed=atom&hideredirs=1&limit=10&render=1	validate	body is not RSS/Atom/RDF on re-fetch
+https://impact.stlouisco.com/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://internal.opendata.clermontauditor.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://ja.wikivoyage.org/w/index.php?title=%E7%89%B9%E5%88%A5:%E6%9C%80%E8%BF%91%E3%81%AE%E6%9B%B4%E6%96%B0&feed=atom	refetch	validation fetch HTTP 429  (unmeasured, not dead)
+https://opendata.cityofmesquite.com/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://opendata.clermontauditor.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://opendata.rdw.nl/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://openinformation.novascotia.ca/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.cityofcamas.us/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.ci.janesville.wi.us/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://performance.smcgov.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://status.claude.com/history.atom	attribution	feed host status.claude.com is not the site asked (status.anthropic.com); third-party or redirected feed
+https://status.claude.com/history.rss	attribution	feed host status.claude.com is not the site asked (status.anthropic.com); third-party or redirected feed
+https://status.cloudsmith.com/feed.rss	attribution	feed host status.cloudsmith.com is not the site asked (status.cloudsmith.io); third-party or redirected feed
+https://status.cloudsmith.com/feed.atom	attribution	feed host status.cloudsmith.com is not the site asked (status.cloudsmith.io); third-party or redirected feed
+https://status.redhat.com/history.atom	attribution	feed host status.redhat.com is not the site asked (status.quay.io); third-party or redirected feed
+https://status.twilio.com/history.atom	attribution	feed host status.twilio.com is not the site asked (status.sendgrid.com); third-party or redirected feed
+https://status.twilio.com/history.rss	attribution	feed host status.twilio.com is not the site asked (status.sendgrid.com); third-party or redirected feed
+https://status.redhat.com/history.rss	attribution	feed host status.redhat.com is not the site asked (status.quay.io); third-party or redirected feed
+https://www.dallasopendata.com/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://www.dati.friuliveneziagiulia.it/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://www.dati.lombardia.it/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://www.thedatazone.ca/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://www.360giving.org/feed/	attribution	feed host www.360giving.org is not the site asked (www.threesixtygiving.org); third-party or redirected feed
+https://www.transparentrichmond.org/catalog.rss	excluded-ground	open-data portal catalogue feed (Socrata catalog.rss / CKAN / DCAT / udata): ground covered by batches 58-68, a second reading of a catalogue the registry already reads
+https://ir.knust.edu.gh/server/opensearch/search?format=atom&query=*	twin	same items as https://ir.knust.edu.gh/server/opensearch/search?format=rss&query=* (format/host twin or same content)
+https://ir.mksu.ac.ke/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://ir.mksu.ac.ke/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://ir.buse.ac.zw/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://ir.buse.ac.zw/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://repository.msa.edu.eg/server/opensearch/search?format=atom&query=*	twin	same items as https://repository.msa.edu.eg/server/opensearch/search?format=rss&query=* (format/host twin or same content)
+https://repository.nwu.ac.za/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://repository.nwu.ac.za/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://repository.mzuni.ac.mw/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://repository.mzuni.ac.mw/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://scholar.sun.ac.za/server/opensearch/search?format=atom&query=*	twin	same items as https://scholar.sun.ac.za/server/opensearch/search?format=rss&query=* (format/host twin or same content)
+https://wiredspace.wits.ac.za/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://wiredspace.wits.ac.za/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://su-plus.strathmore.edu/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://su-plus.strathmore.edu/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://ugspace.ug.edu.gh/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://ugspace.ug.edu.gh/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://atproto.com/feed.xml	twin	same items as https://atproto.com/rss.xml (format/host twin or same content)
+https://community.plotly.com/latest.rss	twin	same items as https://community.plotly.com/posts.rss (format/host twin or same content)
+https://discordstatus.com/history.atom	twin	same items as https://discordstatus.com/history.rss (format/host twin or same content)
+https://directory.doabooks.org/feed/rss_2.0/site	twin	same items as https://directory.doabooks.org/feed/rss_1.0/site (format/host twin or same content)
+https://dspace.univ-tlemcen.dz/server/opensearch/search?format=atom&query=*	twin	same items as https://dspace.univ-tlemcen.dz/server/opensearch/search?format=rss&query=* (format/host twin or same content)
+https://forum.rclone.org/latest.rss	twin	same items as https://forum.rclone.org/posts.rss (format/host twin or same content)
+https://metastatuspage.com/history.atom	twin	same items as https://metastatuspage.com/history.rss (format/host twin or same content)
+https://repository.au-ibar.org/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10	twin	same items as https://repository.au-ibar.org/server/opensearch/search?format=rss&sort=dc.date.accessioned&sort_direction=DESC&query=*&rpp=10 (format/host twin or same content)
+https://status.1password.com/history.atom	twin	same items as https://status.1password.com/history.rss (format/host twin or same content)
+https://status.bunny.net/history.atom	twin	same items as https://status.bunny.net/history.rss (format/host twin or same content)
+https://status.circleci.com/history.atom	twin	same items as https://status.circleci.com/history.rss (format/host twin or same content)
+https://status.dropbox.com/history.atom	twin	same items as https://status.dropbox.com/history.rss (format/host twin or same content)
+https://status.digitalocean.com/history.atom	twin	same items as https://status.digitalocean.com/history.rss (format/host twin or same content)
+https://status.crates.io/history.atom	twin	same items as https://status.crates.io/history.rss (format/host twin or same content)
+https://status.elastic.co/history.atom	twin	same items as https://status.elastic.co/history.rss (format/host twin or same content)
+https://status.grafana.com/history.atom	twin	same items as https://status.grafana.com/history.rss (format/host twin or same content)
+https://status.flyio.net/feed.atom	twin	same items as https://status.flyio.net/feed.rss (format/host twin or same content)
+https://status.linode.com/history.atom	twin	same items as https://status.linode.com/history.rss (format/host twin or same content)
+https://status.honeycomb.io/history.atom	twin	same items as https://status.honeycomb.io/history.rss (format/host twin or same content)
+https://status.mailgun.com/history.atom	twin	same items as https://status.mailgun.com/history.rss (format/host twin or same content)
+https://status.hashicorp.com/feed.atom	twin	same items as https://status.hashicorp.com/feed.rss (format/host twin or same content)
+https://status.newrelic.com/history.atom	twin	same items as https://status.newrelic.com/history.rss (format/host twin or same content)
+https://status.mongodb.com/history.atom	twin	same items as https://status.mongodb.com/history.rss (format/host twin or same content)
+https://status.npmjs.org/history.atom	twin	same items as https://status.npmjs.org/history.rss (format/host twin or same content)
+https://status.python.org/history.atom	twin	same items as https://status.python.org/history.rss (format/host twin or same content)
+https://status.sentry.io/history.atom	twin	same items as https://status.sentry.io/history.rss (format/host twin or same content)
+https://status.rubygems.org/history.atom	twin	same items as https://status.rubygems.org/history.rss (format/host twin or same content)
+https://status.snowflake.com/history.atom	twin	same items as https://status.snowflake.com/history.rss (format/host twin or same content)
+https://status.proton.me/history.atom	twin	same items as https://status.proton.me/history.rss (format/host twin or same content)
+https://status.snyk.io/history.atom	twin	same items as https://status.snyk.io/history.rss (format/host twin or same content)
+https://status.sonatype.com/history.atom	twin	same items as https://status.sonatype.com/history.rss (format/host twin or same content)
+https://status.openai.com/feed.atom	twin	same items as https://status.openai.com/feed.rss (format/host twin or same content)
+https://status.tailscale.com/feed.atom	twin	same items as https://status.tailscale.com/feed.rss (format/host twin or same content)
+https://status.supabase.com/feed.atom	twin	same items as https://status.supabase.com/feed.rss (format/host twin or same content)
+https://ubrisa.ub.bw/feed/rss_2.0/site	twin	same items as https://ubrisa.ub.bw/feed/rss_1.0/site (format/host twin or same content)
+https://www.akamaistatus.com/history.atom	twin	same items as https://www.akamaistatus.com/history.rss (format/host twin or same content)
+https://www.netlifystatus.com/history.atom	twin	same items as https://www.netlifystatus.com/history.rss (format/host twin or same content)
+https://www.vercel-status.com/history.atom	twin	same items as https://www.vercel-status.com/history.rss (format/host twin or same content)
+https://www.akamaistatus.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://cve.circl.lu/recent/pysec.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_rustsec.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://discordstatus.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://metastatuspage.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://www.netlifystatus.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.1password.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.bunny.net/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.circleci.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.crates.io/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.digitalocean.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.dropbox.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.elastic.co/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.flyio.net/feed.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.grafana.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.hashicorp.com/feed.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.honeycomb.io/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.linode.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.mailgun.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.mongodb.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.newrelic.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.npmjs.org/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.openai.com/feed.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.proton.me/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.python.org/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.rubygems.org/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.sentry.io/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.snowflake.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.snyk.io/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.sonatype.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.supabase.com/feed.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://status.tailscale.com/feed.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://www.vercel-status.com/history.rss	second-reading	status page history feed: the registry already reads this page through api/v2/incidents.json
+https://leminal.space/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://ani.social/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://api.syosetu.com/allnovel.Atom	unclassified	publisher class not established; staged, not registered
+https://awful.systems/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://beehaw.org/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://cve.circl.lu/recent/debian_tracker.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_psf.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_trumpfsecokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_bendergmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_almalinux.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_mbconnectlinegmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_janitzaelectronicsgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_haskell.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/alpine.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_carlogavazziautomation.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_lenzese.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/certfr_avis.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_cisco.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_helmholzgmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_ncscnl.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_bellsoft.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_smasolartechnologyag.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_tibco.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_harmaninternational.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_go.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/cvelistv5.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_ox.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_welotecgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_azurelinux.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_v8.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_sauterag.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/github.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_wiesemanntheisgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_trendmicro.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_sick.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_julia.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_suse.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_codesysgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_jumogmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_siemens.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/all.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_ocaml.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_rocky.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_murrelektronikgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_ubuntu.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_microsoft.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/ossf_malicious_packages.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_r.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_openeuler.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_wagogmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_himapaulhildebrandtgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/drupal.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_pepperlfuchsse.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_dhi.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_certvde.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_aumariestergmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_frauschersensortechnikgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_pilzgmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_debian_elts.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_homebrew.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_adstecindustrialitgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_swarcotrafficsystemsgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_root.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_mieleciekg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_certbund.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_opensuse.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_abb.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/fkie_nvd.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_festosecokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/fstec.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/jvndb.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/bitnami_vulndb.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_android.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_cisa.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_metzconnectgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_baadem2mproductsgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_endresshauserag.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/emb3d.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_se.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/avid.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/gsd.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/cleanstart.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_phoenixcontactgmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/cnvd.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_trustsource.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_weidmuellerinterfacegmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/osv_ossfuzz.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_vartastoragegmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/tailscale.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_mettlertoledogmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_beckhoffautomationgmbhcokg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_ifmelectronicgmbh.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_vegagrieshaberkg.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_nozominetworks.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/certfr_alerte.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/csaf_redhat.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://cve.circl.lu/recent/moksha.atom	second-reading	host twin of vulnerability.circl.lu (same Vulnerability-Lookup site, same feeds)
+https://discuss.tchncs.de/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://endoflife.date/new-products.atom	second-reading	second reading of a collection a registered API row on this host already reads
+https://feddit.dk/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://feddit.it/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://feddit.nl/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://formulae.brew.sh/feeds/formula-new.xml	second-reading	second reading of a collection a registered API row on this host already reads
+https://formulae.brew.sh/feeds/formula-updated.xml	second-reading	second reading of a collection a registered API row on this host already reads
+https://formulae.brew.sh/feeds/cask-updated.xml	second-reading	second reading of a collection a registered API row on this host already reads
+https://formulae.brew.sh/feeds/cask-new.xml	second-reading	second reading of a collection a registered API row on this host already reads
+https://haveibeenpwned.com/feed/breaches/	second-reading	second reading of a collection a registered API row on this host already reads
+https://hn.algolia.com/rss	second-reading	second reading of a collection a registered API row on this host already reads
+https://hn.algolia.com/latest.atom	second-reading	second reading of a collection a registered API row on this host already reads
+https://ja.wikinews.org/w/index.php?title=%E7%89%B9%E5%88%A5:%E6%9C%80%E8%BF%91%E3%81%AE%E6%9B%B4%E6%96%B0&feed=atom	second-reading	wiki recent-changes feed: edit stream, not a publication
+https://ja.wikiquote.org/w/index.php?title=%E7%89%B9%E5%88%A5:%E6%9C%80%E8%BF%91%E3%81%AE%E6%9B%B4%E6%96%B0&feed=atom	second-reading	wiki recent-changes feed: edit stream, not a publication
+https://jlai.lu/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://jlfmt.com/feed/	unclassified	publisher class not established; staged, not registered
+https://lemmus.org/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.dbzer0.com/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.ml/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.nz/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.sdf.org/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.today/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.world/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.wtf/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://lemmy.zip/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://news.ycombinator.com/rss	second-reading	second reading of a collection a registered API row on this host already reads
+https://pawb.social/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://www.php.net/releases/feed.php	second-reading	second reading of a collection a registered API row on this host already reads
+https://programming.dev/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://www.ransomlook.io/rss.xml	second-reading	second reading of a collection a registered API row on this host already reads
+https://reddthat.com/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://security.archlinux.org/advisory/feed.atom	second-reading	second reading of a collection a registered API row on this host already reads
+https://sh.itjust.works/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://sopuli.xyz/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://stackexchange.com/feeds/questions	second-reading	second reading of a collection a registered API row on this host already reads
+https://startrek.website/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://szmer.info/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://thelemmy.club/feeds/all.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://ttrpg.network/feeds/local.xml?sort=Active	second-reading	Lemmy instance feed: the registry already reads this instance through api/v3/post/list
+https://wiki.openstreetmap.org/w/index.php?title=Special:RecentChanges&feed=atom	second-reading	wiki recent-changes feed: edit stream, not a publication
+https://wwff.co/feed/	unclassified	publisher class not established; staged, not registered
+https://dfpi.ca.gov/wp-json/wp/v2/tribe_venue?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://dfpi.ca.gov/wp-json/wp/v2/tribe_organizer?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://itd.idaho.gov/wp-json/wp/v2/tribe_venue?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://itd.idaho.gov/wp-json/wp/v2/tribe_organizer?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+http://www.cemaden.gov.br/wp-json/wp/v2/users?per_page=100	shape	author/staff list or plugin machinery, not a publication
+https://www.honolulu.gov/wp-json/wp/v2/users?per_page=100	shape	author/staff list or plugin machinery, not a publication
+https://www.pi.gov.br/wp-json/wp/v2/logo_orgao?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://www.providenceri.gov/wp-json/wp/v2/tribe_venue?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://www.providenceri.gov/wp-json/wp/v2/tribe_organizer?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://www.sandiegocounty.gov/wp-json/wp/v2/staff?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://portal.sat.gob.gt/portal/wp-json/wp/v2/tribe_venue?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://portal.sat.gob.gt/portal/wp-json/wp/v2/tribe_organizer?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://portal.sat.gob.gt/portal/wp-json/wp/v2/tec_calendar_embed?per_page=100&orderby=date&order=desc	shape	author/staff list or plugin machinery, not a publication
+https://www.vue.gov.py/wp-json/wp/v2/users?per_page=100	shape	author/staff list or plugin machinery, not a publication
+JO57_WP_F85_POSTS	hand	f85.jp: a supplement shop / cosmetic clinic, not a public body or institution; read by hand 2026-11-25 and again 2026-12-01
+JO57_WP_F85_PAGES	hand	f85.jp: a supplement shop / cosmetic clinic, not a public body or institution; read by hand 2026-11-25 and again 2026-12-01
+JO57_WP_HIGASHISAGAHOSP_POSTS	hand	higashisaga-hosp.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_HIGASHISAGAHOSP_PAGES	hand	higashisaga-hosp.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_HIGASHISAGAHOSP_USERS	hand	higashisaga-hosp.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_KYUMED_POSTS	hand	kyumed.jp: a supplement shop / cosmetic clinic, not a public body or institution; read by hand 2026-11-25 and again 2026-12-01
+JO57_WP_KYUMED_USERS	hand	kyumed.jp: a supplement shop / cosmetic clinic, not a public body or institution; read by hand 2026-11-25 and again 2026-12-01
+JO57_WP_MARIANNATOYOKO_POSTS	hand	marianna-toyoko.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MARIANNATOYOKO_PAGES	hand	marianna-toyoko.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MARIANNATOYOKO_USERS	hand	marianna-toyoko.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MONEYCASHNAVI_POSTS	hand	money-cash-navi.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MONEYCASHNAVI_PAGES	hand	money-cash-navi.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MONEYCASHNAVI_JUMP	hand	money-cash-navi.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MONEYCASHNAVI_USERS	hand	money-cash-navi.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MU88PG_POSTS	hand	mu88pg.com: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MU88PG_PAGES	hand	mu88pg.com: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_MU88PG_UXBLOCKS	hand	mu88pg.com: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_SHOJADOTOKUXSRV_POSTS	hand	shojadotoku.xsrv.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_SHOJADOTOKUXSRV_PAGES	hand	shojadotoku.xsrv.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_SHOJADOTOKUXSRV_USERS	hand	shojadotoku.xsrv.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TAKAISHILIB_PAGES	hand	takaishi-lib.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TAKAISHILIB_USERS	hand	takaishi-lib.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TIKTOCOINS_POSTS	hand	tiktocoins.info: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TIKTOCOINS_PAGES	hand	tiktocoins.info: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TIKTOCOINS_UXBLOCKS	hand	tiktocoins.info: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TIKTOCOINS_USERS	hand	tiktocoins.info: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TOWATOWN_POSTS	hand	towatown.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TOWATOWN_USERS	hand	towatown.jp: the domain no longer serves the body it names: its own site name is loan, cash-advance, gambling, hair-product or comic-reader marketing (taken-over or lapsed domain)
+JO57_WP_TSRH_PAGES	hand	tsrh.jp: a supplement shop / cosmetic clinic, not a public body or institution; read by hand 2026-11-25 and again 2026-12-01
+JO57_WP_TSRH_USERS	hand	tsrh.jp: a supplement shop / cosmetic clinic, not a public body or institution; read by hand 2026-11-25 and again 2026-12-01
+JO69_WP_HIROSHIMABOT_POSTS	title-scan	hiroshima-bot.jp: the posts collection holds only WordPress's default post (Hello world!) or placeholder titles; read 2026-12-01
+JO69_WP_IWATERYUSENDO_POSTS	title-scan	iwate-ryusendo.jp: the posts collection holds only WordPress's default post (Hello world!) or placeholder titles; read 2026-12-01
+JO69_WP_OSARIZAWA_POSTS	title-scan	osarizawa.jp: the posts collection holds only WordPress's default post (Hello world!) or placeholder titles; read 2026-12-01
+JO69_WP_REKIHAKUGIFUGIFU_POSTS	title-scan	rekihaku.gifu.gifu.jp: the posts collection holds only WordPress's default post (Hello world!) or placeholder titles; read 2026-12-01
+JO69_WP_SAGAAB_POSTS	title-scan	saga-ab.jp: the posts collection holds only WordPress's default post (Hello world!) or placeholder titles; read 2026-12-01
+JO69_WP_TKMEDICAL_POSTS	title-scan	tkmedical.jp: the posts collection holds only WordPress's default post (Hello world!) or placeholder titles; read 2026-12-01

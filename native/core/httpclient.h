@@ -72,23 +72,6 @@ int http_request(http_client *c, const char *method, const char *url,
                   const char *const *headers, const char *body, size_t body_len,
                   int timeout_ms, int retries, http_response *out);
 
-/* The same, with a response-body ceiling for THIS CALL ONLY (0 = the default
- * 64 MB / $JO_HTTP_MAX_BODY). For the few rows whose complete answer is one
- * large file and whose records cannot go through lib/jsonstream.c — that
- * streamer fixes the row shape (no id key, no date key, no geometry), so a row
- * needing those buffers the body instead and says so. The ceiling is
- * thread-local and restored when this returns, so it never widens another
- * worker's fetch, and it is still enforced on the DECOMPRESSED stream: asking
- * for 192 MB does not make a gzip bomb reachable. */
-/* Set this thread's body ceiling for the rest of a collector run (0 = the
- * process default) and return the previous value, to be restored when the run
- * ends. See g_body_ceiling_run in httpclient.c. */
-size_t http_run_body_ceiling_set(size_t max_body);
-int http_request_max(http_client *c, const char *method, const char *url,
-                     const char *const *headers, const char *body,
-                     size_t body_len, int timeout_ms, int retries,
-                     size_t max_body, http_response *out);
-
 /* http_request() for an OPERATOR-CONFIGURED SERVICE ENDPOINT (LLM, embedding,
  * vision sidecar, the IdP's JWKS). The outbound floor refuses loopback and
  * private ranges by default since 2026-11-12 (JO_HTTP_BLOCK_PRIVATE=0 lowers
@@ -108,7 +91,7 @@ int http_request_service(http_client *c, const char *method, const char *url,
  * checked strictly again by the per-connection hook — on every hop when
  * follow_redirects is non-zero, and with follow_redirects == 0 redirects are
  * NOT followed: a 3xx comes back as the response (webhooks). Thread-local and restored when
- * this returns, like http_request_max(). */
+ * this returns. */
 int http_request_strict(http_client *c, const char *method, const char *url,
                         const char *const *headers, const char *body,
                         size_t body_len, int timeout_ms, int retries,

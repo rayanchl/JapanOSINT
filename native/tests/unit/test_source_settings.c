@@ -17,6 +17,11 @@
  *      never apply would read as configured.
  * Plus: the JSON the settings page reads states bounds, the stored value, and
  * the EFFECTIVE value, so the page needs no second opinion about any of it. */
+/* The response-size key this test was written around is gone (2026-12-02: no
+ * response-size limit anywhere), so the generic machinery is pinned with a
+ * key that exists only here. */
+#define SRCSET_TEST_KNOB "test_knob_bytes"
+#define SRCSET_TEST_KEYS { SRCSET_TEST_KNOB, 64L * 1024 * 1024, 512L * 1024 * 1024, 0, "bytes", "Test knob", "A key that exists only in this test." },
 #include "../../core/source_settings.c"
 #include "../../core/source_interval.h"
 #include "../../source.h"
@@ -44,7 +49,7 @@ static int stored(db_handle *db, long *value, int *enabled) {
     "SELECT value,enabled FROM source_settings WHERE source_id=?1 AND key=?2",
     -1, &s, NULL) == SQLITE_OK);
   sqlite3_bind_text(s, 1, SID, -1, SQLITE_TRANSIENT);
-  sqlite3_bind_text(s, 2, SRCSET_BODY_CEILING, -1, SQLITE_TRANSIENT);
+  sqlite3_bind_text(s, 2, SRCSET_TEST_KNOB, -1, SQLITE_TRANSIENT);
   int have = 0;
   if (sqlite3_step(s) == SQLITE_ROW) {
     have = 1;
@@ -70,71 +75,73 @@ int main(void) {
 
   /* ---- 4. a source nobody registers cannot hold a setting --------------- */
   char big[32]; snprintf(big, sizeof big, "%ld", BIG);
-  assert(source_settings_put(&db, "test_srcset_absent", SRCSET_BODY_CEILING,
+  assert(source_settings_put(&db, "test_srcset_absent", SRCSET_TEST_KNOB,
                              big, 1, "unit") == -3);
 
   /* ---- 1. an unknown key is refused, by name --------------------------- */
   assert(source_settings_put(&db, SID, "http_body_celing_bytes", big, 1,
                              "unit") == -1);           /* note the typo */
   assert(source_settings_put(&db, SID, "", big, 1, "unit") == -1);
+  /* the removed response-size key is an unknown key like any other */
+  assert(source_settings_put(&db, SID, "http_body_ceiling_bytes", big, 1, "unit") == -1);
   assert(source_settings_put(&db, SID, NULL, big, 1, "unit") == -1);
   /* …and reading one never invents a value. */
   assert(source_settings_int(&db, SID, "http_body_celing_bytes", 7) == 7);
 
   /* ---- 2a. a value outside the declared range is refused on WRITE ------ */
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB,
                              "1048576", 1, "unit") == -2);   /* below the min */
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB,
                              "1073741824", 1, "unit") == -2); /* 1 GB, > max */
   /* A number with a tail is not a number: "64x" must not read as 64. */
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING,
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB,
                              "67108864x", 1, "unit") == -2);
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, "", 1, "unit") == -2);
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, NULL, 1, "unit") == -2);
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB, "", 1, "unit") == -2);
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB, NULL, 1, "unit") == -2);
   /* None of those wrote anything. */
   { long v = 0; int en = 0; assert(stored(&db, &v, &en) == 0); }
 
   /* ---- the happy path -------------------------------------------------- */
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, big, 1,
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB, big, 1,
                              "unit") == 0);
   { long v = 0; int en = 0;
     assert(stored(&db, &v, &en) == 1);
     assert(v == BIG && en == 1); }
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 0) == BIG);
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 0) == BIG);
 
   /* ---- 3. DISABLED is not UNSET ---------------------------------------- */
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, big, 0,
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB, big, 0,
                              "unit") == 0);
   /* resolves to the caller's default… */
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 0) == 0);
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 123) == 123);
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 0) == 0);
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 123) == 123);
   /* …while the tuned number is still there to re-enable. */
   { long v = 0; int en = 0;
     assert(stored(&db, &v, &en) == 1);
     assert(v == BIG && "a disabled knob must keep the operator's value");
     assert(en == 0); }
-  assert(source_settings_put(&db, SID, SRCSET_BODY_CEILING, big, 1,
+  assert(source_settings_put(&db, SID, SRCSET_TEST_KNOB, big, 1,
                              "unit") == 0);
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 0) == BIG);
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 0) == BIG);
 
   /* ---- 2b. and the bound is enforced on the way OUT -------------------- */
   /* A row from an older build, a restored backup or a hand-edited database:
    * written straight to SQL, past source_settings_put() entirely. */
   exec_ok(&db,
     "UPDATE source_settings SET value='999999999999' WHERE source_id='" SID "';");
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 55) == 55 &&
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 55) == 55 &&
          "an out-of-range stored value must resolve to the default");
   exec_ok(&db,
     "UPDATE source_settings SET value='not-a-number' WHERE source_id='" SID "';");
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 55) == 55);
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 55) == 55);
   exec_ok(&db, "UPDATE source_settings SET value='" "201326592" "' "
                "WHERE source_id='" SID "';");       /* 192 MB, back in range */
-  assert(source_settings_int(&db, SID, SRCSET_BODY_CEILING, 0) == BIG);
+  assert(source_settings_int(&db, SID, SRCSET_TEST_KNOB, 0) == BIG);
 
   /* ---- the JSON the settings page reads -------------------------------- */
   char *j = source_settings_json(&db, SID, 1);
   assert(j);
-  assert(json_has(j, SRCSET_BODY_CEILING));
+  assert(json_has(j, SRCSET_TEST_KNOB));
   assert(json_has(j, "\"min\":") && json_has(j, "\"max\":") &&
          json_has(j, "\"default\":"));
   assert(json_has(j, "\"enabled\":true") && json_has(j, "\"configured\":true"));
@@ -148,10 +155,10 @@ int main(void) {
    * offer a knob that has never been touched. */
   j = source_settings_json(&db, "test_srcset_untouched", 0);
   assert(j);
-  assert(json_has(j, SRCSET_BODY_CEILING));
+  assert(json_has(j, SRCSET_TEST_KNOB));
   assert(json_has(j, "\"configured\":false"));
   assert(json_has(j, "\"enabled\":false"));
-  assert(json_has(j, "\"effective\":67108864"));   /* the 64 MB default */
+  assert(json_has(j, "\"effective\":0"));   /* no limit by default */
   assert(json_has(j, "\"can_write\":false"));
   free(j);
 
@@ -193,7 +200,7 @@ int main(void) {
     assert(json_has(j, want) && "disabled: the effective figure is the row's own under no policy"); }
   free(j);
   j = source_settings_json(&db, pivot->id, 1);
-  assert(j && !json_has(j, SRCSET_INTERVAL) && json_has(j, SRCSET_BODY_CEILING));
+  assert(j && !json_has(j, SRCSET_INTERVAL) && json_has(j, SRCSET_TEST_KNOB));
   free(j);
   const char *e = NULL; assert(source_interval_clear(&db, sched->id, &e) == 0);
   printf("  interval_sec: facade over source_interval (write-through, no copy), per-source default, absent for a pivot\n");

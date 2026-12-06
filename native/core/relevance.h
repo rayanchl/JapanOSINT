@@ -54,6 +54,20 @@ typedef struct {
 void relev_sample_add(relev_sample *s, const intel_item *it);
 void relev_sample_free(relev_sample *s);
 
+/* relev_sample_add() without the embedding-server gate, and the DETERMINISTIC
+ * step alone: how many of the sample carry `entity`, or -1 when the step
+ * cannot judge (fewer than RELEV_MIN_RECORDS sampled, or an entity shorter
+ * than RELEV_MIN_ENTITY once folded). relev_check() calls relev_lexical()
+ * itself, so there is one copy of the rule.
+ *
+ * They exist for the OFFLINE re-judge (osint_rejudge, `japanosint --rejudge`),
+ * which replays a recorded answer with no network and therefore cannot ask an
+ * embedding server. What it can report is this count, as a count: a lexical
+ * miss alone is still not a relevance-suspect verdict (see INERT above), and
+ * the re-judge says "lexical" and never "relevance-suspect". */
+void relev_sample_add_offline(relev_sample *s, const intel_item *it);
+int  relev_lexical(const relev_sample *s, const char *entity);
+
 /* The verdict for `entity` over the sample, `records` being how many the
  * service emitted in all. NULL when there is nothing to say (relevant, too
  * few records, check disabled, or no embedding server); otherwise a

@@ -1334,6 +1334,58 @@ static void xs_pump(struct mg_connection *c, xstream *x) {
   pthread_mutex_unlock(&x->mu);
 }
 
+/* ── a large finished body, fed to the socket a slice at a time ────────────
+ *
+ * mg_send() of a whole body is one memcpy, but what follows it is not cheap:
+ * every partial socket write makes mongoose memmove the REST of c->send down,
+ * so a 50 MB /api/status reply costs the loop one 50 MB move per few hundred
+ * KB the kernel takes. That grows with the registry: the concurrency gate read
+ * 0.39-0.41 s worst /api/health latency at 114,418 sources against its 0.5 s
+ * limit, and 0.54 s on CI. Here the loop keeps the body and tops c->send up to
+ * at most BS_SLICE whenever it has drained below BS_LOW, so the cost per
+ * iteration is bounded whatever the body's size. Loop thread only; the list is
+ * never touched by a worker. A client that pipelines a second request before
+ * reading the first reply is not supported on this path (none of ours does). */
+#define BS_MIN   (512u * 1024u)      /* bodies below this go out in one mg_send */
+#define BS_SLICE (1024u * 1024u)
+#define BS_LOW   (256u * 1024u)
+typedef struct bigsend { unsigned long cid; char *buf; size_t len, off;
+                         struct bigsend *next; } bigsend;
+static bigsend *g_bs;
+static void bs_feed(struct mg_connection *c, bigsend *b) {
+  if (c->send.len >= BS_LOW) return;
+  size_t n = b->len - b->off;
+  if (n > BS_SLICE) n = BS_SLICE;
+  if (n && !mg_send(c, b->buf + b->off, n)) { c->is_closing = 1; return; }
+  b->off += n;
+}
+static void bs_drop(unsigned long cid) {
+  for (bigsend **pp = &g_bs; *pp; pp = &(*pp)->next)
+    if ((*pp)->cid == cid) { bigsend *b = *pp; *pp = b->next; free(b->buf); free(b); return; }
+}
+static void bs_on_io(struct mg_connection *c) {
+  if (!g_bs) return;
+  for (bigsend *b = g_bs; b; b = b->next)
+    if (b->cid == c->id) {
+      bs_feed(c, b);
+      if (b->off >= b->len) bs_drop(c->id);
+      return;
+    }
+}
+/* Send `owned` (consumed) as the body of a reply whose header block, minus
+ * Content-Length, the caller has NOT yet written: `head` is the status line
+ * and headers, each CRLF-terminated. */
+static void reply_owned_paced(struct mg_connection *c, const char *head,
+                              char *owned, size_t len) {
+  mg_printf(c, "%sContent-Length: %lu\r\n\r\n", head, (unsigned long) len);
+  c->is_resp = 0;
+  bigsend *b = len >= BS_MIN ? calloc(1, sizeof *b) : NULL;
+  if (!b) { mg_send(c, owned, len); free(owned); return; }
+  bs_drop(c->id);
+  b->cid = c->id; b->buf = owned; b->len = len; b->next = g_bs; g_bs = b;
+  bs_feed(c, b);
+}
+
 /* Loop: MG_EV_POLL / MG_EV_WRITE / the "\x03" wakeup. */
 static void xs_on_io(struct mg_connection *c) {
   if (!g_xs_live) return;
@@ -1748,13 +1800,15 @@ static void fleet_reply_cached(struct mg_connection *c, const char *body,
    * avoid. Same reasoning as reply_json_bytes(); the extra headers are why
    * this does not just call it. */
   size_t len = strlen(body);
-  mg_printf(c,
+  char head[CORS_HDR_MAX + 192];
+  snprintf(head, sizeof head,
     "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
-    "%sAge: %ld\r\nX-Cache: hit; age=%ldms\r\n"
-    "Content-Length: %lu\r\n\r\n",
-    cors_h(c), age_ms / 1000, age_ms, (unsigned long) len);
-  mg_send(c, body, len);
-  c->is_resp = 0;
+    "%sAge: %ld\r\nX-Cache: hit; age=%ldms\r\n",
+    cors_h(c), age_ms / 1000, age_ms);
+  char *own = malloc(len + 1);          /* one copy, then paced like a fresh build */
+  if (!own) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
+  memcpy(own, body, len + 1);
+  reply_owned_paced(c, head, own, len);
 }
 
 static void *fleet_thread(void *vp) {
@@ -2763,10 +2817,10 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
 }
 
 static void fn_events(struct mg_connection *c, int ev, void *ev_data) {
-  if (ev == MG_EV_POLL) { search_stream_poll(c); xs_on_io(c); return; }
-  if (ev == MG_EV_WRITE) { xs_on_io(c); return; }   /* a streamed export drained */
+  if (ev == MG_EV_POLL) { search_stream_poll(c); xs_on_io(c); bs_on_io(c); return; }
+  if (ev == MG_EV_WRITE) { xs_on_io(c); bs_on_io(c); return; }   /* a streamed export or paced body drained */
   if (ev == MG_EV_CLOSE) {
-    search_stream_close(c); xs_on_close(c->id);
+    search_stream_close(c); xs_on_close(c->id); bs_drop(c->id);
     reqcancel_fire(c->id);             /* stop a read still working for it */
     return;
   }
@@ -2842,8 +2896,11 @@ static void fn_events(struct mg_connection *c, int ev, void *ev_data) {
        * were parked — so this is exactly the case reply_json_bytes() exists
        * for. Going through mg_http_reply() here is what kept /api/status
        * blocking the loop for 21 s after its build had already moved off it. */
-      reply_json_bytes(c, status, big, strlen(big));
-      free(big);
+      { char head[CORS_HDR_MAX + 128];
+        snprintf(head, sizeof head,
+                 "HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n%s",
+                 status, reply_reason(status), cors_h(c));
+        reply_owned_paced(c, head, big, strlen(big)); }   /* consumes big */
       return;
     }
     { char hb[CORS_HDR_MAX + 96];

@@ -44,8 +44,9 @@ export function useRecordSearch(kind, params, { ready, resultCount, enabled = tr
   }, [enabled, ready, key]);
 }
 
-/** The intel page opens on its Sources tab; a history entry for a search must
- *  land on the Search tab. Older entries (saved-search runs) carry only `q`. */
+/** A history entry for a search lands on the Intel page's Search view (also
+ *  its default now that it has no Sources tab). Older entries (saved-search
+ *  runs) carry only `q`; `view=search` is kept explicit for them. */
 export function intelHistoryParams(params) {
   const p = { ...(params || {}) };
   if (!p.view && (p.q || p.near)) p.view = 'search';

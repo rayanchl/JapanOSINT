@@ -41,8 +41,12 @@ static char *strip_echo(const char *json) {
 }
 
 void relev_sample_add(relev_sample *s, const intel_item *it) {
-  if (!s || !it || s->n >= RELEV_SAMPLE_MAX) return;
   if (!qembed_enabled()) return;      /* inert: no verdict is possible anyway */
+  relev_sample_add_offline(s, it);
+}
+
+void relev_sample_add_offline(relev_sample *s, const intel_item *it) {
+  if (!s || !it || s->n >= RELEV_SAMPLE_MAX) return;
   char raw[RELEV_TEXT_MAX];
   size_t len = 0;
   raw[0] = 0;
@@ -101,18 +105,24 @@ static double sim_min(void) {
   return threshold_get("relevance_sim_min");
 }
 
+int relev_lexical(const relev_sample *s, const char *entity) {
+  if (!s || !entity || s->n < RELEV_MIN_RECORDS) return -1;
+  char *fe = jpnorm_fold_dup(entity);
+  if (!fe) return -1;
+  if (strlen(fe) < RELEV_MIN_ENTITY) { free(fe); return -1; }
+  int lex = 0;
+  for (int i = 0; i < s->n; i++) if (carries(s->text[i], fe)) lex++;
+  free(fe);
+  return lex;
+}
+
 cJSON *relev_check(const relev_sample *s, const char *entity, long records) {
   const char *off = getenv("JO_RELEVANCE_CHECK");
   if (off && !strcmp(off, "0")) return NULL;
   if (!s || !entity || s->n < RELEV_MIN_RECORDS) return NULL;
   if (!qembed_enabled()) return NULL;          /* inert: see relevance.h */
-  char *fe = jpnorm_fold_dup(entity);
-  if (!fe) return NULL;
-  if (strlen(fe) < RELEV_MIN_ENTITY) { free(fe); return NULL; }
-
-  int lex = 0;
-  for (int i = 0; i < s->n; i++) if (carries(s->text[i], fe)) lex++;
-  free(fe);
+  int lex = relev_lexical(s, entity);
+  if (lex < 0) return NULL;                    /* too short an entity to judge */
   if (lex >= RELEV_LEXICAL_PASS * s->n) return NULL;     /* most carry it */
 
   /* Most lack it: ask the embedding server whether they are about it anyway.

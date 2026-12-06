@@ -362,6 +362,20 @@ static const hp_source T[] = {
     .post_body = "{\"q\":\"{Q}\"}", .array_path = "hits",
     .record_type = "t-post", .free_tier = 1, .description = "d" },
 
+  /* 64. A coordinate entity split into two parameters. */
+  { .id = "T_LATLON", .name = "coordinate pair", .url = "https://x.test/near?lat={qlat}&lon={qlon}&r=5",
+    .array_path = "hits", .record_type = "t-latlon", .free_tier = 1, .description = "d" },
+  /* 65. A cursor spent in the BODY of the next POST (OSV's page_token). */
+  { .id = "T_BODY_CURSOR", .name = "body cursor", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .next_path = "next_page_token",
+    .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+  /* 65c. The control: the same row without next_body. */
+  { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+
   { .id = "T_ICAO", .name = "icao24 gated", .url = "https://x.test/i?h={ql}",
     .want = HP_ICAO24, .array_path = "ac", .title_keys = "r", .id_keys = "hex",
     .record_type = "t-icao", .free_tier = 1, .description = "d" },
@@ -736,6 +750,15 @@ static const hp_source T[] = {
   { .id = "T_BIGID", .name = "int64 ids", .url = "https://x.test/big", .interval = 3600,
     .array_path = "items", .id_keys = "id", .title_keys = "name",
     .record_type = "t-bigid", .free_tier = 1, .description = "d" },
+
+  /* `$record`: a register with no identifier on a platform that mints a new
+   * row id for every row on each refresh (Socrata's `:id`). */
+  { .id = "T_RECKEY", .name = "record-hash key", .url = "https://x.test/rk", .interval = 3600,
+    .array_path = ".", .id_keys = "$record", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
+  { .id = "T_RECKEY_OFF", .name = "same body keyed on the row id", .url = "https://x.test/rk",
+    .interval = 3600, .array_path = ".", .id_keys = ":id", .title_keys = "name",
+    .record_type = "t-reckey", .free_tier = 1, .description = "d" },
 
   /* `comma` is the obvious spelling of the default and nothing accepted it:
    * the engine took the first character of an unrecognised value, so 87 rows
@@ -5999,6 +6022,101 @@ int main(void) {
   ok(rc == 0 && cap_count("t-bigid", NULL) == 4 &&
      g_cap_ids_has("1234567890123456781") && g_cap_ids_has("1234567890123456782") && g_cap_ids_has("42"),
      "LIB-08: ids beyond 2^53 keep their exact digits and stay distinct records");
+
+  /* 63. `$record` keys a record on its own fields, not on the platform's row
+   *     id. The same two rows are served twice with different `:id`s and a
+   *     different column order (a wholesale dataset replace): the keys must
+   *     not move. A changed field must move its key. */
+  { char k1[2][256], k2[2][256];
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-bbbb\",\"name\":\"Brix\",\"amount\":20}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63: two different records get two different $record keys");
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k1[i], sizeof k1[i], "%s", g_cap[i].key);
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"amount\":10,\"name\":\"Acme\",\":id\":\"row-cccc\"},"
+           "{\":id\":\"row-dddd\",\"name\":\"Brix\",\"amount\":21}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    for (int i = 0; i < 2 && i < g_ncap; i++) snprintf(k2[i], sizeof k2[i], "%s", g_cap[i].key);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(k1[0], k2[0]),
+       "63b: a new :id and a new column order leave the $record key unchanged");
+    ok(g_ncap == 2 && strcmp(k1[1], k2[1]) != 0,
+       "63c: a changed field changes the $record key");
+    /* 63e. Two rows identical but for :id, in ONE page, are one record: the
+     *      in-page guard's content suffix (which hashes :id) must not apply. */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\":id\":\"row-1\",\"name\":\"Acme\",\"amount\":10},"
+           "{\":id\":\"row-2\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && !strcmp(g_cap[0].key, g_cap[1].key) && !strcmp(g_cap[0].key, k1[0]),
+       "63e: rows identical but for :id share one $record key, with no content suffix");
+    /* 63f. Two records whose figures differ by +1 in one column and -1 in
+     *      another are two records. An unmixed sum of FNV field hashes gave
+     *      them one key (Oakland Form 460: 83,609 stored of 97,258 distinct). */
+    fx_reset();
+    fx_add("x.test/rk", 200,
+           "[{\"name\":\"Acme\",\"amount\":\"11\",\"total\":\"20\"},"
+           "{\"name\":\"Acme\",\"amount\":\"10\",\"total\":\"21\"}]");
+    g_ncap = 0; rc = run_source("T_RECKEY", NULL);
+    ok(rc == 0 && g_ncap == 2 && strcmp(g_cap[0].key, g_cap[1].key) != 0,
+       "63f: offsetting last-digit changes in two fields do not cancel in the key");
+    /* 63d. THE CONTROL: the same two bodies keyed on :id re-key the unchanged
+     *      record, which is the defect the token exists for. */
+    char c1[256] = "", c2[256] = "";
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-aaaa\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c1, sizeof c1, "%s", g_cap[0].key);
+    fx_reset();
+    fx_add("x.test/rk", 200, "[{\":id\":\"row-cccc\",\"name\":\"Acme\",\"amount\":10}]");
+    g_ncap = 0; run_source("T_RECKEY_OFF", NULL);
+    if (g_ncap) snprintf(c2, sizeof c2, "%s", g_cap[0].key);
+    ok(*c1 && *c2 && strcmp(c1, c2) != 0,
+       "63d: keyed on :id the unchanged record is re-keyed (the control)");
+  }
+
+  /* 64. {qlat}/{qlon}: a reverse geocoder takes two parameters and an entity
+   *     is one string. Before these tokens such a row could not be written. */
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "35.6812, 139.7671");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "lat=35.6812&lon=139.7671&r=5") != NULL,
+     "64: a \"lat, lon\" entity fills {qlat} and {qlon}");
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "-33.86 151.21");
+  ok(g_ncalls == 1 && strstr(g_last_url, "lat=-33.86&lon=151.21") != NULL,
+     "64b: a space separates as well as a comma, and a sign survives");
+  /* 64c-e. NOT a pair: a name, one number, a latitude out of range. The row
+   *        must not fire a half-built URL — {qd}'s contract. */
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "Tokyo Station");
+  ok(g_ncalls == 0, "64c: a place name does not fire a {qlat} row");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "35.6812");
+  ok(g_ncalls == 0, "64d: one number is not a coordinate pair");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "135.0,35.0");
+  ok(g_ncalls == 0, "64e: a latitude beyond 90 is refused rather than sent");
+
+  /* 65. next_body: page 1 carries a token, page 2 is asked for with the token
+   *     in the POST body at the SAME url, page 2 carries none and ends it. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR", "pkg:npm/x");
+  ok(rc == 0 && g_ncap == 3 && g_ncalls == 2,
+     "65: a body cursor is followed — 3 records over 2 requests");
+  ok(!strcmp(g_last_body, "{\"pkg\":\"pkg:npm/x\",\"page_token\":\"tok+A/b==\"}"),
+     "65b: the token goes into the body as sent, not URL-encoded, and the entity stays");
+  /* 65c. THE CONTROL: without next_body the same upstream is read to page 1. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR_OFF", "pkg:npm/x");
+  ok(g_ncap == 2 && g_ncalls == 1, "65c: without next_body the walk stops at page 1 (the control)");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

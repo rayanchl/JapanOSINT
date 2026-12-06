@@ -299,8 +299,10 @@ static int vn_run(const source_ctx *ctx, intel_sink *sink) {
 
   const char *code = jo_sv(doc, "code");
   if (!code || strcmp(code, "00") != 0) {      /* not found is not a failure */
-    cJSON_Delete(doc);
+    /* before the delete: `code` points into doc (pivot sweep, 2026-12-04:
+     * heap-use-after-free whenever the tax code is not on file) */
     fprintf(stderr, "[VN_TAXCODE_LOOKUP] code=%s (no record)\n", code ? code : "?");
+    cJSON_Delete(doc);
     return 0;
   }
   const cJSON *d = cJSON_GetObjectItem(doc, "data");

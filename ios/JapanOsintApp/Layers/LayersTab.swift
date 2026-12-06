@@ -67,7 +67,9 @@ struct LayersTab: View {
                             // Pin the WebSocket-driven live vehicles toggle
                             // inside Transport so it sits next to the
                             // train/subway/bus layers it complements.
-                            if group.category == "Transport" {
+                            // The server sends the category lowercase
+                            // ("transport"); compare without regard to case.
+                            if group.category.lowercased() == "transport" {
                                 LiveVehiclesRow()
                             }
                         }
@@ -185,43 +187,26 @@ struct LayersTab: View {
             .sorted { $0.name < $1.name }
     }
 
+    /// Sections in the server's order: a category sits where `/api/layers`
+    /// first mentions it (`registry.categoryOrder`, the taxonomy order of
+    /// `core/layers.def`). No category name is listed here — a hardcoded order
+    /// only ever covered the names someone remembered to add, and sent every
+    /// other server category to an alphabetical tail. A category the registry
+    /// has no position for (it cannot happen for a label taken from the same
+    /// response) sorts last, alphabetically, so the output stays deterministic.
     private var grouped: [(category: String, layers: [LayerDef])] {
-        Dictionary(grouping: filteredLayers, by: \.categoryLabel)
-            .map { ($0.key, $0.value.sorted { $0.name < $1.name }) }
+        var rank: [String: Int] = [:]
+        for (i, c) in registry.categoryOrder.enumerated() where rank[c] == nil {
+            rank[c] = i
+        }
+        return Dictionary(grouping: filteredLayers, by: \.categoryLabel)
+            .map { (category: $0.key, layers: $0.value.sorted { $0.name < $1.name }) }
             .sorted { lhs, rhs in
-                let lr = Self.categoryRank(lhs.category)
-                let rr = Self.categoryRank(rhs.category)
+                let lr = rank[lhs.category] ?? Int.max
+                let rr = rank[rhs.category] ?? Int.max
                 if lr != rr { return lr < rr }
                 return lhs.category < rhs.category
             }
-    }
-
-    /// Priority ordering for the category sections. Most relevant for an
-    /// OSINT analyst (state security, surveillance, critical infrastructure)
-    /// at the top; soft / cultural categories at the bottom. Unknown
-    /// categories — including legacy `Other` and any new server-added
-    /// category — land after the curated list and sort alphabetically
-    /// among themselves so the output stays deterministic.
-    private static let categoryPriority: [String] = [
-        // Tier 1 — direct state security / surveillance
-        "defense", "government", "safety", "intelligence", "cyber",
-        // Tier 2 — strategic infrastructure / industry
-        "infrastructure", "telecom", "industry", "satellite",
-        // Tier 3 — movement & comms intelligence
-        "transport", "social",
-        // Tier 4 — disaster / public-order signals
-        "environment", "crime", "wildlife",
-        // Tier 5 — civilian baseline
-        "health", "economy", "statistics",
-        "marketplace", "classifieds", "commercial",
-        // Tier 6 — geospatial / interest
-        "geospatial",
-        "food", "agriculture", "culture", "tourism",
-    ]
-
-    private static func categoryRank(_ category: String) -> Int {
-        categoryPriority.firstIndex(of: category.lowercased())
-            ?? categoryPriority.count
     }
 
     private func toggleCollapse(_ cat: String) {

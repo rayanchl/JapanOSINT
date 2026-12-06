@@ -112,6 +112,8 @@ typedef enum {
  *   {qd}     digits only (CIK/SIREN/IMO)    {qc}      digits zero-padded to 10
  *   {qh}     host part of a URL/email       {qu}      local part of an email
  *   {ql}/{qU} lower/upper-cased entity      {qn}      spaces stripped
+ *   {qlat}/{qlon}  the two numbers of a "lat,lon" coordinate entity; a row
+ *            using them does not fire for an entity that is not such a pair
  *   {key}    credential from key_env        {keyb64}  base64("<key>:")
  *   {ago:<seconds>}  RFC 3339 UTC of (now - seconds). NOT entity-derived: it
  *            is for an upstream whose only ordering is "everything at or
@@ -292,6 +294,16 @@ typedef struct hp_source {
    *   next_tmpl=https://x.repo.nii.ac.jp/oai?verb=ListRecords&resumptionToken={v}
    */
   const char *next_tmpl;
+  /* The continuation request's POST BODY, for an upstream that takes its
+   * cursor there instead of in the URL: `{v}` is the value at `next_path`,
+   * inserted as sent (not URL-encoded), and the entity tokens expand as in
+   * `post_body`. OSV is the case —
+   *   post_body={"package":{"purl":"{Q}"}}
+   *   next_path=next_page_token
+   *   next_body={"package":{"purl":"{Q}"},"page_token":"{v}"}
+   * Without it such a row read its first page and stopped, which batch 70
+   * shipped with a pagination_ok saying so. Only with `post_body`. */
+  const char *next_body;
   const char *page_param;
   int         page_start;     /* first value of page_param (default 1, or 0
                                * when the param name contains "offset")      */
