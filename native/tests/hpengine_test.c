@@ -170,7 +170,6 @@ void http_response_free(http_response *r) { if (r) { free(r->body); r->body = NU
  * not what a sentence in another file says. test_http_tls_cause.c owns the
  * classifier and the wording. */
 int http_last_tls_cause(void) { return g_fx_tls; }
-int http_last_body_over(void) { return 0; }
 const char *http_tls_cause_label(int cause) {
   return cause == HTTP_TLS_NONE ? "" : "STUB-LABEL";
 }
@@ -233,7 +232,7 @@ static int g_ncap = 0;
  * and a record carrying thousands of fields puts its `_fields_dropped` stamp
  * past the bound (test 36). */
 static char *g_full[MAXCAP];
-/* The item's geometry column, whole (test 65). */
+/* The item's geometry column, whole (test 67). */
 static char *g_geomcap[MAXCAP];
 
 static int cap_emit(struct intel_sink *s, const intel_item *it) {
@@ -366,6 +365,20 @@ static const hp_source T[] = {
   { .id = "T_POST", .name = "post body", .url = "https://x.test/p",
     .post_body = "{\"q\":\"{Q}\"}", .array_path = "hits",
     .record_type = "t-post", .free_tier = 1, .description = "d" },
+
+  /* 64. A coordinate entity split into two parameters. */
+  { .id = "T_LATLON", .name = "coordinate pair", .url = "https://x.test/near?lat={qlat}&lon={qlon}&r=5",
+    .array_path = "hits", .record_type = "t-latlon", .free_tier = 1, .description = "d" },
+  /* 65. A cursor spent in the BODY of the next POST (OSV's page_token). */
+  { .id = "T_BODY_CURSOR", .name = "body cursor", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .next_path = "next_page_token",
+    .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+  /* 65c. The control: the same row without next_body. */
+  { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
+    .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
+    .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
 
   { .id = "T_ICAO", .name = "icao24 gated", .url = "https://x.test/i?h={ql}",
     .want = HP_ICAO24, .array_path = "ac", .title_keys = "r", .id_keys = "hex",
@@ -798,12 +811,12 @@ static const hp_source T[] = {
    * record" and filed a finding titled `<record_type> 429`. */
   /* An Overpass row: `elements` resolves to an EMPTY array both for a query
    * that matched nothing and for one that timed out — the second carries the
-   * cause in a root `remark` (test 64). */
+   * cause in a root `remark` (test 66). */
   { .id = "T_OVERPASS", .name = "overpass", .url = "https://x.test/op/interpreter?data=x",
     .array_path = "elements", .title_keys = "tags.name", .id_keys = "id",
     .record_type = "t-overpass", .interval = 3600, .free_tier = 1, .description = "d" },
 
-  /* GeoJSON features and an Esri-JSON layer: a shape is stored whole (test 65). */
+  /* GeoJSON features and an Esri-JSON layer: a shape is stored whole (test 67). */
   { .id = "T_GEO", .name = "geo features", .url = "https://x.test/geo/features",
     .array_path = "features", .title_keys = "properties.name", .id_keys = "id",
     .record_type = "t-geo", .interval = 3600, .free_tier = 1, .description = "d" },
@@ -6090,7 +6103,45 @@ int main(void) {
        "63d: keyed on :id the unchanged record is re-keyed (the control)");
   }
 
-  /* 64. OVERPASS REPORTS A FAILED QUERY INSIDE A PARSEABLE HTTP 200.
+  /* 64. {qlat}/{qlon}: a reverse geocoder takes two parameters and an entity
+   *     is one string. Before these tokens such a row could not be written. */
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "35.6812, 139.7671");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "lat=35.6812&lon=139.7671&r=5") != NULL,
+     "64: a \"lat, lon\" entity fills {qlat} and {qlon}");
+  fx_reset();
+  fx_add("/near", 200, "{\"hits\":[{\"name\":\"N\",\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_LATLON", "-33.86 151.21");
+  ok(g_ncalls == 1 && strstr(g_last_url, "lat=-33.86&lon=151.21") != NULL,
+     "64b: a space separates as well as a comma, and a sign survives");
+  /* 64c-e. NOT a pair: a name, one number, a latitude out of range. The row
+   *        must not fire a half-built URL — {qd}'s contract. */
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "Tokyo Station");
+  ok(g_ncalls == 0, "64c: a place name does not fire a {qlat} row");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "35.6812");
+  ok(g_ncalls == 0, "64d: one number is not a coordinate pair");
+  fx_reset(); g_ncap = 0; run_source("T_LATLON", "135.0,35.0");
+  ok(g_ncalls == 0, "64e: a latitude beyond 90 is refused rather than sent");
+
+  /* 65. next_body: page 1 carries a token, page 2 is asked for with the token
+   *     in the POST body at the SAME url, page 2 carries none and ends it. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR", "pkg:npm/x");
+  ok(rc == 0 && g_ncap == 3 && g_ncalls == 2,
+     "65: a body cursor is followed — 3 records over 2 requests");
+  ok(!strcmp(g_last_body, "{\"pkg\":\"pkg:npm/x\",\"page_token\":\"tok+A/b==\"}"),
+     "65b: the token goes into the body as sent, not URL-encoded, and the entity stays");
+  /* 65c. THE CONTROL: without next_body the same upstream is read to page 1. */
+  fx_reset();
+  fx_add("BODY:\"page_token\":\"tok+A/b==\"", 200, "{\"vulns\":[{\"id\":\"V-3\"}]}");
+  fx_add("/bq", 200, "{\"vulns\":[{\"id\":\"V-1\"},{\"id\":\"V-2\"}],\"next_page_token\":\"tok+A/b==\"}");
+  g_ncap = 0; rc = run_source("T_BODY_CURSOR_OFF", "pkg:npm/x");
+  ok(g_ncap == 2 && g_ncalls == 1, "65c: without next_body the walk stops at page 1 (the control)");
+
+  /* 66. OVERPASS REPORTS A FAILED QUERY INSIDE A PARSEABLE HTTP 200.
    *
    *     The REAL bytes, measured 2026-11-29 on maps.mail.ru's mirror: a query
    *     forced to time out answers 200 with an empty `elements` and the cause
@@ -6105,29 +6156,29 @@ int main(void) {
   g_ncap = 0;
   rc = run_source("T_OVERPASS", NULL);
   ok(rc == -1 && cap_count("t-overpass", NULL) == 0,
-     "64: an Overpass timeout inside a 200 is an errored run, not an honest empty");
-  /* 64b: the out-of-memory wording, also measured, same prefix. */
+     "66: an Overpass timeout inside a 200 is an errored run, not an honest empty");
+  /* 66b: the out-of-memory wording, also measured, same prefix. */
   fx_reset();
   fx_add("/op/interpreter", 200,
     "{\"version\":0.6,\"elements\":[],\"remark\":\"runtime error: Query ran out of memory "
     "in \\\"query\\\" at line 1. It would need at least 32 MB of RAM to continue.\"}");
   rc = run_source("T_OVERPASS", NULL);
-  ok(rc == -1, "64b: the out-of-memory remark is read the same way");
-  /* 64c control: the SAME envelope with no remark — a query that matched
-   * nothing — stays an honest empty. This is what makes 64 safe. */
+  ok(rc == -1, "66b: the out-of-memory remark is read the same way");
+  /* 66c control: the SAME envelope with no remark — a query that matched
+   * nothing — stays an honest empty. This is what makes 66 safe. */
   fx_reset();
   fx_add("/op/interpreter", 200,
     "{\"version\":0.6,\"generator\":\"Overpass API 0.7.62.4 2390de5a\",\"elements\":[]}");
   rc = run_source("T_OVERPASS", NULL);
   ok(rc == 0 && cap_count("t-overpass", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 0,
-     "64c control: an empty result with no remark is still an honest empty");
-  /* 64d control: a remark that is NOT a runtime error is a note, not a failure. */
+     "66c control: an empty result with no remark is still an honest empty");
+  /* 66d control: a remark that is NOT a runtime error is a note, not a failure. */
   fx_reset();
   fx_add("/op/interpreter", 200,
     "{\"version\":0.6,\"elements\":[],\"remark\":\"served from a replica 3 minutes behind\"}");
   rc = run_source("T_OVERPASS", NULL);
-  ok(rc == 0, "64d control: a remark with other wording does not fail the run");
-  /* 64e control: records beside a runtime-error remark are kept — that shape
+  ok(rc == 0, "66d control: a remark with other wording does not fail the run");
+  /* 66e control: records beside a runtime-error remark are kept — that shape
    * is unmeasured, and a guess must not drop data. */
   fx_reset();
   fx_add("/op/interpreter", 200,
@@ -6136,9 +6187,9 @@ int main(void) {
   g_ncap = 0;
   rc = run_source("T_OVERPASS", NULL);
   ok(rc == 0 && cap_count("t-overpass", NULL) == 1,
-     "64e control: elements handed over beside a remark are stored");
+     "66e control: elements handed over beside a remark are stored");
 
-  /* 65. A SHAPE IS STORED WHOLE.
+  /* 67. A SHAPE IS STORED WHOLE.
    *
    *     The flatten cut every array at 256 elements, so a polygon ring kept
    *     its first 256 vertices (stamped `_array_truncated`), and a polygon of
@@ -6161,7 +6212,7 @@ int main(void) {
     static char ring[64000], body[400000];
     const cap *c = NULL;
 
-    /* 65: 1,000 vertices in one ring. */
+    /* 67: 1,000 vertices in one ring. */
     RING(ring, 1000, 139.0, 35.0, 0.5, "139.123457");
     snprintf(body, sizeof body,
       "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"id\":\"f.1\","
@@ -6177,15 +6228,15 @@ int main(void) {
     for (const char *q = gg; q && *q; q++) if (*q == ',') commas++;
     ok(rc == 0 && n64 == 1 && gg && strstr(gg, "\"Polygon\"") && strstr(gg, "139.123457") &&
        commas == 1000 + 999 + 1,
-       "65: a 1,000-vertex ring reaches the geometry column whole");
+       "67: a 1,000-vertex ring reaches the geometry column whole");
     ok(n64 == 1 && !strstr(g_full[gi], "_array_truncated") && !strstr(g_full[gi], "_fields_dropped") &&
        strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "geometry.coordinates"),
-       "65b: the record is not stamped truncated, keeps its properties, and does "
+       "67b: the record is not stamped truncated, keeps its properties, and does "
        "not carry the coordinates a second time");
     ok(n64 == 1 && c->has_geo && c->lat > 34.4 && c->lat < 35.6 && c->lon > 138.4 && c->lon < 139.6,
-       "65c: a row declaring no lat/lon is placed at the shape's representative point");
+       "67c: a row declaring no lat/lon is placed at the shape's representative point");
 
-    /* 65d: twelve rings of 200 vertices — under 256 a ring, so nothing was
+    /* 67d: twelve rings of 200 vertices — under 256 a ring, so nothing was
      * "truncated", and the 4,800 numbers used to exhaust the field budget
      * before `properties` was reached. */
     {
@@ -6205,9 +6256,9 @@ int main(void) {
     ok(rc == 0 && n64 == 1 && !strcmp(c->title, "Many rings") &&
        strstr(g_full[gi], "\"properties.after\":\"kept\"") && !strstr(g_full[gi], "_fields_dropped") &&
        g_geomcap[gi] && strstr(g_geomcap[gi], "\"MultiPolygon\""),
-       "65d: a many-ring polygon no longer spends the field budget on coordinates");
+       "67d: a many-ring polygon no longer spends the field budget on coordinates");
 
-    /* 65e control: a SMALL polygon is flattened exactly as before (and is in
+    /* 67e control: a SMALL polygon is flattened exactly as before (and is in
      * the column too), so a record that was complete keeps its properties. */
     fx_reset();
     fx_add("/geo/features", 200,
@@ -6220,9 +6271,9 @@ int main(void) {
        strstr(g_full[gi], "\"geometry.coordinates.0.2.0\":3") &&
        g_geomcap[gi] && !strcmp(g_geomcap[gi],
          "{\"type\":\"Polygon\",\"coordinates\":[[[1,2],[3,2],[3,4],[1,4],[1,2]]]}"),
-       "65e control: a small polygon keeps its flattened coordinates unchanged");
+       "67e control: a small polygon keeps its flattened coordinates unchanged");
 
-    /* 65f control: a point row's DECLARED lat/lon keys still decide. */
+    /* 67f control: a point row's DECLARED lat/lon keys still decide. */
     fx_reset();
     fx_add("/geo/points", 200,
       "{\"features\":[{\"type\":\"Feature\",\"id\":\"p.1\",\"geometry\":{\"type\":\"Point\","
@@ -6232,9 +6283,9 @@ int main(void) {
     n64 = cap_count("t-geopt", &c); gi = c ? (int)(c - g_cap) : 0;
     ok(rc == 0 && n64 == 1 && c->has_geo && c->lat == 35.5 && c->lon == 139.75 &&
        strstr(g_full[gi], "\"geometry.coordinates.0\":139.75"),
-       "65f control: declared lat_key/lon_key still place a point, from the same flat keys");
+       "67f control: declared lat_key/lon_key still place a point, from the same flat keys");
 
-    /* 65g: a PROJECTED CRS served as GeoJSON (metres) is not a position on
+    /* 67g: a PROJECTED CRS served as GeoJSON (metres) is not a position on
      * Earth: it stays out of the geometry column and off the map, and its
      * coordinates are kept whole in the properties instead of cut. */
     RING(ring, 1000, 500000.0, 4000000.0, 900.0, "500123.456");
@@ -6248,9 +6299,9 @@ int main(void) {
     ok(rc == 0 && n64 == 1 && !c->has_geo && !g_geomcap[gi] &&
        strstr(g_full[gi], "\"geometry.coordinates\":\"[[[") && strstr(g_full[gi], "500123.456") &&
        !strstr(g_full[gi], "_array_truncated"),
-       "65g: a projected shape is not pinned, and is kept whole in the properties");
+       "67g: a projected shape is not pinned, and is kept whole in the properties");
 
-    /* 65h: Esri JSON has no GeoJSON `type`; its 1,000-vertex path is kept
+    /* 67h: Esri JSON has no GeoJSON `type`; its 1,000-vertex path is kept
      * whole under its own key. */
     RING(ring, 1000, 2.0, 48.0, 0.3, "2.987654");
     snprintf(body, sizeof body,
@@ -6262,9 +6313,9 @@ int main(void) {
     n64 = cap_count("t-esri", &c); gi = c ? (int)(c - g_cap) : 0;
     ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"geometry.paths\":\"[[[") &&
        strstr(g_full[gi], "2.987654") && !strstr(g_full[gi], "_array_truncated") && !g_geomcap[gi],
-       "65h: an Esri path of 1,000 vertices is kept whole in the properties");
+       "67h: an Esri path of 1,000 vertices is kept whole in the properties");
 
-    /* 65i: two features sharing an id and differing ONLY in a vertex past the
+    /* 67i: two features sharing an id and differing ONLY in a vertex past the
      * old cut are two records — the content hash must see the whole shape. */
     {
       static char ring2[64000];
@@ -6282,9 +6333,9 @@ int main(void) {
     rc = run_source("T_GEO", NULL);
     n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
     ok(rc == 0 && n64 == 2 && strcmp(g_cap[gi].key, g_cap[gi + 1].key) != 0,
-       "65i: same-id features differing only past vertex 256 keep distinct uids");
+       "67i: same-id features differing only past vertex 256 keep distinct uids");
 
-    /* 65j control: an array of 300 STRINGS is not a coordinate array; it is
+    /* 67j control: an array of 300 STRINGS is not a coordinate array; it is
      * still bounded and still says so. */
     {
       char *w = body;
@@ -6298,7 +6349,7 @@ int main(void) {
     n64 = cap_count("t-geo", &c); gi = c ? (int)(c - g_cap) : 0;
     ok(rc == 0 && n64 == 1 && strstr(g_full[gi], "\"_array_truncated\":1") &&
        strstr(g_full[gi], "\"properties.tags.255\":\"t255\"") && !strstr(g_full[gi], "t256"),
-       "65j control: a long array of strings is flattened and stamped as before");
+       "67j control: a long array of strings is flattened and stamped as before");
     #undef RING
   }
 

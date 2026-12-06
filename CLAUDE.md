@@ -1606,6 +1606,14 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
+**The registered count is 115,762** (2026-12-06, `make source-count` on the
+merge of main's 114,555 with this branch, the binary's registry agreeing with
+0 duplicates, 0 dropped and 0 never-runs, both floors re-recorded from that
+build): main's 114,555 plus this branch's 1,207 — the DKAN, Medicaid and WFS
+batches, renumbered to **72, 73 and 74** because main had taken 70 and 71
+(below), less the 19 CKAN twins. The arithmetic and the measurement agree to
+the row.
+
 **Overpass's `remark` was read by two sessions the same week, and there is
 ONE rule** (merged 2026-12-04): `jo_overpass_runtime_error()` in
 `lib/jocore.h`, which `overpass_doc_runtime_error()` (lib/overpass.h, main's
@@ -1618,7 +1626,7 @@ mirror to ask drops a partial list beside the remark (main's rule); a reader
 with one endpoint asks only when it was handed no elements, so what one
 request returned is kept. `hptest` 64–64e, `test_overpass_remark.c` 1–8.
 
-**The registered count is 112,811** (2026-12-04, `make source-count` on the rebase onto main's 111,604, the
+**This branch's count was 112,811** (2026-12-04, `make source-count` on the rebase onto main's 111,604, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 112,355 plus **batch 74's 456 rows**, WFS layers from 71
 public GeoServers outside batch 63's INSPIRE set — city and regional servers,
@@ -1777,7 +1785,195 @@ emitted and stored under a page brake; 235 read their table whole each run and
   validated (an unknown column is HTTP 400) where an unknown PARAMETER is
   ignored — so the validation of the value is the evidence the order holds.
 
-**Main's count was 111,604** (2026-12-01, `make source-count` on the
+**Main's count was 114,555** (2026-12-06, `make source-count` on the
+merge with main's 114,418, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors recomputed on the merged tree): main's
+114,418 plus **batch 70's 137 rows** — 119 the engine has read, 15 that need a
+credential, 3 registered down. It was 111,697 after the first pass (2026-12-04:
+111,604 plus 93), which is what the next paragraphs describe; the second pass
+follows them. The owner's
+instruction was "take all the sources OSINTsaas has that JapanOSINT lacks and
+add them to JapanOSINT". OSINTsaas is the sibling project `username_osint.c`
+was ported from: a 2,224-row catalogue (148 rows callable, the rest bare site
+URLs) and 112 hand-written handlers. **"All" came to 93, because most of it was
+already here and most of the rest is not a source under rule 1.** Every missing
+source was a candidate, what shipped is what passed the gates, and everything
+else is recorded with the stage that stopped it
+(`docs/rejected-sources-batch70.tsv`, 610 rows, and
+`docs/rejected-sources-batch70.reference.tsv`, one row for each of the 2,076
+reference rows). Four beats, in the order worked:
+
+* **`catalogue` — the 148 callable rows: 23 ship as 16 pivots**
+  (`hp3b70_catalogue.c`). Compared at ENDPOINT level with
+  `batch_exclusions.norm` against `--dump-urls`, not by domain: 61 exact, 40
+  the same host and path, 30 the same host, 17 absent. Read one by one, 104
+  were already registered (a different page size or parameter order is not a
+  new source), 13 need a key that is not set here and were not called
+  (`credential`), 5 failed the probe (three 404s, a 302 to a validation error,
+  an Akamai 403), 2 take a coordinate pair that no engine token splits, and 1
+  (keys.openpgp.org) answers an armored key block no mode reads. Shipped: SSL
+  Labs, binlist, openIBAN, proxycheck, Local Calling Guide, ReceitaWS, arXiv by
+  id, the ORCID record, HackerTarget reverse IP, OpenAlex by DOI and by ORCID,
+  Semantic Scholar by DOI, Open Library by ISBN, the npm latest manifest,
+  Arquivo.pt's CDX index, and OSV by package URL. Engine reading: 16 of 16
+  `OK`, emitted equal to available.
+* **Three things that beat taught.** (1) **Eight catalogue rows were one
+  endpoint**: `POST api.osv.dev/v1/query` with a different ecosystem word, which
+  `batch_exclusions` reads as seven duplicates. They ship as one row whose
+  entity is a package URL (`pkg:npm/lodash`), which names the ecosystem itself.
+  (2) **A POST-body pivot could not be proven by either gate**: the probe asked
+  it about the fixed word "tokyo" and `audit_batch_emit.py` ran it with no
+  entity (`NO_ENTITY_RECOVERED`). `probe_entity=` is a documentation opt both
+  tools now read (`gen_hp_batch.py` `DOC_OPTS`); the engine never sees it.
+  (3) **A single-object answer needs `array_path=.`**: without it the engine
+  took the densest array inside the object, and the first engine run emitted
+  ReceitaWS's 41 partners, OpenAlex's 105 affiliations and Semantic Scholar's 8
+  authors as the records, each `OK` and each the wrong thing. The probe's
+  `json:qsa 41` was the tell. 11 of the 16 rows carry it.
+* **`--check-filter` could not make its comparison on 10 of the 16**, and the
+  TSV says so per row (`FILTER_UNCHECKED`) rather than `PASS`: an identifier
+  lookup refuses an impossible identifier with a 400, or answers one object
+  either way. No row read `FILTER_IGNORED`. Two readings on that beat were of
+  THIS ENVIRONMENT's address, not of the source: proxycheck answered "100
+  queries exhausted" and HackerTarget "API count exceeded" on 2026-12-04 and
+  both passed from another egress address the next day.
+* **`handlers` — 1,072 distinct URLs in `osint_tools/*.c`: 2 ship**
+  (`hp3b70_handlers.c`). 647 are registered at exact-endpoint level. Of the
+  other 425, nine API-shaped endpoints were authored as rows: vPIC `decodewmi`
+  and EDGAR's company-name search ship (the second walks `start=`, 262 of 262
+  over 8 pages for a broad name); six failed the probe (Ahmia, GDELT GEO
+  without a mode, GeoGratis, HMRC VAT v1 and an OFAC path all 404, BGPView
+  unreachable); ARIN Whois-RWS passed every gate and was held back by hand as
+  the registered RDAP record in another serialisation. The remainder are
+  recorded by URL shape and were NOT fetched: 239 HTML search or profile pages
+  the handler hands to a model or returns as a link (rule 1), 128 parameter or
+  documentation variants on a registered host, 32 keyed, 8 inexpressible, 4
+  not authored.
+* **Username sites: nothing to add.** `username_osint_platforms.inc` holds 511
+  entries and OSINTsaas's table holds 511; a template-level diff of its five
+  username handlers against this tree's lists leaves 11 URLs, all API calls
+  that are registered, keyed, or two-part (WebFinger).
+* **`reffeeds` — the 2,076 reference rows: 75 feeds ship**
+  (`hp3b70_reffeeds.c`). These rows have no request template, so the only
+  honest candidate is what the site itself declares. 477 hosts are already
+  read. `--discover-feeds` over the other 1,599: 1,034 homepages answered, 135
+  feeds declared on 115 hosts, 110 `PASS`. Read by hand before authoring, 23
+  did not go on: 5 takeovers (the Anguilla FSC's lapsed domain serving a
+  Swedish cleaning company, OpenGrey's serving supplement reviews), 1 suspect,
+  2 placeholders, 6 format twins, 7 rankings of a collection a sibling row
+  reads, a 48,000-item listing sitemap and a third-party generated feed. Of
+  the 87 authored, 11 met a Cloudflare JS challenge and 1 a dropped
+  connection at the probe; 75 passed and the engine read 75 of 75 (`OK`, one
+  after a first-reading HTTP 500). 1,244 hosts answered and declare no feed,
+  241 did not answer.
+
+**The second pass (2026-12-06), and why unproven rows were admitted.** The
+owner read "93" and answered: "Redo the sources, I want you to recover a
+maximum; I know you have not tested them; we want the whole OSINTsaas package
+if possible." So a row that could not be PROVEN from this container is no
+longer rejected for that alone. It is registered in the forms this file already
+has for it, and nothing new was invented: a keyed row declares `key_env` and
+stores the needs-credential notice (rule 1) until the variable is set; a row
+that refused us is kept under rule 1b with a line in `docs/down-sources.tsv`.
+`docs/unproven-sources-batch70.tsv` lists all 18 with what would prove each.
+What stayed out is what is wrong rather than unproven. Counts added in that
+pass, measured:
+
+* **Proven, 26.** 12 feeds the first pass rejected at the probe; 2 coordinate
+  lookups; 11 site searches and 1 more feed found by discovery.
+* **Needs a credential, 15** (`hp3b70_keyed.c`, and OpenWeatherMap in
+  `hp3b70_coords.c`): Shodan host, Chainalysis, FEC by employer, Triage, EPO
+  OPS biblio, Libraries.io, Kaspersky OpenTIP, SecurityTrails (two), WeatherAPI,
+  Snusbase, Whoxy, Hybrid Analysis, GitLab code search. Each was run through
+  the binary and stores exactly one notice and makes no request. **Their field
+  names come from the publishers' documentation, not from an answer**, and each
+  description says so. Not registered: ACLED and Twilio (two credentials, and
+  `{keyb64}` encodes one), IMEI.info (the catalogue names a key and no place to
+  put it), ABN details (JSONP), Proxycurl and UniCourt (auth form unknown).
+* **Down, 3**: AnnualReports' company search (curl read 22 results, then the
+  probe and the engine were refused the same hour) and two declared feeds that
+  refused both discovery readings; their RSS shape is assumed.
+* **THE PROBE'S `CHALLENGE` WAS THE PROBE'S.** Eleven feeds read "JS challenge
+  (cf_chl_opt): no agent or pacing reaches it" on both passes. The engine read
+  all eleven, and the dropped connection beside them, 12 of 12 `OK`. The probe
+  is Python's TLS client and the engine is libcurl, and a CDN that fingerprints
+  the client tells them apart. **A `CHALLENGE` from `probe_hp_batch.py` is a
+  reading of urllib; give the row an engine run before rejecting it.**
+  `tools/classify_search_candidates.py` fetches through curl for that reason.
+* **Two engine additions, both small and tested.** `{qlat}`/`{qlon}` split a
+  "lat,lon" entity into the two parameters a reverse geocoder takes, and a row
+  using them does not fire for an entity that is not a pair (`hptest` 64–64e).
+  USGS events near a point and Nominatim reverse, both recorded as
+  inexpressible in the first pass, ship on it. `next_body` spends a cursor in
+  the BODY of the next POST (`hptest` 65–65c), so the OSV row follows
+  `next_page_token` instead of stopping at page 1; no live answer carried a
+  token (pkg:pypi/tensorflow: 861 of 861 in one page), so the fixture is the
+  only proof. `probe_entity` now also states the entity for a two-token URL.
+  Still inexpressible: a PTR lookup (reversed octets), OpenCorporates by
+  jurisdiction and number, OpenSky's epoch window, two QR-image readers.
+* **The 250 handler URLs classified by shape were fetched**, each with a real
+  entity and an impossible one: 75 are behind a bot wall or captcha for the
+  engine's client too (the people-search and phone directories), 39 are gone
+  (404/410), 33 did not connect, 15 refused otherwise, 12 answered JSON or XML
+  and are variants of registered endpoints, 72 are pages where no block of
+  links separates a real entity from an impossible one. **Three returned real
+  result rows** and two ship (Ghostarchive, onion.live); BAILII was already
+  read by `reg_courts.c`. A directory behind a captcha is not a source.
+* **The 1,484 feedless or unanswered reference hosts were asked what they
+  serve** (`tools/discover_search_endpoints.py`, ten shards): 923 roots
+  answered 200, 280 carry a search form, 124 a GET form with a recognisable
+  query field. Each of the 124 was asked a real word and an impossible one: 19
+  showed result links the impossible page lacks, 89 did not, 10 were walled.
+  9 of those ship as HTML pivots with the measured result prefix as
+  `href_must` (`hp3b70_refsearch.c`, beside the two handler searches), a tenth
+  is the down row, Data.gov's was re-pointed at its CKAN action and that
+  answered 404, and 8 were held back by hand (a prefix that was a category
+  menu, partial result sets, a metasearch). The retry of the 263
+  unanswered or failed homepages reached 27 and found one more feed.
+
+**What is still NOT done.** 1,200 API-worded links on those hosts
+(`swagger`, `developer`, `/api`) were collected and not read. The 89 forms
+that showed no result block were asked two generic words ("data", "bank"), so
+a register that only answers a name or a number reads as empty. POST forms were
+not tried. No WordPress route sweep was run over the reference hosts. The HTML
+pivots read the first result page. `BINLIST_BIN_LOOKUP` still sends every digit
+it is given (no engine token truncates), and SSL Labs has no cache-only form of
+`analyze`, so both remain described rather than constrained. `hptest` and the static gates were run on the final tree; the sanitizer and
+macOS jobs were not.
+
+**Main's count was 114,418** (2026-12-05, `make source-count`, the
+binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
+floors re-recorded): 111,604 plus 69 NHSBSA tables restored and **batch 71's
+2,745 Socrata datasets** (`collectors/pivot/table/hp3b71_socrata.c`,
+`docs/verified-sources-batch71.tsv`). What that pass did, each engine-measured:
+
+* **Batch 71** is the most-viewed unregistered datasets of 93 Socrata portals,
+  at most 60 a portal. Each was probed (100 rows, its own count, the newest
+  `:created_at`) and then run for three pages: 2,745 of 2,745 store. A dataset
+  whose sampled rows were all created within 30 days is keyed `$record` (447
+  rows), the rest on `:id`; the 46 COLLISION verdicts are all `$record` rows
+  collapsing byte-identical records.
+* **69 NHSBSA tables are back as whole-file CSV reads** (`hp3b71_nhsbsa.c`,
+  same ids as before): the datastore could not be paged stably, the resource's
+  own CSV download can be read in one request now that no response ceiling
+  exists. The 16 prescribing files of about 6.3 GB each stay removed.
+* **228 Argentine datastore tables with no row id read whole in one request**
+  (`limit=32000`, `id_keys = "$record"`): 206 store exactly the upstream total
+  and 22 collapse byte-identical rows. 21 larger tables are unchanged.
+* **The down list was re-read** (`docs/down-sources-reread-2026-12-05.tsv`):
+  100 of 751 rows store again and are off `docs/down-sources.tsv`.
+* **46 datastore rows carry a title column measured on their own records.** Of
+  1,991 rows on the generic title list, 1,144 have no text column at all.
+* **OpenDataSoft exports: 11 of 94 tried read whole** and are on
+  `/exports/json`; the other 83 failed, ran past 25 minutes or were killed for
+  memory in the measuring container and are back on paging. **An export of
+  several hundred MB is held in memory whole, so the machine's memory is now
+  the bound the response ceiling used to be.**
+* Not reachable from this container and unchanged: provincial `.gov.cn` hosts
+  (feed discovery over 4,088 sites found no usable feed), the Korean and Indian
+  key-gated APIs, about 20 camera hosts.
+
+**The registered count was 111,604** (2026-12-01, `make source-count` on the
 merge with main's 111,256, the binary's registry agreeing with 0 duplicates,
 0 dropped and 0 never-runs, both floors re-recorded): 111,256 plus 349 rows
 that batch 69 had held back as unclassified, less `CA_CORPORATIONS`, a second
@@ -4590,38 +4786,27 @@ underneath them that older notes in this file predate:
   offering a form and then refusing it with 403. Reads are plain-auth; writes
   are operator-gated and audited (`source.setting.put`).
 
-  **THERE IS NO DEFAULT RESPONSE CEILING since 2026-11-30** (the owner's
-  decision). The 64 MB default described below refused every dataset whose
-  complete answer is one large export. `core/httpclient.c` still counts the
-  decompressed stream, so `$JO_HTTP_MAX_BODY` bounds a deployment, this
-  per-source key bounds one source (it is a LIMIT now, off by default), and a
-  caller's own `http_request_max()` value still applies. What is given up: with
-  nothing set, one upstream can make one worker hold as much as it sends. A
-  transfer a ceiling aborts sets `body_ceiling_hit` on the fetch-failure
-  record, so the note no longer blames the network. The history below is the
-  record of the old default.
-
-  The one key it ships with is **`http_body_ceiling_bytes`**, which raises
-  `core/httpclient.c`'s 64 MB response ceiling for ONE source. That ceiling is
-  a security bound — `CURLOPT_ACCEPT_ENCODING ""` means libcurl inflates
-  before we see a byte, so a small gzip bomb expands without limit — and it
-  fails CLOSED (the transfer aborts, body NULL), which is why
-  `ods-public-geonames` needed it: 171,176 records in a ~111 MB
-  `exports/jsonl` the ODS records API refuses to page past 10,000. Measured
-  2026-10-20: 10,000 → **171,176 stored**, `stored == emitted`, 111,298,693
-  bytes. How much memory one run may hold is a decision about the machine it
-  runs on, so it belongs to the operator and not to a `#define` in a
-  collector. `http_request_max()` carries it per call, thread-local and
-  restored on return so it never widens another worker's fetch, it is still
-  enforced on the decompressed stream, and **an explicit `$JO_HTTP_MAX_BODY`
-  clamps it** — an operator who lowers the ceiling to bound a small deployment
-  is not overruled by a collector. It reaches the collector on
-  `source_ctx.body_ceiling` (0 = the default), for the reason `resume_in`/
-  `resume_out` do: `lib/` and the collectors hold no database code.
+  **THERE IS NO RESPONSE-SIZE LIMIT AT ALL since 2026-12-02** (the owner's
+  decision: "remove all limitation of response size"). The history: a 64 MB
+  default in `core/httpclient.c` that failed closed on every dataset whose
+  complete answer is one large export; then (2026-11-30) no default, with
+  `$JO_HTTP_MAX_BODY`, a per-source `http_body_ceiling_bytes` setting and a
+  per-call `http_request_max()` as opt-in limits. All of it is removed: the
+  env var, the setting key (a stored row under that name is an unknown key and
+  is ignored), `http_request_max`, `feed_get_text_max`,
+  `source_ctx.body_ceiling`, the `body_ceiling_hit` field and the fixed caps in
+  the GeoNames and IRVE collectors. What is given up: libcurl inflates before
+  we see a byte, so one upstream can make one worker hold as much as it sends;
+  the only bounds left are the request timeout and the machine's memory. NOT
+  touched, because they are not responses from a source: the inbound API body
+  limit (`JO_MAX_BODY_BYTES`), uploads, the camera proxy and ffmpeg frame
+  sizes, and the ZIP/XLSX inflate ceilings that also guard uploaded files
+  (`JO_ZIP_MAX_OUT`, `JO_XLSX_MAX_BYTES`, `JO_XLSX_MAX_CELLS`). The settings
+  page now holds `interval_sec` alone.
 
   `tests/unit/test_source_settings.c` pins the unknown key, the out-of-range
   write AND read, disabled-is-not-unset, and a setting for a source nobody
-  registers; the client's `sourcePages.test.jsx` pins that the page states the
+  registers (with a key of the test's own, `SRCSET_TEST_KEYS`); the client's `sourcePages.test.jsx` pins that the page states the
   server's bounds rather than its own, reads a disabled knob as the default,
   and disables the controls for a non-operator.
 
@@ -4938,6 +5123,8 @@ says why.
 | `tools/discover_search_endpoints.py` | where a stale SEARCH path went, asked of the HOST rather than guessed: its own search form with the field names a pivot must send, its API/developer links, its declared sitemaps. Batch 42's and 46's lesson one level over. **Read, never gated, and a candidate is not a fix** — of the eight it found for B2's 44 rows that answered 200 with a plausible page, SIX ignore the query parameter (`docs/b2-path-stale-triage-2026-10-21.md`). Everything it finds goes through `--check-filter` first |
 | `tools/audit_batch_emit.py` | rule 4 below: runs each MANIFEST row through the real binary and reads back `emitted N of M`. `--timeout S` moves the kill line; a run that hits it is **`SLOW`**, carrying its partial counts — unmeasured, not failed. **`--file-limit MB` is the OTHER kill line** (2026-11-12): it caps a run's writes through `tools/jo_ulimit.py`'s measured block size, a run that hits it is **`SIZE_CAPPED`**, and the verdict is necessary rather than cosmetic — this tool reads no database, so such a kill used to fall through to the FATAL `NO_RUN_LINE` and blame the batch for a limit the tool imposed. Each run gets a scratch DB from a warm template (it used to write the developer's live DB), and it exits non-zero on UNREGISTERED, UNPARSEABLE, NO_RUN_LINE or when nothing was measured |
 | `tools/audit_registry_emit.py` | rule 4 **and** 4b for the whole REGISTRY, manifest or not — `--list-sources` is the source list, so nothing registered can hide. Measures emitted *and* stored, per run, against a fresh copy of a warm template DB. `--scheduled`/`--match`/`--only`/`--ids-file`, `--jobs`, `--timeout`, TSV out, `--resume`. A MAINTENANCE POD is reported `POD` and not run (2026-10-22): a collector whose name begins with `_` writes its own tables and nothing to `intel_items` by design, so the first registry-wide sweep reported eight of them — the embedding backfill, the translator, the camera stills lane, the vector indexers — as EMITS_NOTHING, which is this tool making the very confusion that verdict exists to expose. **`GATED`** is the same correction for a key-gated row (2026-10-23): it stores one `collector-status-notice` naming the env var it needs — rule 1's gated note — and until the database read mirrored the ENGINE's definition of a notice (`collector-%-notice` plus `collector-fetch-failure`, not a copied list of three kinds) the run line counted that row as a notice while this tool counted it as a RECORD, and the verdict was `SINK_MISMATCH`: "a collector emitting under another id, or a bug", about two rows behaving exactly as designed |
+| `tools/audit-harness/pivot_sweep.py` | the ENTITY PIVOTS, which the scheduler never runs and the registry sweep therefore never executes: each row of `--list-pivots` called once through `--dispatch` under ASan + UBSan (`make sweep-san`), in its own process, against a fresh copy of a warm template DB, one call in flight per upstream host. JSONL out: the dispatcher's verdict and the numbers it was decided from, what the scratch DB holds, every sanitizer report by first in-tree frame. `rejudge` replays a recorded sweep through `osint_rejudge()` with no network and prints what changed; `run --probe-shapes` offers every unlabelled pivot that refused its sample eight entity shapes. Makes real requests and is not in `make unit`; its `--self-test` is in `make tools-selftest`. See "Pivot sweep under sanitizers" below |
+| `make lint-sources` / `use-after-delete` | a `jo_sv()` string — a pointer INTO its cJSON tree — used after `cJSON_Delete()` of that tree. UNBASELINED: six when written (2026-12-04), all in a closing log line, two of them in SCHEDULED feeds that read freed memory at the end of every run; zero now. A narrow reader (one child-node hop, one alias, six lines, stops where control leaves), not an analyser |
 | `tools/diagnose_emit_keys.py` | why a row emitted nothing, and which `title_keys`/`id_keys` fix it |
 | `tools/cleanup_stale_uids.py` | the rows identity fixes left in an OLD database: a plain-key row whose qualified siblings now hold the same record (the keyqual collectors and FRA), and wayback_jp's captures from before digest+timestamp+URL. Reports by default. `--delete` removes, in one transaction, only rows whose replacement is proven to exist and that nothing references. `--self-test` runs it on a scratch DB (also from `make unit`) |
 | `tools/dkan_sweep.py` | the DKAN method as a tool (batch 72): `probe` reads a portal's `/api/1/metastore/schemas/dataset/items` and asks each dataset's datastore once (declared count, columns, `record_number`); `manifest` writes the beats and a rejected TSV, keys every row on `record_number` under a validated ascending sort, and with `--page-bytes <probe TSV>` sizes each row's page to stay under 2.5 MB — a wide page is cut short under concurrency on these hosts and the cut is cached. Four CMS portals are built in (data.medicaid.gov is batch 73). `--stale-before <date>` gives a dataset last modified before it a 30-day interval; on a portal marked `app_stores` it rejects development, test and staging copies of application tables by name (`NON_PRODUCTION`) |
@@ -6800,6 +6987,94 @@ misspelled id to the nearest ENTITY PIVOT only, and runs it under the resolved
 id; it used to run under the misspelling and log the failure against the
 healthy source.
 
+## Pivot sweep under sanitizers (2026-12-04)
+
+**An entity pivot is code nothing runs until somebody asks.** The scheduler
+does not run it, so `audit_registry_emit.py` does not either, and the unit
+suite runs fixtures. What a pivot does with a real answer had only ever been
+executed for the entities people happened to type — on a plain build, where a
+use-after-free reads the bytes that are usually still there and reports a
+clean run. The sibling project's version of this found four use-after-frees
+in 112 handlers; this is the same question asked of 2,231.
+
+```sh
+cd native && make sweep-san                       # bin/japanosint-san: ASan + UBSan, its own obj-san tree
+S=tools/audit-harness/pivot_sweep.py
+python3 $S run     --bin bin/japanosint-san --out .run/pivot-sweep.jsonl --jobs 6 --resume
+python3 $S run     --bin bin/japanosint-san --out .run/pivot-sweep.jsonl --probe-shapes
+python3 $S rejudge --bin bin/japanosint .run/pivot-sweep.jsonl      # offline; prints CHANGED lines
+python3 $S summary .run/pivot-sweep.jsonl --tsv ../docs/pivot-sweep-<date>.tsv
+```
+
+**What it enforces.** The work list is `./bin/japanosint --list-pivots` —
+`registry_is_entity_pivot()`, the one definition, with the entity types each
+card derives — so nothing registered as a pivot can be left out, and a pivot
+the card leaves unlabelled is called anyway and says so. Each call is its own
+process with a time limit, a file-size limit and a scratch database, so a
+hang, a crash or a sanitizer abort costs one line. A sanitizer report is
+filed by its first frame INSIDE this tree (the first frame of a
+use-after-free is `strlen`). The per-host gate is kept by the tool, because
+`core/hostgate.c` lives in one process and the sweep is 2,231 of them: one
+call in flight per upstream host, a gap between starts, a 429 doubling it,
+and `--shard i/n` splitting by HOST. An unset key is not worked around — the
+gate is the code under test, makes no request, and the line is `GATED`.
+
+**The verdict is replayable.** `osint_result` now carries what `success` and
+`error` were decided from (`run_rc`, `emitted`, `refused`, `hosts`,
+`hosts_ok`; `--dispatch` prints them last), and the decision itself is
+`dispatch_verdict()`, called by the live path and by `osint_rejudge()` —
+`./bin/japanosint --rejudge <jsonl>`, no database, no network. `test_rejudge.c`
+dispatches seven fixture pivots for real and requires each replay to agree,
+so "0 changed" means the deciding code did not change and not that the replay
+is a different function. A change to what counts as a record is measured
+against every recorded answer in seconds. **Relevance is the exception**:
+`relevance-suspect` needs the embedding half, so offline only the
+deterministic step runs (`relev_lexical()`, which `relev_check()` now calls
+too) and it is reported as a count, never as that verdict.
+
+**What the first run found** (`docs/pivot-sweep-2026-12-04.md`, table beside
+it). 2,231 calls: 697 `DATA`, 614 `NO_DATA`, 459 `FETCH_FAILED`, 194 `GATED`,
+170 `SERVICE_ERROR`, 79 `NOT_ASKED`, 18 `TIMEOUT`. Seven memory-safety
+defects, all fixed:
+
+* **A heap overflow on the write side in `lib/jsonbig.h`**, on the path every
+  JSON-mode hpengine body takes before anything has decided it is JSON. The
+  function sized its output in one pass and wrote it in another, and the two
+  disagreed about where a quoted literal ends. **Two passes over one input
+  are two readers of one thing (rule 4c) — give them one scanner.**
+* **Six use-after-frees of one shape**, a `jo_sv()` string printed after
+  `cJSON_Delete()` of its tree. **`jo_sv()` returns a pointer into the tree:
+  log before you delete.** Two of the six are scheduled feeds
+  (`aws-ip-ranges`, `gcp-ip-ranges`) and ended every run that way; the
+  `use-after-delete` lint written from the first three found them.
+
+None of the six was provoked by the first pass. They are hand-written pivots
+that refuse a word, and **2,081 of the 2,231 pivots carry no entity type on
+their card**, so a word is what the sweep had to ask. The probe pass exists
+because of that: 79 pivots made no request for their sample, and offered
+eight shapes 56 of them made one — which is both where three of the defects
+were and a per-pivot record of what each card could declare.
+
+Behavioural findings are in the docs file and are NOT fixed: the four
+`BREACH_INDEX_*` services answer `{"found":false}` as a successful record
+(`BREACH_INDEX_PHONE` for an IP address and a CVE id as well); a family of
+pivots takes the DIGITS of any entity (`8.8.8.8` returned the Romanian company
+with CUI 8888 and Swiss postcode 8888); `param:address` labels seven
+blockchain-address rows as taking a `place`; `CLOUDFLARE_DNS_QUERY` mines the
+echoed `Question` and discards `Answer`.
+
+**What it does not cover.** One sample per pivot, and for 1,864 of them a
+word: a `FETCH_FAILED` there is as often a 404 for an id that does not exist
+as a dead source — 270 of the 459 are HTTP 404 or 400. Pages past
+`--page-max` (3). Leaks (`detect_leaks=0`; a one-shot process leaks its
+registry by design). Races (`make tsan`). The scheduled registry — where two
+of the seven defects were. Anything behind a key: 194 pivots answered
+`needs_credential` and their parse code never ran. `link_only`,
+`says_failed`, `no_fetch` and the lexical count are heuristics for a human.
+`local_egress` (55 calls here) is a verdict about the machine the sweep ran
+on. And a recoverable UBSan report in vendored `third_party/sqlite3.c`
+(`balance_nonroot`) is carried as a flag, not as a finding against this tree.
+
 ## Embedding pipeline and tenancy (audit of 2026-10-02)
 
 `embedding-backfill` (core/embed_pod.c) embeds new and changed rows into
@@ -6832,7 +7107,7 @@ never put two models' vectors in one index — image vectors have their own.
 | index | holds | read by |
 | --- | --- | --- |
 | `intel_vec_v2` | items; `tenant_id` partition, `source_id`/`ts`/`record_type` filter INSIDE the search (the old `intel_vec` is migrated by copy, not re-embedded) | `/api/intel/semantic` (+filters), `sort=hybrid`, `/items/:uid/similar`, `/cases/:id/related`, Nearby `q`, `/timeline?q=`, the corpus lookup, prompt record ranking, stories/novelty, semantic alerts |
-| `service_vec` | every registered source's card (kind pivot/scheduled/pod, aliases from `core/service_aliases.c`), incremental | phase-1 and per-round routing (pivots only), `/api/sources/semantic`, `service_vec_route_sources`, canonical category votes, layer review, `batch_exclusions.py --semantic` |
+| `service_vec` | every registered source's card (kind pivot/scheduled/pod, aliases from `core/service_aliases.c`), incremental | phase-1 routing (pivots only; type-first since 2026-12-04, below) and per-round routing, `/api/sources/semantic`, `service_vec_route_sources`, canonical category votes, layer review, `batch_exclusions.py --semantic` |
 | `entity_vec` | entity name + romaji, partitioned by type | merge candidates for the LLM judge (nothing auto-merges), `/api/entities/search?mode=hybrid` |
 | `fewshot_vec`, `anomaly_vec` | the analysis examples (`grammars/fewshot_analysis.jsonl`), past anomalies | per-query few-shot selection, triage memory |
 
@@ -6980,6 +7255,79 @@ answered before auth; unset, no CORS header is sent at all. It used to be a
 hard-coded `*` on every reply — a cross-origin deployment of the web client
 (`VITE_API_HOST`) must now set the variable. Local dev goes through the Vite
 proxy and needs nothing.
+
+## Search routing: type first, then check what the model said (2026-12-04)
+
+The phase-1 menu was the 60 pivots nearest the RAW QUERY, and the model's
+entities went from its JSON straight to `add_task`. Both are right for a
+sentence and wrong for what a search box mostly receives — a bare entity,
+whose similarity to a paragraph of English is noise. Four changes, one
+measurement, all in `core/pipeline.c` + `core/route_types.{c,h}`:
+
+* **A routing evaluation set exists**: `docs/routing-eval.tsv`, 63 labelled
+  queries (36 bare entities, 27 sentences) naming the pivots that must ALL be
+  on the menu. `japanosint --route-eval docs/routing-eval.tsv [ctx_tokens]`
+  scores it by calling `osint_phase1_menu()` — the function the search calls —
+  with no LLM. **A change to routing is measured with it before and after**;
+  full readings in `docs/routing-eval-2026-12-04.md`.
+* **The menu is type-first.** The query's SHAPE (whole query, then tokens)
+  names entity types; pivots LABELLED for a type take two thirds of the menu
+  (one third when the type is a GUESS — one to four plain words with no
+  function word are taken as a name), interleaved with the similarity ranking
+  so a budget cut keeps both. When the query IS the entity the typed part is
+  in a fixed order, canonical pivot first; inside a sentence, by similarity.
+  Measured on bge-m3 Q8 (the production model, served by llama-cpp-python
+  rather than launch.sh's llama-server, unit vectors, no prefixes): bare
+  entities with every expected pivot offered went **9 → 35 of 36**, sentences
+  24 → 25 of 27, expected pivots offered 52 → 99 of 103; on
+  nomic-embed-text-v1.5, 4 → 35, 24 → 25, 39 → 99. `JO_ROUTE_TYPED=0`
+  restores the old menu and reproduces the old numbers.
+* **The 9-type card mask could not carry this** and is untouched: it folds
+  domain/IP/ASN/URL into one bit and labels 150 of 2,231 pivots, none of them
+  hand-written. Labels come, in order of authority, from hpengine's own
+  `want` gate (`hp_want_matches`, the test `hp_run` applies), the parameter
+  name the entity token is bound to, and a hand table of 143 hand-written
+  pivots in `core/route_types.c`, each row restating that pivot's own
+  description. **297 of 2,231 pivots are labelled; the other 1,934 are never
+  offered by type and never refused by type.** A new hand-written pivot that
+  takes a shaped entity gets a row there.
+* **Deterministic checks sit between the model and dispatch**
+  (`reconcile_entities`): an entity whose value does not occur in the query
+  (case, whitespace and `-()` ignored) is dropped as invented; the same value
+  twice is folded; a query that is one shaped entity is that entity — also
+  when the analysis produced none, so a bare IP with the model down still gets
+  its pivots; an authoritative shape (email, ip, cve, asn, subnet, mac,
+  coordinates) sets the type, domain/url only swap; a labelled pivot is not
+  dispatched for a shaped type it does not take, and an entity left with
+  nothing gets up to four pivots its type is primary for. Names, companies
+  and free words are left entirely to the model.
+* **A follow-up round's entity must be grounded**: it has to occur in the
+  results text that round was shown, or in the query, under the same
+  normalisation — otherwise it is not dispatched and not written to the
+  entity graph as `pivot_discovered`.
+
+**Every one of those corrections is a stage NOTICE on the run record**
+(`entity_not_in_query`, `entity_duplicate_folded`, `entities_folded_to_query`,
+`entity_taken_from_query_shape`, `entity_type_set_by_shape`,
+`pivot_refused_for_entity_type`, `pivots_assigned_by_entity_type`,
+`chained_entity_not_in_results`) — never silent, and not `degraded`. Rule 2 is
+about data; a value the query does not contain is the model's guess, and a
+pivot run on it attributes someone else's records to this search (4d).
+
+Found on the way: the few-shot examples route to `PORT_SCANNER` and `PRTIMES`,
+which are registered but are not entity pivots, and teach `PASSWORD_CHECKER`
+for an email though it takes a password. Not changed here.
+
+NOT covered: the menu and the checks have not been run against a live
+analysis model (none on the machine) — the checks are pinned on fixed model
+output in `test_route_reconcile.c`; the per-round menus are still similarity
+only; a chained entity is grounded but its pivot is not label-checked; the
+registry-order fallback is not typed (it lists ~640 bare ids at a 16k context
+and already offers 63 of 63); an aircraft registration, a bare IMO number and
+a 法人番号 have no shape; a Japanese sentence written without spaces is one
+token and is guessed to be a name; the hand table was read off descriptions,
+not off each collector's code. Tests: `test_route_types.c`,
+`test_route_reconcile.c`, `test_service_vec.c` (typed menu).
 
 ## Infrastructure audit (W1a–W2a, merged 2026-10-12)
 

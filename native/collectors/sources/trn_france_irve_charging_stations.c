@@ -46,22 +46,12 @@
  * (dataset "Infrastructures de recharge … Données ouvertes QualiCharge",
  * resource 8bb0a6e2…) is a separate upstream and is not read here.
  *
- * THE BODY CEILING (history: the client's 64 MB default is gone since
- * 2026-11-30 and this collector's own 256 MB since 2026-12-02; what is left
- * is the operator's). 100 MB was over core/httpclient.c's 64 MB default, which
- * failed CLOSED (the transfer aborts and nothing is stored). The fetch passes
- * the operator's `http_body_ceiling_bytes` for this source when one is set
- * (ctx->body_ceiling), else none. An explicit $JO_HTTP_MAX_BODY still
- * clamps it, and the ceiling is still enforced on the decompressed stream
- * (static.data.gouv.fr serves the CSV uncompressed anyway). The ceiling is
- * this row's alone and is restored when the fetch returns, so the 64 MB
- * default guarding every other source is untouched — the precedent is
- * od_ods_geonames.c. Measured 2026-10-25 (macOS, `--run`, scratch DB): the
- * 100,262,866-byte file in 2 requests, 143,445 emitted / 143,445 stored, 66 s
- * on an empty database and 7.7 s on the re-run, peak memory footprint 237 MB
- * (max RSS 332 MB) against the paged walk's 162 MB for 10,000 rows. With
- * JO_HTTP_MAX_BODY=67108864 set explicitly the fetch fails closed — rc=-1,
- * nothing stored, the client naming the 64 MB ceiling that bit.
+ * THE BODY. ~100 MB, fetched whole in one request (the client has had no
+ * response-size ceiling since 2026-12-02). Measured 2026-10-25 (macOS, `--run`,
+ * scratch DB): the 100,262,866-byte file in 2 requests, 143,445 emitted /
+ * 143,445 stored, 66 s on an empty database and 7.7 s on the re-run, peak
+ * memory footprint 237 MB (max RSS 332 MB) against the paged walk's 162 MB for
+ * 10,000 rows.
  *
  * THE PARSE. One csv_parse over the whole file would build a cJSON node per
  * cell — ~7.5 million, gigabytes — so the file is cut into slices of whole
@@ -88,10 +78,6 @@
 #define IRVE_META_URL "https://www.data.gouv.fr/api/1/datasets/" IRVE_DATASET \
                       "/resources/" IRVE_RESOURCE "/"
 #define IRVE_PERMALINK "https://www.data.gouv.fr/api/1/datasets/r/" IRVE_RESOURCE
-/* 100 MB measured. No ceiling of this collector's own since 2026-12-02: the
- * 256 MB it passed dates from the HTTP client's 64 MB default, which is gone,
- * so it had become a limit only this source had. An operator's per-source
- * limit (ctx->body_ceiling) or $JO_HTTP_MAX_BODY still applies. */
 /* Records per csv_parse_wellformed() call — a memory bound on one parse, not
  * on the run: every slice is read. */
 #define IRVE_SLICE 2000
@@ -272,19 +258,14 @@ static void irve_emit(void *ud, const cJSON *row) {
   cJSON_Delete(pr);
 }
 
-/* GET the whole file under this call's own body ceiling. The body is taken
+/* GET the whole file. The body is taken
  * over from the response rather than copied: a strdup would hold the file
  * twice at the peak. */
 static char *irve_fetch(const source_ctx *ctx, const char *url, size_t *len) {
   http_response r = {0};
-  int rc = http_request_max(ctx->http, "GET", url, NULL, NULL, 0, 600000, 2,
-                            ctx->body_ceiling, &r);
+  int rc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 600000, 2, &r);
   if (rc != 0 || r.status < 200 || r.status >= 300 || !r.body) {
-    /* core/httpclient.c logs the ceiling that bit ("response exceeded N byte
-     * ceiling") on the line before this one, when one did. */
-    fprintf(stderr, "[" IRVE_ID "] GET %s failed: status=%ld transport=%d "
-            "(a body ceiling applies only when this source's "
-            "http_body_ceiling_bytes setting or $JO_HTTP_MAX_BODY sets one)\n",
+    fprintf(stderr, "[" IRVE_ID "] GET %s failed: status=%ld transport=%d\n",
             url, r.status, http_last_transport_error());
     http_response_free(&r);
     return NULL;

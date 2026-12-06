@@ -114,6 +114,27 @@ int main(void) {
        strcmp(cJSON_GetObjectItem(d, "a")->valuestring, cJSON_GetObjectItem(d, "b")->valuestring) != 0,
        "LIB-08: two ids differing in the last digit stay distinct after parsing");
     cJSON_Delete(d);
+    /* The count and the writer are ONE scan (2026-12-04). Two lossy literals
+     * joined by '-' or '+' — not JSON, but this runs on a body before anything
+     * has decided it is JSON — were counted as one and written as two: a
+     * 2-byte heap overflow per extra literal. The byte count is asserted here
+     * so the plain build fails on it too, not only the ASan job. */
+    static const char *const chained[] = {
+      "{\"range\":1234567890123456781-1234567890123456782}",
+      "1234567890123456781-1234567890123456782-1234567890123456783",
+      "x 1234567890123456781+1234567890123456782 y",
+      "[1234567890123456781,-1234567890123456782]",
+      "<td>12345678901234567891-12345678901234567892</td>",
+    };
+    static const size_t want_extra[] = { 4, 6, 4, 4, 4 };
+    int chain_ok = 1;
+    for (size_t t = 0; t < sizeof chained / sizeof *chained; t++) {
+      char *c = jo_json_quote_bigints(chained[t]);
+      size_t extra = jo_json_bigint_extra(chained[t]);
+      if (!c || extra != want_extra[t] || strlen(c) != strlen(chained[t]) + extra) chain_ok = 0;
+      free(c);
+    }
+    ok(chain_ok, "LIB-08: chained lossy literals — the bytes counted are the bytes written");
   }
   /* LIB-01 / LIB-07: xlsx */
   {

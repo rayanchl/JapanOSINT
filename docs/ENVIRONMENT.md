@@ -193,7 +193,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_HP_DETAIL_MAX` |  | `lib/hpengine.c` |
 | `JO_HP_DETAIL_SEC` |  | `lib/hpengine.c` |
 | `JO_HTTP_BLOCK_PRIVATE` |  | `core/hostgate.c` |
-| `JO_HTTP_MAX_BODY` |  | `core/httpclient.c` |
 | `JO_HTTP_MAX_WORKERS` |  | `core/httpd.c` |
 | `JO_IMAGE_EMBED_MAX_WALK` | `512` | `core/image_vec.c` |
 | `JO_INGEST_BATCH` | `64` | `core/scheduler.c` |
@@ -245,6 +244,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_ROUTE_BUILD_INLINE` |  | `core/service_vec.c` |
 | `JO_ROUTE_SEMANTIC` |  | `core/service_vec.c`, `core/service_vec_pod.c` |
 | `JO_ROUTE_TOPK` |  | `core/service_vec.c` |
+| `JO_ROUTE_TYPED` |  | `core/pipeline.c` |
 | `JO_RSS_MAX_ITEMS` |  | `collectors/feed/generated/vsrc16_jp_research_1.c`, `lib/rss_atom.c` |
 | `JO_SANC_MAX_ITEMS` |  | `collectors/sources/sanc_common.inc` |
 | `JO_SANC_MAX_ROWS` |  | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_uk_sanctions_list.c` |

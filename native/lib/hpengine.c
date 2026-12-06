@@ -132,11 +132,45 @@ static char *hp_b64_userpass(const char *s) {
   return out;
 }
 
+/* A coordinate entity: exactly two decimal numbers, "35.68,139.76" or
+ * "35.68 139.76", latitude first, each within its range. Anything else leaves
+ * both NULL, and hp_needs_missing() then keeps a {qlat}/{qlon} row from firing
+ * a half-built URL — the same contract {qd} and {qh} have. It exists because a
+ * reverse geocoder or a radius query takes latitude and longitude as TWO
+ * parameters and an entity is ONE string: before it such an endpoint could not
+ * be written as a row at all (batch 70 recorded five as inexpressible). */
+static void hp_latlon_of(const char *e, char **lat, char **lon) {
+  *lat = *lon = NULL;
+  if (!e) return;
+  char *end1 = NULL, *end2 = NULL;
+  while (*e == ' ') e++;
+  const char *a = e;
+  double la = strtod(a, &end1);
+  if (end1 == a) return;
+  const char *b = end1;
+  while (*b == ' ' || *b == ',' || *b == ';') b++;
+  if (b == end1) return;                       /* no separator at all */
+  double lo = strtod(b, &end2);
+  if (end2 == b) return;
+  while (*end2 == ' ') end2++;
+  if (*end2) return;                           /* trailing text: not a pair */
+  if (la < -90.0 || la > 90.0 || lo < -180.0 || lo > 180.0) return;
+  for (const char *p = a; p < end1; p++) if (!strchr("+-.0123456789", *p)) return;
+  for (const char *p = b; p < end2 && *p != ' '; p++) if (!strchr("+-.0123456789", *p)) return;
+  size_t n1 = (size_t)(end1 - a), n2 = 0;
+  while (b[n2] && b[n2] != ' ') n2++;
+  *lat = malloc(n1 + 1); *lon = malloc(n2 + 1);
+  if (!*lat || !*lon) { free(*lat); free(*lon); *lat = *lon = NULL; return; }
+  memcpy(*lat, a, n1); (*lat)[n1] = 0;
+  memcpy(*lon, b, n2); (*lon)[n2] = 0;
+}
+
 /* Derived forms of the pivot entity. Every pointer member is malloc'd or NULL.
  * The scalars below them drive the {date…} and {page}/{offset…} tokens. */
 typedef struct {
   char *raw, *enc, *digits, *cik10, *host, *user, *lower, *upper, *nospace,
        *key, *keyb64;
+  char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
   int    tz_min;     /* minutes east of UTC the date is rendered in          */
   int    day_shift;  /* steps taken back by date_back …                      */
@@ -234,6 +268,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->raw); free(v->enc); free(v->digits); free(v->cik10); free(v->host);
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
+  free(v->lat); free(v->lon);
   memset(v, 0, sizeof *v);
 }
 
@@ -413,6 +448,7 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *l = hp_case_of(entity, 0); if (l) { v->lower = hp_urlenc(l); free(l); }
   char *U = hp_case_of(entity, 1); if (U) { v->upper = hp_urlenc(U); free(U); }
   char *ns = hp_nospace_of(entity); if (ns) { v->nospace = hp_urlenc(ns); free(ns); }
+  hp_latlon_of(entity, &v->lat, &v->lon);
   if (key) { v->key = hp_urlenc(key); v->keyb64 = hp_b64_userpass(key); }
 }
 
@@ -585,6 +621,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "ql"))     sub = v->lower;
         else if (!strcmp(tok, "qU"))     sub = v->upper;
         else if (!strcmp(tok, "qn"))     sub = v->nospace;
+        else if (!strcmp(tok, "qlat"))   sub = v->lat;
+        else if (!strcmp(tok, "qlon"))   sub = v->lon;
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
         else if (extra_name && !strcmp(tok, extra_name)) sub = extra_val;
@@ -608,8 +646,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
 /* Does a template need a token we could not derive? (e.g. {qh} on a person's
  * name). Such a row must not fire a request against a half-built URL. */
 static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
-  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", NULL };
-  const char *vals[] = { v->digits, v->cik10, v->host, v->user };
+  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}", NULL };
+  const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon };
   if (!tmpl) return 0;
   for (int i = 0; toks[i]; i++)
     if (strstr(tmpl, toks[i]) && !vals[i]) return 1;
@@ -6387,6 +6425,18 @@ dated_restart:;
         char *ev = hp_urlenc(st.next_url);
         nextp = hp_expand(s->next_tmpl, &vars, "v", ev ? ev : st.next_url);
         free(ev);
+        if (s->next_body && *s->next_body && body) {
+          free(page_body);
+          page_body = hp_expand(s->next_body, &vars, "v", st.next_url);
+        }
+        free(st.next_url);
+      } else if (s->next_body && *s->next_body && body) {
+        /* The cursor is spent in the BODY of the next POST and the URL does
+         * not change (OSV: {"page_token":"…"}). {v} is the token as the
+         * upstream sent it, not URL-encoded: it is going into a body. */
+        free(page_body);
+        page_body = hp_expand(s->next_body, &vars, "v", st.next_url);
+        nextp = strdup(page_url);
         free(st.next_url);
       } else {
         nextp = st.next_url;
@@ -6934,11 +6984,6 @@ date_step_back:
       /* the scheduler's record carried this and hp's did not */
       cJSON_AddStringToObject(p, "tls_remedy", http_tls_cause_remedy(first_tls));
     }
-    /* Our own ceiling aborting a transfer is not a transport finding. */
-    if (first_status <= 0 && http_last_body_over()) {
-      cJSON_AddBoolToObject(p, "body_ceiling_hit", 1);
-      cJSON_AddStringToObject(p, "body_ceiling_remedy", "the response was larger than the body ceiling in force ($JO_HTTP_MAX_BODY, this source's own response size limit, or a ceiling its collector passes) and the transfer was aborted by this client, not by the network: raise or clear that limit");
-    }
     cJSON_AddStringToObject(p, "outcome",
       first_status == 0
         ? "the request was never made — the row needed a token it could not build"
@@ -7315,6 +7360,12 @@ static const char *hp_want_name(hp_want w) {
   }
   return "unknown";
 }
+/* The entity shape gate, for a caller that wants to know BEFORE dispatch
+ * whether a row would fire (core/route_types.c): the same hp_matches() hp_run
+ * applies, so the answer cannot drift from what the engine then does. */
+int hp_want_matches(hp_want w, const char *entity) { return hp_matches(w, entity); }
+const char *hp_want_label(hp_want w) { return hp_want_name(w); }
+
 static void hp_desc_str(cJSON *o, const char *k, const char *v) {
   if (v && *v) cJSON_AddStringToObject(o, k, v);
 }
@@ -7451,6 +7502,7 @@ char *hp_describe_json(const char *id) {
   cJSON_AddStringToObject(pg, "strategy", strategy);
   hp_desc_str(pg, "next_path", s->next_path);
   hp_desc_str(pg, "next_tmpl", s->next_tmpl);
+  hp_desc_str(pg, "next_body", s->next_body);
   hp_desc_str(pg, "page_param", s->page_param);
   hp_desc_int(pg, "page_start", s->page_start);
   hp_desc_int(pg, "page_zero_based", s->page_zero_based);

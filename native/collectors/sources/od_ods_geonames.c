@@ -59,23 +59,12 @@ static const char *const SUM_KEYS[]   = { "cou_name_en", "country_code", NULL };
  * no id key, no date key and no geometry, and this row needs all three
  * (`geoname_id`, `modification_date`, and R2 coordinates). Streaming it would
  * buy complete coverage at the price of 171,176 mis-keyed, undated, unplaced
- * rows, so the body is buffered under a per-call ceiling instead
- * (http_request_max, core/httpclient.h) and every field mapping below is the
- * one the paged version measured. A keyed streaming emit would make the
- * ceiling unnecessary; that is the follow-up, not this commit.
- *
- * (That per-call ceiling is no longer passed: see the note below.) */
+ * rows, so the body is buffered whole and every field mapping below is the
+ * one the paged version measured. (It was fetched under a per-call body
+ * ceiling until 2026-12-02; the client has none now.) */
 #define GEONAMES_JSONL \
   "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/" \
   "geonames-all-cities-with-a-population-1000/exports/jsonl"
-/* 111 MB measured. This collector passed its own 192 MB ceiling while the
- * HTTP client's default was 64 MB; the client has had no default ceiling
- * since 2026-11-30, so that number had become a LOWER limit than everything
- * else in the tree gets, and it is gone (2026-12-02). What applies now is what
- * applies to every source: an operator's own limit for this source
- * (ctx->body_ceiling, key http_body_ceiling_bytes) or $JO_HTTP_MAX_BODY, and
- * otherwise none. */
-
 static int run(const source_ctx *ctx, intel_sink *sink) {
   od_rowspec sp = {0};
   sp.record_type = "gazetteer-place";
@@ -86,7 +75,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   sp.id_key = "geoname_id";
   sp.date_key = "modification_date";
 
-  char *body = feed_get_text_max(ctx->http, GEONAMES_JSONL, 600000, ctx->body_ceiling);
+  char *body = feed_get_text(ctx->http, GEONAMES_JSONL, 600000);
   /* THE EXPORT IS PREFERRED, NOT REQUIRED, and that is deliberate.
    *
    * Measured 2026-10-20 from the authoring container: three attempts, three

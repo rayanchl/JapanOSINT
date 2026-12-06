@@ -722,7 +722,7 @@ char *csv_decode_charset(const char *buf, size_t len, const char *from) {
  * this on the Machi BBS boards (machi.to transcoded to mojibake where open2ch
  * did not, from the same code path) and switched to CP932 — but this function
  * is the OTHER copy of the same decision: feedlib's feed_get_text /
- * feed_get_text_max / feed_get_json_h / feed_post_json, lib/rss_atom.c and
+ * feed_get_text / feed_get_json_h / feed_post_json, lib/rss_atom.c and
  * jocore.h's jo_get() all reach it, and it kept the strict name. Found by an
  * audit that read every Shift_JIS decode in the tree; measured with iconv(1)
  * on 2026-11-07: `printf '\x87\x40' | iconv -f SHIFT_JIS` fails ("illegal

@@ -91,8 +91,7 @@ static void add_num(cJSON *o, const char *k, const char *v) {
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   http_response hr = {0};
-  int rc = http_request_max(ctx->http, "GET", WTR_URL, NULL, NULL, 0, 600000, 1,
-                            ctx->body_ceiling, &hr);
+  int rc = http_request(ctx->http, "GET", WTR_URL, NULL, NULL, 0, 600000, 1, &hr);
   if (rc != 0 || hr.status != 200 || !hr.body) {
     fprintf(stderr, "[ofcom-wtr] http status=%ld\n", hr.status);
     http_response_free(&hr);

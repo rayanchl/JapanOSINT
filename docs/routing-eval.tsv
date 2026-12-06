@@ -1,0 +1,93 @@
+# docs/routing-eval.tsv — which pivots a query must be OFFERED.
+#
+# population<TAB>query<TAB>pivot ids that must ALL be on the phase-1 menu the
+# analysis model is shown, '|'-separated. Scored by
+#
+#   native/bin/japanosint --route-eval docs/routing-eval.tsv [ctx_tokens]
+#
+# which calls osint_phase1_menu() (core/pipeline.c) — the function the search
+# pipeline itself calls — and needs no LLM: a pivot that is not on the menu
+# cannot be chosen however good the model is.
+#
+# Two populations, because they fail differently:
+#   bare      the entity and nothing else — what a search box mostly receives.
+#             Nearest-neighbour retrieval has nothing to hold on to here: the
+#             similarity of "8.8.8.8" to a paragraph of English is noise.
+#   sentence  an entity inside a question, or a question with a name in it.
+#             This is what similarity is good at, and what a change made for
+#             the bare case must not make worse.
+#
+# RULES THIS SET IS WRITTEN TO.
+#  1. Every id is a registered entity pivot (--route-eval exits 1 otherwise,
+#     and tests/unit/test_route_types.c checks it) whose own row says it takes
+#     that entity — read off the description, not inferred from the id.
+#  2. The expected pivots are the canonical ones for the type, not every pivot
+#     that could accept it: this measures "is the obvious service offered",
+#     which is the question a user would ask of a wrong answer.
+#  3. It is a regression set written alongside the type-first menu
+#     (2026-12-04), not a benchmark: the queries were chosen by the author of
+#     the change. A score on it says the cases listed work, and nothing about
+#     cases not listed.
+bare	8.8.8.8	IP_GEOLOCATION|IP_REPUTATION|ASN_LOOKUP|REVERSE_DNS
+bare	1.1.1.1	IP_GEOLOCATION|SHODAN_SEARCH|TOR_EXIT_CHECK
+bare	185.220.101.1	IP_REPUTATION|THREAT_INTEL|GREYNOISE_COMMUNITY
+bare	2001:4860:4860::8888	IP_GEOLOCATION|REVERSE_DNS
+bare	example.org	DOMAIN_WHOIS|DNS_RECORDS
+bare	github.com	DOMAIN_WHOIS|DNS_RECORDS|SUBDOMAIN_FINDER|CERTIFICATE_TRANSPARENCY
+bare	toyota.co.jp	DOMAIN_WHOIS|SSL_ANALYZER|DOMAIN_AGE
+bare	https://example.com/login	URL_ANALYZER|WAYBACK_MACHINE
+bare	https://www.mofa.go.jp/press/release.pdf	PDF_ANALYZER|WAYBACK_MACHINE
+bare	john.doe@example.com	SOCIAL_EMAIL|BREACH_INDEX_EMAIL
+bare	tanaka@example.co.jp	SOCIAL_EMAIL|EMAILREP_LOOKUP
+bare	+81312345678	PHONE_LOOKUP|CARRIER_LOOKUP
+bare	+1 415 555 0132	PHONE_LOOKUP
+bare	03-1234-5678	PHONE_LOOKUP|PHONE_REPUTATION
+bare	CVE-2021-44228	cve-program-record-api|NVD_CVE|EPSS_SCORES
+bare	CVE-2024-3094	REDHAT_CVE|NVD_CVE
+bare	AS15169	BGP_LOOKUP|RDAP_ASN
+bare	AS2497	BGPVIEW|RIPE_WHOIS_SEARCH
+bare	192.0.2.0/24	IRR_EXPLORER_PREFIX
+bare	d41d8cd98f00b204e9800998ecf8427e	HASH_LOOKUP|MALWARE_ANALYSIS
+bare	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	HASH_LOOKUP|IOC_LOOKUP|HYBRIDANALYSIS_HASH
+bare	00:1A:2B:3C:4D:5E	MAC_VENDOR_LOOKUP|WIFI_LOOKUP
+bare	35.6812, 139.7671	REVERSE_GEOCODING|BIGDATACLOUD_REVERSE
+bare	48.8566,2.3522	REVERSE_GEOCODING
+bare	0x742d35Cc6634C0532925a3b844Bc454e4438f44e	CRYPTO_TRACKER|ETHERSCAN_BALANCE
+bare	1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	CRYPTO_TRACKER
+bare	John Smith	PERSON_SEARCH|SANCTIONS_CHECK
+bare	Taro Yamada	PERSON_SEARCH
+bare	田中太郎	PERSON_SEARCH
+bare	Acme Corporation	COMPANY_SEARCH|COMPANY_LOOKUP
+bare	Toyota Motor Corporation	COMPANY_SEARCH|LEI_SEARCH
+bare	トヨタ自動車	GBIZINFO
+bare	torvalds	SOCIAL_USERNAME|GITHUB_USER
+bare	john_doe99	SOCIAL_USERNAME|WHATSMYNAME
+bare	IMO 9074729	VESSEL_TRACKER
+bare	JA8089	FLIGHT_TRACKER|ADSBDB_AIRCRAFT
+sentence	who owns example.org	DOMAIN_WHOIS
+sentence	check 8.8.8.8 for abuse reports	IP_REPUTATION
+sentence	where is 203.0.113.7 located	IP_GEOLOCATION
+sentence	is 185.220.101.1 a tor exit node	TOR_EXIT_CHECK
+sentence	is 45.33.32.156 a known scanner	GREYNOISE_COMMUNITY
+sentence	find subdomains of github.com	SUBDOMAIN_FINDER
+sentence	what certificates were issued for example.com	CERTIFICATE_TRANSPARENCY
+sentence	resolve www.example.com	DNS_RECORDS
+sentence	what technologies does shopify.com run	TECH_STACK_DETECTION
+sentence	old versions of https://example.com/about	WAYBACK_MACHINE
+sentence	has john.doe@example.com been in a data breach	BREACH_INDEX_EMAIL|SOCIAL_EMAIL
+sentence	which carrier is +81 90 1234 5678 on	CARRIER_LOOKUP
+sentence	is CVE-2021-44228 being exploited	EPSS_SCORES|cve-program-record-api
+sentence	is this file malware d41d8cd98f00b204e9800998ecf8427e	HASH_LOOKUP
+sentence	who makes the device with MAC 00:1A:2B:3C:4D:5E	MAC_VENDOR_LOOKUP
+sentence	what is at 35.6812, 139.7671	REVERSE_GEOCODING
+sentence	who operates AS2497	RDAP_ASN
+sentence	is Viktor Bout sanctioned	SANCTIONS_CHECK
+sentence	company registration details for Rakuten	COMPANY_LOOKUP|COMPANY_SEARCH
+sentence	legal entity identifier for Sony Group	LEI_SEARCH
+sentence	find accounts using the username torvalds	SOCIAL_USERNAME
+sentence	track the vessel EVER GIVEN	VESSEL_TRACKER
+sentence	weather in Osaka	WEATHER_SERVICE
+sentence	recent earthquakes near Sendai	EARTHQUAKE_MONITOR
+sentence	court cases mentioning Elon Musk	COURT_RECORDS
+sentence	news about SoftBank	NEWS_AGGREGATOR
+sentence	papers by Shinya Yamanaka	ACADEMIC_SEARCH
