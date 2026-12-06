@@ -1193,8 +1193,12 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   const char *aschema = dynschema ? dynschema : schema_load("osint_analysis");
   llm_status ast = LLM_ERR_BAD_REQUEST;
   long ahttp = 0;
-  char *araw = m1 ? llm_chat_ex(llm, m1, aschema, 2048, 0.2, llm_timeout_ms(),
-                                &ast, &ahttp)
+  /* Pinned to its own slot when the server runs two or more (launch.sh
+   * --parallel): the analysis prompt's fixed head is identical for every
+   * search (core/prompts.c), and a slot that only ever holds it keeps that
+   * head cached between searches. */
+  char *araw = m1 ? llm_chat_slot(llm, m1, aschema, 2048, 0.2, llm_timeout_ms(),
+                                  &ast, &ahttp, llm_analysis_slot(llm))
                   : NULL;
   free(dynschema);
   free(m1);

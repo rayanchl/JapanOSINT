@@ -36,6 +36,16 @@ void llm_init(llm_client *c, http_client *http); /* base from LLM_BASE_URL */
  * that generates on a thread of its own is not seen. */
 long llm_generation_count(void);
 
+/* /props `total_slots` of this client's server (its --parallel), read with
+ * n_ctx and cached the same way; 0 when unknown. */
+int llm_total_slots(llm_client *c);
+
+/* The slot the phase-1 analysis is pinned to (`id_slot`), or -1 for "let the
+ * server choose": 0 when the server reports two or more slots, else -1.
+ * JO_LLM_ANALYSIS_SLOT=<n> picks another slot (ignored when the server has
+ * no such slot), a negative value turns pinning off. */
+int llm_analysis_slot(llm_client *c);
+
 /* Suggestion path: base from LLM_SUGGEST_BASE_URL, else LLM_BASE_URL, else
  * default — lets /api/search/suggest hit a dedicated small-model server so it
  * never contends with the pipeline's llama-server. */
@@ -137,6 +147,13 @@ char *llm_chat(llm_client *c, const char *messages_json, const char *json_schema
 char *llm_chat_ex(llm_client *c, const char *messages_json,
                   const char *json_schema, int max_tokens, double temperature,
                   int timeout_ms, llm_status *out_status, long *out_http);
+
+/* llm_chat_ex pinned to a server slot (`id_slot`; -1 = the server chooses,
+ * which is llm_chat_ex). Every chat request also asks for `cache_prompt`. */
+char *llm_chat_slot(llm_client *c, const char *messages_json,
+                    const char *json_schema, int max_tokens, double temperature,
+                    int timeout_ms, llm_status *out_status, long *out_http,
+                    int id_slot);
 
 int  llm_healthy(llm_client *c); /* GET /health */
 

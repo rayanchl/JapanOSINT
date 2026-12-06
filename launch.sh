@@ -62,6 +62,14 @@ JO_DB_FROM_CALLER="${JO_DB:-}"
 : "${LLAMA_MODEL:=$REPO/models/Qwen3.8-27B-Q8_0.gguf}"
 : "${LLAMA_PORT:=8080}"
 : "${LLAMA_CTX:=16384}"
+# Slots on the main server (2026-12-07). 2 = the phase-1 analysis keeps a slot
+# of its own (the binary pins it there with id_slot when /props reports >= 2
+# total_slots), so its fixed prompt head stays in that slot's KV cache from one
+# search to the next instead of being evicted by a follow-up round or a
+# synthesis. LLAMA_CTX stays the PER-SLOT context: llama-server divides
+# --ctx-size across slots, so it is started with LLAMA_CTX x LLAMA_PARALLEL —
+# the KV cache's memory grows by the same factor. 1 restores the old launch.
+: "${LLAMA_PARALLEL:=2}"
 : "${LLAMA_HOST:=127.0.0.1}"
 # Suggest LLM pod — dedicated small/fast model for /api/search/suggest so it
 # never contends with the pipeline's 20B (falls back to LLM_BASE_URL in-binary)
@@ -266,9 +274,11 @@ ${G}LLM / LLAMA POD${NC}
   LLM_MODEL=${LLM_MODEL:-<unset>}   LLM_HEAVY_CONCURRENCY  LLM_MID_CONCURRENCY
   LLAMA_BIN=$LLAMA_BIN
   LLAMA_MODEL=$LLAMA_MODEL
-  LLAMA_PORT=$LLAMA_PORT  LLAMA_CTX=$LLAMA_CTX  LLAMA_HOST=$LLAMA_HOST
+  LLAMA_PORT=$LLAMA_PORT  LLAMA_CTX=$LLAMA_CTX (per slot)  LLAMA_HOST=$LLAMA_HOST
+  LLAMA_PARALLEL=$LLAMA_PARALLEL        slots; the analysis is pinned to slot 0 when >= 2
   launch args: -m <model> --port $LLAMA_PORT --host $LLAMA_HOST \\
-               --ctx-size $LLAMA_CTX --jinja --reasoning-format auto -fa auto
+               --parallel $LLAMA_PARALLEL --ctx-size $((LLAMA_CTX * LLAMA_PARALLEL)) \\
+               --jinja --reasoning-format auto -fa auto
 
 ${G}MAINTENANCE / ENRICH POD${NC}
   In-process: the server scheduler runs source 'llm-enricher' every 300s
@@ -456,7 +466,9 @@ cmd_llama(){
   [ -x "$LLAMA_BIN" ]   || die "llama-server missing/not executable: $LLAMA_BIN"
   [ -f "$LLAMA_MODEL" ] || die "model missing: $LLAMA_MODEL"
   local lg; lg="$(logfile llama)"; : >"$lg"
-  say "llama: $(basename "$LLAMA_BIN")  $(basename "$LLAMA_MODEL")  :$LLAMA_PORT (ctx $LLAMA_CTX)"
+  local par="${LLAMA_PARALLEL:-1}"
+  [ "$par" -ge 1 ] 2>/dev/null || par=1
+  say "llama: $(basename "$LLAMA_BIN")  $(basename "$LLAMA_MODEL")  :$LLAMA_PORT (ctx $LLAMA_CTX per slot x $par slot(s))"
   # dylibs sit beside the binary → DYLD_LIBRARY_PATH so dyld finds
   # libllama/libggml*. exec-chain keeps ONE pid (subshell→nohup→env→
   # llama-server, all exec, no fork) so $! is the real llama-server, not a
@@ -464,7 +476,8 @@ cmd_llama(){
   local libdir; libdir="$(dirname "$LLAMA_BIN")"
   ( cd "$libdir" && exec nohup env "DYLD_LIBRARY_PATH=$libdir:${DYLD_LIBRARY_PATH:-}" \
       "$LLAMA_BIN" -m "$LLAMA_MODEL" --port "$LLAMA_PORT" --host "$LLAMA_HOST" \
-      --ctx-size "$LLAMA_CTX" --jinja --reasoning-format auto -fa auto \
+      --parallel "$par" --ctx-size "$((LLAMA_CTX * par))" \
+      --jinja --reasoning-format auto -fa auto \
       >>"$lg" 2>&1 ) &
   echo $! >"$(pidfile llama)"
   say "llama: loading $(du -h "$LLAMA_MODEL" 2>/dev/null | cut -f1) model — waiting up to ${LLAMA_WAIT}s for /health"
