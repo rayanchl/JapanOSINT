@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 114540 sources)
+# collector census - ./bin/japanosint --collector-census (registry 114555 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -448,6 +448,8 @@ hp3b70_coords	3	environment:1;geospatial:1;safety:1
 hp3b70_handlers	2	corporate:1;transport:1
 hp3b70_keyed	14	cyber:6;threat:4;environment:1
 hp3b70_reffeeds	87	cyber:42;business:17;government:7
+hp3b70_refsearch	13	cyber:6;corporate:2;research:2
+hp3b70_unproven	2	media:1;news:1
 hp3b71_nhsbsa	69	health:69
 hp3b71_socrata	2745	open-data:2745
 hp_americas_deep	20	government:14;economy:3;health:2
