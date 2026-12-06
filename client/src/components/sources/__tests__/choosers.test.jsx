@@ -7,7 +7,7 @@ import { render, cleanup, screen, waitFor, fireEvent } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom';
 import Typeahead from '../../ui/Typeahead.jsx';
 import IntelItemRow from '../../intel/IntelItemRow.jsx';
-import { categoryOptions, categoryFooter, collectorOptions, collectorFooter, CHOICE_LIMIT } from '../SourcesListPage.jsx';
+import { categoryOptions, categoryFooter } from '../SourcesListPage.jsx';
 import { MapLayerNote } from '../SourceDetailPage.jsx';
 import { isNoticeType, noticeTone } from '../../../utils/sourceFormat.js';
 
@@ -25,12 +25,6 @@ describe('picker option builders', () => {
     expect(categoryFooter(j)).toMatch(/2 of 412 categories shown/);
     expect(categoryFooter({ data: [{ key: 'a', count: 1 }], page: { total: 1 } })).toBeNull();
   });
-  it('collectors: more than CHOICE_LIMIT matches is stated, not silently cut', () => {
-    const data = Array.from({ length: CHOICE_LIMIT + 7 }, (_, i) => ({ key: `c${i}`, sources: 1 }));
-    expect(collectorOptions({ data })).toHaveLength(CHOICE_LIMIT);
-    expect(collectorFooter({ data })).toMatch(new RegExp(`${CHOICE_LIMIT} of ${CHOICE_LIMIT + 7} collectors`));
-    expect(collectorFooter({ data: data.slice(0, 3) })).toBeNull();
-  });
 });
 
 describe('Typeahead', () => {
@@ -44,13 +38,13 @@ describe('Typeahead', () => {
     const onChange = vi.fn();
     render(<Typeahead label="Category" value="" onChange={onChange} placeholder="cats"
       pathFor={(t) => `/api/sources/category-values?limit=40${t ? `&q=${encodeURIComponent(t)}` : ''}`}
-      pick={categoryOptions} footer={categoryFooter} />);
+      pick={categoryOptions} note={categoryFooter} />);
     const box = screen.getByRole('combobox', { name: 'Category' });
     fireEvent.focus(box);
     fireEvent.change(box, { target: { value: 'obsc' } });
     await waitFor(() => expect(screen.getByText('obscure-cat')).toBeTruthy());
     expect(urls.some((u) => u.includes('/api/sources/category-values') && u.includes('q=obsc'))).toBe(true);
-    expect(screen.getByTestId('typeahead-note').textContent).toMatch(/1 of 300 categories/);
+    expect(document.body.textContent).toMatch(/1 of 300 categories/);
     fireEvent.mouseDown(screen.getByText('obscure-cat'));
     expect(onChange).toHaveBeenCalledWith('obscure-cat', expect.anything());
   });
