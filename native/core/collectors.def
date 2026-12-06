@@ -67,12 +67,12 @@ COLLECTOR("grp_unassigned", "Unassigned — add to core/collectors.def", "未分
           "Collectors the registry carries that collectors.def does not list yet. Should be empty.", NULL)
 
 /* ── collectors (parent = group) ─────────────────────────────────────── */
-/* Government & public administration: 133 collector(s), 25109 sources */
+/* Government & public administration: 134 collector(s), 25124 sources */
 COLLECTOR("frgov_mairies", "France — mairies (municipal councils)", "フランス — 市町村役場", "Town halls (mairies, mairies déléguées) from the service-public.fr local directory; municipal news feeds.", "grp_government")  /* 6185 src; local-gov 6185 */
 COLLECTOR("hp3b44_usgov", "United States — local governments: cities, counties, townships, tribes, districts (batch 44)", NULL, NULL, "grp_government")  /* 2023 src; government 2023 */
 COLLECTOR("hp3b44_ukgov", "United Kingdom — councils, parish & town councils (batch 44)", NULL, NULL, "grp_government")  /* 1714 src; government 1714 */
+COLLECTOR("government", "Government feeds", "政府・自治体フィード", "Scheduled feeds from national and municipal government sites.", "grp_government")  /* 1509 src; government 1078, local-gov 180, transparency 61 */
 COLLECTOR("hp3b47_wdgov", "Worldwide — government agencies and ministries, from Wikidata (batch 47)", NULL, NULL, "grp_government")  /* 1507 src; government 1507 */
-COLLECTOR("government", "Government feeds", "政府・自治体フィード", "Scheduled feeds from national and municipal government sites.", "grp_government")  /* 1505 src; government 1075, local-gov 180, transparency 61 */
 COLLECTOR("hp3b43_jprss", "Japan — municipal & prefectural RSS feeds (batch 43)", NULL, NULL, "grp_government")  /* 1151 src; government 1151 */
 COLLECTOR("frgov_social", "France — municipal social action (CCAS) & care services", "フランス — 社会福祉・自立支援", "CCAS/CIAS, departmental disability and autonomy houses (MDPH, MDA), elder-care information points, family and housing advice.", "grp_government")  /* 1115 src; local-gov 1115 */
 COLLECTOR("hp3b68_asia", "asia (batch 68)", NULL, NULL, "grp_government")  /* 772 src; government 388, corporate 272, news 43 */
@@ -163,6 +163,7 @@ COLLECTOR("hp2_eu_south", "Southern Europe — subsidies, gazettes, public contr
 COLLECTOR("hp3b19_northam", "North America — FCC, EPA & NHTSA records (batch 19)", NULL, NULL, "grp_government")  /* 13 src; government 5, environment 3, transport 3 */
 COLLECTOR("hp3b31_afrgov", "Africa — legal information, debarment lists, municipal finance (batch 31)", NULL, NULL, "grp_government")  /* 12 src; government 11, legal 1 */
 COLLECTOR("hp3b31_assetreg", "Asset registers — forest concessions, land deals, vehicle register (batch 31)", NULL, NULL, "grp_government")  /* 12 src; government 4, transport 4, environment 2 */
+COLLECTOR("hp3b73_cngov", "cngov (batch 73)", NULL, NULL, "grp_government")  /* 11 src; government 11 */
 COLLECTOR("hp3b69_wwgovfeeds", "World — government bodies, feeds declared on hosts already read (batch 69)", NULL, NULL, "grp_government")  /* 10 src; government 10 */
 COLLECTOR("hp3b31_intlbody", "International bodies — OECD, IAEA, World Bank (batch 31)", NULL, NULL, "grp_government")  /* 9 src; government 8, finance 1 */
 COLLECTOR("jp_government", "Japan — government", NULL, NULL, "grp_government")  /* 9 src; government 9 */
@@ -489,7 +490,7 @@ COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生�
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
-/* Health, food & agriculture: 34 collector(s), 4435 sources */
+/* Health, food & agriculture: 34 collector(s), 4382 sources */
 COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veterinary associations (batch 49)", "日本 医師会・薬剤師会・看護協会・獣医師会", NULL, "grp_health")  /* 1041 src; health 1041 */
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
@@ -499,11 +500,11 @@ COLLECTOR("health", "Health", "保健・医療", NULL, "grp_health")  /* 192 src
 COLLECTOR("hp3b49_jpwpwelfare", "Japan — social welfare councils (batch 49)", "日本 社会福祉協議会", NULL, "grp_health")  /* 181 src; health 181 */
 COLLECTOR("frgov_sante", "France — health & occupational-health services", "フランス — 保健・産業保健", "Hospitals, SAMU, occupational-health services, cancer networks, health-insurance funds.", "grp_health")  /* 159 src; health 159 */
 COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NULL, NULL, "grp_health")  /* 119 src; health 119 */
-COLLECTOR("hp3b71_nhsbsa", "nhsbsa (batch 71)", NULL, NULL, "grp_health")  /* 69 src; health 69 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
 COLLECTOR("us_health", "United States — health", NULL, NULL, "grp_health")  /* 24 src; health 24 */
 COLLECTOR("int_health", "International — health", NULL, NULL, "grp_health")  /* 19 src; health 19 */
 COLLECTOR("hp3b21_healthpay", "Health payments — CMS Open Payments (batch 21)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
+COLLECTOR("hp3b71_nhsbsa", "nhsbsa (batch 71)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
 COLLECTOR("agriculture", "Agriculture & wildlife", "農業・野生生物", NULL, "grp_health")  /* 11 src; agriculture 6,  5 */
 COLLECTOR("hp3b21_providerreg", "Health providers — CMS provider data (batch 21)", NULL, NULL, "grp_health")  /* 10 src; health 10 */
 COLLECTOR("osint_health", "OSINT pivots — health", "OSINTピボット — health", "Hand-written entity pivots whose category is health (collectors/sources/, DEFR/DEF rows).", "grp_health")  /* 10 src; health 10 */

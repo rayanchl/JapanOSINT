@@ -1,0 +1,26 @@
+# batch 73 - Chinese government sources rejected from a cloud container and re-probed 2026-12-06 from the repository owner's machine.
+# probe: curl twice per URL (HTTP status, bytes); engine: ./bin/japanosint --run <id> on a scratch database, one run each, 2026-12-06.
+id	url	earlier_rejection	probe_2026_12_06	engine_emitted	engine_stored	bytes	note
+JO73_CN_STI_HUIZHOU	https://sti.huizhou.gov.cn/	batch68 connection reset x2	200 x2	41	41	112471	href_must /content/post_
+JO73_CN_BOLUO	https://www.boluo.gov.cn/	batch68 connection reset x2	200 x2	90	90	167746	href_must /content/post_
+JO73_CN_BY	https://www.by.gov.cn/	batch68 connection reset x2	200 x2	45	45	107351	href_must /content/post_
+JO73_CN_HAIYANG	https://www.haiyang.gov.cn/	batch68 connection reset x2	200 x2	93	93	57327	href_must /art/20
+JO73_CN_HUIDONG	https://www.huidong.gov.cn/	batch68 connection reset x2	200 x2	71	71	120813	links go through proxy.huizhou.gov.cn, stored as given
+JO73_CN_LI_XIAN	https://www.li-xian.gov.cn/	batch68 connection reset x2	200 x2	46	46	139121	href_must /content_
+JO73_CN_NANCHONG	https://www.nanchong.gov.cn/	batch68 connection reset x2	200 x2	18	18	163000	href_must /t20
+JO73_CN_WENGYUAN	https://www.wengyuan.gov.cn/	batch68 connection reset x2	200 x2	54	54	63415	href_must /content/post_
+JO73_CN_WHJHQ	https://www.whjhq.gov.cn/	batch68 connection reset x2	200 x2	10	10	58524	href_must /content/article/
+JO73_CN_LISHI	http://www.lishi.gov.cn/	batch68 HTTP 503 x2	200 x2	72	72	92463	href_must /t20
+JO73_CN_RSS_MOA	https://rss.moa.gov.cn/	batch47 HTTP_000	200 x2	32	32	66517	17 own records, 15 links into www.moa.gov.cn news (JO59_CN_MOA_8697C)
+cn-b73-gzw-sz-gzdt	https://gzw.sz.gov.cn/rss_gzdt/index.xml	batch47 HTTP_000 (the RSS index page)	200 x1	20	20	17202	RSS
+cn-b73-gzw-sz-gzzd	https://gzw.sz.gov.cn/rss_gzzd/index.xml	batch47 HTTP_000 (the RSS index page)	200 x1	20	20	16506	RSS
+cn-b73-gzw-sz-rsxx	https://gzw.sz.gov.cn/rss_rsxx/index.xml	batch47 HTTP_000 (the RSS index page)	200 x1	20	20	13963	RSS, named appointments and removals
+cn-b73-gzw-sz-ttgg1	https://gzw.sz.gov.cn/rss_ttgg1/index.xml	batch47 HTTP_000 (the RSS index page)	200 x1	20	20	15634	RSS
+# not registered
+-	https://www.wangdu.gov.cn/	batch68 connection reset x2	200 x2	-	-	43740	two article URL shapes, no single href_must separates them from section indexes
+-	http://www.furong.gov.cn/	batch68 HTTP 503 x2	418 x2	-	-	3224	firewall refusal from here too
+-	http://www.yuhua.gov.cn/	batch68 HTTP 503 x2	418 x2	-	-	3224	firewall refusal from here too
+-	https://gzw.sz.gov.cn/rss_bscx/index.xml	-	200	0	-	472	well-formed feed with no items
+-	https://gzw.sz.gov.cn/rss_gzdt1/index.xml	-	200	0	-	472	well-formed feed with no items
+-	https://hrss.sz.gov.cn/*, https://hrsspub.sz.gov.cn/*	batch47 HTTP_000	000 x2	-	-	0	no connection from here either
+-	https://hrsswb.qingdao.gov.cn/*	batch47 HTTP_000	000 x2 (25 s timeout)	-	-	0	no connection from here either
