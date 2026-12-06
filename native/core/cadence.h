@@ -51,6 +51,9 @@ int cadence_is_realtime(long declared);
 /* "declared" | "global" | "clamped" for a row declaring `declared` (a
  * real-time row reads "declared": it runs as it declares). */
 const char *cadence_mode_for(long declared);
+/* The same for one ROW, which can also read "static" (see below). */
+struct source_def;
+const char *cadence_mode_for_row(const struct source_def *d, long base);
 
 /* WHICH rows the policy does not move (2026-11-14, the owner's decision "let
  * all transport or live-needing sources be real time"). Two kinds run at their
@@ -71,9 +74,28 @@ const char *cadence_mode_for(long declared);
 struct source_def;
 const char *cadence_exempt_reason(const struct source_def *d);
 
+/* STATIC ROWS ARE READ SLOWER THAN THE POLICY (2026-12-06, the owner: "let
+ * them be pulled once a month or a year even"). Until then the compiled 6 h
+ * global ran every row at six hours WHATEVER it declared — 38,522 rows
+ * declaring a week or a month, and every adaptive feed whose newest item was
+ * a year old, were read four times a day. A row is static when
+ *   - it is in core/static_cadence.def (tools/static_cadence_sweep.py: a
+ *     registry, a reference layer, a catalogue, a quiet weekly declaration), or
+ *   - it is adaptive and its MEASURED base is a week or slower (its newest
+ *     stored item is more than a year old: sched_freshness_bucket);
+ * and its base is at least CAD_STATIC_SEC. Such a row runs at its base; an
+ * operator's ceiling (max_sec) still holds it, a global or a floor does not
+ * speed it up. Every other row is governed by the policy as before. */
+#define CAD_STATIC_SEC 604800L
+int cadence_row_is_static(const struct source_def *d, long base);
+/* How far the stability measure may stretch a static row whose complete reads
+ * keep changing nothing (sched_stable_stretch): $JO_SCHED_STABLE_MAX_SEC,
+ * default a year, never below CAD_STATIC_SEC. */
+long cadence_stable_max(void);
+
 /* The policy applied to THIS row's base interval (declared, or measured for
- * an adaptive row): `base` unchanged for an exempt row, cadence_apply(base)
- * otherwise. Every reader that shows or uses "the interval under policy"
+ * an adaptive row): `base` unchanged for an exempt row, the static rule above
+ * for a static row, cadence_apply(base) otherwise. Every reader that shows or uses "the interval under policy"
  * calls this, so a page cannot show a policy figure the scheduler ignores. */
 long cadence_apply_for(const struct source_def *d, long base);
 

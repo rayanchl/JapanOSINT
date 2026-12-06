@@ -105,6 +105,8 @@ static void usage(FILE *out) {
     "                             LLM. [ctx] = the analysis model's context in tokens\n"
     "                             (default 16384), from which the menu budget is derived\n"
     "  --list-sources             list the registered sources and exit\n"
+    "  --source-meta              TSV of every scheduled row's cadence and what it reads\n"
+    "                             (for tools/static_cadence_sweep.py)\n"
     "  --schedule                 TSV: how each source is actually scheduled (interval\n"
     "                             that runs, what decided it, health, next due)\n"
     "  --collector-census         TSV of collector key, source count, top categories (for tools/gen_collectors_def.py)\n"
@@ -185,7 +187,7 @@ int main(int argc, char **argv) {
    * into a hard failure of the CI step that runs it, so the flag is now real:
    * an explicit request for the run that used to happen by accident. */
   static const char *KNOWN[] = {
-    "--serve", "--sched", "--list-sources", "--schedule", "--collector-census", "--dump-source-cards",
+    "--serve", "--sched", "--list-sources", "--schedule", "--source-meta", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
     "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval",
     "--ingest", "--type", "--materialize", "--dry-run",
@@ -576,15 +578,15 @@ int main(int argc, char **argv) {
         sched_state st; sched_state_load_one(&db, d->id, &st);
         int sched = d->update_interval_sec > 0, pod = sched_is_pod(d);
         long ov = sched ? source_interval_for(d->id) : 0;
-        long base = sched_state_base(&st, d->update_interval_sec, d->adaptive_interval);
+        long base = sched_row_base(&st, d);
         /* a pod or a realtime row runs outside the policy: the same rule
          * source_interval_default() applies (cadence_exempt_reason) */
         const char *exempt = sched ? cadence_exempt_reason(d) : NULL;
         const char *basis = !sched ? "on-demand" : ov > 0 ? "override"
                           : st.quarantined ? "quarantine-probe"
                           : st.consecutive_failures > 0 ? "backoff"
-                          : exempt ? exempt : strcmp(cadence_mode_for(base), "declared")
-                          ? cadence_mode_for(base)
+                          : exempt ? exempt : strcmp(cadence_mode_for_row(d, base), "declared")
+                          ? cadence_mode_for_row(d, base)
                           : base != d->update_interval_sec ? "measured" : "declared";
         time_t due = sched_next_due(&st, &pol, d, st.last_run);
         printf("%s\t%s\t%s\t%d\t%d\t%ld\t%ld\t%ld\t%s\t%d\t%ld\t",
@@ -594,6 +596,34 @@ int main(int argc, char **argv) {
                st.consecutive_failures, (long)st.last_run);
         if (!sched) printf("\n");
         else printf("%ld\n", due > now ? (long)(due - now) : 0L);
+      }
+      db_close(&db);
+      return 0;
+    }
+    if (!strcmp(argv[i], "--source-meta")) {
+      /* What tools/static_cadence_sweep.py classifies from: every scheduled
+       * row's declared cadence and what it reads. For an hpengine row the
+       * url, record_type and paging flags are the row's own declaration; a
+       * hand-written collector prints its source_def url (often a portal). */
+      const source_def **a = registry_all();
+      printf("id\tcollector\tengine\tcategory\tdeclared\tadaptive\t"
+             "record_type\tpage_resume\twindow_days\turl\tname\tdescription\n");
+      for (int k = 0; k < registry_count(); k++) {
+        const source_def *d = a[k];
+        if (d->update_interval_sec <= 0) continue;
+        const hp_source *h = hp_source_get(d->id);
+        const char *f[3] = { h && h->url ? h->url : d->url, d->name, d->description };
+        printf("%s\t%s\t%s\t%s\t%d\t%d\t%s\t%d\t%d",
+               d->id, d->collector ? d->collector : "", d->engine ? d->engine : "",
+               d->category ? d->category : "", d->update_interval_sec,
+               d->adaptive_interval, h && h->record_type ? h->record_type : "",
+               h ? h->page_resume : 0, h ? h->window_days : 0);
+        for (int j = 0; j < 3; j++) {
+          putchar('\t');
+          for (const char *p = f[j] ? f[j] : ""; *p; p++)
+            putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+        }
+        putchar('\n');
       }
       db_close(&db);
       return 0;

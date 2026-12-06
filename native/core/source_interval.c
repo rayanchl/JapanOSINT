@@ -199,12 +199,12 @@ long source_interval_default(const sched_state *st, const source_def *d) {
    * under an hour — cadence_exempt_reason in core/cadence.c): the owner's
    * decision that live data runs live. It runs at its own base, declared or
    * measured; cadence_apply_for is the one place that rule is applied. */
-  return cadence_apply_for(d, sched_state_base(st, d->update_interval_sec, d->adaptive_interval));
+  return cadence_apply_for(d, sched_row_base(st, d));
 }
 
 const char *source_interval_policy_mode(const sched_state *st, const source_def *d) {
   if (!d || cadence_exempt_reason(d)) return "declared";   /* a pod or realtime row: the policy did nothing */
-  return cadence_mode_for(sched_state_base(st, d->update_interval_sec, d->adaptive_interval));
+  return cadence_mode_for_row(d, sched_row_base(st, d));
 }
 
 char *source_interval_json(db_handle *db, const char *id, int can_write) {
@@ -223,6 +223,7 @@ char *source_interval_json(db_handle *db, const char *id, int can_write) {
   const char *basis = declared <= 0 ? "on demand"
                     : source_interval_for(id) > 0 ? "override"
                     : cadence_exempt_reason(d) ? cadence_exempt_reason(d)   /* "realtime" | "pod" */
+                    : !strcmp(mode, "static") ? "static"
                     : strcmp(mode, "declared") ? "policy"
                     : measured > 0 ? "measured" : "declared";
   cJSON *o = cJSON_CreateObject();

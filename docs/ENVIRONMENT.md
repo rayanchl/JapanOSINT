@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-453 variables. A first-boot subset, with example values, is in `.env.example`.
+454 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -260,6 +260,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHED_QUARANTINE_AFTER` | `12` | `core/scheduler.c` |
 | `JO_SCHED_QUARANTINE_PROBE_SEC` |  | `core/scheduler.c` |
 | `JO_SCHED_RAMP_SEC` | `900` | `core/scheduler.c` |
+| `JO_SCHED_STABLE_MAX_SEC` |  | `core/cadence.c` |
 | `JO_SCHED_STAGGER_SEC` | `3` | `core/scheduler.c` |
 | `JO_SCHED_WORKERS` | `40` | `core/scheduler.c` |
 | `JO_SCHEMA` |  | `core/db.c` |

@@ -64,6 +64,15 @@ long intel_sink_stored(const intel_sink *k, int *exact);
  * stored MINUS this. Same -1 contract as intel_sink_stored(). */
 long intel_sink_stored_notices(const intel_sink *k);
 
+/* What this run CHANGED: records (notices excluded) whose row was written
+ * because it was new or its content differs from the stored row — an
+ * unchanged re-fetch is not counted. And how many collector-truncation-notice
+ * records it emitted, which say the read was not whole. The scheduler's
+ * stability measure reads both (core/scheduler.c, sched_stable_stretch).
+ * Same -1 contract as intel_sink_stored(). */
+long intel_sink_changed(const intel_sink *k);
+long intel_sink_truncations(const intel_sink *k);
+
 /* BATCHED WRITES, opt-in per sink. With n > 1 emit() copies the record and
  * returns 0; records are written n to a transaction, when the batch fills,
  * when the oldest has waited two seconds (checked on the next emit), and

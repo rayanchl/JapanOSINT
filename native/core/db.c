@@ -587,6 +587,9 @@ int db_open(db_handle *db, const char *db_path, const char *schema_path) {
    * (source_def.adaptive_interval, core/scheduler.c sched_freshness_measure).
    * NULL = not measured / undated rows: the declared interval stands. */
   ensure_column(db, "source_sched_state", "freshness_interval", "INTEGER");
+  /* Consecutive complete reads that changed nothing (core/scheduler.c,
+   * sched_stable_apply): what stretches a static row's cadence. NULL = 0. */
+  ensure_column(db, "source_sched_state", "stable_runs", "INTEGER");
 
   /* Notification inbox (roadmap item 11): read/unread state per event. */
   ensure_column(db, "alert_events", "read_at", "TEXT");

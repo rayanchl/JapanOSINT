@@ -94,6 +94,13 @@ typedef struct {
   size_t seen_cap;            /* slots, always a power of two                 */
   size_t seen_n;              /* distinct uids stored this run                */
   size_t seen_notice_n;       /* ...of which collector-*-notice records       */
+  /* What a run CHANGED, for the scheduler's stability measure (2026-12-06):
+   * records whose row was written (new, or its content differs from the
+   * stored row), notices excluded; and truncation notices emitted, which say
+   * the read was not whole. An unchanged re-fetch only touches last_seen_at
+   * and counts in neither. */
+  long   changed_n;
+  long   truncation_n;
   int    seen_exact;          /* 0 once the ceiling or an ENOMEM made it a floor */
   sqlite3      *stmt_db;      /* the connection the statements below belong to */
   sqlite3_stmt *q_probe, *q_upsert, *q_touch;
@@ -817,6 +824,7 @@ static int emit_row(sink_state *st, const intel_item *it, row_post *post) {
    * COMMIT has succeeded, so the set holds exactly the uids that are now
    * rows. */
   if (seen_add(st, uid) && intel_item_is_notice(it)) st->seen_notice_n++;
+  if (changes && !intel_item_is_notice(it)) st->changed_n++;
 
   /* Alert matching (roadmap P0.1) — AFTER the commit, never inside it. An
    * alert write must not be able to roll back the ingest that produced it,
@@ -896,6 +904,7 @@ static void batch_flush(sink_state *st) {
     for (int i = 0; i < n; i++) {
       if (!post[i].ok) continue;
       if (seen_add(st, post[i].uid) && post[i].notice) st->seen_notice_n++;
+      if (post[i].changes && !post[i].notice) st->changed_n++;
       if (post[i].changes && post[i].is_new)
         alert_eval_on_item(st->db, ten, post[i].uid);
     }
@@ -925,6 +934,8 @@ static void batch_flush(sink_state *st) {
 
 static int emit_raw(struct intel_sink *self, const intel_item *it) {
   sink_state *st = self->ctx;
+  if (it && it->record_type && !strcmp(it->record_type, "collector-truncation-notice"))
+    st->truncation_n++;
   if (st->batch_cap <= 0) {
     row_post *none = NULL;
     int r = emit_row(st, it, none);
@@ -1000,6 +1011,17 @@ long intel_sink_stored(const intel_sink *k, int *exact) {
   const sink_state *st = k->ctx;
   if (exact) *exact = st->seen_exact;
   return (long)st->seen_n;
+}
+
+long intel_sink_changed(const intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  batch_flush((sink_state *)k->ctx);
+  return ((const sink_state *)k->ctx)->changed_n;
+}
+
+long intel_sink_truncations(const intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  return ((const sink_state *)k->ctx)->truncation_n;
 }
 
 long intel_sink_stored_notices(const intel_sink *k) {

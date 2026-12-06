@@ -7,6 +7,7 @@
  * bootstraps only an empty database; bad values are refused by name; the
  * JSON names what the policy costs. */
 #include "../../core/cadence.h"
+#include "../../core/static_cadence.h"
 #include "../../core/db.h"
 #include "../../core/scheduler.h"
 #include "../../source.h"
@@ -113,13 +114,18 @@ int main(void) {
    * run at their own cadence (2026-11-14), and the estimate counts them so:
    * recomputed here from the registry by the same rule, not from the reply. */
   double ex_rows = cJSON_GetObjectItem(est, "exempt_rows")->valuedouble;
-  double want = 0, want_ex = 0; const source_def **all = registry_all();
+  double want = 0, want_ex = 0, want_st = 0; const source_def **all = registry_all();
   for (int i = 0; i < registry_count(); i++) {
     long d = all[i]->update_interval_sec;
     if (d <= 0) continue;
+    long sc = static_cadence_for(all[i]->id, NULL), b = sc > d ? sc : d;
     if (cadence_exempt_reason(all[i])) { want += 86400.0 / (double)d; want_ex++; }
+    else if (cadence_row_is_static(all[i], b)) { want += 86400.0 / (double)b; want_st++; }
     else want += 1.0;
   }
+  /* a static row (core/static_cadence.def, or adaptive at a week or slower)
+   * runs at its own base above a global, since 2026-12-06 */
+  assert(cJSON_GetObjectItem(est, "static_rows")->valuedouble == want_st && want_st > 0);
   assert(rows > 0 && ex_rows > 0 && ex_rows < rows && ex_rows == want_ex);
   assert(eff == (double)(long)(want + 0.5));
   printf("  json: %0.f scheduled rows, %0.f runs/day under a daily global policy "

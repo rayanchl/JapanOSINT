@@ -1,5 +1,6 @@
 /* core/cadence.c — see cadence.h. */
 #include "cadence.h"
+#include "static_cadence.h"
 #include "../lib/jocore.h"
 #include "source_interval.h"   /* a per-source interval outranks the policy */
 #include "../source.h"
@@ -147,9 +148,39 @@ const char *cadence_exempt_reason(const struct source_def *d) {
   return NULL;
 }
 
+int cadence_row_is_static(const struct source_def *d, long base) {
+  if (!d || base < CAD_STATIC_SEC) return 0;
+  if (static_cadence_for(d->id, NULL) > 0) return 1;
+  return d->adaptive_interval != 0;   /* a measured (or authored) slow feed */
+}
+
+long cadence_stable_max(void) {
+  long v = env_long("JO_SCHED_STABLE_MAX_SEC");
+  if (v <= 0) v = 365L * 86400L;
+  return v < CAD_STATIC_SEC ? CAD_STATIC_SEC : v;
+}
+
+/* A static row runs at its base; only an operator's CEILING moves it. */
+static long apply_static(const cadence_policy *p, long base) {
+  return p->max_sec > 0 && base > p->max_sec ? p->max_sec : base;
+}
+
 long cadence_apply_for(const struct source_def *d, long base) {
   if (base <= 0) return base;
-  return cadence_exempt_reason(d) ? base : cadence_apply(base);
+  if (cadence_exempt_reason(d)) return base;
+  if (cadence_row_is_static(d, base)) {
+    cadence_policy p = cadence_get();
+    return apply_static(&p, base);
+  }
+  return cadence_apply(base);
+}
+
+const char *cadence_mode_for_row(const struct source_def *d, long base) {
+  if (d && cadence_row_is_static(d, base)) {
+    cadence_policy p = cadence_get();
+    return apply_static(&p, base) != base ? "clamped" : "static";
+  }
+  return cadence_mode_for(base);
 }
 
 const char *cadence_mode_for(long declared) {
@@ -249,7 +280,8 @@ char *cadence_json(db_handle *db) {
   pthread_mutex_unlock(&g_mu);
   /* what it costs, measured over the registry */
   const source_def **a = registry_all(); int n = registry_count();
-  long rows = 0, exempt_rows = 0; double decl = 0, eff = 0, exempt_rpd = 0;
+  long rows = 0, exempt_rows = 0, static_rows = 0;
+  double decl = 0, eff = 0, exempt_rpd = 0;
   long fastest = 0, slowest = 0;
   for (int i = 0; i < n; i++) {
     long d = a[i]->update_interval_sec;
@@ -260,8 +292,12 @@ char *cadence_json(db_handle *db) {
      * realtime row runs as declared), else the policy */
     long ov = source_interval_for(a[i]->id);
     int ex = ov <= 0 && cadence_exempt_reason(a[i]) != NULL;
-    long e = ov > 0 ? ov : ex ? d : apply(&p, d);
+    long sc = static_cadence_for(a[i]->id, NULL);
+    long b = sc > d ? sc : d;            /* the classified base, as sched_row_base */
+    int st = ov <= 0 && !ex && cadence_row_is_static(a[i], b);
+    long e = ov > 0 ? ov : ex ? d : st ? apply_static(&p, b) : apply(&p, d);
     if (ex) { exempt_rows++; exempt_rpd += 86400.0 / (double)d; }
+    if (st) static_rows++;
     rows++; decl += 86400.0 / (double)d; eff += 86400.0 / (double)e;
     if (!fastest || e < fastest) fastest = e;
     if (e > slowest) slowest = e;
@@ -274,7 +310,8 @@ char *cadence_json(db_handle *db) {
   cJSON_AddNumberToObject(est, "slowest_effective_sec", (double)slowest);
   cJSON_AddNumberToObject(est, "exempt_rows", (double)exempt_rows);
   cJSON_AddNumberToObject(est, "exempt_runs_per_day", (double)(long)(exempt_rpd + 0.5));
-  cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), and realtime rows (transport, or declared under an hour) and maintenance pods (exempt: as declared); pivots excluded; adaptive re-measurement, backoff and quarantine not counted");
+  cJSON_AddNumberToObject(est, "static_rows", (double)static_rows);
+  cJSON_AddStringToObject(est, "basis", "every scheduled row's declared interval with the policy applied, except rows with a per-source interval (that interval), and realtime rows (transport, or declared under an hour) and maintenance pods (exempt: as declared), and static rows (core/static_cadence.def: their classified interval, only a ceiling moves it); pivots excluded; adaptive re-measurement, the stability stretch, cycles in progress, backoff and quarantine not counted");
   cJSON_AddItemToObject(o, "estimate", est);
   char *js = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
