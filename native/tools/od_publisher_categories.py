@@ -393,34 +393,44 @@ def cmd_fetch(tables):
 # a department or programme name, "Community", "Neighborhoods"), and mixed ones ("Health and Human
 # Services", "Energy and Environment", "Government & Finance").
 PUB_RULES = [
-    ('transport', r'\b(transport|transit|traffic|roadway|roads?\b|streets?\b|highway|bridges?\b|aviation|airport|railroad|rail\b|'
+    ('telecom', r'(wireline|wireless|e-rate|broadband|telecom|rural health care|lifeline|internet access)'),
+    ('transport', r'\b(transport|transit|traffic|roadway|roads?\b|roadside|streets?\b|highway|bridges?\b|aviation|airport|railroad|rail\b|'
                   r'railway|maritime|automobile|vehicle|trucking|bike|bicycl|pedestrian|pavement|mobilit|parking|fleet|'
-                  r'public transit|movilidad|transporte|verkehr|mobilite|circulation|deplacement|trafic|voirie|trottinette)'),
-    ('health', r'\b(health|salud|sante|sanidad|gesundheit|saude|medic|hospital|covid|disease|chronic|epidemi|vaccin|'
-               r'behavioral risk|nutrition|mortality|wellness|wellbeing|well-being|clinical|pharma|sida|\bhiv\b|stds?\b|'
-               r'opioid|mental|public health|health care|healthcare|ptsd|telehealth|laboratory surveillance)'),
-    ('safety', r'\b(public safety|police|crime|law enforcement|fire\b|emergency|corrections|justice|judicial|court|'
-               r'use of force|safety|securite|seguridad|sicherheit|sheriff|jail|prison|inmate|incident|911)'),
-    ('education', r'\b(education|educaci|school|students?|teachers?|college|universit|learning|early childhood|'
-                  r'enseignement|scolar|ecole|bildung|schule|educacao|escola|academic|assessment and accountability)'),
-    ('environment', r'\b(environment|environnement|medio ambiente|umwelt|ambiente|natural resources?|climate|climat|'
+                  r'movilidad|transporte|verkehr|mobilite|deplacement|trafic|voirie|routes?\b|bus et tram|trasporti|verkeer|'
+                  r'montees voyageurs)|交通|道路|鉄道'),
+    ('health', r'\b(health|salud|sante\b|sanidad|gesundheit|saude|sanitaire|medic|hospital|covid|disease|chronic|epidemi|vaccin|'
+               r'behavioral risk|nutrition|mortality|wellness|wellbeing|well-being|clinical|pharma|hiv\b|stds?\b|'
+               r'opioid|mental|ptsd|telehealth|laboratory surveillance|maladies?|infectieuses|saglik|sundhed|helse|'
+               r'agricultur|agricol|landwirtschaft|agricultura|agroaliment|agro\b|food|nutri|drug|heart)|医療|健康|保健'),
+    ('safety', r'\b(public safety|police|crime|law enforcement|fire\b|emergency|corrections|justice|justicia|judicial|court|'
+               r'use of force|securite|seguridad|sicherheit|sheriff|jail|prison|inmate|911|safety countermeasures|community safety)|司法'),
+    ('education', r'\b(education|educaci|uddannelse|istruzione|educacao|school|students?|teachers?|college|universit|learning|early childhood|'
+                  r'enseignement|scolar|ecole|bildung|schule|escola|assessment and accountability|eleves|apprentis)|教育|学校|子育て'),
+    ('environment', r'\b(environment(?!al utilities)|environnement|medio ambiente|umwelt|ambiente|natural resources?|climate|climat|'
                     r'weather|meteo|air quality|pollution|waste|recycl|dechet|residuos|forest|wildlife|biodiversit|'
-                    r'conservation|sustainab|ecolog|nature\b|flood|lands, forests|fishing|aquaculture|mines and minerals)'),
-    ('energy_utilities', r'\b(energy|energie|energia|electric|utilities|utility|power\b|gas\b|water\b|water resources|'
-                         r'sewer|wastewater|stormwater|drainage|solar|pipeline|telecom|broadband|wireline|wireless|e-rate)'),
-    ('culture', r'\b(culture|cultural|cultura|kultur|arts?\b|museum|library|libraries|recreation|parks?\b|sports?\b|'
-                r'tourism|turismo|tourisme|heritage|historic|history|leisure|loisirs|literature|events?\b|festival|deporte|ocio)'),
-    ('budget', r'\b(budget|finance|financial|financ|expenditures?|expenses|spending|revenue|payroll|procurement|purchasing|'
-               r'contracts?\b|tax\b|taxation|fiscal|treasury|accounts?\b|audits?|presupuesto|haushalt|budgets?|salaries|'
-               r'public accounts|liabilities|retirement systems?|pension|capital improvement|cip\b)'),
-    ('economy', r'\b(economy|economic|economia|economie|wirtschaft|business|commerce|comercio|industry|industria|labor|labour|'
-                r'employment|workforce|trabajo|empleo|jobs|trade|agriculture|agricultur|insurance|real estate|prosperity)'),
-    ('government', r'\b(elections?|voting|voters?|politics|political|candidat|legislat|council)'),
-    ('geo', r'\b(geospatial|geograph|gis\b|maps?\b|mapping|boundar|cartograph|base maps|shapefile|census geography|'
-            r'statewide gis|cadastr|land records|territorial|ordenamiento|jurisdiction)'),
+                    r'conservation|sustainability|ecolog|nature\b|natuur|flood|lands, forests|fishing|aquaculture|'
+                    r'mines and minerals|emisiones|emissions)|環境|気象'),
+    ('energy_utilities', r'\b(energy|energie|energia|energi\b|electric|utilities|utility|power\b|gas\b|gaz\b|oil|water\b|'
+                         r'sewer|wastewater|stormwater|drainage|solar|pipeline)|電力|水道'),
+    ('economy', r'\b(economy|economic|economia|economie|economi|wirtschaft|business|commerce|comercio|industry|industria|labor\b|labour|'
+                r'employment|workforce|trabajo|empleo|jobs|trade|insurance|prosperity|emploi|chomage|arbeit)|経済|雇用'),
+    ('culture', r'\b(culture|cultural|cultura|cultuur|kultur|arts?\b|museum|librar|recreation|parks?\b|sports?\b|'
+                r'tourism|turismo|turisme|tourisme|heritage|patrimoine|historic|history|leisure|loisirs|literature|events?\b|festival|deporte|ocio)|文化|観光|スポーツ'),
+    ('budget', r'\b(budget|finance|financ|finanz|finanzas|expenditures?|expenses|spending|revenue|payroll|procurement|purchasing|'
+               r'contracts?\b|tax\b|taxation|fiscal|treasury|audits?|presupuesto|haushalt|salaries|'
+               r'public accounts|liabilities|retirement systems?|pension|commande publique|marches publics|contratacion|licitaci)|予算|決算'),
+    ('government', r'\b(elections?|voting|voters?|politics|political|candidatura|legislat|council|citoyennete|democrati|'
+                   r'institutions?\b|eleccion|wahl)'),
+    ('geo', r'\b(geospatial|geograph|gis\b|geonb|geograf|maps?\b|mapping|boundar|cartograph|base maps|shapefile|census geography|'
+            r'statewide gis|cadastr|land records|ordenamiento|jurisdiction|plats)|地図'),
+    ('population', r'^(population|populations|demographics?|demography|demographic|census|population and demographics|bevolkerung|'
+                   r'poblacion|popolazione|demografie|bevolkerung, demografie)$|人口'),
+    ('housing_planning', r'\b(housing|logement|vivienda|wohnen|urbanis|urbanism|town planning|spatial planning|city planning|'
+                         r'land use|zoning|permit|building|property|properties|real estate|construction|amenagement|planning|'
+                         r'development services|code compliance|blight|infraestructuras)|住宅|都市計画|^住まい$'),
 ]
-PUB_RULES = [(s, re.compile(r, re.I)) for s, r in PUB_RULES]
-# categories that look like a subject by keyword but are NOT one (checked first)
+PUB_RULES = [(sub, re.compile(r, re.I)) for sub, r in PUB_RULES]
+# generic buckets and departments: never a subject, whatever keyword they contain
 PUB_NEVER = re.compile(r'^(other|others|uncategori[sz]ed|miscellaneous|general|government|city government|county government|'
                        r'local government|administrative|administration|city administration|county administration|services|'
                        r'community|neighborhoods?|city services|public services|agency|archive|reference|reference data|'
@@ -428,23 +438,26 @@ PUB_NEVER = re.compile(r'^(other|others|uncategori[sz]ed|miscellaneous|general|g
                        r'statistics|research and statistics|regulatory|information technology|human services|'
                        r'health and human services|health & human services|hhs|energy and environment|environment and energy|'
                        r'government & finance|government and finance|health and safety|healthy and safe community|'
-                       r'public safety and health|state|federal|city|town|region|regional|sample \d+|test|see category tile)$', re.I)
-# 'health and human services' & co are mixed on purpose; a keyword rule below must not rescue them
+                       r'built environment|population and housing|environmental utilities|city infrastructure & service requests|'
+                       r'state|federal|city|town|region|regional|sample \d+|test|see category tile)$|^territoire|^territory|curtin cultural makathon|administra.*financ|financ.*administra|gouvernement et finances|ekonomija i financije|banca y finanzas', re.I)
+# the vocabulary beyond the first pass's: new subject -> group; each ships only with >= NEW_MIN rows
+NEW_SUBJECTS = {'telecom': 'grp_telecom', 'population': 'grp_opendata', 'housing_planning': 'grp_infrastructure'}
+NEW_MIN = 50
 
 
-def pub_subject(served_cat, tags=''):
+def pub_subject(served_cat):
     """-> (subject or '', reason). Considers only the publisher CATEGORY/GROUP string, never tags or the title."""
     toks = [t.strip() for t in re.split(r';|\|', served_cat or '') if t.strip()]
     if not toks:
         return '', 'no-category'
-    hits = set(); informative = False
+    hits = set()
     for t in toks:
         f = sb.od_fold(t)
-        if PUB_NEVER.match(f):
+        if PUB_NEVER.search(f):
             continue
         for subj, rx in PUB_RULES:
             if rx.search(f):
-                hits.add(subj); break
+                hits.add(subj)
     if not hits:
         return '', 'uninformative'
     if len(hits) > 1:
