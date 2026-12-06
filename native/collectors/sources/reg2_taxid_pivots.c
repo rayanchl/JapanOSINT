@@ -44,10 +44,17 @@
 #include <string.h>
 #include <time.h>
 #include "_jp_osint.inc"
+#include "core/route_types.h"
 #include "_timefmt.inc"
 
+/* The digits of a TAX NUMBER — and none for a value that has another type's
+ * shape. Reading the digits of anything asked ANAF about CUI 8888 for
+ * 8.8.8.8 and answered with that company, and asked VietQR about MST
+ * 3568121397671 for a pair of coordinates (pivot sweep 2026-12-04, finding
+ * D; tests/unit/test_digit_pivots.c). A phone-shaped value is NOT refused: a
+ * dashed NIP ("123-456-32-18") has that shape. */
 static int tp_digits(const char *s, char *out, int cap) {
-  if (!s) { out[0] = 0; return 0; }
+  if (!s || route_shape_foreign(s)) { out[0] = 0; return 0; }
   int nd = 0;
   for (const char *p = s; *p && nd < cap - 1; p++)
     if (isdigit((unsigned char)*p)) out[nd++] = *p;

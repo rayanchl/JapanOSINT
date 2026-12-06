@@ -85,9 +85,10 @@ static int emit_actor(intel_sink *sink, const cJSON *a, const char *entity,
   jcopy(p, "posts_count", a, "postsCount");
   cJSON_AddBoolToObject(p, "success", 1);
   char title[300], summary[400], link[300];
-  snprintf(title, sizeof title, "%s (@%s)",
+  /* cut at a UTF-8 boundary, not a byte (finding E) */
+  jo_snprintf_utf8(title, sizeof title, "%s (@%s)",
            jo_sv(a, "displayName") ? jo_sv(a, "displayName") : handle, handle);
-  snprintf(summary, sizeof summary, "%s · %s",
+  jo_snprintf_utf8(summary, sizeof summary, "%s · %s",
            did, jo_sv(a, "description") ? jo_sv(a, "description") : "(no bio)");
   snprintf(link, sizeof link, "https://bsky.app/profile/%s", handle);
   return soc_emit(sink, p, "osint_service_result",
@@ -216,8 +217,10 @@ static int run_author_feed(const source_ctx *ctx, intel_sink *sink) {
     }
     cJSON_AddBoolToObject(p, "success", 1);
     char title[400], link[400];
-    snprintf(title, sizeof title, "@%s: %.200s", hdl ? hdl : "?",
-             text ? text : "(no text)");
+    /* the post text, cut at a UTF-8 boundary: "%.200s" cut at byte 200 */
+    char text200[256];
+    jo_snprintf_utf8(text200, 201, "%s", text ? text : "(no text)");
+    jo_snprintf_utf8(title, sizeof title, "@%s: %s", hdl ? hdl : "?", text200);
     /* at://did/app.bsky.feed.post/<rkey> → the public permalink uses the rkey */
     const char *rk = strrchr(uri, '/');
     if (hdl && rk && rk[1])

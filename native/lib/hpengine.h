@@ -114,6 +114,8 @@ typedef enum {
  *   {ql}/{qU} lower/upper-cased entity      {qn}      spaces stripped
  *   {qlat}/{qlon}  the two numbers of a "lat,lon" coordinate entity; a row
  *            using them does not fire for an entity that is not such a pair
+ *   {qa}/{qb}  the halves of a "system:name" or "system/name" entity, split at
+ *            the first ':' or '/' ({qa} lower-cased); same no-fire rule
  *   {key}    credential from key_env        {keyb64}  base64("<key>:")
  *   {ago:<seconds>}  RFC 3339 UTC of (now - seconds). NOT entity-derived: it
  *            is for an upstream whose only ordering is "everything at or

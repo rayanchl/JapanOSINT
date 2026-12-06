@@ -1,5 +1,6 @@
 /* collectors/sources/cyi_ripe_whois_search.c
- * OSINT service — RIPE_WHOIS_SEARCH. ASN pivot (ctx->entity = "AS3333"/"3333")
+ * OSINT service — RIPE_WHOIS_SEARCH. ASN pivot (ctx->entity = "AS3333"; a
+ * bare "3333" is NOT taken since 2026-12-06 — see run())
  * against the RIPE database REST search, returning the raw RPSL objects
  * (aut-num, route, inetnum, as-block, mntner, organisation) that RDAP flattens
  * away — including import/export routing policy.
@@ -25,6 +26,7 @@
 #include <string.h>
 #include "_jp_osint.inc"
 #include "cyi_common.inc"
+#include "core/route_types.h"
 
 static const char *WANTED[] = {
   "aut-num", "as-name", "as-block", "descr", "org", "origin", "route",
@@ -39,8 +41,15 @@ static int wanted(const char *name) {
 }
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
+  /* Only an ASN-SHAPED value ("AS3333"). A bare number is a CIK, a postcode,
+   * a tax id as often as an AS: the first pivot sweep asked this pivot about
+   * 320193 (a CIK) and it answered with the as-block holding AS320193 — a
+   * confident record about an AS nobody asked for (finding D; the owner's
+   * decision of 2026-12-06; tests/unit/test_digit_pivots.c). */
+  const char *sh = route_shape_type(ctx->entity);
+  if (!sh || strcmp(sh, "asn")) return 0;         /* wrong shape -> no-op */
   unsigned long asn = jo_parse_asn(ctx->entity);
-  if (!asn) return 0;                             /* wrong shape -> no-op */
+  if (!asn) return 0;
 
   char url[224];
   snprintf(url, sizeof url,

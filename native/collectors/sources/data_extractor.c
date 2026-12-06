@@ -74,9 +74,14 @@ static int luhn_check(const char *number) {
   return (sum % 10) == 0;
 }
 
-/* Port of OSINTsaas extract_pattern: dedup-unique matches, optional validator. */
-static cJSON *extract_pattern(const char *text, const char *pat,
-                              int (*validator)(const char *)) {
+/* Port of OSINTsaas extract_pattern: dedup-unique matches, optional validator.
+ * `whole` (a number-shaped type: SSN, card): a match that is the middle of a
+ * longer run of digits is not one — the regex has no word boundaries, so
+ * "+14155550132" yielded the SSN "141555501" out of a phone number (pivot
+ * sweep 2026-12-04, finding D; tests/unit/test_digit_pivots.c). */
+static int digitish(char c) { return isdigit((unsigned char)c) || c == '+'; }
+static cJSON *extract_pattern_b(const char *text, const char *pat,
+                                int (*validator)(const char *), int whole) {
   cJSON *matches = cJSON_CreateArray();
   regex_t re;
   if (regcomp(&re, pat, REG_EXTENDED | REG_ICASE) != 0) return matches;
@@ -85,7 +90,9 @@ static cJSON *extract_pattern(const char *text, const char *pat,
   seen_set seen = {0};
   while (regexec(&re, cur, 1, &m, 0) == 0) {
     int len = (int)(m.rm_eo - m.rm_so);
-    if (len > 0 && len < 256) {
+    const char *b = cur + m.rm_so;
+    int inside = whole && ((b > text && digitish(b[-1])) || digitish(cur[m.rm_eo]));
+    if (len > 0 && len < 256 && !inside) {
       char *found = calloc(len + 1, 1);
       if (found) {
         memcpy(found, cur + m.rm_so, len);
@@ -101,6 +108,10 @@ static cJSON *extract_pattern(const char *text, const char *pat,
   regfree(&re);
   seen_free(&seen);
   return matches;
+}
+static cJSON *extract_pattern(const char *text, const char *pat,
+                              int (*validator)(const char *)) {
+  return extract_pattern_b(text, pat, validator, 0);
 }
 
 /* run-scoped dedup set across all indicator types (key = "<type>\0<value>"). */
@@ -220,9 +231,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   emitted += emit_matches(sink, &seen, "phone_us",
                           extract_pattern(text, PATTERNS[10].pattern, NULL));
   emitted += emit_matches(sink, &seen, "credit_card",
-                          extract_pattern(text, PATTERNS[11].pattern, luhn_check));
+                          extract_pattern_b(text, PATTERNS[11].pattern, luhn_check, 1));
   emitted += emit_matches(sink, &seen, "ssn",
-                          extract_pattern(text, PATTERNS[12].pattern, NULL));
+                          extract_pattern_b(text, PATTERNS[12].pattern, NULL, 1));
 
   sset_free(&seen);
   (void)emitted;
