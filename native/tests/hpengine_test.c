@@ -4832,6 +4832,22 @@ int main(void) {
   ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
      "46f: a plain-text 404 saying 'no data available' is still an honest empty");
 
+  /* 46g. openFDA's own "nothing matched" (2026-12-06). Every api.fda.gov
+   *      search that matches nothing answers HTTP 404 with
+   *        {"error":{"code":"NOT_FOUND","message":"No matches found!"}}
+   *      — measured for drug/label?search=Toyota and drug/shortages?search=
+   *      amoxicillin — and the pivot sweep filed 20+ openFDA pivots as
+   *      FETCH_FAILED "the endpoint has moved or retired" on that answer. It
+   *      is the service's own short no-data message, not a page; 46b and 46e
+   *      stay refusals. */
+  fx_reset();
+  fx_add("/us?per_page=100", 404,
+         "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    "
+         "\"message\": \"No matches found!\"\n  }\n}");
+  rc = run_source("T_URLSIZE", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+     "46g: openFDA's 404 'No matches found!' is an honest empty, not a refusal");
+
   /* 46d. A WINDOW ROW MUST ADVANCE over a declared empty. The window was read
    *      and held nothing; not advancing would re-read that one empty window
    *      for ever and never reach the records beyond it — the exact opposite of
