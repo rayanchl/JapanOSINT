@@ -180,6 +180,17 @@ typedef struct { char url[256]; int ctx; long asked; int used; } ctx_slot;
 
 static long mono_sec(void) { return (long)(jo_mono_ms() / 1000); }
 
+/* The arithmetic llm_ctx_chars() applies to the n_ctx it read, for a caller
+ * that already HAS a context size — `japanosint --route-eval` scores the menu
+ * a 16,384-token server would be shown without one running. */
+size_t llm_ctx_chars_of(int ctx, int reserve_tokens) {
+  if (ctx <= 0) return 0;                     /* unknown: caller keeps its own */
+  if (reserve_tokens < 0) reserve_tokens = 0;
+  int usable = ctx - reserve_tokens;
+  if (usable < 256) usable = 256;             /* never return a useless budget */
+  return (size_t)usable * LLM_BYTES_PER_TOKEN;
+}
+
 size_t llm_ctx_chars(llm_client *c, int reserve_tokens) {
   static ctx_slot slots[LLM_CTX_SLOTS];
   static int next_evict;
@@ -235,11 +246,7 @@ size_t llm_ctx_chars(llm_client *c, int reserve_tokens) {
     pthread_mutex_unlock(&mu);
     ctx = got;
   }
-  if (ctx <= 0) return 0;                     /* unknown: caller keeps its own */
-  if (reserve_tokens < 0) reserve_tokens = 0;
-  int usable = ctx - reserve_tokens;
-  if (usable < 256) usable = 256;             /* never return a useless budget */
-  return (size_t)usable * LLM_BYTES_PER_TOKEN;
+  return llm_ctx_chars_of(ctx, reserve_tokens);
 }
 
 char *llm_complete(llm_client *c, const char *prompt, const char *grammar,

@@ -65,6 +65,11 @@
  * `embedded_count` are not. */
 #define SVEC_MAX_PER_RUN_DEF 4096
 
+/* How deep the similarity ranking is read when a sentence's typed candidates
+ * have to be ordered by it. The typed lists are tens of pivots; 400 of 2,231
+ * finds most of them ranked, and the rest keep their fixed order. */
+#define SVEC_TYPED_RANK_DEPTH 400
+
 /* The index, as lib/vecindex sees it. It used to be rebuilt WHOLE (no
  * done/fail tables) because it held the ~2,300 pivots and a rebuild took four
  * minutes; at the whole registry that is 45, so it is now INCREMENTAL: the
@@ -883,13 +888,117 @@ char *service_vec_catalogue_bounded(db_handle *db, const char *query, int k,
                                         out_ids, out_n);
 }
 
+static char *svec_catalogue(db_handle *db, const char *query, int k,
+                            size_t max_bytes, const service_vec_filter *filter,
+                            const service_vec_typed *typed,
+                            osint_catalogue_note *note, char ***out_ids,
+                            int *out_n, int *out_typed);
+
 char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
                                      size_t max_bytes,
                                      const service_vec_filter *filter,
                                      osint_catalogue_note *note,
                                      char ***out_ids, int *out_n) {
+  return svec_catalogue(db, query, k, max_bytes, filter, NULL, note, out_ids,
+                        out_n, NULL);
+}
+
+char *service_vec_catalogue_typed(db_handle *db, const char *query, int k,
+                                  size_t max_bytes,
+                                  const service_vec_typed *typed,
+                                  osint_catalogue_note *note,
+                                  char ***out_ids, int *out_n, int *out_typed) {
+  service_vec_filter f = { .kind = "pivot" };
+  return svec_catalogue(db, query, k, max_bytes, &f,
+                        (typed && typed->n > 0 && typed->share_num > 0) ? typed : NULL,
+                        note, out_ids, out_n, out_typed);
+}
+
+/* One menu entry: where it came from decides what the disclosure says. */
+typedef struct { const char *id; int typed; } svec_pick;
+
+/* THE TYPE-FIRST ORDER (2026-12-04). `hits` is the similarity ranking;
+ * `typed` the pivots whose label says they take the entity type the query
+ * shows. The menu is the two INTERLEAVED at the typed share (2 typed : 1
+ * similar at 2/3), not typed-then-similar, for one reason: the prompt budget
+ * cuts the list from the END, and a concatenation would let a tight budget
+ * remove the whole similarity share — the words around an entity ("…for abuse
+ * reports") would stop counting exactly when the context is small. Cut
+ * anywhere, an interleave keeps the ratio.
+ *
+ * Typed candidates keep the caller's order when by_similarity is 0: the query
+ * IS the entity, and the similarity of "8.8.8.8" to a card is noise — a bad
+ * way to choose which 40 of 59 IP pivots are shown. With by_similarity each
+ * segment (primary, then merely-accepted) is ordered by its rank for the
+ * query, unranked ones last in the caller's order. */
+static int svec_typed_order(const service_vec_typed *typed,
+                            const service_vec_hit *hits, int nh, int k,
+                            svec_pick *out) {
+  int den = typed->share_den > 0 ? typed->share_den : 1, num = typed->share_num;
+  int cap = (int)((long)k * num / den);
+  if (cap > k) cap = k;
+  if (cap < 1) cap = 1;
+  /* the typed list, validated and (per segment) ordered */
+  const char **t = calloc((size_t)typed->n + 1, sizeof *t);
+  int *rank = calloc((size_t)typed->n + 1, sizeof *rank);
+  if (!t || !rank) { free(t); free(rank); return -1; }
+  int nt = 0, np = 0;
+  for (int i = 0; i < typed->n; i++) {
+    const source_card *sc = typed->ids[i] ? source_card_get(typed->ids[i]) : NULL;
+    if (!sc || sc->kind != SC_KIND_PIVOT) continue;
+    int dup = 0;
+    for (int j = 0; j < nt && !dup; j++) dup = !strcmp(t[j], sc->def->id);
+    if (dup) continue;
+    rank[nt] = nh + i;                       /* unranked: after every hit */
+    for (int h = 0; h < nh; h++)
+      if (!strcmp(hits[h].id, sc->def->id)) { rank[nt] = h; break; }
+    if (i < typed->n_primary) np = nt + 1;
+    t[nt++] = sc->def->id;
+  }
+  if (typed->by_similarity) {
+    int seg[3] = { 0, np, nt };
+    for (int g = 0; g < 2; g++)
+      for (int i = seg[g] + 1; i < seg[g + 1]; i++) {     /* insertion: stable */
+        const char *ti = t[i]; int ri = rank[i], j = i - 1;
+        while (j >= seg[g] && rank[j] > ri) { t[j + 1] = t[j]; rank[j + 1] = rank[j]; j--; }
+        t[j + 1] = ti; rank[j + 1] = ri;
+      }
+  }
+  if (nt > cap) nt = cap;
+  int n = 0, ti = 0, hi = 0, nty = 0;
+  /* the next slot is typed while typed entries remain and taking one keeps
+   * typed <= ceil(slots * share): T T S T T S … at 2/3, T S S … at 1/3 */
+  while (n < k && (ti < nt || hi < nh)) {
+    int want_typed = ti < nt &&
+        ((long)(nty + 1) * den <= (long)(n + 1) * num + den - 1 || hi >= nh);
+    if (want_typed) {
+      int dup = 0;
+      for (int j = 0; j < n && !dup; j++) dup = !strcmp(out[j].id, t[ti]);
+      if (!dup) { out[n].id = t[ti]; out[n].typed = 1; n++; nty++; }
+      ti++;
+    } else if (hi < nh) {
+      const source_card *sc = source_card_get(hits[hi].id);
+      int dup = !sc;
+      for (int j = 0; j < n && !dup; j++) dup = !strcmp(out[j].id, hits[hi].id);
+      /* a hit that is also a typed candidate still to come is left to its
+       * typed slot, so it is counted once and as what it is */
+      for (int j = ti; j < nt && !dup; j++) dup = !strcmp(t[j], hits[hi].id);
+      if (!dup) { out[n].id = sc->def->id; out[n].typed = 0; n++; }
+      hi++;
+    } else break;
+  }
+  free(t); free(rank);
+  return n;
+}
+
+static char *svec_catalogue(db_handle *db, const char *query, int k,
+                            size_t max_bytes, const service_vec_filter *filter,
+                            const service_vec_typed *typed,
+                            osint_catalogue_note *note, char ***out_ids,
+                            int *out_n, int *out_typed) {
   if (out_ids) *out_ids = NULL;
   if (out_n) *out_n = 0;
+  if (out_typed) *out_typed = 0;
   if (!db || !query || !*query || !svec_enabled()) return NULL;
 
   if (k <= 0) k = svec_topk();
@@ -929,25 +1038,40 @@ char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
 
   service_vec_hit *hits = NULL;
   service_vec_info info;
-  int nc = service_vec_search(db, query, filter, k, &hits, &info);
+  /* A sentence's typed candidates are ordered by their rank for the query, so
+   * the ranking has to reach past the top k to find them. */
+  int kfetch = (typed && typed->by_similarity && k < SVEC_TYPED_RANK_DEPTH)
+               ? SVEC_TYPED_RANK_DEPTH : k;
+  int nc = service_vec_search(db, query, filter, kfetch, &hits, &info);
   if (nc <= 0) { service_vec_hits_free(hits, nc > 0 ? nc : 0); return NULL; }
 
+  svec_pick *pick = calloc((size_t)k + 1, sizeof *pick);
+  int npick = 0;
+  if (pick && typed) npick = svec_typed_order(typed, hits, nc, k, pick);
+  else if (pick)
+    for (int i = 0; i < nc && npick < k; i++) pick[npick++].id = hits[i].id;
+  if (!pick || npick <= 0) {
+    free(pick);
+    service_vec_hits_free(hits, nc);
+    return NULL;
+  }
+
   char **ids = calloc((size_t)k, sizeof *ids);
-  int n = 0, trimmed = 0;
+  int n = 0, trimmed = 0, ntyped = 0;
   size_t cap = 4096, len = 0;
   /* The disclosure line appended below is at most ~400 bytes; the budget, when
    * there is one, has to leave room for it. */
   const size_t tail_room = 420;
   char *out = malloc(cap);
   if (!ids || !out) {
-    free(ids); free(out);
+    free(ids); free(out); free(pick);
     service_vec_hits_free(hits, nc);
     return NULL;
   }
   out[0] = 0;
 
-  for (int i = 0; i < nc && n < k; i++) {
-    const char *id = hits[i].id;
+  for (int i = 0; i < npick && n < k; i++) {
+    const char *id = pick[i].id;
     /* registry_get() is the canonical id lookup and is what the dispatcher
      * itself uses, so a service the index names resolves the same way here as
      * it will when it is actually dispatched. */
@@ -968,8 +1092,10 @@ char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
     }
     len += (size_t)snprintf(out + len, cap - len, "%s: %s\n", id, ds);
     ids[n++] = strdup(id);
+    if (pick[i].typed) ntyped++;
   }
   int lex = info.lexical;
+  free(pick);                               /* borrowed ids: hits / registry */
   service_vec_hits_free(hits, nc);
 
   if (n == 0) { free(ids); free(out); return NULL; }
@@ -989,13 +1115,27 @@ char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
     snprintf(what + wl, sizeof what - wl, " labelled for this entity type");
   }
   char tail[400];
-  int tl = snprintf(tail, sizeof tail,
+  int tl;
+  if (ntyped > 0)
+    /* Two selection rules produced this list, and a reader is owed both. */
+    tl = snprintf(tail, sizeof tail,
+      "\n(%d of %d registered %s: %d listed because they take the entity type "
+      "this query shows (%s), %s; the other %d as the closest matches to the "
+      "query by embedding similarity%s%s. Services not listed exist and may be "
+      "relevant.)\n", n, total, what, ntyped,
+      typed->why ? typed->why : "by shape",
+      typed->by_similarity ? "most similar first" : "in a fixed order",
+      n - ntyped, lex ? " fused with keyword match" : "",
+      trimmed ? ", cut to fit the model's context" : "");
+  else
+  tl = snprintf(tail, sizeof tail,
     "\n(%d of %d registered %s, selected as the closest matches to this query "
     "by embedding similarity%s rather than by registry order%s. Services not "
     "listed exist and may be relevant; ask for a different phrasing if none of "
     "these fit.)\n", n, total, what,
     lex ? " fused with keyword match" : "",
     trimmed ? ", cut to fit the model's context" : "");
+  if (tl >= (int)sizeof tail) tl = (int)sizeof tail - 1;
   if (tl > 0 && len + (size_t)tl + 1 > cap) {
     char *nb = realloc(out, len + (size_t)tl + 1);
     if (nb) { out = nb; cap = len + (size_t)tl + 1; }
@@ -1008,6 +1148,7 @@ char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
     note->descriptions = 1;               /* the point: descriptions survive */
     note->truncated = (n < total);
   }
+  if (out_typed) *out_typed = ntyped;
   if (out_ids && out_n) { *out_ids = ids; *out_n = n; }
   else service_vec_free_ids(ids, n);
   return out;

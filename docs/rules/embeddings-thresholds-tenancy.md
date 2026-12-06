@@ -9,5 +9,6 @@
 - CORS is an explicit allow-list: `JO_CORS_ORIGINS`; unset sends no CORS header.
 - Collectors read credentials through `jo_getenv()`/`jo_env()` (`lib/joenv.c`: thread-local workspace resolver, then the environment); hpengine rows use `hp_run_key_for`, then `getenv`. A direct `getenv` of a credential is a workspace key that never arrives; the deliberate ones are process-level (Supabase/JWT/break-glass, `SEC_CONTACT`).
 - Source pages: `/api/sources/:id/detail` carries `sched`; main's `fetch_log.bytes_fetched` and ` bytes=N requests=M` run line, `--list-sources`, `--collector-census` and `make collectors-def` stay.
+- Search routing is type-first with deterministic checks between the model and dispatch (`core/pipeline.c`, `core/route_types.{c,h}`, `reconcile_entities`); every correction is a stage NOTICE, never silent. A change to routing is measured with `japanosint --route-eval docs/routing-eval.tsv` before and after. A new hand-written pivot that takes a shaped entity gets a row in `core/route_types.c`. `JO_ROUTE_TYPED=0` restores the old menu. Detail: `docs/history/embeddings-and-thresholds.md` (2026-12-04 section), `docs/routing-eval-2026-12-04.md`.
 
 History: `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.

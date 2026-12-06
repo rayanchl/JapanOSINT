@@ -33,7 +33,7 @@ never put two models' vectors in one index — image vectors have their own.
 | index | holds | read by |
 | --- | --- | --- |
 | `intel_vec_v2` | items; `tenant_id` partition, `source_id`/`ts`/`record_type` filter INSIDE the search (the old `intel_vec` is migrated by copy, not re-embedded) | `/api/intel/semantic` (+filters), `sort=hybrid`, `/items/:uid/similar`, `/cases/:id/related`, Nearby `q`, `/timeline?q=`, the corpus lookup, prompt record ranking, stories/novelty, semantic alerts |
-| `service_vec` | every registered source's card (kind pivot/scheduled/pod, aliases from `core/service_aliases.c`), incremental | phase-1 and per-round routing (pivots only), `/api/sources/semantic`, `service_vec_route_sources`, canonical category votes, layer review, `batch_exclusions.py --semantic` |
+| `service_vec` | every registered source's card (kind pivot/scheduled/pod, aliases from `core/service_aliases.c`), incremental | phase-1 routing (pivots only; type-first since 2026-12-04, below) and per-round routing, `/api/sources/semantic`, `service_vec_route_sources`, canonical category votes, layer review, `batch_exclusions.py --semantic` |
 | `entity_vec` | entity name + romaji, partitioned by type | merge candidates for the LLM judge (nothing auto-merges), `/api/entities/search?mode=hybrid` |
 | `fewshot_vec`, `anomaly_vec` | the analysis examples (`grammars/fewshot_analysis.jsonl`), past anomalies | per-query few-shot selection, triage memory |
 
@@ -189,3 +189,75 @@ proxy and needs nothing.
   file `measure_thresholds.py --labels` reads; a resumed session skips what is
   already labelled. Its `--self-test` is in `make tools-selftest`.
 
+## Merged from main 2026-12-06: search routing: type first, then check what the model said (2026-12-04, moved verbatim)
+
+The phase-1 menu was the 60 pivots nearest the RAW QUERY, and the model's
+entities went from its JSON straight to `add_task`. Both are right for a
+sentence and wrong for what a search box mostly receives — a bare entity,
+whose similarity to a paragraph of English is noise. Four changes, one
+measurement, all in `core/pipeline.c` + `core/route_types.{c,h}`:
+
+* **A routing evaluation set exists**: `docs/routing-eval.tsv`, 63 labelled
+  queries (36 bare entities, 27 sentences) naming the pivots that must ALL be
+  on the menu. `japanosint --route-eval docs/routing-eval.tsv [ctx_tokens]`
+  scores it by calling `osint_phase1_menu()` — the function the search calls —
+  with no LLM. **A change to routing is measured with it before and after**;
+  full readings in `docs/routing-eval-2026-12-04.md`.
+* **The menu is type-first.** The query's SHAPE (whole query, then tokens)
+  names entity types; pivots LABELLED for a type take two thirds of the menu
+  (one third when the type is a GUESS — one to four plain words with no
+  function word are taken as a name), interleaved with the similarity ranking
+  so a budget cut keeps both. When the query IS the entity the typed part is
+  in a fixed order, canonical pivot first; inside a sentence, by similarity.
+  Measured on bge-m3 Q8 (the production model, served by llama-cpp-python
+  rather than launch.sh's llama-server, unit vectors, no prefixes): bare
+  entities with every expected pivot offered went **9 → 35 of 36**, sentences
+  24 → 25 of 27, expected pivots offered 52 → 99 of 103; on
+  nomic-embed-text-v1.5, 4 → 35, 24 → 25, 39 → 99. `JO_ROUTE_TYPED=0`
+  restores the old menu and reproduces the old numbers.
+* **The 9-type card mask could not carry this** and is untouched: it folds
+  domain/IP/ASN/URL into one bit and labels 150 of 2,231 pivots, none of them
+  hand-written. Labels come, in order of authority, from hpengine's own
+  `want` gate (`hp_want_matches`, the test `hp_run` applies), the parameter
+  name the entity token is bound to, and a hand table of 143 hand-written
+  pivots in `core/route_types.c`, each row restating that pivot's own
+  description. **297 of 2,231 pivots are labelled; the other 1,934 are never
+  offered by type and never refused by type.** A new hand-written pivot that
+  takes a shaped entity gets a row there.
+* **Deterministic checks sit between the model and dispatch**
+  (`reconcile_entities`): an entity whose value does not occur in the query
+  (case, whitespace and `-()` ignored) is dropped as invented; the same value
+  twice is folded; a query that is one shaped entity is that entity — also
+  when the analysis produced none, so a bare IP with the model down still gets
+  its pivots; an authoritative shape (email, ip, cve, asn, subnet, mac,
+  coordinates) sets the type, domain/url only swap; a labelled pivot is not
+  dispatched for a shaped type it does not take, and an entity left with
+  nothing gets up to four pivots its type is primary for. Names, companies
+  and free words are left entirely to the model.
+* **A follow-up round's entity must be grounded**: it has to occur in the
+  results text that round was shown, or in the query, under the same
+  normalisation — otherwise it is not dispatched and not written to the
+  entity graph as `pivot_discovered`.
+
+**Every one of those corrections is a stage NOTICE on the run record**
+(`entity_not_in_query`, `entity_duplicate_folded`, `entities_folded_to_query`,
+`entity_taken_from_query_shape`, `entity_type_set_by_shape`,
+`pivot_refused_for_entity_type`, `pivots_assigned_by_entity_type`,
+`chained_entity_not_in_results`) — never silent, and not `degraded`. Rule 2 is
+about data; a value the query does not contain is the model's guess, and a
+pivot run on it attributes someone else's records to this search (4d).
+
+Found on the way: the few-shot examples route to `PORT_SCANNER` and `PRTIMES`,
+which are registered but are not entity pivots, and teach `PASSWORD_CHECKER`
+for an email though it takes a password. Not changed here.
+
+NOT covered: the menu and the checks have not been run against a live
+analysis model (none on the machine) — the checks are pinned on fixed model
+output in `test_route_reconcile.c`; the per-round menus are still similarity
+only; a chained entity is grounded but its pivot is not label-checked; the
+registry-order fallback is not typed (it lists ~640 bare ids at a 16k context
+and already offers 63 of 63); an aircraft registration, a bare IMO number and
+a 法人番号 have no shape; a Japanese sentence written without spaces is one
+token and is guessed to be a name; the hand table was read off descriptions,
+not off each collector's code. Tests: `test_route_types.c`,
+`test_route_reconcile.c`, `test_service_vec.c` (typed menu).

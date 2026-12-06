@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`. **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-476 variables. A first-boot subset, with example values, is in `.env.example`.
+478 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -197,6 +197,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_HOST_MIN_GAP_OVERRIDES` |  |  | `core/hostgate.c` |
 | `JO_HP_DETAIL_MAX` |  | `1..INT_MAX` | `lib/hpengine.c` |
 | `JO_HP_DETAIL_SEC` |  | `0..INT_MAX` | `lib/hpengine.c` |
+| `JO_HP_STREAM_MIN_BYTES` |  | `0..LONG_MAX` | `lib/hpengine.c` |
 | `JO_HTTP_BLOCK_PRIVATE` |  |  | `core/hostgate.c` |
 | `JO_HTTP_HEADER_TIMEOUT_SEC` | `30` | `1..3600` | `core/httpd.c` |
 | `JO_HTTP_IDLE_TIMEOUT_SEC` | `120` | `1..86400` | `core/httpd.c` |
@@ -257,6 +258,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_ROUTE_BUILD_INLINE` |  |  | `core/service_vec.c` |
 | `JO_ROUTE_SEMANTIC` |  |  | `core/service_vec.c`, `core/service_vec_pod.c` |
 | `JO_ROUTE_TOPK` |  | `1..INT_MAX` | `core/service_vec.c` |
+| `JO_ROUTE_TYPED` |  |  | `core/pipeline.c` |
 | `JO_RSS_MAX_ITEMS` | `500` | `1..499`, `1..INT_MAX` | `collectors/feed/generated/vsrc16_jp_research_1.c`, `lib/rss_atom.c` |
 | `JO_SANC_MAX_ITEMS` | `2000` | `1..INT_MAX` | `collectors/sources/sanc_common.inc` |
 | `JO_SANC_MAX_ROWS` | `5000` | `1..INT_MAX` | `collectors/sources/sanc_common.inc`, `collectors/sources/sanc_hhs_oig_exclusions.c`, `collectors/sources/sanc_ofac_consolidated.c` and 3 more |

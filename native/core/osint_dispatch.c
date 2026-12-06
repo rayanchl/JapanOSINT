@@ -548,6 +548,29 @@ static cJSON *osint_service_id_array(int limit) {
   return a;
 }
 
+/* The first `limit` entity-pivot ids in pivot_order() — the SAME ids
+ * osint_services_list_bounded() printed when it reported `shown == limit`, as
+ * strings the caller owns (service_vec_free_ids-compatible: free each, then
+ * the array). Exists so the registry-order menu can be inspected and scored
+ * (`japanosint --route-eval`) without a second walk that could disagree with
+ * the first. Returns the count; 0 with *out NULL on OOM or an empty
+ * registry. limit <= 0: all. */
+int osint_service_ids_first(int limit, char ***out) {
+  if (!out) return 0;
+  *out = NULL;
+  cJSON *a = osint_service_id_array(limit);
+  int n = a ? cJSON_GetArraySize(a) : 0;
+  char **ids = n > 0 ? calloc((size_t)n, sizeof *ids) : NULL;
+  int k = 0;
+  cJSON *it;
+  if (ids) cJSON_ArrayForEach(it, a)
+    if (cJSON_IsString(it) && (ids[k] = strdup(it->valuestring))) k++;
+  cJSON_Delete(a);
+  if (!k) { free(ids); return 0; }
+  *out = ids;
+  return k;
+}
+
 /* The enum builder both public entry points share. `ids` is the permitted
  * vocabulary and is consumed here. Split out so the semantic router can pass
  * the exact ids IT listed: the schema is what the model is ALLOWED to answer

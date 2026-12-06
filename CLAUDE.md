@@ -115,7 +115,7 @@ The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling t
 
 ## Cadence, source pages API, embeddings and tenancy
 
-Every source declares `update_interval_sec`; `sched_row_interval()` is the one composition and `sched_next_due()` the one next-due function. Source settings keys are a CLOSED set. Every similarity threshold lives in `core/thresholds.{c,h}` (`threshold_get`), never a bare constant. CORS is an explicit allow-list (`JO_CORS_ORIGINS`).
+Every source declares `update_interval_sec`; `sched_row_interval()` is the one composition and `sched_next_due()` the one next-due function. Source settings keys are a CLOSED set. Every similarity threshold lives in `core/thresholds.{c,h}` (`threshold_get`), never a bare constant. CORS is an explicit allow-list (`JO_CORS_ORIGINS`). Measure a search-routing change with `japanosint --route-eval docs/routing-eval.tsv` before and after.
 
 Detail: `docs/rules/cadence.md`, `docs/rules/source-pages-api.md`, `docs/rules/embeddings-thresholds-tenancy.md` — read the one for your topic. History: `docs/history/cadence-and-scheduling.md`, `docs/history/source-pages-api-and-settings.md`, `docs/history/embeddings-and-thresholds.md`, `docs/history/infra-audit.md`.
 

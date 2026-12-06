@@ -367,6 +367,110 @@ static void exec_sql(db_handle *db, const char *sql) {
   }
 }
 
+/* TYPE-FIRST (2026-12-04). A pivot the query's SHAPE calls for must be on
+ * the menu even when similarity ranks it nowhere — which for a bare entity is
+ * the ordinary case. The candidates here are chosen to be exactly that: pivots
+ * the plain (similarity-only) menu for the query does NOT list. So their
+ * presence below is the old behaviour failing, by construction, and the rest
+ * is what replaced it:
+ *   - every candidate up to the typed share is listed, in the caller's order
+ *     (by_similarity = 0: the query IS the entity);
+ *   - the share is a ceiling, and the similarity part is still there;
+ *   - typed and similar entries are INTERLEAVED, so a byte budget that cuts
+ *     the list short still leaves both kinds — a concatenation would let a
+ *     small context delete the similarity share whole;
+ *   - no id twice; ids == what the text lists; the in-band bound names both
+ *     selection rules and both counts;
+ *   - control: no candidates, or a zero share, is byte-for-byte the plain
+ *     catalogue. */
+static void test_typed_menu(db_handle *db) {
+  use_stub(g_port);
+  const char *q = "8.8.8.8";
+  const int K = 12;
+  char **plain = NULL; int np = 0;
+  char *pt = service_vec_catalogue(db, q, K, NULL, &plain, &np);
+  assert(pt && np == K);
+
+  /* 6 pivots the plain menu does not list, in registry order */
+  const source_card *c = NULL;
+  int nc = source_cards_all(&c);
+  const char *cand[6]; int ncand = 0;
+  for (int i = 0; i < nc && ncand < 6; i++) {
+    if (c[i].kind != SC_KIND_PIVOT) continue;
+    int in = 0;
+    for (int j = 0; j < np && !in; j++) in = !strcmp(plain[j], c[i].def->id);
+    if (!in) cand[ncand++] = c[i].def->id;
+  }
+  assert(ncand == 6);
+
+  service_vec_typed ty = { .ids = cand, .n = ncand, .n_primary = 3,
+                           .share_num = 1, .share_den = 3, .by_similarity = 0,
+                           .why = "ip, by shape" };
+  osint_catalogue_note note;
+  char **ids = NULL; int n = 0, nt = 0;
+  char *t = service_vec_catalogue_typed(db, q, K, 0, &ty, &note, &ids, &n, &nt);
+  assert(t && n == K && note.shown == K);
+  assert(nt == K / 3 && "the typed share is a ceiling: 4 of 12");
+  int pos[4], seen_sim = 0;
+  for (int i = 0; i < nt; i++) {
+    pos[i] = -1;
+    for (int j = 0; j < n; j++) if (!strcmp(ids[j], cand[i])) pos[i] = j;
+    assert(pos[i] >= 0 && "a typed candidate within the share is on the menu");
+    if (i) assert(pos[i] > pos[i - 1] && "typed entries keep the caller's order");
+  }
+  assert(pos[0] == 0 && "the first entry is the first typed candidate");
+  assert(pos[nt - 1] > nt - 1 && "interleaved, not concatenated");
+  for (int j = 0; j < n; j++) {
+    for (int m = j + 1; m < n; m++) assert(strcmp(ids[j], ids[m]) && "no id twice");
+    char line[200];
+    snprintf(line, sizeof line, "%s: ", ids[j]);
+    assert(strstr(t, line) && "ids are exactly what the text lists");
+    for (int p2 = 0; p2 < np; p2++) if (!strcmp(ids[j], plain[p2])) seen_sim++;
+  }
+  assert(seen_sim == K - nt && "the rest is the plain ranking's head");
+  assert(strstr(t, "4 listed because they take the entity type") &&
+         strstr(t, "ip, by shape") && strstr(t, "in a fixed order") &&
+         strstr(t, "the other 8 as the closest matches") &&
+         "the bound names both rules and both counts");
+
+  /* a budget that fits only six lines still leaves both kinds */
+  size_t small = 0;
+  for (int j = 0; j < 6; j++) {
+    const source_def *d = registry_get(ids[j]);
+    small += strlen(ids[j]) + strlen(d && d->description ? d->description : "") + 8;
+  }
+  char **bi = NULL; int bn = 0, bt = 0;
+  char *b = service_vec_catalogue_typed(db, q, K, small + 421, &ty, NULL, &bi, &bn, &bt);
+  assert(b && bn >= 3 && bn < K && bt >= 1 && bt < bn &&
+         "cut by the budget, typed and similar entries both survive");
+  assert(strstr(b, "cut to fit the model's context"));
+  free(b); service_vec_free_ids(bi, bn);
+
+  /* by_similarity: a candidate the ranking puts higher comes first */
+  const char *two[2] = { cand[0], plain[0] };
+  service_vec_typed ts = { .ids = two, .n = 2, .n_primary = 2, .share_num = 2,
+                           .share_den = 3, .by_similarity = 1, .why = "x" };
+  char **si = NULL; int sn = 0, st = 0;
+  char *sv = service_vec_catalogue_typed(db, q, K, 0, &ts, NULL, &si, &sn, &st);
+  assert(sv && st == 2 && !strcmp(si[0], plain[0]) &&
+         "in a sentence the typed part is ordered by similarity");
+  assert(strstr(sv, "most similar first"));
+  free(sv); service_vec_free_ids(si, sn);
+
+  /* controls */
+  service_vec_typed zero = ty; zero.share_num = 0;
+  char *z = service_vec_catalogue_typed(db, q, K, 0, &zero, NULL, NULL, NULL, NULL);
+  char *nul = service_vec_catalogue_typed(db, q, K, 0, NULL, NULL, NULL, NULL, NULL);
+  assert(z && nul && !strcmp(z, pt) && !strcmp(nul, pt) &&
+         "no typed share is exactly the similarity catalogue");
+  free(z); free(nul);
+
+  free(t); service_vec_free_ids(ids, n);
+  free(pt); service_vec_free_ids(plain, np);
+  printf("  ok: typed menu — candidates listed in order within the share, "
+         "interleaved, bound stated, plain path unchanged\n");
+}
+
 /* 10 (widening): every registered source is a card with a kind, the default
  * catalogue still lists pivots ONLY (the pipeline builds its dispatch enum
  * from it), and an explicit kind lists that kind only. */
@@ -513,6 +617,7 @@ int main(void) {
   assert(service_vec_build(&db) > 0);
   test_unreachable_leaves_index(&db);
   test_byte_budget(&db);
+  test_typed_menu(&db);
   test_kinds(&db);
   test_incremental(&db);
   test_old_schema(&db);
