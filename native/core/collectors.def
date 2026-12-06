@@ -523,7 +523,7 @@ COLLECTOR("mg_health", "Madagascar — health", NULL, NULL, "grp_health")  /* 1 
 COLLECTOR("ml_health", "Mali — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 COLLECTOR("sn_health", "Senegal — health", NULL, NULL, "grp_health")  /* 1 src; health 1 */
 
-/* Environment, climate & hazards: 37 collector(s), 1400 sources */
+/* Environment, climate & hazards: 38 collector(s), 1403 sources */
 COLLECTOR("environment", "Environment", "環境", NULL, "grp_environment")  /* 257 src; environment 100, weather 45,  26 */
 COLLECTOR("disaster", "Disaster and hazard", "災害・ハザード", NULL, "grp_environment")  /* 253 src; weather 69, wildfire 66, seismic 46 */
 COLLECTOR("frgov_environnement", "France — environment, nature & maritime affairs", "フランス — 環境・自然・海事", "Hunting and fishing federations, regional nature parks, botanical conservatories, water agencies, maritime directorates, CAUE.", "grp_environment")  /* 178 src; environment 178 */
@@ -553,6 +553,7 @@ COLLECTOR("jp_river", "Japan — rivers and flood", "日本 河川・洪水", NU
 COLLECTOR("th_hazard", "Thailand — hazard", NULL, NULL, "grp_environment")  /* 4 src; hazard 4 */
 COLLECTOR("de_environment", "Germany — environment", NULL, NULL, "grp_environment")  /* 3 src; environment 3 */
 COLLECTOR("hp3b34_fdsnevent", "Seismic catalogues — FDSN event services (batch 34)", NULL, NULL, "grp_environment")  /* 3 src; surveillance 3 */
+COLLECTOR("hp3b70_coords", "World — lookups by coordinate pair carried over from OSINTsaas (batch 70)", NULL, NULL, "grp_environment")  /* 3 src; environment 1, geospatial 1, safety 1 */
 COLLECTOR("hp3b52_statsgov", "Statistics & council notices — Algeria, Pakistan (batch 52)", NULL, NULL, "grp_environment")  /* 2 src; environment 1, statistics 1 */
 COLLECTOR("np_hydrology", "Nepal — hydrology", NULL, NULL, "grp_environment")  /* 2 src; hydrology 2 */
 COLLECTOR("int_environment", "International — environment", NULL, NULL, "grp_environment")  /* 1 src; environment 1 */
@@ -568,7 +569,7 @@ COLLECTOR("space_sci", "Space science", NULL, NULL, "grp_space")  /* 56 src; spa
 COLLECTOR("satellite", "Satellites", "衛星", NULL, "grp_space")  /* 34 src; satellite 25,  9 */
 COLLECTOR("osint_satellite", "OSINT pivots — satellite", "OSINTピボット — satellite", "Hand-written entity pivots whose category is satellite (collectors/sources/, DEFR/DEF rows).", "grp_space")  /* 4 src; satellite 4 */
 
-/* Cyber threat intelligence & hacking: 24 collector(s), 1424 sources */
+/* Cyber threat intelligence & hacking: 25 collector(s), 1450 sources */
 COLLECTOR("cyber", "Cyber threat intelligence", "サイバー脅威情報", NULL, "grp_cyber")  /* 210 src; cyber 161,  48, infrastructure 1 */
 COLLECTOR("hp3b22_pastechat", "Paste sites and chat leaks (batch 22)", "ペーストサイト・チャット", NULL, "grp_cyber")  /* 148 src; social 148 */
 COLLECTOR("security", "Security advisories", "セキュリティ勧告", NULL, "grp_cyber")  /* 129 src; advisory 83, vulnerability 26, policy 13 */
@@ -577,8 +578,8 @@ COLLECTOR("osint_cyber", "OSINT pivots — cyber", "OSINTピボット — cyber"
 COLLECTOR("hp3b22_extortion", "Extortion and ransomware leak sites (batch 22)", "恐喝・ランサムウェア", NULL, "grp_cyber")  /* 100 src; threat 72, reference 28 */
 COLLECTOR("hp3b23_jpcyber", "Japan — security & disclosure feeds: JPCERT, JPX, J-STAGE (batch 23)", NULL, NULL, "grp_cyber")  /* 100 src; threat 54, social 16, government 9 */
 COLLECTOR("hp3b69_wwvulnfeeds", "World — vulnerability & threat-intelligence feeds, CIRCL Vulnerability-Lookup per source (batch 69)", NULL, NULL, "grp_cyber")  /* 99 src; cyber 99 */
+COLLECTOR("hp3b70_reffeeds", "World — feeds declared by sites in the OSINTsaas reference catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 87 src; cyber 42, business 17, government 7 */
 COLLECTOR("threat-intel", "Threat intelligence feeds & research", NULL, NULL, "grp_cyber")  /* 77 src; research 44, malware 14, ransomware 10 */
-COLLECTOR("hp3b70_reffeeds", "World — feeds declared by sites in the OSINTsaas reference catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 75 src; cyber 38, business 14, government 7 */
 COLLECTOR("hp3b25_jpdeep", "Japan — security research, blogs & attacker lists (batch 25)", NULL, NULL, "grp_cyber")  /* 59 src; security 43, internet 12, government 2 */
 COLLECTOR("hp3b33_supplychain", "Software supply chain and package registries (batch 33)", "ソフトウェア・サプライチェーン", NULL, "grp_cyber")  /* 43 src; cyber 43 */
 COLLECTOR("cyber_advisory", "Cyber advisories (CERTs)", NULL, NULL, "grp_cyber")  /* 27 src; cyber 27 */
@@ -586,6 +587,7 @@ COLLECTOR("hp_netintel_deep", "Network intelligence — PeeringDB, BGPView (hp)"
 COLLECTOR("hp3b28_jpdeepweb", "Japan — vulnerability & security-research feeds (batch 28)", NULL, NULL, "grp_cyber")  /* 18 src; threat 13, advisory 5 */
 COLLECTOR("hp3_threat", "Threat intelligence — MITRE ATT&CK, banlists (hp3)", NULL, NULL, "grp_cyber")  /* 17 src; threat 17 */
 COLLECTOR("hp3b70_catalogue", "World — identifier lookups carried over from the OSINTsaas catalogue (batch 70)", NULL, NULL, "grp_cyber")  /* 16 src; cyber 5, research 5, finance 2 */
+COLLECTOR("hp3b70_keyed", "World — keyed lookup APIs carried over from OSINTsaas, unproven until a key is set (batch 70)", NULL, NULL, "grp_cyber")  /* 14 src; cyber 6, threat 4, environment 1 */
 COLLECTOR("hp3b22_onion", "Tor & ransomware ecosystem statistics (batch 22)", NULL, NULL, "grp_cyber")  /* 11 src; infrastructure 10, threat 1 */
 COLLECTOR("hp3b45_jpwpcyber", "Japan — security organisations, WordPress collections (batch 45)", "日本 セキュリティ団体 WordPress", NULL, "grp_cyber")  /* 9 src; security 9 */
 COLLECTOR("hp3b69_wwtechfeeds", "World — software projects & standards bodies, feeds (batch 69)", NULL, NULL, "grp_cyber")  /* 7 src; cyber 7 */

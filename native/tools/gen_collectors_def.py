@@ -593,6 +593,7 @@ LABELS_AUDIT = {
     "hp3b70_refsearch": "World — search endpoints of sites in the OSINTsaas reference catalogue (batch 70)",
     "hp3b70_directories": "World — directory and register pages carried over from OSINTsaas, HTML (batch 70)",
     "hp3b70_reffeeds2": "World — feeds declared by OSINTsaas reference-row sites, second reading (batch 70)",
+    "hp3b70_coords": "World — lookups by coordinate pair carried over from OSINTsaas (batch 70)",
     "hp3b57_jpsci": "Japan — research institutes & university laboratories (batch 57)",
     "hp3b23_jpopendata": "Japan — G-Spatial Information Center CKAN, by organisation (batch 23)",
     "hp3b23_jplocal": "Japan — prefectural open-data catalogues (CKAN) (batch 23)",

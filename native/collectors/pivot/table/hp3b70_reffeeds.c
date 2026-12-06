@@ -211,6 +211,70 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "row 1375 (Black Sea MoU), which carries a bare site URL and no "
       "request template." },
 
+  { .id = "JO70_REF_CENSYS_IO_3A536", .name = "Censys - Censys - Feed (censys.io)",
+    .name_ja = "Censys - Censys - Feed (censys.io)",
+    .category = "cyber", .portal = "https://censys.io/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"cyber\",\"io\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://censys.com/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 10 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 703 (Censys), which carries a bare site URL and no request "
+      "template." },
+
+  { .id = "JO70_REF_CIRT_NET_CA582", .name = "Default Passwords DB - cirt.net - Feed (cirt.net)",
+    .name_ja = "Default Passwords DB - cirt.net - Feed (cirt.net)",
+    .category = "cyber", .portal = "https://cirt.net/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"cyber\",\"net\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://cirt.net/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 5 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 888 (Default Passwords DB), which carries a bare site URL "
+      "and no request template." },
+
+  { .id = "JO70_REF_CITIZENEVIDENCE_ORG_616A1", .name = "Amnesty YouTube DataViewer - Citizen Evidence Lab - Feed "
+      "(citizenevidence.org)",
+    .name_ja = "Amnesty YouTube DataViewer - Citizen Evidence Lab - Feed (citizenevidence.org)",
+    .category = "cyber", .portal = "https://citizenevidence.org/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"cyber\",\"org\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://citizenevidence.org/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 12 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 2175 (Amnesty YouTube DataViewer), which carries a bare site "
+      "URL and no request template." },
+
   { .id = "JO70_REF_CLEARVIEW_AI_40C20", .name = "Clearview AI - Clearview AI - RSS (clearview.ai)",
     .name_ja = "Clearview AI - Clearview AI - RSS (clearview.ai)",
     .category = "business", .portal = "https://clearview.ai/",
@@ -511,6 +575,28 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "row 642 (FCC ID lookup (fccid.io)), which carries a bare site "
       "URL and no request template." },
 
+  { .id = "JO70_REF_FLARE_IO_37138", .name = "Flare.io - Flare - Identity-First Threat Intelligence - "
+      "Unmatched Visibility into Cybercrime - Feed (flare.io)",
+    .name_ja = "Flare.io - Flare - Identity-First Threat Intelligence - Unmatched Visibility into Cybercrime - Feed (flare.io)",
+    .category = "cyber", .portal = "https://flare.io/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"cyber\",\"io\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://flare.io/feed",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 10 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 2034 (Flare.io), which carries a bare site URL and no "
+      "request template." },
+
   { .id = "JO70_REF_FRANCAIS_A_LONDRES_ORG_FF18E", .name = "francais-a-londres.org - French Classifieds - Français à Londres "
       "- Magazine (francais-a-londres.org)",
     .name_ja = "francais-a-londres.org - French Classifieds - Français à Londres - Magazine (francais-a-londres.org)",
@@ -553,6 +639,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "--discover-feeds on the site of OSINTsaas catalogue reference "
       "row 346 (Saint Kitts and Nevis FSRC), which carries a bare site "
       "URL and no request template." },
+
+  { .id = "JO70_REF_FULLCONTACT_COM_41AF0", .name = "FullContact - FullContact - Feed (fullcontact.com)",
+    .name_ja = "FullContact - FullContact - Feed (fullcontact.com)",
+    .category = "business", .portal = "https://fullcontact.com/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"business\",\"com\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.fullcontact.com/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 10 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 1130 (FullContact), which carries a bare site URL and no "
+      "request template." },
 
   { .id = "JO70_REF_GENEALOGY_ORG_IL_A97EF", .name = "Israel Genealogy Research - Israel Genealogy Research "
       "Association - Feed (genealogy.org.il)",
@@ -854,6 +961,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "row 1644 (UK NMC Register), which carries a bare site URL and no "
       "request template." },
 
+  { .id = "JO70_REF_PROJECT44_COM_F0FDA", .name = "Project44 - project44 - Feed (project44.com)",
+    .name_ja = "Project44 - project44 - Feed (project44.com)",
+    .category = "transport", .portal = "https://project44.com/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"transport\",\"com\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.project44.com/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 10 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 1321 (Project44), which carries a bare site URL and no "
+      "request template." },
+
   { .id = "JO70_REF_REGISTER_IRI_COM_C8048", .name = "Marshall Islands Registry - IRI - The Marshall Islands Registry "
       "- Feed (register-iri.com)",
     .name_ja = "Marshall Islands Registry - IRI - The Marshall Islands Registry - Feed (register-iri.com)",
@@ -961,6 +1089,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "row 889 (Default Router Passwords), which carries a bare site "
       "URL and no request template." },
 
+  { .id = "JO70_REF_SAYARI_COM_A0AEF", .name = "Sayari Graph - Sayari - Feed (sayari.com)",
+    .name_ja = "Sayari Graph - Sayari - Feed (sayari.com)",
+    .category = "business", .portal = "https://sayari.com/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"business\",\"com\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://sayari.com/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 12 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 474 (Sayari Graph), which carries a bare site URL and no "
+      "request template." },
+
   { .id = "JO70_REF_SCRIBBLEMAPS_COM_D774F", .name = "ScribbleMaps - ATOM Feed for the 500 most recently created maps "
       "on Scribble Maps (scribblemaps.com)",
     .name_ja = "ScribbleMaps - ATOM Feed for the 500 most recently created maps on Scribble Maps (scribblemaps.com)",
@@ -1004,6 +1153,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "row 219 (Albania QKB), which carries a bare site URL and no "
       "request template." },
 
+  { .id = "JO70_REF_SETAR_AW_D1076", .name = "Aruba Aircraft Registry (P4) - SETAR NV - Feed (setar.aw)",
+    .name_ja = "Aruba Aircraft Registry (P4) - SETAR NV - Feed (setar.aw)",
+    .category = "transport", .portal = "https://setar.aw/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"transport\",\"aw\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://www.setar.aw/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 200 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 79 (Aruba Aircraft Registry (P4)), which carries a bare site "
+      "URL and no request template." },
+
   { .id = "JO70_REF_SOCRADAR_IO_815BC", .name = "SOCRadar - SOCRadar - Feed (socradar.io)",
     .name_ja = "SOCRadar - SOCRadar - Feed (socradar.io)",
     .category = "cyber", .portal = "https://socradar.io/",
@@ -1045,6 +1215,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "--discover-feeds on the site of OSINTsaas catalogue reference "
       "row 1940 (TAGSExplorer), which carries a bare site URL and no "
       "request template." },
+
+  { .id = "JO70_REF_UKDATA_COM_BE454", .name = "UK Data - UK Data - Feed (ukdata.com)",
+    .name_ja = "UK Data - UK Data - Feed (ukdata.com)",
+    .category = "business", .portal = "https://ukdata.com/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"business\",\"com\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://ukdata.com/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 6 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 205 (UK Data), which carries a bare site URL and no request "
+      "template." },
 
   { .id = "JO70_REF_UMBRELLA_CISCO_COM_74D71", .name = "Cisco Umbrella Top 1M - Cisco Umbrella - Feed "
       "(umbrella.cisco.com)",
@@ -1089,6 +1280,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "--discover-feeds on the site of OSINTsaas catalogue reference "
       "row 371 (Uganda URSB), which carries a bare site URL and no "
       "request template." },
+
+  { .id = "JO70_REF_WEBZ_IO_EA5D4", .name = "Webz.io Free News Feed - Webz - Feed (webz.io)",
+    .name_ja = "Webz.io Free News Feed - Webz - Feed (webz.io)",
+    .category = "news", .portal = "https://webz.io/",
+    .record_type = "news-article",
+    .tags = "\"osintsaasref\",\"news\",\"io\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://webz.io/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 7 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 1449 (Webz.io Free News Feed), which carries a bare site URL "
+      "and no request template." },
 
   { .id = "JO70_REF_WEVERIFY_EU_3FAB6", .name = "InVID / WeVerify Plugin - WeVerify - Feed (weverify.eu)",
     .name_ja = "InVID / WeVerify Plugin - WeVerify - Feed (weverify.eu)",
@@ -1153,6 +1365,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "--discover-feeds on the site of OSINTsaas catalogue reference "
       "row 1113 (WiGLE: Wireless Network Mapping), which carries a bare "
       "site URL and no request template." },
+
+  { .id = "JO70_REF_WINDWARD_AI_0B99B", .name = "Windward - Windward - Feed (windward.ai)",
+    .name_ja = "Windward - Windward - Feed (windward.ai)",
+    .category = "transport", .portal = "https://windward.ai/",
+    .record_type = "project-news",
+    .tags = "\"osintsaasref\",\"transport\",\"ai\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://windward.ai/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 12 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 1393 (Windward), which carries a bare site URL and no "
+      "request template." },
 
   { .id = "JO70_REF_DOMAINCRAWLER_COM_AD8DE", .name = "Domaincrawler.com - Domain Crawler - Feed "
       "(www.domaincrawler.com)",
@@ -1472,6 +1705,27 @@ static const hp_source HP3B70_REFFEEDS[] = {
       "declares on its own homepage (link rel=alternate), found by "
       "--discover-feeds on the site of OSINTsaas catalogue reference "
       "row 997 (OpenRailwayMap), which carries a bare site URL and no "
+      "request template." },
+
+  { .id = "JO70_REF_POLITIFACT_COM_4F01A", .name = "PolitiFact - PolitiFact - Feed (www.politifact.com)",
+    .name_ja = "PolitiFact - PolitiFact - Feed (www.politifact.com)",
+    .category = "news", .portal = "https://www.politifact.com/",
+    .record_type = "news-article",
+    .tags = "\"osintsaasref\",\"news\",\"com\",\"notice\",\"rss\"",
+    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
+    .url = "https://politifact.com/feed/",
+    .adaptive_interval = 1,
+    .array_path = "channel.item",
+    .date_keys = "pubDate,dc:date",
+    .id_keys = "guid,link",
+    .interval = 604800,
+    .link_keys = "link",
+    .timeout_ms = 30000,
+    .title_keys = "title",
+    .description = "Discovery reading 2026-12-05: 10 items. A feed the publisher "
+      "declares on its own homepage (link rel=alternate), found by "
+      "--discover-feeds on the site of OSINTsaas catalogue reference "
+      "row 1845 (PolitiFact), which carries a bare site URL and no "
       "request template." },
 
   { .id = "JO70_REF_PRIVACYGUIDES_ORG_26BA9", .name = "Privacy Guides - Privacy Guides (www.privacyguides.org)",
