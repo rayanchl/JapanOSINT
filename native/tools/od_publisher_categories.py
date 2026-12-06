@@ -121,7 +121,36 @@ def get(url, hosts):
         hosts[host] = dict(state='unreachable', why=str(e)[:150], url=url, date=str(datetime.date.today()))
         save_hosts(hosts)
         return None
+    j = trim(url, j)
     json.dump(j, open(f, 'w'))
+    return j
+
+
+def _ods_one(d):
+    m = (d.get('metas') or {}).get('default') or {}
+    return dict(dataset_id=d.get('dataset_id'), metas=dict(default=dict(
+        title=m.get('title'), theme=m.get('theme'), keyword=m.get('keyword') or m.get('keywords'))))
+
+
+def trim(url, j):
+    """Cache only what the classification reads (full ODS / CKAN pages are ~1 MB per 100 rows)."""
+    try:
+        if '/api/explore/v2.1/catalog/datasets' in url:
+            if 'results' in j:
+                return dict(total_count=j.get('total_count'), results=[_ods_one(d) for d in j['results']])
+            return _ods_one(j)
+        if 'package_search' in url and j.get('success'):
+            r = j['result']
+            return dict(success=True, result=dict(count=r.get('count'), results=[dict(
+                name=p.get('name'), groups=[dict(title=g.get('title'), name=g.get('name')) for g in p.get('groups') or []],
+                tags=[dict(name=t.get('name')) for t in p.get('tags') or []],
+                organization=dict(title=(p.get('organization') or {}).get('title')),
+                resources=[dict(id=x.get('id')) for x in p.get('resources') or []]) for p in r.get('results') or []]))
+        if 'api.us.socrata.com' in url:
+            return dict(results=[dict(resource=dict(id=x['resource']['id']), classification=x.get('classification'),
+                                      metadata=dict(domain=(x.get('metadata') or {}).get('domain'))) for x in j.get('results', [])])
+    except Exception:
+        pass
     return j
 
 
@@ -176,7 +205,7 @@ def ods_meta(host, hosts):
     offset = 0
     total = None
     while total is None or offset < total:
-        j = get(f'https://{host}/api/explore/v2.1/catalog/datasets?limit=100&offset={offset}&select=dataset_id,metas', hosts)
+        j = get(f'https://{host}/api/explore/v2.1/catalog/datasets?limit=100&offset={offset}', hosts)
         if not j:
             return out if out else None
         total = j.get('total_count', 0)
@@ -270,7 +299,7 @@ def ckan_row(h, rid, hosts):
 def ods_listing_or_none(h, hosts):
     if hosts.get(h, {}).get('state') in ('blocked', 'unreachable'):
         return None
-    j = get(f'https://{h}/api/explore/v2.1/catalog/datasets?limit=1&select=dataset_id', hosts)
+    j = get(f'https://{h}/api/explore/v2.1/catalog/datasets?limit=1', hosts)
     if not j:
         return None
     if j.get('total_count', 0) > BIG:
@@ -281,7 +310,7 @@ def ods_listing_or_none(h, hosts):
 def ods_row(h, did, hosts):
     if hosts.get(h, {}).get('state') in ('blocked', 'unreachable'):
         return None
-    j = get(f'https://{h}/api/explore/v2.1/catalog/datasets/{urllib.parse.quote(did)}?select=dataset_id,metas', hosts)
+    j = get(f'https://{h}/api/explore/v2.1/catalog/datasets/{urllib.parse.quote(did)}', hosts)
     if not j:
         return None
     m = (j.get('metas') or {}).get('default') or {}
@@ -341,9 +370,100 @@ def cmd_fetch(tables):
     save_hosts(hosts)
 
 
+# ---------------------------------------------------------------- publisher category -> subject
+# The vocabulary is the first pass's (split_beats_by_theme.OD_SUBJECTS) plus any subject that >= 50 rows
+# need. Rules are first-match over the FOLDED publisher category string (one category at a time; a row
+# with several categories/groups is placed only when every category that maps agrees). Left unplaced on
+# purpose: generic buckets ("Government", "Administrative", "City Services", "Other", "Uncategorized",
+# a department or programme name, "Community", "Neighborhoods"), and mixed ones ("Health and Human
+# Services", "Energy and Environment", "Government & Finance").
+PUB_RULES = [
+    ('transport', r'\b(transport|transit|traffic|roadway|roads?\b|streets?\b|highway|bridges?\b|aviation|airport|railroad|rail\b|'
+                  r'railway|maritime|automobile|vehicle|trucking|bike|bicycl|pedestrian|pavement|mobilit|parking|fleet|'
+                  r'public transit|movilidad|transporte|verkehr|mobilite|circulation|deplacement|trafic|voirie|trottinette)'),
+    ('health', r'\b(health|salud|sante|sanidad|gesundheit|saude|medic|hospital|covid|disease|chronic|epidemi|vaccin|'
+               r'behavioral risk|nutrition|mortality|wellness|wellbeing|well-being|clinical|pharma|sida|\bhiv\b|stds?\b|'
+               r'opioid|mental|public health|health care|healthcare|ptsd|telehealth|laboratory surveillance)'),
+    ('safety', r'\b(public safety|police|crime|law enforcement|fire\b|emergency|corrections|justice|judicial|court|'
+               r'use of force|safety|securite|seguridad|sicherheit|sheriff|jail|prison|inmate|incident|911)'),
+    ('education', r'\b(education|educaci|school|students?|teachers?|college|universit|learning|early childhood|'
+                  r'enseignement|scolar|ecole|bildung|schule|educacao|escola|academic|assessment and accountability)'),
+    ('environment', r'\b(environment|environnement|medio ambiente|umwelt|ambiente|natural resources?|climate|climat|'
+                    r'weather|meteo|air quality|pollution|waste|recycl|dechet|residuos|forest|wildlife|biodiversit|'
+                    r'conservation|sustainab|ecolog|nature\b|flood|lands, forests|fishing|aquaculture|mines and minerals)'),
+    ('energy_utilities', r'\b(energy|energie|energia|electric|utilities|utility|power\b|gas\b|water\b|water resources|'
+                         r'sewer|wastewater|stormwater|drainage|solar|pipeline|telecom|broadband|wireline|wireless|e-rate)'),
+    ('culture', r'\b(culture|cultural|cultura|kultur|arts?\b|museum|library|libraries|recreation|parks?\b|sports?\b|'
+                r'tourism|turismo|tourisme|heritage|historic|history|leisure|loisirs|literature|events?\b|festival|deporte|ocio)'),
+    ('budget', r'\b(budget|finance|financial|financ|expenditures?|expenses|spending|revenue|payroll|procurement|purchasing|'
+               r'contracts?\b|tax\b|taxation|fiscal|treasury|accounts?\b|audits?|presupuesto|haushalt|budgets?|salaries|'
+               r'public accounts|liabilities|retirement systems?|pension|capital improvement|cip\b)'),
+    ('economy', r'\b(economy|economic|economia|economie|wirtschaft|business|commerce|comercio|industry|industria|labor|labour|'
+                r'employment|workforce|trabajo|empleo|jobs|trade|agriculture|agricultur|insurance|real estate|prosperity)'),
+    ('government', r'\b(elections?|voting|voters?|politics|political|candidat|legislat|council)'),
+    ('geo', r'\b(geospatial|geograph|gis\b|maps?\b|mapping|boundar|cartograph|base maps|shapefile|census geography|'
+            r'statewide gis|cadastr|land records|territorial|ordenamiento|jurisdiction)'),
+]
+PUB_RULES = [(s, re.compile(r, re.I)) for s, r in PUB_RULES]
+# categories that look like a subject by keyword but are NOT one (checked first)
+PUB_NEVER = re.compile(r'^(other|others|uncategori[sz]ed|miscellaneous|general|government|city government|county government|'
+                       r'local government|administrative|administration|city administration|county administration|services|'
+                       r'community|neighborhoods?|city services|public services|agency|archive|reference|reference data|'
+                       r'national|county|counties|cities|municipalities|dc|baltimore|los angeles|operations|performance|'
+                       r'statistics|research and statistics|regulatory|information technology|human services|'
+                       r'health and human services|health & human services|hhs|energy and environment|environment and energy|'
+                       r'government & finance|government and finance|health and safety|healthy and safe community|'
+                       r'public safety and health|state|federal|city|town|region|regional|sample \d+|test|see category tile)$', re.I)
+# 'health and human services' & co are mixed on purpose; a keyword rule below must not rescue them
+
+
+def pub_subject(served_cat, tags=''):
+    """-> (subject or '', reason). Considers only the publisher CATEGORY/GROUP string, never tags or the title."""
+    toks = [t.strip() for t in re.split(r';|\|', served_cat or '') if t.strip()]
+    if not toks:
+        return '', 'no-category'
+    hits = set(); informative = False
+    for t in toks:
+        f = sb.od_fold(t)
+        if PUB_NEVER.match(f):
+            continue
+        for subj, rx in PUB_RULES:
+            if rx.search(f):
+                hits.add(subj); break
+    if not hits:
+        return '', 'uninformative'
+    if len(hits) > 1:
+        return '', 'mixed'
+    return hits.pop(), ''
+
+
+def cmd_map(tables):
+    ev = read_evidence()
+    ns = collections.Counter()
+    for k, f in ev.items():
+        if tables and f[1] not in tables:
+            continue
+        if not f[4]:
+            f[6] = ''
+            continue
+        s, why = pub_subject(f[4])
+        f[6] = s
+        if not s and not f[7]:
+            f[7] = why
+        elif s:
+            f[7] = ''
+        ns[(f[1], s or '(' + why + ')')] += 1
+    write_evidence(ev)
+    for (t, s), n in sorted(ns.items()):
+        print(f'{t:18s} {s:20s} {n:6d}')
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['plan']:
         cmd_plan()
+    elif sys.argv[1:2] == ['map']:
+        a = sys.argv[2:]
+        cmd_map(a[a.index('--table') + 1:a.index('--table') + 2] if '--table' in a else [])
     elif sys.argv[1:2] == ['fetch']:
         a = sys.argv[2:]
         cmd_fetch(a[a.index('--table') + 1:a.index('--table') + 2] if '--table' in a else TABLE_ORDER)
