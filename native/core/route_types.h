@@ -30,8 +30,10 @@
  * sources-search API and the clients read it); this is a second, finer
  * vocabulary — the analysis schema's own type names — beside it.
  *
- * WHAT IS NOT CLAIMED. 1,934 of 2,231 pivots stay UNLABELLED here (a
- * `?q={q}` row, a hand-written collector not in the table). They are never
+ * WHAT IS NOT CLAIMED. 1,934 of 2,231 pivots stayed UNLABELLED here when
+ * this was written; core/route_labels.def (2026-12-06) labelled 587 more of
+ * them from their rows, so 1,347 remain (a `?q={q}` row nobody read, a
+ * hand-written collector not in the table). They are never
  * guessed at: an unlabelled pivot is not offered by type and is never refused
  * by type. And a name has no shape: a short run of plain words is GUESSED to
  * be a person/company/username, flagged as a guess, and given less of the
