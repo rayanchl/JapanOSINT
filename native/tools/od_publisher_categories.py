@@ -106,7 +106,15 @@ def get(url, hosts):
     try:
         with urllib.request.urlopen(req, timeout=40) as resp:
             body = resp.read()
-        j = json.loads(body)
+        if body[:2] == b'\x1f\x8b':
+            import gzip
+            body = gzip.decompress(body)
+        try:
+            j = json.loads(body)
+        except ValueError:
+            hosts[host] = dict(state='unreachable', why='not-json body (HTTP 200)', url=url, date=str(datetime.date.today()))
+            save_hosts(hosts)
+            return None
     except urllib.error.HTTPError as e:
         code = e.code
         if code in (429, 403):
