@@ -292,6 +292,7 @@ struct SourceDetailRegistry: Decodable, Hashable {
     let license: String?
     let layer: String?
     let layer_id: String?
+    let records_geocoded: Int?
     let free_tier: Bool?
     let curated_overlay: Bool?
     let is_entity_pivot: Bool?

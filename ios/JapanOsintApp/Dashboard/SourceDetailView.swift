@@ -21,6 +21,9 @@ struct SourceDetailView: View {
     @EnvironmentObject var nav: MapNavigation
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var auth: AuthSession
+    @EnvironmentObject var appSettings: AppSettings
+    @EnvironmentObject var layerRegistry: LayerRegistry
+    @EnvironmentObject var featureStats: FeatureStats
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
 
@@ -100,6 +103,7 @@ struct SourceDetailView: View {
         healthSection(d)
         runSection(d)
         dataSection(d)
+        mapSection(d)
         scheduleSection(d)
         noticesSection(d)
         runsSection(d)
@@ -409,6 +413,83 @@ struct SourceDetailView: View {
             kv("First fetched", relativeTime(x?.first_fetched))
             kv("Newest published", relativeTime(x?.last_published))
         }
+    }
+
+    // MARK: - Map
+
+    /// Which map layer this source's records are drawn on, and how many of
+    /// them have a position at all. `layer_id` is the server's own resolution
+    /// (core/layertab); `records_geocoded` is a count over the stored rows.
+    /// A source with none cannot be on the map, and this says so.
+    @ViewBuilder
+    private func mapSection(_ d: SourceDetailEnvelope) -> some View {
+        let items = d.data?.item_count
+        let geo = d.records_geocoded ?? d.data?.records_geocoded ?? d.registry?.records_geocoded ?? d.data?.geocoded
+        let layerId = d.layer_id ?? d.registry?.layer_id
+        let waiting = d.data?.awaiting_geo
+        section("Map") {
+            VStack(alignment: .leading, spacing: 6) {
+                if geo == nil {
+                    Text("Not measured: the server did not report how many records are geocoded.")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                } else if (items ?? 0) == 0 {
+                    Text("Not on the map: nothing is stored for this source yet" + layerHint(layerId) + ".")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                } else if geo == 0 {
+                    Text(noPositionText(items: items, waiting: waiting, layerId: layerId))
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                } else if let lid = layerId {
+                    Text("Feeds map layer \(layerTitle(lid)): \(SourceFormat.count(geo)) of \(SourceFormat.count(items)) stored records have a position.")
+                        .font(.caption).foregroundStyle(theme.text)
+                    if let note = featureStats.serverBoundNote(for: lid) {
+                        Text("Loaded on the map now: \(note) features of that layer (the server caps a layer response; the rest is paged in up to the app's limit).")
+                            .font(.caption2).foregroundStyle(theme.textMuted)
+                    }
+                    if layerRegistry.layer(for: lid) != nil {
+                        if appSettings.activeLayerIds.contains(lid) {
+                            Label("This layer is switched on", systemImage: "map.fill")
+                                .font(.caption2).foregroundStyle(theme.textMuted)
+                        } else {
+                            Button {
+                                appSettings.toggleLayer(lid)
+                            } label: {
+                                Label("Switch this layer on", systemImage: "map")
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                        }
+                    }
+                } else {
+                    Text("\(SourceFormat.count(geo)) of \(SourceFormat.count(items)) stored records have a position, but the server resolves no named layer for this source: they appear only on the catch-all layer for their record type.")
+                        .font(.caption).foregroundStyle(theme.text)
+                }
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(theme.surfaceElevated)
+        }
+    }
+
+    private func noPositionText(items: Int?, waiting: Int?, layerId: String?) -> String {
+        var s = "Not on the map: none of its " + SourceFormat.count(items)
+        s += " stored records has a position"
+        if let w = waiting, w > 0 {
+            s += " (" + SourceFormat.count(w) + " are waiting for geocoding)"
+        }
+        s += layerHint(layerId) + "."
+        return s
+    }
+
+    private func layerHint(_ layerId: String?) -> String {
+        guard let lid = layerId else { return "" }
+        return " (it would feed layer " + layerTitle(lid) + ")"
+    }
+
+    private func layerTitle(_ lid: String) -> String {
+        if let def = layerRegistry.layer(for: lid) {
+            return layerRegistry.displayName(for: def) + " (" + lid + ")"
+        }
+        return lid
     }
 
     // MARK: - Schedule
