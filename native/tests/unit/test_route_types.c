@@ -290,8 +290,11 @@ static void test_fewshot_is_never_contradicted(void) {
     const cJSON *r = cJSON_GetObjectItem(j, "response");
     cJSON *resp = cJSON_IsString(r) ? cJSON_Parse(r->valuestring) : NULL;
     const cJSON *e;
+    /* hoisted: cJSON_ArrayForEach does not parenthesise its argument, and a
+     * conditional there is a -Wint-conversion error under CI's gcc */
+    const cJSON *ents_arr = resp ? cJSON_GetObjectItem(resp, "entities") : NULL;
     ex++;
-    cJSON_ArrayForEach(e, resp ? cJSON_GetObjectItem(resp, "entities") : NULL) {
+    cJSON_ArrayForEach(e, ents_arr) {
       const cJSON *v = cJSON_GetObjectItem(e, "value");
       const cJSON *t = cJSON_GetObjectItem(e, "type");
       if (!cJSON_IsString(v) || !cJSON_IsString(q)) continue;
