@@ -146,6 +146,42 @@ struct SourceSearchEnvelope: Decodable {
     let meta: SourceSearchMeta?
 }
 
+// ── GET /api/sources/semantic ──────────────────────────────────────────────
+
+/// One hit of the by-meaning source search. `kind` here is the service
+/// index's vocabulary (pivot | scheduled | pod | manual), not the registry
+/// row's.
+struct SourceSemanticHit: Decodable, Identifiable, Hashable {
+    let id: String
+    let name: String?
+    let category: String?
+    let kind: String?
+    let entity_types: [String]?
+    let score: Double?
+    let vector_rank: Int?
+    let keyword_rank: Int?
+
+    var displayName: String { (name?.isEmpty == false) ? name! : id }
+}
+
+struct SourceSemanticCoverage: Decodable, Hashable {
+    let cards_searched: Int?
+    let semantic_candidates: Int?
+    let keyword_candidates: Int?
+    let unready_kinds: [String]?
+}
+
+struct SourceSemanticEnvelope: Decodable {
+    let query: String?
+    let kind: String?
+    let k: Int?
+    let k_requested: Int?
+    let k_note: String?
+    let count: Int?
+    let results: [SourceSemanticHit]?
+    let coverage: SourceSemanticCoverage?
+}
+
 // ── Collectors (GET /api/collectors) ───────────────────────────────────────
 
 struct CollectorStatusCounts: Decodable, Hashable {

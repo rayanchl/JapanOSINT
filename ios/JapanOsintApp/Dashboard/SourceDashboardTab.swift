@@ -64,6 +64,8 @@ struct SourceDashboardTab: View {
     @State private var statusFilter: String?
     @State private var healthFilter: String?
     @State private var categoryFilter: String?
+    /// Search by meaning (`/api/sources/semantic`) instead of by name.
+    @State private var semanticMode = false
 
     var body: some View {
         Group {
@@ -78,10 +80,19 @@ struct SourceDashboardTab: View {
                             emptyState
                         }
                         if isFlat {
-                            // Matching collectors first (a handful, filtered
-                            // by name locally), then the server's source hits.
-                            if isSearching { collectorsList }
-                            flatResults
+                            if isSearching { searchModePicker }
+                            if isSearching && semanticMode {
+                                // The registry by MEANING: the server's
+                                // service-vector index, not a name match.
+                                SemanticSourceResults(query: trimmedSearch) { id in
+                                    selected = SourceRef(id: id)
+                                }
+                            } else {
+                                // Matching collectors first (a handful, filtered
+                                // by name locally), then the server's source hits.
+                                if isSearching { collectorsList }
+                                flatResults
+                            }
                             summaryCards
                         } else {
                             summaryCards
@@ -364,11 +375,22 @@ struct SourceDashboardTab: View {
     /// Identity of the current query; `.task(id:)` re-runs when it changes.
     private var flatKey: String {
         [trimmedSearch, kindFilter ?? "", statusFilter ?? "",
-         healthFilter ?? "", categoryFilter ?? ""].joined(separator: "|")
+         healthFilter ?? "", categoryFilter ?? "",
+         semanticMode ? "sem" : "name"].joined(separator: "|")
+    }
+
+    private var searchModePicker: some View {
+        Picker("Search mode", selection: $semanticMode) {
+            Text("By name").tag(false)
+            Text("By meaning").tag(true)
+        }
+        .pickerStyle(.segmented)
     }
 
     private func runFlatSearch() async {
-        guard isFlat else {
+        // By-meaning mode has its own request (SemanticSourceResults); the
+        // name search is not sent for a list that is not shown.
+        guard isFlat, !(isSearching && semanticMode) else {
             flatToken += 1          // drop any answer still in flight
             flatRows = []
             flatPage = nil
@@ -740,6 +762,129 @@ struct SourceDashboardTab: View {
         // current after a reload or a run.
         for key in expanded { await loadCollectorRows(key, reset: true) }
         if isFlat { await fetchFlat(reset: true) }
+    }
+}
+
+// ── Sources found by meaning ───────────────────────────────────────────────
+
+/// `GET /api/sources/semantic` — the registry searched by what a source does
+/// (vector + keyword candidates fused by the server), the web Sources page's
+/// "by meaning" toggle. Each hit opens the source's own sheet, where an entity
+/// pivot has its entity field. A 503 is the server saying its index is not
+/// ready and is shown as that, never as "nothing matches".
+struct SemanticSourceResults: View {
+    let query: String
+    let onSelect: (String) -> Void
+
+    @EnvironmentObject var apiClient: APIClient
+    @Environment(\.theme) private var theme
+
+    /// Index vocabulary: nil = any, "pivot", "scheduled".
+    @State private var kind: String? = nil
+    @State private var envelope: SourceSemanticEnvelope?
+    @State private var loading = false
+    @State private var errorText: String?
+
+    private var key: String { query + "|" + (kind ?? "") }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Picker("Kind", selection: $kind) {
+                Text("Any").tag(String?.none)
+                Text("Entity pivots").tag(String?.some("pivot"))
+                Text("Scheduled feeds").tag(String?.some("scheduled"))
+            }
+            .pickerStyle(.segmented)
+
+            if loading && envelope == nil {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Searching the source index by meaning…")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                }
+            }
+            if let errorText {
+                Text(errorText)
+                    .font(.caption)
+                    .foregroundStyle(theme.danger)
+            }
+            if let env = envelope, errorText == nil {
+                let rows = env.results ?? []
+                Text(headline(env, shown: rows.count))
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(theme.textMuted)
+                if rows.isEmpty {
+                    Text("The index returned no source for this query.")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                }
+                LazyVStack(spacing: 1) {
+                    ForEach(rows) { hit in
+                        Button { onSelect(hit.id) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(hit.displayName)
+                                    .font(.subheadline)
+                                    .foregroundStyle(theme.text)
+                                    .lineLimit(1)
+                                Text(hitLine(hit))
+                                    .font(.caption2)
+                                    .foregroundStyle(theme.textMuted)
+                                    .lineLimit(2)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(8)
+                            .background(theme.surfaceElevated)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+        }
+        // A new query or kind cancels the one in flight; the pause keeps a
+        // burst of keystrokes to one embedding request.
+        .task(id: key) { await ask() }
+    }
+
+    private func headline(_ env: SourceSemanticEnvelope, shown: Int) -> String {
+        var s = "Top \(shown.formatted()) by meaning"
+        if let k = env.k { s += " (k=\(k.formatted()))" }
+        if let note = env.k_note, !note.isEmpty { s += " · \(note)" }
+        if let c = env.coverage {
+            if let n = c.cards_searched { s += " · \(n.formatted()) source cards searched" }
+            if let un = c.unready_kinds, !un.isEmpty {
+                s += " · not indexed yet: " + un.joined(separator: ", ")
+            }
+        }
+        return s
+    }
+
+    private func hitLine(_ hit: SourceSemanticHit) -> String {
+        var parts: [String] = [hit.id]
+        if let k = hit.kind, !k.isEmpty { parts.append(k) }
+        if let c = hit.category, !c.isEmpty { parts.append(c) }
+        if let e = hit.entity_types, !e.isEmpty { parts.append("for " + e.joined(separator: ", ")) }
+        return parts.joined(separator: " · ")
+    }
+
+    private func ask() async {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return }
+        do { try await Task.sleep(nanoseconds: 500_000_000) } catch { return }
+        loading = true
+        defer { loading = false }
+        do {
+            let env = try await apiClient.api.semanticSources(q, kind: kind)
+            envelope = env
+            errorText = nil
+        } catch {
+            if Task.isCancelled { return }      // superseded by a newer query
+            envelope = nil
+            if case APIError.http(let code, _) = error, code == 503 {
+                errorText = "The meaning index is not ready yet (server answered 503). Search by name meanwhile."
+            } else {
+                errorText = "Search by meaning failed: \(error.localizedDescription)"
+            }
+        }
     }
 }
 

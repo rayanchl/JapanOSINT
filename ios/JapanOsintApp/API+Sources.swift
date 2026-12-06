@@ -54,6 +54,20 @@ extension API {
         return try await get("/api/sources/search", query: qs)
     }
 
+    /// `GET /api/sources/semantic?q=&kind=&k=` — the registry by MEANING (the
+    /// service-vector index, core/sourceindexapi.c). `kind` is the index's own
+    /// vocabulary: pivot | scheduled | pod | manual. The server clamps `k` to
+    /// 200 and answers 503 `service_index_unavailable` while the index is not
+    /// ready, which is surfaced as such by the caller (never as "no match").
+    func semanticSources(_ q: String, kind: String?, k: Int = 50) async throws -> SourceSemanticEnvelope {
+        var qs: [URLQueryItem] = [
+            URLQueryItem(name: "q", value: q),
+            URLQueryItem(name: "k", value: String(k)),
+        ]
+        if let kind, !kind.isEmpty { qs.append(URLQueryItem(name: "kind", value: kind)) }
+        return try await get("/api/sources/semantic", query: qs)
+    }
+
     /// Every collector and group with its tallies (a few hundred rows).
     func collectorTree() async throws -> CollectorsEnvelope {
         try await get("/api/collectors")
