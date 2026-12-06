@@ -584,7 +584,17 @@ int db_attach(db_handle *db, const char *db_path) {
 db_handle *db_worker_open(db_handle *own, db_handle *fallback) {
   if (!own) return fallback;
   own->h = NULL;
-  if (db_attach(own, NULL) == 0) return own;
+  if (db_attach(own, NULL) == 0) {
+    /* The same lock-wait limit the scheduler's workers get (scheduler.c
+     * worker_attach). db_attach's 5 s default is for one writer; a manual
+     * POST /run or a source-page build lands in the middle of the scheduler's
+     * 40 bulk writers, and its sources-row write failed with "database is
+     * locked" while the fleet held the WAL write lock (seen 2026-12-06: the
+     * run reported success, its sources row and fetch_log were not written).
+     * Through db_set_busy_ms so the wait queues on the writer gate. */
+    db_set_busy_ms(own->h, jo_env_long("JO_SCHED_DB_BUSY_MS", 120000, 1000, 3600000));
+    return own;
+  }
   fprintf(stderr, "[db] worker connection failed; falling back to the shared "
                   "handle (its transactions can now interleave)\n");
   return fallback;
