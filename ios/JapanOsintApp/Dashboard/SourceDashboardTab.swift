@@ -64,6 +64,8 @@ struct SourceDashboardTab: View {
     @State private var statusFilter: String?
     @State private var healthFilter: String?
     @State private var categoryFilter: String?
+    @State private var groupFilter: String?
+    @State private var engineFilter: String?
     /// Search by meaning (`/api/sources/semantic`) instead of by name.
     @State private var semanticMode = false
 
@@ -356,6 +358,7 @@ struct SourceDashboardTab: View {
 
     private var filtersAreActive: Bool {
         kindFilter != nil || statusFilter != nil || healthFilter != nil || categoryFilter != nil
+            || groupFilter != nil || engineFilter != nil
     }
 
     /// A search or any filter switches the screen from the collector tree to
@@ -369,6 +372,8 @@ struct SourceDashboardTab: View {
         q.status = statusFilter
         q.health = healthFilter
         q.category = categoryFilter
+        q.group = groupFilter
+        q.engine = engineFilter
         return q
     }
 
@@ -376,6 +381,7 @@ struct SourceDashboardTab: View {
     private var flatKey: String {
         [trimmedSearch, kindFilter ?? "", statusFilter ?? "",
          healthFilter ?? "", categoryFilter ?? "",
+         groupFilter ?? "", engineFilter ?? "",
          semanticMode ? "sem" : "name"].joined(separator: "|")
     }
 
@@ -473,6 +479,11 @@ struct SourceDashboardTab: View {
         (set?.values ?? []).first(where: { $0.keyText == key })?.count ?? 0
     }
 
+    private func facetLabel(_ set: SourceFacetSet?, _ key: String) -> String {
+        if let l = (set?.values ?? []).first(where: { $0.keyText == key })?.label, !l.isEmpty { return l }
+        return key
+    }
+
     private func choose(_ current: String?, _ v: String) -> String? {
         current == v ? nil : v
     }
@@ -486,9 +497,29 @@ struct SourceDashboardTab: View {
                 statusFilter = nil
                 healthFilter = nil
                 categoryFilter = nil
+                groupFilter = nil
+                engineFilter = nil
             },
             onDone: { showFilters = false }
         ) {
+            FilterMultiSelectSection(
+                title: "Group",
+                items: facetItems(f?.groups),
+                emptyText: "No facets loaded yet",
+                label: { facetLabel(f?.groups, $0) },
+                count: { facetCount(f?.groups, $0) },
+                isSelected: { groupFilter == $0 },
+                toggle: { groupFilter = choose(groupFilter, $0) }
+            )
+            FilterMultiSelectSection(
+                title: "Engine",
+                items: facetItems(f?.engines),
+                emptyText: "No facets loaded yet",
+                label: { $0 },
+                count: { facetCount(f?.engines, $0) },
+                isSelected: { engineFilter == $0 },
+                toggle: { engineFilter = choose(engineFilter, $0) }
+            )
             FilterMultiSelectSection(
                 title: "Kind",
                 items: facetItems(f?.kinds),
@@ -879,8 +910,16 @@ struct SemanticSourceResults: View {
         } catch {
             if Task.isCancelled { return }      // superseded by a newer query
             envelope = nil
-            if case APIError.http(let code, _) = error, code == 503 {
-                errorText = "The meaning index is not ready yet (server answered 503). Search by name meanwhile."
+            if case APIError.http(let code, let body) = error, code == 503 {
+                // The body is {error:"service_index_unavailable", reason:"…"}:
+                // say the server's own reason rather than a guess.
+                var line = "The meaning index cannot answer right now (server answered 503)."
+                if let data = body.data(using: .utf8),
+                   let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   let reason = obj["reason"] as? String, !reason.isEmpty {
+                    line += " " + reason + "."
+                }
+                errorText = line + " Search by name meanwhile."
             } else {
                 errorText = "Search by meaning failed: \(error.localizedDescription)"
             }
