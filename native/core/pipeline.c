@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>          /* strcasecmp */
 #include <ctype.h>
 #include <time.h>
 #include <pthread.h>
@@ -872,6 +873,93 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
   }
 }
 
+/* GRAPH EDGES FROM FINDINGS (2026-12-07). The graph used to link EVERY query
+ * entity to EVERY entity a follow-up round discovered, as `pivot_discovered`
+ * at weight 1.0 — so a search for a person and a phone number, whose second
+ * round found a company in the phone lookup's answer, recorded the company
+ * as related to the PERSON as firmly as to the phone, on no evidence at all.
+ *
+ * An edge is now recorded per FINDING: `src --[reported_by]--> dst` where
+ * src is the entity a pivot was asked about, dst a discovered entity, and
+ * only when that pivot's own result (a) is the one the round named as the
+ * discovery's source, (b) has outcome `data`, (c) was obtained — provenance
+ * not link_only / refused / not_configured — and (d) contains the value in
+ * its records (route_value_in_text, the grounding rule the follow-up round
+ * already applies to the whole view). The weight is that finding's
+ * confidence by how it was obtained; the evidence is the run row, which
+ * carries every finding's provenance. A discovery no result backs gets no
+ * edge and is counted in *unbacked — the entity and its mention stay, the
+ * claim of a relationship does not.
+ *
+ * `reported_by` claims only what happened: this value was in what that
+ * pivot returned about that entity. Not that they are the same person, not
+ * that one owns the other. Returns edges written. */
+static double edge_confidence(const char *obtained) {
+  if (!obtained || !*obtained)              return 0.40;
+  if (!strcmp(obtained, "live_query"))      return 0.75;
+  if (!strcmp(obtained, "from_cache"))      return 0.70;
+  if (!strcmp(obtained, "model_inferred"))  return 0.50;
+  if (!strcmp(obtained, "unknown"))         return 0.40;
+  return -1;                  /* link_only, refused, not_configured: nothing */
+}
+
+static int record_findings_graph(db_handle *db, const cJSON *results,
+                                 const cJSON *discovered, const char *run_uid,
+                                 int *unbacked) {
+  int written = 0;
+  if (unbacked) *unbacked = 0;
+  const cJSON *d;
+  cJSON_ArrayForEach(d, discovered) {
+    const cJSON *v = cJSON_GetObjectItem(d, "value");
+    const cJSON *ty = cJSON_GetObjectItem(d, "type");
+    const cJSON *by = cJSON_GetObjectItem(d, "discovered_by");
+    if (!cJSON_IsString(v) || !v->valuestring[0]) continue;
+    const char *dtype = cJSON_IsString(ty) ? ty->valuestring : "unknown";
+    int backed = 0;
+    const cJSON *r;
+    cJSON_ArrayForEach(r, results) {
+      const cJSON *nm = cJSON_GetObjectItem(r, "name");
+      const cJSON *rf = cJSON_GetObjectItem(r, "resolved_from");
+      if (!cJSON_IsString(by) || !cJSON_IsString(nm)) continue;
+      /* the round names a service as it was shown; a resolved name counts */
+      if (strcasecmp(nm->valuestring, by->valuestring) &&
+          !(cJSON_IsString(rf) && !strcasecmp(rf->valuestring, by->valuestring)))
+        continue;
+      const cJSON *oc = cJSON_GetObjectItem(r, "outcome");
+      if (!cJSON_IsString(oc) || strcmp(oc->valuestring, "data")) continue;
+      const cJSON *pv = cJSON_GetObjectItem(r, "provenance");
+      const cJSON *how = pv ? cJSON_GetObjectItem(pv, "obtained") : NULL;
+      double conf = edge_confidence(cJSON_IsString(how) ? how->valuestring : NULL);
+      if (conf < 0) continue;
+      const cJSON *ent = cJSON_GetObjectItem(r, "entity");
+      if (!cJSON_IsString(ent) || !ent->valuestring[0]) continue;
+      const cJSON *dat = cJSON_GetObjectItem(r, "data");
+      const cJSON *recs = dat ? cJSON_GetObjectItem(dat, "records") : NULL;
+      char *txt = recs ? cJSON_PrintUnformatted(recs) : NULL;
+      int found = txt && route_value_in_text(v->valuestring, txt);
+      free(txt);
+      if (!found) continue;
+      const cJSON *et = cJSON_GetObjectItem(r, "entity_type");
+      char *src = es_upsert_entity(db, cJSON_IsString(et) ? et->valuestring : "unknown",
+                                   ent->valuestring);
+      char *dst = es_upsert_entity(db, dtype, v->valuestring);
+      if (src && dst && es_add_relationship(db, src, dst, "reported_by", conf,
+                                            run_uid) > 0) {
+        written++;
+        backed = 1;
+      }
+      free(src); free(dst);
+    }
+    if (!backed) {
+      if (unbacked) (*unbacked)++;
+      fprintf(stderr, "[pipeline] %s: no edge for \"%.80s\" — no result of %s "
+                      "that obtained data contains it\n", run_uid,
+              v->valuestring, cJSON_IsString(by) ? by->valuestring : "(unnamed)");
+    }
+  }
+  return written;
+}
+
 /* PHASE-2 GROUNDING. A follow-up round is shown the results so far and asked
  * what to pivot on next; the entity it names went straight to dispatch and
  * into the entity graph as `pivot_discovered` — with no check that it came
@@ -1515,6 +1603,24 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   { cJSON *se = serr_json ? cJSON_Parse(serr_json) : NULL;
     cJSON_AddItemToObject(props, "stage_errors", se ? se : cJSON_CreateArray()); }
   free(serr_json);
+  /* EVERY FINDING'S PROVENANCE, on the stored run row (2026-12-07): which
+   * pivot, about which entity, what came of it and how it was obtained. The
+   * pivots' own rows are the upstream's records and are stored as they came;
+   * this row is the one the run's graph edges name as their evidence, so it
+   * is where "how do we know" has to be readable after the in-memory results
+   * are gone. One entry per service result, none dropped. */
+  { cJSON *fs = cJSON_AddArrayToObject(props, "findings");
+    const cJSON *r;
+    cJSON_ArrayForEach(r, results) {
+      cJSON *f = cJSON_CreateObject();
+      static const char *const K[] = { "name", "entity", "entity_type", "outcome",
+                                        "outcome_why", "record_count", "provenance" };
+      for (size_t k = 0; k < sizeof K / sizeof *K; k++) {
+        const cJSON *x = cJSON_GetObjectItem(r, K[k]);
+        if (x) cJSON_AddItemToObject(f, K[k], cJSON_Duplicate(x, 1));
+      }
+      cJSON_AddItemToArray(fs, f);
+    } }
   char *pj = cJSON_PrintUnformatted(props);
   cJSON_Delete(props);
 
@@ -1549,8 +1655,9 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
 
   /* searchIngest.js step-2: entity graph via the SAME es_* surface the NER
    * enricher uses (one path). seeds = query entities (field 'query', 0.9);
-   * discovered = phase-2 pivots (field service:<by>, 0.6); seed->discovered
-   * = pivot_discovered weight 1.0 evidence=run uid. */
+   * discovered = phase-2 pivots (field service:<by>, 0.6); edges are
+   * recorded per finding — record_findings_graph(), which replaced the
+   * seed x discovered `pivot_discovered` links on 2026-12-07. */
   {
     char **seeds = NULL; int nseed = 0, cseed = 0;
     for (int i = 0; i < ne; i++) {
@@ -1584,12 +1691,16 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
       if (!id) continue;
       es_add_mention(db, id, uid, "osint-search", v->valuestring,
                      fld, 0.6, "osint-search");
-      for (int sx = 0; sx < nseed; sx++)
-        es_add_relationship(db, seeds[sx], id, "pivot_discovered", 1.0, uid);
       free(id);
     }
     for (int sx = 0; sx < nseed; sx++) free(seeds[sx]);
     free(seeds);
+    /* Edges per finding, not seed x discovered (record_findings_graph). */
+    int unbacked = 0;
+    int edges = record_findings_graph(db, results, discovered, uid, &unbacked);
+    fprintf(stderr, "[pipeline] %s graph: %d reported_by edge(s), %d "
+                    "discovered entit%s with no backing finding (no edge)\n",
+            request_id, edges, unbacked, unbacked == 1 ? "y" : "ies");
   }
   cJSON_Delete(discovered);
   cJSON_Delete(results);
