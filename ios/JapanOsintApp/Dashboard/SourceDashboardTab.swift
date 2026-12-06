@@ -1078,6 +1078,7 @@ struct CollectorRow: View {
     /// and each next page is requested as the footer scrolls into view.
     private var expandedBody: some View {
         LazyVStack(spacing: 1) {
+            collectorFacts
             ForEach(rows) { src in
                 SourceRow(row: src) { selectSource(src) }
             }
@@ -1092,6 +1093,33 @@ struct CollectorRow: View {
         }
         .padding(.horizontal, 6)
         .padding(.bottom, 6)
+    }
+
+    /// What the server says this collector is made of: its description and how
+    /// its sources split by kind (scheduled feeds, entity pivots, pods,
+    /// unreachable rows), with the notices it has stored.
+    private var collectorFacts: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let d = collector.description, !d.isEmpty {
+                Text(d).font(.caption2).foregroundStyle(theme.textMuted)
+            }
+            Text(kindLine)
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(theme.textMuted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(8)
+        .background(theme.surfaceElevated)
+    }
+
+    private var kindLine: String {
+        var parts: [String] = []
+        if let n = collector.scheduled, n > 0 { parts.append("\(n.formatted()) scheduled") }
+        if let n = collector.pivots, n > 0 { parts.append("\(n.formatted()) entity pivots") }
+        if let n = collector.unreachable, n > 0 { parts.append("\(n.formatted()) unreachable") }
+        if let n = collector.items { parts.append("\(n.formatted()) items stored") }
+        if let n = collector.notices, n > 0 { parts.append("\(n.formatted()) notices") }
+        return parts.isEmpty ? "No counts reported." : parts.joined(separator: " · ")
     }
 
     private var refreshFooter: some View {
