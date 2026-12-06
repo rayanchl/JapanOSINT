@@ -61,7 +61,7 @@ static void test_chain_has_rows(void) {
   assert(src && fread(src, 1, (size_t) n, f) == (size_t) n);
   src[n] = 0; fclose(f);
 
-  const char *fnp = strstr(src, "static void fn(struct mg_connection");
+  const char *fnp = strstr(src, "static void fn(hs_conn");
   assert(fnp && "dispatch function not found");
   int checked = 0, missing = 0;
   for (const char *p = fnp; (p = strpbrk(p, "es")) != NULL; p++) {

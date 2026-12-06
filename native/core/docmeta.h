@@ -168,7 +168,7 @@
  *  1. core/httpd.c — analyse a posted document. hm->body is already a
  *     length-delimited buffer, which is exactly this module's input shape.
  *     REGISTERED; the body is passed as buf/len, never a NUL-terminated copy,
- *     and its size is bounded by mongoose's MG_MAX_RECV_SIZE (3 MiB), which
+ *     and its size is bounded by the server's JO_MAX_BODY_BYTES (2.5 MiB), which
  *     refuses the request rather than delivering a prefix:
  *
  *       POST /api/docmeta                 (plain auth; no tenant data touched)

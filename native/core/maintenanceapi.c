@@ -783,4 +783,4 @@ char *maintenance_requeue_anomaly(db_handle *db, long anomaly_id, int *status){
   *status=200; return j;
 }
 
-/* ── tiny TTL JSON cache (single-threaded mongoose loop) ─────────────── */
+/* ── tiny TTL JSON cache (single-threaded event loop) ─────────────── */

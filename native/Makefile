@@ -112,8 +112,7 @@ SRC_SRC  := $(shell find collectors -name '*.c' | sort)
 SRCS     := main.c registry.c $(CORE_SRC) $(LIB_SRC) $(SRC_SRC)
 OBJS     := $(patsubst %.c,$(OBJ)/%.o,$(SRCS)) \
             $(OBJ)/third_party/cJSON.o $(OBJ)/third_party/sqlite3.o \
-            $(OBJ)/third_party/mongoose.o $(OBJ)/third_party/picohttpparser.o \
-            $(OBJ)/third_party/sqlite-vec.o
+            $(OBJ)/third_party/picohttpparser.o $(OBJ)/third_party/sqlite-vec.o
 
 .PHONY: all clean selftest unit authtest pagewalktest htmlparsetest tsan tsan-test tsan-sched asan asan-test \
         collectors-def collectors-def-check batch-gates \
@@ -139,10 +138,6 @@ $(OBJ)/third_party/cJSON.o: third_party/cJSON.c
 
 # picohttpparser (MIT): the request-head parser behind core/httpsrv.c.
 $(OBJ)/third_party/picohttpparser.o: third_party/picohttpparser.c
-	@mkdir -p $(dir $@)
-	$(CC) -O2 -g $(HARDEN_CFLAGS) $(DEPFLAGS) -Ithird_party -c $< -o $@
-
-$(OBJ)/third_party/mongoose.o: third_party/mongoose.c
 	@mkdir -p $(dir $@)
 	$(CC) -O2 -g $(HARDEN_CFLAGS) $(DEPFLAGS) -Ithird_party -c $< -o $@
 

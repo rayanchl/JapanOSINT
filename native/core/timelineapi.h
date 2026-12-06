@@ -126,9 +126,9 @@
  *
  *   ---- roadmap 18: GET /api/timeline (tenant-scoped unified timeline) ----
  *   if (eq(u, "/api/timeline")) {
- *     if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
+ *     if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
  *       reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
- *     struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *     hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *     char xtid[128] = {0};
  *     if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *     tenant_ctx tc;
@@ -153,7 +153,7 @@
 #include "tenantapi.h"
 
 /* GET /api/timeline. `query_string` is the raw, still-percent-encoded query
- * (mongoose `hm->query`); may be NULL or "". Returns a malloc'd JSON body the
+ * (`hm->query`); may be NULL or "". Returns a malloc'd JSON body the
  * caller frees, and sets *status to the HTTP code (200/400/404/500). Returns
  * NULL only on allocation failure, in which case *status is 500 and the caller
  * replies {"error":"server_error"}. */

@@ -36,9 +36,9 @@
  *
  * COST AND CACHING. A 30-minute isochrone from a dense origin settles ~1200
  * stops over ~1500 timetable queries (measured against the live 2.9M-row
- * gtfs_stop_times). That is far too expensive for the mongoose event loop, so
+ * gtfs_stop_times). That is far too expensive for the event loop, so
  * httpd.c runs it on a detached thread with its own DB connection and answers
- * through MG_EV_WAKEUP. Results are cached in `collector_cache` keyed on
+ * through HS_EV_WAKEUP. Results are cached in `collector_cache` keyed on
  * (origin rounded to ~11 m, budget, walk cap, band set, service day, departure
  * quantised to 15 min) — a given origin/time-bucket is stable until the feed
  * is refreshed.

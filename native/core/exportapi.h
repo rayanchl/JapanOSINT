@@ -8,7 +8,7 @@
  * stopped meaning that. So there is exactly one export path, and for
  * kind=intel it consumes `intel_items_query` from intelapi.h VERBATIM — the
  * same struct /api/intel/items fills, parsed from the same query params by the
- * same mg_http_get_var() calls. There is deliberately no parallel export
+ * same hs_get_var() calls. There is deliberately no parallel export
  * filter vocabulary to drift from.
  *
  * WHY CALLBACK-DRIVEN OUTPUT
@@ -19,16 +19,16 @@
  * of result-set size. A non-zero return from the writer (client gone) aborts
  * the walk cleanly — statement finalized, audit row still written.
  *
- *   >>> MONGOOSE CONSTRAINT — HOW httpd.c HONOURS IT <<<
- *   mg_http_write_chunk() → mg_send() → mg_iobuf_add(&c->send, ...) for TCP
- *   connections. It APPENDS to the connection's in-memory send buffer, which
+ *   >>> SEND-BUFFER CONSTRAINT — HOW httpd.c HONOURS IT <<<
+ *   hs_write_chunk() → hs_send() → hs_buf_add(&c->send, ...).
+ *   It APPENDS to the connection's in-memory send buffer, which
  *   only the event loop drains — so a writer that calls it for every batch of
  *   a walk run inside the handler buffers the WHOLE response before a byte
  *   reaches the socket.
  *   httpd.c therefore runs export_run() and report_run() on a worker thread
  *   (export_thread) whose writer, xs_write(), queues each batch on an xstream;
  *   the loop moves batches into c->send as the socket drains (xs_pump, on
- *   MG_EV_WAKEUP / MG_EV_POLL / MG_EV_WRITE) and the worker waits while
+ *   HS_EV_WAKEUP / HS_EV_POLL / HS_EV_WRITE) and the worker waits while
  *   XS_HIGH_WATER bytes are queued or unsent. Memory per export is bounded by
  *   that mark, not by the response size: measured 99-110 MB peak footprint for
  *   a 347 MB and a 695 MB JSON export alike, against 791 MB and 1.49 GB when
@@ -147,7 +147,7 @@ int export_plan_request(db_handle *db, const tenant_ctx *t,
 
 /* Run the export, streaming through `write`. `query_string` is the raw
  * (still percent-encoded) request query — parsed here with the same
- * mg_http_get_var() calls httpd.c's intel_items_run() uses, so kind=intel
+ * hs_get_var() calls httpd.c's intel_items_run() uses, so kind=intel
  * accepts exactly the params /api/intel/items accepts:
  *   source, q, lang, since, until, tag, record_type, sub_source_id,
  *   has_geom, cursor, limit
@@ -177,16 +177,16 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *      #include "exportapi.h"
  *
  * 2. Add this file-scope helper next to reply_json() (it is the bridge from
- *    the writer contract to mongoose's chunked transfer). The is_closing /
+ *    the writer contract to chunked transfer). The is_closing /
  *    is_draining test is what makes a disconnected client stop a 250k-row
  *    walk instead of formatting it into a socket nobody is reading:
  *
- *      // export_write_fn over a mongoose connection: one Transfer-Encoding
+ *      // export_write_fn over a server-layer connection: one Transfer-Encoding
  *      // chunk per batch. Non-zero once the peer is gone → export_run stops.
  *      static int export_mg_write(void *ctx, const char *buf, size_t len) {
- *        struct mg_connection *c = (struct mg_connection *) ctx;
+ *        hs_conn *c = (hs_conn *) ctx;
  *        if (c->is_closing || c->is_draining) return 1;
- *        mg_http_write_chunk(c, buf, len);
+ *        hs_write_chunk(c, buf, len);
  *        return 0;
  *      }
  *
@@ -199,7 +199,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *        if (hm->method.len != 3 || memcmp(hm->method.buf, "GET", 3) != 0) {
  *          reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
  *        }
- *        struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *        hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *        char xtid[128] = {0};
  *        if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); }
  *        tenant_ctx tc;
@@ -212,7 +212,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *          if (kl >= sizeof kind) kl = sizeof kind - 1;
  *          memcpy(kind, u.buf + 12, kl); }
  *        char fmt[16] = {0};
- *        if (mg_http_get_var(&hm->query, "format", fmt, sizeof fmt) <= 0)
+ *        if (hs_get_var(&hm->query, "format", fmt, sizeof fmt) <= 0)
  *          snprintf(fmt, sizeof fmt, "json");
  *        char qs[2048] = {0};
  *        { size_t ql = hm->query.len;
@@ -226,7 +226,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *          reply_json(c, status, eb); return;
  *        }
  *        // Headers first: after the first chunk there is no error status left.
- *        mg_printf(c,
+ *        hs_printf(c,
  *          "HTTP/1.1 200 OK\r\n"
  *          "Content-Type: %s\r\n"
  *          "Content-Disposition: attachment; filename=\"%s\"\r\n"
@@ -238,20 +238,20 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
  *        c->is_resp = 0;              // we own the framing (== the SSE path)
  *        long rows = 0;
  *        export_run(g_db, &tc, kind, fmt, qs, export_mg_write, c, &rows, &status);
- *        mg_http_write_chunk(c, "", 0);   // terminating 0-length chunk
+ *        hs_write_chunk(c, "", 0);   // terminating 0-length chunk
  *        return;
  *      }
  *
  *    Notes the orchestrator should not "simplify" away:
  *      · `Transfer-Encoding: chunked` MUST be sent explicitly.
- *        mg_http_write_chunk() writes raw chunk framing and does not add the
- *        header; mg_http_reply() is not used here at all.
+ *        hs_write_chunk() writes raw chunk framing and does not add the
+ *        header; hs_reply() is not used here at all.
  *      · The terminating zero-length chunk is required and is also what sets
- *        c->is_resp = 0 inside mongoose (mongoose.c:2774).
+ *        c->is_resp = 0 inside hs_write_chunk (core/httpsrv.c).
  *      · Content-Disposition uses plan.filename, which is generated here from
  *        [a-z0-9-] + a timestamp only — it never contains user input, so it
  *        needs no header-injection escaping.
- *      · Do NOT gzip via mg_http_reply's helpers; the response is streamed.
+ *      · Do NOT gzip via hs_reply's helpers; the response is streamed.
  */
 
 #endif

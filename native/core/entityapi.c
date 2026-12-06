@@ -6,7 +6,7 @@
 #include "entity_vec.h"           /* the hybrid search's vector arm */
 #include "qembed.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -659,8 +659,8 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
 
 /* The sem_spawn shape (semsearchapi.h): parses its own query string. */
 static int ent_qs(const char *qs, const char *k, char *out, size_t cap, int *too_long) {
-  struct mg_str s = mg_str(qs ? qs : "");
-  int n = mg_http_get_var(&s, k, out, cap);
+  hs_str s = hs_cstr(qs ? qs : "");
+  int n = hs_get_var(&s, k, out, cap);
   if (n == -3) *too_long = 1;
   if (n <= 0) out[0] = 0;
   return n > 0;

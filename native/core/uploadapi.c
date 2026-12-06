@@ -1,8 +1,8 @@
 /* core/uploadapi.c — see uploadapi.h for the design, the DDL and the wiring.
  *
- * The short version of why this file looks the way it does: mongoose buffers a
- * whole request body before MG_EV_HTTP_MSG and caps it at MG_MAX_RECV_SIZE
- * (3 MiB, per connection), so the file is split by the CLIENT and reassembled
+ * The short version of why this file looks the way it does: the server layer
+ * buffers a whole request body before HS_EV_HTTP_MSG and caps it at
+ * JO_MAX_BODY_BYTES (2.5 MiB, per connection), so the file is split by the CLIENT and reassembled
  * here from scratch files. Nothing in this module is a blob store — the
  * assembled bytes are handed straight to evidence_capture(), which already
  * owns content addressing, dedup, the byte budget and the custody chain.
@@ -69,8 +69,8 @@ static long long up_max_bytes(void) {
 }
 static long long up_part_max(void) {
   static long long v = -1;
-  /* Upper clamp 2 MiB, not 3: the request line, the headers and mongoose's own
-   * IO buffer growth share MG_MAX_RECV_SIZE with the body. */
+  /* Upper clamp 2 MiB, not 2.5: the body ceiling (JO_MAX_BODY_BYTES in
+   * httpd.c) is what a part must stay under, with headroom. */
   if (v < 0) v = jo_env_ll_strict("JO_UPLOAD_PART_MAX_BYTES", UP_DEF_PART_MAX,
                         65536LL, 2097152LL);
   return v;

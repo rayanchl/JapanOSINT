@@ -38,7 +38,7 @@ int  db_attach(db_handle *db, const char *db_path);
 
 /* db_attach() with the boilerplate every off-loop caller was getting wrong.
  *
- * THE RULE. Any thread that is not the mongoose event loop and that runs a
+ * THE RULE. Any thread that is not the event loop and that runs a
  * transaction — every emit() is BEGIN/COMMIT, so that is every thread which
  * writes intel_items — must own its connection. A transaction belongs to a
  * CONNECTION, not a thread: a detached worker sharing the loop's handle can
