@@ -145,6 +145,7 @@ static int run_locked(const source_ctx *ctx) {
   int saved = busy_timeout_of(h);
   if (saved < 0) saved = 5000;               /* db.c's default */
   int rc = SQLITE_BUSY, nlog = -1, nckpt = -1, tries = 0;
+  long long held_max = 0;   /* longest single TRUNCATE call, i.e. writer lock held */
   int wait_ms = (before >> 20) > WAL_LOUD_MB ? WAL_TRUNC_WAIT_LOUD_MS : WAL_TRUNC_WAIT_MS;
   while (tries < WAL_TRUNC_TRIES) {
     if (tries > 0) {
@@ -153,8 +154,13 @@ static int run_locked(const source_ctx *ctx) {
     }
     tries++;
     sqlite3_busy_timeout(h, wait_ms);
+    struct timespec a0, a1;
+    clock_gettime(CLOCK_MONOTONIC, &a0);
     rc = sqlite3_wal_checkpoint_v2(h, "main", SQLITE_CHECKPOINT_TRUNCATE,
                                    &nlog, &nckpt);
+    clock_gettime(CLOCK_MONOTONIC, &a1);
+    long long ms = (a1.tv_sec - a0.tv_sec) * 1000LL + (a1.tv_nsec - a0.tv_nsec) / 1000000;
+    if (ms > held_max) held_max = ms;
     sqlite3_busy_timeout(h, saved);
     if (rc != SQLITE_BUSY) break;
   }
@@ -167,8 +173,8 @@ static int run_locked(const source_ctx *ctx) {
   }
   if (rc == SQLITE_OK) {
     if (before > 64LL * 1024 * 1024 || nlog > 0)
-      fprintf(stderr, "[wal] checkpoint TRUNCATE: %d of %d frames folded, -wal %lld MB -> %lld MB\n",
-              nckpt, nlog, before >> 20, after >> 20);
+      fprintf(stderr, "[wal] checkpoint TRUNCATE: %d of %d frames folded, -wal %lld MB -> %lld MB (%lld ms in the call)\n",
+              nckpt, nlog, before >> 20, after >> 20, held_max);
     return 0;
   }
   if (rc == SQLITE_BUSY) {
@@ -187,11 +193,12 @@ static int run_locked(const source_ctx *ctx) {
     scheduler_running_summary(running, sizeof running, ctx->source_id);
     fprintf(stderr, "[wal] TRUNCATE skipped after %d x %d ms: a reader is holding a "
             "snapshot open. PASSIVE folded %d of %d frames%s; "
-            "-wal is %lld MB%s\n",
+            "-wal is %lld MB%s (longest call %lld ms)\n",
             tries, wait_ms, pckpt, plog,
             all_folded ? " (the log is reused once those readers move on)" : "",
             after >> 20,
-            (after >> 20) > WAL_LOUD_MB ? " — this is how the disk filled on 2026-09-21" : "");
+            (after >> 20) > WAL_LOUD_MB ? " — this is how the disk filled on 2026-09-21" : "",
+            held_max);
     if (!all_folded)
       fprintf(stderr, "[wal]   held open by: %s\n", running);
     /* The list above is every source holding a worker slot. This one is the

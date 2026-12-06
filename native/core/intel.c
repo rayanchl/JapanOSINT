@@ -5,6 +5,7 @@
 #include "fts_schema.h"
 #include "alert_eval.h"
 #include "simhash.h"
+#include "db.h"
 #include "../third_party/sqlite3.h"
 #include <openssl/evp.h>
 #include <openssl/sha.h>
@@ -865,6 +866,104 @@ static void item_copy(intel_item *c, const intel_item *it) {
  * the batch still commits; a COMMIT that fails loses the whole batch, and
  * every row of it is counted as failed — nothing is reported stored that is
  * not a row. */
+/* WHO HOLDS THE WRITER LOCK. Measured 2026-12-06: 8,604 batches of 64
+ * records refused "database is locked" in one ten-hour run, with every
+ * scheduled worker waiting 30 s (busy_timeout) for BEGIN IMMEDIATE. That is
+ * either one writer holding the lock past 30 s or forty writers queued behind
+ * batches that each hold it for a second or more, and the remedies differ.
+ * Each batch's wait and hold are timed; once a minute the worst of each is
+ * printed, and a refusal names every statement open for 10 s or more
+ * (core/db.c's trace registry), at most once every 30 s. */
+static long long lock_now_ms(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (long long) ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+static pthread_mutex_t g_lock_mu = PTHREAD_MUTEX_INITIALIZER;
+static long long g_lock_win, g_lock_last_diag;
+static long long g_lock_max_wait, g_lock_max_hold, g_lock_sum_hold;
+static long g_lock_batches, g_lock_refused;
+static char g_lock_max_hold_src[96];
+static void lock_note(sqlite3 *h, const char *src, int n, long long wait_ms,
+                      long long hold_ms, const char *step) {
+  long long now = lock_now_ms();
+  int refused = strcmp(step, "ok") != 0, diag = 0;
+  char line[256] = "";
+  pthread_mutex_lock(&g_lock_mu);
+  if (!g_lock_win) g_lock_win = now;
+  g_lock_batches++;
+  if (refused) g_lock_refused++;
+  if (wait_ms > g_lock_max_wait) g_lock_max_wait = wait_ms;
+  if (hold_ms > 0) g_lock_sum_hold += hold_ms;
+  if (hold_ms > g_lock_max_hold) {
+    g_lock_max_hold = hold_ms;
+    snprintf(g_lock_max_hold_src, sizeof g_lock_max_hold_src, "%s (%d rows)", src ? src : "?", n);
+  }
+  if (now - g_lock_win >= 60000) {
+    snprintf(line, sizeof line, "[intel] write lock, last %llds: %ld batches, %ld refused, "
+             "wait max %lld ms, hold mean %lld / max %lld ms by %s",
+             (now - g_lock_win) / 1000, g_lock_batches, g_lock_refused, g_lock_max_wait,
+             g_lock_batches ? g_lock_sum_hold / g_lock_batches : 0, g_lock_max_hold,
+             g_lock_max_hold_src);
+    g_lock_win = now; g_lock_batches = g_lock_refused = 0;
+    g_lock_max_wait = g_lock_max_hold = g_lock_sum_hold = 0; g_lock_max_hold_src[0] = 0;
+  }
+  if (refused && now - g_lock_last_diag >= 30000) { g_lock_last_diag = now; diag = 1; }
+  pthread_mutex_unlock(&g_lock_mu);
+  if (line[0]) fprintf(stderr, "%s\n", line);
+  if (diag) {
+    char buf[3072];
+    if (db_readers_summary(buf, sizeof buf, h, 10) > 0)
+      fprintf(stderr, "[intel] %s refused at %s after %lld ms; open 10 s or more: %s\n",
+              src ? src : "?", step, wait_ms, buf);
+    else
+      fprintf(stderr, "[intel] %s refused at %s after %lld ms; no statement open 10 s or more\n",
+              src ? src : "?", step, wait_ms);
+  }
+}
+
+/* ONE QUEUE FOR THE RECORD WRITERS, FIRST COME FIRST SERVED.
+ *
+ * Every scheduled worker writes its records through its own connection, and
+ * SQLite admits one writer at a time. Its busy handler is not a queue: a
+ * waiting connection sleeps and polls, a newcomer can take the lock between
+ * two polls, and an unlucky waiter loses for its whole busy_timeout. Measured
+ * 2026-12-06 on the live 117 GB database with 40 workers: 150-280 batches a
+ * minute holding the lock 150-270 ms each (max ~1.8 s), and 4-16 of them a
+ * minute refused at BEGIN after the full 30 s - 64 records lost each time,
+ * 8,604 batches over one ten-hour run.
+ *
+ * So the batches queue here, in ticket order, before they ask SQLite. A batch
+ * waits as long as the batches ahead of it take and is never overtaken. What
+ * still competes for the lock is only the writes outside this queue (run
+ * bookkeeping, pods), which are short. */
+static pthread_mutex_t g_wq_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t  g_wq_cv = PTHREAD_COND_INITIALIZER;
+static unsigned long   g_wq_next, g_wq_serving;
+static void wq_enter(void) {
+  pthread_mutex_lock(&g_wq_mu);
+  unsigned long me = g_wq_next++;
+  while (me != g_wq_serving) pthread_cond_wait(&g_wq_cv, &g_wq_mu);
+  pthread_mutex_unlock(&g_wq_mu);
+}
+static void wq_leave(void) {
+  pthread_mutex_lock(&g_wq_mu);
+  g_wq_serving++;
+  pthread_cond_broadcast(&g_wq_cv);
+  pthread_mutex_unlock(&g_wq_mu);
+}
+/* BEGIN IMMEDIATE, asked again when it is refused: nothing has been written
+ * yet, so a retry cannot double anything, and a refused BEGIN used to drop the
+ * whole batch. Three asks of busy_timeout each. */
+static int begin_write(sqlite3 *h) {
+  for (int i = 0; i < 3; i++) {
+    if (sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK) return 1;
+    int ec = sqlite3_errcode(h);
+    if (ec != SQLITE_BUSY && ec != SQLITE_LOCKED) return 0;
+  }
+  return 0;
+}
+
 static void batch_flush(sink_state *st) {
   int n = st->batch_n;
   if (n <= 0) return;
@@ -879,17 +978,23 @@ static void batch_flush(sink_state *st) {
     st->batch_n = 0;
     return;
   }
-  int began = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
+  long long tw0 = lock_now_ms();
+  wq_enter();
+  int began = begin_write(h);
+  long long tw1 = lock_now_ms();
   int committed = 0;
   if (began) {
     for (int i = 0; i < n; i++)
       if (emit_row(st, &st->batch[i], &post[i]) < 0) st->failed++;
     committed = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) == SQLITE_OK;
   }
+  if (began && !committed) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+  wq_leave();
+  lock_note(h, st->source_id, n, tw1 - tw0, began ? lock_now_ms() - tw1 : -1,
+            began ? (committed ? "ok" : "COMMIT") : "BEGIN");
   if (!committed) {
     fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
             st->source_id, n, sqlite3_errmsg(h));
-    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
     for (int i = 0; i < n; i++) if (post[i].ok || !began) st->failed++;
   } else {
     const char *ten = st->tenant_id[0] ? st->tenant_id : "legacy";
@@ -902,13 +1007,15 @@ static void batch_flush(sink_state *st) {
     /* The fingerprints are a second write per row; one transaction for the
      * batch's, for the same reason as the rows'. Losing it loses only the
      * near-duplicate clustering of these rows, never the rows. */
-    int sb = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
+    wq_enter();
+    int sb = begin_write(h);
     for (int i = 0; i < n; i++)
       if (post[i].ok && post[i].changes && post[i].seg_title)
         simhash_on_item_segmented(st->db, ten, post[i].uid,
                                   post[i].seg_title, post[i].seg_body);
     if (sb && sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK)
       sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    wq_leave();
   }
   for (int i = 0; i < n; i++) {
     free(post[i].seg_title); free(post[i].seg_body);
