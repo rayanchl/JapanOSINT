@@ -1,7 +1,7 @@
 /* tests/unit/test_cadence.c — the system-wide cadence policy (core/cadence.h).
  *
  * Pins: a pivot (interval 0) is never touched; the compiled default is a
- * global 6 h and "declared" is a saved choice of zeros;
+ * global 24 h and "declared" is a saved choice of zeros;
  * a global interval replaces every declared value; a floor/ceiling clamps;
  * the policy persists and comes back after a re-init; the environment
  * bootstraps only an empty database; bad values are refused by name; the
@@ -27,12 +27,13 @@ int main(void) {
   cadence_init(&db);
   assert(!strcmp(cadence_source(), "default"));
   assert(cadence_apply(0) == 0 && cadence_apply(-1) == -1);          /* pivots untouched */
-  /* The compiled default is ONE system-wide cadence of six hours (the owner's
-   * decision of 2026-10-22): an empty database and a silent environment run
-   * every scheduled row every 21600 s, and the pages say so. */
-  assert(cadence_apply(3600) == 21600 && cadence_apply(604800) == 21600);
+  /* The compiled default is ONE system-wide cadence of a day (six hours from
+   * 2026-10-22, 24 h since the owner's decision of 2026-12-06): an empty
+   * database and a silent environment run every scheduled row every 86400 s,
+   * and the pages say so. */
+  assert(cadence_apply(3600) == 86400 && cadence_apply(604800) == 86400);
   assert(!strcmp(cadence_mode_for(3600), "global"));
-  printf("  empty db, no env: the compiled default is global 21600\n");
+  printf("  empty db, no env: the compiled default is global 86400\n");
   /* "declared" is a CHOICE now: an operator saves zeros, which stores a policy
    * that outranks the compiled default. */
   { const char *e0 = NULL; cadence_policy z = {0, 0, 0};
@@ -140,7 +141,7 @@ int main(void) {
   assert(!strcmp(cadence_source(), "env") && cadence_apply(600) == 7200);
   unsetenv("JO_SCHED_INTERVAL_SEC"); setenv("JO_SCHED_MAX_INTERVAL_SEC", "5", 1);
   cadence_init(&db);
-  assert(!strcmp(cadence_source(), "default") && cadence_apply(600) == 21600);
+  assert(!strcmp(cadence_source(), "default") && cadence_apply(600) == 86400);
   unsetenv("JO_SCHED_MAX_INTERVAL_SEC");
   printf("  boot: an invalid stored or env policy is ignored, not honoured\n");
 

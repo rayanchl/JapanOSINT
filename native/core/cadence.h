@@ -11,8 +11,9 @@
  * editable from the Sources page; JO_SCHED_INTERVAL_SEC /
  * JO_SCHED_MIN_INTERVAL_SEC / JO_SCHED_MAX_INTERVAL_SEC bootstrap it when the
  * database holds no policy; and when neither says anything the COMPILED
- * default is a global cadence of six hours (CAD_DEFAULT_GLOBAL_SEC in
- * cadence.c, the owner's decision of 2026-10-22). "Declared" is therefore a
+ * default is a global cadence of 24 hours (CAD_DEFAULT_GLOBAL_SEC in
+ * cadence.c; six hours from 2026-10-22, a day since the owner's decision of
+ * 2026-12-06). "Declared" is therefore a
  * choice an operator makes by saving zeros, not the silence of an unset knob. The scheduler reads cadence_apply() for every
  * row, so a change takes effect without a restart: a row whose next due time
  * is further away than the new interval is pulled in to now + interval.
@@ -28,7 +29,7 @@ typedef struct {
 } cadence_policy;
 
 /* Load the policy from the database (creating app_settings if it is missing),
- * else from the environment, else the compiled default (global 6 h). Safe to
+ * else from the environment, else the compiled default (global 24 h). Safe to
  * call more than once. */
 void cadence_init(db_handle *db);
 
@@ -40,7 +41,7 @@ long cadence_apply(long declared);
  * A row that declares an interval under five minutes exists to be current —
  * earthquake early warning (10 s), JMA tsunami and intensity (60 s), train
  * and aircraft positions (30-120 s) — and the fleet-wide cadence, the
- * compiled 6 h default included, would turn each into a reading six hours
+ * compiled 24 h default included, would turn each into a reading a day
  * old. Such a row runs as declared under ANY policy: global, floor or
  * ceiling. To slow one down, set its own interval from its page (Settings ›
  * Collection interval), which outranks everything. 22 rows of 90,907

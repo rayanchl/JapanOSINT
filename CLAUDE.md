@@ -4847,15 +4847,22 @@ gated like `/api/sources/:id/schedule`: platform operator). Three shapes:
 * **clamped** — a floor and/or a ceiling the declared values are held inside;
 * **declared** — zeros saved, each row as authored.
 
-**The compiled default is global 6 h** (`CAD_DEFAULT_GLOBAL_SEC`, the owner's
-decision of 2026-10-22: "this interval system should be osint software wide").
-An empty database with a silent environment runs every scheduled row every
-21600 s and the pages say `source: default`; "declared" is a choice an operator
-makes by saving zeros from the Sources page, not the silence of an unset knob.
-A source that must be fresher is set from its own page (Settings › Collection
-interval), which outranks the policy. Measured when it shipped (2026-10-22, the registry at 57,529 with 55,174
-scheduled rows): 594,367 runs/day as declared against 220,696 under this
-default — the figure `GET /api/sources/cadence` reports on an empty database. `JO_SCHED_INTERVAL_SEC` / `JO_SCHED_MIN_INTERVAL_SEC` /
+**The compiled default is global 24 h** (`CAD_DEFAULT_GLOBAL_SEC`). It was 6 h
+from the owner's decision of 2026-10-22 ("this interval system should be osint
+software wide") and is a day since their decision of 2026-12-06 ("make the 6
+hours base cadence 24h"). An empty database with a silent environment runs
+every GOVERNED scheduled row every 86400 s and the pages say `source: default`;
+"declared" is a choice an operator makes by saving zeros from the Sources page,
+not the silence of an unset knob. A source that must be fresher is set from its
+own page (Settings › Collection interval), which outranks the policy. Measured
+with `--schedule` on 2026-12-06 (116,000-odd registered rows): **398,119
+runs/day under 6 h, 201,976 under 24 h** — the governed rows go 261,524 →
+65,381, while maintenance pods (5,281), real-time rows (127,400, the two rules
+below) and static rows (3,914) do not move, because the policy does not govern
+them. When the 6 h default shipped (2026-10-22, 55,174 scheduled rows) it was
+594,367 runs/day as declared against 220,696. Older paragraphs below that speak
+of "the 6 h policy" are readings of that default and are kept as dated records;
+the worker arithmetic in them halves fourfold for the governed rows. `JO_SCHED_INTERVAL_SEC` / `JO_SCHED_MIN_INTERVAL_SEC` /
 `JO_SCHED_MAX_INTERVAL_SEC` bootstrap an EMPTY database only; a stored policy
 always wins. The scheduler reads `cadence_apply(declared)` at every site that
 used the declared value (due time, boot ramp, backoff base, cancellation
