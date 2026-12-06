@@ -654,7 +654,9 @@ static void round_menu_free(round_menu *m) {
  *     else's records to this search (rule 4d).
  *  2. The same value twice is folded, its services unioned.
  *  3. A query that is ONE shaped entity is that entity; whatever the model
- *     split it into is folded back, keeping the pivots it chose.
+ *     split it into is folded back, keeping the pivots it chose — and when
+ *     the analysis produced no entity at all (the model down, or silent), the
+ *     query is taken as the entity and rule 5 gives it its type's pivots.
  *  4. An authoritative shape (email, ip, cve, asn, subnet, mac, coordinates)
  *     sets the type. domain and url only swap with each other: `john.smith`
  *     is a valid hostname and a perfectly good username.
@@ -754,7 +756,7 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
     int ne = cJSON_GetArraySize(ents);
     cJSON *first = ne ? cJSON_GetArrayItem(ents, 0) : NULL;
     int already = ne == 1 && qv && ent_same_value(ent_str(first, "value"), qv);
-    if (!already && qv && ne > 0) {
+    if (!already && qv) {
       cJSON *one = cJSON_CreateObject();
       cJSON_AddStringToObject(one, "value", qv);
       cJSON_AddStringToObject(one, "type", whole);
@@ -764,11 +766,22 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
         cJSON *es = ent_services(cJSON_GetArrayItem(ents, i), 0);
         svc_union(sv, es && cJSON_GetArraySize(es) > 0 ? es : rec);
       }
-      snprintf(d, sizeof d,
-        "the query is a single %s by shape; the %d entit%s the analysis model "
-        "split it into %s folded back into \"%.120s\", keeping the pivots "
-        "chosen", whole, ne, ne == 1 ? "y" : "ies", ne == 1 ? "was" : "were", qv);
-      if (note) note("entities_folded_to_query", d, user);
+      if (ne > 0)
+        snprintf(d, sizeof d,
+          "the query is a single %s by shape; the %d entit%s the analysis "
+          "model split it into %s folded back into \"%.120s\", keeping the "
+          "pivots chosen", whole, ne, ne == 1 ? "y" : "ies",
+          ne == 1 ? "was" : "were", qv);
+      else
+        /* No entity at all — the model returned none, or never answered. The
+         * query is still what the user typed, and its shape still says what
+         * it is; one keyword lookup on an IP is not the best that can be
+         * done without a model. */
+        snprintf(d, sizeof d,
+          "the analysis stage produced no entity; the query is a single %s by "
+          "shape, so \"%.120s\" was taken as the entity", whole, qv);
+      if (note) note(ne > 0 ? "entities_folded_to_query" : "entity_taken_from_query_shape",
+                     d, user);
       while (cJSON_GetArraySize(ents) > 0) cJSON_DeleteItemFromArray(ents, 0);
       cJSON_AddItemToArray(ents, one);
     }
@@ -1196,6 +1209,17 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * record, the task list, the round menus, the entity graph and the stored
    * run row all take them from `qents`, so an invented entity dropped here
    * reaches none of them. See reconcile_entities(). */
+  /* A bare shaped query with no usable analysis (the model is down, or said
+   * nothing) still has an entity: reconcile_entities() needs a list to put
+   * it in. The stage error recorded above stands — the run is still
+   * degraded; it is just no longer reduced to one keyword lookup. */
+  if (!qents && route_shape_type(query)) {
+    if (!analysis) analysis = cJSON_CreateObject();
+    if (analysis) {
+      cJSON_DeleteItemFromObject(analysis, "entities");
+      qents = cJSON_AddArrayToObject(analysis, "entities");
+    }
+  }
   if (qents) reconcile_entities(query, qents, rec, recon_note_progress, rp);
   int ne = qents ? cJSON_GetArraySize(qents) : 0;
   if (ne > 0) {

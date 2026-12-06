@@ -1,8 +1,12 @@
 /* core/pipeline.h — the OSINT search pipeline (port of
- * server/src/osint/pipeline.js). Phase-1 LLM analyze → task build
+ * server/src/osint/pipeline.js). Phase-1 LLM analyze (shown a type-first
+ * menu — osint_phase1_menu) → deterministic checks on what it returned
+ * (reconcile_entities: grounding, folding, type by shape, pivot labels —
+ * every change a stage notice; 2026-12-04) → task build
  * (handler/entity dedup + always-on JP_CORPUS_LOOKUP per entity) → dispatch
  * round 0 (osint_dispatch → results persist LIVE via the shared intel_sink)
- * → Phase-2 ≤max_rounds entity-pivot chain loop → aggregate. Progress is
+ * → Phase-2 ≤max_rounds entity-pivot chain loop (an entity a round proposes
+ * must occur in the results it was shown) → aggregate. Progress is
  * tracked via core/progress.h (SSE reads its snapshot). On finish a
  * run-summary row is written through the intel_sink (osint-search|run:<id>);
  * per-service rows already persisted live during dispatch (improvement over

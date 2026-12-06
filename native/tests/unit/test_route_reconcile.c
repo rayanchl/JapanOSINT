@@ -128,6 +128,16 @@ static void test_bare_shaped_query_is_one_entity(void) {
   e = recon(" 8.8.8.8 ",
     "{\"entities\":[{\"value\":\"8.8.8.8\",\"type\":\"ip\",\"services\":[\"IP_GEOLOCATION\"]}]}");
   CHECK(cJSON_GetArraySize(e) == 1 && g_nnotes == 0 && nsvc(e, 0) == 1, "already one");
+  /* no entity at all (the model was down, or said nothing): the query is
+   * still an ip, and gets the ip pivots by rule instead of one keyword lookup */
+  e = recon("8.8.8.8", "{\"entities\":[]}");
+  CHECK(cJSON_GetArraySize(e) == 1 && !strcmp(ev(e, 0, "value"), "8.8.8.8") &&
+        !strcmp(ev(e, 0, "type"), "ip") && nsvc(e, 0) == RECON_ASSIGN_MAX &&
+        has_svc(e, 0, "IP_GEOLOCATION"), "taken from the query's shape");
+  CHECK(noted("entity_taken_from_query_shape") && noted("pivots_assigned_by_entity_type"),
+        "both said: %s", g_notes);
+  e = recon("who is behind this", "{\"entities\":[]}");
+  CHECK(cJSON_GetArraySize(e) == 0 && g_nnotes == 0, "no shape, no entity invented");
   /* control: an unshaped query is never folded */
   e = recon("John Smith TechCorp",
     "{\"entities\":[{\"value\":\"John Smith\",\"type\":\"person\",\"services\":[\"PERSON_SEARCH\"]},"
