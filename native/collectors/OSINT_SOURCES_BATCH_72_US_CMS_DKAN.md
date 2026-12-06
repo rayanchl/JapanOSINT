@@ -1,8 +1,8 @@
-# Batch 70 — US federal health data on DKAN (CMS Provider Data, Open Payments, HealthCare.gov)
+# Batch 72 — US federal health data on DKAN (CMS Provider Data, Open Payments, HealthCare.gov)
 
 302 sources, every one measured through the engine on 2026-11-29. Tables:
-`collectors/pivot/table/hp3b70_{cmspd,openpay,hcgov}.c`; manifests
-`docs/candidate-sources-batch70.<beat>.txt`; tool `tools/dkan_sweep.py`.
+`collectors/pivot/table/hp3b72_{cmspd,openpay,hcgov}.c`; manifests
+`docs/candidate-sources-batch72.<beat>.txt`; tool `tools/dkan_sweep.py`.
 
 Generated as batch 69 and renumbered before it was committed: main's own
 batch 69 (Japanese WordPress collections) merged while this one was being
@@ -18,9 +18,9 @@ each dataset's datastore answers `<base>/api/1/datastore/query/<id>/0`.
 
 | beat | portal | datasets listed | rows registered |
 | --- | --- | --- | --- |
-| `hp3b70_cmspd` | data.cms.gov/provider-data | 239 | 208 |
-| `hp3b70_openpay` | openpaymentsdata.cms.gov | 74 | 74 |
-| `hp3b70_hcgov` | data.healthcare.gov | 347 | 20 |
+| `hp3b72_cmspd` | data.cms.gov/provider-data | 239 | 208 |
+| `hp3b72_openpay` | openpaymentsdata.cms.gov | 74 | 74 |
+| `hp3b72_hcgov` | data.healthcare.gov | 347 | 20 |
 
 The CMS Provider Data catalogue (hospitals, nursing homes, dialysis, home
 health, hospice, physicians: quality measures, ownership, penalties,
@@ -80,16 +80,16 @@ completeness: read the truncation notice.**
 * Emit sweep under a 4-page brake (12 pages for the thirteen resized rows):
   302 of 302 `OK`, 517,890 emitted and 517,890 stored. 55 rows completed their
   table inside the brake.
-* One complete read: `JO70_CMSPD_23EW_N7W9` 7,471 of 7,471 across 16 pages.
+* One complete read: `JO72_CMSPD_23EW_N7W9` 7,471 of 7,471 across 16 pages.
 * After the merge of main's engine changes (2026-11-29), eight rows across the
   three beats re-run under a 6-page brake: 8 of 8 read every page.
-* One cycle, two runs against one database: `JO70_OPENPAY_2316055867`
+* One cycle, two runs against one database: `JO72_OPENPAY_2316055867`
   (1,697,025 rows) read 100,000 then 100,000, 200,000 distinct, record numbers
   1 to 999,996, the position advancing `offset=100000` then `offset=200000`.
   A run is 200 requests, about 167 MB decoded and 6 to 7 minutes.
 
-`docs/verified-sources-batch70.tsv` carries each row's reading with its
-declared row count and page size; `docs/probe-sources-batch70.tsv` the probe.
+`docs/verified-sources-batch72.tsv` carries each row's reading with its
+declared row count and page size; `docs/probe-sources-batch72.tsv` the probe.
 
 ## Shape of the batch
 
@@ -99,7 +99,7 @@ general-payment file, declares 16,131,856 rows. The 302 datasets declare
 222,391,993 rows between them. Their declared interval is weekly; the cadence
 that runs is the system-wide policy.
 
-## Rejected (`docs/rejected-sources-batch70.tsv`, 358)
+## Rejected (`docs/rejected-sources-batch72.tsv`, 358)
 
 169 datasets the metastore lists with no datastore behind them (HTTP 400 "No
 datastore storage found"), 155 HealthCare.gov datasets not modified in the

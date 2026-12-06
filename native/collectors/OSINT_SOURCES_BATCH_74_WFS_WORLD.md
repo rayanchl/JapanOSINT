@@ -1,9 +1,9 @@
-# Batch 72 — WFS layers from 71 public GeoServers outside the INSPIRE set
+# Batch 74 — WFS layers from 71 public GeoServers outside the INSPIRE set
 
 456 sources, every one measured through the engine on 2026-12-01. Tables:
-`collectors/pivot/table/hp3b72_wfs{latam,namerica,asiapac,africa,intl,europe}.c`;
-manifests `docs/candidate-sources-batch72.<beat>.txt`; tool `tools/wfs_sweep.py`;
-the endpoints that were asked, `docs/candidate-roots-batch72.wfs.tsv`.
+`collectors/pivot/table/hp3b74_wfs{latam,namerica,asiapac,africa,intl,europe}.c`;
+manifests `docs/candidate-sources-batch74.<beat>.txt`; tool `tools/wfs_sweep.py`;
+the endpoints that were asked, `docs/candidate-roots-batch74.wfs.tsv`.
 
 Batch 63 swept 34 European national geoportals this way. This batch asks the
 servers nobody had asked: city and regional GeoServers, Latin American
@@ -14,12 +14,12 @@ their publishers have since withdrawn.
 
 | beat | servers | rows | features declared | cycle |
 | --- | --- | --- | --- | --- |
-| `hp3b72_wfseurope` | 37 | 242 | 22,911,082 | 12 |
-| `hp3b72_wfslatam` | 16 | 98 | 3,425,186 | 3 |
-| `hp3b72_wfsintl` | 6 | 42 | 730,033 | 2 |
-| `hp3b72_wfsnamerica` | 6 | 40 | 564,634 | 0 |
-| `hp3b72_wfsasiapac` | 4 | 20 | 6,494,508 | 4 |
-| `hp3b72_wfsafrica` | 2 | 14 | 24,421 | 0 |
+| `hp3b74_wfseurope` | 37 | 242 | 22,911,082 | 12 |
+| `hp3b74_wfslatam` | 16 | 98 | 3,425,186 | 3 |
+| `hp3b74_wfsintl` | 6 | 42 | 730,033 | 2 |
+| `hp3b74_wfsnamerica` | 6 | 40 | 564,634 | 0 |
+| `hp3b74_wfsasiapac` | 4 | 20 | 6,494,508 | 4 |
+| `hp3b74_wfsafrica` | 2 | 14 | 24,421 | 0 |
 
 At most seven layers a server, chosen by what the layer's own title names:
 mining cadastres and oil-and-gas permits, schools, hospitals and police
@@ -73,7 +73,7 @@ coordinates, requested in EPSG:4326).
   see hosts the engine reaches; `geo.pacioos.hawaii.edu` is the opposite case.
   It offers a Diffie-Hellman key OpenSSL calls too small, the tool accepted
   it, and the engine refused the handshake twice. Its seven rows are out
-  (`ENGINE_REFUSED`, `docs/engine-refused-batch72.tsv`); the engine's security
+  (`ENGINE_REFUSED`, `docs/engine-refused-batch74.tsv`); the engine's security
   level is not lowered for one server.
 
 ## Page size, and no bound on a run (changed 2026-12-02)
@@ -97,7 +97,7 @@ owner's instruction that nothing we receive is capped by size.
   over-estimated a layer's weight about tenfold (it put NatureScot at 20 a
   page; 1,000 of its features are 16 MB). All 179 rows whose page changed were
   re-run at 1,000 a page: 178 stored records, and the bytes each moved are in
-  `docs/measured-page-bytes-batch72.tsv`. One reading set the remaining rule:
+  `docs/measured-page-bytes-batch74.tsv`. One reading set the remaining rule:
   1,000 fishing-effort polygons from EMODnet are a 578 MB response and cost
   7.5 GB of memory to hold as a parsed tree, about thirteen times the text.
   So a page is the largest of 1,000, 500, 200, 100, 50, 20, 10 or 5 features
@@ -107,7 +107,7 @@ owner's instruction that nothing we receive is capped by size.
 * **Re-measured at the page sizes that ship**: the 35 rows that read fewer
   than 1,000 a page were run again (34 stored, the 35th is the withdrawn type
   below), and the probe was re-run on all 456 rows on 2026-12-04: 454 PASS
-  (`docs/probe-sources-batch72.tsv`). INPE's hydrography layer answered that
+  (`docs/probe-sources-batch74.tsv`). INPE's hydrography layer answered that
   probe with a 504 after 91 s and a direct read in 15 s the same minute; the
   engine had stored its two pages two days earlier, and the row stays.
   NatureScot's SSSI layer, unbraked: 15,877 of 15,877 in 17 requests, 118 MB,
@@ -120,7 +120,7 @@ owner's instruction that nothing we receive is capped by size.
 ## Measured through the engine
 
 Sweep in seven slices, one row per server per slice so that no server saw two
-runs at once, braked at three pages (`docs/verified-sources-batch72.tsv`):
+runs at once, braked at three pages (`docs/verified-sources-batch74.tsv`):
 
 * **456 of 456 store records: 442,895 emitted, 442,746 stored.** 254 read
   their whole type inside the brake; 199 read exactly three full pages of a
@@ -138,7 +138,7 @@ runs at once, braked at three pages (`docs/verified-sources-batch72.tsv`):
 
 ## Rejected
 
-`docs/rejected-sources-batch72.tsv`, 1,697 lines: 856 measured and usable but
+`docs/rejected-sources-batch74.tsv`, 1,697 lines: 856 measured and usable but
 over a server's seven slots (`OVER_ROOT_CAP` — a pool for a later batch, not
 failures), 274 under ten features, 192 `OFFSET_REFUSED`, 123 `NO_JSON`, 99
 `NO_CAPABILITIES`, 97 a second edition of a layer the server publishes per

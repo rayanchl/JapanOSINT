@@ -492,18 +492,18 @@ COLLECTOR("hp3b49_jpwpmedical", "Japan — medical, pharmacist, nursing & veteri
 COLLECTOR("hp3b57_jpheal", "Japan — hospitals & clinics: WordPress and site feeds (batch 57)", NULL, NULL, "grp_health")  /* 928 src; health 928 */
 COLLECTOR("hp3b49_jpwpagri", "Japan — JA cooperatives, NOSAI & agricultural committees (batch 49)", "日本 JA・NOSAI・農業委員会", NULL, "grp_health")  /* 846 src; agriculture 846 */
 COLLECTOR("hp3b69_jpheal", "Japan — hospitals, clinics & care providers, WordPress collections (batch 69)", NULL, NULL, "grp_health")  /* 477 src; health 477 */
-COLLECTOR("hp3b71_medicaid", "United States — Medicaid and CHIP open data (data.medicaid.gov, batch 71)", NULL, NULL, "grp_health")  /* 313 src; health 313 */
+COLLECTOR("hp3b73_medicaid", "United States — Medicaid and CHIP open data (data.medicaid.gov, batch 73)", NULL, NULL, "grp_health")  /* 313 src; health 313 */
 COLLECTOR("itgov_sanita", "Italy — health authorities, hospitals & care institutions", "イタリア — 保健機関・病院・福祉施設", "ASL/ASP, hospital trusts, IRCCS, care homes and IPAB welfare institutions.", "grp_health")  /* 261 src; health 261 */
-COLLECTOR("hp3b70_cmspd", "United States — CMS Provider Data Catalog datasets (batch 70)", NULL, NULL, "grp_health")  /* 208 src; health 208 */
+COLLECTOR("hp3b72_cmspd", "United States — CMS Provider Data Catalog datasets (batch 72)", NULL, NULL, "grp_health")  /* 208 src; health 208 */
 COLLECTOR("health", "Health", "保健・医療", NULL, "grp_health")  /* 192 src; health 67, clinical 53, literature 25 */
 COLLECTOR("hp3b49_jpwpwelfare", "Japan — social welfare councils (batch 49)", "日本 社会福祉協議会", NULL, "grp_health")  /* 181 src; health 181 */
 COLLECTOR("frgov_sante", "France — health & occupational-health services", "フランス — 保健・産業保健", "Hospitals, SAMU, occupational-health services, cancer networks, health-insurance funds.", "grp_health")  /* 159 src; health 159 */
-COLLECTOR("hp3b71_hcgov", "United States — HealthCare.gov datasets, older editions (batch 71)", NULL, NULL, "grp_health")  /* 155 src; health 155 */
+COLLECTOR("hp3b73_hcgov", "United States — HealthCare.gov datasets, older editions (batch 73)", NULL, NULL, "grp_health")  /* 155 src; health 155 */
 COLLECTOR("hp3b19_health", "Health — drug & provider databases (batch 19)", NULL, NULL, "grp_health")  /* 119 src; health 119 */
-COLLECTOR("hp3b70_openpay", "United States — CMS Open Payments datasets (batch 70)", NULL, NULL, "grp_health")  /* 74 src; health 74 */
+COLLECTOR("hp3b72_openpay", "United States — CMS Open Payments datasets (batch 72)", NULL, NULL, "grp_health")  /* 74 src; health 74 */
 COLLECTOR("hp3b25_jpkaigo", "Japan — long-term care provider registers (batch 25)", NULL, NULL, "grp_health")  /* 35 src; health 35 */
 COLLECTOR("us_health", "United States — health", NULL, NULL, "grp_health")  /* 24 src; health 24 */
-COLLECTOR("hp3b70_hcgov", "United States — HealthCare.gov datasets (batch 70)", NULL, NULL, "grp_health")  /* 20 src; health 20 */
+COLLECTOR("hp3b72_hcgov", "United States — HealthCare.gov datasets (batch 72)", NULL, NULL, "grp_health")  /* 20 src; health 20 */
 COLLECTOR("int_health", "International — health", NULL, NULL, "grp_health")  /* 19 src; health 19 */
 COLLECTOR("hp3b21_healthpay", "Health payments — CMS Open Payments (batch 21)", NULL, NULL, "grp_health")  /* 16 src; health 16 */
 COLLECTOR("agriculture", "Agriculture & wildlife", "農業・野生生物", NULL, "grp_health")  /* 11 src; agriculture 6,  5 */
@@ -715,19 +715,19 @@ COLLECTOR("hp3b58_arcgis2", "ArcGIS layers — county & state GIS servers, set 2
 COLLECTOR("hp3b58_arcgis3", "ArcGIS layers — state environment & natural-resources servers, set 3 (batch 58)", NULL, NULL, "grp_geo")  /* 650 src; geospatial 650 */
 COLLECTOR("hp3b63_euwfs", "Europe — OGC WFS layers from national and regional geoportals (batch 63)", NULL, NULL, "grp_geo")  /* 591 src; geospatial 591 */
 COLLECTOR("hp3b53_arcgislayers", "ArcGIS layers — assorted city, county & agency servers (batch 53)", NULL, NULL, "grp_geo")  /* 290 src; government 57, infrastructure 57, geospatial 54 */
-COLLECTOR("hp3b72_wfseurope", "Europe — WFS layers from city, regional and agency GeoServers (batch 72)", NULL, NULL, "grp_geo")  /* 242 src; geospatial 140, infrastructure 35, transport 28 */
+COLLECTOR("hp3b74_wfseurope", "Europe — WFS layers from city, regional and agency GeoServers (batch 74)", NULL, NULL, "grp_geo")  /* 242 src; geospatial 140, infrastructure 35, transport 28 */
 COLLECTOR("hp3b46_arcgislayers", "ArcGIS layers — assorted city, county & agency servers (batch 46)", NULL, NULL, "grp_geo")  /* 164 src; transport 37, infrastructure 34, government 29 */
-COLLECTOR("hp3b72_wfslatam", "Latin America — WFS layers from government GeoServers (batch 72)", NULL, NULL, "grp_geo")  /* 98 src; geospatial 30, transport 20, government 17 */
+COLLECTOR("hp3b74_wfslatam", "Latin America — WFS layers from government GeoServers (batch 74)", NULL, NULL, "grp_geo")  /* 98 src; geospatial 30, transport 20, government 17 */
 COLLECTOR("hp3b25_jpgeospatial", "Japan — G-Spatial Information Center: MOJ map XML & municipal sets (batch 25)", NULL, NULL, "grp_geo")  /* 88 src; government 88 */
 COLLECTOR("hp3b32_jparcgis", "Japan — local-government GIS: hydrants, permits, sensors (batch 32)", NULL, NULL, "grp_geo")  /* 53 src; infrastructure 18, public-safety 12, environment 8 */
-COLLECTOR("hp3b72_wfsintl", "International bodies — WFS layers from open GeoServers (batch 72)", NULL, NULL, "grp_geo")  /* 42 src; environment 13, geospatial 13, government 8 */
-COLLECTOR("hp3b72_wfsnamerica", "North America — WFS layers from government and library GeoServers (batch 72)", NULL, NULL, "grp_geo")  /* 40 src; geospatial 11, education 8, government 7 */
+COLLECTOR("hp3b74_wfsintl", "International bodies — WFS layers from open GeoServers (batch 74)", NULL, NULL, "grp_geo")  /* 42 src; environment 13, geospatial 13, government 8 */
+COLLECTOR("hp3b74_wfsnamerica", "North America — WFS layers from government and library GeoServers (batch 74)", NULL, NULL, "grp_geo")  /* 40 src; geospatial 11, education 8, government 7 */
 COLLECTOR("hp3b19_osm", "OpenStreetMap — Overpass, taginfo & HOT campaigns (batch 19)", NULL, NULL, "grp_geo")  /* 33 src; reference 13, transport 8, osint 6 */
 COLLECTOR("hp3b40_jpgeo3", "Japan — MLIT reports, lot-number points & market volumes (batch 40)", NULL, NULL, "grp_geo")  /* 29 src; environment 7, registry 4, economy 3 */
 COLLECTOR("osint_geospatial", "OSINT pivots — geospatial", "OSINTピボット — geospatial", "Hand-written entity pivots whose category is geospatial (collectors/sources/, DEFR/DEF rows).", "grp_geo")  /* 28 src; geospatial 28 */
 COLLECTOR("geospatial", "Geospatial data", "地理空間データ", NULL, "grp_geo")  /* 24 src;  11, geospatial 7, opendata 6 */
-COLLECTOR("hp3b72_wfsasiapac", "Asia-Pacific — WFS layers from government GeoServers (batch 72)", NULL, NULL, "grp_geo")  /* 20 src; geospatial 10, government 4, infrastructure 3 */
-COLLECTOR("hp3b72_wfsafrica", "Africa — WFS layers from regional and national GeoServers (batch 72)", NULL, NULL, "grp_geo")  /* 14 src; geospatial 5, health 3, transport 3 */
+COLLECTOR("hp3b74_wfsasiapac", "Asia-Pacific — WFS layers from government GeoServers (batch 74)", NULL, NULL, "grp_geo")  /* 20 src; geospatial 10, government 4, infrastructure 3 */
+COLLECTOR("hp3b74_wfsafrica", "Africa — WFS layers from regional and national GeoServers (batch 74)", NULL, NULL, "grp_geo")  /* 14 src; geospatial 5, health 3, transport 3 */
 COLLECTOR("us_civilian", "United States — civilian", NULL, NULL, "grp_geo")  /* 14 src; civilian 14 */
 COLLECTOR("ar_geography", "Argentina — geography", NULL, NULL, "grp_geo")  /* 7 src; geography 7 */
 COLLECTOR("mm_geodata", "Myanmar — geodata", NULL, NULL, "grp_geo")  /* 4 src; geodata 4 */
