@@ -51,6 +51,15 @@ Probe PASS does not say the engine emits; run `python3 native/tools/audit_batch_
 
 Detail: `docs/rules/rule4-emit-store-identity.md` — read it before authoring or auditing rows. History: `docs/history/rule4-emit-store-identity.md`, `docs/history/manifest-parser-and-tls.md`.
 
+## 5. One service per platform; every pivot says what it accepts
+
+A platform many institutions run (WEKO3, DSpace, CKAN, FDSN, …) is ONE routable service: a family in `core/source_family.c`, members matched by URL pattern (or listed, for fused exact-duplicate endpoints), hidden from the LLM's menu and fanned out to by `collectors/sources/platform_families.c`. Members keep their ids and stay runnable by id. A new tenant row joins its family automatically; a new platform with several tenants gets a family row, not N menu entries.
+
+- Every entity pivot should carry an entity-type label: derived from the parameter its `{q}` is bound to (hpengine rows), declared with `source_def.accepts`, or recorded with its evidence in `core/source_accepts.c` (hand-written run()). `text` means a free-text search. Never guess a label from a source's name.
+- An empty answer is `empty`, not `failed`; a missing key is `gated`.
+
+Detail and what is still open: `docs/catalogue-audit-2026-12-06.md`.
+
 ## Engine subtleties for row authors
 
 - `page_size` makes `page_param` an OFFSET; on a page-NUMBER API put the size in the URL (`make lint-sources` fails `page-size-on-page-number`).

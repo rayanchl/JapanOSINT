@@ -32,6 +32,7 @@
  * obj/main.o. See tests/unit/run.sh. */
 
 #include "../../core/pipeline.c"
+#include "../../core/source_family.h"
 
 #include <assert.h>
 
@@ -183,7 +184,9 @@ static void test_catalogue_excludes_scheduled_feeds(void) {
   int pivots = 0, scheduled_osint = 0;
   const source_def **all = registry_all();
   for (int i = 0; i < registry_count(); i++) {
-    if (registry_is_entity_pivot(all[i])) pivots++;
+    /* A platform member is offered as its family (core/source_family.h),
+     * so the catalogue counts every pivot EXCEPT members. */
+    if (registry_is_entity_pivot(all[i]) && !source_family_of(all[i]->id)) pivots++;
     else if (all[i]->update_interval_sec > 0 && all[i]->collector
              && all[i]->collector[0] != '_') scheduled_osint++;
   }
