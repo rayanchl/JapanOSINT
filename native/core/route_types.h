@@ -161,6 +161,25 @@ int route_labelled_count(int *n_table, int *n_pivots);
  * row i's id (NULL past the end) and its type string. */
 const char *route_table_row(int i, const char **types);
 
+/* FOR COLLECTORS THAT READ THE DIGITS OF WHATEVER THEY ARE GIVEN (2026-12-06).
+ * A tax-id, postcode or CWE pivot that strips a value to its digits will
+ * answer for ANY value with digits in it: the first pivot sweep asked
+ * RO_ANAF_VAT about 8.8.8.8 and got the Romanian company with CUI 8888, and
+ * CH_POSTAL Swiss postcode 8888. Both functions are about the value alone.
+ *
+ * route_shape_foreign: the shape name when `value` has a shape that settles
+ * another type — the authoritative ones (email, ip, cve, asn, subnet, mac,
+ * coordinates) plus hash, crypto, url and domain — else NULL. NOT phone: a
+ * dashed tax number ("123-456-32-18") is phone-shaped, so phone never
+ * refuses.
+ *
+ * route_digits_exact: 1 when `value` is exactly `n` digits, allowing blanks
+ * and dashes between them and one leading alphabetic country prefix of up to
+ * three letters ("D-10115", "CH 8001", "RO18547290"); the digits go to out.
+ * Anything else — a dot, a comma, a letter after the prefix — is 0. */
+const char *route_shape_foreign(const char *value);
+int route_digits_exact(const char *value, int n, char *out, size_t cap);
+
 /* A real, public value pivot `id` takes, read off its own documentation or
  * registry (core/route_labels.def says where each came from), or NULL when
  * the table gives none and the type's own sample serves. For the pivot sweep

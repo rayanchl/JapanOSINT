@@ -243,6 +243,38 @@ int route_shape_authoritative(const char *shape) {
   return 0;
 }
 
+const char *route_shape_foreign(const char *value) {
+  const char *sh = route_shape_type(value);
+  if (!sh || !strcmp(sh, "phone")) return NULL;
+  return sh;
+}
+
+int route_digits_exact(const char *value, int n, char *out, size_t cap) {
+  if (out && cap) out[0] = 0;
+  if (!value || n <= 0 || !out || cap < (size_t)n + 1) return 0;
+  const char *p = value;
+  while (*p == ' ') p++;
+  int letters = 0;
+  while (isalpha((unsigned char)p[letters])) letters++;
+  if (letters > 3) return 0;
+  p += letters;
+  if (letters && (*p == '-' || *p == ' ')) p++;
+  int nd = 0;
+  for (; *p; p++) {
+    if (isdigit((unsigned char)*p)) {
+      if (nd >= n) return 0;
+      out[nd++] = *p;
+    } else if (*p == ' ' || *p == '-') {
+      if (!nd) return 0;
+    } else {
+      return 0;
+    }
+  }
+  out[nd] = 0;
+  if (nd != n) { out[0] = 0; return 0; }
+  return 1;
+}
+
 /* ---- the query ------------------------------------------------------------ */
 
 static void q_add(route_query *q, const char *t) {
