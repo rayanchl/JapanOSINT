@@ -168,6 +168,11 @@ void jo_env_resolver_set(jo_env_resolver_fn fn, void *ctx) {
   g_ctx = fn ? ctx : NULL;
 }
 
+void jo_env_resolver_get(jo_env_resolver_fn *fn, void **ctx) {
+  if (fn)  *fn  = g_fn;
+  if (ctx) *ctx = g_ctx;
+}
+
 const char *jo_getenv(const char *name) {
   if (!name || !*name) return NULL;
   if (g_fn) {

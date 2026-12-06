@@ -1,0 +1,78 @@
+/* core/source_family.h — PLATFORM FAMILIES: one service per platform.
+ *
+ * WHY THIS EXISTS. Batches author one row per HOST, so a platform that many
+ * institutions run (WEKO3 on 158 JAIRO Cloud tenants, DSpace 7 on 23
+ * university repositories, CKAN on 46 open-data portals, …) arrives in the
+ * registry as that many independent entity pivots. The router could not tell
+ * them apart from distinct services: a person search on 2026-12-06 put eight
+ * WEKO tenants and a Kenyan DSpace repository on the LLM's menu, each was
+ * dispatched on its own, each drew its own red row in the run view, and the
+ * 60-slot menu had that much less room for services that answer a different
+ * question.
+ *
+ * WHAT A FAMILY IS. A registered entity pivot (collector "osint_platform")
+ * whose run() fans out to its MEMBERS — every hpengine pivot whose URL
+ * template matches the family's pattern. Membership is DERIVED from each
+ * row's own declaration, never listed by id, so a tenant added by a future
+ * batch joins its family without anyone editing this file.
+ *
+ *   - Members stay registered, keep their ids and stay runnable by id
+ *     (POST …/run, --dispatch, operator calls). Nothing stored under a member
+ *     id is orphaned.
+ *   - Members are NOT offered to the router: service_vec maps a member hit to
+ *     its family and dedupes, and the registry-order catalogue skips them. So
+ *     a query that matches "Konan University repository" well routes to the
+ *     WEKO3 family instead of disappearing.
+ *   - Records a family run stores are filed under the FAMILY id, with
+ *     sub_source_id = the member id and the member id folded into the uid's
+ *     key, so two tenants' record #123 never collide.
+ *
+ * INDEX FIRST. A family may name a national index to ask before fanning out
+ * (SF_INDEX_CINII_IRDB for WEKO3: CiNii Research's OpenSearch restricted to
+ * dataSourceType=IRDB, the harvest of every Japanese institutional
+ * repository). The index GATES the fan-out, it does not narrow it: a clean
+ * zero means no member is asked; anything else — records, or an answer that
+ * could not be read — means every member is asked. Why not narrow to the
+ * repositories the index names: see platform_families.c's header (records
+ * with no dc:source, or only a handle). The decision is stated in a status
+ * notice on every run, and JO_FAMILY_INDEX_FIRST=0 turns the gate off. */
+#ifndef JO_SOURCE_FAMILY_H
+#define JO_SOURCE_FAMILY_H
+
+#include "../source.h"
+
+typedef enum {
+  SF_INDEX_NONE = 0,
+  SF_INDEX_CINII_IRDB,          /* CiNii Research OpenSearch, dataSourceType=IRDB */
+} sf_index;
+
+typedef struct {
+  const char *id;               /* the family's own registered source id      */
+  const char *platform;         /* short platform word: "weko3", "ckan", …    */
+  const char *name, *name_ja;
+  const char *category;
+  /* fnmatch(3) pattern (flags 0) over the member URL template with its scheme
+   * removed: "host/path?query". `?` is written `[?]`. */
+  const char *pattern;
+  const char *description;
+  const char *accepts;          /* entity types, as source_def.accepts        */
+  sf_index index;
+  int workers;                  /* fan-out concurrency; 0 → 6                 */
+} source_family;
+
+/* Every family, in declaration order. */
+int                  source_family_count(void);
+const source_family *source_family_at(int i);
+/* The family registered under `id`, or NULL. */
+const source_family *source_family_get(const char *id);
+/* The family `source_id` is a MEMBER of, or NULL (not a member, unknown id,
+ * or a family itself). O(1) after the first call, which scans the registry
+ * once (the registry is frozen first). */
+const source_family *source_family_of(const char *source_id);
+/* The member ids of `f`, registry order, borrowed for the process lifetime. */
+int source_family_members(const source_family *f, const char *const **ids);
+/* 1 when `url` (a member URL template, scheme included) matches f's pattern.
+ * Exposed for the test and for tools. */
+int source_family_url_matches(const source_family *f, const char *url);
+
+#endif

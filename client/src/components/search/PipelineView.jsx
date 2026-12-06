@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuZap, LuArrowRightToLine } from 'react-icons/lu';
+import { LuCheck, LuX, LuChevronDown, LuChevronUp, LuZap, LuArrowRightToLine, LuMinus, LuLock } from 'react-icons/lu';
 import EntityChips from './EntityChips.jsx';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import { cx, Spinner, SectionLabel, Pill } from '../ui/kit.jsx';
@@ -124,13 +124,21 @@ export function SynthesisSection({ snap }) {
   );
 }
 
-const SVC_TONE = { running: 'cyan', completed: 'success', failed: 'danger', error: 'danger', skipped: 'neutral', pending: 'neutral' };
+// "empty": the service answered and held nothing for this entity — an honest
+// answer, not a fault, so it is neutral rather than red. "gated": it needs a
+// credential and made no request.
+const SVC_TONE = { running: 'cyan', completed: 'success', failed: 'danger', error: 'danger', skipped: 'neutral', pending: 'neutral', empty: 'neutral', gated: 'warning' };
+
+// What the right-hand column says for a row with no results.
+const STATUS_NOTE = { no_data: 'nothing found', needs_credential: 'needs an API key' };
 
 function StatusIcon({ status }) {
   if (status === 'running') return <LuZap size={11} />;
   if (status === 'completed') return <LuCheck size={11} />;
   if (status === 'failed' || status === 'error') return <LuX size={11} />;
   if (status === 'skipped') return <LuArrowRightToLine size={11} />;
+  if (status === 'empty') return <LuMinus size={11} />;
+  if (status === 'gated') return <LuLock size={11} />;
   return null;
 }
 
@@ -177,7 +185,7 @@ function ServiceRow({ svc, snap, onPivot }) {
         {svc.entities && <span className="text-[11px] text-osint-muted truncate">({svc.entities})</span>}
         {svc.is_followup && <Pill tone="purple">follow-up</Pill>}
         <span className="ml-auto text-[11px] font-mono text-osint-muted whitespace-nowrap">
-          {svc.results_count > 0 ? `${svc.results_count} results` : svc.status_message || ''}
+          {svc.results_count > 0 ? `${svc.results_count} result${svc.results_count === 1 ? '' : 's'}` : STATUS_NOTE[svc.status_message] || svc.status_message || ''}
         </span>
         {canExpand && (open ? <LuChevronUp size={12} className="text-osint-muted" /> : <LuChevronDown size={12} className="text-osint-muted" />)}
       </button>
@@ -237,7 +245,9 @@ export function ServiceQueueSection({ snap, onPivot }) {
     <section className="space-y-1.5">
       <SectionLabel right={(
         <span className="font-mono text-[10px] text-osint-muted">
-          {typeof st.completed_services === 'number' ? `${st.completed_services}/${st.total_services ?? svcs.length} done` : `${svcs.length}`}
+          {typeof st.completed_services === 'number' ? `${st.completed_services}/${st.total_services ?? svcs.length} with data` : `${svcs.length}`}
+          {st.empty_services > 0 ? ` · ${st.empty_services} empty` : ''}
+          {st.gated_services > 0 ? ` · ${st.gated_services} need a key` : ''}
           {st.failed_services > 0 ? ` · ${st.failed_services} failed` : ''}
         </span>
       )}>Service queue</SectionLabel>
