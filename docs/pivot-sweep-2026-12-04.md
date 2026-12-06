@@ -51,7 +51,7 @@ environment, not the source**, and must not be read as 629 dead pivots:
   (`…/requests/{q}.json`, `/filer/{qd}`) asked for an id that does not exist.
   That is the cost of 2,081 unlabelled rows: the card does not say what the
   row takes, so the sweep asked a word.
-* 72 are a bot wall or rate-limit page (HTTP 200/403/429 interstitial).
+* 72 are a bot-wall interstitial (HTTP 200 or 403) and 16 a 429.
 * 55 carry the `local_egress` flag (connection reset on this side of the
   wire — this container's proxy tunnel): **unmeasured, not a verdict**.
 * 53 are TLS: handshake refused before a certificate was judged (41), chain
