@@ -2083,6 +2083,34 @@ int main(void) {
   ok(strstr(g_cap[0].props, "natures_of_control.0") != NULL,
      "PSC control bands preserved in properties");
 
+  /* 10c. A DoH answer is the Answer section, not the echoed Question
+   *      (2026-12-06). Cloudflare's and Google's JSON DNS answers carry two
+   *      arrays of one element each for a single A record — "Question" (the
+   *      request echoed back) first, then "Answer" — and with no array_path
+   *      the engine mined the first: the pivot sweep stored
+   *      {"name":"github.com","type":1} for github.com and DISCARDED the
+   *      address (rule 2), with its own shape notice naming "Answer" as the
+   *      runner-up. Shipped rows from hp3_netintel2.c, the measured body. */
+  static const char *const doh_rows[] = { "CLOUDFLARE_DNS_QUERY", "GOOGLE_DNS_QUERY", NULL };
+  for (int k = 0; doh_rows[k]; k++) {
+    fx_reset();
+    fx_add("name=github.com", 200,
+      "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,"
+      "\"CD\":false,\"Question\":[{\"name\":\"github.com\",\"type\":1}],"
+      "\"Answer\":[{\"name\":\"github.com\",\"type\":1,\"TTL\":19,"
+      "\"data\":\"140.82.113.3\"}]}");
+    rc = run_source(doh_rows[k], "github.com");
+    int got_addr = 0, shape = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (strstr(g_cap[i].props, "140.82.113.3")) got_addr = 1;
+      if (!strcmp(g_cap[i].rtype, "collector-shape-notice")) shape = 1;
+    }
+    char what[160];
+    snprintf(what, sizeof what, "10c: %s stores the Answer (the address), "
+             "not the echoed Question, and needs no shape guess", doh_rows[k]);
+    ok(rc == 0 && got_addr && !shape, what);
+  }
+
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
    *      notice — 3 records plus the notice, and no shape notice, because the
