@@ -2191,6 +2191,21 @@ int main(void) {
        "10f: an anchor whose text is a URL takes its title attribute as the label");
     ok(plain, "10f: …and a text anchor keeps its own text"); }
 
+  /* 10g. NASA_CMR_GRANULES asked the CMR for granules by free keyword, which
+   *      it refuses across all collections ("The CMR does not allow querying
+   *      across granules in all collections…", HTTP 400 — pivot sweep
+   *      2026-12-04/06). Granules are asked by the collection's short name. */
+  fx_reset();
+  fx_add("granules.json?short_name=MOD11A1", 200,
+    "{\"feed\":{\"entry\":[{\"id\":\"G1\",\"title\":\"MOD11A1.A2000055.h12v10\","
+    "\"time_start\":\"2000-02-24T00:00:00.000Z\"}]}}");
+  fx_add("granules.json?keyword=", 400,
+    "{\"errors\":[\"The CMR does not allow querying across granules in all collections.\"]}");
+  rc = run_source("NASA_CMR_GRANULES", "MOD11A1");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 1, "10g: NASA_CMR_GRANULES asks for a collection's granules by short name"); }
+
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
    *      notice — 3 records plus the notice, and no shape notice, because the
