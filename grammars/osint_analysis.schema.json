@@ -60,6 +60,12 @@
        "barcode",
        "qr",
        "image",
+       "document",
+       "package",
+       "security",
+       "date",
+       "country",
+       "identifier",
        "keyword",
        "unknown"
       ]

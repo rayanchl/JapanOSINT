@@ -157,6 +157,12 @@ char *osint_services_list(void);
  * osint_analysis_schema_dynamic() had no caller; removed 2026-11-07.) */
 char *osint_analysis_schema_dynamic_limited(int limit);
 
+/* The first `limit` entity-pivot ids in the order osint_services_list_bounded()
+ * lists them (limit <= 0: all) — pass osint_catalogue_note.shown to get
+ * exactly the ids that menu printed. Caller frees each string and the array.
+ * Returns the count. */
+int osint_service_ids_first(int limit, char ***out);
+
 /* Same, but the enums hold exactly these ids — the counterpart to the semantic
  * router (core/service_vec.h), which chooses services by relevance rather than
  * registry order. Pair it with the ids service_vec_catalogue() returned, so

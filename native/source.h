@@ -104,6 +104,13 @@ typedef struct source_ctx {
   /* `struct source_ctx` spelled out: the typedef is not complete yet inside
    * its own definition, and `source_ctx` here compiles as an unknown type. */
   void (*resume_out)(const struct source_ctx *ctx, const char *token);
+  /* A SNAPSHOT row (hpengine's `snapshot`) finished reading a whole edition:
+   * delete this source's records not seen since `cycle_start` (epoch seconds),
+   * so the previous edition is replaced rather than kept beside the new one.
+   * Returns rows deleted, or -1. NULL on an entity pivot and outside the
+   * scheduler, exactly like resume_out; core/supersede.c implements it.
+   * Appended last so every existing initializer keeps compiling. */
+  long long (*supersede)(const struct source_ctx *ctx, long long cycle_start);
 } source_ctx;
 
 typedef struct source_def {

@@ -61,6 +61,11 @@ static void xml_unescape(char *s) {
 static int cwe_ids_from_entity(const char *entity, char *out, size_t n) {
   out[0] = 0;
   if (!entity) return 0;
+  /* Only "CWE-79", "79" or a list of them. Reading the digits of anything
+   * turned 8.8.8.8 into CWE-8 and answered it (pivot sweep 2026-12-04,
+   * finding D; tests/unit/test_digit_pivots.c). */
+  for (const char *p = entity; *p; p++)
+    if (!isdigit((unsigned char)*p) && !strchr("CWEcwe-, ", *p)) return 0;
   size_t j = 0;
   int wrote = 0, in_num = 0;
   for (const char *p = entity; *p; p++) {

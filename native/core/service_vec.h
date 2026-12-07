@@ -19,6 +19,16 @@
  * descriptions. A small relevant menu beats a large arbitrary one, and it fits
  * the budget with room to spare.
  *
+ * TYPE FIRST (2026-12-04). "The K nearest to the user's text" is right for a
+ * sentence and wrong for what a search box mostly receives: a bare entity,
+ * whose similarity to a card is noise. Measured on docs/routing-eval.tsv with
+ * bge-m3 (docs/routing-eval-2026-12-04.md): every expected pivot was on the
+ * menu for 9 of 36 bare entities. service_vec_catalogue_typed() therefore
+ * takes the pivots the query's SHAPE calls for from its caller and
+ * interleaves them with the similarity ranking: 35 of 36, and the sentence
+ * population 24 → 25 of 27. This module still only knows vectors; what a shape is, and which
+ * pivot takes it, is core/route_types.h.
+ *
  * WHAT IT DOES NOT DO. It never invents a service, never widens the set beyond
  * what is registered, and never silently substitutes itself: when the
  * embedding server is not configured, the index has not been built, the
@@ -45,6 +55,8 @@
  *   JO_EMBED_URL              (shared with embed_pod) empty = this is inert
  *   JO_ROUTE_SEMANTIC=0       force the registry-order path even when able
  *   JO_ROUTE_TOPK             services listed for a query (default 60)
+ *   JO_ROUTE_TYPED=0          (read by core/pipeline.c) no typed share: the
+ *                             menu is similarity alone, as before 2026-12-04
  */
 #ifndef JO_SERVICE_VEC_H
 #define JO_SERVICE_VEC_H
@@ -181,6 +193,34 @@ char *service_vec_catalogue_filtered(db_handle *db, const char *query, int k,
                                      const service_vec_filter *filter,
                                      osint_catalogue_note *note,
                                      char ***out_ids, int *out_n);
+
+/* TYPE-FIRST (2026-12-04). The pivots a query's SHAPE says it needs, handed
+ * in by the caller (core/pipeline.c builds the list from core/route_types.h;
+ * this module knows vectors, not entity types). */
+typedef struct {
+  const char *const *ids;   /* typed candidates; the first n_primary are the
+                             * ones the type is primary for                  */
+  int n, n_primary;
+  int share_num, share_den; /* at most k*num/den of the menu is typed        */
+  int by_similarity;        /* 1: order each segment by rank for the query (an
+                             * entity in a sentence); 0: keep the caller's
+                             * order (the query IS the entity — its similarity
+                             * to a card is noise)                            */
+  const char *why;          /* "ip, by shape" — goes into the in-band
+                             * disclosure verbatim                           */
+} service_vec_typed;
+
+/* service_vec_catalogue_bounded() with a typed share: typed candidates and
+ * similarity hits interleaved at the share (so a budget cut keeps the ratio),
+ * each id once. The in-band bound states BOTH selection rules and how many
+ * entries each produced; *out_typed (may be NULL) is that typed count.
+ * `typed` NULL, empty or with a zero share is exactly
+ * service_vec_catalogue_bounded(). Same NULL-means-fall-back contract. */
+char *service_vec_catalogue_typed(db_handle *db, const char *query, int k,
+                                  size_t max_bytes,
+                                  const service_vec_typed *typed,
+                                  osint_catalogue_note *note,
+                                  char ***out_ids, int *out_n, int *out_typed);
 
 /* Free what service_vec_catalogue() returned through out_ids/out_n. */
 void service_vec_free_ids(char **ids, int n);

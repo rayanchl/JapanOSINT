@@ -860,6 +860,16 @@ static void item_copy(intel_item *c, const intel_item *it) {
   c->tags_json = dupz(it->tags_json);
 }
 
+/* How many times a batch the database refused as BUSY is tried again before
+ * it is counted lost. $JO_SINK_BUSY_RETRIES, default 6 (with the pauses below,
+ * about 20 s on top of each attempt's own busy_timeout); 0 restores the old
+ * single attempt. */
+static int intel_busy_retries(void) {
+  const char *e = getenv("JO_SINK_BUSY_RETRIES");
+  if (e && *e) { int v = atoi(e); return v < 0 ? 0 : v > 50 ? 50 : v; }
+  return 6;
+}
+
 /* Write everything waiting, in ONE transaction, then do each row's
  * after-commit work. A row whose statement fails is counted and the rest of
  * the batch still commits; a COMMIT that fails loses the whole batch, and
@@ -882,49 +892,69 @@ static void batch_flush(sink_state *st) {
     st->batch_n = 0;
     return;
   }
-  /* Batched sinks queue on one process-wide mutex instead of each polling
-   * SQLite's busy handler: the handler SLEEPS between tries, so with two
-   * dozen writers the database sat idle while every one of them napped, and a
-   * batch that out-waited busy_timeout was dropped ("database is locked", 11
-   * batches in one 300 s boot at 24 workers, 2026-11-29). A writer outside
-   * this file (the API, a pod) can still hold the lock, so BEGIN is retried:
-   * the batch is in memory and waiting costs nothing but time. */
+  /* Two mechanisms, one from each session that measured this (2026-11-29 and
+   * 2026-12-01), kept together because they answer different writers.
+   * Batched sinks queue on one process-wide mutex instead of each polling
+   * SQLite's busy handler: the handler SLEEPS between tries, so with two dozen
+   * writers the database sat idle while every one of them napped, and a batch
+   * that out-waited busy_timeout was dropped. A writer outside this file (the
+   * API, a pod) can still hold the lock, so a refused BEGIN or COMMIT is
+   * retried with a growing pause ($JO_SINK_BUSY_RETRIES): the records are
+   * still in memory. The mutex is released while pausing, so one source
+   * waiting on an outside writer does not hold every other sink.
+   * Only BUSY/LOCKED is retried. SQLITE_FULL / IOERR / NOMEM roll the WHOLE
+   * transaction back, not one statement; carrying on would write the rest in
+   * autocommit and count stored rows as failed, so the batch stops there and
+   * every row of it is counted failed. */
   pthread_mutex_lock(&g_batch_write_mu);
-  int began = 0;
-  for (int attempt = 0; attempt < BATCH_BEGIN_TRIES && !began; attempt++) {
+  int began = 0, committed = 0, rolled_back = 0, row_fail = 0, attempts = 0;
+  int tries = intel_busy_retries();
+  for (;;) {
+    row_fail = 0;
     int brc = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL);
-    if (brc == SQLITE_OK) began = 1;
-    else if (brc != SQLITE_BUSY && brc != SQLITE_LOCKED) break;
-  }
-  int committed = 0, rolled_back = 0;
-  if (began) {
-    for (int i = 0; i < n; i++) {
-      if (emit_row(st, &st->batch[i], &post[i]) < 0) st->failed++;
-      /* SQLITE_FULL / IOERR / NOMEM roll the WHOLE transaction back, not one
-       * statement. Carrying on would write the remaining rows in autocommit
-       * and then count stored rows as failed, so the batch stops here: every
-       * row so far is gone (ok is cleared below) and the rest are not tried. */
-      if (sqlite3_get_autocommit(h)) {
-        fprintf(stderr, "[intel] %s: the batch's transaction was rolled back "
-                        "at row %d of %d (%s)\n",
-                st->source_id, i + 1, n, sqlite3_errmsg(h));
-        for (int j = 0; j <= i; j++)
-          if (post[j].ok) { post[j].ok = 0; st->failed++; }
-        st->failed += n - i - 1;
-        rolled_back = 1;
-        break;
+    began = brc == SQLITE_OK;
+    int crc = brc;
+    if (began) {
+      for (int i = 0; i < n; i++) {
+        if (emit_row(st, &st->batch[i], &post[i]) < 0) row_fail++;
+        if (sqlite3_get_autocommit(h)) {
+          fprintf(stderr, "[intel] %s: the batch's transaction was rolled back "
+                          "at row %d of %d (%s)\n",
+                  st->source_id, i + 1, n, sqlite3_errmsg(h));
+          rolled_back = 1;
+          break;
+        }
       }
+      if (rolled_back) { began = 0; break; }
+      crc = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL);
+      committed = crc == SQLITE_OK;
     }
-    if (rolled_back) began = 0;
-    else committed = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) == SQLITE_OK;
+    if (committed) break;
+    int busy = (crc & 0xff) == SQLITE_BUSY || (crc & 0xff) == SQLITE_LOCKED;
+    if (!busy || attempts >= tries) break;
+    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    for (int i = 0; i < n; i++) {
+      free(post[i].seg_title); free(post[i].seg_body);
+      memset(&post[i], 0, sizeof post[i]);
+    }
+    attempts++;
+    fprintf(stderr, "[intel] %s: database busy, retrying a batch of %d record(s) (attempt %d of %d)\n",
+            st->source_id, n, attempts + 1, tries + 1);
+    struct timespec ts = { attempts < 5 ? attempts : 5, 0 };
+    pthread_mutex_unlock(&g_batch_write_mu);
+    nanosleep(&ts, NULL);
+    pthread_mutex_lock(&g_batch_write_mu);
   }
-  if (!committed && began) {
+  if (rolled_back) {
+    for (int i = 0; i < n; i++) post[i].ok = 0;
+    st->failed += n;
+  } else {
+    st->failed += row_fail;
+  }
+  if (!committed && !rolled_back) {
     fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
             st->source_id, n, sqlite3_errmsg(h));
-    sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-  } else if (!committed && !rolled_back) {
-    fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
-            st->source_id, n, sqlite3_errmsg(h));
+    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
   }
   pthread_mutex_unlock(&g_batch_write_mu);
   if (!committed) {

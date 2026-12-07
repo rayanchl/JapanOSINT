@@ -757,7 +757,7 @@ static const hp_source HP3B29A_WEBCAMS[] = {
     .record_type = "camera-location",
     .tags = "\"webcam\",\"camera\",\"cctv\",\"arcgis\",\"usa\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Traffic_Cameras_CDL/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=json&orderByFields=OBJECTID&resultRecordCount=2000",
+    .url = "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/SDOT_Traffic_Cameras/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=json&orderByFields=OBJECTID&resultRecordCount=2000",
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 86400,
@@ -767,16 +767,14 @@ static const hp_source HP3B29A_WEBCAMS[] = {
     .page_size = 2000,
     .page_start = 0,
     .page_zero_based = 1,
-    .title_keys = "attributes.NAME",
-    .description = "City of Seattle (SDOT) publishes the ArcGIS layer \"Traffic "
-      "Cameras\" (Point). At probe time (2026-09-14) returnCountOnly "
-      "reported 660 camera records; each carries the fields OBJECTID, "
-      "COMPKEY, UNITID, OWNERSHIP, DISTRICT, NAME, COMPTYPE, URL, "
-      "LOCATION, SERVSTAT, SE_ANNO_CAD_DATA, STREAM_NAME, GLOBALID, "
-      "CREATOR, CREATE_DATE, EDITOR, EDIT_DATE, with point geometry "
-      "reprojected to WGS84. Paged with resultOffset in steps of 2000 "
-      "ordered by the object id OBJECTID (1 page at the current size), "
-      "so every record is read on each pass." },
+    .title_keys = "attributes.LOCATION,attributes.UNITID",
+    .description = "City of Seattle (SDOT) publishes its traffic camera inventory as "
+      "the public ArcGIS layer \"SDOT Traffic Cameras\" (item "
+      "45a7e9f4d9584dbd9fdce1b951a7c4f6, the target of data.seattle.gov's "
+      "arwg-tb5h): 395 cameras on 2026-12-06, each with COMPKEY, UNITID, "
+      "OWNERSHIP, DISTRICT, LOCATION and service status, as points. The "
+      "layer this row first read (Traffic_Cameras_CDL, 660 records with "
+      "image URLs on 2026-09-14) answers \"Token Required\" since then." },
 
   { .id = "JO29A_CAM_EPA_REGIONAL_HAZE_WEBCAMS", .name = "U.S. Environmental Protection Agency — "
       "RegionalHazeWebcamSites2023 (ArcGIS camera layer)",
@@ -996,7 +994,7 @@ static const hp_source HP3B29A_WEBCAMS[] = {
     .record_type = "camera-location",
     .tags = "\"webcam\",\"camera\",\"cctv\",\"arcgis\",\"usa\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://services1.arcgis.com/XAiBIVuto7zeZj1B/arcgis/rest/services/Existing_CCTV/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=json&orderByFields=ObjectId&resultRecordCount=1000",
+    .url = "https://services1.arcgis.com/XAiBIVuto7zeZj1B/arcgis/rest/services/Existing_CCTV_2026/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=json&orderByFields=ObjectId&resultRecordCount=1000",
     .array_path = "features",
     .id_keys = "attributes.ObjectId",
     .interval = 86400,
@@ -1007,14 +1005,13 @@ static const hp_source HP3B29A_WEBCAMS[] = {
     .page_start = 0,
     .page_zero_based = 1,
     .title_keys = "attributes.Route",
-    .description = "Arizona Department of Transportation publishes the ArcGIS layer "
-      "\"Existing_CCTV\" (Point). At probe time (2026-09-14) "
-      "returnCountOnly reported 526 camera records; each carries the "
-      "fields District, Route, Cross_Street_Attached_to, Cam__, Area, "
-      "MP, Latitude, Longitude, ObjectId, with point geometry "
-      "reprojected to WGS84. Paged with resultOffset in steps of 1000 "
-      "ordered by the object id ObjectId (1 page at the current size), "
-      "so every record is read on each pass." },
+    .description = "Arizona DOT's own inventory of its existing traffic cameras, the "
+      "public ArcGIS layer \"Existing CCTV 2026\" in ADOT's organisation: "
+      "613 cameras on 2026-12-06, each with camera number, route, "
+      "direction, location, milepost, region and coordinates. The layer "
+      "this row first read (Existing_CCTV in the same organisation) "
+      "answers \"Token Required\" since; its successor has the same "
+      "fields." },
 
   { .id = "JO29A_CAM_LOUISIANA_DOTD_CAMERAS", .name = "Louisiana Governor's Office of Homeland Security and Emergency "
       "Preparedness — DOTD Traffic Cameras (ArcGIS camera layer)",

@@ -130,6 +130,15 @@ static void test_entity_types(void) {
     assert(h);                              /* only hp rows can be labelled */
     if (h->want == HP_DOMAIN) assert(c[i].entity_types & SC_ET_DOMAIN_IP);
     if (h->want == HP_EMAIL) assert(c[i].entity_types & SC_ET_EMAIL);
+    /* `address=` on a row gated to a wallet shape is the wallet, not a
+     * street: seven blockchain rows were indexed as taking a place their
+     * own gate refuses (pivot sweep 2026-12-04, finding B) */
+    if (h->want == HP_ETH || h->want == HP_BTC) {
+      if (c[i].entity_types & SC_ET_PLACE)
+        printf("  FAIL %s: a %s-gated row is labelled place (%s)\n", c[i].def->id,
+               h->want == HP_ETH ? "eth" : "btc", c[i].entity_provenance);
+      assert(!(c[i].entity_types & SC_ET_PLACE));
+    }
   }
   printf("  entity types: %d of %d pivots labelled, %d unlabelled (", labelled,
          pivots, pivots - labelled);

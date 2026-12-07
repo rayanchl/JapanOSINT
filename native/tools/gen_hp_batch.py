@@ -130,6 +130,8 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", 
             # each edition (monthly attachment ids): hp_run fetches index_url
             # first and follows its first href containing index_href_must.
             "index_url", "index_href_must",
+            # the edition the matched link names becomes {idx} (hpengine.h)
+            "index_capture",
             # the unit date_back steps in: d (default), w, m, y
             "date_step",
             # the field each record gets the rendered {date…} in, for keying
@@ -177,6 +179,8 @@ INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             # first batch to need it had every such row rejected as an unknown
             # opt. The same gap, found the same way, as page_walk above.
             "page_resume",
+            # a mirror of one edition, replaced when a new one is read whole
+            "snapshot",
             # The other cycle axis: a collection whose only slice is a date
             # window (window_days wide, walked forward from window_from). Its
             # {wstart}/{wend} tokens go in the url, so a manifest must be able

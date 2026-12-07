@@ -114,6 +114,8 @@ typedef enum {
  *   {ql}/{qU} lower/upper-cased entity      {qn}      spaces stripped
  *   {qlat}/{qlon}  the two numbers of a "lat,lon" coordinate entity; a row
  *            using them does not fire for an entity that is not such a pair
+ *   {qa}/{qb}  the halves of a "system:name" or "system/name" entity, split at
+ *            the first ':' or '/' ({qa} lower-cased); same no-fire rule
  *   {key}    credential from key_env        {keyb64}  base64("<key>:")
  *   {key1}/{key2}  a key stored "first:second", split at the first ':'
  *            (client id and secret, e-mail and password); the row does not
@@ -722,6 +724,30 @@ typedef struct hp_source {
    * Opt-in, because a page's navigation and layout tables are cells too.
    * Appended last so no existing initializer moves. */
   int         detail_html_kv;
+  /* index_capture: with `index_url`, the found link names an EDITION and the
+   * row's own `url` stays a template. The run of [A-Za-z0-9_-] characters that
+   * follows the first `index_capture` in the matched href becomes `{idx}`, and
+   * `{idx}` expands in url, post_body and next_tmpl. NHSBSA's English
+   * Prescribing Data is one table a month (`EPD_202506`), read through a SQL
+   * endpoint that names the table twice; the dataset page lists the newest
+   * month's file first (`…/epd_202506.csv`), so `index_href_must = "/epd_"`
+   * and `index_capture = "/epd_"` give `{idx}` = 202506 whatever month it is.
+   * No match fails the row, as index_url always has. Without index_capture,
+   * index_url REPLACES the url, as before.
+   *
+   * snapshot=1 (with page_resume): the row is a MIRROR of one edition, read
+   * over a cycle of runs. The stored position carries the instant the cycle
+   * began; when a cycle COMPLETES (the walk ended on the upstream's own end of
+   * data, no page failed, no ceiling stopped it) the engine asks the caller to
+   * delete this source's records not seen since that instant —
+   * source_ctx.supersede. So the previous edition stays readable until the
+   * new one is whole, and is then replaced. A stored position for another
+   * edition ({idx} no longer in it) is dropped and a new cycle starts. A page
+   * that fails with a transient status (transport, 408, 409, 429, 5xx) keeps
+   * its position instead of clearing it, because re-reading a 900-page cycle
+   * from the start for one refused page is the wrong trade. Appended last. */
+  const char *index_capture;
+  int         snapshot;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
@@ -771,6 +797,12 @@ int hp_source_uses_entity(const char *id);
  * the entity tokens of `url`/`post_body`). A linear scan; callers that need
  * every row cache the answer. */
 const hp_source *hp_spec_get(const char *id);
+
+/* Would a row whose shape gate is `w` fire for `entity`? Exactly the test
+ * hp_run applies before spending a request (1 yes, 0 "entity shape mismatch —
+ * skipped"). HP_ANY is always 1. And the gate's name ("domain", "ip", …). */
+int hp_want_matches(hp_want w, const char *entity);
+const char *hp_want_label(hp_want w);
 
 /* XML text → the characters it denotes, in place: unwraps every CDATA section
  * (payload verbatim), decodes the five predefined entities and numeric

@@ -103,8 +103,12 @@ static inline int feed_status_body_is_declared_empty(long status, const char *bo
    * the phrase test filed a dead feed as a healthy empty. A service's own
    * "nothing matched" is a short message, never an HTML document. */
   if (feed_body_is_html(body)) return 0;
+  /* "no matches found": openFDA's own wording — every api.fda.gov search
+   * that matches nothing answers 404 {"error":{"code":"NOT_FOUND","message":
+   * "No matches found!"}} (measured 2026-12-06, hptest 46g). */
   return feed_ci_contains(body, "no matching") ||
-         feed_ci_contains(body, "no data available");
+         feed_ci_contains(body, "no data available") ||
+         feed_ci_contains(body, "no matches found");
 }
 /* Is a status recorded by feed_last_json_status() an honest empty? */
 static inline int feed_status_declared_empty(long st) {

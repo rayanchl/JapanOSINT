@@ -60,6 +60,9 @@ char *llm_complete(llm_client *c, const char *prompt, const char *grammar,
  * prose, and the cost of underestimating is a 400 that kills the stage while
  * the cost of overestimating is a slightly shorter menu. */
 size_t llm_ctx_chars(llm_client *c, int reserve_tokens);
+/* The same arithmetic for a context size the caller already knows (tokens).
+ * 0 for ctx <= 0. */
+size_t llm_ctx_chars_of(int ctx, int reserve_tokens);
 
 /* WHY A FAILED CALL NOW HAS A NAME.
  *

@@ -11,9 +11,10 @@
  * the datastore's own `total` for that resource. The file is a single
  * request, so there is no page seam and no order to depend on.
  *
- * NOT here: the 16 EPD_YYYYMM resources of the same portal. Each file is
- * about 6.3 GB; the engine holds a response in memory before parsing it, so
- * they cannot be read this way and stay removed.
+ * NOT here: the EPD_YYYYMM resources of the same portal (English Prescribing
+ * Data). Each file is about 6.3 GB and the engine holds a response in memory
+ * before parsing it, so they are read through the portal's SQL endpoint
+ * instead, 20,000 lines a request: hp3b72_nhsbsa_epd.c.
  */
 #include "lib/hpengine.h"
 
