@@ -4,8 +4,8 @@
  * WHAT IS PROTECTED. A key-gated feed with no key must say so as DATA (a
  * credential notice, rc 0 — "gated is a state, not a failure") and must not
  * call the provider at all; with a key, the callback receives the key and its
- * features go to the sink; a callback that returns nothing / a non-array is an
- * honest 0, never a crash; and the abuse.ch `Auth-Key` header is built once,
+ * features go to the sink; a callback that returns nothing / a non-array is a
+ * failed fetch (rc -1, which the scheduler discloses), never a crash; and the abuse.ch `Auth-Key` header is built once,
  * refuses an over-long key rather than truncating it into a wrong credential,
  * and is absent (NULL) when no key is configured. */
 #include "../../lib/threatintel.c"
@@ -84,9 +84,9 @@ int main(void) {
 
   printf("-- run callback contract\n");
   g_mode = 0; g_calls = 0; cap.n = 0;
-  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns NULL -> honest 0");
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == -1 && cap.n == 0, "callback returns NULL -> a failed fetch (rc -1), not an empty feed");
   g_mode = 1;
-  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == 0 && cap.n == 0, "callback returns a non-array -> honest 0, object freed");
+  ok(threatintel_collect(&ctx, &sink, "TI_TEST_KEY", NULL, runner, NULL) == -1 && cap.n == 0, "callback returns a non-array -> a failed fetch (rc -1), object freed");
   g_mode = 2;
   g_calls = 0; g_seen_key[0] = 'Z';
   rc = threatintel_collect(&ctx, &sink, NULL, NULL, runner, NULL);
