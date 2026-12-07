@@ -107,15 +107,53 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
   repository, technology, humanitarian … have no single home among the 31
   and stay with the vote.
 
+## Follow-up, 2026-12-07 (owner's decisions)
+
+1. **Duplicates fused.** Among hpengine rows (a hand-written collector's
+   listed URL is its portal, not its endpoint) the exact groups were 8, not
+   18. gBizINFO was already `GBIZINFO_BY_NAME`; USASPENDING awards/subawards
+   POST different queries and stay separate. The other six are now one
+   service each, as families with an explicit member list:
+   `RIPESTAT_WHOIS_LOOKUP`, `RIPESTAT_ABUSE_CONTACT_LOOKUP`,
+   `RIPESTAT_PREFIX_OVERVIEW_LOOKUP`, `RIPESTAT_ADDRESS_HIERARCHY_LOOKUP`,
+   `RIPESTAT_REVERSE_DNS_LOOKUP`, `DK_CVR_LOOKUP`. Live: 193.0.6.139 →
+   2 members, 15 records. A fused run still fetches once per member (there
+   is no cross-row response cache).
+2. **WEKO3 routes when provable.** Every IRDB record must name a member
+   repository in dc:source, directly or through a handle resolved one by one
+   via the Handle.net API (≤ 40 per run, ≤ 1,000 records). Live: a title held
+   by one repository asks 1 of 158 and finds it; 山中伸弥 (records carrying
+   only publisher/NDL links) still asks all 158.
+3. **Phase 1 uses the type filter** when the whole query is one email,
+   IPv4/IPv6, hostname or phone number (`query_shape_mask`, unit-tested:
+   names, postcodes, dates and bare numbers stay unfiltered).
+4. **Manifest drift re-measured** row by row with the generator's own
+   `emit_row()` (`tools/audit_manifest_drift.py`; rows in
+   `docs/manifest-drift-2026-12-07.tsv`). Over 276 manifests / 99,664 rows:
+
+   | verdict | rows |
+   |---|---|
+   | SAME | 78,175 |
+   | ANNOTATED (only `lang`, added to the C by a later sweep) | 13,460 |
+   | DESC_ONLY | 13 |
+   | **DRIFTED** (a behavioural field differs) | **4,981** in 140 beats |
+   | NOT_IN_C (rejected at a gate, renamed or retired) | 3,031 |
+   | UNRENDERED (the generator refuses the row) | 4 |
+
+   Most-drifted fields: url 2,228, adaptive_interval 1,779, interval 1,081,
+   id_keys 720, page_resume 540, page_size 506, headers 490. Sampled url
+   drifts are real repairs (CFTC `$limit=200` → `500&$order=:id`, World
+   Bank `per_page` 200 → 1000, Comtrade's fixed 2022 → `{date-1y:%Y}`).
+   The C is the maintained copy, so this is the size of what regenerating
+   would revert — not something to "fix" in the C. The September figure
+   (48 of 79 beats, by whole-file diff) is not comparable: it counted
+   header and grouping differences.
+
 ## Open
 
-1. Narrow the WEKO3 fan-out safely: resolve handle prefixes to hosts and
-   measure dc:source coverage over a sample before trusting it.
-2. Decide the exact-duplicate pairs in finding 6 (retire one of each, or
-   alias).
-3. A query-shape check (email / IP / domain / phone) so phase 1 can use the
-   type filter for unambiguous queries.
-4. Re-measure manifest drift with the beats' generator settings.
-5. More families as they appear: the pattern table is in
+1. Mirror the 4,981 drifted rows back into their manifests where cheap, so a
+   future re-probe tests what actually ships (rule in "Batch tooling").
+2. A response cache for fused twins, so one RIPEstat answer is fetched once.
+3. More families as they appear: the pattern table is in
    `core/source_family.c`; `test_source_family.c` holds a member floor per
    family so a pattern that stops matching fails the build.
