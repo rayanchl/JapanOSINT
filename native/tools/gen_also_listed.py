@@ -50,6 +50,14 @@ EXCLUDED = [
 # One ROW under one subject, where the mapping is right elsewhere: tag "accident"
 # -> safety is right on 22 of 23 rows (California crash-record tables) and wrong
 # on this one.
+# Collector families whose rows get NO secondary listing. batch 74 (Socrata): the generator's output over its rows was
+# read by hand on 2026-12-07 at three tightenings (60 listings each): about 70% right and 10-13% clearly wrong (a
+# comptroller-reports table listed under health and police, an illegal-dumping table under health, a street-condition
+# table under housing, culture from the broad category "Comercio, Industria y Turismo"), against 73% right / 3% wrong
+# for the earlier tables. Their labels name the portal's buckets more than the dataset, so nothing is listed until a
+# rule that clears the earlier bar is found; the rows keep their one home collector.
+NOT_LISTED_BASES = {'hp3b74_socrata'}
+
 EXCLUDED_ROWS = {
     ('JO67_SOCRATA_FD66AA468D', 'safety'):
         'Texas insurance complaints: tag "accident" is a complaint category, not road or public safety (read 2026-12-07)',
@@ -103,6 +111,9 @@ def build():
         st['note:' + f[8]] += 1
         if sid not in home:
             st['row-not-in-tree'] += 1
+            continue
+        if rows[sid]['base'] in NOT_LISTED_BASES:
+            st['not-listed-family'] += 1
             continue
         lab = labels(cat, tags)
         lab = {s: b for s, b in lab.items() if s in sb.OD_SUBJECTS}
