@@ -1,11 +1,11 @@
 # Frozen filter values and the collision queue — 2026-12-07
 
 Two pieces of work, each measured through the real engine before a row was
-changed. Per-test readings: `docs/scheduled-filter-2026-12-07.tsv` (2,250
+changed. Per-test readings: `docs/scheduled-filter-2026-12-07.tsv` (3,860
 lines, a `run` column and a `hand_check` column) and
 `docs/collision-queue-2026-12-07.tsv` (25 rows). Removals:
 `docs/removed-sources-2026-12-07-ignored-filter.tsv`. Registry:
-**114,560 → 114,554** (`make source-count`), six rows removed, none added.
+**114,560 → 114,540** (`make source-count` on the merged tree): six rows removed in the first pass, 14 in the follow-up (section C), none added.
 
 ## A. Filter values frozen into scheduled URLs
 
@@ -136,27 +136,155 @@ the WHOLE collection where one was proposed.
   drops the `ns1:` prefix the engine keeps, a documented limit); the engine
   stores 200 of 200 with no id-keys notice.
 
+## C. Follow-up the same day: everything the first pass left open
+
+Every family the first pass left UNMEASURED (128) or NOT_RUN (1,272) was run:
+**1,400 families, 1,610 tests**, appended to the TSV as
+`followup_pass1_2026-12-07` and `followup_pass2_2026-12-07` with a
+`measured_at=` stamp in `hand_check`. Three changes to the tool made the
+readings safe to attribute:
+
+* **One request in flight per host** (`fetch_paced`). The old pacing spaced
+  the START of requests; a slow answer let a second worker open another
+  connection to the same host.
+* **Back-off on a transport failure** (`--backoff`: 20 s, then 60 s).
+* **LOCAL_EGRESS**: when a failure survives the back-off, the agent proxy's
+  `$HTTPS_PROXY/__agentproxy/status` is read, and a relay failure it lists for
+  that host since the request started makes the reading LOCAL_EGRESS. That
+  verdict is about this container, never the source. Fixtures 27 and 27b.
+* **Resume-safe shards** (`--keys-file`, `--append-out`): eight shards; each
+  result is written and flushed as it completes, and a test already in the
+  file is skipped.
+
+**Pass 1** (1,433 tests): 1,167 honoured, 7 SIBLINGS_IDENTICAL, 0 IGNORED,
+212 UNMEASURED, 47 LOCAL_EGRESS. **Pass 2**: the 165 families whose first
+reading had FAILED (transport, HTTP error, rate limit, LOCAL_EGRESS). It
+started 10 minutes after the last pass-1 reading, with 4 workers. Result:
+177 tests, 10 honoured, 120 failed again, 47 LOCAL_EGRESS.
+
+### Final, per family (1,400)
+
+| verdict | families |
+|---|---|
+| FILTER_HONOURED | 1,159 |
+| FILTER_IGNORED | 0 |
+| SIBLINGS_IDENTICAL | 7 (5 duplicate groups, 2 kept) |
+| still UNMEASURED | 191 |
+| LOCAL_EGRESS, both readings | 43 |
+
+**Still unmeasured, and why:**
+
+* **Two failed readings at least 10 minutes apart (115 families):**
+  * HTTP 403: 37
+  * HTTP 404: 26
+  * HTTP 408: 13
+  * HTTP 401: 12
+  * HTTP 503: 7
+  * transport failure the proxy did not list: 6
+  * HTTP 406: 4
+  * HTTP 500: 3
+  * rate-limited: 3
+  * HTTP 400, 405, 410 and 502: 1 each
+* **The upstream answered but there was nothing to compare (76 families):**
+  * a value returned zero records: 44
+  * a body that did not parse in the row's mode: 20
+  * AMBIGUOUS: 12. Seven were read by hand: EC presscorner, aktuality.sk,
+    tugatech, KMA, FNN and the Federal Register are honoured, and RRC Texas is
+    a duplicate (below). crates.io and four ArcGIS layer families stay
+    unread.
+* **LOCAL_EGRESS on both readings (43 families):** the proxy reported
+  `ws_closed_mid_exchange` for the host each time. These are unmeasured from
+  this container, not dead.
+
+### SIBLINGS_IDENTICAL and AMBIGUOUS, read by hand
+
+Five groups were one ArcGIS feature class published as several MapServer or
+FeatureServer layers (renderings or label layers). For each group, every layer
+reports the same `returnCountOnly` and a byte-identical first page. The engine
+(`JO_PAGE_MAX=1`) stored the same OBJECTID keys under every row of the group:
+
+* **York Region businesses**: layers 0–4, 30,326 features each. Engine: 10,000
+  rows on 2,000 keys. Four rows removed.
+* **Ekurhuleni street centrelines**: layers 4/5/6, 39,076 each. Engine: 4,000
+  rows on 2,000 keys. One row removed.
+* **Austin neighbourhoods**: layers 0/1/2, 61 each. Engine: 183 rows on 61
+  keys. Two rows removed.
+* **NOAA C-CAP watersheds**: layers 0, 1, 11, 12 and 13, 36,278 each.
+  Engine: 10,000 rows on 2,000 keys. Four rows removed.
+* **RRC Texas Well Number / Well Locations** (reached through an AMBIGUOUS
+  verdict): 1,398,631 each. Engine: 2,000 rows on 1,000 keys. One row removed.
+
+The other two SIBLINGS_IDENTICAL verdicts:
+
+* **veridica.ro** `/feeds`, `/feeds/en` and `/feeds/ru` serve the same 50 item
+  links; only the channel `<language>` differs. Engine: 150 rows on 50 links.
+  `/en` and `/ru` removed. One engine read of `/feeds` got a 12 KB "Loader"
+  page, which the row disclosed as a parse failure; two re-reads stored 50 of
+  50.
+* **Kept, not duplicates**: the CREEQ exports (58 against 70 records), and
+  Shiki city's `list3` and `list8` (two different feeds).
+
+**14 rows removed** in the follow-up, all second readings of another row;
+none was re-pointed. Registry on the merged tree: **114,554 → 114,540**
+(`make source-count`).
+
 ## Proposed CLAUDE.md paragraph
 
 **FROZEN FILTERS, SECOND PASS (2026-12-07,
 `docs/filter-and-collision-2026-12-07.md`).** `audit_scheduled_filter.py` now
-reads VRSS/RSSX/VCSV rows (6,972 macro invocations it never opened) and POST rows by their body
-(a POST row had been asked as a GET). 975 tests: 765 honoured, 8 IGNORED, 3
-SIBLINGS_IDENTICAL, 199 unmeasured; 1,275 families still NOT_RUN. Read by
-hand, three IGNORED were redirects or an ignored parameter collapsing rows
-onto one feed (cert.be's three languages 301 to one file; an nsm.no category
-301s to a feed another row reads; IBGE ignores `qtd`) — six rows removed, the
-registry 114,560 → 114,554. **One was a wrong VALUE, not an ignored
-parameter**: the Federal Register's `documents.rss` answers an unknown agency
-slug with every document, and 15 of 27 rows used slugs that do not exist
-(`department-of-justice` for `justice-department`); only the JSON endpoint
-says `invalid value`. Two IGNORED were the tool's: same count and size within
-1% is not evidence on a 50-item or one-item feed, so it now needs 100
-records. Collision queue: of 25 KEY_QUESTION rows four were re-keyed over the
-whole collection, each confirmed by the engine (`codigo_postal` 3,681 of
-3,681; Strasbourg `$record`, 77,361 distinct only as whole records; INVIMA's
-key widened 143,197 → 156,007 of 156,281, the last field being an amount and
-not taken), and **`lat-co-pep`'s `:id` churned after it was chosen**: every
-row was re-created on 2026-11-24, ten days after the reading that justified
-the key. A `:created_at` reading is a date, not a guarantee; re-read it before
-trusting a `:id` key again.
+reads VRSS/RSSX/VCSV rows (6,972 macro invocations it had never opened) and
+reads POST rows by their body (a POST row had been asked as a GET).
+
+It now attributes failures honestly:
+
+* one request in flight per host;
+* a back-off on transport failure;
+* a reading the agent proxy lists as its own relay failure is `LOCAL_EGRESS`,
+  never a verdict on the source;
+* a family is unmeasured only after two failed readings at least 10 minutes
+  apart.
+
+**Coverage.** Every family the 2026-11-16 run left NOT_RUN or UNMEASURED was
+measured: 2,585 tests over the day. Of the 1,400 families in the closing pass:
+1,159 honoured, 0 ignored, 7 SIBLINGS_IDENTICAL, 191 unmeasured, 43
+LOCAL_EGRESS. The 191 unmeasured break down as:
+
+* 115 refused twice, most often HTTP 403, 404, 408 or 401;
+* 44 a value returned zero records;
+* 20 a body did not parse;
+* 12 AMBIGUOUS.
+
+**What it found:**
+
+* **Ignored parameters.** Redirects or ignored parameters collapsed rows onto
+  one feed: cert.be's languages, an nsm.no category, IBGE's `qtd`,
+  veridica.ro's `/en` and `/ru`.
+* **One identical layer, many rows.** **Five ArcGIS feature classes were
+  registered once per MapServer RENDERING**: York businesses ×5, NOAA
+  watersheds ×5, Austin neighbourhoods ×3, Ekurhuleni centrelines, RRC wells.
+  Each layer reports the same count and the same OBJECTIDs, so the engine
+  stored one feature class under several source ids. A layer is not a
+  dataset; compare `returnCountOnly` and the first page before registering a
+  sibling layer.
+* **Wrong value, not an ignored parameter.** The Federal Register's
+  `documents.rss` answers an unknown agency slug with every document, and 15
+  of 27 rows used slugs that do not exist. Only the JSON endpoint says
+  `invalid value`. All 15 were re-pointed from `/api/v1/agencies.json`.
+* **The tool's own false positives.** Two IGNORED verdicts were the tool's:
+  same count plus size within 1% is no evidence on a 50-item or one-item feed,
+  so that rule now needs 100 records.
+
+20 rows removed in all, registry **114,560 → 114,540**.
+
+**Collision queue.** Of 25 KEY_QUESTION rows, four were re-keyed over the
+whole collection and each confirmed by the engine:
+
+* `codigo_postal`: 3,681 of 3,681;
+* Strasbourg markings: `$record`;
+* INVIMA medicines: key widened from 143,197 to 156,007 of 156,281; the last
+  field is an amount and was not taken;
+* `lat-co-pep`: `$record`.
+
+**`lat-co-pep`'s `:id` churned after it was chosen**: every row was
+re-created on 2026-11-24, ten days after the reading that justified the key.
+A `:created_at` reading is a date, not a guarantee.
