@@ -198,10 +198,15 @@ for src in tests/unit/test_*.c; do
   objs=$(objs_for "$under")
 
   echo "--- $name ($OBJDIR, excludes ${under:-<none>}) ---"
+  # Link and run are timed apart and printed on one line per test, so a
+  # slower suite says which half grew (2026-12-07: every test grew by the same
+  # ~14 s on CI when the registry went from 129k to 147k rows).
+  t_link=$SECONDS
   # shellcheck disable=SC2086
   if ! $CC $CFLAGS "$src" $objs -o "$SCRATCH/$name" $LDLIBS 2>"$SCRATCH/$name.cc"; then
     echo "BUILD FAILED"; sed -n '1,20p' "$SCRATCH/$name.cc"; fail=1; continue
   fi
+  t_run=$SECONDS
   # A copy of the seeded template, or nothing — in which case the test's own
   # db_open() creates and seeds the file itself, as it always did. The -wal and
   # -shm are NOT copied: the template was closed cleanly, so its WAL is already
@@ -228,6 +233,7 @@ for src in tests/unit/test_*.c; do
     JO_DB="$SCRATCH/$name.db" $RUNNER "$SCRATCH/$name"
   fi
   rc=$?
+  echo "    (link $((t_run - t_link)) s, run $((SECONDS - t_run)) s)"
   [ $rc -eq 0 ] || { echo "FAILED (exit $rc)"; fail=1; }
   rm -f "$SCRATCH/$name" "$SCRATCH/$name.db"*   # the -wal/-shm sidecars too
 done
