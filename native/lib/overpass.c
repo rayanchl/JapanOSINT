@@ -61,6 +61,21 @@ static char *uri_encode(const char *s) {
  * "runtime error" prefix counts: a remark is free text and another kind may be
  * informational. A syntax error is HTTP 400 with an HTML page and never
  * reaches here. Returns the remark text, or NULL when the doc is fine. */
+/* How long one mirror may take, given what is left of the walk's budget and
+ * how many mirrors are still behind it. Each later mirror keeps a minimum
+ * share (OVERPASS_RESERVE_MS), so the first timeouts cannot spend the whole
+ * budget: measured 2026-12-01, the one mirror that answered from the measuring
+ * container was fifth in the list and was never reached in the default 300 s.
+ * With the defaults the first mirror still gets its full 180 s. The reserve is
+ * a floor on being TRIED, not a promise the query fits in it. */
+int overpass_attempt_budget(int attempt_ms, long left_ms, int mirrors_after) {
+  long cap = left_ms - (long)OVERPASS_RESERVE_MS * (mirrors_after > 0 ? mirrors_after : 0);
+  if (cap < OVERPASS_RESERVE_MS) cap = OVERPASS_RESERVE_MS;
+  if (cap > left_ms) cap = left_ms;
+  if (cap > attempt_ms) cap = attempt_ms;
+  return (int)cap;
+}
+
 const char *overpass_doc_runtime_error(const cJSON *doc) {
   const cJSON *r = doc ? cJSON_GetObjectItemCaseSensitive(doc, "remark") : NULL;
   if (!r || !cJSON_IsString(r) || !r->valuestring) return NULL;
@@ -282,7 +297,7 @@ static cJSON *collect_fetch(const source_ctx *ctx, const char *body,
               ctx->source_id, spent, e, N_ENDPOINTS);
       break;
     }
-    int this_ms = attempt_ms < (int)left ? attempt_ms : (int)left;
+    int this_ms = overpass_attempt_budget(attempt_ms, left, N_ENDPOINTS - 1 - e);
     cJSON *doc = overpass_post(ctx->http, ENDPOINTS[e], query, this_ms);
     /* A parseable doc means the mirror answered. Zero elements after that is an
      * HONEST EMPTY, not a failure — conflating the two made every quiet query

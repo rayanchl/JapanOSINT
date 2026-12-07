@@ -149,3 +149,36 @@ from 765 s to 2,076 s under the sanitiser as the registry went from 58,055 to
 105,208, half of a 73-minute job, and runs near the 90-minute ceiling had been
 cancelled. `tests/unit/run.sh` takes `JO_UNIT_SKIP=<regex>` beside
 `JO_UNIT_ONLY` for the split.
+
+## Added on main, 2026-12-05 (#104)
+
+**Three leftovers of that pass were closed on 2026-12-05** (count unchanged):
+
+* **A busy database no longer costs a batch.** `batch_flush()`
+  (`core/intel.c`) tried `BEGIN IMMEDIATE` once and freed the batch on
+  `SQLITE_BUSY`, which is where the 7 / 30 / 67 refused batches came from. The
+  records are still in memory, so a busy BEGIN or COMMIT is retried with a
+  growing pause (`JO_SINK_BUSY_RETRIES`, default 6; 0 is the old single
+  attempt). `test_intel_busy_retry.c` has the old behaviour as its control and
+  a bound on how long a held lock is waited out. Re-measured, 240 s each:
+  40 workers 703 runs, 64 workers 722, **no batch lost at either** (5 retries
+  at 64, all stored). WHAT held the write lock past 30 s was not identified;
+  the retry makes it harmless, it does not explain it.
+* **`$record` is one function, `jo_record_key()` (`lib/jocore.h`)**, read by
+  hpengine and by the `VJSON_IDKEYS` shim, so the two VJSON Socrata rows carry
+  it too: `eur-soc-cat-3gwy-ph5m` stores 331 of 333 and
+  `lat-co-secop1-procesos` 9,745 of 10,000, each equal to the distinct-record
+  count read directly the same day. A nested record and its flattened form
+  give the same key (`test_record_key.c`). **The first engine reading of this
+  change measured the OLD binary**: the shim did not include `jocore.h`, the
+  build printed an implicit-declaration warning and did not link, and both
+  rows "stored" their old numbers. Check the build's own output before
+  believing a reading taken after it — this file's own rule, again.
+* **Every Overpass mirror keeps a share of the budget**
+  (`overpass_attempt_budget()`, 30 s reserved per mirror still behind; the
+  first keeps its full 180 s). `national-parks` with default settings stored
+  14 records on two of four runs; the other two, the one mirror that answers
+  from this container returned a gateway error. The tiled walk is unchanged:
+  it already rotates mirrors per tile.
+
+On the audit branch the sink is `flush_buf()`/`txn_write()`, not `batch_flush()`: the bounded retry lives in `txn_write()` (BUSY/LOCKED on BEGIN or COMMIT, same `JO_SINK_BUSY_RETRIES`), behind the in-process writer gate, and a batch whose retries are spent is counted failed at once instead of being redone a record at a time against the same lock. `test_intel_busy_retry.c` is main's, unchanged.

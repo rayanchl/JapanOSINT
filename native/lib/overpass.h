@@ -39,6 +39,9 @@ const char *ov_tag(cJSON *el, const char *k);
 /* The text of a top-level `remark` that says the query died ("runtime error:
  * …"), or NULL. Overpass serves that as HTTP 200 with an empty element list,
  * so without this a timed-out query reads as an honest empty. */
+#define OVERPASS_RESERVE_MS 30000
+int overpass_attempt_budget(int attempt_ms, long left_ms, int mirrors_after);
+
 const char *overpass_doc_runtime_error(const cJSON *doc);
 
 /* Per-feature consumer for overpass_collect_via(). Called once per mapped

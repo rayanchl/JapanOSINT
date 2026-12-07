@@ -762,13 +762,16 @@ static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out)
  * [lo,hi) was written and the COMMIT took; 0 after a ROLLBACK otherwise (a
  * record refused, BEGIN or COMMIT failed — *begin_failed says which of the
  * last two was BEGIN). res[] is filled for the records written. */
-static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
-                     int *res, int *isnew, int *begin_failed) {
+static int txn_write_once(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
+                          int *res, int *isnew, int *begin_failed, int *busy) {
   *begin_failed = 0;
+  *busy = 0;
   long long tb0 = jo_mono_ms();
   db_writer_enter();                      /* queue, do not poll (db.c, the writer gate) */
-  if (sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK) {
+  int brc = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL);
+  if (brc != SQLITE_OK) {
     db_writer_leave();
+    *busy = (brc & 0xff) == SQLITE_BUSY || (brc & 0xff) == SQLITE_LOCKED;
     fprintf(stderr, "[intel] %s: BEGIN failed (%s, extended code %d) after waiting %lld ms for the writer lock\n",
             st->source_id, sqlite3_errmsg(h), sqlite3_extended_errcode(h),
             jo_mono_ms() - tb0);
@@ -792,12 +795,14 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
    * written, and `stored` counting it. Roll back explicitly — some failures
    * leave the transaction open on this connection, and the next BEGIN would
    * then fail and fold it into an unrelated row's transaction. */
-  if (sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK) {
+  int crc = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL);
+  if (crc != SQLITE_OK) {
+    *busy = (crc & 0xff) == SQLITE_BUSY || (crc & 0xff) == SQLITE_LOCKED;
     fprintf(stderr, "[intel] %s: COMMIT failed for %d record(s) starting at %s "
                     "(%s) — not stored\n", st->source_id, hi - lo, b[lo]->uid,
             sqlite3_errmsg(h));
     sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-      db_writer_leave();
+    db_writer_leave();
     return 0;
   }
   db_writer_leave();
@@ -806,6 +811,39 @@ static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
       fprintf(stderr, "[intel] %s: writer lock waited %lld ms, held %lld ms for %d record(s)\n",
               st->source_id, waited, held, hi - lo); }
   return 1;
+}
+
+/* How many times a transaction the database refused as BUSY/LOCKED is tried
+ * again before its records are counted failed. $JO_SINK_BUSY_RETRIES, default
+ * 6 (pauses of 1,2,3,4,5,5 s on top of each attempt's own busy wait); 0 is a
+ * single attempt. From main (#104): measured 2026-12-01, 7 / 30 / 67 batches
+ * were lost at 40 / 64 / 96 workers after one attempt. The writer gate
+ * (db_writer_enter) queues this process's own writers; the retry covers a
+ * lock held by ANOTHER connection, which the gate cannot see. */
+static int intel_busy_retries(void) {
+  const char *e = getenv("JO_SINK_BUSY_RETRIES");
+  if (e && *e) { int v = atoi(e); return v < 0 ? 0 : v > 50 ? 50 : v; }
+  return 6;
+}
+
+/* txn_write_once(), retried with a growing pause while the refusal is BUSY or
+ * LOCKED. rec_write() only reads the records and an attempt that did not
+ * commit was rolled back, so a retry leaves no trace of the one before;
+ * res[] and isnew[] are rewritten by each attempt. Any other failure returns
+ * at once, as before. */
+static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
+                     int *res, int *isnew, int *begin_failed) {
+  int tries = intel_busy_retries();
+  for (int attempt = 0;; attempt++) {
+    int busy = 0;
+    if (txn_write_once(st, h, b, lo, hi, res, isnew, begin_failed, &busy)) return 1;
+    if (!busy) return 0;
+    if (attempt >= tries) { *begin_failed = 2; return 0; }   /* 2: busy, retries spent */
+    fprintf(stderr, "[intel] %s: database busy, retrying %d record(s) (attempt %d of %d)\n",
+            st->source_id, hi - lo, attempt + 2, tries + 1);
+    struct timespec ts = { attempt + 1 < 5 ? attempt + 1 : 5, 0 };
+    nanosleep(&ts, NULL);
+  }
 }
 
 /* Write every buffered record, then run the post-commit side effects. Returns
@@ -838,6 +876,10 @@ static int flush_buf(sink_state *st, int *new_out) {
   if (!txn_write(st, h, b, 0, n, res, isnew, &bf)) {
     if (n == 1) {
       res[0] = RW_FAIL;                 /* the per-record verdict, as before */
+    } else if (bf == 2) {
+      /* The database stayed busy through every retry: a record-at-a-time
+       * redo would wait out the same lock once per record. Counted failed. */
+      for (int i = 0; i < n; i++) res[i] = RW_FAIL;
     } else {
       /* One bad record (or one failed COMMIT) must not take its neighbours
        * with it: redo the batch a record at a time. Two BEGINs refused in a
