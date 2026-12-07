@@ -169,7 +169,7 @@ def cmd_map():
         # pass-2 category rule first (rows whose host was unreachable in pass 2 and has now been read)
         s, basis, note = '', '', ''
         if e and e[4]:
-            ps, why = pc.pub_subject(e[4])
+            ps, why = pc.pub_subject_for(e[4], sb.od_title(r['name']))
             if ps:
                 s, basis = ps, 'category'
         if not s:
