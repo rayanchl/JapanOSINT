@@ -328,6 +328,90 @@ static void test_fewshot_is_never_contradicted(void) {
          ex, ents, pairs, judged);
 }
 
+/* 4b. Every service an example names FITS the entity it is named for
+ * (2026-12-07). The check above only asks that the gate does not REFUSE a
+ * shaped pair, which an unlabelled pivot passes by never being judged — and
+ * the examples had drifted into exactly that: an IP routed to PORT_SCANNER
+ * (a "_probe" collector, not an entity pivot), companies to PRTIMES (a feed)
+ * and to ticker-only BUFFETT_CODE / JPX_SHORT_SELLING, every email to
+ * PASSWORD_CHECKER, VAT numbers to name searches. Now, for a type with a bit,
+ * the service must be a registered entity pivot LABELLED for it (1, not -1);
+ * a type with no bit (satellite, keyword) cannot be judged by a label, so its
+ * services need only be registered entity pivots that the gate does not
+ * refuse. And the types the analysis model was not shown an example of when
+ * the reference types were added must each have one. */
+static void test_fewshot_routes_fit(void) {
+  if (getenv("JO_TEST_REGISTRY_STRIDE")) { printf("  (sampled registry: fewshot fit skipped)\n"); return; }
+  char *all = slurp("grammars/fewshot_analysis.jsonl");
+  assert(all);
+  static const char *const MUST[] = { "tax_id", "vehicle", "document", "package",
+    "security", "date", "country", "identifier", NULL };
+  int seen[8] = {0};
+  int pairs = 0, labelled = 0;
+  char *save = NULL;
+  for (char *line = strtok_r(all, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+    cJSON *j = cJSON_Parse(line);
+    if (!j) { CHECK(0, "unparseable example line"); continue; }
+    const cJSON *q = cJSON_GetObjectItem(j, "query");
+    const cJSON *r = cJSON_GetObjectItem(j, "response");
+    cJSON *resp = cJSON_IsString(r) ? cJSON_Parse(r->valuestring) : NULL;
+    CHECK(resp != NULL, "example %s: response is not JSON", cJSON_IsString(q) ? q->valuestring : "?");
+    const cJSON *ents_arr = resp ? cJSON_GetObjectItem(resp, "entities") : NULL;
+    const cJSON *e;
+    cJSON_ArrayForEach(e, ents_arr) {
+      const cJSON *v = cJSON_GetObjectItem(e, "value");
+      const cJSON *t = cJSON_GetObjectItem(e, "type");
+      if (!cJSON_IsString(v) || !cJSON_IsString(t)) { CHECK(0, "entity without value/type"); continue; }
+      for (int k = 0; MUST[k]; k++) if (!strcmp(MUST[k], t->valuestring)) seen[k] = 1;
+      int has_bit = route_type_bit(t->valuestring) != 0;
+      const cJSON *s;
+      cJSON_ArrayForEach(s, cJSON_GetObjectItem(e, "services")) {
+        if (!cJSON_IsString(s)) continue;
+        pairs++;
+        const source_def *d = registry_get(s->valuestring);
+        CHECK(d && registry_is_entity_pivot(d), "example \"%s\" names %s, which is "
+              "not a registered entity pivot", q->valuestring, s->valuestring);
+        char why[200] = "";
+        int a = route_pivot_accepts(s->valuestring, t->valuestring, v->valuestring, why, sizeof why);
+        if (has_bit) {
+          if (a == 1) labelled++;
+          CHECK(a == 1, "example \"%s\" routes %s \"%s\" to %s, which is %s",
+                q->valuestring, t->valuestring, v->valuestring, s->valuestring,
+                a == 0 ? why : "not labelled for that type");
+        } else {
+          CHECK(a != 0, "example \"%s\" routes \"%s\" to %s, which the gate refuses (%s)",
+                q->valuestring, v->valuestring, s->valuestring, why);
+        }
+      }
+    }
+    /* recommended_services is a subset of what the entities name */
+    const cJSON *rec;
+    cJSON_ArrayForEach(rec, resp ? cJSON_GetObjectItem(resp, "recommended_services") : NULL) {
+      int found = 0;
+      cJSON_ArrayForEach(e, ents_arr) {
+        const cJSON *s;
+        cJSON_ArrayForEach(s, cJSON_GetObjectItem(e, "services"))
+          if (cJSON_IsString(s) && cJSON_IsString(rec) && !strcmp(s->valuestring, rec->valuestring)) found = 1;
+      }
+      CHECK(found, "example \"%s\" recommends %s, which no entity names", q->valuestring,
+            cJSON_IsString(rec) ? rec->valuestring : "?");
+    }
+    cJSON_Delete(resp);
+    cJSON_Delete(j);
+  }
+  free(all);
+  for (int k = 0; MUST[k]; k++)
+    CHECK(seen[k], "no routing example teaches the type %s", MUST[k]);
+  /* the two labels this was found through */
+  CHECK(route_pivot_accepts("PASSWORD_CHECKER", "email", "a@example.org", NULL, 0) == -1,
+        "PASSWORD_CHECKER takes a password; an email is not offered to it by type");
+  CHECK(route_pivot_accepts("VAT_VALIDATOR", "tax_id", "DE123456789", NULL, 0) == 1 &&
+        route_pivot_accepts("VAT_VALIDATOR", "company", "Acme Corp", NULL, 0) == 0,
+        "VAT_VALIDATOR takes a VAT number, not a company name");
+  printf("  ok: %d (entity, service) pairs in the examples, %d labelled for their "
+         "type, every reference type taught\n", pairs, labelled);
+}
+
 /* 6. The evaluation set's ids. */
 static void test_eval_set_ids(void) {
   char *all = slurp("docs/routing-eval.tsv");
@@ -456,6 +540,7 @@ int main(void) {
   test_table_ids();
   test_labels_and_gate();
   test_fewshot_is_never_contradicted();
+  test_fewshot_routes_fit();
   test_eval_set_ids();
   test_label_samples();
   test_vocabulary_in_schema();

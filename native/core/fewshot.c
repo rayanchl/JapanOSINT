@@ -13,7 +13,7 @@ const vecindex_spec fewshot_spec = {
   .meta_table = "fewshot_vec_meta", .done_table = "fewshot_vec_done",
   .fail_table = "fewshot_vec_failed", .cols = NULL, .ncols = 0,
   .rebuild_hint = " (rebuild: DROP TABLE fewshot_vec, fewshot_vec_meta, "
-                  "fewshot_vec_done, fewshot_vec_failed — 76 short texts, "
+                  "fewshot_vec_done, fewshot_vec_failed — 90 short texts, "
                   "seconds to re-embed)" };
 VECINDEX_REGISTER(fewshot_spec)
 

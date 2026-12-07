@@ -510,7 +510,12 @@ static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   { "GITHUB_COMMITS_BY_EMAIL", "email", NULL },
   { "GRAVATAR_GLOBAL", "email", "beau@dentedreality.com.au" },
   { "DEHASHED_SEARCH", "email|*", NULL },
-  { "PASSWORD_CHECKER", "|email", NULL },
+  /* PASSWORD_CHECKER is not here (2026-12-07): its own description says it
+   * takes a PASSWORD and checks it against Pwned Passwords. It carried
+   * "|email", so an email address was accepted and checked AS a password —
+   * which answers a question nobody asked, and the few-shot examples taught
+   * the model to send every email there. No vocabulary type is a password,
+   * so it is unlabelled: never offered by type, never refused. */
   { "DARK_WEB_MONITOR", "|email,*", NULL },
   { "PASTE_SITE_SEARCH", "|email,*", NULL },
   { "DATA_EXTRACTOR", "|email,*", NULL },
@@ -568,7 +573,10 @@ static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   { "OPENCORPORATES", "company", NULL },
   { "GLEIF_LEI", "company", NULL },
   { "SEC_EDGAR_SEARCH", "|company,person", NULL },
-  { "VAT_VALIDATOR", "|company", NULL },
+  /* a VAT NUMBER (EU VIES: two-letter country + digits), never a company
+   * name: "Acme Corp" became country AC, number "meCorp". It was "|company"
+   * before tax_id existed, which REFUSED the tax_id it is for. */
+  { "VAT_VALIDATOR", "tax_id", "IE6388047V" },
   { "TRADEMARK_SEARCH", "|company,*", NULL },
   { "BANKRUPTCY_SEARCH", "|company,person", NULL },
   { "UFOCATCH", "|company", NULL },
@@ -590,6 +598,8 @@ static const struct { const char *id, *types, *sample; } RT_TABLE[] = {
   { "GITHUB_CODE_SEARCH", "|username,*", NULL },
   { "CREDENTIAL_LEAK_SEARCH", "|username,*", NULL },
   /* vessel, aircraft */
+  /* vehicle: its description is "Plate -> vehicle/owner" (2026-12-07) */
+  { "LICENSE_PLATE_LOOKUP", "vehicle", NULL },
   { "VESSEL_TRACKER", "vessel", NULL },
   { "FLIGHT_TRACKER", "flight", NULL },
   { "ADSBDB_AIRCRAFT", "flight", "3c6444" },
