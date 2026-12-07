@@ -2395,6 +2395,7 @@ JO74_SOCRATA_16D088C1A3	hp3b74_socrata_1	socrata	internal.open.piercecountywa.go
 JO74_SOCRATA_16F890015E	hp3b74_socrata_1	socrata	www.datahub.va.gov	vetpop_sex	
 JO74_SOCRATA_16F8CC1878	hp3b74_socrata_1	socrata	internal.open.piercecountywa.gov	HS VCCC Evaluation Metrics	This dataset contains the evaluation metrics for clients served by Valley Cities Counseling and Consultations (VCCC). VCCC tracks the efficacy of their program using several assessments such as the General Anxiety Disorder-7 (GAD-7), PTSD (Post Traumatic Stress Disorder) Checklist of DSM-5 (PCL-5), and Patient Health Questionnaire-9 (PHQ-9).
 JO74_SOCRATA_17209A9968	hp3b74_socrata_1	socrata	data.texas.gov	Monthly Child Care Services Data Report - Child Care Facilities 2024 Q1	The Monthly Child Care Services Data Report - Child Care Facilities data set includes the list of child care facilities and quality ratings providing services to children receiving Child Care and Development Fund (CCDF) assistance. The Administration for Children and Families (ACF) Office of Child Care (OCC) collects data regarding the children and families served through the Child Care and Development Fund (CCDF) as well as the types of child care settings and facilities providing services. Each quarterly data set contains data for each month of the quarter.
+JO74_SOCRATA_1778B4BD83	hp3b74_socrata_1	socrata	data.cdp.net	08-01-2021 JRC European Covenant of Mayors Cities 2020 - Summary Data	This dataset contains a list of cities in the European Covenant of Mayors that disclosed publicly to CDP in 2020. To view the responses of these cities, please see the dataset titled '08-01-2021 JRC European Covenant of Mayors Cities 2020 - Response Data'.
 JO74_SOCRATA_17B28A25C2	hp3b74_socrata_1	socrata	www.datos.gov.co	Registro de Activos de Información 2022	Registro de Activos de Información 2022
 JO74_SOCRATA_17FCD9BC80	hp3b74_socrata_1	socrata	impact.stlouisco.com	Foster Safe And Secure Nhoods Goal 1 Dataset	
 JO74_SOCRATA_18117273D0	hp3b74_socrata_1	socrata	data.auburnwa.gov	US Census Gender Dataset	
@@ -2441,6 +2442,7 @@ JO74_SOCRATA_1E69443887	hp3b74_socrata_1	socrata	data.bayareametro.gov	ExistingL
 JO74_SOCRATA_1F084F5254	hp3b74_socrata_1	socrata	performance.smcgov.org	3227 P Adult Services New Measures Year End 8.9.16	
 JO74_SOCRATA_1F5AE94FD3	hp3b74_socrata_1	socrata	data.texas.gov	Summer Meal Programs - All Summer Sites - Contact and Program Participation Information - Program Period 2016	Help us provide the most useful data by completing our ODP User Feedback Survey for Summer Meal Programs Data About the Dataset This dataset contains contact and program participation information for summer meal sites approved by TDA to operate summer 2016. Unless otherwise noted, summer meal programs operate mid-May through August. An overview of all summer meal program data available on the Texas Open Data Portal can be found at our TDA Data Overview - Summer Meal Programs page. An overview of all TDA Food and Nutrition data available on the Texas Open Data Portal can be found at our TDA Dat
 JO74_SOCRATA_1FB25B8494	hp3b74_socrata_1	socrata	data.bayareametro.gov	Suisun City General Plan	This map contains the General Plan data layer for Suisun City, Solano County, California. This information has not yet been fully verified, and should be utilized for preliminary planning purposes only.
+JO74_SOCRATA_1FC92B3DA0	hp3b74_socrata_1	socrata	www.dati.lombardia.it	Comune di Barzio - Provvedimenti dei dirigenti	
 JO74_SOCRATA_1FC9F7E5FC	hp3b74_socrata_1	socrata	data.bayareametro.gov	Share of Renter Households that are Nonwhite	
 JO74_SOCRATA_1FD647C3EE	hp3b74_socrata_1	socrata	data.bayareametro.gov	PUBLISH_PRMD_LU_PLA_LANDUSE	Note: The SDC Land Use designation was created by the Sonoma Developmental Center Specific Plan (PLP22-0024, Ordinance Number 6400, Resolution Number 22-0556) adopted by the Board of Supervisors on December 16, 2022. The SDC Land Use designation was created and applied to the core campus portion of 054-090-001, and the entire area of 054-150-005. It was effective as of January 16, 2023.The General Plan Land Use by Area dataset represents the broader countywide distribution, location and extent of land development by land use categories (designation) and density, as specified in the 2020 Sonoma
 JO74_SOCRATA_1FE27BEB24	hp3b74_socrata_1	socrata	www.datos.gov.co	Registro Activos de Informacion	Es el informe de los activos de la informacion que posee la institucion
@@ -2454,6 +2456,7 @@ JO74_SOCRATA_2228B101EA	hp3b74_socrata_1	socrata	data.lacity.org	City of Los Ang
 JO74_SOCRATA_228D731B5E	hp3b74_socrata_1	socrata	data.sustainablesm.org	LEED Housing Since 2010-3	
 JO74_SOCRATA_231678B547	hp3b74_socrata_1	socrata	impact.stlouisco.com	Poverty Dataset	
 JO74_SOCRATA_2322B50E18	hp3b74_socrata_1	socrata	performance.smcgov.org	3101 P Maguire Correctional Facilityupdate 2015 08	
+JO74_SOCRATA_23234AF7B0	hp3b74_socrata_1	socrata	data.cdp.net	2021-11-05 WWF One Planet City Challenge - Summary	This dataset contains a list of cities that participated in WWF's One Planet City Challenge 2021 and submitted a response on or before 04 November 2021. View these cities' responses at https://data.cdp.net/dataset/2021-11-05-WWF-One-Planet-City-Challenge-Responses/bnrm-jkmq.
 JO74_SOCRATA_23264AB2C7	hp3b74_socrata_1	socrata	conyersga.data.socrata.com	City Limit	
 JO74_SOCRATA_2357E29C8A	hp3b74_socrata_1	socrata	internal.open.piercecountywa.gov	NOFA Projects	NOFA projects for 2021, 2022, and 2023 as funded by American Rescue Plan.
 JO74_SOCRATA_2367CD2F4E	hp3b74_socrata_1	socrata	data.bayareametro.gov	Commercial_Permits_since_2010	
@@ -2644,6 +2647,7 @@ JO74_SOCRATA_41B72E7B31	hp3b74_socrata_2	socrata	www.dallasopendata.com	Signaliz
 JO74_SOCRATA_41B7E268C1	hp3b74_socrata_2	socrata	data.oregon.gov	DEQ Public Records Request Data	DEQ Public Records Request Data
 JO74_SOCRATA_41BCE9EB04	hp3b74_socrata_2	socrata	data.bayareametro.gov	Bay Area Census - Population - 2010 (Draft)	Draft dataset for Bay Area Census website prototype. Includes census 2010 population breakdown by age, sex and race.
 JO74_SOCRATA_41D77B7AA8	hp3b74_socrata_2	socrata	data.edmonton.ca	BIA	
+JO74_SOCRATA_41E23D5D6F	hp3b74_socrata_2	socrata	www.dati.lombardia.it	Comune di Arese - Rendiconto 2020 - entrate su piano finanziario	Rendiconto 2020 - entrate su piano finanziario
 JO74_SOCRATA_41E2D1BC5B	hp3b74_socrata_2	socrata	data.bayareametro.gov	RHNA5	RHNA5
 JO74_SOCRATA_41E4901D2D	hp3b74_socrata_2	socrata	data.bayareametro.gov	RHNA Opportunity Sites (2015-2022) - Urban Centers Only	UrbCtrRHNA5Sites
 JO74_SOCRATA_420B092F9B	hp3b74_socrata_2	socrata	highways.hidot.hawaii.gov	Safety Counter Measure Summarized Data - 2024 Final	
@@ -2673,6 +2677,7 @@ JO74_SOCRATA_46B6C38CB2	hp3b74_socrata_2	socrata	data.bayareametro.gov	Preservat
 JO74_SOCRATA_46C6209B19	hp3b74_socrata_2	socrata	data.bayareametro.gov	LIHTC Qualifying	
 JO74_SOCRATA_46D4E736A3	hp3b74_socrata_2	socrata	data.bayareametro.gov	Number of Households AMI 0 to 80%	
 JO74_SOCRATA_470DD0BD16	hp3b74_socrata_2	socrata	impact.stlouisco.com	munydissolve	
+JO74_SOCRATA_47468B18ED	hp3b74_socrata_2	socrata	www.dati.lombardia.it	Volumi Prestazioni Specialistica Ambulatoriale in Regione Lombardia	
 JO74_SOCRATA_475D59F93F	hp3b74_socrata_2	socrata	data.bayareametro.gov	CTCAC_HCD_Opportunity_Area	CTCAC_HCD_Opportunity_Area
 JO74_SOCRATA_4770F3D7A4	hp3b74_socrata_2	socrata	www.datos.gov.co	ÍNDICE DE INFORMACIÓN RESERVADA Y CLASIFICADA INVIUNION 2020	
 JO74_SOCRATA_4778E322CC	hp3b74_socrata_2	socrata	data.bayareametro.gov	State	State
@@ -2681,6 +2686,7 @@ JO74_SOCRATA_47E5B56630	hp3b74_socrata_2	socrata	data.bayareametro.gov	Number of
 JO74_SOCRATA_47EBE60901	hp3b74_socrata_2	socrata	data.bayareametro.gov	Bay Area Census - Population - 2000 (Draft)	Draft dataset for Bay Area Census website prototype. Includes census 2000 population breakdown by age, sex and race.
 JO74_SOCRATA_4847F17930	hp3b74_socrata_2	socrata	data.texas.gov	Summer Meal Programs - Seamless Summer Option (SSO) – Meal Reimbursement - Program Year 2025	Help us provide the most useful data by completing our ODP User Feedback Survey for Summer Meal Programs Data About the Dataset This dataset contains CE-level meal reimbursement from approved TDA claims for Seamless Summer Option (SSO) participants in summer 2025. Summer meal programs typically operate mid-May through August unless otherwise noted. Participants have 60 days from the final meal service day of the month to submit claims to TDA. Site-level meals served data can be viewed on the Meal Counts datasets found on the Summer Meal Program Data Overview page. For reimbursement data on CEs
 JO74_SOCRATA_4894D19692	hp3b74_socrata_2	socrata	data.bayareametro.gov	Draft 2050 Blueprint PPA	Draft Blueprint PPA
+JO74_SOCRATA_48CFAC1C42	hp3b74_socrata_2	socrata	www.dati.lombardia.it	Tempi Medi di Attesa Regione Lombardia	
 JO74_SOCRATA_48D574402A	hp3b74_socrata_2	socrata	data.bayareametro.gov	Santa_Rosa_Priority_Sites	
 JO74_SOCRATA_48EC173513	hp3b74_socrata_2	socrata	data.bayareametro.gov	Tract	Tract
 JO74_SOCRATA_48F25C4A5F	hp3b74_socrata_2	socrata	data.bayareametro.gov	San_Francisco_Proposed_PUMAs_2020	
@@ -2778,6 +2784,7 @@ JO74_SOCRATA_588A4CCB5A	hp3b74_socrata_2	socrata	datainsights.encinitasca.gov	St
 JO74_SOCRATA_594734D954	hp3b74_socrata_2	socrata	mi-treasury.data.socrata.com	Indicator Outlier Report	Source: Fiscal Metrics - CorrectedFY.accdb as of 5/25/2016
 JO74_SOCRATA_59692C7928	hp3b74_socrata_2	socrata	data.bayareametro.gov	Number of Renter Buildings that are Above 50 Units	
 JO74_SOCRATA_596E06977A	hp3b74_socrata_2	socrata	data.bayareametro.gov	Share Renters	
+JO74_SOCRATA_59C6C187DB	hp3b74_socrata_2	socrata	data.cdp.net	UK Cities Adaptation plans 2022	
 JO74_SOCRATA_59DCEA4FA3	hp3b74_socrata_2	socrata	data.bayareametro.gov	ACS_2014_ALL_EPC_DATA_Tracts_WGS84	ACS_2014_ALL_EPC_DATA_Tracts_WGS84
 JO74_SOCRATA_5A2C74550D	hp3b74_socrata_2	socrata	data.oregon.gov	E-Government Service Portfolio Q3 2025	List of active E-Gov services as of Q3 2025
 JO74_SOCRATA_5A303E95F2	hp3b74_socrata_2	socrata	performance.smcgov.org	Percent of Performance Measures Successfully Accomplished Across HIT Projects	
@@ -2832,6 +2839,7 @@ JO74_SOCRATA_63EB4DBBB4	hp3b74_socrata_2	socrata	data.bayareametro.gov	Share of 
 JO74_SOCRATA_6457D85C9D	hp3b74_socrata_2	socrata	data.bayareametro.gov	equity_priorit_high	
 JO74_SOCRATA_64594B60A7	hp3b74_socrata_2	socrata	data.bayareametro.gov	USGS_flooding_polygons	
 JO74_SOCRATA_6506CD86D7	hp3b74_socrata_2	socrata	data.bayareametro.gov	County	County
+JO74_SOCRATA_65203356D8	hp3b74_socrata_2	socrata	opendata.rdw.nl	Brandstoffen_op_PC4	
 JO74_SOCRATA_65242E0708	hp3b74_socrata_2	socrata	data.bayareametro.gov	OaklandGeneralPlanLandUse	
 JO74_SOCRATA_65247F478E	hp3b74_socrata_2	socrata	performance.smcgov.org	3230 P Realignment And Reentry New Measures_MidYear_1.26.15	
 JO74_SOCRATA_65516AB175	hp3b74_socrata_2	socrata	data.oregon.gov	Oregon Regional Haze 2017 Plan Comment	DEQ invites the public to comment on this rulemaking from March 15, 2017 to 4 p.m. April 24, 2017. Comment submitted outside this time period will not be considered.
@@ -2939,6 +2947,7 @@ JO74_SOCRATA_74E4D631E5	hp3b74_socrata_3	socrata	data.bayareametro.gov	County	Co
 JO74_SOCRATA_750145FA27	hp3b74_socrata_3	socrata	performance.ci.janesville.wi.us	S&P Ratings	
 JO74_SOCRATA_753460A92F	hp3b74_socrata_3	socrata	fusioncenter.nhit.org	CMS Strong Start Awardees	
 JO74_SOCRATA_753718F794	hp3b74_socrata_3	socrata	highways.hidot.hawaii.gov	Multi Model Projects Started in 2025 - With Leg Districts | End of Year 2025	
+JO74_SOCRATA_7551880A6A	hp3b74_socrata_3	socrata	data.cdp.net	2021-07-28 WWF One Planet City Challenge 2021 - Cities Responses	This dataset contains responses to WWF's One Planet City Challenge 2021 that were submitted on or before 27 July 2021. To view summary information about the cities included in this dataset, please refer to the dataset titled "2021-07-28 WWF One Planet City Challenge 2021 - Cities Summary".
 JO74_SOCRATA_7557012307	hp3b74_socrata_3	socrata	data.mo.gov	DIRECTORIES - STRETCHER VAN	This listing has been compiled from the Bureau of EMS license management system and may be considered as a primary source of verification -. Missouri Bureau of Emergency Medical Services -Stretcher Van Services.
 JO74_SOCRATA_756C66683A	hp3b74_socrata_3	socrata	data.bayareametro.gov	State	State
 JO74_SOCRATA_75778801B6	hp3b74_socrata_3	socrata	performance.smcgov.org	Housing Affordability 2010-2014	
@@ -3309,6 +3318,7 @@ JO74_SOCRATA_B147FE81E3	hp3b74_socrata_4	socrata	data.bayareametro.gov	Buildings
 JO74_SOCRATA_B156D0D77A	hp3b74_socrata_4	socrata	data.bayareametro.gov	(Block Group) Number of Renter Buildings that are 20-49 Units	
 JO74_SOCRATA_B15F4E31F0	hp3b74_socrata_4	socrata	data.bayareametro.gov	Share of Renter Buildings that are 50 or More Units	
 JO74_SOCRATA_B1737D8258	hp3b74_socrata_4	socrata	shawneesheriff.data.socrata.com	Beats	
+JO74_SOCRATA_B18B509DCE	hp3b74_socrata_4	socrata	data.cdp.net	2015 - Compact of States and Regions Commitments	
 JO74_SOCRATA_B1C95FD9CD	hp3b74_socrata_4	socrata	usc.data.socrata.com	Veteran Status (CV)	
 JO74_SOCRATA_B1CDB81032	hp3b74_socrata_4	socrata	data.weho.org	CalFresh	
 JO74_SOCRATA_B2751C5484	hp3b74_socrata_4	socrata	data.bayareametro.gov	Preservation Priority Area - 3-4 Units	
@@ -3673,6 +3683,7 @@ JO74_SOCRATA_F132F0E20F	hp3b74_socrata_5	socrata	internal.open.piercecountywa.go
 JO74_SOCRATA_F18619C6C9	hp3b74_socrata_5	socrata	internal.open.piercecountywa.gov	HS MCIRT Gender	This dataset contains the reported gender of clients served by Comprehensive Life Resources' Mobile Community Intervention Response Team (MCIRT).
 JO74_SOCRATA_F1E92222CB	hp3b74_socrata_5	socrata	data.bayareametro.gov	State	State
 JO74_SOCRATA_F2E6CB915C	hp3b74_socrata_5	socrata	performance.cityofcamas.us	Asset Inventory	This dataset is an inventory of the assets on the site. Here you can track the performance of data publishing, metadata maintenance, as well as present an overview of what data exists on the site. Note: This is only updated once per day.
+JO74_SOCRATA_F2F6291AD9	hp3b74_socrata_5	socrata	www.dati.lombardia.it	Canoni PI 2022 - Previsione	
 JO74_SOCRATA_F31D266AFE	hp3b74_socrata_5	socrata	performance.smcgov.org	61101 BHRS Admin II	
 JO74_SOCRATA_F32BE45B14	hp3b74_socrata_5	socrata	internal.open.piercecountywa.gov	CLK document efiling	
 JO74_SOCRATA_F35A8B2015	hp3b74_socrata_5	socrata	data.bayareametro.gov	sensitive_communities	sensitive_communities

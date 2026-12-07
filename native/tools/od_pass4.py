@@ -130,11 +130,17 @@ def b74_check4(r, e, subj, tags):
         return 'title-vetoed'
     if not pc.confirmed(e[4], title):
         return 'category-not-confirmed-by-title'
+    cats = [x.strip() for x in re.split(r';|\|', e[4]) if x.strip()]
+    if cats and all(pc.CAT_VETO.search(sb.od_fold(x)) for x in cats):
+        return 'category-vetoed'
     th = desc_subjects(title)
     if th and subj not in th:
         return 'tag-vs-title'
     n_tags = sum(1 for t in tags if tag_subject4(t) == subj)
-    if subj in th or subj in T.cat_hits(e[4]) or n_tags >= 2:
+    ch = T.cat_hits(e[4])
+    if subj in th or subj in ch:
+        return ''
+    if n_tags >= 2:
         return ''
     return 'one-tag-unbacked'
 

@@ -162,7 +162,7 @@ def trim(url, j):
                 tags=[dict(name=t.get('name')) for t in p.get('tags') or []],
                 organization=dict(title=(p.get('organization') or {}).get('title')),
                 resources=[dict(id=x.get('id')) for x in p.get('resources') or []]) for p in r.get('results') or []]))
-        if 'api.us.socrata.com' in url:
+        if 'api.us.socrata.com' in url or 'api.eu.socrata.com' in url:
             return dict(results=[dict(resource=dict(id=x['resource']['id']), classification=x.get('classification'),
                                       metadata=dict(domain=(x.get('metadata') or {}).get('domain'))) for x in j.get('results', [])])
     except Exception:
@@ -186,6 +186,17 @@ def socrata_meta(ids, hosts):
             out[x['resource']['id']] = dict(cat=cl.get('domain_category') or '', cats=cl.get('categories') or [],
                                             tags=cl.get('domain_tags') or [], dom=x.get('metadata', {}).get('domain', ''))
         print(f'socrata {min(i+100,len(ids))}/{len(ids)}', file=sys.stderr)
+    # Socrata keeps the EU-hosted domains (dati.lombardia.it, transparenciacatalunya.cat, opendata.rdw.nl, ...) in a
+    # separate catalogue: ids the US one does not know are asked of api.eu.socrata.com (batch 74, 2026-12-07).
+    miss = [i for i in ids if i not in out]
+    for i in range(0, len(miss), 100):
+        chunk = miss[i:i + 100]
+        j = get('https://api.eu.socrata.com/api/catalog/v1?limit=100&ids=' + ','.join(chunk), hosts)
+        for x in (j or {}).get('results', []):
+            cl = x.get('classification', {})
+            out[x['resource']['id']] = dict(cat=cl.get('domain_category') or '', cats=cl.get('categories') or [],
+                                            tags=cl.get('domain_tags') or [], dom=x.get('metadata', {}).get('domain', ''))
+        print(f'socrata-eu {min(i+100,len(miss))}/{len(miss)}', file=sys.stderr)
     return out
 
 
@@ -499,7 +510,7 @@ def confirmed(served_cat, title):
     return True
 
 
-CAT_VETO = re.compile(r'^(finance (&|and) operations|permits? (&|and) licen[cs]ing)$', re.I)
+CAT_VETO = re.compile(r'^(finance (&|and) operations|permits? (&|and) licen[cs]ing|legislacio-justicia|urbanisme-infraestructures)$', re.I)
 
 
 def pub_subject(served_cat):

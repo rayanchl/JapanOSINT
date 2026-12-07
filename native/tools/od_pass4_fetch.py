@@ -84,6 +84,12 @@ def socrata_batch(rs):
         for x in (j or {}).get('results', []):
             re_ = x.get('resource', {})
             out[re_.get('id')] = (txt(re_.get('name')), clean_desc(txt(re_.get('description'))))
+    miss = [i for i in ids if i not in out]       # EU-hosted Socrata domains live in the EU catalogue
+    for i in range(0, len(miss), 100):
+        j = get('https://api.eu.socrata.com/api/catalog/v1?limit=100&ids=' + ','.join(miss[i:i + 100]))
+        for x in (j or {}).get('results', []):
+            re_ = x.get('resource', {})
+            out[re_.get('id')] = (txt(re_.get('name')), clean_desc(txt(re_.get('description'))))
     return out
 
 

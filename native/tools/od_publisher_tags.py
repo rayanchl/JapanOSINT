@@ -127,12 +127,17 @@ def b74_check(r, e, subj, tags, ch):
         return 'title-vetoed'
     if not pc.confirmed(e[4] if e else '', title):
         return 'category-not-confirmed-by-title'
+    cats = [x.strip() for x in re.split(r';|\|', e[4] if e else '') if x.strip()]
+    if cats and all(pc.CAT_VETO.search(sb.od_fold(x)) for x in cats):
+        return 'category-vetoed'
     th = P4.desc_subjects(title)
     if th and subj not in th:
         return 'tag-vs-title'
     n_tags = sum(1 for t in tags if tag_subject(t) == subj)
-    if subj in th or subj in ch or n_tags >= 2:
+    if subj in th or subj in ch:
         return ''
+    if n_tags >= 2 and not (e and e[4] and not ch):
+        return ''           # two tags back it, unless the publisher's category exists and our rules cannot read it (Sanità, Seguretat)
     return 'one-tag-unbacked'
 
 
