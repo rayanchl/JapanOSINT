@@ -4,6 +4,7 @@
 #include "progress.h"
 #include "osint_dispatch.h"
 #include "service_vec.h"
+#include "../lib/jocore.h"
 #include "source_card.h"
 #include "prompt_rank.h"
 #include "fewshot.h"
@@ -616,6 +617,77 @@ static unsigned round_compat_mask(cJSON *qents, cJSON *discovered) {
   return any ? m : 0;
 }
 
+/* The SC_ET_* type of a phase-1 query that is UNAMBIGUOUSLY one entity of a
+ * typed shape, else 0. Phase 1's menu is built before the analysis has named
+ * any entity, so round_compat_mask() cannot help it; but a query that is,
+ * as a whole, one email address, one IP, one domain or one phone number says
+ * its own type without a model. Anything with a space (other than inside a
+ * phone number), any second token, any doubt → 0, the unfiltered menu.
+ *   email      local@host.tld, one '@', a dot after it
+ *   domain_ip  dotted IPv4; IPv6 (hex and ':' only, two or more ':');
+ *              a hostname: labels of [A-Za-z0-9-], a dot, an alphabetic TLD
+ *   phone      '+' and 7–15 digits, or 9–15 digits with a separator or a
+ *              leading 0, among spaces, '-', '(', ')'
+ */
+static unsigned query_shape_mask(const char *q) {
+  if (!q) return 0;
+  while (*q == ' ' || *q == '\t') q++;
+  size_t n = strlen(q);
+  while (n && (q[n - 1] == ' ' || q[n - 1] == '\t' || q[n - 1] == '\n')) n--;
+  if (n == 0 || n > 253) return 0;
+  char b[256];
+  memcpy(b, q, n); b[n] = 0;
+
+  /* phone first: it is the only shape allowed internal spaces */
+  {
+    int digits = 0, ok = 1;
+    for (size_t i = 0; i < n && ok; i++) {
+      char c = b[i];
+      if (c >= '0' && c <= '9') digits++;
+      else if (c == '+' && i == 0) ;
+      else if (c == ' ' || c == '-' || c == '(' || c == ')') ;
+      else ok = 0;
+    }
+    /* ≥ 9 digits unless '+'-prefixed: a Japanese postcode (100-0001) and an
+     * ISO date (2024-01-15) are 7 and 8 digits with a dash. */
+    if (ok && digits <= 15 &&
+        ((b[0] == '+' && digits >= 7) ||
+         (digits >= 9 && (strchr(b, '-') || strchr(b, ' ') || strchr(b, '(') ||
+                          b[0] == '0'))))
+      return SC_ET_PHONE;
+  }
+  if (strpbrk(b, " \t")) return 0;
+  if (jo_is_ipv4(b)) return SC_ET_DOMAIN_IP;
+  {
+    int colons = 0, ok = 1;
+    for (size_t i = 0; i < n && ok; i++) {
+      char c = b[i];
+      if (c == ':') colons++;
+      else if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') ||
+                 (c >= 'A' && c <= 'F'))) ok = 0;
+    }
+    if (ok && colons >= 2) return SC_ET_DOMAIN_IP;
+  }
+  const char *at = strchr(b, '@');
+  if (at) {
+    if (at == b || strchr(at + 1, '@') || !strchr(at + 1, '.')) return 0;
+    return SC_ET_EMAIL;
+  }
+  /* hostname */
+  const char *dot = strrchr(b, '.');
+  if (!dot || dot == b || !dot[1]) return 0;
+  for (const char *t = dot + 1; *t; t++)
+    if (!((*t >= 'a' && *t <= 'z') || (*t >= 'A' && *t <= 'Z'))) return 0;
+  if (strlen(dot + 1) < 2) return 0;
+  for (size_t i = 0; i < n; i++) {
+    char c = b[i];
+    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+          (c >= '0' && c <= '9') || c == '-' || c == '.')) return 0;
+    if (c == '.' && (i == 0 || b[i - 1] == '.')) return 0;
+  }
+  return SC_ET_DOMAIN_IP;
+}
+
 static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
                              const char *request_id, int round,
                              const char *query, const char *rj,
@@ -779,8 +851,12 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * It returns NULL whenever it cannot do that honestly (no JO_EMBED_URL, no
    * index, embed failure, model/dim mismatch), and this falls straight back.
    * See core/service_vec.h. */
-  char *svcs = service_vec_catalogue_bounded(db, query, 0, (size_t)allow, &cat,
-                                             &sem_ids, &sem_n);
+  /* A query that is plainly one typed entity narrows phase 1 the way known
+   * entities narrow follow-up rounds (query_shape_mask, svec_compatible). */
+  service_vec_filter p1f = { .kind = "pivot",
+                             .compatible_with = query_shape_mask(query) };
+  char *svcs = service_vec_catalogue_filtered(db, query, 0, (size_t)allow,
+                                              &p1f, &cat, &sem_ids, &sem_n);
   if (svcs && allow > 0)
     fprintf(stderr, "[pipeline] %s semantic catalogue %zu bytes of a %ld-byte "
                     "budget (server ctx ~%zu bytes, preamble %zu measured)\n",

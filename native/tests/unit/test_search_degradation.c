@@ -376,7 +376,29 @@ static void test_followup_round_menu(void) {
          "driver stated in-band\n");
 }
 
+/* Phase 1 narrows only a query that is plainly ONE typed entity. */
+static void test_query_shape(void) {
+  assert(query_shape_mask("alice@example.co.jp") == SC_ET_EMAIL);
+  assert(query_shape_mask(" 8.8.8.8 ") == SC_ET_DOMAIN_IP);
+  assert(query_shape_mask("2001:db8::1") == SC_ET_DOMAIN_IP);
+  assert(query_shape_mask("example.co.jp") == SC_ET_DOMAIN_IP);
+  assert(query_shape_mask("+81 3-1234-5678") == SC_ET_PHONE);
+  assert(query_shape_mask("03-1234-5678") == SC_ET_PHONE);
+  /* not typed: names, words, codes, postcodes, dates, numbers */
+  assert(query_shape_mask("chouial rayan") == 0);
+  assert(query_shape_mask("山中伸弥") == 0);
+  assert(query_shape_mask("Toyota") == 0);
+  assert(query_shape_mask("100-0001") == 0);
+  assert(query_shape_mask("2024-01-15") == 0);
+  assert(query_shape_mask("5180001001843") == 0);       /* corporate number */
+  assert(query_shape_mask("who owns example.com") == 0);
+  assert(query_shape_mask("v1.2") == 0);
+  assert(query_shape_mask("") == 0);
+  printf("query shape: ok\n");
+}
+
 int main(void) {
+  test_query_shape();
   /* The outbound floor refuses loopback by default (2026-11-12); this test's
    * stub servers are on 127.0.0.1, so it opts out before any request. */
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
