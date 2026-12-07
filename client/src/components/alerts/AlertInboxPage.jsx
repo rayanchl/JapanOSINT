@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import useLoadOnChange from '../../hooks/useLoadOnChange.js';
 import { Link } from 'react-router-dom';
 import { LuRefreshCw, LuMailOpen, LuCheckCheck, LuBellOff, LuBell, LuExternalLink } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
@@ -34,15 +35,16 @@ const PAGE = 100;
  * arrive" could only be answered from `delivered_channels`.
  */
 export function DeliveriesPanel({ eventId }) {
-  const [state, setState] = useState({ loading: true, data: null, error: null });
+  // The answer is stored with the event id it answers; "loading" is derived.
+  const [answer, setAnswer] = useState({ id: null, data: null, error: null });
   useEffect(() => {
     let alive = true;
-    setState({ loading: true, data: null, error: null });
     api.get(`/api/alert-events/${encodeURIComponent(eventId)}/deliveries`)
-      .then((d) => { if (alive) setState({ loading: false, data: d, error: null }); })
-      .catch((e) => { if (alive) setState({ loading: false, data: null, error: e }); });
+      .then((d) => { if (alive) setAnswer({ id: eventId, data: d, error: null }); })
+      .catch((e) => { if (alive) setAnswer({ id: eventId, data: null, error: e }); });
     return () => { alive = false; };
   }, [eventId]);
+  const state = answer.id === eventId ? { loading: false, ...answer } : { loading: true, data: null, error: null };
   if (state.loading) return <div className="text-[11px] text-osint-muted">Loading delivery attempts…</div>;
   if (state.error) return <div className="text-[11px] text-neon-red font-mono">Delivery ledger unavailable — {errorMessage(state.error)}</div>;
   const rows = Array.isArray(state.data?.data) ? state.data.data : [];
@@ -103,7 +105,11 @@ export default function AlertInboxPage() {
     finally { if (my === seq.current) setLoading(false); }
   }, [filter]);
 
-  useEffect(() => { setRows([]); setPage(null); load(); }, [load]);
+  // A changed filter drops the rows of the old one while rendering; the
+  // loader then fetches the new first page.
+  const [rowsFilter, setRowsFilter] = useState(filter);
+  if (rowsFilter !== filter) { setRowsFilter(filter); setRows([]); setPage(null); }
+  useLoadOnChange(load);
 
   const markRead = async (ev) => {
     setBusy(ev.id);

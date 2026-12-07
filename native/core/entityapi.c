@@ -6,7 +6,7 @@
 #include "entity_vec.h"           /* the hybrid search's vector arm */
 #include "qembed.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -67,7 +67,6 @@ static long count1_t(sqlite3 *h, const char *sql, const char *tenant) {
  * breaks. Only /api/sources/:id/logs had to change shape, because a bare JSON
  * array has nowhere to put any of this — see miscapi.c. */
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* Step-and-finalize a prepared COUNT(*). -1 when the count could not be taken,
  * which the envelope must render as null: rule 1 forbids reporting a number we
@@ -90,7 +89,7 @@ static void add_page_meta(cJSON *o, int limit, int offset, long total,
   else           cJSON_AddNumberToObject(page, "total", (double)total);
   cJSON_AddItemToObject(o, "page", page);
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters ? filters : cJSON_CreateObject());
@@ -660,8 +659,8 @@ char *entityapi_search_hybrid(db_handle *db, const char *q, const char *type,
 
 /* The sem_spawn shape (semsearchapi.h): parses its own query string. */
 static int ent_qs(const char *qs, const char *k, char *out, size_t cap, int *too_long) {
-  struct mg_str s = mg_str(qs ? qs : "");
-  int n = mg_http_get_var(&s, k, out, cap);
+  hs_str s = hs_cstr(qs ? qs : "");
+  int n = hs_get_var(&s, k, out, cap);
   if (n == -3) *too_long = 1;
   if (n <= 0) out[0] = 0;
   return n > 0;

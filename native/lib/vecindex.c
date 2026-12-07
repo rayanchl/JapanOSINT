@@ -13,23 +13,12 @@
 #include <string.h>
 #include <stdarg.h>
 #include <sys/time.h>
+#include "joenv.h"
+#include "joclock.h"
 
 /* Failed rows listed in a coverage block. The count is always complete. */
 #define FAIL_SAMPLE 5
 
-static long env_long(const char *k, long dflt) {
-  const char *v = getenv(k);
-  if (!v || !*v) return dflt;
-  char *end = NULL;
-  long n = strtol(v, &end, 10);
-  return (end && end != v) ? n : dflt;
-}
-
-static long long wall_ms(void) {
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  return (long long)tv.tv_sec * 1000LL + tv.tv_usec / 1000;
-}
 
 /* Append to a fixed SQL buffer. On the first append that would not fit, *ok
  * goes to 0 and nothing more is written: a cut-off statement is never run —
@@ -113,8 +102,8 @@ int vecindex_live_model(char *out, size_t cap) {
   static char cached[256], cached_base[512];
   static long long cached_at = 0;
   const char *base = vecindex_base_url();
-  long long now = wall_ms();
-  long ttl = env_long("JO_EMBED_MODEL_CHECK_TTL_MS", 10000);
+  long long now = jo_wall_ms();
+  long ttl = jo_env_long("JO_EMBED_MODEL_CHECK_TTL_MS", 10000, LONG_MIN, LONG_MAX);
   pthread_mutex_lock(&mu);
   if (base && cached_at && now - cached_at < ttl &&
       !strcmp(cached_base, base) && !getenv("JO_EMBED_MODEL")) {
@@ -153,8 +142,8 @@ int vecindex_live_query_model(char *out, size_t cap) {
   static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
   static char ok_b[512], ok_q[512];
   static long long ok_at = 0;
-  long long now = wall_ms();
-  long ttl = env_long("JO_EMBED_MODEL_CHECK_TTL_MS", 10000);
+  long long now = jo_wall_ms();
+  long ttl = jo_env_long("JO_EMBED_MODEL_CHECK_TTL_MS", 10000, LONG_MIN, LONG_MAX);
   pthread_mutex_lock(&mu);
   int hit = ok_at && now - ok_at < ttl && !strcmp(ok_b, b) && !strcmp(ok_q, q);
   pthread_mutex_unlock(&mu);

@@ -19,6 +19,7 @@
 #include "core/httpclient.h"
 #include "../../source.h"
 #include "embed_stub.h"
+#include "free_port.h"
 
 #include <assert.h>
 
@@ -107,9 +108,10 @@ int main(void) {
   }
   printf("  inert: nothing embedded, the rule states it cannot fire and why: ok\n");
 
-  if (estub_start(18480, 64, "stub-bow") != 0) {
-    printf("  SKIP: embedding stub did not start (python3?)\n");
-    return 0;
+  if (estub_start(jo_free_port(), 64, "stub-bow") != 0) {
+    /* The stubbed half is most of this test: not starting is a FAILURE. */
+    printf("FAIL  test_alert_semantic: embedding stub did not start (python3?)\n");
+    return 1;
   }
   estub_use();
   /* the intel index first, so the rule vector can be checked against its model */

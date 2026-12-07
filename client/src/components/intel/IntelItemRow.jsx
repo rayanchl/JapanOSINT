@@ -4,6 +4,7 @@ import { Pill, cx } from '../ui/kit.jsx';
 import SaveStarButton from '../saved/SaveStarButton.jsx';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
 import { relativeTime } from '../../utils/time.js';
+import { isNoticeType, noticeTone } from '../../utils/sourceFormat.js';
 
 export function itemHref(uid) { return `/intel/items/${encodeURIComponent(uid)}`; }
 
@@ -26,19 +27,22 @@ export default function IntelItemRow({ item, showSource = true, view = 'original
   // The server attaches the rerank breakdown as `rerank` {bm25,trust,decay,
   // score} (intelapi.c); there is no `item.score`, so this pill never showed.
   const score = item.rerank;
+  const notice = isNoticeType(item.record_type);
   return (
     <div
       role="link"
       tabIndex={0}
       onClick={() => navigate(itemHref(uid), { state: { item } })}
       onKeyDown={(e) => { if (e.key === 'Enter') navigate(itemHref(uid), { state: { item } }); }}
-      className={cx('rounded-[10px] border border-osint-border bg-osint-surface hover:border-accent/50 cursor-pointer transition-colors', dense ? 'px-3 py-2' : 'p-3')}
+      data-notice={notice ? 'true' : undefined}
+      className={cx('rounded-[10px] border bg-osint-surface hover:border-accent/50 cursor-pointer transition-colors', notice ? 'border-dashed border-osint-muted/50' : 'border-osint-border', dense ? 'px-3 py-2' : 'p-3')}
     >
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-osint-muted font-mono mb-0.5">
             {showSource && <span className="text-accent truncate max-w-[220px]">{item.provenance?.source_name || item.source_id}</span>}
-            {item.record_type && <Pill>{item.record_type}</Pill>}
+            {notice && <Pill tone={noticeTone(item.record_type)} title="The engine's own note about this source's fetch — not a finding">engine notice</Pill>}
+            {item.record_type && <Pill tone={notice ? noticeTone(item.record_type) : undefined}>{item.record_type}</Pill>}
             {item.language && <Pill>{item.language}</Pill>}
             {when && <span title={when}>{relativeTime(when)}</span>}
             {item.lat != null && item.lon != null && <span title="geolocated">◎ {Number(item.lat).toFixed(3)}, {Number(item.lon).toFixed(3)}</span>}
@@ -65,10 +69,10 @@ export default function IntelItemRow({ item, showSource = true, view = 'original
             </div>
           )}
         </div>
-        <div className="flex items-center gap-1 flex-shrink-0" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        {!notice && <div className="flex items-center gap-1 flex-shrink-0" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
           <SaveStarButton size="sm" item={{ kind: 'intel_item', refId: uid, displayName: displayTitle(item), link: item.link, lat: item.lat ?? undefined, lon: item.lon ?? undefined }} />
           <PinToCaseButton refType="intel_item" refId={uid} label={displayTitle(item)} size="sm">{''}</PinToCaseButton>
-        </div>
+        </div>}
       </div>
     </div>
   );

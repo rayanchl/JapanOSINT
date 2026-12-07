@@ -46,7 +46,7 @@ enum BackgroundRefresh {
 
     /// The ONLY work these tasks do is refresh the widget snapshot, and that
     /// snapshot lives in the App Group container. While the App Group is not
-    /// wired up (see `ios/EXTENSION_TARGETS_TODO.md`) every wake-up would fetch
+    /// available to the process (unsigned build, see `ios/EXTENSIONS.md`) every wake-up would fetch
     /// the inbox over the network and then discard the result — spending the
     /// system's background budget, and the user's battery and data, on a write
     /// that cannot land. So the whole subsystem stays dark until the container

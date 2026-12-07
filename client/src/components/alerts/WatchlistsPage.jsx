@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LuRefreshCw, LuEye, LuTrash2, LuPencil, LuX } from 'react-icons/lu';
 import { usePaged } from '../../hooks/useCases.js';
@@ -166,12 +166,16 @@ function WatchlistEditor({ open, watchlist, onClose, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    if (!open) return;
-    setName(watchlist?.name || '');
-    setSelected((watchlist?.entity_ids || []).map((id) => ({ id })));
-    setQ(''); setError(null);
-  }, [open, watchlist]);
+  // (Re)opening, or a different watchlist, re-seeds the draft (derived while rendering).
+  const [seeded, setSeeded] = useState(null);
+  if (!seeded || seeded.open !== open || seeded.watchlist !== watchlist) {
+    setSeeded({ open, watchlist });
+    if (open) {
+      setName(watchlist?.name || '');
+      setSelected((watchlist?.entity_ids || []).map((id) => ({ id })));
+      setQ(''); setError(null);
+    }
+  }
 
   const add = (e) => {
     if (selected.some((s) => s.id === e.entity_id)) return;

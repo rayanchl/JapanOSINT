@@ -204,7 +204,7 @@ char *casesapi_ex(db_handle *db, const tenant_ctx *t, const char *method,
  *
  *   // ---- Roadmap 14: /api/cases subtree (tenant-scoped analyst workspace) ----
  *   if (eq(u, "/api/cases") || starts(u, "/api/cases/")) {
- *     struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *     hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *     char xtid[128] = {0};
  *     if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *     tenant_ctx tc;
@@ -219,7 +219,7 @@ char *casesapi_ex(db_handle *db, const tenant_ctx *t, const char *method,
  *       memcpy(rest, u.buf + 11, rl);
  *       char *sl = strchr(rest, '/');
  *       if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
- *       mg_url_decode(rest, strlen(rest), cid, sizeof cid, 0);
+ *       hs_url_decode(rest, strlen(rest), cid, sizeof cid, 0);
  *     }
  *     char meth[12] = {0};
  *     size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -229,11 +229,11 @@ char *casesapi_ex(db_handle *db, const tenant_ctx *t, const char *method,
  *       memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; }
  *
  *     char qst[32]={0}, qrt[32]={0}, qri[512]={0}, qcu[512]={0}, qli[16]={0};
- *     mg_http_get_var(&hm->query, "status",   qst, sizeof qst);
- *     mg_http_get_var(&hm->query, "ref_type", qrt, sizeof qrt);
- *     mg_http_get_var(&hm->query, "ref_id",   qri, sizeof qri);
- *     mg_http_get_var(&hm->query, "cursor",   qcu, sizeof qcu);
- *     int hl = mg_http_get_var(&hm->query, "limit", qli, sizeof qli);
+ *     hs_get_var(&hm->query, "status",   qst, sizeof qst);
+ *     hs_get_var(&hm->query, "ref_type", qrt, sizeof qrt);
+ *     hs_get_var(&hm->query, "ref_id",   qri, sizeof qri);
+ *     hs_get_var(&hm->query, "cursor",   qcu, sizeof qcu);
+ *     int hl = hs_get_var(&hm->query, "limit", qli, sizeof qli);
  *     cases_query cq;
  *     cq.status   = qst[0] ? qst : NULL;
  *     cq.ref_type = qrt[0] ? qrt : NULL;
@@ -244,7 +244,7 @@ char *casesapi_ex(db_handle *db, const tenant_ctx *t, const char *method,
  *     int status = 200;
  *     char *body = casesapi(g_db, &tc, meth, cid, act, bdy, &cq, &status);
  *     free(bdy);
- *     if (!body && status == 204) { mg_http_reply(c, 204, "", ""); return; }
+ *     if (!body && status == 204) { hs_reply(c, 204, "", ""); return; }
  *     if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
  *     reply_json(c, status, body); free(body); return;
  *   }

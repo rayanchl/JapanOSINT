@@ -11,6 +11,8 @@
 #include <ctype.h>
 #include <time.h>
 #include <math.h>
+#include "lib/joenv.h"
+#include "../lib/jocore.h"
 #define UA "JapanOSINT/1.0 (github.com/rayanchl/JapanOSINT)"
 
 static cJSON *rate_num(long su,long fa){ long t=su+fa;
@@ -33,7 +35,6 @@ static void col_real(cJSON *o, const char *k, sqlite3_stmt *s, int i){
   if (sqlite3_column_type(s,i)==SQLITE_NULL) cJSON_AddNullToObject(o,k);
   else cJSON_AddNumberToObject(o,k,sqlite3_column_double(s,i));
 }
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 /* Build a {"error":"code"} body (malloc'd). */
 static char *err_json(const char *code){
   cJSON *o=cJSON_CreateObject(); cJSON_AddStringToObject(o,"error",code);
@@ -289,7 +290,7 @@ char *maintenance_list(db_handle *db, const char *name, const char *source_id,
 
   cJSON *pg=NULL;
   cJSON *arr=ml_page(db->h,L,arg,limit,offset,&pg);
-  char ts[40]; jo_iso_now_ms(ts,sizeof ts);
+  char ts[40]; jo_iso_now(ts,sizeof ts);
   cJSON *o=cJSON_CreateObject();
   cJSON_AddItemToObject(o,"data",arr);
   cJSON_AddItemToObject(o,"page",pg);
@@ -345,7 +346,7 @@ char *maintenance_digest(db_handle *db, int hours) {
   }
   sqlite3_finalize(s);
 
-  char ts[40]; jo_iso_now_ms(ts,sizeof ts);
+  char ts[40]; jo_iso_now(ts,sizeof ts);
   cJSON *o=cJSON_CreateObject();
   cJSON_AddStringToObject(o,"generated_at",ts);
   cJSON_AddNumberToObject(o,"window_hours",hours);
@@ -375,10 +376,8 @@ char *maintenance_digest(db_handle *db, int hours) {
   /* llmConcurrencySnapshot — C LLM runtime has no shared queue gauge; report
    * the configured limits with zeroed live counters (honest, stable shape). */
   cJSON *cc=cJSON_CreateObject();
-  int hl=getenv("LLM_HEAVY_CONCURRENCY")?atoi(getenv("LLM_HEAVY_CONCURRENCY")):1;
-  int ml=getenv("LLM_MID_CONCURRENCY")?atoi(getenv("LLM_MID_CONCURRENCY")):2;
-  if (hl<1)hl=1;
-  if (ml<1)ml=1;
+  int hl=jo_env_int("LLM_HEAVY_CONCURRENCY",1,1,INT_MAX);
+  int ml=jo_env_int("LLM_MID_CONCURRENCY",2,1,INT_MAX);
   cJSON *hv=cJSON_CreateObject();
   cJSON_AddNumberToObject(hv,"limit",hl); cJSON_AddNumberToObject(hv,"inflight",0);
   cJSON_AddNumberToObject(hv,"waiting",0); cJSON_AddItemToObject(cc,"heavy",hv);
@@ -422,7 +421,7 @@ char *maintenance_source_detail(db_handle *db, const char *source_id){
   sqlite3_finalize(s);
   if (!src) return NULL;  /* unknown source → caller replies 404 */
 
-  char ts[40]; jo_iso_now_ms(ts,sizeof ts);
+  char ts[40]; jo_iso_now(ts,sizeof ts);
   cJSON *o=cJSON_CreateObject();
   cJSON_AddStringToObject(o,"generated_at",ts);
   cJSON_AddItemToObject(o,"source",src);
@@ -784,4 +783,4 @@ char *maintenance_requeue_anomaly(db_handle *db, long anomaly_id, int *status){
   *status=200; return j;
 }
 
-/* ── tiny TTL JSON cache (single-threaded mongoose loop) ─────────────── */
+/* ── tiny TTL JSON cache (single-threaded event loop) ─────────────── */

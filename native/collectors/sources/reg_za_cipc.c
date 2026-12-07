@@ -59,7 +59,7 @@ static const int NPORTAL = (int)(sizeof(PORTALS) / sizeof(PORTALS[0]));
  * and jo_emit_anchors already discloses whatever it trims.) */
 #define ZA_TOTAL_CAP     500  /* exhaustive-ok: whole-run emit cap; the sweep it
                                * cuts short is reported as a truncation notice */
-#define ZA_PER_PORT_CAP  15   /* at most ~15 hits per portal                  */
+#define ZA_PER_PORT_CAP  15   /* exhaustive-ok: per-page cap; jo_emit_anchors_ex emits a collector-truncation-notice with emitted-of-matched when it trims */
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *e = ctx->entity;

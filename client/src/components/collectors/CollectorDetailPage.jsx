@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { LuRefreshCw } from 'react-icons/lu';
 import { api } from '../../api/client.js';
@@ -48,23 +48,61 @@ function SourceTable({ items }) {
   );
 }
 
+/* Rows ALSO listed under this collector (core/also_listed.def): their home is another collector, and
+ * each says WHY it is here — the publisher's own label. Never mixed into the own list above. */
+export function AlsoListedSection({ count, path }) {
+  const also = useApi(count > 0 ? path : null);
+  if (!(count > 0)) return null;
+  const rows = Array.isArray(also.data?.data) ? also.data.data : [];
+  return (
+    <section aria-label="Also listed here">
+      <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">Also listed here ({fmtCount(count)})</div>
+      <p className="text-[11px] text-osint-muted mb-2">Open-data rows whose publisher&apos;s own labels name this subject as well as another. Their home is the collector shown; they are not counted in this collector&apos;s totals.</p>
+      {also.loading && !also.data && <LoadingState label="Loading also-listed sources…" />}
+      {also.error && <ErrorNotice error={also.error} title="Could not load the also-listed sources" onRetry={also.reload} />}
+      {rows.length > 0 && (
+        <Card padded={false} className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <caption className="sr-only">Sources also listed under this collector</caption>
+            <thead><tr className="border-b border-osint-border text-osint-muted uppercase tracking-wider text-left">
+              <th scope="col" className="px-3 py-2">Source</th><th scope="col" className="px-3 py-2">Home collector</th><th scope="col" className="px-3 py-2">Why it is listed here</th>
+            </tr></thead>
+            <tbody>{rows.map((r) => (
+              <tr key={r.id} className="border-b border-osint-border/40 hover:bg-white/5">
+                <td className="px-3 py-2 min-w-[220px]"><Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-osint-text hover:text-accent">{r.name || r.id}</Link><div className="font-mono text-[10px] text-osint-muted truncate max-w-[360px]" title={r.id}>{r.id}</div></td>
+                <td className="px-3 py-2 font-mono text-[11px]"><Link to={`/console/collectors/${encodeURIComponent(r.collector)}`} className="text-osint-muted hover:text-accent">{r.collector_label || r.collector}</Link></td>
+                <td className="px-3 py-2 text-[11px]">{r.also_listed?.basis || ''}</td>
+              </tr>))}</tbody>
+          </table>
+        </Card>
+      )}
+      {also.data && <BoundNote shown={rows.length} total={also.data.page?.total} more={also.data.page?.has_more} noun="also-listed sources" />}
+    </section>
+  );
+}
+
 export default function CollectorDetailPage() {
   const { key } = useParams();
   const [sp, setSp] = useSearchParams();
   const q = sp.get('q') || '';
   const sort = sp.get('sort') || 'name';
   const [draft, setDraft] = useState(q);
-  useEffect(() => { setDraft(q); }, [q]);
+  // The URL's q drives the box: re-seed the draft when it changes (derived while rendering).
+  const [draftQ, setDraftQ] = useState(q);
+  if (draftQ !== q) { setDraftQ(q); setDraft(q); }
   const base = `/api/collectors/${encodeURIComponent(key)}?limit=50${q ? `&q=${encodeURIComponent(q)}` : ''}&sort=${encodeURIComponent(sort)}`;
   const head = useApi(base);
   const [rows, setRows] = useState([]);
   const [page, setPage] = useState(null);
   const [more, setMore] = useState({ busy: false, error: null });
-  useEffect(() => {
+  // A fresh head response replaces the paged rows (derived while rendering).
+  const [rowsOf, setRowsOf] = useState(null);
+  if (rowsOf !== head.data) {
     const src = head.data?.sources;
+    setRowsOf(head.data);
     setRows(Array.isArray(src?.data) ? src.data : []);
     setPage(src?.page || null);
-  }, [head.data]);
+  }
   const loadMore = async () => {
     if (!page?.has_more) return;
     setMore({ busy: true, error: null });
@@ -112,6 +150,7 @@ export default function CollectorDetailPage() {
             ['scheduled / pivots', `${fmtCount(c.scheduled)} / ${fmtCount(c.pivots)}`],
             c.unreachable > 0 && ['unreachable (rule 3)', fmtCount(c.unreachable)],
             c.internal > 0 && ['internal pods', fmtCount(c.internal)],
+            c.also_listed?.sources > 0 && ['also listed here (not in the totals)', fmtCount(c.also_listed.sources)],
             ['items stored', fmtCount(c.items)],
             ['notices stored', fmtCount(c.notices)],
             ['last fetched', c.last_fetched ? relativeTime(c.last_fetched) : 'never'],
@@ -151,6 +190,8 @@ export default function CollectorDetailPage() {
           {grouped.rest.length > 0 && <div><div className="text-[10px] uppercase tracking-wider text-osint-muted mb-1">other · {fmtCount(grouped.rest.length)} shown</div><SourceTable items={grouped.rest} /></div>}
         </div>
       ) : rows.length > 0 && <SourceTable items={rows} />}
+      <AlsoListedSection count={c.also_listed?.sources || 0}
+        path={`/api/sources/search?${isGroup ? 'group' : 'collector'}=${encodeURIComponent(c.key)}&include_also=only&limit=500&sort=name`} />
       {rows.length > 0 && <PagedFooter shown={rows.length} total={page?.total} hasMore={page?.has_more} busy={more.busy} onMore={loadMore} error={more.error} noun="sources" />}
     </Page>
   );

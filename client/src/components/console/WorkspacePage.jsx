@@ -6,7 +6,7 @@ import { useAuth } from '../../auth/AuthContext.jsx';
 import { KeyPolicySheet } from './ApiKeysPage.jsx';
 import ReportTemplateTab from './ReportTemplateTab.jsx';
 import {
-  Page, Section, Row, Card, Pill, Button, Input, Field, Select, Segmented,
+  Page, Section, Row, Pill, Button, Input, Field, Select, Segmented,
   ConfirmDialog, ErrorNotice, EmptyState, LoadingState, Spinner, cx, toast,
 } from '../ui/kit.jsx';
 

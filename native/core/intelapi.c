@@ -16,6 +16,7 @@
 #include <math.h>
 #include "source_trust.h"
 #include "../lib/jocore.h"   /* jo_iso_now */
+#include "lib/joenv.h"
 
 /* explicit column order shared by item-by-uid and list-items so rows can be
  * read by fixed index (== rowToItem field access in intelStore.js). */
@@ -47,7 +48,6 @@ static void add_str_or_null(cJSON *o, const char *k, const char *v) {
   cJSON_AddItemToObject(o, k, v ? cJSON_CreateString(v) : cJSON_CreateNull());
 }
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 
 
@@ -193,19 +193,6 @@ char *intelapi_item_by_uid(db_handle *db, const char *uid) {
 
 enum { SORT_DATE = 0, SORT_RELEVANCE, SORT_TRUST };
 
-static long env_long(const char *k, long dflt, long lo, long hi) {
-  const char *v = getenv(k);
-  if (!v || !*v) return dflt;
-  long x = atol(v);
-  if (x < lo) x = lo;
-  if (x > hi) x = hi;
-  return x;
-}
-static double env_double(const char *k, double dflt) {
-  const char *v = getenv(k);
-  if (!v || !*v) return dflt;
-  return atof(v);
-}
 
 /* Source-trust table, cached for JO_RERANK_TRUST_TTL seconds (default 300).
  * source_trust_load() is two GROUP BYs over fetch_log — cheap per /api/status
@@ -216,7 +203,7 @@ static const source_trust *trust_table(db_handle *db, int *n_out) {
   static int n = 0;
   static time_t at = 0;
   time_t now = time(NULL);
-  long ttl = env_long("JO_RERANK_TRUST_TTL", 300, 0, 86400);
+  long ttl = jo_env_long("JO_RERANK_TRUST_TTL", 300, 0, 86400);
   if (!tbl || now - at >= ttl) {
     free(tbl); tbl = NULL; n = 0;
     tbl = source_trust_load(db, &n);
@@ -485,8 +472,8 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
       "are no full-text hits to rank");
   }
 
-  long window = env_long("JO_RERANK_WINDOW", 500, 10, 5000);
-  long total_cap = env_long("JO_TOTAL_CAP", 10000, 100, 10000000);
+  long window = jo_env_long("JO_RERANK_WINDOW", 500, 10, 5000);
+  long total_cap = jo_env_long("JO_TOTAL_CAP", 10000, 100, 10000000);
   int fetch_n = sort == SORT_TRUST ? (int)window : safe;
 
   /* FROM clause. With q the FTS hits come from an inner query that also
@@ -542,9 +529,9 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
   /* Trust rerank inputs, loaded once per call. */
   int ntrust = 0;
   const source_trust *ttab = sort == SORT_TRUST ? trust_table(db, &ntrust) : NULL;
-  double half_life = env_double("JO_RERANK_HALFLIFE_DAYS", 90.0);
-  double decay_floor = env_double("JO_RERANK_DECAY_FLOOR", 0.10);
-  double unrated = env_double("JO_RERANK_UNRATED_FACTOR", 0.75);
+  double half_life = jo_env_double("JO_RERANK_HALFLIFE_DAYS", 90.0, -DBL_MAX, DBL_MAX);
+  double decay_floor = jo_env_double("JO_RERANK_DECAY_FLOOR", 0.10, -DBL_MAX, DBL_MAX);
+  double unrated = jo_env_double("JO_RERANK_UNRATED_FACTOR", 0.75, -DBL_MAX, DBL_MAX);
   if (half_life <= 0) half_life = 90.0;
   time_t now = time(NULL);
 
@@ -702,7 +689,7 @@ char *intelapi_list_items_st(db_handle *db, const intel_items_query *Q,
   add_str_or_null(filters, "sub_source_id", Q ? Q->sub_source_id : NULL);
   add_str_or_null(filters, "has_geom",      Q ? Q->has_geom : NULL);
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters);
@@ -809,12 +796,41 @@ char *intelapi_fts_match(const char *q, const char *q_alt) {
  * ORDER BY category, name → JSON array. Columns serialized by sqlite type
  * (INTEGER/REAL → number, TEXT → string, NULL → null) to mirror
  * better-sqlite3's row objects + JSON.stringify. */
-char *api_sources_list(db_handle *db) {
+static char *sources_list_impl(db_handle *db, int limit, int offset, int *total_out);
+char *api_sources_list(db_handle *db) { return sources_list_impl(db, 0, 0, NULL); }
+
+/* The bounded form: {data:[...], page:{limit,offset,total,has_more}}. */
+char *api_sources_list_page(db_handle *db, int limit, int offset) {
+  if (limit <= 0) return api_sources_list(db);
+  if (offset < 0) offset = 0;
+  int total = 0;
+  char *arr = sources_list_impl(db, limit, offset, &total);
+  if (!arr) return NULL;
+  size_t n = strlen(arr) + 160;
+  char *out = malloc(n);
+  if (!out) { free(arr); return NULL; }
+  int shown = 0; { cJSON *j = cJSON_Parse(arr); shown = j ? cJSON_GetArraySize(j) : 0; cJSON_Delete(j); }
+  snprintf(out, n, "{\"data\":%s,\"page\":{\"limit\":%d,\"offset\":%d,\"total\":%d,\"has_more\":%s}}",
+           arr, limit, offset, total, offset + shown < total ? "true" : "false");
+  free(arr);
+  return out;
+}
+
+static char *sources_list_impl(db_handle *db, int limit, int offset, int *total_out) {
   sqlite3_stmt *s;
+  if (total_out) {
+    *total_out = 0;
+    if (sqlite3_prepare_v2(db->h, "SELECT COUNT(*) FROM sources", -1, &s, NULL) == SQLITE_OK) {
+      if (sqlite3_step(s) == SQLITE_ROW) *total_out = sqlite3_column_int(s, 0);
+      sqlite3_finalize(s);
+    }
+  }
   if (sqlite3_prepare_v2(db->h,
-        "SELECT * FROM sources ORDER BY category, name", -1, &s, NULL)
+        "SELECT * FROM sources ORDER BY category, name LIMIT ?1 OFFSET ?2", -1, &s, NULL)
       != SQLITE_OK)
     return NULL;
+  sqlite3_bind_int(s, 1, limit > 0 ? limit : -1);
+  sqlite3_bind_int(s, 2, offset);
   int ncol = sqlite3_column_count(s);
   cJSON *arr = cJSON_CreateArray();
   while (sqlite3_step(s) == SQLITE_ROW) {
@@ -1265,7 +1281,7 @@ char *intelapi_intel_sources_view(db_handle *db, int limit, int offset,
     else cJSON_Delete(SR[i].obj);
   }
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddNumberToObject(meta, "total", nout);
@@ -1285,6 +1301,12 @@ char *intelapi_intel_sources_view(db_handle *db, int limit, int offset,
   cJSON *env = cJSON_CreateObject();
   cJSON_AddItemToObject(env, "data", data);
   cJSON_AddItemToObject(env, "meta", meta);
+  { cJSON *pg = cJSON_CreateObject();
+    cJSON_AddNumberToObject(pg, "limit", limit);
+    cJSON_AddNumberToObject(pg, "offset", offset);
+    cJSON_AddNumberToObject(pg, "total", nout);
+    cJSON_AddBoolToObject(pg, "has_more", windowed && offset + shown < nout);
+    cJSON_AddItemToObject(env, "page", pg); }
   char *js = cJSON_PrintUnformatted(env);
   cJSON_Delete(env);
   free(A); free(SR); free(B);
