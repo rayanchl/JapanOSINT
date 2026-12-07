@@ -33,6 +33,10 @@ static const hp_source HP2_EU_SOUTH[] = {
     .type = "scraped", .mode = HP_HTML, .free_tier = 1,
     .url = "https://www.consob.it/web/consob/ricerca?q={q}",
     .base = "https://www.consob.it", .filter_query = 1,
+    /* the search hits only (Liferay's result links carry assetEntryId); each
+     * is labelled by its own title attribute since 2026-12-06 — it used to
+     * store the hit's printed URL as its title (hptest 10f) */
+    .href_must = "assetEntryId=",
     .description = "CONSOB orders blacking out websites offering financial "
       "services abusively, its warning list of unauthorised intermediaries and "
       "its sanction resolutions against named firms and individuals" },

@@ -263,7 +263,10 @@ static const hp_source HP2_US_REG[] = {
     .portal = "https://www.consumerfinance.gov", .record_type = "us-consumer-complaint",
     .tags = "\"us\",\"finance\",\"complaints\"", .free_tier = 1,
     .url = "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
-           "?company={q}&size=100&frm=0&format=json",
+           /* no `format=json` (2026-12-06): the API answers it with 404
+            * {"detail":"Not found."} and the same query without it with the
+            * hits (179,790 for WELLS FARGO & COMPANY); JSON is its default */
+           "?company={q}&size=100&frm=0",
     .array_path = "hits.hits", .title_keys = "_source.issue,_source.company",
     .id_keys = "_source.complaint_id", .date_keys = "_source.date_received",
     .page_param = "frm", .page_size = 100, .page_start = 0,

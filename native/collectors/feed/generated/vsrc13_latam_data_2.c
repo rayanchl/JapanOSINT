@@ -280,13 +280,18 @@ VJSON_IDKEYS(lat_co_secop1_multas, "lat-co-secop1-multas", "Datos Abiertos Colom
   "ruta_de_proceso");
 
 /* Socrata row id, as on lat-co-extranjeros above: 500 of 500 distinct live. */
-VJSON_KEYED(lat_co_secop1_procesos, "lat-co-secop1-procesos", "Datos Abiertos Colombia - SECOP I procurement processes", "コロンビア：経済 - Datos Abiertos Colombia - SECOP I procurement processes",
+/* Keyed on $record since 2026-12-05 (was ":id"): the dataset is replaced
+ * wholesale, so every row id is re-minted on each refresh and the whole
+ * dataset was stored again; no publisher key reaches the distinct-record
+ * ceiling (docs/socrata-semantic-keys-2026-11-16.tsv). Byte-identical rows
+ * store once; a row the publisher revises arrives as a new record. */
+VJSON_IDKEYS(lat_co_secop1_procesos, "lat-co-secop1-procesos", "Datos Abiertos Colombia - SECOP I procurement processes", "コロンビア：経済 - Datos Abiertos Colombia - SECOP I procurement processes",
   "latam_data", "economy",
   "https://www.datos.gov.co/resource/f789-7hwg.json?$limit=500&$order=:id&$select=*,:id",
   "",
   "es", "[\"col\",\"economy\",\"data\"]", 86400,
   "Legacy SECOP I tender records, still the only source for older Colombian contracting.",
-  ":id");
+  "$record");
 
 /* Registry sweep 2026-10-22: 10,000 / 6,789. VJSON's id precedence
    list finds no field in this Socrata record, so it fell back and collapsed

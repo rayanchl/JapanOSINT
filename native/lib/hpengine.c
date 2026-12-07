@@ -153,12 +153,37 @@ static void hp_latlon_of(const char *e, char **lat, char **lon) {
   memcpy(*lon, b, n2); (*lon)[n2] = 0;
 }
 
+/* A two-part entity, "system:name" or "system/name": the text before the
+ * FIRST ':' or '/' (lower-cased) and everything after it, each URL-encoded.
+ * For an endpoint whose path takes two identifiers that one entity has to
+ * carry — deps.dev's /systems/{system}/packages/{name} — which before this
+ * could only be written by expanding the SAME entity twice (2026-12-06,
+ * DEPSDEV_V3_PACKAGE). Either half empty, or no separator: both NULL, and
+ * hp_needs_missing() keeps a {qa}/{qb} row from firing. An npm scope keeps
+ * its slash in the second half ("npm/@types/node" -> npm, @types/node). */
+static void hp_pair_of(const char *e, char **a, char **b) {
+  *a = *b = NULL;
+  if (!e) return;
+  while (*e == ' ') e++;
+  size_t n = strcspn(e, ":/");
+  if (n == 0 || !e[n] || !e[n + 1]) return;
+  char *head = malloc(n + 1);
+  if (!head) return;
+  for (size_t i = 0; i < n; i++) head[i] = (char)tolower((unsigned char)e[i]);
+  head[n] = 0;
+  *a = hp_urlenc(head);
+  *b = hp_urlenc(e + n + 1);
+  free(head);
+  if (!*a || !*b) { free(*a); free(*b); *a = *b = NULL; }
+}
+
 /* Derived forms of the pivot entity. Every pointer member is malloc'd or NULL.
  * The scalars below them drive the {date…} and {page}/{offset…} tokens. */
 typedef struct {
   char *raw, *enc, *digits, *cik10, *host, *user, *lower, *upper, *nospace,
        *key, *keyb64;
   char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
+  char *pa, *pb;     /* {qa}/{qb}: the halves of a "system:name" entity       */
   char *idx;         /* {idx}: the edition index_capture read off the index  */
   char *sqls;        /* {qsql}: the entity as a SQL string literal's inside  */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
@@ -259,6 +284,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
   free(v->lat); free(v->lon); free(v->idx); free(v->sqls);
+  free(v->pa); free(v->pb);
   memset(v, 0, sizeof *v);
 }
 
@@ -439,6 +465,7 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *U = hp_case_of(entity, 1); if (U) { v->upper = hp_urlenc(U); free(U); }
   char *ns = hp_nospace_of(entity); if (ns) { v->nospace = hp_urlenc(ns); free(ns); }
   hp_latlon_of(entity, &v->lat, &v->lon);
+  hp_pair_of(entity, &v->pa, &v->pb);
   /* {qsql}: for an entity placed INSIDE a quoted SQL string ('{qsql}'). A
    * quote or backslash is backslash-escaped (BigQuery and MySQL string
    * syntax), control characters are dropped, then the whole is URL-encoded
@@ -651,6 +678,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "qn"))     sub = v->nospace;
         else if (!strcmp(tok, "qlat"))   sub = v->lat;
         else if (!strcmp(tok, "qlon"))   sub = v->lon;
+        else if (!strcmp(tok, "qa"))     sub = v->pa;
+        else if (!strcmp(tok, "qb"))     sub = v->pb;
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
         else if (!strcmp(tok, "idx"))    sub = v->idx;
@@ -676,8 +705,10 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
 /* Does a template need a token we could not derive? (e.g. {qh} on a person's
  * name). Such a row must not fire a request against a half-built URL. */
 static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
-  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}", NULL };
-  const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon };
+  static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}",
+                                "{qa}", "{qb}", NULL };
+  const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon,
+                         v->pa, v->pb };
   if (!tmpl) return 0;
   for (int i = 0; toks[i]; i++)
     if (strstr(tmpl, toks[i]) && !vals[i]) return 1;
@@ -1237,33 +1268,9 @@ static const char *hp_pick_s(const cJSON *flat, const char *csv_keys,
        * merged second hop). Two byte-identical rows are one record under this
        * key, which is the ceiling any key has. */
       if (ident && !strcmp(tok, "$record")) {
-        /* Per-field hashes are SUMMED, so the key does not depend on the order
-         * the upstream happens to serialise its columns in. */
-        unsigned long long h = 0; int present = 0;
-        for (const cJSON *f = flat ? flat->child : NULL; f; f = f->next) {
-          if (!f->string || f->string[0] == ':' || f->string[0] == '_' ||
-              !strncmp(f->string, "detail.", 7)) continue;
-          char ps[64];
-          const char *v = hp_scalar_str(f, ps, sizeof ps);
-          if (!v || !*v) continue;
-          present++;
-          unsigned long long fh = 1469598103934665603ULL;
-          for (const unsigned char *c = (const unsigned char *)f->string; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
-          fh ^= 0x1f; fh *= 1099511628211ULL;
-          for (const unsigned char *c = (const unsigned char *)v; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
-          /* FINALISE before summing. FNV's last step is linear, so two raw
-           * field hashes whose values differ in their last character differ by
-           * a multiple of the prime — and one figure ending one digit higher
-           * beside another ending one lower then sums to the SAME key.
-           * Measured 2026-12-01 on Oakland's Form 460 summary: 100,032 rows,
-           * 97,258 distinct, 83,609 stored under the unmixed sum. */
-          fh ^= fh >> 30; fh *= 0xbf58476d1ce4e5b9ULL;
-          fh ^= fh >> 27; fh *= 0x94d049bb133111ebULL;
-          fh ^= fh >> 31;
-          h += fh;
-        }
-        if (!present) continue;
-        snprintf(scratch, cap, "r:%016llx", (unsigned long long)h);
+        /* jo_record_key() (lib/jocore.h) is the one copy; the VJSON_IDKEYS
+         * shim reads it too. */
+        if (!jo_record_key(flat, scratch, cap)) continue;
         return scratch;
       }
       /* `a+b+c` is a COMPOSITE: every named part joined with '|', in order.
@@ -4759,6 +4766,25 @@ static int hp_run_html(hp_run_state *st, const char *html) {
       }
       if (a.text_len < 3) { st->sh_unlabelled++; continue; }
     }
+    /* Visible text that IS a URL does not name the record: CONSOB's search
+     * prints each hit's own (truncated) link above its title, and the row
+     * stored "https://www.consob.it/…port...COM_TOYOTA TSUSHO METALS LTD"
+     * (2026-12-06, hptest 10f). The anchor's own title attribute, when it has
+     * one, is the label the page gives it. */
+    if (!strncasecmp(a.text, "http://", 7) || !strncasecmp(a.text, "https://", 8)) {
+      const char *tag = a.href;
+      while (tag > html && *tag != '<') tag--;
+      const char *gt = strchr(a.href + a.href_len, '>');
+      char t[sizeof a.text], ta[2048];
+      size_t tl = gt ? (size_t)(gt - tag) + 1 : 0;
+      if (tl > 0 && tl < sizeof ta) {
+        memcpy(ta, tag, tl); ta[tl] = 0;
+        if (html_attr(ta, "title", t, sizeof t) && strlen(t) >= 3) {
+          snprintf(a.text, sizeof a.text, "%s", t);
+          a.text_len = strlen(a.text);
+        }
+      }
+    }
     if (s->filter_query && st->vars->raw &&
         !hp_icontains(a.text, st->vars->raw) && !hp_icontains(href, st->vars->raw))
       continue;
@@ -7333,7 +7359,7 @@ static void hp_desc_int(cJSON *o, const char *k, int v) {
  * POST-body form; the rest are the {q…} family hp_vars renders. */
 static void hp_desc_tokens(cJSON *arr, const char *tmpl) {
   static const char *toks[] = { "{q}", "{qd}", "{qc}", "{qh}", "{qu}", "{ql}",
-                                "{qU}", "{qn}", "{qsql}", "{qlat}", "{qlon}",
+                                "{qU}", "{qn}", "{qsql}", "{qlat}", "{qlon}", "{qa}", "{qb}",
                                 "{Q}", NULL };
   if (!tmpl) return;
   for (int i = 0; toks[i]; i++) {

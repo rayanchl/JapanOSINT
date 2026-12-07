@@ -27,6 +27,7 @@
 #define JO_VJSON_IDKEYS_INC
 #include "_verified_macros.inc"
 #include "lib/pagewalk.h"
+#include "lib/jocore.h"       /* jo_record_key() — the $record identity */
 
 typedef struct { intel_sink *inner; const char *sid; const char *keys; } vidk_ctx;
 
@@ -69,6 +70,21 @@ static inline int vidk_emit(struct intel_sink *s, const intel_item *it) {
     return c->inner->emit(c->inner, it);
   cJSON *p = cJSON_Parse(it->properties_json);
   if (!p) return c->inner->emit(c->inner, it);
+
+  /* `$record`: the key is a hash of the record's own fields (jo_record_key,
+   * lib/jocore.h) — for a dataset with no identifier whose platform row id is
+   * re-minted on every refresh. Same token and same hash as hpengine's. */
+  if (!strcmp(c->keys, "$record")) {
+    char rkey[24], ruid[256];
+    int got = jo_record_key(p, rkey, sizeof rkey);
+    cJSON_Delete(p);
+    if (!got) return c->inner->emit(c->inner, it);
+    snprintf(ruid, sizeof ruid, "%s|%s", c->sid, rkey);
+    intel_item rcopy = *it;
+    rcopy.uid = ruid;
+    rcopy.remote_key = rkey;
+    return c->inner->emit(c->inner, &rcopy);
+  }
 
   char *key = NULL;
   size_t len = 0, cap = 0;

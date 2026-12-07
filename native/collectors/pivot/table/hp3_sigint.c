@@ -28,6 +28,10 @@ static const hp_source HP3_SIGINT[] = {
     .tags = "\"sigint\",\"radio\",\"callsign\",\"us\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://callook.info/{qU}/json",
+    /* an unlicensed callsign answers {"status":"INVALID"} at HTTP 200; with
+     * nothing required it was stored as a licence record, success=1 (pivot
+     * sweep 2026-12-04, finding C; hptest 10d). Every licence has one. */
+    .require_keys = "current.callsign",
     .description = "The full FCC amateur licence record behind a US callsign: "
       "licensee name and mailing address, operator class, grant, expiry "
       "and effective dates, previous callsigns, FRN and the ULS file "

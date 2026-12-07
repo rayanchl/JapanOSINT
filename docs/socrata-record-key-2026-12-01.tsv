@@ -28,5 +28,5 @@ JO29B_NJ_ETHICS_FINAL_DECISIONS	720	719	720	719	MATCH: stored equals the distinc
 DE_LICENSE_DISCIPLINARY_ACTIONS	8512	8344	8512	8344	MATCH: stored equals the distinct-record count read directly the same day
 JO29B_OAKLAND_460_SUMMARY	100032	97258	100032	97258	MATCH: stored equals the distinct-record count read directly the same day
 JO29B_HI_CANDIDATE_EXPENDITURES	168724	168069			no direct count taken (dataset over 35,000 rows or read over a cycle)
-eur-soc-cat-3gwy-ph5m					NOT CHANGED: a VJSON row; $record is an hpengine token
-lat-co-secop1-procesos					NOT CHANGED: a VJSON row; $record is an hpengine token
+eur-soc-cat-3gwy-ph5m	333	331	333	331	MATCH 2026-12-05: VJSON_IDKEYS "$record"; stored equals the distinct-record count read directly the same day
+lat-co-secop1-procesos	10000	9745	10000	9745	MATCH 2026-12-05: VJSON_IDKEYS "$record"; the run's own 20 pages read directly hold 9,745 distinct records
