@@ -6574,7 +6574,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_248E910E44", .name = "data.laregion.fr — Schéma Régional de Cohérence Ecologique - "
       "Trame bleue, cours d'eau - linéaire",
     .name_ja = "data.laregion.fr — Schéma Régional de Cohérence Ecologique - Trame bleue, cours d'eau - linéaire",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8289,7 +8289,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F7D8F91376", .name = "data.toulouse-metropole.fr — Orthophotoplan 2019",
     .name_ja = "data.toulouse-metropole.fr — Orthophotoplan 2019",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8966,7 +8966,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_BE2B24FD78", .name = "data.toulouse-metropole.fr — Orthophotoplan 2024",
     .name_ja = "data.toulouse-metropole.fr — Orthophotoplan 2024",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9046,7 +9046,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_E073872BAA", .name = "data.toulouse-metropole.fr — Photo aérienne Commune de "
       "Bruguières",
     .name_ja = "data.toulouse-metropole.fr — Photo aérienne Commune de Bruguières",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10915,7 +10915,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_FE5DF969CC", .name = "data.issy.com — Cartes d'identité et passeports, nombre de "
       "demandes et délais de délivrance",
     .name_ja = "data.issy.com — Cartes d'identité et passeports, nombre de demandes et délais de délivrance",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_population", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10977,7 +10977,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_63350310C3", .name = "data.issy.com — Mariages par mois à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Mariages par mois à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_population", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12010,7 +12010,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D6B347DA06", .name = "data.issy.com — Actes d'état civil effectués en ligne",
     .name_ja = "data.issy.com — Actes d'état civil effectués en ligne",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_population", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12073,7 +12073,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_AA68791FE3", .name = "data.issy.com — Population par grande tranches d'âge",
     .name_ja = "data.issy.com — Population par grande tranches d'âge",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_population", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12220,7 +12220,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5333805AAA", .name = "data.issy.com — Pacs par mois à Issy-les-Moulineaux",
     .name_ja = "data.issy.com — Pacs par mois à Issy-les-Moulineaux",
-    .category = "open-data", .portal = "https://data.issy.com/",
+    .category = "open-data", .collector = "hp3b63_euods_population", .portal = "https://data.issy.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12515,7 +12515,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_5D419960E9", .name = "data.rennesmetropole.fr — Prénoms - Cesson-Sévigné",
     .name_ja = "data.rennesmetropole.fr — Prénoms - Cesson-Sévigné",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_population", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13611,7 +13611,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_B9C6795585", .name = "data.rennesmetropole.fr — Jardins familiaux sur Rennes Métropole",
     .name_ja = "data.rennesmetropole.fr — Jardins familiaux sur Rennes Métropole",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19766,7 +19766,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_79E078E5F2", .name = "data.laregion.fr — Schéma Régional de Cohérence Ecologique - "
       "Trame bleue, cours d'eau – surface",
     .name_ja = "data.laregion.fr — Schéma Régional de Cohérence Ecologique - Trame bleue, cours d'eau – surface",
-    .category = "open-data", .portal = "https://data.laregion.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_environment", .portal = "https://data.laregion.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21033,7 +21033,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_D1901EE3FA", .name = "data.paysdelaloire.fr — Observatoire 2G, 3G, 4G, 5G",
     .name_ja = "data.paysdelaloire.fr — Observatoire 2G, 3G, 4G, 5G",
-    .category = "open-data", .portal = "https://data.paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_telecom", .portal = "https://data.paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22610,7 +22610,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_E52507B7D9", .name = "data.toulouse-metropole.fr — Orthophotoplan 2011",
     .name_ja = "data.toulouse-metropole.fr — Orthophotoplan 2011",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22709,7 +22709,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F673CA81C6", .name = "data.toulouse-metropole.fr — Photo aérienne Commune de Cugnaux",
     .name_ja = "data.toulouse-metropole.fr — Photo aérienne Commune de Cugnaux",
-    .category = "open-data", .portal = "https://data.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_geo", .portal = "https://data.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24601,7 +24601,7 @@ static const hp_source HP3B63_EUODS[] = {
   { .id = "JO63_EUODS_45FEB3460B", .name = "data.rennesmetropole.fr — Fréquentation du service éducatif des "
       "Archives de Rennes",
     .name_ja = "data.rennesmetropole.fr — Fréquentation du service éducatif des Archives de Rennes",
-    .category = "open-data", .portal = "https://data.rennesmetropole.fr/",
+    .category = "open-data", .collector = "hp3b63_euods_culture", .portal = "https://data.rennesmetropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38399,7 +38399,7 @@ static const hp_source HP3B63_EUODS[] = {
 
   { .id = "JO63_EUODS_F18C7D36E0", .name = "public.opendatasoft.com — Sites mobiles 2G, 3G, 4G - France",
     .name_ja = "public.opendatasoft.com — Sites mobiles 2G, 3G, 4G - France",
-    .category = "open-data", .portal = "https://public.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b63_euods_telecom", .portal = "https://public.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

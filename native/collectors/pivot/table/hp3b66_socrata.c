@@ -6085,7 +6085,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E2837AB986", .name = "bronx.lehman.cuny.edu - Film Permits",
     .name_ja = "bronx.lehman.cuny.edu - Film Permits",
-    .category = "open-data", .portal = "https://bronx.lehman.cuny.edu/",
+    .category = "open-data", .collector = "hp3b66_socrata_culture", .portal = "https://bronx.lehman.cuny.edu/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6373,7 +6373,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_25BB0395EE", .name = "bronx.lehman.cuny.edu - Evictions",
     .name_ja = "bronx.lehman.cuny.edu - Evictions",
-    .category = "open-data", .portal = "https://bronx.lehman.cuny.edu/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://bronx.lehman.cuny.edu/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7534,7 +7534,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_D7EB7C97D5", .name = "data.cincinnati-oh.gov - Code Enforcement",
     .name_ja = "data.cincinnati-oh.gov - Code Enforcement",
-    .category = "open-data", .portal = "https://data.cincinnati-oh.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_environment", .portal = "https://data.cincinnati-oh.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7632,7 +7632,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_919DDF376F", .name = "data.cincinnati-oh.gov - Vacant & Foreclosed Property "
       "Registration",
     .name_ja = "data.cincinnati-oh.gov - Vacant & Foreclosed Property Registration",
-    .category = "open-data", .portal = "https://data.cincinnati-oh.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://data.cincinnati-oh.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8825,7 +8825,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_F7A5ED2CDC", .name = "data.cincinnati-oh.gov - Housing Unit Activity",
     .name_ja = "data.cincinnati-oh.gov - Housing Unit Activity",
-    .category = "open-data", .portal = "https://data.cincinnati-oh.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://data.cincinnati-oh.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9042,7 +9042,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E287914D6A", .name = "www.datahub.va.gov - VetPop2023 County Data, 9L",
     .name_ja = "www.datahub.va.gov - VetPop2023 County Data, 9L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9061,7 +9061,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_4D4D4E73FA", .name = "www.datahub.va.gov - VetPop2023 Urban/Rural FY2023-2025",
     .name_ja = "www.datahub.va.gov - VetPop2023 Urban/Rural FY2023-2025",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9139,7 +9139,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_393D5E6C9A", .name = "www.datahub.va.gov - VetPop2023 National Estimates by Sex and "
       "Age Groups 2000 to 2023",
     .name_ja = "www.datahub.va.gov - VetPop2023 National Estimates by Sex and Age Groups 2000 to 2023",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9197,7 +9197,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_AE05B59571", .name = "www.datahub.va.gov - VetPop2023 National Data, 1L",
     .name_ja = "www.datahub.va.gov - VetPop2023 National Data, 1L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9216,7 +9216,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_CC16FE9497", .name = "www.datahub.va.gov - VetPop2023 State Data, 6L",
     .name_ja = "www.datahub.va.gov - VetPop2023 State Data, 6L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9354,7 +9354,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_2ADD680533", .name = "www.datahub.va.gov - VetPop2023 Urban/Rural by Poverty & "
       "Disability FY2023-2025",
     .name_ja = "www.datahub.va.gov - VetPop2023 Urban/Rural by Poverty & Disability FY2023-2025",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9550,7 +9550,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_E371EB3AE7", .name = "www.datahub.va.gov - VetPop2023 Urban Rural by Period of Service "
       "FY2023-2025",
     .name_ja = "www.datahub.va.gov - VetPop2023 Urban Rural by Period of Service FY2023-2025",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9569,7 +9569,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_6A7C724066", .name = "www.datahub.va.gov - VetPop2023 National Estimates 2000 to 2023",
     .name_ja = "www.datahub.va.gov - VetPop2023 National Estimates 2000 to 2023",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9588,7 +9588,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_3B08CC1268", .name = "www.datahub.va.gov - VetPop2023 State Estimates 2000 to 2023",
     .name_ja = "www.datahub.va.gov - VetPop2023 State Estimates 2000 to 2023",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9627,7 +9627,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_7AFF2C0CF7", .name = "www.datahub.va.gov - Veteran Population by State: FY2026",
     .name_ja = "www.datahub.va.gov - Veteran Population by State: FY2026",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9666,7 +9666,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_B9DD253595", .name = "www.datahub.va.gov - VetPop2023 National Period of Service Data, "
       "2L",
     .name_ja = "www.datahub.va.gov - VetPop2023 National Period of Service Data, 2L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9707,7 +9707,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_7A4766A4F1", .name = "www.datahub.va.gov - VetPop2023 Urban/Rural by Ethnicity "
       "FY2023-2025",
     .name_ja = "www.datahub.va.gov - VetPop2023 Urban/Rural by Ethnicity FY2023-2025",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9726,7 +9726,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_D95E3EA08B", .name = "www.datahub.va.gov - VetPop2023 Urban/Rural by Race FY2023-2025",
     .name_ja = "www.datahub.va.gov - VetPop2023 Urban/Rural by Race FY2023-2025",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9941,7 +9941,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_7ACAC624B0", .name = "www.datahub.va.gov - VetPop2023 National Branch of Service Data, "
       "4L",
     .name_ja = "www.datahub.va.gov - VetPop2023 National Branch of Service Data, 4L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9979,7 +9979,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_F88B5138AA", .name = "www.datahub.va.gov - Population Demographics ETL",
     .name_ja = "www.datahub.va.gov - Population Demographics ETL",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10079,7 +10079,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_7DCDB36FDF", .name = "www.datahub.va.gov - VBA Pension Recipients by POS and Residence "
       "2024",
     .name_ja = "www.datahub.va.gov - VBA Pension Recipients by POS and Residence 2024",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10118,7 +10118,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_577B3BBC7D", .name = "www.datahub.va.gov - VetPop2023 118th Congressional Districts, "
       "10L",
     .name_ja = "www.datahub.va.gov - VetPop2023 118th Congressional Districts, 10L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10197,7 +10197,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_07088CBD0E", .name = "www.datahub.va.gov - VetPop2023 State Period of Service Data, 7L",
     .name_ja = "www.datahub.va.gov - VetPop2023 State Period of Service Data, 7L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10294,7 +10294,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_3773AEF613", .name = "www.datahub.va.gov - VetPop2023 State Race/Ethnicity Data, 8L",
     .name_ja = "www.datahub.va.gov - VetPop2023 State Race/Ethnicity Data, 8L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10334,7 +10334,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_6891092A31", .name = "www.datahub.va.gov - VetPop2023 National Rank (Officer or "
       "Enlisted) Data, 5L",
     .name_ja = "www.datahub.va.gov - VetPop2023 National Rank (Officer or Enlisted) Data, 5L",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10416,7 +10416,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_8924EDB3E1", .name = "www.datahub.va.gov - VetPop Total Population by Sex",
     .name_ja = "www.datahub.va.gov - VetPop Total Population by Sex",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11321,7 +11321,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_D00655FCC7", .name = "opendata.howardcountymd.gov - Office on Aging & Independence "
       "Nutritional Report",
     .name_ja = "opendata.howardcountymd.gov - Office on Aging & Independence Nutritional Report",
-    .category = "open-data", .portal = "https://opendata.howardcountymd.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_health", .portal = "https://opendata.howardcountymd.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16427,7 +16427,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E5B7E5F019", .name = "data.marincounty.gov - Permanent Supportive Housing",
     .name_ja = "data.marincounty.gov - Permanent Supportive Housing",
-    .category = "open-data", .portal = "https://data.marincounty.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://data.marincounty.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21499,7 +21499,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_DDB8CE9B7D", .name = "data.auburnwa.gov - US Census Racial Breakdown Dataset",
     .name_ja = "data.auburnwa.gov - US Census Racial Breakdown Dataset",
-    .category = "open-data", .portal = "https://data.auburnwa.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.auburnwa.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21575,7 +21575,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_A8F6053663", .name = "data.auburnwa.gov - US Census Population Dataset",
     .name_ja = "data.auburnwa.gov - US Census Population Dataset",
-    .category = "open-data", .portal = "https://data.auburnwa.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.auburnwa.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21689,7 +21689,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_78E5170F8E", .name = "data.auburnwa.gov - US Census Gender Dataset",
     .name_ja = "data.auburnwa.gov - US Census Gender Dataset",
-    .category = "open-data", .portal = "https://data.auburnwa.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.auburnwa.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21919,7 +21919,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_F236C32C8E", .name = "data.auburnwa.gov - Poverty Demographics",
     .name_ja = "data.auburnwa.gov - Poverty Demographics",
-    .category = "open-data", .portal = "https://data.auburnwa.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.auburnwa.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24995,7 +24995,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_7946CB09D5", .name = "corstat.coronaca.gov - CorStat - Building Permits",
     .name_ja = "corstat.coronaca.gov - CorStat - Building Permits",
-    .category = "open-data", .portal = "https://corstat.coronaca.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://corstat.coronaca.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25170,7 +25170,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E7440FE91D", .name = "corstat.coronaca.gov - CorStat - Building Inspections",
     .name_ja = "corstat.coronaca.gov - CorStat - Building Inspections",
-    .category = "open-data", .portal = "https://corstat.coronaca.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://corstat.coronaca.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25648,7 +25648,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E47F913658", .name = "corstat.coronaca.gov - CorStat - Residential Building Permits",
     .name_ja = "corstat.coronaca.gov - CorStat - Residential Building Permits",
-    .category = "open-data", .portal = "https://corstat.coronaca.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://corstat.coronaca.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26787,7 +26787,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_B798609680", .name = "performance.princegeorgescountymd.gov - County Click Motorola "
       "Litter",
     .name_ja = "performance.princegeorgescountymd.gov - County Click Motorola Litter",
-    .category = "open-data", .portal = "https://performance.princegeorgescountymd.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_environment", .portal = "https://performance.princegeorgescountymd.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32589,7 +32589,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_3BFAFBAD6F", .name = "healthdata.nj.gov - Percentage of obese adults (20+), New "
       "Jersey, by year: Beginning 2011",
     .name_ja = "healthdata.nj.gov - Percentage of obese adults (20+), New Jersey, by year: Beginning 2011",
-    .category = "open-data", .portal = "https://healthdata.nj.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_health", .portal = "https://healthdata.nj.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32973,7 +32973,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_5817D94FCD", .name = "healthdata.nj.gov - Percent of women who report smoking while "
       "pregnant, New Jersey, by year: Beginning 2010",
     .name_ja = "healthdata.nj.gov - Percent of women who report smoking while pregnant, New Jersey, by year: Beginning 2010",
-    .category = "open-data", .portal = "https://healthdata.nj.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_health", .portal = "https://healthdata.nj.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34847,7 +34847,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_CF43212C0B", .name = "data.fultoncountyga.gov - Monthly Eviction Filings",
     .name_ja = "data.fultoncountyga.gov - Monthly Eviction Filings",
-    .category = "open-data", .portal = "https://data.fultoncountyga.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://data.fultoncountyga.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39303,7 +39303,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_72F5FE5ACB", .name = "data.richmondgov.com - Inbound 911 Calls (ending March 2020)",
     .name_ja = "data.richmondgov.com - Inbound 911 Calls (ending March 2020)",
-    .category = "open-data", .portal = "https://data.richmondgov.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_safety", .portal = "https://data.richmondgov.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39398,7 +39398,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_7A5EDA97DB", .name = "data.richmondgov.com - Inbound 911 Calls (2021 and forward)",
     .name_ja = "data.richmondgov.com - Inbound 911 Calls (2021 and forward)",
-    .category = "open-data", .portal = "https://data.richmondgov.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_safety", .portal = "https://data.richmondgov.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40273,7 +40273,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_4D21342F3C", .name = "performance.fultoncountyga.gov - Monthly Eviction Filings",
     .name_ja = "performance.fultoncountyga.gov - Monthly Eviction Filings",
-    .category = "open-data", .portal = "https://performance.fultoncountyga.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://performance.fultoncountyga.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43249,7 +43249,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_518F2C89ED", .name = "usc.data.socrata.com - Rent Price (LA)",
     .name_ja = "usc.data.socrata.com - Rent Price (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43477,7 +43477,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_FDC22B301A", .name = "usc.data.socrata.com - Building Permits (LA)",
     .name_ja = "usc.data.socrata.com - Building Permits (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43572,7 +43572,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_0932793801", .name = "usc.data.socrata.com - Total Population (LA)",
     .name_ja = "usc.data.socrata.com - Total Population (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43857,7 +43857,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_4181E57AE5", .name = "usc.data.socrata.com - Immigration (LA)",
     .name_ja = "usc.data.socrata.com - Immigration (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43895,7 +43895,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E94B7AEDD6", .name = "usc.data.socrata.com - Rent Price (CV)",
     .name_ja = "usc.data.socrata.com - Rent Price (CV)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44182,7 +44182,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_10BC42B0EC", .name = "usc.data.socrata.com - Total Housing Units (LA)",
     .name_ja = "usc.data.socrata.com - Total Housing Units (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44258,7 +44258,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_78EADBF135", .name = "usc.data.socrata.com - Total Housing Units (CV)",
     .name_ja = "usc.data.socrata.com - Total Housing Units (CV)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44524,7 +44524,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_DF47B3DE3A", .name = "usc.data.socrata.com - Subsidized Housing (LA)",
     .name_ja = "usc.data.socrata.com - Subsidized Housing (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44639,7 +44639,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_3EB81D9B39", .name = "usc.data.socrata.com - Housing Stability (LA)",
     .name_ja = "usc.data.socrata.com - Housing Stability (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47775,7 +47775,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_56AE14A67F", .name = "janesville.data.socrata.com - Commercial Building Permits",
     .name_ja = "janesville.data.socrata.com - Commercial Building Permits",
-    .category = "open-data", .portal = "https://janesville.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://janesville.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47794,7 +47794,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_DA049FDEF9", .name = "janesville.data.socrata.com - Bureau of Labor Statistics",
     .name_ja = "janesville.data.socrata.com - Bureau of Labor Statistics",
-    .category = "open-data", .portal = "https://janesville.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_economy", .portal = "https://janesville.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48026,7 +48026,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_F0E80DE1EE", .name = "janesville.data.socrata.com - Housing Division Statistics",
     .name_ja = "janesville.data.socrata.com - Housing Division Statistics",
-    .category = "open-data", .portal = "https://janesville.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_housing_planning", .portal = "https://janesville.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48201,7 +48201,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_71415919A6", .name = "janesville.data.socrata.com - S&P Ratings",
     .name_ja = "janesville.data.socrata.com - S&P Ratings",
-    .category = "open-data", .portal = "https://janesville.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_budget", .portal = "https://janesville.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49989,7 +49989,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_FA115CB027", .name = "data.orcities.org - General Demographics",
     .name_ja = "data.orcities.org - General Demographics",
-    .category = "open-data", .portal = "https://data.orcities.org/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.orcities.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -53253,7 +53253,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_BA4A0E0575", .name = "celebratingcities.data.socrata.com - SNAP Food Locations",
     .name_ja = "celebratingcities.data.socrata.com - SNAP Food Locations",
-    .category = "open-data", .portal = "https://celebratingcities.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_health", .portal = "https://celebratingcities.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -53866,7 +53866,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_20CE087AAF", .name = "celebratingcities.data.socrata.com - Broadband Poverty Lookup",
     .name_ja = "celebratingcities.data.socrata.com - Broadband Poverty Lookup",
-    .category = "open-data", .portal = "https://celebratingcities.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_telecom", .portal = "https://celebratingcities.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -53885,7 +53885,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E12618706D", .name = "celebratingcities.data.socrata.com - Religious Buildings",
     .name_ja = "celebratingcities.data.socrata.com - Religious Buildings",
-    .category = "open-data", .portal = "https://celebratingcities.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_culture", .portal = "https://celebratingcities.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -54105,7 +54105,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_C33DDB7F11", .name = "celebratingcities.data.socrata.com - Broadband Access Gaps by "
       "County Zipcode",
     .name_ja = "celebratingcities.data.socrata.com - Broadband Access Gaps by County Zipcode",
-    .category = "open-data", .portal = "https://celebratingcities.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_telecom", .portal = "https://celebratingcities.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -55091,7 +55091,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_BD6618B021", .name = "www.transparentrichmond.org - American Community Survey 5-Year "
       "Estimates -- Demographics",
     .name_ja = "www.transparentrichmond.org - American Community Survey 5-Year Estimates -- Demographics",
-    .category = "open-data", .portal = "https://www.transparentrichmond.org/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://www.transparentrichmond.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -55811,7 +55811,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_62172D55B1", .name = "www.transparentrichmond.org - Love Your Block Project Data (with "
       "cumulative hours)",
     .name_ja = "www.transparentrichmond.org - Love Your Block Project Data (with cumulative hours)",
-    .category = "open-data", .portal = "https://www.transparentrichmond.org/",
+    .category = "open-data", .collector = "hp3b66_socrata_budget", .portal = "https://www.transparentrichmond.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -60048,7 +60048,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_69E720B130", .name = "data.bayareametro.gov - Bay Area Census - Population - 2010 "
       "(Draft)",
     .name_ja = "data.bayareametro.gov - Bay Area Census - Population - 2010 (Draft)",
-    .category = "open-data", .portal = "https://data.bayareametro.gov/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.bayareametro.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -63251,7 +63251,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_ECE271412D", .name = "data.countyofriverside.us - HISPANIC OR LATINO ORIGIN BY RACE",
     .name_ja = "data.countyofriverside.us - HISPANIC OR LATINO ORIGIN BY RACE",
-    .category = "open-data", .portal = "https://data.countyofriverside.us/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.countyofriverside.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -63310,7 +63310,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_554913BC31", .name = "data.countyofriverside.us - TOTAL POPULATION AGE ESTIMATES 2015",
     .name_ja = "data.countyofriverside.us - TOTAL POPULATION AGE ESTIMATES 2015",
-    .category = "open-data", .portal = "https://data.countyofriverside.us/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.countyofriverside.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -63329,7 +63329,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_80B39EBD41", .name = "data.countyofriverside.us - TOTAL POPULATION AGE ESTIMATES",
     .name_ja = "data.countyofriverside.us - TOTAL POPULATION AGE ESTIMATES",
-    .category = "open-data", .portal = "https://data.countyofriverside.us/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://data.countyofriverside.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -63349,7 +63349,7 @@ static const hp_source HP3B66_SOCRATA[] = {
   { .id = "JO66_SOCRATA_ADB0E6BA9A", .name = "data.countyofriverside.us - MEDIAN HOUSEHOLD INCOME IN THE PAST "
       "12 MONTHS (IN 2011 INFLATION- ADJUSTED DOLLARS)",
     .name_ja = "data.countyofriverside.us - MEDIAN HOUSEHOLD INCOME IN THE PAST 12 MONTHS (IN 2011 INFLATION- ADJUSTED DOLLARS)",
-    .category = "open-data", .portal = "https://data.countyofriverside.us/",
+    .category = "open-data", .collector = "hp3b66_socrata_economy", .portal = "https://data.countyofriverside.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -67148,7 +67148,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_7F67D5A781", .name = "fusioncenter.nhit.org - CMS - Medicare Disparities",
     .name_ja = "fusioncenter.nhit.org - CMS - Medicare Disparities",
-    .category = "open-data", .portal = "https://fusioncenter.nhit.org/",
+    .category = "open-data", .collector = "hp3b66_socrata_health", .portal = "https://fusioncenter.nhit.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -70305,7 +70305,7 @@ static const hp_source HP3B66_SOCRATA[] = {
 
   { .id = "JO66_SOCRATA_E330F1DFE0", .name = "mi-treasury.data.socrata.com - DELETE Population Estimates",
     .name_ja = "mi-treasury.data.socrata.com - DELETE Population Estimates",
-    .category = "open-data", .portal = "https://mi-treasury.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b66_socrata_population", .portal = "https://mi-treasury.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

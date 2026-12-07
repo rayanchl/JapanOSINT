@@ -1454,7 +1454,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_3685BE6124", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2008",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2008",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1727,7 +1727,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_BCEBB7BB29", .name = "data.kyivcity.gov.ua - 109_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 109_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b65_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2184,7 +2184,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_E16D5DE568", .name = "discover.data.vic.gov.au - CSV",
     .name_ja = "discover.data.vic.gov.au - CSV",
-    .category = "open-data", .portal = "https://discover.data.vic.gov.au",
+    .category = "open-data", .collector = "hp3b65_ckands_education", .portal = "https://discover.data.vic.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2762,7 +2762,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_C11B2383F2", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2007",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2007",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4108,7 +4108,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_FEB4DC1A3D", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2006",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2006",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5440,7 +5440,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_F5BE31B53B", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2005",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2005",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5694,7 +5694,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_7D36EF3A37", .name = "data.kyivcity.gov.ua - line",
     .name_ja = "data.kyivcity.gov.ua - line",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b65_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6743,7 +6743,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_35846E76B5", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2004",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2004",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8070,7 +8070,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_CDF9A45F97", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2003",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2003",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8769,7 +8769,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_2C87CBBEB3", .name = "energydata.info - Utility Benchmarking Database",
     .name_ja = "energydata.info - Utility Benchmarking Database",
-    .category = "open-data", .portal = "https://energydata.info",
+    .category = "open-data", .collector = "hp3b65_ckands_energy_utilities", .portal = "https://energydata.info",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9406,7 +9406,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_1EEC71826A", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2002",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2002",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10091,7 +10091,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_D1BACA3615", .name = "energydata.info - Quantitative Descriptions",
     .name_ja = "energydata.info - Quantitative Descriptions",
-    .category = "open-data", .portal = "https://energydata.info",
+    .category = "open-data", .collector = "hp3b65_ckands_energy_utilities", .portal = "https://energydata.info",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10726,7 +10726,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_9E17799DE2", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2001",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2001",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11988,7 +11988,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_A9423B41CD", .name = "catalogue.data.wa.gov.au - Transect observations data",
     .name_ja = "catalogue.data.wa.gov.au - Transect observations data",
-    .category = "open-data", .portal = "https://catalogue.data.wa.gov.au",
+    .category = "open-data", .collector = "hp3b65_ckands_environment", .portal = "https://catalogue.data.wa.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17276,7 +17276,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_BB7C5446CF", .name = "dados.recife.pe.gov.br - Solicitações de Atendimento 2026",
     .name_ja = "dados.recife.pe.gov.br - Solicitações de Atendimento 2026",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18601,7 +18601,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_90BD5B9234", .name = "acikveri.bizizmir.com - 2024 Yılı Acil Başvuru Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2024 Yılı Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18646,7 +18646,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_DC5295249B", .name = "catalogue.data.wa.gov.au - "
       "demo-ningaloo-outlook-deep-reef-drops-2015",
     .name_ja = "catalogue.data.wa.gov.au - demo-ningaloo-outlook-deep-reef-drops-2015",
-    .category = "open-data", .portal = "https://catalogue.data.wa.gov.au",
+    .category = "open-data", .collector = "hp3b65_ckands_environment", .portal = "https://catalogue.data.wa.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19974,7 +19974,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_427D212F7C", .name = "acikveri.bizizmir.com - 2023 Yılı Acil Başvuru Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2023 Yılı Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20018,7 +20018,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_6EC25DF43C", .name = "catalogue.data.wa.gov.au - Site Summary Data",
     .name_ja = "catalogue.data.wa.gov.au - Site Summary Data",
-    .category = "open-data", .portal = "https://catalogue.data.wa.gov.au",
+    .category = "open-data", .collector = "hp3b65_ckands_environment", .portal = "https://catalogue.data.wa.gov.au",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21352,7 +21352,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_4A8CFE03C6", .name = "acikveri.bizizmir.com - 2022 Yılı Acil Başvuru Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2022 Yılı Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22701,7 +22701,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_02C388BB48", .name = "acikveri.bizizmir.com - 2017 ve 2022 Yılları Arası Acil Başvuru "
       "Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2017 ve 2022 Yılları Arası Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24094,7 +24094,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_A82B9BEA62", .name = "acikveri.bizizmir.com - 2012 ve 2016 Yılları Arası Acil Başvuru "
       "Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2012 ve 2016 Yılları Arası Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25437,7 +25437,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_2D474EF373", .name = "acikveri.bizizmir.com - 2007 ve 2011 Yılları Arası Acil Başvuru "
       "Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2007 ve 2011 Yılları Arası Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26076,7 +26076,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_D8E85CB27D", .name = "datos.jus.gob.ar - Registro, sistematización y seguimiento de "
       "femicidios y homicidios agravados por el género - 20200109",
     .name_ja = "datos.jus.gob.ar - Registro, sistematización y seguimiento de femicidios y homicidios agravados por el género - 20200109",
-    .category = "open-data", .portal = "https://datos.jus.gob.ar",
+    .category = "open-data", .collector = "hp3b65_ckands_safety", .portal = "https://datos.jus.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26810,7 +26810,7 @@ static const hp_source HP3B65_CKANDS[] = {
   { .id = "JO65_CKANDS_B6A5FBE265", .name = "acikveri.bizizmir.com - 2002 ve 2006 Yılları Arası Acil Başvuru "
       "Bilgileri",
     .name_ja = "acikveri.bizizmir.com - 2002 ve 2006 Yılları Arası Acil Başvuru Bilgileri",
-    .category = "open-data", .portal = "https://acikveri.bizizmir.com",
+    .category = "open-data", .collector = "hp3b65_ckands_health", .portal = "https://acikveri.bizizmir.com",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31346,7 +31346,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_EC4E348BC4", .name = "data.sanjoseca.gov - Last 60-180 days Planning Permits",
     .name_ja = "data.sanjoseca.gov - Last 60-180 days Planning Permits",
-    .category = "open-data", .portal = "https://data.sanjoseca.gov",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://data.sanjoseca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32698,7 +32698,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_4AD328A3D6", .name = "data.sanjoseca.gov - Last 30 days Planning Permits",
     .name_ja = "data.sanjoseca.gov - Last 30 days Planning Permits",
-    .category = "open-data", .portal = "https://data.sanjoseca.gov",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://data.sanjoseca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34024,7 +34024,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_0CBCBD3BB4", .name = "data.sanjoseca.gov - Last 30 days Building Permits",
     .name_ja = "data.sanjoseca.gov - Last 30 days Building Permits",
-    .category = "open-data", .portal = "https://data.sanjoseca.gov",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://data.sanjoseca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -35354,7 +35354,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_373A7BD78D", .name = "data.sanjoseca.gov - Active Building Permits",
     .name_ja = "data.sanjoseca.gov - Active Building Permits",
-    .category = "open-data", .portal = "https://data.sanjoseca.gov",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://data.sanjoseca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36643,7 +36643,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_3FEFD86859", .name = "data.sanjoseca.gov - Expired Building Permits",
     .name_ja = "data.sanjoseca.gov - Expired Building Permits",
-    .category = "open-data", .portal = "https://data.sanjoseca.gov",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://data.sanjoseca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37934,7 +37934,7 @@ static const hp_source HP3B65_CKANDS[] = {
 
   { .id = "JO65_CKANDS_6F446F6ED5", .name = "data.sanjoseca.gov - Permits Under Inspection",
     .name_ja = "data.sanjoseca.gov - Permits Under Inspection",
-    .category = "open-data", .portal = "https://data.sanjoseca.gov",
+    .category = "open-data", .collector = "hp3b65_ckands_housing_planning", .portal = "https://data.sanjoseca.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

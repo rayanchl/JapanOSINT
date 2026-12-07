@@ -708,7 +708,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_64A750F326", .name = "data.santamonica.gov - QL_HighSchoolGraduateDemographics.csv",
     .name_ja = "data.santamonica.gov - QL_HighSchoolGraduateDemographics.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_education", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1052,7 +1052,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_EEA4DFAFCC", .name = "data.santamonica.gov - SLE_2_Jobs_Housing2.csv",
     .name_ja = "data.santamonica.gov - SLE_2_Jobs_Housing2.csv",
-    .category = "open-data", .portal = "https://data.santamonica.gov",
+    .category = "open-data", .collector = "hp3b67_ckands_housing_planning", .portal = "https://data.santamonica.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16089,7 +16089,7 @@ static const hp_source HP3B67_CKANDS[] = {
       "physicochimique des ruisseaux et plans d’eau intérieurs (année "
       "courante)",
     .name_ja = "donnees.ville.montreal.qc.ca - Qualité bactériologique et physicochimique des ruisseaux et plans d’eau intérieurs (année courante)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16113,7 +16113,7 @@ static const hp_source HP3B67_CKANDS[] = {
       "physicochimique des ruisseaux et plans d’eau intérieurs (depuis "
       "2012)",
     .name_ja = "donnees.ville.montreal.qc.ca - Qualité bactériologique et physicochimique des ruisseaux et plans d’eau intérieurs (depuis 2012)",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16135,7 +16135,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_9D06FE347C", .name = "donnees.ville.montreal.qc.ca - RSMA – Données RUISSO 2011",
     .name_ja = "donnees.ville.montreal.qc.ca - RSMA – Données RUISSO 2011",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_environment", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16399,7 +16399,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_A248B6D3FA", .name = "donnees.ville.montreal.qc.ca - Liste postes taxis",
     .name_ja = "donnees.ville.montreal.qc.ca - Liste postes taxis",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_transport", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17763,7 +17763,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_D5F640701C", .name = "datosabiertos.navarra.es - Anuncios licitaciones",
     .name_ja = "datosabiertos.navarra.es - Anuncios licitaciones",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17801,7 +17801,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_E39B89741C", .name = "datosabiertos.navarra.es - Adjudicaciones licitaciones",
     .name_ja = "datosabiertos.navarra.es - Adjudicaciones licitaciones",
-    .category = "open-data", .portal = "https://datosabiertos.navarra.es",
+    .category = "open-data", .collector = "hp3b67_ckands_budget", .portal = "https://datosabiertos.navarra.es",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20541,7 +20541,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_8680F0A462", .name = "donnees.ville.montreal.qc.ca - Géobase double - 2025-2026",
     .name_ja = "donnees.ville.montreal.qc.ca - Géobase double - 2025-2026",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_geo", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20561,7 +20561,7 @@ static const hp_source HP3B67_CKANDS[] = {
 
   { .id = "JO67_CKANDS_1B5F1F8E33", .name = "donnees.ville.montreal.qc.ca - Géobase double - 2026-2027",
     .name_ja = "donnees.ville.montreal.qc.ca - Géobase double - 2026-2027",
-    .category = "open-data", .portal = "https://donnees.ville.montreal.qc.ca",
+    .category = "open-data", .collector = "hp3b67_ckands_geo", .portal = "https://donnees.ville.montreal.qc.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
