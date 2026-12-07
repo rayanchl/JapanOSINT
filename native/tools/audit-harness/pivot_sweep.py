@@ -438,6 +438,9 @@ _HEAD = re.compile(r"^service=(\S+) success=(\d) records=(-?\d+) notices=(-?\d+)
 _RUNLINE = re.compile(r"^run: rc=(-?\d+) emitted=(\d+) refused=(\d+) hosts=(\d+) "
                       r"hosts_ok=(\d+)$", re.M)
 _ERR = re.compile(r"^error=(\S+)$", re.M)
+# the answering host's last status, from the --dispatch provenance line; the
+# rejudge needs it to replay the refused-vs-empty rule (osint_rejudge)
+_STATUS = re.compile(r'^outcome=\S+ provenance=.*?"http_status":(-?\d+)', re.M)
 SAMPLE_ROWS = 32          # relevance.h RELEV_SAMPLE_MAX: all the lexical step reads
 FIELD_MAX = 6000
 ANSWER_HEAD = 2000
@@ -538,6 +541,9 @@ def run_one(a, tmpl, item, slot):
             rec["dispatch"].update(rc=int(r.group(1)), emitted=int(r.group(2)),
                                    refused=int(r.group(3)), hosts=int(r.group(4)),
                                    hosts_ok=int(r.group(5)))
+        st = _STATUS.search(out)
+        if st:
+            rec["dispatch"]["http_status"] = int(st.group(1))
         body = out[m.end():].lstrip("\n")
         rec["answer_head"] = body[:ANSWER_HEAD]
         rec["answer_bytes"] = len(body)
@@ -891,8 +897,11 @@ def replay_record(rec, key):
         for rt, n in rec["stored"].get("by_type", {}).items():
             if n > shown[rt]:
                 items.append({"record_type": rt, "n": n - shown[rt]})
-    return {"key": key, "entity": rec["entity"], "rc": dp["rc"],
-            "hosts": dp["hosts"], "hosts_ok": dp["hosts_ok"], "items": items}
+    out = {"key": key, "entity": rec["entity"], "rc": dp["rc"],
+           "hosts": dp["hosts"], "hosts_ok": dp["hosts_ok"], "items": items}
+    if dp.get("http_status") is not None:
+        out["http_status"] = dp["http_status"]
+    return out
 
 
 def rejudge(binpath, recs):

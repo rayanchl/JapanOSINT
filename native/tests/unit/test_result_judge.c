@@ -74,6 +74,36 @@ int main(void) {
          "{\"jo_outcome\":\"not_obtained\",\"name\":\"x\"}", "acme",
          RJ_NOT_OBTAINED, "declared");
 
+  /* Read off the live run of 2026-12-07 (docs/pivot-judge-live-2026-12-07.md):
+   * a collector's failure envelope, and an HTML row's search-page chrome. */
+  expect("success:false + error (GSI_HISTORICAL)", "GSI Historical Maps/Aerial",
+         "{\"service\":\"GSI Historical Maps/Aerial\",\"query\":\"Toyota\","
+         "\"endpoint\":\"https://mapps.gsi.go.jp/maplibSearch.do\",\"error\":\"fetch_failed\","
+         "\"detail\":\"no HTTP 200 body (transport error, non-200, or empty response)\","
+         "\"success\":false}", "Toyota", RJ_NOT_OBTAINED, "says_failed");
+  expect("success:false, no error string: not this shape", "x",
+         "{\"success\":false,\"name\":\"Acme\"}", "Toyota", RJ_DATA, NULL);
+  expect("search tab (IN_IBBI_INSOLVENCY)", "Everything",
+         "{\"title\":\"Everything\",\"url\":\"https://ibbi.gov.in/search/index/everything?keyword=Toyota\","
+         "\"id\":\"https://ibbi.gov.in/search/index/everything?keyword=Toyota\","
+         "\"service\":\"India IBBI\",\"source_id\":\"IN_IBBI_INSOLVENCY\",\"query\":\"Toyota\"}",
+         "Toyota", RJ_NOT_OBTAINED, "search_link");
+  expect("login link with a nested query (NZ_GETS_TENDERS)", "Supplier log in",
+         "{\"title\":\"Supplier log in\",\"url\":\"https://www.gets.govt.nz/TendererLogin.auth?"
+         "referURL=ExternalIndex.htm?keyword=Toyota\"}", "Toyota", RJ_NOT_OBTAINED, "search_link");
+  expect("encoded entity in the query", "English",
+         "{\"title\":\"English\",\"url\":\"https://x.example/en/search?q=Toyota%20Motor\"}",
+         "Toyota Motor", RJ_NOT_OBTAINED, "search_link");
+  expect("a hit that names the entity is not chrome", "Toyota Central Europe - Slovakia s. r. o.",
+         "{\"title\":\"Toyota Central Europe - Slovakia s. r. o.\","
+         "\"url\":\"https://www.orsr.sk/vypis.asp?ID=34125&q=Toyota\"}", "Toyota", RJ_DATA, NULL);
+  expect("a link whose query does not carry the entity", "AS4637",
+         "{\"title\":\"AS4637\",\"url\":\"https://bgp.potaroo.net/cgi-bin/as-report?as=AS4637&v=4\"}",
+         "AS2497", RJ_DATA, NULL);
+  expect("a search link with another field is not only a link", "Orders",
+         "{\"title\":\"Orders\",\"url\":\"https://x.example/s?keyword=Toyota\",\"count\":12}",
+         "Toyota", RJ_DATA, NULL);
+
   /* hpengine's outcome_when (2026-12-07). The two answers the recorded sweeps
    * show the structural judge reading as data — it is right to be timid about
    * `count` and `error` as field names, so the ROW declares instead. The

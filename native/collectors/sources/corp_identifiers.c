@@ -170,9 +170,19 @@ static int vat_run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_AddStringToObject(out, "source", "ec.europa.eu/vies");
   cJSON_AddStringToObject(out, "country_code", cc);
   cJSON_AddStringToObject(out, "vat_number", num);
-  cJSON *valid = cJSON_GetObjectItem(j, "valid");
-  int isvalid = valid && cJSON_IsBool(valid) && cJSON_IsTrue(valid);
-  cJSON_AddBoolToObject(out, "valid", isvalid);
+  /* VIES's REST API names it `isValid` ("userError":"VALID" beside it).
+   * This read `valid`, which the answer does not carry, so EVERY number was
+   * reported "not valid" — Google Ireland's IE6388047V included, with its
+   * name and address in the same record (live pivot run, 2026-12-07). An
+   * answer that states neither is stored as null, not as false. */
+  cJSON *valid = cJSON_GetObjectItem(j, "isValid");
+  if (!cJSON_IsBool(valid)) valid = cJSON_GetObjectItem(j, "valid");
+  int known = cJSON_IsBool(valid);
+  int isvalid = known && cJSON_IsTrue(valid);
+  if (known) cJSON_AddBoolToObject(out, "valid", isvalid);
+  else cJSON_AddNullToObject(out, "valid");
+  const char *ue = jo_str(j, "userError");
+  if (ue && *ue) cJSON_AddStringToObject(out, "vies_status", ue);
   const char *nm = jo_str(j, "name"), *ad = jo_str(j, "address");
   if (nm && *nm) cJSON_AddStringToObject(out, "name", nm);
   if (ad && *ad) cJSON_AddStringToObject(out, "address", ad);
@@ -185,7 +195,8 @@ static int vat_run(const source_ctx *ctx, intel_sink *sink) {
   char *pj = cJSON_PrintUnformatted(props);
   char rk[96], title[160];
   snprintf(rk, sizeof rk, "vat:%s%s", cc, num);
-  snprintf(title, sizeof title, "VAT %s%s — %s", cc, num, isvalid ? "valid" : "not valid");
+  snprintf(title, sizeof title, "VAT %s%s — %s", cc, num,
+           !known ? "validity not stated" : isvalid ? "valid" : "not valid");
   intel_item it = {0};
   it.remote_key = rk; it.title = title; it.body = bj; it.summary = title;
   it.record_type = "osint_service_result"; it.properties_json = pj;

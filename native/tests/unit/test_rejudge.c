@@ -219,6 +219,25 @@ int main(void) {
   cJSON_Delete(v);
   printf("  rc<0: status follows the hosts that answered: ok\n");
 
+  /* 2b (2026-12-07): no records, no notice, rc 0 is EMPTY only if somebody
+   * answered. Nobody answering with a refusal (403, 429, 5xx, transport) is
+   * not_obtained; 404 stays empty (lookup-by-id APIs say "no match" so); a
+   * recording without the status is not guessed at. */
+  v = judge("{\"entity\":\"x\",\"rc\":0,\"hosts\":1,\"hosts_ok\":0,\"http_status\":403,\"items\":[]}");
+  assert(!strcmp(jstr(v, "outcome"), "not_obtained") && !strcmp(jstr(v, "outcome_why"), "refused") &&
+         !strcmp(jstr(v, "error"), "not_obtained"));
+  cJSON_Delete(v);
+  v = judge("{\"entity\":\"x\",\"rc\":0,\"hosts\":1,\"hosts_ok\":0,\"http_status\":404,\"items\":[]}");
+  assert(!strcmp(jstr(v, "outcome"), "empty") && !strcmp(jstr(v, "error"), "no_data"));
+  cJSON_Delete(v);
+  v = judge("{\"entity\":\"x\",\"rc\":0,\"hosts\":1,\"hosts_ok\":0,\"items\":[]}");
+  assert(!strcmp(jstr(v, "outcome"), "empty"));               /* status not recorded */
+  cJSON_Delete(v);
+  v = judge("{\"entity\":\"x\",\"rc\":0,\"hosts\":2,\"hosts_ok\":1,\"http_status\":403,\"items\":[]}");
+  assert(!strcmp(jstr(v, "outcome"), "empty"));               /* a host DID answer */
+  cJSON_Delete(v);
+  printf("  no records: refused (403) is not_obtained, 404 / unrecorded / answered stay empty: ok\n");
+
   /* 3: `n` repeats a row; 4: lexical counts the record, not the echo */
   v = judge("{\"entity\":\"github.com\",\"rc\":0,\"hosts\":1,\"hosts_ok\":1,\"items\":["
             "{\"record_type\":\"record\",\"title\":\"zone transfer\","

@@ -1,0 +1,151 @@
+id	collector	type	entity	sweep_verdict	records	outcome_live	why_live	outcome_now	why_now	read
+us-ma-ocpf-filer	us_government	unlabelled	13117	DATA	1	data		data		
+TW_GCIS_BRANCHES	hp2_asia_east	unlabelled	320193	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+IN_GST_TAXPAYER	hp2_asia_south_sea	unlabelled	Toyota	NOT_OBTAINED	1	not_obtained	declared	not_obtained	declared	
+IN_IBBI_INSOLVENCY	hp2_asia_south_sea	unlabelled	Toyota	DATA	10	data		not_obtained	search_link	MISJUDGED, fixed
+SK_UVO_TENDERS	hp2_eu_central	unlabelled	Toyota	DATA	1	data		not_obtained	search_link	MISJUDGED, fixed
+MN_MINING_LICENCES	hp2_asia_east	unlabelled	Toyota	DATA	2	data		not_obtained	search_link	MISJUDGED, fixed
+DE_BAFIN_WARNINGS	hp2_eu_dach	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+EU_EIB_PROJECTS	hp2_eu_institutions	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+DE_RECHTSPRECHUNG	hp2_eu_dach	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+EBRD_PROJECT_SUMMARIES	hp2_eu_institutions	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+IT_ANAC_OPENDATA	hp2_eu_south	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+BD_RJSC_ENTITY	hp2_asia_south_sea	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+CH_SHAB_GAZETTE	hp2_eu_dach	unlabelled	Toyota	DATA	149	data		data		
+US_IL_SOS_CORP	hp2_northam_states	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+ES_PLACSP_CONTRACTS	hp2_eu_south	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+NL_AFM_REGISTERS	hp2_eu_west	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+US_WA_SOS_CORPS	hp2_northam_states	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+SK_ORSR_EXTRACT	hp2_eu_central	unlabelled	Toyota	DATA	6	data		data		
+US_WHD_VIOLATIONS	hp2_northam_us_reg	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+US_NV_SILVERFLUME	hp2_northam_states	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+FR_GEORISQUES_ICPE	hp2_eu_west	unlabelled	Toyota	DATA	300	data		data		
+US_FEDERAL_GRANTS	hp2_northam_us_reg	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+LATAM_IDB_SANCTIONS	hp2_southam_andes	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+US_SEC_TRADING_SUSPENSIONS	hp2_northam_us_reg	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+COURTLISTENER_JUDGES	hp3_gov	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+FEDREGISTER_DOCUMENTS	hp3_gov	unlabelled	Toyota	DATA	100	data		data		
+AIIB_PROJECT_DISCLOSURE	hp2_world_critical	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+NCBI_TAXONOMY_SEARCH	hp3_research	unlabelled	Homo sapiens	DATA	1	data		data		
+UK_DATA_GOV	hp3_gov	unlabelled	Toyota	DATA	1	data		data		
+CALLOOK_FCC_CALLSIGN	hp3_sigint	unlabelled	W1AW	DATA	1	data		data		
+WIKIPEDIA_PAGEVIEWS	hp3_society	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+BO_SICOES_TENDERS	hp2_southam_andes	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+AFRINIC_RDAP_REVERSE_DOMAIN	hp3b19_africa	domain_ip	105.in-addr.arpa	DATA	10	data		data		
+GH_KNUST_REPOSITORY	hp3b19_africa	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+AP19_ODMEKONG_PIVOT	hp3b19_apac	unlabelled	Toyota	DATA	1	data		data		
+RUBYGEMS_REVERSE_DEPS	hp3b19_cyber	unlabelled	rails	DATA	1	data		data		
+AP19_IN_JUSTICEHUB	hp3b19_apac	unlabelled	water	DATA	1	data		data		
+IHR_HEGEMONY_PREFIXES	hp3b19_cyber	unlabelled	320193	NO_DATA	1	empty	declared	empty	declared	
+RIPESTAT_IANA_REGISTRY_INFO	hp3b19_cyber	domain_ip	8.8.8.8	DATA	1	data		data		
+RS_DATAGOV_DATASET	hp3b19_eurasia	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+FR_RNE_ANNUAIRE	hp3_corp	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+GLEIF_MANAGING_LOU	hp3b19_finance	unlabelled	5493006W3QUS5LMH6R84	DATA	2	data		data		
+AL_OPENDATA_DATASET	hp3b19_eurasia	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+IE_MARINE_TIDES	hp3b19_eurasia	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+RIKSBANK_SERIES_OBS	hp3b19_finance	unlabelled	320193	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+ETHPLORER_TOKEN_INFO	hp3b19_finance	unlabelled	0xdAC17F958D2ee523a2206206994597C13D831ec7	DATA	1	data		data		
+FEWSNET_IPC_PHASE	hp3b19_humanrights	unlabelled	JP	NO_DATA	0	empty	no_records	empty	no_records	
+TAGINFO_KEY_WIKI_PAGES	hp3b19_osm	unlabelled	amenity	DATA	28	data		data		
+CH_FEDLEX_ACTS_BY_DATE	hp3b19_legalip	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+NAVCANADA_NOTAM	hp3b19_sigint	domain_ip	CYVR	DATA	31	data		data		
+FOI_INFOPROVSECHNY_CZ	hp3b19_media	unlabelled	Toyota	DATA	11	data		data		
+DELPHI_EPIDATA_COVID_HOSP_STATE	hp3b19_health	unlabelled	CA	DATA	1524	data		data		
+MU_DATA_GOVMU_DATASETS	hp3b19_africa	unlabelled	water	DATA	27	data		data		
+FLIGHTPLANDB_PLANS_FROM	hp3b19_transport	unlabelled	EGLL	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+VIAGGIATRENO_STATION_SEARCH	hp3b19_transport	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+VT_VENDOR_PAYMENTS	hp3b19_usstate	unlabelled	Toyota	DATA	415	data		data		
+NJ_CONSTRUCTION_PERMITS	hp3b19_usstate	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+EIDA_WFCATALOG_BGR	hp3b19_science	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+OPENDATA_DK_CKAN_TRANSPORT	hp3b19_transport	unlabelled	water	DATA	21	data		data		
+RIS_LR_LGBLAUTH	hp3b21_austrialaw	unlabelled	Datenschutz	DATA	300	data		data		
+OPENPAY_OWNERSHIP_2019	hp3b21_healthpay	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+EPA_PCS_PERMIT_FACILITY	hp3b21_envreg	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+RDW_VEHICLE_CLASS	hp3b21_vehiclereg	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+CMSPD_NURSINGHOME_PENALTIES	hp3b21_providerreg	unlabelled	320193	NO_DATA	0	empty	no_records	empty	no_records	
+SWH_ORIGIN_VISITS_PIVOT	hp3b22_deeparchive	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+SINGSTAT_TABLE_SEARCH	hp3b20_tradestat	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+ZENODO_RECORD_SEARCH_PIVOT	hp3b22_deeparchive	unlabelled	Toyota	DATA	75	data		data		
+NDL_OPENSEARCH_ANY	hp3b23_jpregistry	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+RS_APR_REGISTRY	hp2_eu_central	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+PAWOO_TAG_TIMELINE	hp3b23_jpsocial	unlabelled	Toyota	DATA	13	data		data		
+OPENALEX_WORKS_TITLE_ABSTRACT_SEARCH_PIVOT	hp3b22_deeparchive	unlabelled	Toyota	DATA	300	data		data		
+NAROU_USERS	hp3b23_jpsocial	unlabelled	Toyota	DATA	6	data		data		
+HATENA_BOOKMARK_SEARCH_TEXT	hp3b23_jpsocial	unlabelled	Toyota	DATA	120	data		data		
+JP25_JPDEEP_POTAROO_AS_REPORT	hp3b25_jpdeep	domain_ip	AS2497	DATA	296	data		data		
+JP25_JPARCH_WEKO_RITSUMEI	hp3b25_jparchive	unlabelled	Toyota	DATA	23	data		data		
+TLEAPI_SATELLITE_SEARCH	hp3b19_sigint	unlabelled	ISS	DATA	29	data		data		
+JP25_JPMEDIA_DOORKEEPER_EVENTS	hp3b25_jpmedia	unlabelled	Ruby	DATA	14	data		data		
+JO29B_IL_IDFPR_PROFESSIONAL_LICENSING	hp3b29b_deepweb	unlabelled	Toyota	DATA	1	data		data		
+JO28_CINII_RESEARCH_OPENSEARCH	hp3b28_jpdb	unlabelled	Toyota	DATA	60	data		data		
+JP25_JPPREF_TOTTORI_ODP_SEARCH	hp3b25_jppref	unlabelled	防災	DATA	10	data		data		
+BW_CIPA_REGISTRY	hp3b31_afrgov	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+AU_DATA_GOV_CKAN	hp3b31_apacgov	unlabelled	Toyota	DATA	68	data		data		
+NZ_GETS_TENDERS	hp3b31_apacgov	unlabelled	Toyota	DATA	1	data		not_obtained	search_link	MISJUDGED, fixed
+GLOBAL_RESOURCE_CONTRACTS	hp3b31_assetreg	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+OFFSHORE_AIRCRAFT_REGISTRIES	hp3b31_assetreg	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+FR_BOAMP_NOTICES	hp3b31_eunat	unlabelled	Toyota	DATA	300	data		data		
+PT_DIARIO_REPUBLICA	hp3b31_eunat	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+EU_COUNCIL_PUBLIC_REGISTER	hp3b31_eutrans	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+EU_EFTA_SURVEILLANCE_CASES	hp3b31_eutrans	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+IAEA_SAFEGUARDS_RECORD	hp3b31_intlbody	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+BR_DOU_GAZETTE	hp3b31_latamgov	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+JP25_JPARCH_WEKO_NISTEP	hp3b25_jparchive	unlabelled	研究	DATA	300	data		data		
+BR_TCU_AUDIT_DECISIONS	hp3b31_latamgov	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+JO29B_FCC_CONSUMER_COMPLAINTS_SEARCH	hp3b29b_govosint	unlabelled	robocall	DATA	3000	data		data		
+GLOBAL_WATER_QUALITY_PORTAL	hp3b31_survsensor	company	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+CAM_DRIVEBC_BC	hp3b31_survcam	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+IE_CHARITIES_REGULATOR	hp3b31_ukie	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+US_FAA_AIRCRAFT_REGISTRY	hp3b31_usfed	unlabelled	Toyota	DATA	1	data		data		
+US_OK_SOS_BUSINESS	hp3b31_usstate	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+JO34_SOCCAT_DATA_BRLA_GOV	hp3b34_socratacat	unlabelled	water	DATA	4	data		data		
+UK_GOVUK_SEARCH_API	hp3b31_ukie	unlabelled	Toyota	DATA	300	data		data		
+JO34_SOCCAT_DATA_SFGOV_ORG	hp3b34_socratacat	unlabelled	water	DATA	50	data		data		
+JO35_WEKO_RISSHO	hp3b35_jpweko	unlabelled	Toyota	DATA	1	data		data		
+US_FDA_DRUG_SHORTAGES	hp3b36_usa	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+SN_MARCHES_PUBLICS	hp3b31_afrgov	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+SSLLABS_ANALYZE_CACHED	hp3b70_catalogue	domain_ip	github.com	DATA	1	data		data		
+JO35_WEKO_MARIANNA_U	hp3b35_jpweko	unlabelled	Toyota	DATA	11	data		data		
+JO35_WEKO_KYUTECH	hp3b35_jpweko	unlabelled	Toyota	DATA	5	data		data		
+OPENIBAN_VALIDATE	hp3b70_catalogue	unlabelled	Toyota	DATA	1	data		data		
+PROXYCHECK_IP	hp3b70_catalogue	domain_ip	8.8.8.8	DATA	1	data		data		
+ONION_LIVE_SEARCH	hp3b70_refsearch	unlabelled	Toyota	DATA	1	data		data		
+US_EPA_ECHO	hp_americas_deep	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+UA_PROZORRO_AWARDS	hp_eu_deep	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+FCC_LICENSES	hp_americas_deep	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+PL_KRS_ODPIS_S	hp_eu_deep	unlabelled	0000030897	DATA	16	data		data		
+MAGNET_FORENSICS_SITE_SEARCH	hp3b70_refsearch	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+ZA_SAFLII_JUDGMENTS	hp_mena_africa_cis	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+HIBP_BREACH_CATALOG	hp_exposure_geo	unlabelled	adobe.com	DATA	1	data		data		
+BGPVIEW_IP_DETAIL	hp_netintel_deep	domain_ip	8.8.8.8	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+JP25_JPARCH_WEKO_SEINAN_GU	hp3b25_jparchive	unlabelled	研究	DATA	300	data		data		
+GE_OPENDATA_COMPANY	hp_mena_africa_cis	unlabelled	Toyota	FETCH_FAILED	0	not_obtained	refused	not_obtained	refused	
+FI_TENDERS_HILMA	hp_nordic_baltic	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+WORLDBANK_DOCUMENTS	hp_procurement_aid	unlabelled	Toyota	DATA	1	data		data		
+TELEGRAM_CHANNEL_PREVIEW	hp_people_ident	unlabelled	Toyota	DATA	2	data		data		
+OS_DATASET_INDEX	hp_sanctions_deep	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+UK_MP_INTERESTS	hp_uk_deep	unlabelled	Starmer	DATA	1	data		data		
+COMMONCRAWL_INDEX	hp_netintel_deep	domain_ip	github.com	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+WORLDBANK_PROJECTS	osint_government	unlabelled	Toyota	DATA	1	data		data		
+BREACH_INDEX_EMAIL	osint_cyber	unlabelled	test@example.com	NOT_ASKED	0	empty	declared_empty	empty	declared_empty	
+ADSBDB_AIRLINE	osint_transport	unlabelled	BAW	DATA	1	data		data		
+BREACH_INDEX_PHONE	osint_cyber	unlabelled	+14155550132	NOT_ASKED	0	empty	declared_empty	empty	declared_empty	
+VAT_VALIDATOR	osint_investigation	unlabelled	IE6388047V	DATA	1	data		data		
+HACKERTARGET	osint_cyber	unlabelled	github.com	DATA	51	data		data		
+UN_COMTRADE	osint_economy	unlabelled	Toyota	GATED	0	not_obtained	not_configured	not_obtained	not_configured	
+CODEBERG_USER_SEARCH	hp_people_ident	unlabelled	Toyota	DATA	15	data		data		
+REALPROPERTY_REGISTRY	osint_economy	unlabelled	Toyota	GATED	0	not_obtained	not_configured	not_obtained	not_configured	
+GSI_HISTORICAL	osint_geospatial	unlabelled	Toyota	DATA	1	data		not_obtained	says_failed	MISJUDGED, fixed
+MEDIACLOUD	osint_news	unlabelled	Toyota	GATED	0	not_obtained	not_configured	not_obtained	not_configured	
+GEPS_PROCUREMENT	osint_government	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+OCHA_FTS_ORGS	hp_procurement_aid	unlabelled	Toyota	DATA	3	data		data		
+WIKINEWS	osint_news	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+ADVISORY_COUNCILS	osint_government	unlabelled	Toyota	DATA	1	data		not_obtained	says_failed	MISJUDGED, fixed
+ITUNES_PODCAST_SEARCH	osint_media	unlabelled	history	NO_DATA	0	empty	no_records	not_obtained	refused	MISJUDGED, fixed
+NUGET_PACKAGE_SEARCH	osint_social	unlabelled	Toyota	DATA	13	data		data		
+ECOSYSTEMS_REPO	osint_social	unlabelled	https://github.com/rails/rails	DATA	1	data		data		
+TVMAZE_SHOW_SEARCH	osint_media	unlabelled	Toyota	DATA	10	data		data		
+DAILYMOTION_SEARCH	osint_media	unlabelled	Toyota	DATA	20	data		data		
+OFAC_SDN_ALT_NAMES	hp_sanctions_deep	unlabelled	Toyota	NO_DATA	0	empty	no_records	empty	no_records	
+STOOQ_QUOTES	osint_economy	unlabelled	Toyota	SERVICE_ERROR	0	not_obtained	service_error	not_obtained	service_error	
+WA_PDC_CONTRIBUTIONS	hp3b19_usstate	unlabelled	Toyota	TIMEOUT		-	timeout	-	timeout	

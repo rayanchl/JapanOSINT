@@ -843,8 +843,18 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
  *
  * One function because two callers must agree: dispatch_impl() on a live run
  * and osint_rejudge() on a recorded one. It was inline in the former. */
+/* 1 when no host answered 2xx/3xx and the last status says REFUSED rather
+ * than "no such thing": transport (0), 401, 403, 407, 429, 5xx. 404 and 410
+ * are left out on purpose — openFDA, RDAP and most lookup-by-id APIs answer
+ * "nothing matches" with them, which is an honest empty. */
+static int refused_by_status(int hosts, int hosts_ok, long status) {
+  if (hosts <= 0 || hosts_ok > 0) return 0;
+  return status <= 0 || status == 401 || status == 403 || status == 407 ||
+         status == 429 || status >= 500;
+}
+
 static const char *dispatch_verdict(int rc, int n_emit, const char *notice_status,
-                                    const rj_tally *tally,
+                                    const rj_tally *tally, int refused,
                                     int *success, int *confidence,
                                     rj_outcome *outcome, const char **why) {
   /* THE OUTCOME DECIDES SUCCESS (2026-12-07). Records are no longer enough:
@@ -852,13 +862,23 @@ static const char *dispatch_verdict(int rc, int n_emit, const char *notice_statu
    * "not found" obtained nothing, and calling it a success at 70 handed the
    * analyst an empty answer dressed as a finding (core/result_judge.h). */
   *outcome    = rj_verdict(tally, rc, n_emit, notice_status, why);
+  /* No records, no notice, rc 0 — "the upstream answered nothing" — unless
+   * nobody answered at all. A hand-written pivot that got a 403 and returned
+   * 0 read as EMPTY (ITUNES_PODCAST_SEARCH, live run of 2026-12-07), an
+   * answer that was never given. `refused` is refused_by_status(). */
+  if (refused && n_emit == 0 && *outcome == RJ_EMPTY && *why &&
+      !strcmp(*why, "no_records")) {
+    *outcome = RJ_NOT_OBTAINED;
+    *why = "refused";
+  }
   *success    = (rc >= 0 && n_emit > 0 && *outcome == RJ_DATA) ? 1 : 0;
   *confidence = *success ? 70 : 0;             /* JS default */
   if (*success) return NULL;
   if (rc < 0) return "service_error";
   /* records that were judged to say nothing: the outcome is the error */
   if (n_emit > 0) return *outcome == RJ_EMPTY ? "no_data" : "not_obtained";
-  return (notice_status && notice_status[0]) ? notice_status : "no_data";
+  if (notice_status && notice_status[0]) return notice_status;
+  return *outcome == RJ_NOT_OBTAINED ? "not_obtained" : "no_data";
 }
 
 cJSON *osint_rejudge(const cJSON *rec) {
@@ -873,6 +893,12 @@ cJSON *osint_rejudge(const cJSON *rec) {
   int rc = jrc->valueint;
   int hosts = cJSON_IsNumber(jh) ? jh->valueint : 0;
   int hosts_ok = cJSON_IsNumber(jho) ? jho->valueint : 0;
+  /* The answering host's last status, when the recording has it (sweeps from
+   * 2026-12-07 on); without it the refusal rule cannot be replayed and is
+   * not applied, rather than guessed. */
+  const cJSON *jst = cJSON_GetObjectItem(rec, "http_status");
+  int refused = cJSON_IsNumber(jst)
+      ? refused_by_status(hosts, hosts_ok, (long)jst->valuedouble) : 0;
 
   dual_sink ds = {0};
   ds.base.ctx = &ds;
@@ -905,7 +931,7 @@ cJSON *osint_rejudge(const cJSON *rec) {
   rj_outcome oc = RJ_DATA;
   const char *owhy = NULL;
   const char *err = dispatch_verdict(rc, ds.n_emit, ds.notice_status, &ds.tally,
-                                     &success, &confidence, &oc, &owhy);
+                                     refused, &success, &confidence, &oc, &owhy);
   const char *why = NULL;
   const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
 
@@ -1252,8 +1278,10 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
 
   rj_outcome oc = RJ_DATA;
   const char *owhy = NULL;
+  int refused = refused_by_status(hosts, hosts_ok,
+                                  hosts > 0 ? http_client_host_status(http, 0) : 0);
   const char *verdict_err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
-                                             &ds.tally, &out->success,
+                                             &ds.tally, refused, &out->success,
                                              &out->confidence, &oc, &owhy);
   out->outcome = rj_outcome_name(oc);
   snprintf(out->outcome_why, sizeof out->outcome_why, "%s", owhy ? owhy : "");

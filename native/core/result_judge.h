@@ -54,8 +54,8 @@ const char *rj_outcome_name(rj_outcome o);
 
 /* One record (never a notice). Returns its class and sets *why (static string,
  * may be NULL) to the reason when the class is not RJ_DATA:
- *   "declared", "says_not_found", "says_failed", "link_only", "echo_only",
- *   "no_content". `entity` may be NULL. */
+ *   "declared", "says_not_found", "says_failed", "link_only", "search_link",
+ *   "echo_only", "no_content". `entity` may be NULL. */
 rj_outcome rj_judge_record(const intel_item *it, const char *entity,
                            const char **why);
 
@@ -72,8 +72,8 @@ void rj_tally_add(rj_tally *t, const intel_item *it, const char *entity);
  * "no_data", … or NULL/""). *why (may be NULL) receives a short reason:
  *   data: NULL; empty: "no_records" | "declared_empty" | "says_not_found" |
  *   "declared"; not_obtained: "service_error" | "refused" | "not_configured" |
- *   "link_only" | "echo_only" | "says_failed" | "no_content" | "declared" |
- *   the notice's own status. */
+ *   "link_only" | "search_link" | "echo_only" | "says_failed" | "no_content" |
+ *   "declared" | the notice's own status. */
 rj_outcome rj_verdict(const rj_tally *t, int rc, int n_records,
                       const char *notice_status, const char **why);
 
