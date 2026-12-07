@@ -30,12 +30,13 @@
  * INDEX FIRST. A family may name a national index to ask before fanning out
  * (SF_INDEX_CINII_IRDB for WEKO3: CiNii Research's OpenSearch restricted to
  * dataSourceType=IRDB, the harvest of every Japanese institutional
- * repository). The index GATES the fan-out, it does not narrow it: a clean
- * zero means no member is asked; anything else — records, or an answer that
- * could not be read — means every member is asked. Why not narrow to the
- * repositories the index names: see platform_families.c's header (records
- * with no dc:source, or only a handle). The decision is stated in a status
- * notice on every run, and JO_FAMILY_INDEX_FIRST=0 turns the gate off. */
+ * repository). A clean zero means no member is asked. Records that EVERY
+ * map to a member repository (directly or through a resolved handle) mean
+ * only those members are asked; anything else — a record naming no member,
+ * an answer that could not be read, more records than one run reads — means
+ * every member is asked. See platform_families.c's header for the
+ * measurement behind it. The decision is stated in a status notice on every
+ * run, and JO_FAMILY_INDEX_FIRST=0 turns the index off. */
 #ifndef JO_SOURCE_FAMILY_H
 #define JO_SOURCE_FAMILY_H
 

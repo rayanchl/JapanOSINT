@@ -42,7 +42,8 @@ static const source_family FAMILIES[] = {
       "bulletin articles, reports and datasets, each with title, every "
       "creator with affiliation, publisher, handle/DOI and file URL. Asks "
       "CiNii Research's IRDB index first: when it holds nothing for the name "
-      "no repository is asked; otherwise every repository is." },
+      "no repository is asked; when every record it holds is in a known "
+      "repository only those are asked; otherwise every repository is." },
 
   { .id = "DSPACE_REPOSITORIES", .platform = "dspace7",
     .name = "University repositories on DSpace 7 (mostly African universities)",

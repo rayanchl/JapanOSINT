@@ -15,9 +15,11 @@
  * cannot be shown to be complete. A ZERO is different: nothing in the
  * national index is ground to ask 158 repositories, which is the common case
  * for a person with no Japanese academic footprint (the 2026-12-06 search
- * that drew eight red WEKO rows). So: total 0 → no member is asked and the
- * notice says so; total > 0, or no readable answer → every member is asked.
- * The gate is disclosed in-band and JO_FAMILY_INDEX_FIRST=0 turns it off.
+ * that drew eight red WEKO rows). So: total 0 → no member is asked; records
+ * that ALL map to member repositories (index_route_cinii_irdb, the owner's
+ * "only when provable" of 2026-12-07) → only those members are asked;
+ * anything else → every member is asked. The decision is disclosed in-band
+ * and JO_FAMILY_INDEX_FIRST=0 turns the index off.
  *
  * WHAT A MEMBER RUN SEES. Exactly what a direct dispatch of that member would:
  * its own source_id (so hp_run finds its row), the same entity and type, the
@@ -90,6 +92,155 @@ static long index_total_cinii_irdb(http_client *h, const char *entity,
     snprintf(why, why_cap, "CiNii Research holds %ld IRDB record%s for this "
                            "entity", total, total == 1 ? "" : "s");
   return total;
+}
+
+/* ── routing by the index, only when provable ───────────────────────────
+ *
+ * The owner's rule (2026-12-07): ask only the repositories the index points
+ * at, but ONLY when that is provably every repository that holds something.
+ * Proof here means: every IRDB record CiNii returns for the entity (all of
+ * them — at most ROUTE_PAGES × 200, a larger set is not routed) names, in its
+ * dc:source, a URL whose host IS one of this family's members — directly
+ * (https://<tenant>.repo.nii.ac.jp/records/…) or through a handle that the
+ * Handle.net API resolves to such a URL. One record with no dc:source, with
+ * only a publisher or library link, or with a handle that does not resolve to
+ * a member, and the run is not routed: every member is asked, as before.
+ * Handles are resolved one by one (never inferred from their prefix), at most
+ * ROUTE_MAX_HANDLES per run. */
+#define ROUTE_PAGES        5
+#define ROUTE_PAGE_SIZE    200
+#define ROUTE_MAX_HANDLES  40
+
+static void url_host(const char *url, char *out, size_t cap) {
+  out[0] = 0;
+  if (!url) return;
+  const char *p = strstr(url, "://");
+  p = p ? p + 3 : url;
+  if (!strncmp(p, "www.", 4)) p += 4;
+  size_t k = 0;
+  while (*p && *p != '/' && *p != ':' && *p != '?' && k + 1 < cap) {
+    char c = *p++;
+    out[k++] = (c >= 'A' && c <= 'Z') ? (char)(c - 'A' + 'a') : c;
+  }
+  out[k] = 0;
+}
+
+/* The member whose row's host is `host`, or -1. */
+static int member_of_host(const char *const *ids, int n, const char *host) {
+  for (int i = 0; host[0] && i < n; i++) {
+    const hp_source *hs = hp_spec_get(ids[i]);
+    char mh[256];
+    url_host(hs ? hs->url : NULL, mh, sizeof mh);
+    if (mh[0] && !strcmp(mh, host)) return i;
+  }
+  return -1;
+}
+
+/* The URL a handle ("11094/23611") resolves to, into out; 0 on success. */
+static int handle_url(http_client *h, const char *handle, char *out, size_t cap) {
+  char url[512];
+  snprintf(url, sizeof url, "https://hdl.handle.net/api/handles/%s", handle);
+  http_response r = {0};
+  int hc = http_request(h, "GET", url, NULL, NULL, 0, CINII_TIMEOUT_MS, 1, &r);
+  int rc = -1;
+  if (hc == 0 && r.status == 200 && r.body) {
+    cJSON *doc = cJSON_Parse(r.body);
+    cJSON *v;
+    cJSON *vals = doc ? cJSON_GetObjectItem(doc, "values") : NULL;
+    cJSON_ArrayForEach(v, vals) {
+      cJSON *t = cJSON_GetObjectItem(v, "type");
+      cJSON *d = cJSON_GetObjectItem(v, "data");
+      cJSON *val = d ? cJSON_GetObjectItem(d, "value") : NULL;
+      if (cJSON_IsString(t) && !strcmp(t->valuestring, "URL") &&
+          cJSON_IsString(val)) {
+        snprintf(out, cap, "%s", val->valuestring);
+        rc = 0;
+        break;
+      }
+    }
+    cJSON_Delete(doc);
+  }
+  http_response_free(&r);
+  return rc;
+}
+
+/* Fill sel[0..n) with the members the index proves are the only ones that
+ * hold anything. Returns how many were selected, or -1 when the run cannot
+ * be routed (`why` says why). */
+static int index_route_cinii_irdb(http_client *h, const char *entity,
+                                  const char *const *ids, int n, char *sel,
+                                  char *why, size_t why_cap) {
+  memset(sel, 0, (size_t)n);
+  char *q = jo_urlencode(entity);
+  if (!q) return -1;
+  const char *appid = jo_env("CINII_APPID");
+  long total = -1, read = 0;
+  int handles = 0, ok = 1;
+  for (int page = 0; ok && page < ROUTE_PAGES; page++) {
+    char url[1024];
+    snprintf(url, sizeof url,
+             "https://cir.nii.ac.jp/opensearch/all?q=%s&dataSourceType=IRDB"
+             "&format=json&count=%d&start=%ld%s%s", q, ROUTE_PAGE_SIZE,
+             read + 1, appid ? "&appid=" : "", appid ? appid : "");
+    http_response r = {0};
+    int hc = http_request(h, "GET", url, NULL, NULL, 0, CINII_TIMEOUT_MS, 1, &r);
+    cJSON *doc = (hc == 0 && r.status == 200 && r.body) ? cJSON_Parse(r.body) : NULL;
+    http_response_free(&r);
+    cJSON *items = doc ? cJSON_GetObjectItem(doc, "items") : NULL;
+    cJSON *tr = doc ? cJSON_GetObjectItem(doc, "opensearch:totalResults") : NULL;
+    if (!doc || !cJSON_IsArray(items)) {
+      snprintf(why, why_cap, "page %d of CiNii's IRDB records could not be "
+               "read", page + 1);
+      cJSON_Delete(doc); ok = 0; break;
+    }
+    if (cJSON_IsNumber(tr)) total = (long)tr->valuedouble;
+    else if (cJSON_IsString(tr)) total = atol(tr->valuestring);
+    if (total > (long)ROUTE_PAGES * ROUTE_PAGE_SIZE) {
+      snprintf(why, why_cap, "%ld IRDB records is more than one run routes",
+               total);
+      cJSON_Delete(doc); ok = 0; break;
+    }
+    int cnt = cJSON_GetArraySize(items);
+    for (int i = 0; ok && i < cnt; i++) {
+      cJSON *it = cJSON_GetArrayItem(items, i);
+      cJSON *src = cJSON_GetObjectItem(it, "dc:source"), *s;
+      int mapped = 0;
+      cJSON_ArrayForEach(s, src) {
+        cJSON *id = cJSON_GetObjectItem(s, "@id");
+        if (!cJSON_IsString(id)) continue;
+        const char *u = id->valuestring;
+        char host[256], resolved[1024];
+        url_host(u, host, sizeof host);
+        if (!strcmp(host, "hdl.handle.net")) {
+          const char *hd = strstr(u, "hdl.handle.net/");
+          hd = hd ? hd + strlen("hdl.handle.net/") : NULL;
+          if (!hd || ++handles > ROUTE_MAX_HANDLES ||
+              handle_url(h, hd, resolved, sizeof resolved) != 0) continue;
+          url_host(resolved, host, sizeof host);
+        }
+        int m = member_of_host(ids, n, host);
+        if (m >= 0) { sel[m] = 1; mapped = 1; }
+      }
+      if (!mapped) {
+        cJSON *t = cJSON_GetObjectItem(it, "title");
+        snprintf(why, why_cap, "an IRDB record (\"%.60s\") names no WEKO3 "
+                 "repository this platform serves",
+                 cJSON_IsString(t) ? t->valuestring : "untitled");
+        ok = 0;
+      }
+    }
+    read += cnt;
+    cJSON_Delete(doc);
+    if (cnt == 0 || read >= total) break;
+  }
+  free(q);
+  if (!ok) return -1;
+  int k = 0;
+  for (int i = 0; i < n; i++) k += sel[i];
+  snprintf(why, why_cap, "all %ld IRDB record%s for this entity are held by "
+           "%d WEKO3 repositor%s", total, total == 1 ? "" : "s", k,
+           k == 1 ? "y" : "ies");
+  return k;
 }
 
 /* ── the status notice ──────────────────────────────────────────────────── */
@@ -275,6 +426,8 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   }
 
   /* 1. the index gate */
+  const char **run_ids = NULL;      /* NULL → every member (ids, n)       */
+  int nrun = 0;
   const char *index_name = NULL;
   char why[320] = "";
   if (f->index == SF_INDEX_CINII_IRDB && !env_off("JO_FAMILY_INDEX_FIRST")) {
@@ -291,18 +444,38 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
       family_notice(sink, f, "no_data", index_name, why, n, 0, 0);
       return 0;
     }
-    size_t wl = strlen(why);
-    snprintf(why + wl, sizeof why - wl, ", so every repository was asked");
+    /* Records exist: route to the repositories that hold them, when the
+     * index proves which ones those are. */
+    char rwhy[320] = "";
+    char *sel = malloc((size_t)n);
+    int k = -1;
+    if (sel) {
+      http_client *rh = ctx->http ? ctx->http : http_client_new();
+      if (rh) k = index_route_cinii_irdb(rh, ctx->entity, ids, n, sel, rwhy,
+                                         sizeof rwhy);
+      if (rh && rh != ctx->http) http_client_free(rh);
+    }
+    if (k > 0 && (run_ids = malloc((size_t)k * sizeof *run_ids))) {
+      for (int i = 0; i < n; i++) if (sel[i]) run_ids[nrun++] = ids[i];
+      snprintf(why, sizeof why, "%s, so only those were asked", rwhy);
+    } else {
+      size_t wl = strlen(why);
+      snprintf(why + wl, sizeof why - wl, "; not routed (%s), so every "
+               "repository was asked", rwhy[0] ? rwhy : "the index could not "
+               "be read");
+    }
+    free(sel);
   }
+  if (!run_ids) { run_ids = (const char **)ids; nrun = n; }
 
   /* 2. the fan-out */
-  fan_t w = { .f = f, .ctx = ctx, .sink = sink, .ids = ids, .n = n };
+  fan_t w = { .f = f, .ctx = ctx, .sink = sink, .ids = run_ids, .n = nrun };
   pthread_mutex_init(&w.mu, NULL);
   jo_env_resolver_get(&w.rfn, &w.rctx);
   hp_run_key_get(&w.key_name, &w.key_val);
   int nt = f->workers > 0 ? f->workers : FAM_DEFAULT_WORKERS;
   if (nt > FAM_MAX_WORKERS) nt = FAM_MAX_WORKERS;
-  if (nt > n) nt = n;
+  if (nt > nrun) nt = nrun;
   pthread_t th[FAM_MAX_WORKERS];
   int started = 0;
   for (int i = 0; i < nt; i++)
@@ -319,11 +492,12 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
     hp_run_key_set(w.key_name, w.key_val);
   }
 
-  fprintf(stderr, "[family:%s] %s: asked %d members, %d ok, %d failed, "
-                  "%d record(s)\n", f->id, ctx->entity, n, w.ok, w.failed,
+  fprintf(stderr, "[family:%s] %s: asked %d of %d members, %d ok, %d failed, "
+                  "%d record(s)\n", f->id, ctx->entity, nrun, n, w.ok, w.failed,
           w.records);
   family_notice(sink, f, w.records ? "ok" : (w.ok ? "no_data" : "fetch_failed"),
-                index_name, why[0] ? why : NULL, n, n, w.failed);
+                index_name, why[0] ? why : NULL, n, nrun, w.failed);
+  if (run_ids != (const char **)ids) free(run_ids);
   /* Non-zero only when nothing could be read at all — the convention
    * PERSON_SEARCH's jo_acc() follows. */
   return (w.ok == 0 && w.failed > 0) ? -1 : 0;
