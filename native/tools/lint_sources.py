@@ -79,7 +79,16 @@ def strip_comments(text):
         if s.startswith("/*") or s.startswith("//"):
             return "\n" * s.count("\n")
         return s
-    return _COMMENT_SCAN.sub(sub, text)
+    text = _COMMENT_SCAN.sub(sub, text)
+    # `#ifdef JO_TEST_PODS ... #endif`: test fixtures that the production build
+    # does not compile (native/collectors/pod/geojson_file.c). The count must
+    # agree with the binary, so a block the build skips is skipped here too.
+    return _TEST_POD_BLOCK.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+
+
+_TEST_POD_BLOCK = re.compile(
+    r"^[ \t]*#[ \t]*ifdef[ \t]+JO_TEST_PODS\b.*?^[ \t]*#[ \t]*endif\b[^\n]*",
+    re.M | re.S)
 
 
 def join_continuations(text):
@@ -1936,6 +1945,47 @@ def check_page_param_spelling():
     return out
 
 
+_BUSY_CALL = re.compile(r"\bsqlite3_busy_(?:timeout|handler)\s*\(|PRAGMA\s+busy_timeout", re.I)
+# core/db.c owns the handler; core/loopdl.c installs the event loop's own,
+# deliberately (it replaces the gate-aware one on that one connection).
+_BUSY_OWNERS = ("core/db.c", "core/loopdl.c")
+_BUSY_FIXTURES = [
+    ('sqlite3_busy_timeout(h, 5);', 1),
+    ('sqlite3_exec(h, "PRAGMA busy_timeout=30000;", 0, 0, 0);', 1),
+    ('sqlite3_busy_handler(h, cb, 0);', 1),
+    ('db_set_busy_ms(h, 30000);', 0),
+    ('/* never PRAGMA busy_timeout */ db_busy_ms_get(h);', 0),
+]
+
+
+def _busy_findings(path, text):
+    return ["%s:%d: busy handler touched outside core/db.c -- "
+            "sqlite3_busy_timeout / PRAGMA busy_timeout REPLACE the gate-aware "
+            "handler (db_set_busy_ms) and read 0 under it; use db_set_busy_ms "
+            "and db_busy_ms_get" % (path, text[:m.start()].count("\n") + 1)
+            for m in _BUSY_CALL.finditer(text)]
+
+
+def check_busy_timeout_outside_db():
+    """Only core/db.c may set a connection's busy limit.
+
+    wal_checkpoint_pod saved `PRAGMA busy_timeout` (0 under db_gate_busy) and
+    restored it with sqlite3_busy_timeout(h, 0), which cleared the handler on
+    the maintenance worker's connection for good."""
+    for i, (src, want) in enumerate(_BUSY_FIXTURES, 1):
+        if len(_busy_findings("fixture.c", strip_comments(src))) != want:
+            sys.stderr.write("lint-sources: busy-timeout fixture %d failed\n" % i)
+            sys.exit(2)
+    out = []
+    for path in source_files():
+        rel = os.path.relpath(path, NATIVE)
+        if rel in _BUSY_OWNERS:
+            continue
+        out.extend(_busy_findings(os.path.relpath(path, REPO),
+                                  strip_comments(read(path))))
+    return out
+
+
 CHECKS = [
     ("dup-id", check_dup_id),
     ("page-size-on-page-number", check_page_size_on_page_number),
@@ -1944,6 +1994,7 @@ CHECKS = [
     ("detail-self-hop", check_detail_self_hop),
     ("feed-format-twin", check_feed_format_twin),
     ("gated-without-notice", check_gated_without_notice),
+    ("busy-timeout-outside-db", check_busy_timeout_outside_db),
     ("use-after-delete", check_use_after_delete),
     ("dup-endpoint", check_dup_endpoint),
     ("unresolved-id", check_unresolved_id),

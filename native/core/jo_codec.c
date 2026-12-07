@@ -1,7 +1,7 @@
-/* core/jo_codec.c — see jo_codec.h. Deliberately free of mongoose (only
+/* core/jo_codec.c — see jo_codec.h. Deliberately free of the server layer (only
  * openssl's SHA-256): `make authtest` links core/auth.c with a hand-picked
- * object list, and jo_qs_get_mg() — the one mongoose-backed helper — lives
- * in jo_codec_mg.c so this file can join that list on its own. */
+ * object list, and jo_qs_get_hs() — the one server-layer-backed helper — lives
+ * in jo_codec_hs.c so this file can join that list on its own. */
 #include "jo_codec.h"
 #include <openssl/sha.h>
 #include <stdio.h>

@@ -92,7 +92,7 @@ static char *paged(cJSON *data, char *next, int limit, int *st) {
   free(next);
   cJSON_AddNumberToObject(page, "limit", limit);
   cJSON_AddNullToObject(page, "total");          /* keyset: no COUNT(*) */
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON *w = cJSON_CreateObject();
@@ -307,7 +307,7 @@ static char *snapshot_wrap(const char *ref_type, const char *ref_id,
   cJSON_AddStringToObject(o, "ref_id", ref_id);
   cJSON_AddStringToObject(o, "origin", origin);
   cJSON_AddBoolToObject(o, "resolved", data != NULL);
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(o, "captured_at", ts);
   cJSON_AddItemToObject(o, "data", data ? data : cJSON_CreateNull());
   char *j = cJSON_PrintUnformatted(o);

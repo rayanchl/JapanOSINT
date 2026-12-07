@@ -816,6 +816,11 @@ const char *hp_want_label(hp_want w);
  * uses. Text with no '&' and no '<' is untouched. */
 void hp_xml_decode(char *s);
 
+/* How many JSON pages hp_run_json read as a stream of records instead of one
+ * tree (see hp_run_json_stream in hpengine.c). Tests read it to prove which
+ * path ran; nothing else should. */
+long hp_json_streamed_pages(void);
+
 /* Declare + register a table in one line at the bottom of a collector file. */
 #define HP_REGISTER_TABLE(TBL)                                                \
   static source_def TBL##_defs[sizeof(TBL) / sizeof((TBL)[0])];               \

@@ -46,7 +46,7 @@ native/
   core/    (81 files, ~15.5k LOC)   HTTP server, REST APIs, pipelines, stores, LLM
   lib/     (16 modules)             shared collector helpers (feedlib, overpass, …)
   collectors/sources/ (630 .c, ~94k LOC)   one file per data source / OSINT service
-  third_party/      cJSON · sqlite3 (FTS5/RTREE/JSON1) · mongoose   (vendored)
+  third_party/      cJSON · sqlite3 (FTS5/RTREE/JSON1) · picohttpparser   (vendored)
   grammars/ models/ (external, via JO_REPO_ROOT)   GBNF grammars + gguf model
 ```
 
@@ -71,7 +71,7 @@ upsert + FTS mirror + entity/alert path.
 
 ## 2. HTTP / API layer  (`core/httpd.c` + `core/*api.c`)
 
-**Request pipeline.** Single-threaded **mongoose** event loop. `main --serve` →
+**Request pipeline.** Single-threaded **poll() event loop** (`core/httpsrv.c`, request heads parsed by picohttpparser). `main --serve` →
 `httpd_serve()` (`httpd.c:904`) → one callback `fn()` (`httpd.c:258`) handles every
 event. Routing is a **linear `if`-chain of string matches** (`eq()`/`starts()`/`seg()`),
 not a dispatch table — ordered specific-before-catchall. Auth gate: three pre-auth

@@ -1,4 +1,6 @@
 #include "httpd.h"
+#include "loopdl.h"
+#include "authcookie.h"
 #include "../lib/jocore.h"
 #include "auth.h"
 #include "clientip.h"
@@ -66,10 +68,11 @@
 #include "breach_meta.h"
 #include "../lib/jocore.h"   /* jo_iso_now */
 #include "breach_adapter.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include "../third_party/cJSON.h"
 #include "scheduler.h"
+#include "routes.h"          /* the route table: gates are enforced from it */
 #include <limits.h>
 #include <pthread.h>
 #include <stdlib.h>
@@ -78,16 +81,16 @@
 #include <string.h>
 #include <sys/time.h>
 #include <time.h>
+#include "lib/joenv.h"
 
 static db_handle *g_db;
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* Escape `s` for embedding inside a JSON string literal, truncating only on a
  * COMPLETE escape sequence so the result is always valid JSON.
  *
  * Several error/ack bodies below are hand-built with snprintf and interpolate a
- * value that came out of the URL — seg() runs mg_url_decode(), so `%22` arrives
+ * value that came out of the URL — seg() runs hs_url_decode(), so `%22` arrives
  * as a literal `"` and closed the string. `POST /api/intel/sources/x%22,%22oops
  * %22:%22yes/run` came back as
  *   {"error":"no_collector_registered","source_id":"x","oops":"yes"}
@@ -97,77 +100,63 @@ static db_handle *g_db;
  * sites are on the error path where an allocation is the thing you least want,
  * so they get an escaper instead — the same call reg_ua_prozorro.c makes. */
 
-/* Bodies at or above this go out with mg_send() instead of mg_http_reply().
+/* Bodies at or above this go out with hs_send() instead of hs_reply().
  *
- * WHY THERE ARE TWO PATHS. mg_http_reply() formats the body through
- * mg_vxprintf(mg_pfn_iobuf, …), and mg_pfn_iobuf appends ONE BYTE AT A TIME
- * with a resize check per byte (third_party/mongoose.c). For a 4 KB error
- * envelope that is irrelevant; for /api/status's 20.5 MB it is twenty million
- * callbacks, and they run on the event loop no matter which thread built the
- * string. That is why moving the BUILD to a worker was not enough on its own:
- * measured 2026-09-12 with the build already off-loop, three concurrent
- * /api/status calls still pinned /api/health at 21.3 s, all of it in delivery.
+ * WHY THERE ARE TWO PATHS. hs_reply() formats the body through printf, which
+ * for a 20 MB body is two full passes over it (measure, then write) on the event
+ * loop no matter which thread built the string. That is why moving the BUILD to
+ * a worker was not enough on its own: measured 2026-09-12, when delivery was
+ * formatted a byte at a time, three concurrent /api/status calls still pinned
+ * /api/health at 21.3 s, all of it in delivery. The server layer's formatter is
+ * a bulk copy, but a straight memcpy of an existing buffer is still the cheaper
+ * answer, so the large case keeps its own path.
  *
- * mg_send() is a memcpy into the same buffer with one resize, so the loop
+ * hs_send() is a memcpy into the same buffer with one resize, so the loop
  * spends microseconds instead of seconds. The headers are identical — including
- * Content-Length, which mg_http_reply back-patches and this writes up front. */
+ * Content-Length, which hs_reply back-patches and this writes up front. */
 #define REPLY_FAST_MIN 8192
 
-/* mongoose keeps mg_http_status_code_str() static, so the reason phrase for the
- * handful of codes this path can carry lives here. RFC 9110 §15 says clients
- * must not act on the phrase, and mongoose itself answers "OK" for anything it
- * does not know — the code is what matters. */
-static const char *reply_reason(int code) {
-  switch (code) {
-    case 200: return "OK";
-    case 400: return "Bad Request";
-    case 404: return "Not Found";
-    case 414: return "URI Too Long";
-    case 499: return "Client Closed Request";
-    case 500: return "Internal Server Error";
-    case 502: return "Bad Gateway";
-    case 503: return "Service Unavailable";
-    default:  return "OK";
-  }
-}
+/* The reason phrase comes from the server layer (httpsrv.c). RFC 9110 §15 says
+ * clients must not act on the phrase; the code is what matters. */
+static const char *reply_reason(int code) { return hs_status_str(code); }
 
 /* This request's CORS verdict lives in the connection's scratch byte
  * c->data[JO_CONN_CORS] (cors.h), set when its headers were parsed. A reply
- * that a worker hands back later through MG_EV_WAKEUP is still for the
+ * that a worker hands back later through HS_EV_WAKEUP is still for the
  * connection that asked, so it still knows which origin to name. Every reply
  * path below appends cors_h(c): "" when JO_CORS_ORIGINS is unset. These
  * replies used to carry a hard-coded `Access-Control-Allow-Origin: *`. */
 #define JO_CONN_CORS 1
-static const char *cors_h(struct mg_connection *c) {
+static const char *cors_h(hs_conn *c) {
   return cors_headers((unsigned char) c->data[JO_CONN_CORS]);
 }
-static void cors_mark(struct mg_connection *c, struct mg_http_message *hm) {
-  struct mg_str *o = mg_http_get_header(hm, "Origin");
+static void cors_mark(hs_conn *c, hs_req *hm) {
+  hs_str *o = hs_get_header(hm, "Origin");
   c->data[JO_CONN_CORS] = (char) cors_verdict(o ? o->buf : NULL, o ? o->len : 0);
 }
 
-static void reply_json_bytes(struct mg_connection *c, int code,
+static void reply_json_bytes(hs_conn *c, int code,
                              const char *body, size_t len) {
-  mg_printf(c,
+  hs_printf(c,
     "HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n"
     "%sContent-Length: %lu\r\n\r\n",
     code, reply_reason(code), cors_h(c), (unsigned long) len);
-  mg_send(c, body, len);
+  hs_send(c, body, len);
   c->is_resp = 0;                     /* framing is ours, as on the SSE path */
 }
 
-static void reply_json(struct mg_connection *c, int code, const char *body) {
+static void reply_json(hs_conn *c, int code, const char *body) {
   size_t len = body ? strlen(body) : 0;
   if (len >= REPLY_FAST_MIN) { reply_json_bytes(c, code, body, len); return; }
   char hb[CORS_HDR_MAX + 96];
   snprintf(hb, sizeof hb, "Content-Type: application/json\r\n%s", cors_h(c));
-  mg_http_reply(c, code, hb, "%s", body);
+  hs_reply(c, code, hb, "%s", body);
 }
 
 /* A failed tenant_resolve(): -403 is an X-Tenant-Id the caller is not a member
  * of (their client is pointed at a workspace it cannot act in), anything else
  * is a server fault. */
-static void reply_tenant_err(struct mg_connection *c, int tr) {
+static void reply_tenant_err(hs_conn *c, int tr) {
   if (tr == TENANT_NOT_MEMBER)
     reply_json(c, 403, "{\"error\":\"not_a_member\",\"detail\":\"X-Tenant-Id "
                "names a workspace you are not a member of\"}");
@@ -186,7 +175,7 @@ static void reply_tenant_err(struct mg_connection *c, int tr) {
  *
  * Returns 1 when the request has already been answered and the caller must
  * stop; the caller is responsible for freeing anything it allocated first. */
-static int qs_copy_or_414(struct mg_connection *c, struct mg_http_message *hm,
+static int qs_copy_or_414(hs_conn *c, hs_req *hm,
                           char *dst, size_t cap) {
   if (hm->query.len >= cap) {
     reply_json(c, 414, "{\"error\":\"query_string_too_long\",\"detail\":"
@@ -202,7 +191,7 @@ static int qs_copy_or_414(struct mg_connection *c, struct mg_http_message *hm,
  * ceiling. Path segments reach us URL-DECODED, so an id can contain a quote,
  * a backslash or a newline; formatting one into a fixed char[256] with %s both
  * truncated the body and let the caller inject JSON keys of its own. */
-static void reply_json_err_id(struct mg_connection *c, int code,
+static void reply_json_err_id(hs_conn *c, int code,
                               const char *err, const char *id) {
   cJSON *o = cJSON_CreateObject();
   cJSON_AddStringToObject(o, "error", err);
@@ -219,11 +208,11 @@ static void reply_json_err_id(struct mg_connection *c, int code,
  * up in c->send, which only drains on that same loop, so the whole body sat in
  * memory (up to the plan's row cap) before a byte left. A refusal the client
  * can retry is the honest answer; the condition is transient by nature. */
-static void reply_export_unstartable(struct mg_connection *c, const char *what) {
+static void reply_export_unstartable(hs_conn *c, const char *what) {
   char hb[CORS_HDR_MAX + 96];
   snprintf(hb, sizeof hb,
     "Content-Type: application/json\r\nRetry-After: 5\r\n%s", cors_h(c));
-  mg_http_reply(c, 503, hb,
+  hs_reply(c, 503, hb,
     "{\"error\":\"export_worker_unavailable\",\"detail\":\"the server could "
     "not start a worker for this %s; it was refused rather than run on the "
     "event loop, which would stall every other request and hold the whole "
@@ -241,23 +230,24 @@ static const char *jget_str(const cJSON *o, const char *k) {
  * /api/sources/search, /api/sources/:id/detail, /api/sources/:id/summary,
  * /api/collectors and /api/collectors/:key are DB reads over the whole
  * registry (or an LLM call, for the summary), so like the fleet routes they
- * build on a worker thread, reply through MG_EV_WAKEUP, and cache the body
+ * build on a worker thread, reply through HS_EV_WAKEUP, and cache the body
  * for a few seconds under a key that is a hash of the request — RC_KEY_MAX is
  * 64 bytes and a source id alone can be 57. */
-static void reply_busy(struct mg_connection *c);
+static void reply_busy(hs_conn *c);
 static int  fleet_ttl(void);
-static void fleet_reply_cached(struct mg_connection *c, const char *body, long age_ms);
-static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid, int status, char *owned);
+static void fleet_reply_cached(hs_conn *c, const char *body, long age_ms);
+static void wakeup_reply_big(hs_mgr *mgr, unsigned long cid, int status, char *owned);
 static int  worker_admit(void);
 static void worker_release(void);
-typedef enum { SA_DETAIL, SA_SEARCH, SA_COLLECTORS, SA_COLLECTOR, SA_SUMMARY } sa_kind;
+static int  worker_spawn(pthread_t *th, void *(*fn)(void *), void *arg);
+typedef enum { SA_DETAIL, SA_SEARCH, SA_COLLECTORS, SA_COLLECTOR, SA_SUMMARY, SA_CATVALUES } sa_kind;
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   sa_kind kind;
   char id[256];                       /* source id, or collector key          */
   char q[256], collector[128], group[64], category[64], engine[32], skind[32],
-       status[16], health[16], grade[8], sort[16];
-  int has_items, desc, limit, offset, refresh, fresh;
+       status[16], health[16], grade[8], sort[16], credkey[96];
+  int has_items, include_also, desc, limit, offset, refresh, fresh;
   char key[64];                       /* respcache key                        */
 } sa_arg;
 
@@ -267,28 +257,31 @@ static unsigned long long sa_fnv(unsigned long long h, const char *s) {
   return (h ^ 0x1f) * 1099511628211ULL;
 }
 static void sa_make_key(sa_arg *a);
-static void sa_parse(struct mg_http_message *hm, sa_arg *a) {
+static void sa_parse(hs_req *hm, sa_arg *a) {
   char v[16];
-  mg_http_get_var(&hm->query, "q", a->q, sizeof a->q);
-  mg_http_get_var(&hm->query, "collector", a->collector, sizeof a->collector);
-  mg_http_get_var(&hm->query, "group", a->group, sizeof a->group);
-  mg_http_get_var(&hm->query, "category", a->category, sizeof a->category);
-  mg_http_get_var(&hm->query, "engine", a->engine, sizeof a->engine);
-  mg_http_get_var(&hm->query, "kind", a->skind, sizeof a->skind);
-  mg_http_get_var(&hm->query, "status", a->status, sizeof a->status);
-  mg_http_get_var(&hm->query, "health", a->health, sizeof a->health);
-  mg_http_get_var(&hm->query, "grade", a->grade, sizeof a->grade);
-  mg_http_get_var(&hm->query, "sort", a->sort, sizeof a->sort);
-  if (mg_http_get_var(&hm->query, "has_items", v, sizeof v) > 0) a->has_items = v[0] == '1';
-  if (mg_http_get_var(&hm->query, "desc", v, sizeof v) > 0) a->desc = v[0] == '1';
-  if (mg_http_get_var(&hm->query, "limit", v, sizeof v) > 0) a->limit = atoi(v);
-  if (mg_http_get_var(&hm->query, "offset", v, sizeof v) > 0) a->offset = atoi(v);
-  if (mg_http_get_var(&hm->query, "refresh", v, sizeof v) > 0) a->refresh = v[0] == '1';
+  hs_get_var(&hm->query, "q", a->q, sizeof a->q);
+  hs_get_var(&hm->query, "collector", a->collector, sizeof a->collector);
+  hs_get_var(&hm->query, "group", a->group, sizeof a->group);
+  hs_get_var(&hm->query, "category", a->category, sizeof a->category);
+  hs_get_var(&hm->query, "engine", a->engine, sizeof a->engine);
+  hs_get_var(&hm->query, "kind", a->skind, sizeof a->skind);
+  hs_get_var(&hm->query, "status", a->status, sizeof a->status);
+  hs_get_var(&hm->query, "health", a->health, sizeof a->health);
+  hs_get_var(&hm->query, "grade", a->grade, sizeof a->grade);
+  hs_get_var(&hm->query, "key", a->credkey, sizeof a->credkey);
+  hs_get_var(&hm->query, "sort", a->sort, sizeof a->sort);
+  if (hs_get_var(&hm->query, "has_items", v, sizeof v) > 0) a->has_items = v[0] == '1';
+  if (hs_get_var(&hm->query, "include_also", v, sizeof v) > 0)
+    a->include_also = v[0] == '1' ? 1 : !strcmp(v, "only") ? 2 : 0;
+  if (hs_get_var(&hm->query, "desc", v, sizeof v) > 0) a->desc = v[0] == '1';
+  if (hs_get_var(&hm->query, "limit", v, sizeof v) > 0) a->limit = atoi(v);
+  if (hs_get_var(&hm->query, "offset", v, sizeof v) > 0) a->offset = atoi(v);
+  if (hs_get_var(&hm->query, "refresh", v, sizeof v) > 0) a->refresh = v[0] == '1';
   /* `fresh=1`: the client just changed something (Run now, a settings save)
    * and must not be handed the cached page from before it — the detail page
    * read its old run total and old interval for up to 10 s after a write
    * (audit 2026-11-07). The fresh build still refreshes the cache. */
-  if (mg_http_get_var(&hm->query, "fresh", v, sizeof v) > 0) a->fresh = v[0] == '1';
+  if (hs_get_var(&hm->query, "fresh", v, sizeof v) > 0) a->fresh = v[0] == '1';
   if (a->limit < 0) a->limit = 0;
   if (a->offset < 0) a->offset = 0;
   sa_make_key(a);
@@ -298,15 +291,16 @@ static void sa_make_key(sa_arg *a) {
   h = sa_fnv(h, a->id); h = sa_fnv(h, a->q); h = sa_fnv(h, a->collector); h = sa_fnv(h, a->group);
   h = sa_fnv(h, a->category); h = sa_fnv(h, a->engine); h = sa_fnv(h, a->skind);
   h = sa_fnv(h, a->status); h = sa_fnv(h, a->health); h = sa_fnv(h, a->grade); h = sa_fnv(h, a->sort);
-  snprintf(a->key, sizeof a->key, "sa:%d:%016llx:%d%d:%d:%d", (int)a->kind, h,
-           a->has_items, a->desc, a->limit, a->offset);
+  h = sa_fnv(h, a->credkey);
+  snprintf(a->key, sizeof a->key, "sa:%d:%016llx:%d%d%d:%d:%d", (int)a->kind, h,
+           a->has_items, a->include_also, a->desc, a->limit, a->offset);
 }
 static char *sa_build(db_handle *db, const sa_arg *a, int *st) {
   sourceapi_query q = {
     .q = a->q, .collector = a->collector, .group = a->group, .category = a->category,
     .engine = a->engine, .kind = a->skind, .status = a->status, .health = a->health,
-    .grade = a->grade,
-    .has_items = a->has_items, .sort = a->sort, .desc = a->desc,
+    .grade = a->grade, .credkey = a->credkey,
+    .has_items = a->has_items, .include_also = a->include_also, .sort = a->sort, .desc = a->desc,
     .limit = a->limit, .offset = a->offset };
   char *b = NULL;
   *st = 200;
@@ -316,6 +310,7 @@ static char *sa_build(db_handle *db, const sa_arg *a, int *st) {
     case SA_COLLECTORS: b = sourceapi_collectors_q(db, a->q); break;
     case SA_COLLECTOR:  b = sourceapi_collector(db, a->id, &q); break;
     case SA_SUMMARY:    b = sourceapi_summary(db, a->id, a->refresh); break;
+    case SA_CATVALUES:  b = sourceapi_category_values(db, a->q, a->limit, a->offset); break;
   }
   if (!b) { *st = 404; return strdup("{\"error\":\"not_found\"}"); }
   return b;
@@ -336,7 +331,7 @@ static void *sa_thread(void *vp) {
   worker_release();
   return NULL;
 }
-static void sa_serve(struct mg_connection *c, struct mg_http_message *hm, sa_kind kind,
+static void sa_serve(hs_conn *c, hs_req *hm, sa_kind kind,
                      const char *id, int op) {
   sa_arg *a = calloc(1, sizeof *a);
   if (!a) { reply_json(c, 500, "{\"error\":\"out_of_memory\"}"); return; }
@@ -353,7 +348,7 @@ static void sa_serve(struct mg_connection *c, struct mg_http_message *hm, sa_kin
   }
   if (!worker_admit()) { free(a); reply_busy(c); return; }
   pthread_t th;
-  if (pthread_create(&th, NULL, sa_thread, a) == 0) { pthread_detach(th); return; }
+  if (worker_spawn(&th, sa_thread, a) == 0) { pthread_detach(th); return; }
   worker_release();
   /* thread spawn failed (rare): answer inline on the loop's own handle */
   int st = 200;
@@ -375,7 +370,7 @@ static void sa_drop_detail(const char *id) {
 }
 
 /* GET /api/sources/stats — aggregate counts from the sources table. */
-static void route_sources_stats(struct mg_connection *c) {
+static void route_sources_stats(hs_conn *c) {
   int total = 0, online = 0, offline = 0, got = 0;
   sqlite3_stmt *st;
   if (sqlite3_prepare_v2(g_db->h,
@@ -406,7 +401,7 @@ static void route_sources_stats(struct mg_connection *c) {
 
 /* /api/search/stream/:id — pre-auth SSE (UUID = capability). Port of
  * routes/search.js searchStreamHandler: JS 'update'/'done' events become a
- * polled snapshot on MG_EV_POLL (throttled 500ms), terminal close on done. */
+ * polled snapshot on HS_EV_POLL (throttled 500ms), terminal close on done. */
 #define SSTREAM_MAX 64
 /* Wide enough for the whole :id segment the router extracts, so registering a
  * stream can never key it under a cut-short id: the poller looks the id back
@@ -415,7 +410,7 @@ static void route_sources_stats(struct mg_connection *c) {
  * (36 chars) today, which is why this never fired, but the router's buffer is
  * what actually bounds the value and the two must not drift apart. */
 #define SSTREAM_ID_MAX 64
-static struct { struct mg_connection *c; char id[SSTREAM_ID_MAX]; uint64_t next; }
+static struct { hs_conn *c; char id[SSTREAM_ID_MAX]; uint64_t next; }
   g_sstream[SSTREAM_MAX];
 
 /* WHO MAY OPEN A RUN'S STREAM. The route is pre-auth because EventSource
@@ -429,9 +424,9 @@ static struct { struct mg_connection *c; char id[SSTREAM_ID_MAX]; uint64_t next;
  *     (the iOS client, whose URLSession stream sends both).
  * Anything else gets the same `not_found` an unknown id gets.
  * `tenant`/`key` are empty strings when absent. */
-static void search_stream_open(struct mg_connection *c, const char *id,
+static void search_stream_open(hs_conn *c, const char *id,
                                const char *tenant, const char *key) {
-  mg_printf(c, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n"
+  hs_printf(c, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n"
     "Cache-Control: no-cache, no-transform\r\nConnection: keep-alive\r\n"
     "X-Accel-Buffering: no\r\n%s\r\n", cors_h(c));
   c->is_resp = 0;
@@ -442,11 +437,11 @@ static void search_stream_open(struct mg_connection *c, const char *id,
    * so the polls below need not re-check it. */
   int done = 0;
   char *snap = progress_snapshot_for(id, tenant, key, &done, NULL, 0);
-  if (!snap) { mg_printf(c, "event: error\r\ndata: {\"error\":\"not_found\"}\n\n");
+  if (!snap) { hs_printf(c, "event: error\r\ndata: {\"error\":\"not_found\"}\n\n");
                c->is_draining = 1; return; }
-  mg_printf(c, "event: progress\r\ndata: %s\n\n", snap); free(snap);
+  hs_printf(c, "event: progress\r\ndata: %s\n\n", snap); free(snap);
   if (done) {
-    mg_printf(c, "event: close\r\ndata: {}\n\n"); c->is_draining = 1; return;
+    hs_printf(c, "event: close\r\ndata: {}\n\n"); c->is_draining = 1; return;
   }
   /* No free slot must NOT leave the connection registered nowhere: it had
    * already been handed 200 + the event-stream headers, so it would hang open
@@ -455,38 +450,38 @@ static void search_stream_open(struct mg_connection *c, const char *id,
   for (int i = 0; i < SSTREAM_MAX; i++) if (!g_sstream[i].c) {
     g_sstream[i].c = c;
     snprintf(g_sstream[i].id, sizeof g_sstream[i].id, "%s", id);
-    g_sstream[i].next = mg_millis() + 500;
+    g_sstream[i].next = hs_millis() + 500;
     return;
   }
-  mg_printf(c, "event: error\r\ndata: {\"error\":\"stream_capacity\"}\n\n");
+  hs_printf(c, "event: error\r\ndata: {\"error\":\"stream_capacity\"}\n\n");
   c->is_draining = 1;
 }
-static void search_stream_poll(struct mg_connection *c) {
+static void search_stream_poll(hs_conn *c) {
   for (int i = 0; i < SSTREAM_MAX; i++) {
     if (g_sstream[i].c != c) continue;
-    if (mg_millis() < g_sstream[i].next) return;
-    g_sstream[i].next = mg_millis() + 500;
+    if (hs_millis() < g_sstream[i].next) return;
+    g_sstream[i].next = hs_millis() + 500;
     int done = 0;
     char *snap = progress_snapshot_by_id(g_sstream[i].id, &done);
     if (!snap) { g_sstream[i].c = NULL; c->is_draining = 1; return; }
-    mg_printf(c, "event: progress\r\ndata: %s\n\n", snap); free(snap);
+    hs_printf(c, "event: progress\r\ndata: %s\n\n", snap); free(snap);
     if (done) {
-      mg_printf(c, "event: close\r\ndata: {}\n\n");
+      hs_printf(c, "event: close\r\ndata: {}\n\n");
       g_sstream[i].c = NULL; c->is_draining = 1;
     }
     return;
   }
 }
-static void search_stream_close(struct mg_connection *c) {
+static void search_stream_close(hs_conn *c) {
   for (int i = 0; i < SSTREAM_MAX; i++) if (g_sstream[i].c == c) g_sstream[i].c = NULL;
 }
 
-static int starts(struct mg_str s, const char *p) {
+static int starts(hs_str s, const char *p) {
   size_t n = strlen(p);
   return s.len >= n && memcmp(s.buf, p, n) == 0;
 }
-static int eq(struct mg_str s, const char *p) {
-  return mg_strcmp(s, mg_str(p)) == 0;
+static int eq(hs_str s, const char *p) {
+  return hs_strcmp(s, hs_cstr(p)) == 0;
 }
 static int ends_with(const char *s, const char *suf) {
   if (!s || !suf) return 0;
@@ -499,7 +494,7 @@ static int ends_with(const char *s, const char *suf) {
  * "/api/sources/jma-earthquake/logs" → out="jma-earthquake", returns 1.
  * Fails (0) if `pre` doesn't match, the segment is empty, contains '/'
  * (when suf==""), or the tail isn't exactly `suf`. */
-static int seg(struct mg_str u, const char *pre, const char *suf,
+static int seg(hs_str u, const char *pre, const char *suf,
                 char *out, size_t cap) {
   size_t pl = strlen(pre), sl = strlen(suf);
   if (u.len < pl || memcmp(u.buf, pre, pl) != 0) return 0;
@@ -513,7 +508,7 @@ static int seg(struct mg_str u, const char *pre, const char *suf,
   memcpy(enc, u.buf + pl, mid);
   enc[mid] = 0;
   if (!suf[0] && memchr(enc, '/', mid)) return 0;   /* must be one segment */
-  return mg_url_decode(enc, mid, out, cap, 0) > 0;
+  return hs_url_decode(enc, mid, out, cap, 0) > 0;
 }
 
 /* POST /api/intel/sources/:id/run single-flight guard (== Node `inFlight`
@@ -545,10 +540,10 @@ static void run_end(const char *id) {
  * corpus and spends the platform's upstream quota, so a plain signed-in user
  * may not: a platform operator, or the owner/admin of the active workspace.
  * A maintenance pod (collector `_*`) writes the shared database directly and
- * is operator-only: every user owns an auto-provisioned personal workspace in
- * which they are `owner`, and `tenants` carries no marker to tell that from a
- * real one, so the workspace role cannot be trusted for a platform-level
- * resource. A non-operator is also held to a per-user budget (rl_key; NULL =
+ * is operator-only, and the workspace must be a TEAM one: every user owns an
+ * auto-provisioned personal workspace in which they are `owner`
+ * (tenant_is_personal() tells it from a workspace someone else has joined), so
+ * that role cannot be trusted for a platform-level resource. A non-operator is also held to a per-user budget (rl_key; NULL =
  * the caller charges its own). Returns 0 when allowed, else the HTTP status,
  * with the JSON body in `body`. Safe on a worker thread given its own `db`. */
 static int collector_run_gate(db_handle *db, const auth_user *usr,
@@ -572,6 +567,15 @@ static int collector_run_gate(db_handle *db, const auth_user *usr,
   if (strcmp(rtc.role, "owner") != 0 && strcmp(rtc.role, "admin") != 0) {
     snprintf(body, cap, "{\"error\":\"forbidden\",\"detail\":\"running a "
              "collector requires platform operator or workspace owner/admin\"}");
+    return 403;
+  }
+  /* `owner` of an auto-provisioned personal workspace is every user's role in
+   * their own workspace, so it proves nothing here (API-02). Only a TEAM
+   * workspace — one a second person has joined — vouches for its admins. */
+  if (tenant_is_personal(db, rtc.tenant_id)) {
+    snprintf(body, cap, "{\"error\":\"forbidden\",\"detail\":\"running a "
+             "collector requires platform operator or owner/admin of a team "
+             "workspace; a personal workspace does not qualify\"}");
     return 403;
   }
   if (rl_key) {
@@ -668,7 +672,7 @@ static void *cam_trigger_thread(void *vp) {
   db_handle *db = db_worker_open(&own, a->db);
   const source_def *ch[CAM_MAX_CHANNELS];
   int n = cam_channels(ch, CAM_MAX_CHANNELS);
-  uint64_t t0 = mg_millis();
+  uint64_t t0 = hs_millis();
   long long total = 0;
 
   for (int i = 0; i < n; i++) {
@@ -701,7 +705,7 @@ static void *cam_trigger_thread(void *vp) {
   }
 
   db_worker_close(&own);
-  long dur = (long)(mg_millis() - t0);
+  long dur = (long)(hs_millis() - t0);
   pthread_mutex_lock(&g_camlock);
   g_cam.running = 0;
   g_cam.current[0] = 0;
@@ -719,36 +723,31 @@ static void *cam_trigger_thread(void *vp) {
 }
 
 /* GET /api/search/suggest runs an LLM call. Doing it inline would block the
- * single mongoose event loop (freezing the whole app per keystroke), so we
- * compute it on a detached thread and deliver the result via mg_wakeup() —
- * MG_EV_WAKEUP fires on the originating connection and sends the reply. The
+ * single event loop (freezing the whole app per keystroke), so we
+ * compute it on a detached thread and deliver the result via hs_wakeup() —
+ * HS_EV_WAKEUP fires on the originating connection and sends the reply. The
  * event loop stays free; suggestions appear when they're ready. */
 /* Wakeup payloads are "NNN <json>": the 3-digit HTTP status, a space, then the
  * body. Deferred replies would otherwise all be forced to 200. */
 
-/* mongoose's wakeup channel is a UDP socketpair (mg_socketpair() opens
- * SOCK_DGRAM), so a wakeup payload has to fit in ONE datagram of MG_IO_SIZE.
- * A larger send() is discarded whole — and mg_wakeup() still returns true, so
- * the worker believes it replied while the client is left holding a connection
- * that is never answered and never closed, until it times out. Measured on
- * /api/search/suggest: a 1403-byte body is delivered in 4 ms, a 1494-byte body
- * never arrives at all. Nine realistic OSINT suggestions clear 1.4 KB easily,
- * so this was the normal case for that route, not an edge one.
- * The parking path below already solves this for the isochrone; route anything
- * that does not comfortably fit through it too rather than dropping it. The
- * margin covers the 8-byte connection id and the 4-byte status prefix. */
+/* hs_wakeup() copies its payload into a queue of unbounded size, so a large
+ * body would be delivered. It is kept small anyway: a payload sits in the queue
+ * until the loop reaches it, and the parking path below already hands big bodies
+ * over by ticket without a second copy. (This limit dates from a wakeup channel
+ * that silently dropped anything over one datagram; the discipline stays, the
+ * silent drop does not.) */
 #define WAKEUP_INLINE_MAX 1400
-static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid,
+static void wakeup_reply_big(hs_mgr *mgr, unsigned long cid,
                              int status, char *owned);   /* defined below */
 
 /* ── keeping the manager alive under the threads that wake it ──────────────
  *
- * `struct mg_mgr mgr` is a LOCAL of httpd_serve(). Four kinds of detached
+ * `hs_mgr mgr` is a LOCAL of httpd_serve(). Four kinds of detached
  * thread (suggest, isochrone, source-run, camera-trigger) are handed
- * `c->mgr` and call mg_wakeup() on it whenever they finish — which can be
+ * `c->mgr` and call hs_wakeup() on it whenever they finish — which can be
  * minutes later, because a source-run thread is running a real collector.
- * On SIGTERM httpd_serve() called mg_mgr_free(&mgr) and RETURNED, so that
- * frame died while those threads still held a pointer into it; mg_wakeup()
+ * On SIGTERM httpd_serve() called hs_mgr_free(mgr) and RETURNED, so that
+ * frame died while those threads still held a pointer into it; hs_wakeup()
  * dereferences mgr->pipe immediately. main() then spends up to three more
  * seconds draining the scheduler before _exit, which is a wide window.
  *
@@ -758,7 +757,7 @@ static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid,
  * door and waits for whoever is already through it. A thread that arrives
  * after the close simply drops its reply, which is correct — the process is
  * on its way out and the client's connection is about to go with it. The wait
- * is bounded by mg_wakeup() itself (one non-blocking send), not by the
+ * is bounded by hs_wakeup() itself (one non-blocking send), not by the
  * collector that preceded it. */
 static pthread_mutex_t g_wake_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t  g_wake_idle = PTHREAD_COND_INITIALIZER;
@@ -779,7 +778,7 @@ static void wake_leave(void) {
   pthread_mutex_unlock(&g_wake_lock);
 }
 /* Close the door, then wait for every wakeup already inside to come out.
- * Call this BEFORE mg_mgr_free(). */
+ * Call this BEFORE hs_mgr_free(). */
 static void wake_shutdown(void) {
   pthread_mutex_lock(&g_wake_lock);
   g_wake_closed = 1;
@@ -787,7 +786,7 @@ static void wake_shutdown(void) {
   pthread_mutex_unlock(&g_wake_lock);
 }
 
-static void wakeup_reply(struct mg_mgr *mgr, unsigned long cid,
+static void wakeup_reply(hs_mgr *mgr, unsigned long cid,
                          int status, const char *json) {
   size_t jn = strlen(json);
   if (jn > WAKEUP_INLINE_MAX) {
@@ -802,14 +801,14 @@ static void wakeup_reply(struct mg_mgr *mgr, unsigned long cid,
   if (!buf) return;
   int len = snprintf(buf, n, "%03d %s", status, json);
   if (len > 0 && wake_enter()) {
-    mg_wakeup(mgr, cid, buf, (size_t)len);              /* copied by mongoose */
+    hs_wakeup(mgr, cid, buf, (size_t)len);              /* copied by the server layer */
     wake_leave();
   }
   free(buf);
 }
 
 /* ── deferred LARGE replies ────────────────────────────────────────────────
- * mg_wakeup() copies its payload through alloca() and then a NON-BLOCKING
+ * hs_wakeup() copies its payload through alloca() and then a NON-BLOCKING
  * send on the manager's socketpair, so it is only safe for the short JSON the
  * suggest and source-run paths hand it. An isochrone FeatureCollection is tens
  * to hundreds of kilobytes: that would put an unbounded alloca on the worker's
@@ -848,7 +847,7 @@ static unsigned wbody_park(char *owned) {
   }
   if (++g_wbody_tick == 0) g_wbody_tick = 1;
   g_wbody[slot].body = owned;
-  g_wbody[slot].at   = mg_millis();
+  g_wbody[slot].at   = hs_millis();
   g_wbody[slot].tick = g_wbody_tick;
   unsigned tk = g_wbody_tick;
   pthread_mutex_unlock(&g_wbody_mu);
@@ -869,7 +868,7 @@ static char *wbody_take(unsigned tick) {
   return b;
 }
 /* Deferred reply for a body too big for the wakeup pipe. Consumes `owned`. */
-static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid,
+static void wakeup_reply_big(hs_mgr *mgr, unsigned long cid,
                              int status, char *owned) {
   if (!owned) { wakeup_reply(mgr, cid, 500, "{\"error\":\"server_error\"}"); return; }
   unsigned tk = wbody_park(owned);
@@ -877,7 +876,7 @@ static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid,
   int len = snprintf(tok, sizeof tok, "%03d \x01%u", status, tk);
   if (len > 0) {
     if (!wake_enter()) { free(wbody_take(tk)); return; }
-    int woke = mg_wakeup(mgr, cid, tok, (size_t) len);
+    int woke = hs_wakeup(mgr, cid, tok, (size_t) len);
     wake_leave();
     if (!woke) free(wbody_take(tk));
   }
@@ -886,7 +885,7 @@ static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid,
 /* ── parking a BINARY reply ────────────────────────────────────────────────
  *
  * The table above carries JSON: the loop redeems a ticket and answers with
- * mg_http_reply. /api/data/cameras/proxy answers with image BYTES and its own
+ * hs_reply. /api/data/cameras/proxy answers with image BYTES and its own
  * headers (nosniff, the upstream's content type, a 30 s cache), so it needs the
  * same ticket discipline over a different delivery. Same reasoning throughout:
  * a monotonic ticket rather than a slot index, because a slot index lets an
@@ -896,7 +895,7 @@ static void wakeup_reply_big(struct mg_mgr *mgr, unsigned long cid,
  * proxy, so many in flight at once is already pathological — and the worker
  * admission cap (16) bounds it from the other side. */
 #define WRAW_SLOTS 8
-#define WRAW_HDR_MAX 512
+#define WRAW_HDR_MAX 1024
 static pthread_mutex_t g_wraw_mu = PTHREAD_MUTEX_INITIALIZER;
 static struct {
   unsigned char *buf; size_t len; char hdr[WRAW_HDR_MAX];
@@ -924,7 +923,7 @@ static unsigned wraw_park(unsigned char *buf, size_t len, const char *hdr) {
   g_wraw[slot].len = len;
   snprintf(g_wraw[slot].hdr, sizeof g_wraw[slot].hdr, "%s",
            (hdr && *hdr) ? hdr : "Content-Type: application/octet-stream\r\n");
-  g_wraw[slot].at = mg_millis();
+  g_wraw[slot].at = hs_millis();
   g_wraw[slot].tick = tick;
   pthread_mutex_unlock(&g_wraw_mu);
   return tick;
@@ -947,20 +946,20 @@ static unsigned char *wraw_take(unsigned tick, size_t *len, char *hdr,
 
 /* Hand parked BYTES to the loop with their own header block. "\x02<ticket>",
  * the binary sibling of the "\x01<ticket>" the JSON path uses. */
-static void wakeup_reply_hdr(struct mg_mgr *mgr, unsigned long cid,
-                             unsigned char *buf, size_t len, const char *hdr) {
+static void wakeup_reply_hdr_status(hs_mgr *mgr, unsigned long cid, int status,
+                                    unsigned char *buf, size_t len, const char *hdr) {
   if (!buf) { wakeup_reply(mgr, cid, 500, "{\"error\":\"empty_reply\"}"); return; }
   unsigned tick = wraw_park(buf, len, hdr);
   char tok[32];
-  int n = snprintf(tok, sizeof tok, "200 \x02%u", tick);
+  int n = snprintf(tok, sizeof tok, "%03d \x02%u", status, tick);
   /* Through the same door as every other wakeup (wake_enter/wake_leave).
-   * This was the one path that called mg_wakeup() bare, so a camera-proxy or
+   * This was the one path that called hs_wakeup() bare, so a camera-proxy or
    * export worker finishing during shutdown dereferenced `mgr` after
    * httpd_serve() had freed it and returned. A closed door drops the reply,
    * exactly as wakeup_reply_big() does. */
   int woke = 0;
   if (n > 0 && wake_enter()) {
-    woke = mg_wakeup(mgr, cid, tok, (size_t) n);
+    woke = hs_wakeup(mgr, cid, tok, (size_t) n);
     wake_leave();
   }
   if (!woke) {
@@ -970,9 +969,14 @@ static void wakeup_reply_hdr(struct mg_mgr *mgr, unsigned long cid,
   }
 }
 
+static void wakeup_reply_hdr(hs_mgr *mgr, unsigned long cid,
+                             unsigned char *buf, size_t len, const char *hdr) {
+  wakeup_reply_hdr_status(mgr, cid, 200, buf, len, hdr);
+}
+
 /* The camera proxy's flavour: the upstream's content type, never sniffed, and
  * the same 30 s cache the inline version served. */
-static void wakeup_reply_raw(struct mg_mgr *mgr, unsigned long cid,
+static void wakeup_reply_raw(hs_mgr *mgr, unsigned long cid,
                              unsigned char *buf, size_t len, const char *ct) {
   if (!buf) { wakeup_reply(mgr, cid, 502, "{\"error\":\"proxy_failed\"}"); return; }
   char hdr[WRAW_HDR_MAX];
@@ -1015,9 +1019,7 @@ static long long g_wk_refused = 0;
 static int worker_cap(void) {
   static int cap = -1;
   if (cap >= 0) return cap;
-  const char *e = getenv("JO_HTTP_MAX_WORKERS");
-  cap = (e && *e) ? atoi(e) : WBODY_SLOTS;
-  if (cap < 1) cap = 1;
+  cap = jo_env_int("JO_HTTP_MAX_WORKERS", WBODY_SLOTS, 1, INT_MAX);
   if (cap > WBODY_SLOTS)
     fprintf(stderr, "[httpd] JO_HTTP_MAX_WORKERS=%d exceeds the %d reply-parking "
                     "slots: past that a finished reply can be evicted before it "
@@ -1025,13 +1027,67 @@ static int worker_cap(void) {
   return cap;
 }
 
-/* Reserve a worker slot. 1 = admitted (caller MUST worker_release()), 0 = full. */
+/* ── per-user fairness (API-08) ────────────────────────────────────────────
+ *
+ * The pool above is global: one signed-in user keeping 16 slow requests in
+ * flight (geocode, a cold /api/data layer, summary?refresh=1) used to turn
+ * every OTHER user's off-loop route into a 503. So each admitted worker is also
+ * charged to the user whose request asked for it, and one user may hold at most
+ * JO_HTTP_USER_WORKERS (default 4, 0 = no per-user cap) at a time; the next
+ * one is a 429, not a 503, because the refusal is about that caller.
+ *
+ * worker_admit() takes no argument, which is deliberate: it is called from 12
+ * places on the loop thread while a request is being dispatched, and the one
+ * request in dispatch is the one to charge — `g_req_uid` is set from the
+ * verified token before any handler runs. The release is the hard part: it is
+ * called from ~25 worker threads that do not know the user. So a worker is
+ * started through worker_spawn(), whose trampoline records the charged slot in
+ * a thread-local, and worker_release() reads it from there. An admit whose
+ * spawn never happens (allocation or thread-creation failure) is released on
+ * the loop thread, where the slot is still `g_wk_pending`. */
+#define WK_USER_SLOTS 32
+static struct { char uid[128]; int n; } g_wk_user[WK_USER_SLOTS];
+static char g_req_uid[128];          /* loop thread only: caller of this request */
+static int  g_wk_pending = -1;       /* loop thread only: slot of the last admit */
+static int  g_wk_refused_user;       /* loop thread only: why admit said no      */
+static __thread int t_wk_slot = -1;  /* worker thread: slot to give back         */
+static __thread int t_wk_worker;     /* 1 on a thread started by worker_spawn    */
+
+static int user_worker_cap(void) {
+  static int cap = -1;
+  if (cap >= 0) return cap;
+  cap = jo_env_int("JO_HTTP_USER_WORKERS", 4, 0, INT_MAX);
+  return cap;
+}
+
+/* Reserve a worker slot. 1 = admitted (caller MUST worker_release()), 0 = full
+ * or this user is at their own cap (reply_busy says which). */
 static int worker_admit(void) {
-  int ok = 0;
+  int ok = 0, slot = -1;
   pthread_mutex_lock(&g_wk_mu);
+  g_wk_refused_user = 0;
   if (g_wk_live < worker_cap()) {
+    int ucap = user_worker_cap();
+    if (g_req_uid[0] && ucap > 0) {
+      int free_slot = -1;
+      for (int i = 0; i < WK_USER_SLOTS; i++) {
+        if (g_wk_user[i].n > 0 && !strcmp(g_wk_user[i].uid, g_req_uid)) { slot = i; break; }
+        if (g_wk_user[i].n == 0 && free_slot < 0) free_slot = i;
+      }
+      if (slot >= 0 && g_wk_user[slot].n >= ucap) {
+        g_wk_refused_user = 1; g_wk_refused++;
+        pthread_mutex_unlock(&g_wk_mu);
+        return 0;
+      }
+      if (slot < 0 && free_slot >= 0) {
+        slot = free_slot;
+        snprintf(g_wk_user[slot].uid, sizeof g_wk_user[slot].uid, "%s", g_req_uid);
+      }
+      if (slot >= 0) g_wk_user[slot].n++;
+    }
     g_wk_live++;
     if (g_wk_live > g_wk_peak) g_wk_peak = g_wk_live;
+    g_wk_pending = slot;
     ok = 1;
   } else {
     g_wk_refused++;
@@ -1043,17 +1099,52 @@ static int worker_admit(void) {
 static void worker_release(void) {
   pthread_mutex_lock(&g_wk_mu);
   if (g_wk_live > 0) g_wk_live--;
+  int slot;
+  if (t_wk_worker) { slot = t_wk_slot; t_wk_slot = -1; }
+  else             { slot = g_wk_pending; g_wk_pending = -1; }
+  if (slot >= 0 && slot < WK_USER_SLOTS && g_wk_user[slot].n > 0) {
+    if (--g_wk_user[slot].n == 0) g_wk_user[slot].uid[0] = 0;
+  }
   pthread_mutex_unlock(&g_wk_mu);
+}
+
+typedef struct { void *(*fn)(void *); void *arg; int slot; } wk_tramp;
+static void *wk_tramp_main(void *vp) {
+  wk_tramp t = *(wk_tramp *) vp;
+  free(vp);
+  t_wk_worker = 1;
+  t_wk_slot = t.slot;
+  return t.fn(t.arg);
+}
+/* pthread_create for a thread that follows a successful worker_admit(): hands
+ * the per-user charge to the thread. On failure nothing is handed over and the
+ * caller's worker_release() gives the pending slot back. */
+static int worker_spawn(pthread_t *th, void *(*fn)(void *), void *arg) {
+  wk_tramp *t = malloc(sizeof *t);
+  if (!t) return 12;                                           /* ENOMEM */
+  t->fn = fn; t->arg = arg; t->slot = g_wk_pending;
+  int rc = pthread_create(th, NULL, wk_tramp_main, t);
+  if (rc != 0) { free(t); return rc; }
+  g_wk_pending = -1;
+  return 0;
 }
 
 /* The refusal. Retry-After is 1 s: these workers are seconds-scale, not
  * minutes-scale, and a client that backs off for a minute on a transient burst
  * is a worse experience than one that tries again shortly. */
-static void reply_busy(struct mg_connection *c) {
+static void reply_busy(hs_conn *c) {
   char hb[CORS_HDR_MAX + 96];
   snprintf(hb, sizeof hb,
     "Content-Type: application/json\r\nRetry-After: 1\r\n%s", cors_h(c));
-  mg_http_reply(c, 503, hb,
+  if (g_wk_refused_user) {
+    hs_reply(c, 429, hb,
+      "{\"error\":\"too_many_requests_in_flight\",\"detail\":\"you already have "
+      "%d long-running requests in flight; this one was refused rather than "
+      "queued behind them\",\"limit\":%d,\"retry_after_sec\":1}\n",
+      user_worker_cap(), user_worker_cap());
+    return;
+  }
+  hs_reply(c, 503, hb,
     "{\"error\":\"server_busy\",\"detail\":\"too many long-running requests in "
     "flight (%d); this one was refused rather than queued behind them\","
     "\"retry_after_sec\":1}\n", worker_cap());
@@ -1067,7 +1158,7 @@ static void reply_busy(struct mg_connection *c) {
  * for the whole walk; they moved onto a worker so the loop stays free.
  *
  * STREAMING. The worker then built the WHOLE body in a growable buffer and
- * parked it, and the loop mg_send()-ed it — which copies it once more into
+ * parked it, and the loop hs_send()-ed it — which copies it once more into
  * c->send. Peak memory was that buffer's capacity plus the copy: measured
  * 817 MB peak RSS for one 347 MB JSON export (46 MB idle), and nothing reached
  * the client until the last row had been formatted. Now the worker hands the
@@ -1088,16 +1179,16 @@ static void reply_busy(struct mg_connection *c) {
  * looks complete.
  *
  * ABORT AND SHUTDOWN. The worker never touches the connection, and touches
- * `mgr` only through mg_wakeup() bracketed by wake_enter()/wake_leave() — the
+ * `mgr` only through hs_wakeup() bracketed by wake_enter()/wake_leave() — the
  * door that keeps a finishing worker off a freed manager at shutdown (the
  * use-after-free fixed earlier in the binary reply path; this path keeps that
- * discipline). MG_EV_CLOSE — including the closes mg_mgr_free() performs at
+ * discipline). HS_EV_CLOSE — including the closes hs_mgr_free() performs at
  * shutdown, after the door is shut — cancels the stream and wakes a worker
  * waiting on the high-water mark; its writer then returns non-zero and the run
  * stops, exactly as a hung-up client used to stop it. The xstream is
  * reference counted (loop + worker), so whichever side lets go last frees it,
  * and the loop's registry of live streams is touched on the loop thread only.
- * The loop also pumps every live stream on MG_EV_POLL and MG_EV_WRITE, so a
+ * The loop also pumps every live stream on HS_EV_POLL and HS_EV_WRITE, so a
  * lost wakeup datagram costs one poll interval, never a stalled export. */
 #define XS_HIGH_WATER   (1u << 20)    /* queued + unsent bytes before the worker waits */
 /* The moment in xs_pump between detaching the queue and the batch reaching
@@ -1109,7 +1200,7 @@ static void reply_busy(struct mg_connection *c) {
 /* How export_offload starts its worker; test_export_stream.c makes it fail to
  * reach the "no worker" refusal without exhausting the machine's threads. */
 #ifndef XS_THREAD_CREATE
-#define XS_THREAD_CREATE(th, fn, arg) pthread_create((th), NULL, (fn), (arg))
+#define XS_THREAD_CREATE(th, fn, arg) worker_spawn((th), (fn), (arg))
 #endif
 #define XS_COMMIT_BYTES 65536u        /* one exportapi/reportapi batch (OB_CAP) */
 #define XS_STALL_SEC    120           /* no drain at all for this long: the peer is gone */
@@ -1125,7 +1216,7 @@ typedef struct xstream {
   pthread_mutex_t mu;
   pthread_cond_t cv;
   int refs;                           /* loop registry + worker */
-  struct mg_mgr *mgr;
+  hs_mgr *mgr;
   unsigned long cid;
   xs_chunk *head, *tail;
   size_t queued;                      /* framed bytes waiting in the queue */
@@ -1168,11 +1259,11 @@ static void xs_unlink(xstream *x) {
 }
 
 /* Worker side: nudge the loop. Through the shutdown door like every wakeup;
- * a closed door drops the nudge, and the MG_EV_CLOSE that mg_mgr_free() is
+ * a closed door drops the nudge, and the HS_EV_CLOSE that hs_mgr_free() is
  * about to deliver cancels the stream. */
 static void xs_wake(xstream *x) {
   if (!wake_enter()) return;
-  mg_wakeup(x->mgr, x->cid, "200 \x03", 5);
+  hs_wakeup(x->mgr, x->cid, "200 \x03", 5);
   wake_leave();
 }
 
@@ -1200,8 +1291,8 @@ static int xs_write(void *ctx, const char *buf, size_t len) {
   time_t stall_from = 0;
   pthread_mutex_lock(&x->mu);
   /* No nudge while waiting: anything still queued already has a wakeup in
-   * flight (wake_pending), and a drain is seen by the loop's MG_EV_WRITE /
-   * MG_EV_POLL pump, which broadcasts. Nudging here would ping-pong the
+   * flight (wake_pending), and a drain is seen by the loop's HS_EV_WRITE /
+   * HS_EV_POLL pump, which broadcasts. Nudging here would ping-pong the
    * worker and the loop for as long as a slow reader keeps the socket full. */
   while (!x->cancel && x->queued + x->unsent >= XS_HIGH_WATER) {
     size_t before = x->unsent;
@@ -1225,7 +1316,7 @@ static int xs_write(void *ctx, const char *buf, size_t len) {
 /* Loop side: a non-200 answered before any byte was sent. The body is what
  * the run wrote (export_run writes the reason for a refused sort into its
  * output), or a generic code. Consumes `list`. */
-static void xs_reply_refusal(struct mg_connection *c, int status, int oom,
+static void xs_reply_refusal(hs_conn *c, int status, int oom,
                              xs_chunk *list) {
   size_t n = 0;
   for (xs_chunk *ch = list; ch; ch = ch->next) n += ch->len - ch->hl - 2;
@@ -1252,7 +1343,7 @@ static void xs_reply_refusal(struct mg_connection *c, int status, int oom,
 
 /* Loop side: move what the worker produced into c->send, and finish the
  * response once the worker is done. */
-static void xs_pump(struct mg_connection *c, xstream *x) {
+static void xs_pump(hs_conn *c, xstream *x) {
   pthread_mutex_lock(&x->mu);
   if (!x->headers_sent && !x->done && x->queued < XS_COMMIT_BYTES) {
     x->wake_pending = 0;            /* not committed yet: wait for more, or the end */
@@ -1263,7 +1354,7 @@ static void xs_pump(struct mg_connection *c, xstream *x) {
   x->head = x->tail = NULL;
   /* The bytes leave `queued` and are about to enter c->send, so they move to
    * `unsent` HERE rather than at the c->send.len reading below. Zeroing queued
-   * and only re-reading c->send.len after the mg_send loop opened a window in
+   * and only re-reading c->send.len after the hs_send loop opened a window in
    * which the worker's gate (queued + unsent) saw neither: queued was 0 and
    * unsent still held the PREVIOUS pump's reading. A worker racing ahead of the
    * first pump saw 0 + 0, and so queued a second full high-water mark while the
@@ -1289,13 +1380,13 @@ static void xs_pump(struct mg_connection *c, xstream *x) {
       xs_unlink(x); xs_release(x);
       return;
     }
-    mg_printf(c, "HTTP/1.1 200 OK\r\n%s%sTransfer-Encoding: chunked\r\n\r\n",
+    hs_printf(c, "HTTP/1.1 200 OK\r\n%s%sTransfer-Encoding: chunked\r\n\r\n",
               x->hdr, cors_h(c));
     x->headers_sent = 1;
   }
   for (xs_chunk *ch = list, *nx; ch; ch = nx) {
     nx = ch->next;
-    if (!mg_send(c, ch->buf, ch->len)) {      /* c->send could not grow */
+    if (!hs_send(c, ch->buf, ch->len)) {      /* c->send could not grow */
       pthread_mutex_lock(&x->mu); x->oom = 1; x->cancel = 1;
       pthread_cond_broadcast(&x->cv); pthread_mutex_unlock(&x->mu);
       done = 1; incomplete = 1;
@@ -1312,7 +1403,7 @@ static void xs_pump(struct mg_connection *c, xstream *x) {
                                            : "walk stopped early");
       c->is_draining = 1;
     } else {
-      mg_http_write_chunk(c, "", 0);          /* terminator; ends the response */
+      hs_write_chunk(c, "", 0);          /* terminator; ends the response */
     }
     xs_unlink(x); xs_release(x);
     return;
@@ -1323,65 +1414,13 @@ static void xs_pump(struct mg_connection *c, xstream *x) {
   pthread_mutex_unlock(&x->mu);
 }
 
-/* ── a large finished body, fed to the socket a slice at a time ────────────
- *
- * mg_send() of a whole body is one memcpy, but what follows it is not cheap:
- * every partial socket write makes mongoose memmove the REST of c->send down,
- * so a 50 MB /api/status reply costs the loop one 50 MB move per few hundred
- * KB the kernel takes. That grows with the registry: the concurrency gate read
- * 0.39-0.41 s worst /api/health latency at 114,418 sources against its 0.5 s
- * limit, and 0.54 s on CI. Here the loop keeps the body and tops c->send up to
- * at most BS_SLICE whenever it has drained below BS_LOW, so the cost per
- * iteration is bounded whatever the body's size. Loop thread only; the list is
- * never touched by a worker. A client that pipelines a second request before
- * reading the first reply is not supported on this path (none of ours does). */
-#define BS_MIN   (512u * 1024u)      /* bodies below this go out in one mg_send */
-#define BS_SLICE (1024u * 1024u)
-#define BS_LOW   (256u * 1024u)
-typedef struct bigsend { unsigned long cid; char *buf; size_t len, off;
-                         struct bigsend *next; } bigsend;
-static bigsend *g_bs;
-static void bs_feed(struct mg_connection *c, bigsend *b) {
-  if (c->send.len >= BS_LOW) return;
-  size_t n = b->len - b->off;
-  if (n > BS_SLICE) n = BS_SLICE;
-  if (n && !mg_send(c, b->buf + b->off, n)) { c->is_closing = 1; return; }
-  b->off += n;
-}
-static void bs_drop(unsigned long cid) {
-  for (bigsend **pp = &g_bs; *pp; pp = &(*pp)->next)
-    if ((*pp)->cid == cid) { bigsend *b = *pp; *pp = b->next; free(b->buf); free(b); return; }
-}
-static void bs_on_io(struct mg_connection *c) {
-  if (!g_bs) return;
-  for (bigsend *b = g_bs; b; b = b->next)
-    if (b->cid == c->id) {
-      bs_feed(c, b);
-      if (b->off >= b->len) bs_drop(c->id);
-      return;
-    }
-}
-/* Send `owned` (consumed) as the body of a reply whose header block, minus
- * Content-Length, the caller has NOT yet written: `head` is the status line
- * and headers, each CRLF-terminated. */
-static void reply_owned_paced(struct mg_connection *c, const char *head,
-                              char *owned, size_t len) {
-  mg_printf(c, "%sContent-Length: %lu\r\n\r\n", head, (unsigned long) len);
-  c->is_resp = 0;
-  bigsend *b = len >= BS_MIN ? calloc(1, sizeof *b) : NULL;
-  if (!b) { mg_send(c, owned, len); free(owned); return; }
-  bs_drop(c->id);
-  b->cid = c->id; b->buf = owned; b->len = len; b->next = g_bs; g_bs = b;
-  bs_feed(c, b);
-}
-
-/* Loop: MG_EV_POLL / MG_EV_WRITE / the "\x03" wakeup. */
-static void xs_on_io(struct mg_connection *c) {
+/* Loop: HS_EV_POLL / HS_EV_WRITE / the "\x03" wakeup. */
+static void xs_on_io(hs_conn *c) {
   if (!g_xs_live) return;
   xstream *x = xs_find(c->id);
   if (x) xs_pump(c, x);
 }
-/* Loop: MG_EV_CLOSE. The worker stops at its next batch. */
+/* Loop: HS_EV_CLOSE. The worker stops at its next batch. */
 static void xs_on_close(unsigned long cid) {
   if (!g_xs_live) return;
   xstream *x = xs_find(cid);
@@ -1406,7 +1445,7 @@ typedef struct {
 
 /* Spawn an export worker. Takes ownership of `ea` on success. Returns 1 when
  * the reply is deferred; 0 leaves `ea` freed and the caller serving inline. */
-static int export_offload(struct mg_connection *c, exp_arg *ea);
+static int export_offload(hs_conn *c, exp_arg *ea);
 
 static void *export_thread(void *vp) {
   exp_arg *a = vp;
@@ -1469,7 +1508,7 @@ static void *export_thread(void *vp) {
  * 503 (reply_export_unstartable). It once ran the report inline with it, and
  * before that this freed it too, so the inline report_run got NULL: the
  * caller's own sections and options silently replaced by the defaults. */
-static int export_offload(struct mg_connection *c, exp_arg *ea) {
+static int export_offload(hs_conn *c, exp_arg *ea) {
   if (!worker_admit()) { free(ea->body); free(ea); reply_busy(c); return 1; }
   xstream *x = calloc(1, sizeof *x);
   if (!x) { worker_release(); free(ea); return 0; }   /* ea->body stays the caller's */
@@ -1490,7 +1529,7 @@ static int export_offload(struct mg_connection *c, exp_arg *ea) {
   pthread_t th;
   if (XS_THREAD_CREATE(&th, export_thread, ea) == 0) {
     pthread_detach(th);
-    return 1;                      /* streamed from MG_EV_WAKEUP / MG_EV_POLL */
+    return 1;                      /* streamed from HS_EV_WAKEUP / HS_EV_POLL */
   }
   xs_unlink(x);
   x->refs = 1;                     /* no worker will ever release its share */
@@ -1527,7 +1566,7 @@ typedef enum { OB_GEOCODE, OB_REVERSE, OB_PLATEAU, OB_PROBE, OB_CAMPROXY,
                OB_BREACH_SEARCH, OB_BREACH_RESCAN } ob_kind;
 
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   ob_kind kind;
   char s1[256], s2[256];     /* q / qAlt, source id, camera uid, monitor id */
   char who[128];             /* authenticated user id, for the audit row */
@@ -1609,14 +1648,14 @@ static void *ob_thread(void *vp) {
 /* Spawn, or fall back to running inline when a thread cannot be created —
  * the same trade every other worker route in this file makes. Returns 1 when
  * the reply is deferred (caller returns), 0 when the caller must serve it. */
-static int ob_offload(struct mg_connection *c, const ob_arg *tmpl) {
+static int ob_offload(hs_conn *c, const ob_arg *tmpl) {
   if (!worker_admit()) { reply_busy(c); return 1; }
   ob_arg *a = malloc(sizeof *a);
   if (a) {
     *a = *tmpl;
     a->mgr = c->mgr; a->cid = c->id;
     pthread_t th;
-    if (pthread_create(&th, NULL, ob_thread, a) == 0) {
+    if (worker_spawn(&th, ob_thread, a) == 0) {
       pthread_detach(th);
       return 1;
     }
@@ -1659,9 +1698,10 @@ static int ob_offload(struct mg_connection *c, const ob_arg *tmpl) {
  * variant, and the window. So an operator's payload is never served to a
  * plain user, and a page is never served as the whole list. */
 typedef enum { FLEET_STATUS, FLEET_INTEL_SOURCES } fleet_kind;
+#define FLEET_PAGE_MAX 500    /* rows per page unless an operator passes ?all=1 */
 
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   fleet_kind kind;
   int op;                       /* operator variant (status only)            */
   int limit, offset, summary;   /* the requested window                      */
@@ -1672,18 +1712,32 @@ typedef struct {
  * dashboard, and the numbers move on collector runs. 10 s collapses the
  * thundering herd of app-start requests without anyone noticing the age. */
 static int fleet_ttl(void) {
-  const char *e = getenv("JO_FLEET_CACHE_SEC");
-  int v = (e && *e) ? atoi(e) : 10;
-  return v < 0 ? 0 : v;                      /* 0 disables the cache */
+  int v = jo_env_int("JO_FLEET_CACHE_SEC", 10, 0, INT_MAX);
+  return v;                      /* 0 disables the cache */
 }
 
-static void fleet_params(struct mg_http_message *hm, fleet_arg *fa) {
+static void fleet_params(hs_req *hm, fleet_arg *fa) {
   char v[32];
-  if (mg_http_get_var(&hm->query, "limit", v, sizeof v) > 0)   fa->limit  = atoi(v);
-  if (mg_http_get_var(&hm->query, "offset", v, sizeof v) > 0)  fa->offset = atoi(v);
-  if (mg_http_get_var(&hm->query, "summary", v, sizeof v) > 0) fa->summary = (v[0] == '1');
+  if (hs_get_var(&hm->query, "limit", v, sizeof v) > 0)   fa->limit  = atoi(v);
+  if (hs_get_var(&hm->query, "offset", v, sizeof v) > 0)  fa->offset = atoi(v);
+  if (hs_get_var(&hm->query, "summary", v, sizeof v) > 0) fa->summary = (v[0] == '1');
   if (fa->limit < 0) fa->limit = 0;
   if (fa->offset < 0) fa->offset = 0;
+  /* BOUNDED BY DEFAULT (API-02 / the full-registry dumps). With no ?limit these
+   * two routes used to build every registered source — 16,000+ rows, 20 MB, 8 s
+   * of worker time — for any signed-in user, and a stated limit was honoured
+   * however large. Neither client asks for that any more (they read
+   * ?summary=1, /api/sources/search and /api/status/:id). So: no limit, or a
+   * limit above FLEET_PAGE_MAX, is a page of FLEET_PAGE_MAX rows with
+   * page{limit,offset,total,has_more} saying so. The unbounded form is an
+   * operator's, asked for in so many words: ?all=1. fa->op is the operator
+   * flag the caller set before this call (opgate_check()==0). */
+  { char av[8];
+    int all = hs_get_var(&hm->query, "all", av, sizeof av) > 0 && av[0] == '1';
+    if (all && fa->op) fa->limit = 0;
+    else if (!fa->summary && (fa->limit <= 0 || fa->limit > FLEET_PAGE_MAX))
+      fa->limit = FLEET_PAGE_MAX;
+  }
   /* Normalise what the builders ignore BEFORE it reaches the cache key. Both
    * views force limit=0 under ?summary=1 and walk the whole catalogue when
    * limit<=0, so offset (and, under summary, limit) cannot change the body —
@@ -1706,23 +1760,21 @@ static char *fleet_build(db_handle *db, const fleet_arg *fa) {
 /* A cache hit says so. `Age` is the standard header for exactly this, and
  * X-Cache carries the same number for a human reading curl output — a client
  * must be able to tell a four-second-old fleet snapshot from a live one. */
-static void fleet_reply_cached(struct mg_connection *c, const char *body,
+static void fleet_reply_cached(hs_conn *c, const char *body,
                                long age_ms) {
-  /* mg_send, not mg_http_reply: a cached hit is the LARGE case by definition
-   * (that is why it is worth caching), and mg_http_reply would format 20 MB
+  /* hs_send, not hs_reply: a cached hit is the LARGE case by definition
+   * (that is why it is worth caching), and hs_reply would format 20 MB
    * one byte at a time on this thread — the very stall the cache exists to
    * avoid. Same reasoning as reply_json_bytes(); the extra headers are why
    * this does not just call it. */
   size_t len = strlen(body);
-  char head[CORS_HDR_MAX + 192];
-  snprintf(head, sizeof head,
+  hs_printf(c,
     "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
-    "%sAge: %ld\r\nX-Cache: hit; age=%ldms\r\n",
-    cors_h(c), age_ms / 1000, age_ms);
-  char *own = malloc(len + 1);          /* one copy, then paced like a fresh build */
-  if (!own) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
-  memcpy(own, body, len + 1);
-  reply_owned_paced(c, head, own, len);
+    "%sAge: %ld\r\nX-Cache: hit; age=%ldms\r\n"
+    "Content-Length: %lu\r\n\r\n",
+    cors_h(c), age_ms / 1000, age_ms, (unsigned long) len);
+  hs_send(c, body, len);
+  c->is_resp = 0;
 }
 
 static void *fleet_thread(void *vp) {
@@ -1743,7 +1795,7 @@ static void *fleet_thread(void *vp) {
   return NULL;
 }
 
-static void fleet_serve(struct mg_connection *c, const fleet_arg *tmpl) {
+static void fleet_serve(hs_conn *c, const fleet_arg *tmpl) {
   long age = 0;
   char *hit = respcache_get(tmpl->key, fleet_ttl(), &age);
   if (hit) { fleet_reply_cached(c, hit, age); free(hit); return; }
@@ -1754,9 +1806,9 @@ static void fleet_serve(struct mg_connection *c, const fleet_arg *tmpl) {
     *a = *tmpl;
     a->mgr = c->mgr; a->cid = c->id;
     pthread_t th;
-    if (pthread_create(&th, NULL, fleet_thread, a) == 0) {
+    if (worker_spawn(&th, fleet_thread, a) == 0) {
       pthread_detach(th);
-      return;                  /* reply deferred to MG_EV_WAKEUP */
+      return;                  /* reply deferred to HS_EV_WAKEUP */
     }
     free(a);
   }
@@ -1778,7 +1830,7 @@ static void fleet_serve(struct mg_connection *c, const fleet_arg *tmpl) {
  * DB connection: a transaction belongs to a connection, and more to the point
  * a multi-second query on the shared handle stalls every other request. */
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid; db_handle *db; char qs[1024];
+  hs_mgr *mgr; unsigned long cid; db_handle *db; char qs[1024];
 } iso_arg;
 
 static void *iso_thread(void *vp) {
@@ -1803,7 +1855,7 @@ static void *iso_thread(void *vp) {
  * index goes through this one job (semsearch_route_fn): a KNN over a large
  * index is a scan, and the ones that embed a query make network calls. */
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   semsearch_route_fn fn;
   char tenant[128], id[600], qs[4096];
   int op;
@@ -1849,7 +1901,17 @@ static char *layers_list_route(db_handle *db, const char *tenant, const char *id
 static char *sources_list_route(db_handle *db, const char *tenant, const char *id,
                                 const char *qs, int op, int *status) {
   (void)tenant; (void)id; (void)qs; (void)op;
-  char *b = api_sources_list(db);
+  /* Bounded by default (FLEET_PAGE_MAX rows, page{} in-band — rule 2); the
+   * bare full array is a platform operator's, asked for with ?all=1. */
+  char lv[16] = {0}, ov[16] = {0}, av[8] = {0};
+  hs_str q = hs_nstr(qs ? qs : "", qs ? strlen(qs) : 0);
+  int hl = hs_get_var(&q, "limit", lv, sizeof lv);
+  int ho = hs_get_var(&q, "offset", ov, sizeof ov);
+  int all = op && hs_get_var(&q, "all", av, sizeof av) > 0 && av[0] == '1';
+  int lim = hl > 0 ? atoi(lv) : 0;
+  if (lim <= 0 || lim > FLEET_PAGE_MAX) lim = FLEET_PAGE_MAX;
+  char *b = all ? api_sources_list(db)
+                : api_sources_list_page(db, lim, ho > 0 ? atoi(ov) : 0);
   *status = b ? 200 : 500;
   return b ? b : strdup("{\"error\":\"Failed to list sources\"}");
 }
@@ -1857,12 +1919,12 @@ static char *sources_list_route(db_handle *db, const char *tenant, const char *i
 static char *layer_geojson_route(db_handle *db, const char *tenant, const char *id,
                                  const char *qs, int is_operator, int *status) {
   (void)tenant; (void)is_operator;
-  struct mg_str q = mg_str_n(qs, strlen(qs));
+  hs_str q = hs_nstr(qs, strlen(qs));
   int lim = 0, off = 0;
   char v[32] = {0};
-  if (mg_http_get_var(&q, "limit", v, sizeof v) > 0) lim = atoi(v);
+  if (hs_get_var(&q, "limit", v, sizeof v) > 0) lim = atoi(v);
   v[0] = 0;
-  if (mg_http_get_var(&q, "offset", v, sizeof v) > 0) off = atoi(v);
+  if (hs_get_var(&q, "offset", v, sizeof v) > 0) off = atoi(v);
   char *body = dataapi_layer_fc(db, id, lim, off);
   if (!body) {
     *status = 404;
@@ -1915,7 +1977,7 @@ static char *transit_route(db_handle *db, const char *tenant, const char *id,
  * copy, and commit runs on its OWN connection (a transaction belongs to a
  * connection; see srcrun_thread). */
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   char *body; size_t len; char fn[256]; int has_fn; char ct[192];
 } dm_arg;
 static void *dm_thread(void *vp) {
@@ -1941,7 +2003,7 @@ static void *dm_thread(void *vp) {
   return NULL;
 }
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   tenant_ctx tc; char meth[12], uid[128], act[32], qs[256];
   char *body; size_t len;
 } upl_arg;
@@ -1960,8 +2022,9 @@ static void *upl_thread(void *vp) {
   worker_release();
   return NULL;
 }
-/* Run `fn` on a worker; always replies (now, or deferred to MG_EV_WAKEUP). */
-static void sem_spawn(struct mg_connection *c, struct mg_http_message *hm,
+
+/* Run `fn` on a worker; always replies (now, or deferred to HS_EV_WAKEUP). */
+static void sem_spawn(hs_conn *c, hs_req *hm,
                       semsearch_route_fn fn, const char *tenant, const char *id,
                       int op) {
   if (hm->query.len >= sizeof ((sem_arg *)0)->qs) {
@@ -1974,9 +2037,9 @@ static void sem_spawn(struct mg_connection *c, struct mg_http_message *hm,
     snprintf(sa->id, sizeof sa->id, "%s", id ? id : "");
     memcpy(sa->qs, hm->query.buf, hm->query.len);
     pthread_t th;
-    if (pthread_create(&th, NULL, sem_thread, sa) == 0) {
+    if (worker_spawn(&th, sem_thread, sa) == 0) {
       pthread_detach(th);
-      return;          /* reply deferred to MG_EV_WAKEUP — loop stays free */
+      return;          /* reply deferred to HS_EV_WAKEUP — loop stays free */
     }
     free(sa);
   }
@@ -1989,7 +2052,7 @@ static void sem_spawn(struct mg_connection *c, struct mg_http_message *hm,
 /* POST /api/alerts/preview for a semantic rule: sem_spawn's job, but the
  * predicate arrives in the BODY, so it carries its own copy. */
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   char tenant[128]; char *pj, *since;
 } apv_arg;
 static void *apv_thread(void *vp) {
@@ -2005,7 +2068,7 @@ static void *apv_thread(void *vp) {
   worker_release();
   return NULL;
 }
-static void apv_spawn(struct mg_connection *c, const char *tenant,
+static void apv_spawn(hs_conn *c, const char *tenant,
                       const char *pj, const char *since) {
   if (!worker_admit()) { reply_busy(c); return; }
   apv_arg *a = calloc(1, sizeof *a);
@@ -2015,7 +2078,7 @@ static void apv_spawn(struct mg_connection *c, const char *tenant,
     a->pj = pj ? strdup(pj) : NULL;
     a->since = since ? strdup(since) : NULL;
     pthread_t th;
-    if (pthread_create(&th, NULL, apv_thread, a) == 0) { pthread_detach(th); return; }
+    if (worker_spawn(&th, apv_thread, a) == 0) { pthread_detach(th); return; }
     free(a->pj); free(a->since); free(a);
   }
   worker_release();
@@ -2023,7 +2086,7 @@ static void apv_spawn(struct mg_connection *c, const char *tenant,
 }
 
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid; char *q;
+  hs_mgr *mgr; unsigned long cid; char *q;
   char tenant[64];        /* "" = no workspace resolved: no history arm */
   int expand;             /* ?expand=1: also ask the LLM (core/suggest.h) */
 } suggest_arg;
@@ -2042,13 +2105,13 @@ static void *suggest_thread(void *vp) {
 }
 
 /* POST /api/intel/sources/:id/run — the collector runs on a detached thread and
- * the reply is delivered through MG_EV_WAKEUP, so the response contract is
+ * the reply is delivered through HS_EV_WAKEUP, so the response contract is
  * unchanged while the event loop stays free. Running it inline froze the entire
  * server for the collector's duration (minutes, for a tiled Overpass source):
- * no /api/health, and every open SSE stream stalled because MG_EV_POLL could
+ * no /api/health, and every open SSE stream stalled because HS_EV_POLL could
  * not fire. */
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   db_handle *db; const source_def *d; char id[128];
   char entity[520];              /* "" = none (a scheduled source) */
 } srcrun_arg;
@@ -2069,7 +2132,7 @@ static void *srcrun_thread(void *vp) {
    * from; this endpoint and the camera fan-out below were simply missed. */
   db_handle own;
   db_handle *db = db_worker_open(&own, a->db);
-  uint64_t t0 = mg_millis();
+  uint64_t t0 = hs_millis();
   long long before = si_count(db, a->id);
   int rc = scheduler_run_source(db, a->d, a->entity[0] ? a->entity : NULL);
   long long delta = si_count(db, a->id) - before;
@@ -2093,7 +2156,7 @@ static void *srcrun_thread(void *vp) {
     cJSON_AddStringToObject(r, "error", "collector_run_failed");
   } else {
     cJSON_AddNumberToObject(r, "ingested", (double)delta);
-    cJSON_AddNumberToObject(r, "duration_ms", (double)(mg_millis() - t0));
+    cJSON_AddNumberToObject(r, "duration_ms", (double)(hs_millis() - t0));
     cJSON_AddNullToObject(r, "kind");
     cJSON_AddNullToObject(r, "meta");
   }
@@ -2113,14 +2176,14 @@ static void *srcrun_thread(void *vp) {
  * Every X-Forwarded-For header is joined, because a client can send its own
  * and a proxy appends another; the rightmost entries are the ones a proxy
  * wrote. One function, so no per-IP limit can read the address another way. */
-static void req_client_ip(struct mg_connection *c, struct mg_http_message *hm,
+static void req_client_ip(hs_conn *c, hs_req *hm,
                           char *out, size_t n) {
   char peer[64] = {0};
-  mg_snprintf(peer, sizeof peer, "%M", mg_print_ip, &c->rem);
+  hs_peer_str(c, peer, sizeof peer);
   char xff[1024]; size_t xl = 0; xff[0] = 0;
-  for (int i = 0; hm && i < MG_MAX_HTTP_HEADERS && hm->headers[i].name.len; i++) {
-    struct mg_str nm = hm->headers[i].name, v = hm->headers[i].value;
-    if (mg_strcasecmp(nm, mg_str("X-Forwarded-For"))) continue;
+  for (int i = 0; hm && i < HS_MAX_HEADERS && hm->headers[i].name.len; i++) {
+    hs_str nm = hm->headers[i].name, v = hm->headers[i].value;
+    if (hs_strcasecmp(nm, hs_cstr("X-Forwarded-For"))) continue;
     if (xl + v.len + 2 >= sizeof xff) { xl = 0; xff[0] = 0; break; }  /* too long: peer */
     if (xl) xff[xl++] = ',';
     memcpy(xff + xl, v.buf, v.len); xl += v.len; xff[xl] = 0;
@@ -2132,12 +2195,12 @@ static void req_client_ip(struct mg_connection *c, struct mg_http_message *hm,
  * token is operator-equivalent and bypasses the IdP, so the log of what it was
  * used for is the only account of it. Chained under the 'platform' tenant,
  * like the login itself (keysapi_breakglass). */
-static void audit_break_glass_request(struct mg_connection *c,
-                                      struct mg_http_message *hm) {
+static void audit_break_glass_request(hs_conn *c,
+                                      hs_req *hm) {
   char ip[64] = {0};
   req_client_ip(c, hm, ip, sizeof ip);
-  char *path = mg_mprintf("%.*s", (int)hm->uri.len, hm->uri.buf);
-  char *meth = mg_mprintf("%.*s", (int)hm->method.len, hm->method.buf);
+  char *path = hs_str_dup(hm->uri);
+  char *meth = hs_str_dup(hm->method);
   cJSON *pl = cJSON_CreateObject();
   cJSON_AddStringToObject(pl, "method", meth ? meth : "");
   char *pj = cJSON_PrintUnformatted(pl);
@@ -2157,7 +2220,7 @@ static void audit_break_glass_request(struct mg_connection *c,
  * `/api/health` went from 0.0007s to a >20s TIMEOUT and a malformed-path 404
  * from 0.001s to 6.45s, both recovering the instant the collector finished.
  * That is precisely the freeze this file already documents for the /run route
- * ("no /api/health, and every open SSE stream stalled because MG_EV_POLL could
+ * ("no /api/health, and every open SSE stream stalled because HS_EV_POLL could
  * not fire") — one user opening one uncached map layer made the server
  * unreachable for every other user, and for the health check a load balancer
  * uses to decide the instance is alive.
@@ -2173,7 +2236,7 @@ static void audit_break_glass_request(struct mg_connection *c,
  * is one UDP datagram that DISCARDS anything past WAKEUP_INLINE_MAX while still
  * returning true (a body that never arrives and a connection never closed). */
 typedef struct {
-  struct mg_mgr *mgr; unsigned long cid;
+  hs_mgr *mgr; unsigned long cid;
   db_handle *db; char id[256];
   char uid[128];                 /* the caller, for the run budget below */
   int retry;                     /* filled by data_allow_run on a refusal */
@@ -2263,11 +2326,11 @@ static void *datarun_thread(void *vp) {
 
 /* Parse the /api/intel/items|search query string into intel_items_query and
  * run it. Locals outlive the call (SQLITE_TRANSIENT copies bound values, the
- * envelope is malloc'd). mg_http_get_var > 0 == present & non-empty → NULL
+ * envelope is malloc'd). hs_get_var > 0 == present & non-empty → NULL
  * means "filter not applied" (== Node `req.query.x ? String(x) : null`). */
 
-/* mg_http_get_var returns -4 when the parameter is ABSENT and -3 when the
- * value would not fit the destination (mg_url_decode gives up as soon as
+/* hs_get_var returns -4 when the parameter is ABSENT and -3 when the
+ * value would not fit the destination (hs_url_decode gives up as soon as
  * `j + 1 >= dst_len`). Both are `!(n > 0)`, so an over-long value used to be
  * indistinguishable from a missing one: `?q=` with 256+ decoded bytes — about
  * 86 Japanese characters, an ordinary pasted phrase — dropped the filter and
@@ -2275,9 +2338,9 @@ static void *datarun_thread(void *vp) {
  * `?cursor=` silently restarted pagination at page 1. Half a filter set cannot
  * be honoured; /api/export already refuses that case with a 414 and this is
  * the same call. */
-static int qvar(struct mg_http_message *hm, const char *k, char *out,
+static int qvar(hs_req *hm, const char *k, char *out,
                 size_t cap, int *too_long) {
-  int n = mg_http_get_var(&hm->query, k, out, cap);
+  int n = hs_get_var(&hm->query, k, out, cap);
   if (n == -3) *too_long = 1;
   return n > 0;
 }
@@ -2288,9 +2351,9 @@ static int qvar(struct mg_http_message *hm, const char *k, char *out,
  * kept truncated rather than dropped, so it names no workspace and fails as a
  * non-member: dropping it used to read as "no header" and pick the first
  * workspace, the very fallback tenant_resolve() no longer makes. */
-static int tenant_resolve_hm(struct mg_http_message *hm, const auth_user *usr,
+static int tenant_resolve_hm(hs_req *hm, const auth_user *usr,
                              tenant_ctx *tc, int lenient) {
-  struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+  hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
   char xtid[128] = {0};
   if (xt) {
     size_t n = xt->len < sizeof xtid ? xt->len : sizeof xtid - 1;
@@ -2304,7 +2367,7 @@ static int tenant_resolve_hm(struct mg_http_message *hm, const auth_user *usr,
  * TENANT_NOT_MEMBER -> 403 not_a_member (the header names a workspace the
  * caller does not belong to), anything else -> 500. `lenient` is for GET
  * /api/me only (tenant_resolve_lenient). */
-static int tenant_or_reply_ex(struct mg_connection *c, struct mg_http_message *hm,
+static int tenant_or_reply_ex(hs_conn *c, hs_req *hm,
                               const auth_user *usr, tenant_ctx *tc, int lenient) {
   int tr = tenant_resolve_hm(hm, usr, tc, lenient);
   if (tr == 0) return 0;
@@ -2313,12 +2376,12 @@ static int tenant_or_reply_ex(struct mg_connection *c, struct mg_http_message *h
   return -1;
 }
 
-static int tenant_or_reply(struct mg_connection *c, struct mg_http_message *hm,
+static int tenant_or_reply(hs_conn *c, hs_req *hm,
                            const auth_user *usr, tenant_ctx *tc) {
   return tenant_or_reply_ex(c, hm, usr, tc, 0);
 }
 
-static char *intel_items_run_db(db_handle *qdb, struct mg_http_message *hm,
+static char *intel_items_run_db(db_handle *qdb, hs_req *hm,
                                 const char *tenant, int *too_long, int *st) {
   char src[160]={0}, q[256]={0}, qalt[256]={0}, lang[16]={0}, since[40]={0},
        until[40]={0}, rt[48]={0}, ssid[120]={0}, hg[8]={0}, tag[120]={0},
@@ -2349,7 +2412,7 @@ static char *intel_items_run_db(db_handle *qdb, struct mg_http_message *hm,
   Q.tenant = tenant;   /* rows of this tenant plus the shared 'legacy' corpus */
   return intelapi_list_items_st(qdb, &Q, st);
 }
-static char *intel_items_run(struct mg_http_message *hm, const char *tenant,
+static char *intel_items_run(hs_req *hm, const char *tenant,
                              int *too_long, int *st) {
   return intel_items_run_db(g_db, hm, tenant, too_long, st);
 }
@@ -2361,17 +2424,17 @@ static char *intel_items_run(struct mg_http_message *hm, const char *tenant,
  * toggle on full-text search, and any translation in Nearby, changed nothing.
  * Returns the body to send: the shaped one, or `body` itself for the default
  * (no lang_view, or "ja") so existing clients get the original bytes. */
-static char *intel_lang_view_db(db_handle *qdb, struct mg_http_message *hm,
+static char *intel_lang_view_db(db_handle *qdb, hs_req *hm,
                                 char *body) {
   char lv[16] = {0};
-  if (!body || mg_http_get_var(&hm->query, "lang_view", lv, sizeof lv) <= 0)
+  if (!body || hs_get_var(&hm->query, "lang_view", lv, sizeof lv) <= 0)
     return body;
   char *sh = translate_shape_items(qdb, body, translate_view_parse(lv));
   if (!sh) return body;
   free(body);
   return sh;
 }
-static char *intel_lang_view(struct mg_http_message *hm, char *body) {
+static char *intel_lang_view(hs_req *hm, char *body) {
   return intel_lang_view_db(g_db, hm, body);
 }
 
@@ -2380,19 +2443,19 @@ static char *intel_lang_view(struct mg_http_message *hm, char *body) {
  * ranking sorts every full-text hit, which JO_TOTAL_CAP does not bound. The
  * worker rebuilds an http message around the raw query string so the one
  * parser (intel_items_run_db) is the only copy of the filter set. */
-static int intel_sort_is_ranked(struct mg_http_message *hm) {
+static int intel_sort_is_ranked(hs_req *hm) {
   char sv[16] = {0}, qv[8] = {0};
-  if (mg_http_get_var(&hm->query, "sort", sv, sizeof sv) <= 0) return 0;
+  if (hs_get_var(&hm->query, "sort", sv, sizeof sv) <= 0) return 0;
   if (strcmp(sv, "relevance") != 0 && strcmp(sv, "trust") != 0) return 0;
-  int qn = mg_http_get_var(&hm->query, "q", qv, sizeof qv);
+  int qn = hs_get_var(&hm->query, "q", qv, sizeof qv);
   return qn > 0 || qn == -3;
 }
 static char *intel_items_route(db_handle *db, const char *tenant, const char *id,
                                const char *qs, int is_operator, int *status) {
   (void)id; (void)is_operator;
-  struct mg_http_message fake;
+  hs_req fake;
   memset(&fake, 0, sizeof fake);
-  fake.query = mg_str_n(qs, strlen(qs));
+  fake.query = hs_nstr(qs, strlen(qs));
   int tl = 0, ist = 200;
   char *body = intel_items_run_db(db, &fake, tenant, &tl, &ist);
   if (tl) {
@@ -2423,7 +2486,7 @@ static char *intel_items_route(db_handle *db, const char *tenant, const char *id
  * `usr` exists, and it covers both remaining HTTP entry points.
  *
  * Returns 1 when it has already replied and the caller must return. */
-static int breach_gate(struct mg_connection *c, const auth_user *usr) {
+static int breach_gate(hs_conn *c, const auth_user *usr) {
   int oc = opgate_check(usr);
   if (oc == 0) return 0;
   if (oc == -401) reply_json(c, 401, "{\"error\":\"Auth required\"}");
@@ -2437,10 +2500,10 @@ static int breach_gate(struct mg_connection *c, const auth_user *usr) {
 /* ?sort=hybrid on the feed: it embeds q, so it is answered by
  * semsearchapi_items_hybrid on a worker (sem_spawn). 1 = handled (replied or
  * deferred); 0 = not a hybrid request, carry on. */
-static int intel_sort_hybrid(struct mg_connection *c, struct mg_http_message *hm,
+static int intel_sort_hybrid(hs_conn *c, hs_req *hm,
                              const auth_user *usr) {
   char sv[16] = {0};
-  if (mg_http_get_var(&hm->query, "sort", sv, sizeof sv) <= 0 || strcmp(sv, "hybrid"))
+  if (hs_get_var(&hm->query, "sort", sv, sizeof sv) <= 0 || strcmp(sv, "hybrid"))
     return 0;
   tenant_ctx tc;
   if (tenant_or_reply(c, hm, usr, &tc) != 0) return 1;
@@ -2449,38 +2512,27 @@ static int intel_sort_hybrid(struct mg_connection *c, struct mg_http_message *hm
 }
 
 /* True when this /api/intel/items request is really a breach-corpus read. */
-static int intel_query_is_breach(struct mg_http_message *hm) {
+static int intel_query_is_breach(hs_req *hm) {
   char src[160] = {0};
-  if (mg_http_get_var(&hm->query, "source", src, sizeof src) <= 0) return 0;
+  if (hs_get_var(&hm->query, "source", src, sizeof src) <= 0) return 0;
   return breach_meta_is_source(g_db, src);
 }
 
 /* ── request body ceiling ──────────────────────────────────────────────────
- * third_party/mongoose.h:989 sets MG_MAX_RECV_SIZE to 3 MiB and enforces it by
- * calling mg_error() on the connection: the socket is torn down mid-upload and
- * the client gets no HTTP status at all. So a 4 MB POST to /api/cases ended as
- * `curl: (56) Recv failure`, exit 56, no status line, with the server log
- * filling with `mongoose.c:read_conn … err 0` — while the SAME request at 2 MB
- * got a clean 400 "name too long". A reset is not an answer: a client cannot
- * tell a body-too-big from a crashed server, and cannot know what size would
- * have worked.
+ * The server layer (httpsrv.c) enforces it: a body that declares, or
+ * accumulates, more than JO_MAX_BODY_BYTES raises HS_EV_OVERSIZE on a
+ * connection that is still alive, so the client gets a real 413 and a size it
+ * can act on instead of a reset it cannot tell from a crashed server.
  *
- * JO_MAX_BODY_BYTES sits UNDER MG_MAX_RECV_SIZE (so the ceiling is ours and is
- * reached first, with a connection still alive to answer on) and ABOVE the
- * largest body any route legitimately takes: uploadapi.h caps one chunk part
- * at JO_UPLOAD_PART_MAX_BYTES, whose own hard maximum is 2 MiB, and every
- * other route takes JSON. Raising this above ~3 MiB accomplishes nothing
- * without raising MG_MAX_RECV_SIZE with it. */
+ * It sits ABOVE the largest body any route legitimately takes: uploadapi.h
+ * caps one chunk part at JO_UPLOAD_PART_MAX_BYTES, whose own hard maximum is
+ * 2 MiB, and every other route takes JSON. */
 #define JO_MAX_BODY_BYTES (2u * 1024u * 1024u + 512u * 1024u)   /* 2.5 MiB */
 
-/* Marker in the connection's own 32-byte scratch (mongoose keeps c->data for
- * exactly this and nothing in this tree used it). Set once a request has been
- * refused with 413, so the body still streaming in behind the reply is thrown
- * away as it arrives instead of being buffered into the very mg_error() the
- * 413 exists to replace. */
-#define JO_CONN_BODY_REFUSED 'X'
-
-static void reject_oversize_body(struct mg_connection *c, long long got) {
+/* `got` is the declared Content-Length, or the bytes accumulated so far for a
+ * chunked body. The layer discards the rest of the upload and closes once the
+ * 413 has gone out. */
+static void reject_oversize_body(hs_conn *c, long long got) {
   char body[192];
   if (got > 0)
     snprintf(body, sizeof body,
@@ -2491,48 +2543,194 @@ static void reject_oversize_body(struct mg_connection *c, long long got) {
       "{\"error\":\"payload_too_large\",\"limit_bytes\":%lu}",
       (unsigned long) JO_MAX_BODY_BYTES);
   reply_json(c, 413, body);
-  c->data[0] = JO_CONN_BODY_REFUSED;
-  c->recv.len = 0;      /* also tells http_cb to detach: it checks for exactly
-                         * this ("user manipulated received data") and stops
-                         * parsing the connection, which is what we want since
-                         * the rest of the bytes are a body we are discarding */
   c->is_draining = 1;   /* close once the 413 has actually gone out */
 }
 
-static void fn(struct mg_connection *c, int ev, void *ev_data) {
-  if (ev == MG_EV_POLL) { search_stream_poll(c); xs_on_io(c); bs_on_io(c); return; }
-  if (ev == MG_EV_WRITE) { xs_on_io(c); bs_on_io(c); return; }   /* a streamed export or paced body drained */
-  if (ev == MG_EV_CLOSE) { search_stream_close(c); xs_on_close(c->id); bs_drop(c->id); return; }
-
-  /* Headers are parsed, the body is not yet buffered — the last point at which
-   * an oversize request can still be answered rather than reset. */
-  if (ev == MG_EV_HTTP_HDRS) {
-    struct mg_http_message *h = ev_data;
-    cors_mark(c, h);                   /* a 413 below names the origin too */
-    struct mg_str *cl = mg_http_get_header(h, "Content-Length");
-    if (cl && cl->len > 0 && cl->len < 20) {
-      char b[24] = {0};
-      memcpy(b, cl->buf, cl->len);
-      long long n = strtoll(b, NULL, 10);
-      if (n > (long long) JO_MAX_BODY_BYTES) { reject_oversize_body(c, n); }
+/* ── central authorization (core/routes.c) ─────────────────────────────────
+ *
+ * The one place a route's declared gate is enforced. fn() matches the request
+ * against the route table, and after authentication calls this before any
+ * handler runs; the replies are the same JSON shapes the handlers have always
+ * sent, so a client cannot tell which layer refused it. The gate is a floor: a
+ * handler may still demand more (a role for one method, the operator for a
+ * breach uid) and those finer checks stay where they are.
+ *
+ * Returns 1 when it has replied and the caller must return. */
+static int route_gate_enforce(hs_conn *c, hs_req *hm,
+                              const auth_user *usr, const route_row *rt) {
+  switch (rt->gate) {
+    case RG_PUBLIC:
+    case RG_AUTH:
+      return 0;
+    case RG_OPERATOR: {
+      int oc = opgate_check(usr);
+      if (oc == 0) return 0;
+      if (rt->deny403) { reply_json(c, 403, rt->deny403); return 1; }
+      if (oc == -401)
+        reply_json(c, 401, "{\"error\":\"Auth required\"}");
+      else if (oc == -1403)
+        reply_json(c, 403, "{\"error\":\"Platform operator access not configured\"}");
+      else
+        reply_json(c, 403, "{\"error\":\"Platform operator role required\"}");
+      return 1;
     }
+    case RG_TENANT:
+    case RG_ROLE_ANALYST:
+    case RG_ROLE_ADMIN:
+    case RG_RUN: {
+      hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
+      char xtid[128] = {0};
+      if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len] = 0; }
+      if (rt->gate == RG_RUN) {
+        char gb[256];
+        int gs = collector_run_gate(g_db, usr, xtid, 0, NULL, gb, sizeof gb);
+        if (gs) { reply_json(c, gs, gb); return 1; }
+        return 0;
+      }
+      tenant_ctx tc;
+      int tr = tenant_resolve(g_db, usr, xt ? xtid : NULL, &tc);
+      if (tr == -401) { reply_json(c, 401, "{\"error\":\"Auth required\"}"); return 1; }
+      if (tr != 0)    { reply_tenant_err(c, tr); return 1; }
+      int need = rt->gate == RG_ROLE_ANALYST ? 2 : rt->gate == RG_ROLE_ADMIN ? 3 : 0;
+      if (need && routes_role_rank(tc.role) < need) {
+        reply_json(c, 403, "{\"error\":\"forbidden\"}");
+        return 1;
+      }
+      return 0;
+    }
+  }
+  reply_json(c, 500, "{\"error\":\"server_error\"}");   /* unknown gate: fail closed */
+  return 1;
+}
+
+/* ── /api/auth/...: refresh token as an httpOnly cookie (WEB-13) ───────────── */
+typedef struct {
+  hs_mgr *mgr; unsigned long cid;
+  ac_kind kind; int secure; unsigned char verdict;
+  char cookie_tok[AC_TOKEN_MAX + 1];
+  char bearer[2048];
+  char *body;
+} acx_arg;
+
+/* Immediate answers (guard refusals, throttle, 405, 501): same header shape as
+ * the deferred one — no-store, credentialed CORS for a listed origin only. */
+static void reply_auth(hs_conn *c, int code, const char *body,
+                       const char *extra) {
+  char hb[CORS_HDR_MAX + 512];
+  snprintf(hb, sizeof hb,
+    "Content-Type: application/json\r\nCache-Control: no-store\r\n%s%s%s",
+    extra ? extra : "", cors_h(c),
+    cors_credentials_headers((unsigned char) c->data[JO_CONN_CORS]));
+  hs_reply(c, code, hb, "%s", body);
+}
+
+static void *acx_thread(void *vp) {
+  acx_arg *a = vp;
+  ac_result r;
+  ac_run(a->kind, a->body, a->cookie_tok[0] ? a->cookie_tok : NULL,
+         a->bearer[0] ? a->bearer : NULL, a->secure, &r);
+  char hdr[WRAW_HDR_MAX];
+  int n = snprintf(hdr, sizeof hdr, "Content-Type: application/json\r\nCache-Control: no-store\r\n%s",
+                   cors_credentials_headers(a->verdict));
+  if (r.set_cookie[0] && n > 0 && (size_t) n < sizeof hdr)
+    snprintf(hdr + n, sizeof hdr - (size_t) n, "Set-Cookie: %s\r\n", r.set_cookie);
+  wakeup_reply_hdr_status(a->mgr, a->cid, r.status, (unsigned char *) r.body,
+                          strlen(r.body), hdr);                /* takes r.body */
+  free(a->body); free(a);
+  worker_release();
+  return NULL;
+}
+
+static void hdr_copy(hs_req *hm, const char *name, char *dst, size_t cap) {
+  dst[0] = 0;
+  hs_str *h = hs_get_header(hm, name);
+  if (h && h->len < cap) { memcpy(dst, h->buf, h->len); dst[h->len] = 0; }
+}
+
+static void auth_cookie_route(hs_conn *c, hs_req *hm,
+                              hs_str u) {
+  ac_kind kind = ac_kind_of(u.buf, u.len);
+  if (kind == AC_NONE) { reply_json(c, 404, "{\"error\":\"not_found\"}"); return; }
+  if (hm->method.len != 4 || memcmp(hm->method.buf, "POST", 4) != 0) {
+    reply_auth(c, 405, "{\"error\":\"method_not_allowed\"}", "Allow: POST\r\n");
     return;
   }
-  /* The belt to that brace: a chunked upload (or one with no Content-Length)
-   * declares nothing, so it can only be caught by what has actually arrived.
-   * mg_call() fires the protocol handler before this one, so by the time a
-   * read is this large the headers have long since been parsed and the
-   * connection is a real HTTP connection we may answer on. */
-  if (ev == MG_EV_READ) {
-    if (c->data[0] == JO_CONN_BODY_REFUSED) { c->recv.len = 0; return; }
-    if (c->recv.len > (size_t) JO_MAX_BODY_BYTES) {
-      reject_oversize_body(c, (long long) c->recv.len);
+  char origin[CORS_ORIGIN_MAX + 8], host[256], sfs[32], csrf[16], cookie[2048], xfp[64], xff[512];
+  hdr_copy(hm, "Origin", origin, sizeof origin);
+  hdr_copy(hm, "Host", host, sizeof host);
+  hdr_copy(hm, "Sec-Fetch-Site", sfs, sizeof sfs);
+  hdr_copy(hm, AC_CSRF_HEADER, csrf, sizeof csrf);
+  hdr_copy(hm, "Cookie", cookie, sizeof cookie);
+  hdr_copy(hm, "X-Forwarded-Proto", xfp, sizeof xfp);
+  hdr_copy(hm, "X-Forwarded-For", xff, sizeof xff);
+  char ip[64] = {0};
+  hs_peer_str(c, ip, sizeof ip);
+
+  acx_arg *a = calloc(1, sizeof *a);
+  if (!a) { reply_auth(c, 500, "{\"error\":\"out_of_memory\"}", NULL); return; }
+  a->mgr = c->mgr; a->cid = c->id; a->kind = kind;
+  a->verdict = (unsigned char) c->data[JO_CONN_CORS];
+  a->secure = ac_secure(ip, xfp, 0 /* TLS ends at the proxy */);
+  if (hm->body.len > 8192) { free(a); reply_auth(c, 413, "{\"error\":\"body_too_large\"}", NULL); return; }
+  a->body = malloc(hm->body.len + 1);
+  if (!a->body) { free(a); reply_auth(c, 500, "{\"error\":\"out_of_memory\"}", NULL); return; }
+  memcpy(a->body, hm->body.buf, hm->body.len); a->body[hm->body.len] = 0;
+  int has_cookie = ac_cookie_get(cookie, a->cookie_tok, sizeof a->cookie_tok);
+
+  /* A refresh that presents no cookie is a native client's body-token refresh:
+   * nothing ambient, so no CSRF defence applies. Everything else is guarded. */
+  if (kind != AC_REFRESH || has_cookie || ac_wants_cookie(a->body)) {
+    ac_req rq = { origin[0] ? origin : NULL, host, sfs[0] ? sfs : NULL, csrf[0] ? csrf : NULL };
+    const char *why = NULL;
+    if (ac_guard(&rq, &why)) {
+      char b[128];
+      snprintf(b, sizeof b, "{\"error\":\"%s\"}", why);
+      free(a->body); free(a);
+      reply_auth(c, 403, b, NULL);
       return;
     }
+  }
+  { const int cred = kind == AC_LOGIN || kind == AC_SIGNUP || kind == AC_OAUTH;
+    char key[64], k2[68];
+    ratelimit_client_key(ip, xff[0] ? xff : NULL, key, sizeof key);
+    snprintf(k2, sizeof k2, "%s%s", cred ? "c:" : "r:", key);
+    int retry = 0;
+    if (!ratelimit_allow(RL_AUTH_EXCHANGE, k2, cred ? 20 : 120, 60, &retry)) {
+      char b[96], rh[48];
+      snprintf(b, sizeof b, "{\"error\":\"too_many_attempts\",\"retry_after_sec\":%d}", retry);
+      snprintf(rh, sizeof rh, "Retry-After: %d\r\n", retry);
+      free(a->body); free(a);
+      reply_auth(c, 429, b, rh);
+      return;
+    } }
+  { hs_str *ah = hs_get_header(hm, "Authorization");
+    if (ah && ah->len > 7 && !strncasecmp(ah->buf, "Bearer ", 7) && ah->len - 7 < sizeof a->bearer) {
+      memcpy(a->bearer, ah->buf + 7, ah->len - 7); a->bearer[ah->len - 7] = 0; } }
+
+  if (!worker_admit()) { free(a->body); free(a); reply_busy(c); return; }
+  pthread_t th;
+  if (worker_spawn(&th, acx_thread, a) == 0) { pthread_detach(th); return; }
+  worker_release();
+  free(a->body); free(a);
+  reply_busy(c);
+}
+
+static void fn(hs_conn *c, int ev, void *ev_data) {
+  if (ev == HS_EV_POLL) { search_stream_poll(c); xs_on_io(c); return; }
+  if (ev == HS_EV_WRITE) { xs_on_io(c); return; }   /* a streamed export drained */
+  if (ev == HS_EV_CLOSE) { search_stream_close(c); xs_on_close(c->id); return; }
+
+  /* A body past JO_MAX_BODY_BYTES: the headers are parsed and the body is not
+   * buffered — the last point at which it can still be answered rather than
+   * reset. hm->body.len carries the declared (or accumulated) size. */
+  if (ev == HS_EV_OVERSIZE) {
+    hs_req *h = ev_data;
+    cors_mark(c, h);                   /* the 413 names the origin too */
+    reject_oversize_body(c, (long long) h->body.len);
     return;
   }
-  if (ev == MG_EV_WAKEUP) {            /* deferred reply from an off-loop thread */
-    struct mg_str *d = (struct mg_str *) ev_data;
+  if (ev == HS_EV_WAKEUP) {            /* deferred reply from an off-loop thread */
+    hs_str *d = (hs_str *) ev_data;
     int status = 200;
     const char *body = d->buf; int blen = (int) d->len;
     if (d->len > 4 && d->buf[0] >= '0' && d->buf[0] <= '9' &&
@@ -2557,9 +2755,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (!img) { reply_json(c, 500, "{\"error\":\"reply_lost\"}"); return; }
       /* Content-Length is added here, not parked: only the loop knows what it
        * is about to send. */
-      mg_printf(c, "HTTP/1.1 200 OK\r\n%s%sContent-Length: %lu\r\n\r\n",
-                ihdr, cors_h(c), (unsigned long) ilen);
-      mg_send(c, img, ilen);
+      hs_printf(c, "HTTP/1.1 %d %s\r\n%s%sContent-Length: %lu\r\n\r\n",
+                status, reply_reason(status), ihdr, cors_h(c), (unsigned long) ilen);
+      hs_send(c, img, ilen);
       c->is_resp = 0;
       free(img);
       return;
@@ -2573,23 +2771,25 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (!big) { reply_json(c, 500, "{\"error\":\"reply_lost\"}"); return; }
       /* The parked bodies are the large ones by definition — that is why they
        * were parked — so this is exactly the case reply_json_bytes() exists
-       * for. Going through mg_http_reply() here is what kept /api/status
+       * for. Going through hs_reply() here is what kept /api/status
        * blocking the loop for 21 s after its build had already moved off it. */
-      { char head[CORS_HDR_MAX + 128];
-        snprintf(head, sizeof head,
-                 "HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n%s",
-                 status, reply_reason(status), cors_h(c));
-        reply_owned_paced(c, head, big, strlen(big)); }   /* consumes big */
+      reply_json_bytes(c, status, big, strlen(big));
+      free(big);
       return;
     }
     { char hb[CORS_HDR_MAX + 96];
       snprintf(hb, sizeof hb, "Content-Type: application/json\r\n%s", cors_h(c));
-      mg_http_reply(c, status, hb, "%.*s", blen, body); }
+      hs_reply(c, status, hb, "%.*s", blen, body); }
     return;
   }
-  if (ev != MG_EV_HTTP_MSG) return;
-  struct mg_http_message *hm = ev_data;
-  struct mg_str u = hm->uri;
+  if (ev != HS_EV_HTTP_MSG) return;
+  hs_req *hm = ev_data;
+  hs_str u = hm->uri;
+
+  /* One request in dispatch: the tenant memo and the per-user worker charge
+   * are scoped to it (tenantapi.h, worker_admit). Both start clean. */
+  tenant_resolve_scope_begin();
+  g_req_uid[0] = 0;
 
   /* CORS (cors.h). The verdict is recorded for every reply this request
    * gets, and with JO_CORS_ORIGINS set an OPTIONS preflight is answered HERE,
@@ -2602,15 +2802,32 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     int pst = 204;
     const char *pr = cors_preflight_response(
       (unsigned char) c->data[JO_CONN_CORS],
-      mg_http_get_header(hm, "Origin") != NULL, &pst);
-    mg_printf(c, "%s", pr);
+      hs_get_header(hm, "Origin") != NULL, &pst);
+    /* /api/auth/...: the refresh cookie is credentialed CORS, listed origin only. */
+    if (ac_kind_of(u.buf, u.len) != AC_NONE)
+      pr = cors_preflight_response_creds((unsigned char) c->data[JO_CONN_CORS],
+             hs_get_header(hm, "Origin") != NULL, &pst);
+    hs_printf(c, "%s", pr);
     c->is_resp = 0;
     return;
   }
 
+  /* ---- the route table (core/routes.c) ----
+   * Every request under /api/ (and the break-glass mount) is matched against
+   * the table first. The pre-auth handlers below are reachable ONLY through a
+   * PUBLIC row, and after authentication a request that matches no row never
+   * reaches the dispatch chain, so a matcher added to the chain without a row
+   * cannot be served. Unauthenticated callers are told 401 either way: the
+   * 404/405 is decided after the token check, not before it. */
+  const route_row *rt = NULL;
+  route_status rs = ROUTE_NOT_FOUND;
+  if (starts(u, "/api/") || starts(u, "/admin/break-glass"))
+    rs = routes_lookup(hm->method.buf, hm->method.len, u.buf, u.len, &rt);
+  const int pub = rs == ROUTE_OK && rt->gate == RG_PUBLIC;
+
   /* ---- pre-auth ---- */
-  if (eq(u, "/api/health")) {
-    char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  if (pub && eq(u, "/api/health")) {
+    char ts[40]; jo_iso_now(ts, sizeof ts);
     char body[96];
     snprintf(body, sizeof body, "{\"status\":\"ok\",\"timestamp\":\"%s\"}", ts);
     reply_json(c, 200, body);
@@ -2619,10 +2836,10 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
   /* SSE search stream is pre-auth: EventSource can't send Authorization;
    * the unguessable request_id is the capability (== routes/search.js). */
   { char sid[SSTREAM_ID_MAX];
-    if (seg(u, "/api/search/stream/", "", sid, sizeof sid)) {
+    if (pub && seg(u, "/api/search/stream/", "", sid, sizeof sid)) {
       char skey[64] = {0}, stid[64] = {0};
-      if (mg_http_get_var(&hm->query, "key", skey, sizeof skey) <= 0) skey[0] = 0;
-      struct mg_str *ah = mg_http_get_header(hm, "Authorization");
+      if (hs_get_var(&hm->query, "key", skey, sizeof skey) <= 0) skey[0] = 0;
+      hs_str *ah = hs_get_header(hm, "Authorization");
       if (ah) {                         /* a client that CAN authenticate */
         char hdr[2048] = {0};
         if (ah->len < sizeof hdr) { memcpy(hdr, ah->buf, ah->len); hdr[ah->len] = 0; }
@@ -2639,9 +2856,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
   /* /admin/break-glass/\* is mounted OUTSIDE the /api auth gate (it exists
    * precisely for when Supabase auth is down). Only /login is implemented. */
   if (starts(u, "/admin/break-glass")) {
-    if (!eq(u, "/admin/break-glass/login")) { reply_json(c, 404, "{\"error\":\"Not found\"}"); return; }
+    if (!pub || !eq(u, "/admin/break-glass/login")) { reply_json(c, 404, "{\"error\":\"Not found\"}"); return; }
     char ua[512] = {0};
-    struct mg_str *h = mg_http_get_header(hm, "User-Agent");
+    hs_str *h = hs_get_header(hm, "User-Agent");
     if (h && h->len < sizeof ua) { memcpy(ua, h->buf, h->len); ua[h->len] = 0; }
     char ip[64] = {0};
     req_client_ip(c, hm, ip, sizeof ip);
@@ -2652,7 +2869,12 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * cheap; the denial is deliberately indistinguishable from a wrong code
      * apart from the status. */
     { int retry = 0;
-      if (!ratelimit_allow(RL_BREAKGLASS, ip, 5, 60, &retry)) {
+      /* Keyed on the real client (X-Forwarded-For only from a configured
+       * trusted proxy, IPv6 by /64) with a global ceiling: API-11. */
+      char xffv[512] = {0};
+      hs_str *xh = hs_get_header(hm, "X-Forwarded-For");
+      if (xh && xh->len < sizeof xffv) { memcpy(xffv, xh->buf, xh->len); xffv[xh->len] = 0; }
+      if (!ratelimit_breakglass_allow(ip, xffv[0] ? xffv : NULL, &retry)) {
         char rb[96];
         snprintf(rb, sizeof rb,
           "{\"error\":\"too_many_attempts\",\"retry_after_sec\":%d}", retry);
@@ -2673,15 +2895,28 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     return;
   }
 
+  /* /api/auth/...: the httpOnly refresh-cookie token exchange (authcookie.h).
+   * Pre-auth by nature; guarded by ac_guard instead of a bearer token. */
+  if (pub && ac_kind_of(u.buf, u.len) != AC_NONE) { auth_cookie_route(c, hm, u); return; }
+
   /* ---- everything else under /api/\* passes the auth gate ---- */
   if (starts(u, "/api/")) {
-    struct mg_str *h = mg_http_get_header(hm, "Authorization");
+    hs_str *h = hs_get_header(hm, "Authorization");
     char hdr[2048] = {0};
     if (h && h->len < sizeof hdr) { memcpy(hdr, h->buf, h->len); hdr[h->len] = 0; }
     auth_user usr;
     auth_result r = auth_check(h ? hdr : NULL, &usr);
     if (r != AUTH_ALLOW) { reply_json(c, auth_status(r), auth_body(r)); return; }
     if (usr.break_glass) audit_break_glass_request(c, hm);
+    snprintf(g_req_uid, sizeof g_req_uid, "%s", usr.id);   /* worker_admit charges this */
+
+    /* No row, no route: the chain below is never reached for a path the table
+     * does not name. A row whose method set excludes this method is a 405. */
+    if (rs == ROUTE_NOT_FOUND) { reply_json(c, 404, "{\"error\":\"not_found\"}"); return; }
+    if (rs == ROUTE_METHOD_NOT_ALLOWED) {
+      reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
+    /* THE gate: enforced here, once, from the row. */
+    if (route_gate_enforce(c, hm, &usr, rt)) return;
 
     /* ---- /api/search (port of routes/search.js; stream is pre-auth above) */
     if (eq(u, "/api/search/analyze")) {
@@ -2737,8 +2972,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     }
     if (eq(u, "/api/search/suggest")) {
       char q[512] = {0}, ex[8] = {0};
-      mg_http_get_var(&hm->query, "q", q, sizeof q);
-      mg_http_get_var(&hm->query, "expand", ex, sizeof ex);
+      hs_get_var(&hm->query, "q", q, sizeof q);
+      hs_get_var(&hm->query, "expand", ex, sizeof ex);
       /* The workspace is resolved only when the retrieval arm can run (an
        * embedding server is configured): without one this route does exactly
        * what it did before, provisioning included. A failure to resolve is
@@ -2755,9 +2990,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         if (have_t) snprintf(a->tenant, sizeof a->tenant, "%s", sgt.tenant_id);
         a->expand = ex[0] == '1';
         pthread_t th;
-        if (a->q && pthread_create(&th, NULL, suggest_thread, a) == 0) {
+        if (a->q && worker_spawn(&th, suggest_thread, a) == 0) {
           pthread_detach(th);
-          return;        /* reply deferred to MG_EV_WAKEUP — loop stays free */
+          return;        /* reply deferred to HS_EV_WAKEUP — loop stays free */
         }
         free(a->q); free(a);
       }
@@ -2802,10 +3037,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       int is_put = (hm->method.len == 3 && memcmp(hm->method.buf, "PUT", 3) == 0) ||
                    (hm->method.len == 4 && memcmp(hm->method.buf, "POST", 4) == 0);
       if (is_put) {
-        int oc = opgate_check(&usr);
-        if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-        if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-        if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+        /* operator: enforced by the route table (cadence-set) */
         char b[512] = {0};
         if (hm->body.len && hm->body.len < sizeof b) memcpy(b, hm->body.buf, hm->body.len);
         cadence_policy cur = cadence_get(), np; const char *err = NULL;
@@ -2860,6 +3092,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * precede the bare /api/sources/:id matcher below, which would otherwise
      * take "search" for an id. */
     if (eq(u, "/api/sources/search"))  { sa_serve(c, hm, SA_SEARCH, NULL, 0); return; }
+    if (eq(u, "/api/sources/category-values")) { sa_serve(c, hm, SA_CATVALUES, NULL, 0); return; }
     if (eq(u, "/api/collectors"))      { sa_serve(c, hm, SA_COLLECTORS, NULL, 0); return; }
     { char ck[128];
       if (seg(u, "/api/collectors/", "", ck, sizeof ck)) { sa_serve(c, hm, SA_COLLECTOR, ck, 0); return; }
@@ -2882,10 +3115,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           return;
         }
         if (hm->method.len == 3 && memcmp(hm->method.buf, "PUT", 3) == 0) {
-          if (opgate_check(&usr) != 0) {
-            reply_json(c, 403, "{\"error\":\"operator_required\"}");
-            return;
-          }
+          /* operator: enforced by the route table (source-settings-put),
+           * which answers with the same {"error":"operator_required"}. */
           char *bdy = NULL;
           if (hm->body.len) { bdy = malloc(hm->body.len + 1);
             if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len);
@@ -2944,7 +3175,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
 
     /* GET /api/sources — full source registry/probe rows. */
     if (eq(u, "/api/sources")) {
-      sem_spawn(c, hm, sources_list_route, "", "", 0);
+      sem_spawn(c, hm, sources_list_route, "", "", opgate_check(&usr) == 0);
       return;
     }
 
@@ -2979,13 +3210,13 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     if (eq(u, "/api/metrics")) {
       if (hm->method.len != 3 || memcmp(hm->method.buf, "GET", 3) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
-      if (breach_gate(c, &usr)) return;     /* the operator gate's own replies */
+      /* operator: enforced by the route table (metrics) */
       char *mb = metricsapi_render(g_db);
       if (!mb) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       char hb[CORS_HDR_MAX + 96];
       snprintf(hb, sizeof hb, "Content-Type: text/plain; version=0.0.4; "
                "charset=utf-8\r\n%s", cors_h(c));
-      mg_http_reply(c, 200, hb, "%s", mb);
+      hs_reply(c, 200, hb, "%s", mb);
       free(mb);
       return;
     }
@@ -2995,6 +3226,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     if (eq(u, "/api/intel/sources")) {
       fleet_arg fa = {0};
       fa.kind = FLEET_INTEL_SOURCES;
+      fa.op   = (opgate_check(&usr) == 0);      /* only gates ?all=1 here */
       fleet_params(hm, &fa);
       fleet_serve(c, &fa);
       return;
@@ -3011,13 +3243,13 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * the two never half-apply each other's semantics. Tenant-resolved
        * because nearapi_items() scopes rows to the caller's tenant. */
       { char nv[128] = {0};
-        if (mg_http_get_var(&hm->query, "near", nv, sizeof nv) > 0) {
+        if (hs_get_var(&hm->query, "near", nv, sizeof nv) > 0) {
           tenant_ctx tc;
           if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
           /* With q it ranks the radius by similarity to q, which embeds:
            * off-loop (nearapi_items_route; FTS fallback inside). */
           { char nq[8] = {0};
-            int qn = mg_http_get_var(&hm->query, "q", nq, sizeof nq);
+            int qn = hs_get_var(&hm->query, "q", nq, sizeof nq);
             if (qn > 0 || qn == -3) {
               sem_spawn(c, hm, nearapi_items_route, tc.tenant_id, nv,
                         opgate_check(&usr) == 0);
@@ -3109,7 +3341,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * never the image bytes (those live in the evidence blob store). */
       if (seg(u, "/api/intel/items/", "/media", pe, sizeof pe)) {
         char lv[16] = {0};
-        int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
+        int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
         char *body = media_list_for_item(g_db, pe, hl > 0 ? atoi(lv) : 0);
         if (!body) { reply_json(c, 500, "{\"error\":\"failed_to_list_media\"}"); return; }
         reply_json(c, 200, body); free(body); return;
@@ -3120,8 +3352,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * operator-gated. */
       if (seg(u, "/api/intel/items/", "/evidence", pe, sizeof pe)) {
         char lv[16] = {0}, ov[16] = {0};
-        int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-        int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+        int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+        int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
         char *body = evidence_list_for_item(g_db, pe, hl > 0 ? atoi(lv) : 100,
                                             ho > 0 ? atoi(ov) : 0);
         if (!body) { reply_json(c, 500, "{\"error\":\"failed_to_list_evidence\"}"); return; }
@@ -3134,7 +3366,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         /* Audited, with a required ?reason= — breach_adapter_reveal_audited
          * writes the breach.reveal row before it decrypts anything. */
         char rsn[640] = {0}, ip[64] = {0};
-        if (mg_http_get_var(&hm->query, "reason", rsn, sizeof rsn) == -3) {
+        if (hs_get_var(&hm->query, "reason", rsn, sizeof rsn) == -3) {
           reply_json(c, 400, "{\"error\":\"reason_too_long\"}"); return; }
         req_client_ip(c, hm, ip, sizeof ip);
         int st = 500;
@@ -3170,7 +3402,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       size_t n = u.len - 17;
       if (n >= sizeof enc) n = sizeof enc - 1;
       memcpy(enc, u.buf + 17, n);
-      mg_url_decode(enc, strlen(enc), uid, sizeof uid, 0);
+      hs_url_decode(enc, strlen(enc), uid, sizeof uid, 0);
       /* "breach:<keyid>" reroutes into breach_adapter_item_by_uid() — same
        * corpus as /api/breach/search, so the same gate. */
       if (strncmp(uid, "breach:", 7) == 0 && breach_gate(c, &usr)) return;
@@ -3198,9 +3430,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       int is_del = hm->method.len == 6 && memcmp(hm->method.buf, "DELETE", 6) == 0;
       int oc = opgate_check(&usr);
       if (is_put || is_del) {
-        if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-        if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-        if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+        /* operator: enforced by the route table (interval-set) */
         const char *err = NULL; int rc;
         if (is_del) rc = source_interval_clear(g_db, p, &err);
         else {
@@ -3250,10 +3480,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       /* Per-source schedule mode sets server-wide collection cadence (not a
        * per-tenant setting), so it's a platform-operator decision — gate it
        * like /api/admin and /api/db rather than leaving it plain-auth. */
-      int oc = opgate_check(&usr);
-      if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-      if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+      /* operator: enforced by the route table (schedule-set) */
       char b[256] = {0};
       if (hm->body.len && hm->body.len < sizeof b)
         memcpy(b, hm->body.buf, hm->body.len);
@@ -3283,8 +3510,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     /* GET /api/sources/:id/logs  (before /:id) */
     if (seg(u, "/api/sources/", "/logs", p, sizeof p)) {
       char lim[16] = {0}, ofs[16] = {0};
-      int hv = mg_http_get_var(&hm->query, "limit", lim, sizeof lim);
-      int hof = mg_http_get_var(&hm->query, "offset", ofs, sizeof ofs);
+      int hv = hs_get_var(&hm->query, "limit", lim, sizeof lim);
+      int hof = hs_get_var(&hm->query, "offset", ofs, sizeof ofs);
       char *body = miscapi_source_logs(g_db, p, hv > 0 ? atoi(lim) : 0,
                                        hof > 0 ? atoi(ofs) : 0);
       if (!body) { reply_json(c, 404, "{\"error\":\"Source not found\"}"); return; }
@@ -3314,7 +3541,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (hm->method.len != 4 || memcmp(hm->method.buf, "POST", 4) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
       }
-      if (breach_gate(c, &usr)) return;      /* same opgate wrapper, same codes */
+      /* operator: enforced by the route table (status-probe) */
       /* Off-loop: this makes a live request to the source's own endpoint at a
        * 10 s timeout, and it writes (probe_* columns + the audit row), so the
        * worker takes its own connection. */
@@ -3342,7 +3569,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (hm->method.len != 4 || memcmp(hm->method.buf, "POST", 4) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
       }
-      if (breach_gate(c, &usr)) return;
+      /* operator: enforced by the route table (status-consent) */
       cJSON *jb = hm->body.len ? cJSON_ParseWithLength(hm->body.buf, hm->body.len) : NULL;
       cJSON *jc = jb ? cJSON_GetObjectItem(jb, "consent") : NULL;
       int consent = cJSON_IsBool(jc) ? cJSON_IsTrue(jc) : 0;
@@ -3482,7 +3709,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         }
       }
       {
-        struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+        hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
         char xtid[128] = {0};
         if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len] = 0; }
         char rk[160], gb[256];
@@ -3521,9 +3748,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           return;
         }
         pthread_t th;
-        if (pthread_create(&th, NULL, srcrun_thread, ra) == 0) {
+        if (worker_spawn(&th, srcrun_thread, ra) == 0) {
           pthread_detach(th);
-          return;      /* reply deferred to MG_EV_WAKEUP — loop stays free */
+          return;      /* reply deferred to HS_EV_WAKEUP — loop stays free */
         }
         free(ra);
       }
@@ -3531,7 +3758,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       /* Thread spawn failed (rare): fall back to running inline rather than
        * dropping the request, and release the single-flight slot either way. */
       {
-        uint64_t t0 = mg_millis();
+        uint64_t t0 = hs_millis();
         long long before = si_count(g_db, p);
         int rc = scheduler_run_source(g_db, d, ent[0] ? ent : NULL);
         long long delta = si_count(g_db, p) - before;
@@ -3547,7 +3774,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         cJSON_AddStringToObject(ok, "source_id", p);
         cJSON_AddNumberToObject(ok, "ingested", (double)delta);
         cJSON_AddNumberToObject(ok, "duration_ms",
-                                (double)(mg_millis() - t0));
+                                (double)(hs_millis() - t0));
         cJSON_AddNullToObject(ok, "kind");
         cJSON_AddNullToObject(ok, "meta");
         char *b = cJSON_PrintUnformatted(ok);
@@ -3562,12 +3789,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * (index.js mounts /api/follow with NO requirePlatformOperator); gated
      * here by product decision, same opgate triad as /api/db,/api/admin. */
     if (eq(u, "/api/follow/recent")) {
-      { int oc = opgate_check(&usr);
-        if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-        if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-        if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; } }
+      /* operator: enforced by the route table (follow-recent) */
       char lim[16] = {0};
-      int hv = mg_http_get_var(&hm->query, "limit", lim, sizeof lim);
+      int hv = hs_get_var(&hm->query, "limit", lim, sizeof lim);
       char *body = miscapi_follow_recent(hv > 0 ? atoi(lim) : 500);
       reply_json(c, 501, body); free(body); return;
     }
@@ -3576,10 +3800,19 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     if (starts(u,"/api/admin/") ||
         eq(u,"/api/db/tables") || starts(u,"/api/db/tables/") ||
         eq(u,"/api/db/scheduler")) {
-      int oc = opgate_check(&usr);
-      if (oc == -401) { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-      if (oc != 0)    { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+      /* operator: enforced by the route table. Every /api/admin/(any) and
+       * /api/db/(any) row is RG_OPERATOR (tests/unit/test_routes.c pins it), and a
+       * path with no row never gets here, so the check that used to open this
+       * block is redundant and gone. */
+
+      /* GET /api/admin/routes — the route table itself: method, path, gate,
+       * where it runs. Answers "which door has which lock" without reading
+       * the chain. */
+      if (eq(u,"/api/admin/routes")) {
+        char *b = routes_json();
+        if (!b) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
+        reply_json(c, 200, b); free(b); return;
+      }
 
       /* Roadmap 29 — corpus-wide JA→EN backfill. Deliberately behind the
        * PLATFORM OPERATOR gate, not a tenant owner/admin check: translate_run
@@ -3594,7 +3827,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           body = translate_backfill_status(g_db);
         } else if (hm->method.len == 4 && memcmp(hm->method.buf, "POST", 4) == 0) {
           char mv[16] = {0};
-          int hv = mg_http_get_var(&hm->query, "max_items", mv, sizeof mv);
+          int hv = hs_get_var(&hm->query, "max_items", mv, sizeof mv);
           body = translate_backfill_start(g_db, hv > 0 ? atoi(mv) : 0, &status);
           audit_write(g_db, "platform", usr.id, "translate.backfill.start", "translate", NULL);
         } else if (hm->method.len == 6 && memcmp(hm->method.buf, "DELETE", 6) == 0) {
@@ -3633,7 +3866,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * and set or reset an operator override. Applies on the next
        * threshold_get() — no restart. Audited ("threshold.set"/".reset"). */
       if (eq(u,"/api/admin/thresholds")) {
-        if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
+        if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
         char *b = threshold_list_json();
         if (!b) { reply_json(c,500,"{\"error\":\"server_error\"}"); return; }
@@ -3642,7 +3875,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       {
         char tkey[64] = {0};
         if (seg(u,"/api/admin/thresholds/","",tkey,sizeof tkey)) {
-          if (mg_strcmp(hm->method, mg_str("PUT")) != 0) {
+          if (hs_strcmp(hm->method, hs_cstr("PUT")) != 0) {
             reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
           int st = 200;
           char *b = thresholds_api_put(g_db, tkey, hm->body.buf, hm->body.len,
@@ -3656,7 +3889,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * /api/data and source-list readers use, which nothing wrote. Same gate
        * as the thresholds above (this whole block); every write audited. */
       if (eq(u,"/api/admin/collector-ttls")) {
-        if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
+        if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
         int st = 200;
         char *b = collector_ttl_api_list(g_db, &st);
@@ -3667,12 +3900,12 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         char ckey[256] = {0};
         if (seg(u,"/api/admin/collector-ttls/","",ckey,sizeof ckey)) {
           int st = 200; char *b = NULL;
-          if (mg_strcmp(hm->method, mg_str("GET")) == 0)
+          if (hs_strcmp(hm->method, hs_cstr("GET")) == 0)
             b = collector_ttl_api_get(g_db, ckey, &st);
-          else if (mg_strcmp(hm->method, mg_str("PUT")) == 0)
+          else if (hs_strcmp(hm->method, hs_cstr("PUT")) == 0)
             b = collector_ttl_api_put(g_db, ckey, hm->body.buf, hm->body.len,
                                       usr.id, &st);
-          else if (mg_strcmp(hm->method, mg_str("DELETE")) == 0)
+          else if (hs_strcmp(hm->method, hs_cstr("DELETE")) == 0)
             b = collector_ttl_api_delete(g_db, ckey, usr.id, &st);
           else { reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
           if (!b) { reply_json(c,500,"{\"error\":\"server_error\"}"); return; }
@@ -3684,12 +3917,12 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * judge records 'pending' verdicts; only an approved same=1 row merges
        * on the clusterer's next run. Decisions audited. */
       if (eq(u,"/api/admin/station-merges")) {
-        if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
+        if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
         char sv[16]={0}, lv[16]={0}, ov[16]={0};
-        mg_http_get_var(&hm->query,"status",sv,sizeof sv);
-        int hl = mg_http_get_var(&hm->query,"limit",lv,sizeof lv);
-        int ho = mg_http_get_var(&hm->query,"offset",ov,sizeof ov);
+        hs_get_var(&hm->query,"status",sv,sizeof sv);
+        int hl = hs_get_var(&hm->query,"limit",lv,sizeof lv);
+        int ho = hs_get_var(&hm->query,"offset",ov,sizeof ov);
         int st = 200;
         char *b = station_merges_api_list(g_db, sv, hl>0?atoi(lv):0,
                                           ho>0?atoi(ov):0, &st);
@@ -3701,7 +3934,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         if (seg(u,"/api/admin/station-merges/","/approve",mid,sizeof mid)) appr = 1;
         else if (seg(u,"/api/admin/station-merges/","/reject",mid,sizeof mid)) appr = 0;
         if (appr >= 0) {
-          if (mg_strcmp(hm->method, mg_str("POST")) != 0) {
+          if (hs_strcmp(hm->method, hs_cstr("POST")) != 0) {
             reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
           int st = 200;
           char *b = station_merges_api_review(g_db, mid, appr, hm->body.buf,
@@ -3716,7 +3949,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           "\"restart is not supported by the native server\"}"); return;
       }
       if (eq(u,"/api/admin/maintenance")) {
-        char hv[16]={0}; int hh=mg_http_get_var(&hm->query,"hours",hv,sizeof hv);
+        char hv[16]={0}; int hh=hs_get_var(&hm->query,"hours",hv,sizeof hv);
         char *b=maintenance_digest(g_db, hh>0?atoi(hv):24);
         /* NULL is a failed build, not an empty digest: 500, never a 200 with
          * no body (audit 2026-11-07; the same for the routes below). */
@@ -3728,9 +3961,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * Both answer {data, page:{limit,offset,count,total,has_more}, meta}. */
       {
         char lv[16]={0}, ov[16]={0}, hv[16]={0};
-        int hl=mg_http_get_var(&hm->query,"limit",lv,sizeof lv);
-        int ho=mg_http_get_var(&hm->query,"offset",ov,sizeof ov);
-        int hh=mg_http_get_var(&hm->query,"hours",hv,sizeof hv);
+        int hl=hs_get_var(&hm->query,"limit",lv,sizeof lv);
+        int ho=hs_get_var(&hm->query,"offset",ov,sizeof ov);
+        int hh=hs_get_var(&hm->query,"hours",hv,sizeof hv);
         int lim = hl>0 ? atoi(lv) : 0, off = ho>0 ? atoi(ov) : 0;
         char lname[64]={0}, sid[128]={0};
         const char *lsub = NULL;
@@ -3757,7 +3990,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       }
       /* POST repair/anomaly/source operator actions */
       {
-        int is_post = (mg_strcmp(hm->method,mg_str("POST"))==0);
+        int is_post = (hs_strcmp(hm->method,hs_cstr("POST"))==0);
         char idb[128]={0}; int st=200; char *b=NULL;
         if (seg(u,"/api/admin/repairs/","/approve",idb,sizeof idb)) {
           if (!is_post){ reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
@@ -3921,7 +4154,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * + job status. Ingest/fetch run on detached threads (own DB connection),
        * so a multi-GB job never blocks the event loop. Operator-gated above. */
       if (eq(u,"/api/admin/breach/ingest") || eq(u,"/api/admin/breach/fetch")) {
-        if (mg_strcmp(hm->method,mg_str("POST"))!=0) {
+        if (hs_strcmp(hm->method,hs_cstr("POST"))!=0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
         char *body=NULL;
         if (hm->body.len) { body=malloc(hm->body.len+1);
@@ -3948,11 +4181,11 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * console show the operator the normalized result (and how many rows are
        * new vs already catalogued) before they commit to a load. */
       if (eq(u,"/api/admin/breach/catalog/preview")) {
-        if (mg_strcmp(hm->method,mg_str("GET"))!=0) {
+        if (hs_strcmp(hm->method,hs_cstr("GET"))!=0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
         char pv[512]={0}, lv[16]={0};
-        mg_http_get_var(&hm->query,"path",pv,sizeof pv);
-        int hl = mg_http_get_var(&hm->query,"limit",lv,sizeof lv);
+        hs_get_var(&hm->query,"path",pv,sizeof pv);
+        int hl = hs_get_var(&hm->query,"limit",lv,sizeof lv);
         int limit = hl>0 ? atoi(lv) : 50;
         if (limit < 1)   limit = 1;
         if (limit > 200) limit = 200;   /* the sample is for eyeballing, not export */
@@ -4008,7 +4241,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * an explicit non-.tsv path says otherwise. Also run best-effort at startup;
        * this is the manual hook. */
       if (eq(u,"/api/admin/breach/catalog/load")) {
-        if (mg_strcmp(hm->method,mg_str("POST"))!=0) {
+        if (hs_strcmp(hm->method,hs_cstr("POST"))!=0) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return; }
         char *body=NULL;
         if (hm->body.len) { body=malloc(hm->body.len+1);
@@ -4086,7 +4319,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           reply_json(c,405,"{\"error\":\"method_not_allowed\"}"); return;
         }
         char lv[16]={0};
-        int hl = mg_http_get_var(&hm->query,"limit",lv,sizeof lv);
+        int hl = hs_get_var(&hm->query,"limit",lv,sizeof lv);
         int st=202;
         char *b = pagination_probe_start(g_db, hl>0?atoi(lv):0, &st);
         if (st==202) audit_write(g_db,"platform",usr.id,"pagination.probe",NULL,NULL);
@@ -4129,13 +4362,13 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       char tn[64]={0}, enc[128]={0};
       size_t off=strlen("/api/db/tables/");
       if (u.len>off){ size_t sl=u.len-off; if(sl<sizeof enc){
-        memcpy(enc,u.buf+off,sl); mg_url_decode(enc,sl,tn,sizeof tn,0);} }
+        memcpy(enc,u.buf+off,sl); hs_url_decode(enc,sl,tn,sizeof tn,0);} }
       char lv[16]={0},ov[16]={0},qv[256]={0},obv[64]={0},odv[8]={0};
-      int hl=mg_http_get_var(&hm->query,"limit",lv,sizeof lv);
-      int ho=mg_http_get_var(&hm->query,"offset",ov,sizeof ov);
-      mg_http_get_var(&hm->query,"q",qv,sizeof qv);
-      mg_http_get_var(&hm->query,"orderBy",obv,sizeof obv);
-      mg_http_get_var(&hm->query,"orderDir",odv,sizeof odv);
+      int hl=hs_get_var(&hm->query,"limit",lv,sizeof lv);
+      int ho=hs_get_var(&hm->query,"offset",ov,sizeof ov);
+      hs_get_var(&hm->query,"q",qv,sizeof qv);
+      hs_get_var(&hm->query,"orderBy",obv,sizeof obv);
+      hs_get_var(&hm->query,"orderDir",odv,sizeof odv);
       char *b=dbexplorer_table(g_db,tn,hl>0?atoi(lv):0,ho>0?atoi(ov):0,qv,obv,odv);
       if (!b){ reply_json(c,400,"{\"error\":\"unknown table\"}"); return; }
       reply_json(c,200,b); free(b); return;
@@ -4144,8 +4377,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     /* ---- P7 Wave 4: /api/geocode + /api/plateau (under /api auth) ---- */
     if (eq(u,"/api/geocode")) {
       char qv[256]={0},av[256]={0};
-      int hq=mg_http_get_var(&hm->query,"q",qv,sizeof qv);
-      mg_http_get_var(&hm->query,"qAlt",av,sizeof av);
+      int hq=hs_get_var(&hm->query,"q",qv,sizeof qv);
+      hs_get_var(&hm->query,"qAlt",av,sizeof av);
       char *qs=qv; while(*qs==' ')qs++; size_t ql=strlen(qs);
       while(ql&&qs[ql-1]==' ')qs[--ql]=0;
       char *as=av; while(*as==' ')as++; size_t al=strlen(as);
@@ -4162,8 +4395,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     }
     if (eq(u,"/api/geocode/reverse")) {
       char la[32]={0},lo[32]={0};
-      int hla=mg_http_get_var(&hm->query,"lat",la,sizeof la);
-      int hlo=mg_http_get_var(&hm->query,"lon",lo,sizeof lo);
+      int hla=hs_get_var(&hm->query,"lat",la,sizeof la);
+      int hlo=hs_get_var(&hm->query,"lon",lo,sizeof lo);
       char *e1,*e2; double lat=strtod(la,&e1), lon=strtod(lo,&e2);
       if (hla<=0||hlo<=0||e1==la||e2==lo) { reply_json(c,400,"{\"error\":\"lat and lon required\"}"); return; }
       ob_arg oa = {0};
@@ -4173,7 +4406,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       reply_json(c,200,b); free(b); return;
     }
     if (eq(u,"/api/plateau/tilesets")) {
-      char lv[16]={0}; int hl=mg_http_get_var(&hm->query,"lod",lv,sizeof lv);
+      char lv[16]={0}; int hl=hs_get_var(&hm->query,"lod",lv,sizeof lv);
       ob_arg oa = {0};
       oa.kind = OB_PLATEAU; oa.lod = hl>0?atoi(lv):1;
       if (ob_offload(c, &oa)) return;
@@ -4214,9 +4447,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       ia->mgr = c->mgr; ia->cid = c->id; ia->db = g_db;
       memcpy(ia->qs, hm->query.buf, hm->query.len);
       pthread_t th;
-      if (pthread_create(&th, NULL, iso_thread, ia) == 0) {
+      if (worker_spawn(&th, iso_thread, ia) == 0) {
         pthread_detach(th);
-        return;            /* reply deferred to MG_EV_WAKEUP */
+        return;            /* reply deferred to HS_EV_WAKEUP */
       }
       free(ia);
       worker_release();
@@ -4235,7 +4468,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
       char rv[8] = {0};
-      int refresh = mg_http_get_var(&hm->query, "refresh", rv, sizeof rv) > 0 &&
+      int refresh = hs_get_var(&hm->query, "refresh", rv, sizeof rv) > 0 &&
                     rv[0] == '1';
       char *body = vocabapi_get(g_db, tc.tenant_id, refresh);
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
@@ -4246,15 +4479,12 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * datapoints. Breach data is sensitive, so gate it like /api/admin (platform
      * operator). Returns metadata only; leaked secrets never cross this path. */
     if (eq(u,"/api/breach/search")) {
-      int oc = opgate_check(&usr);
-      if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-      if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+      /* operator: enforced by the route table (breach-search) */
       char qv[256]={0}, tv[32]={0}, lv[16]={0}, ov[24]={0};
-      int hq = mg_http_get_var(&hm->query,"q",qv,sizeof qv);
-      int ht = mg_http_get_var(&hm->query,"type",tv,sizeof tv);
-      int hl = mg_http_get_var(&hm->query,"limit",lv,sizeof lv);
-      int ho = mg_http_get_var(&hm->query,"offset",ov,sizeof ov);
+      int hq = hs_get_var(&hm->query,"q",qv,sizeof qv);
+      int ht = hs_get_var(&hm->query,"type",tv,sizeof tv);
+      int hl = hs_get_var(&hm->query,"limit",lv,sizeof lv);
+      int ho = hs_get_var(&hm->query,"offset",ov,sizeof ov);
       if (hq<=0 && ht<=0) { reply_json(c,400,"{\"error\":\"q or type required\"}"); return; }
       /* Off-loop: an FTS join + a bounded COUNT over the whole corpus. */
       ob_arg oa = {0};
@@ -4275,13 +4505,13 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * Must precede the /api/alerts/\* block, which would otherwise treat
      * "preview" as a rule id. ---- */
     if (eq(u, "/api/alerts/preview")) {
-      if (mg_strcmp(hm->method, mg_str("POST")) != 0) {
+      if (hs_strcmp(hm->method, hs_cstr("POST")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
-      /* Reads tenant intel, so viewer is not enough. */
-      if (strcmp(tc.role, "viewer") == 0) {
-        reply_json(c, 403, "{\"error\":\"forbidden\"}"); return; }
+      /* Reads tenant intel, so viewer is not enough: the route table
+       * (alerts-preview, RG_ROLE_ANALYST) refuses a viewer with the same
+       * {"error":"forbidden"} before the handler runs. */
       char *bdy = NULL;
       if (hm->body.len) { bdy = malloc(hm->body.len + 1);
         /* Unchecked malloc was a NULL-pointer memcpy on every one of these
@@ -4319,7 +4549,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * and POST :id the same call) and would swallow this tail. */
     { char evid[160] = {0};
       if (seg(u, "/api/alert-events/", "/deliveries", evid, sizeof evid)) {
-        if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
+        if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
           reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
         tenant_ctx tc;
         if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
@@ -4344,7 +4574,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 18, rl);
         char *sl = strchr(rest, '/');
         if (sl) *sl = 0;                 /* drop "/read" */
-        mg_url_decode(rest, strlen(rest), seg1, sizeof seg1, 0);
+        hs_url_decode(rest, strlen(rest), seg1, sizeof seg1, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -4370,7 +4600,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 12, rl);
         char *sl = strchr(rest, '/');
         if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
-        mg_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
+        hs_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -4384,19 +4614,19 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
          * treats bdy==NULL as. */
         if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
       char lv[16] = {0};
-      int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
+      int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
       /* ?cursor= for GET /:id/events. That route used to cap at 500 rows with
        * no total and no cursor, so rows past the cap could not be reached at
        * all (house rule 2); the cursor is the half of the fix that keeps them
        * reachable. Sized like the other keyset cursors in this file. */
       char cv[768] = {0};
-      mg_http_get_var(&hm->query, "cursor", cv, sizeof cv);
+      hs_get_var(&hm->query, "cursor", cv, sizeof cv);
       int status = 200;
       char *body = alertsapi(g_db, tc.tenant_id, tc.user_id, meth,
                              aid, act, bdy, hl > 0 ? atoi(lv) : 0,
                              cv[0] ? cv : NULL, &status);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -4423,7 +4653,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * corpus decides the gate, not the route. */
       if (strcmp(kind, "breach") == 0 && breach_gate(c, &usr)) return;
       /* REJECT an over-long query string; do NOT truncate it. `format` is read
-       * from the untruncated mg_str while every FILTER is read from this
+       * from the untruncated hs_str while every FILTER is read from this
        * fixed buffer, so padding the URL past 2048 bytes used to drop the
        * filters silently and hand back a correctly-named CSV containing the
        * whole dataset. A 414 is the only safe answer: there is no way to
@@ -4437,7 +4667,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       }
       memcpy(qs, hm->query.buf, hm->query.len);
       char fmt[16] = {0};
-      if (mg_http_get_var(&hm->query, "format", fmt, sizeof fmt) <= 0)
+      if (hs_get_var(&hm->query, "format", fmt, sizeof fmt) <= 0)
         snprintf(fmt, sizeof fmt, "json");
 
       export_plan plan; int status = 200;
@@ -4469,13 +4699,13 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
 
     /* ---- roadmap 18: GET /api/timeline (tenant-scoped unified timeline) ---- */
     if (eq(u, "/api/timeline")) {
-      if (mg_strcmp(hm->method, mg_str("GET")) != 0) {
+      if (hs_strcmp(hm->method, hs_cstr("GET")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
       /* ?q= embeds the query (a semantic timeline): off-loop. */
       { char tq[8] = {0};
-        int tqn = mg_http_get_var(&hm->query, "q", tq, sizeof tq);
+        int tqn = hs_get_var(&hm->query, "q", tq, sizeof tq);
         if (tqn > 0 || tqn == -3) {
           sem_spawn(c, hm, timelineapi_route, tc.tenant_id, "", 0); return; } }
       /* qs_copy_or_414, not a clamp: the timeline query string IS the filter
@@ -4500,9 +4730,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
       int st = 200; char *b = NULL;
-      if (mg_strcmp(hm->method, mg_str("GET")) == 0)
+      if (hs_strcmp(hm->method, hs_cstr("GET")) == 0)
         b = report_template_api_get(g_db, &tc, &st);
-      else if (mg_strcmp(hm->method, mg_str("PUT")) == 0)
+      else if (hs_strcmp(hm->method, hs_cstr("PUT")) == 0)
         b = report_template_api_put(g_db, &tc, hm->body.buf, hm->body.len, &st);
       else { reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       if (!b) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
@@ -4524,7 +4754,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         size_t rl = u.len - 11 - 7;      /* between "/api/cases/" and "/report" */
         if (rl >= sizeof raw) rl = sizeof raw - 1;
         memcpy(raw, u.buf + 11, rl);
-        mg_url_decode(raw, strlen(raw), cid, sizeof cid, 0); }
+        hs_url_decode(raw, strlen(raw), cid, sizeof cid, 0); }
       char *bdy = NULL;
       if (hm->body.len) { bdy = malloc(hm->body.len + 1);
         /* Unchecked malloc was a NULL-pointer memcpy on every one of these
@@ -4571,7 +4801,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 11, rl);
         char *sl = strchr(rest, '/');
         if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
-        mg_url_decode(rest, strlen(rest), cid, sizeof cid, 0);
+        hs_url_decode(rest, strlen(rest), cid, sizeof cid, 0);
       }
       /* GET /api/cases/:id/related?k= — rows nearest the case's pinned items
        * (semsearchapi_case_related; a KNN scan, so off-loop). */
@@ -4594,11 +4824,11 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
 
       char qst[32]={0}, qrt[32]={0}, qri[512]={0}, qcu[512]={0}, qli[16]={0};
-      mg_http_get_var(&hm->query, "status",   qst, sizeof qst);
-      mg_http_get_var(&hm->query, "ref_type", qrt, sizeof qrt);
-      mg_http_get_var(&hm->query, "ref_id",   qri, sizeof qri);
-      mg_http_get_var(&hm->query, "cursor",   qcu, sizeof qcu);
-      int hl = mg_http_get_var(&hm->query, "limit", qli, sizeof qli);
+      hs_get_var(&hm->query, "status",   qst, sizeof qst);
+      hs_get_var(&hm->query, "ref_type", qrt, sizeof qrt);
+      hs_get_var(&hm->query, "ref_id",   qri, sizeof qri);
+      hs_get_var(&hm->query, "cursor",   qcu, sizeof qcu);
+      int hl = hs_get_var(&hm->query, "limit", qli, sizeof qli);
       cases_query cq;
       cq.status   = qst[0] ? qst : NULL;
       cq.ref_type = qrt[0] ? qrt : NULL;
@@ -4610,7 +4840,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       char *body = casesapi_ex(g_db, &tc, meth, cid, act, bdy, &cq, &status,
                                opgate_check(&usr) == 0);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -4628,7 +4858,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 17, rl);
         char *sl = strchr(rest, '/');
         if (sl) *sl = 0;
-        mg_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
+        hs_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -4647,7 +4877,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       int status = 200;
       char *body = annotationsapi(g_db, &tc, meth, aid, qsb, bdy, &status);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -4666,20 +4896,17 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * operator action, hence the same gate as the rest of the admin surface,
      * and it is audited: this destroys custody bytes. */
     if (eq(u, "/api/evidence/gc")) {
-      if (mg_strcmp(hm->method, mg_str("POST")) != 0) {
+      if (hs_strcmp(hm->method, hs_cstr("POST")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
-      int oc = opgate_check(&usr);
-      if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-      if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+      /* operator: enforced by the route table (evidence-gc) */
       char *body = evidence_gc(g_db);
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       audit_write(g_db, "platform", usr.id, "evidence.gc.run", NULL, body);
       reply_json(c, 200, body); free(body); return;
     }
     if (eq(u, "/api/evidence/verify")) {
-      if (opgate_check(&usr) != 0) {
-        reply_json(c, 403, "{\"error\":\"forbidden\"}"); return; }
+      /* operator: enforced by the route table (evidence-verify), which
+       * answers with the same {"error":"forbidden"}. */
       char *body = evidence_verify(g_db);
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, 200, body); free(body); return;
@@ -4690,7 +4917,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         char sha[72] = {0}; int status = 200;
         char *errj = evidence_raw(g_db, &usr, eid, &bytes, &blen, sha, &status);
         if (errj) { reply_json(c, status, errj); free(errj); return; }
-        mg_printf(c,
+        hs_printf(c,
           "HTTP/1.1 200 OK\r\n"
           "Content-Type: application/octet-stream\r\n"
           "Content-Length: %lu\r\n"
@@ -4699,7 +4926,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           "X-Content-Type-Options: nosniff\r\n"
           "Cache-Control: no-store\r\n%s\r\n",
           (unsigned long)blen, sha, eid, cors_h(c));
-        mg_send(c, bytes, blen);
+        hs_send(c, bytes, blen);
         c->is_resp = 0;
         free(bytes);
         return;
@@ -4712,10 +4939,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * every media field NULL") had no answer short of an SSH session.
      * Operator-gated: it is host inventory, not tenant data. */
     if (eq(u, "/api/media/capabilities")) {
-      int oc = opgate_check(&usr);
-      if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-      if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+      /* operator: enforced by the route table (media-capabilities) */
       char *body = media_capabilities();
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, 200, body); free(body); return;
@@ -4730,10 +4954,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * below, which would otherwise never see it anyway but the ordering is
      * what makes that obvious. */
     if (eq(u, "/api/camera-stills/capabilities")) {
-      int oc = opgate_check(&usr);
-      if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-      if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-      if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
+      /* operator: enforced by the route table (camera-stills-capabilities) */
       char *body = camera_stills_capabilities(g_db);
       if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, 200, body); free(body); return;
@@ -4749,7 +4970,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * parsed (and an upload's role checked) here; the KNN, the blob read and
      * the sidecar call run off the loop. Tenant: an upload is one tenant's. */
     if (eq(u, "/api/cameras/visual-search/by-image")) {
-      if (mg_strcmp(hm->method, mg_str("POST")) != 0) {
+      if (hs_strcmp(hm->method, hs_cstr("POST")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
@@ -4765,8 +4986,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     { char cid2[640] = {0};   /* a view target id is uid + "#view=" + suffix */
       if (seg(u, "/api/cameras/", "/stills", cid2, sizeof cid2)) {
         char lv[16] = {0}, cv2[512] = {0};
-        int hl2 = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-        mg_http_get_var(&hm->query, "cursor", cv2, sizeof cv2);
+        int hl2 = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+        hs_get_var(&hm->query, "cursor", cv2, sizeof cv2);
         char *body = camera_stills_list(g_db, cid2, hl2 > 0 ? atoi(lv) : 0,
                                         cv2[0] ? cv2 : NULL);
         if (!body) { reply_json(c, 404, "{\"error\":\"not_found\"}"); return; }
@@ -4778,7 +4999,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         char sha[72] = {0}; int status = 200;
         char *errj = camera_stills_raw(g_db, &usr, sid2, &bytes, &blen, sha, &status);
         if (errj) { reply_json(c, status, errj); free(errj); return; }
-        mg_printf(c,
+        hs_printf(c,
           "HTTP/1.1 200 OK\r\n"
           "Content-Type: application/octet-stream\r\n"
           "Content-Length: %lu\r\n"
@@ -4787,7 +5008,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           "X-Content-Type-Options: nosniff\r\n"
           "Cache-Control: no-store\r\n%s\r\n",
           (unsigned long)blen, sha, sid2, cors_h(c));
-        mg_send(c, bytes, blen);
+        hs_send(c, bytes, blen);
         c->is_resp = 0;
         free(bytes);
         return;
@@ -4806,7 +5027,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 9, rl);
         char *sl = strchr(rest, '/');
         if (sl) *sl = 0;
-        mg_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
+        hs_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -4824,7 +5045,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       int status = 200;
       char *body = aoiapi(g_db, &tc, meth, aid, qsb, bdy, &status);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -4841,7 +5062,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 16, rl);
         char *sl = strchr(rest, '/');
         if (sl) *sl = 0;
-        mg_url_decode(rest, strlen(rest), wid, sizeof wid, 0);
+        hs_url_decode(rest, strlen(rest), wid, sizeof wid, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -4859,7 +5080,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       int status = 200;
       char *body = watchlistsapi(g_db, &tc, meth, wid, qsb, bdy, &status);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -4874,19 +5095,19 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      *
      * The body is BINARY (same rule as the upload part path below): pass
      * hm->body.buf/len straight through, never a NUL-terminated copy. Size is
-     * bounded by mongoose's MG_MAX_RECV_SIZE (3 MiB), which rejects the request
+     * bounded by JO_MAX_BODY_BYTES (2.5 MiB), which rejects the request
      * before this handler runs — so the buffer here is always whole, never a
      * silent prefix. Larger documents go through /api/uploads, whose commit
      * now runs the same extraction. ---- */
     if (eq(u, "/api/docmeta")) {
-      if (mg_strcmp(hm->method, mg_str("POST")) != 0) {
+      if (hs_strcmp(hm->method, hs_cstr("POST")) != 0) {
         reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return; }
       if (hm->body.len == 0) {
         reply_json(c, 400, "{\"error\":\"empty_body\",\"detail\":"
           "\"POST the document bytes as the request body\"}"); return; }
       char fnv[256] = {0};
-      int hf = mg_http_get_var(&hm->query, "filename", fnv, sizeof fnv);
-      struct mg_str *cth = mg_http_get_header(hm, "Content-Type");
+      int hf = hs_get_var(&hm->query, "filename", fnv, sizeof fnv);
+      hs_str *cth = hs_get_header(hm, "Content-Type");
       char ctv[192] = {0};
       if (cth && cth->len < sizeof ctv) { memcpy(ctv, cth->buf, cth->len); ctv[cth->len] = 0; }
       /* Both are HINTS, echoed and diffed against the magic bytes; they never
@@ -4901,9 +5122,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         if (hf > 0) snprintf(da->fn, sizeof da->fn, "%s", fnv);
         snprintf(da->ct, sizeof da->ct, "%s", ctv);
         pthread_t th;
-        if (pthread_create(&th, NULL, dm_thread, da) == 0) {
+        if (worker_spawn(&th, dm_thread, da) == 0) {
           pthread_detach(th);
-          return;      /* reply deferred to MG_EV_WAKEUP — loop stays free */
+          return;      /* reply deferred to HS_EV_WAKEUP — loop stays free */
         }
       }
       if (da) { free(da->body); free(da); }
@@ -4930,45 +5151,44 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 13, rl);
         char *sl = strchr(rest, '/');
         if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
-        mg_url_decode(rest, strlen(rest), uid2, sizeof uid2, 0);
+        hs_url_decode(rest, strlen(rest), uid2, sizeof uid2, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
       memcpy(meth, hm->method.buf, ml);
       char qsb[256] = {0};
       if (qs_copy_or_414(c, hm, qsb, sizeof qsb)) { return; }
-      /* The commit is the heavy step (assemble, sha256, extract, evidence
-       * write): off-loop on its own connection. begin/part/status/abort are
-       * short and stay on the shared handle. */
-      if (!strcmp(meth, "POST") && !strcmp(act, "commit")) {
-        if (!worker_admit()) { reply_busy(c); return; }
-        upl_arg *ua = calloc(1, sizeof *ua);
-        if (ua) ua->body = hm->body.len ? malloc(hm->body.len) : NULL;
-        if (ua && (ua->body || !hm->body.len)) {
-          if (hm->body.len) memcpy(ua->body, hm->body.buf, hm->body.len);
-          ua->len = hm->body.len; ua->mgr = c->mgr; ua->cid = c->id;
-          ua->tc = tc;
-          snprintf(ua->meth, sizeof ua->meth, "%s", meth);
-          snprintf(ua->uid, sizeof ua->uid, "%s", uid2);
-          snprintf(ua->act, sizeof ua->act, "%s", act);
-          snprintf(ua->qs, sizeof ua->qs, "%s", qsb);
-          pthread_t th;
-          if (pthread_create(&th, NULL, upl_thread, ua) == 0) {
-            pthread_detach(th);
-            return;    /* reply deferred to MG_EV_WAKEUP — loop stays free */
-          }
+      /* Every /api/uploads verb runs off-loop on its own connection (API-07).
+       * A part is up to 2 MiB written to disk with an fsync and a rename, then
+       * a BEGIN IMMEDIATE that waits on the shared database's busy timeout --
+       * seconds on a loaded box, on the only thread that answers /api/health.
+       * status walks every part row of the upload and abort purges the part
+       * directory and deletes the part rows: bounded by the part count, but
+       * file and write-lock work all the same, and routes.c declares the whole
+       * prefix RR_WORKER. The worker takes its own handle (db_worker_open, see
+       * upl_thread), so its transaction cannot be left open on the shared one,
+       * and the body is copied for it. */
+      if (!worker_admit()) { reply_busy(c); return; }
+      upl_arg *ua = calloc(1, sizeof *ua);
+      if (ua) ua->body = hm->body.len ? malloc(hm->body.len) : NULL;
+      if (ua && (ua->body || !hm->body.len)) {
+        if (hm->body.len) memcpy(ua->body, hm->body.buf, hm->body.len);
+        ua->len = hm->body.len; ua->mgr = c->mgr; ua->cid = c->id;
+        ua->tc = tc;
+        snprintf(ua->meth, sizeof ua->meth, "%s", meth);
+        snprintf(ua->uid, sizeof ua->uid, "%s", uid2);
+        snprintf(ua->act, sizeof ua->act, "%s", act);
+        snprintf(ua->qs, sizeof ua->qs, "%s", qsb);
+        pthread_t th;
+        if (worker_spawn(&th, upl_thread, ua) == 0) {
+          pthread_detach(th);
+          return;    /* reply deferred to HS_EV_WAKEUP -- loop stays free */
         }
-        if (ua) { free(ua->body); free(ua); }
-        worker_release();
-        reply_busy(c);
-        return;
       }
-      int status = 200;
-      char *body = uploadapi(g_db, &tc, meth, uid2, act, qsb,
-                             hm->body.buf, hm->body.len, &status);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
-      if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
-      reply_json(c, status, body); free(body); return;
+      if (ua) { free(ua->body); free(ua); }
+      worker_release();
+      reply_busy(c);
+      return;
     }
 
     /* ---- Roadmap 24: /api/breach-monitors — standing breach exposure
@@ -4985,7 +5205,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 21, rl);
         char *sl = strchr(rest, '/');
         if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
-        mg_url_decode(rest, strlen(rest), mid, sizeof mid, 0);
+        hs_url_decode(rest, strlen(rest), mid, sizeof mid, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -4999,8 +5219,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
          * treats bdy==NULL as. */
         if (bdy) { memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; } }
       char cv[512] = {0}, lv[16] = {0};
-      mg_http_get_var(&hm->query, "cursor", cv, sizeof cv);
-      int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
+      hs_get_var(&hm->query, "cursor", cv, sizeof cv);
+      int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
       /* POST .../rescan walks the whole corpus: on a worker, never the loop. */
       if (!strcmp(meth, "POST") && !strcmp(act, "rescan") && mid[0]) {
         ob_arg oa = {0};
@@ -5014,7 +5234,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
                                        cv[0] ? cv : NULL,
                                        hl > 0 ? atoi(lv) : 0, &status);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -5030,7 +5250,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         memcpy(rest, u.buf + 20, rl);
         char *sl = strchr(rest, '/');
         if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
-        mg_url_decode(rest, strlen(rest), sid, sizeof sid, 0);
+        hs_url_decode(rest, strlen(rest), sid, sizeof sid, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -5048,7 +5268,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       int status = 200;
       char *body = savedsearchapi(g_db, &tc, meth, sid, act, qsb, bdy, &status);
       free(bdy);
-      if (!body && status == 204) { mg_http_reply(c, 204, cors_h(c), ""); return; }
+      if (!body && status == 204) { hs_reply(c, 204, cors_h(c), "%s", ""); return; }
       if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
       reply_json(c, status, body); free(body); return;
     }
@@ -5093,7 +5313,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (u.len > 15) {                          /* after "/api/permalink/" */
         size_t rl = u.len - 15;
         if (rl <= PL_TOKEN_MAX)
-          mg_url_decode(u.buf + 15, rl, tok, sizeof tok, 0);
+          hs_url_decode(u.buf + 15, rl, tok, sizeof tok, 0);
         else tok[0] = 0;                         /* over-long → 400 below */
       }
       char meth[12] = {0};
@@ -5125,8 +5345,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         size_t rl = u.len - 13; if (rl >= sizeof rest) rl = sizeof rest - 1;
         memcpy(rest, u.buf + 13, rl);
         char *sl = strchr(rest, '/');
-        if (sl) { *sl = 0; mg_url_decode(sl + 1, strlen(sl + 1), act, sizeof act, 0); }
-        mg_url_decode(rest, strlen(rest), seg, sizeof seg, 0);
+        if (sl) { *sl = 0; hs_url_decode(sl + 1, strlen(sl + 1), act, sizeof act, 0); }
+        hs_url_decode(rest, strlen(rest), seg, sizeof seg, 0);
       }
       char meth[12] = {0};
       size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -5153,12 +5373,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * decision; DIVERGES from Node, which mounts /api/keys with NO
        * requirePlatformOperator). /api/tenant-keys* keeps its existing
        * tenant-resolution guard so tenant admins retain BYOK self-service. */
-      if (!starts(u,"/api/tenant-keys")) {
-        int oc = opgate_check(&usr);
-        if (oc == -401)  { reply_json(c,401,"{\"error\":\"Auth required\"}"); return; }
-        if (oc == -1403) { reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}"); return; }
-        if (oc != 0)     { reply_json(c,403,"{\"error\":\"Platform operator role required\"}"); return; }
-      }
+      /* (the operator gate for the /api/keys family is the route table's: keys / key) */
       tenant_ctx tc;
       if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
       char meth[12] = {0};
@@ -5177,7 +5392,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         size_t sl = u.len - strlen(base) - 1;
         char enc[256] = {0};
         if (sl < sizeof enc) { memcpy(enc, u.buf + strlen(base) + 1, sl);
-          mg_url_decode(enc, sl, seg, sizeof seg, 0); }
+          hs_url_decode(enc, sl, seg, sizeof seg, 0); }
       }
       /* GET /api/tenant-keys/:NAME returns the DECRYPTED key. keysapi.c now
        * requires owner/admin for it, and this is the second half of that fix:
@@ -5206,17 +5421,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * own header says "requirePlatformAdmin"; nothing implemented that.
        * The whole family is operator-gated here, GET and PUT alike — a write
        * to this store is if anything the more dangerous half. */
-      if (!tenantk) {
-        int oc = opgate_check(&usr);
-        if (oc != 0) {
-          free(bdy);
-          if (oc == -401) reply_json(c,401,"{\"error\":\"Auth required\"}");
-          else if (oc == -1403)
-            reply_json(c,403,"{\"error\":\"Platform operator access not configured\"}");
-          else reply_json(c,403,"{\"error\":\"Platform operator role required\"}");
-          return;
-        }
-      }
+      /* (enforced by the route table: keys / key are RG_OPERATOR, GET and PUT
+       * alike, so this handler no longer repeats the gate.) */
       if (tenantk) body = keysapi_tenant(g_db,&tc,meth,seg,bdy,&status);
       else         body = keysapi_platform(g_db,&tc,meth,seg,bdy,&status);
       /* A platform key read (GET /api/keys/:name returns it in cleartext) or
@@ -5248,7 +5454,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * tenantapi_audit_chain(), pinned in tests/unit/test_audit_chain.c. */
       if (!eq(u, "/api/me")) {
         char scv[24] = {0};
-        int hs = mg_http_get_var(&hm->query, "scope", scv, sizeof scv);
+        int hs = hs_get_var(&hm->query, "scope", scv, sizeof scv);
         if (hs < 0) { reply_json(c, 400, "{\"error\":\"bad_scope\"}"); return; }
         if (hs > 0 && strcmp(scv, "workspace") != 0) {
           int oc = opgate_check(&usr);
@@ -5270,8 +5476,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
             return;
           }
           char lv[16] = {0}, ov[16] = {0};
-          int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-          int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+          int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+          int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
           char *pb = tenantapi_audit_list(g_db, chain,
                                           hl > 0 ? atoi(lv) : 100, ho > 0 ? atoi(ov) : 0);
           if (!pb) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
@@ -5302,8 +5508,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       if (eq(u, "/api/me"))                body = tenantapi_me(g_db, &tc);
       else {
         char lv[16] = {0}, ov[16] = {0};
-        int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-        int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+        int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+        int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
         body = tenantapi_audit_list(g_db, tc.tenant_id,
                                     hl > 0 ? atoi(lv) : 100, ho > 0 ? atoi(ov) : 0);
       }
@@ -5331,17 +5537,17 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
     }
     if (eq(u, "/api/entities/search")) {
       char qv[512] = {0}, tv[128] = {0}, lv[16] = {0}, ov[16] = {0};
-      mg_http_get_var(&hm->query, "q", qv, sizeof qv);
-      int ht = mg_http_get_var(&hm->query, "type", tv, sizeof tv);
-      int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-      int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+      hs_get_var(&hm->query, "q", qv, sizeof qv);
+      int ht = hs_get_var(&hm->query, "type", tv, sizeof tv);
+      int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+      int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
       /* trim q; empty → the empty envelope (matches entities.js) */
       char *qs = qv; while (*qs == ' ') qs++;
       size_t ql = strlen(qs);
       while (ql && qs[ql-1] == ' ') qs[--ql] = 0;
       /* ?mode=hybrid embeds the query: off the event loop (entityapi.h). */
       char mv[16] = {0};
-      if (*qs && mg_http_get_var(&hm->query, "mode", mv, sizeof mv) > 0 &&
+      if (*qs && hs_get_var(&hm->query, "mode", mv, sizeof mv) > 0 &&
           !strcmp(mv, "hybrid")) {
         sem_spawn(c, hm, entityapi_search_route, etc.tenant_id, "", e_op);
         return;
@@ -5380,18 +5586,18 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         char *rest = sl1 + 1;
         char *sl2 = strchr(rest, '/');
         if (sl2) { *sl2 = 0; snprintf(tail, sizeof tail, "%s", sl2 + 1); }
-        mg_url_decode(raw, strlen(raw), type, sizeof type, 0);
-        mg_url_decode(rest, strlen(rest), eid, sizeof eid, 0);
+        hs_url_decode(raw, strlen(raw), type, sizeof type, 0);
+        hs_url_decode(rest, strlen(rest), eid, sizeof eid, 0);
         char *body = NULL; int notfound = 0;
         if (tail[0] == 0) {
           body = entityapi_get_scoped(g_db, type, eid, etc.tenant_id, e_op);
           notfound = !body;
         } else if (strcmp(tail, "graph") == 0) {
           char dv[16] = {0}, rtv[256] = {0}, xhv[16] = {0}, mnv[16] = {0};
-          int hd = mg_http_get_var(&hm->query, "depth", dv, sizeof dv);
-          int hr = mg_http_get_var(&hm->query, "rel_types", rtv, sizeof rtv);
-          int hx = mg_http_get_var(&hm->query, "exclude_hubs", xhv, sizeof xhv);
-          int hmn = mg_http_get_var(&hm->query, "max_nodes", mnv, sizeof mnv);
+          int hd = hs_get_var(&hm->query, "depth", dv, sizeof dv);
+          int hr = hs_get_var(&hm->query, "rel_types", rtv, sizeof rtv);
+          int hx = hs_get_var(&hm->query, "exclude_hubs", xhv, sizeof xhv);
+          int hmn = hs_get_var(&hm->query, "max_nodes", mnv, sizeof mnv);
           body = entityapi_graph_scoped(g_db, type, eid, hd > 0 ? atoi(dv) : 1,
                                         hr > 0 ? rtv : NULL,
                                         hx > 0 ? atoi(xhv) : 0,
@@ -5400,8 +5606,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           notfound = !body;
         } else if (strcmp(tail, "mentions") == 0) {
           char lv[16] = {0}, ov[16] = {0};
-          int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-          int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+          int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+          int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
           body = entityapi_mentions_scoped(g_db, type, eid,
                                            hl > 0 ? atoi(lv) : 0,
                                            ho > 0 ? atoi(ov) : 0,
@@ -5412,8 +5618,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
            * breach scoping as every sibling: the counterpart entity is joined
            * under the same disjunct, so a quarantined node is never named. */
           char lv[16] = {0}, ov[16] = {0};
-          int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-          int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+          int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+          int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
           body = entityapi_merges_scoped(g_db, type, eid,
                                          hl > 0 ? atoi(lv) : 0,
                                          ho > 0 ? atoi(ov) : 0,
@@ -5423,8 +5629,8 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           /* roadmap item 23 — entity → its breaches (catalog metadata only;
            * secrets stay behind breach_adapter's operator reveal path). */
           char lv[16] = {0}, ov[16] = {0};
-          int hl = mg_http_get_var(&hm->query, "limit", lv, sizeof lv);
-          int ho = mg_http_get_var(&hm->query, "offset", ov, sizeof ov);
+          int hl = hs_get_var(&hm->query, "limit", lv, sizeof lv);
+          int ho = hs_get_var(&hm->query, "offset", ov, sizeof ov);
           /* Operator-only, and DENIED rather than emptied. Every row this
            * can return is breach-derived by construction, so there is no
            * partial view to serve — and an empty list is indistinguishable
@@ -5455,9 +5661,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * 2-segment tail). Plain-auth, not operator-gated (== Node data router). */
     if (eq(u, "/api/data/cameras/discovery-feed")) {
       char lv[16]={0}, cv[1024]={0}, chv[256]={0};
-      int hl = mg_http_get_var(&hm->query, "limit",   lv,  sizeof lv);
-      int hc = mg_http_get_var(&hm->query, "cursor",  cv,  sizeof cv);
-      int hh = mg_http_get_var(&hm->query, "channel", chv, sizeof chv);
+      int hl = hs_get_var(&hm->query, "limit",   lv,  sizeof lv);
+      int hc = hs_get_var(&hm->query, "cursor",  cv,  sizeof cv);
+      int hh = hs_get_var(&hm->query, "channel", chv, sizeof chv);
       char *body = camera_discovery_feed(g_db, hl > 0 ? atoi(lv) : 500,
                      hc > 0 ? cv : NULL, hh > 0 ? chv : NULL);
       if (!body) { reply_json(c, 500,
@@ -5473,7 +5679,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
      * below would treat "cameras/proxy" as a layer id. */
     if (eq(u, "/api/data/cameras/proxy")) {
       char cu[192] = {0};
-      mg_http_get_var(&hm->query, "camera_uid", cu, sizeof cu);
+      hs_get_var(&hm->query, "camera_uid", cu, sizeof cu);
       /* Off-loop: on a cache miss this fetches from an arbitrary internet
        * camera at a 5 s timeout. The image comes back through the binary
        * parking path (wakeup_reply_raw), since the wakeup pipe carries text. */
@@ -5488,14 +5694,14 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       char *ej = camera_proxy_fetch(g_db, cu, &img, &ilen,
                                     ictype, sizeof ictype, &istatus);
       if (ej) { reply_json(c, istatus, ej); free(ej); return; }
-      mg_printf(c,
+      hs_printf(c,
         "HTTP/1.1 200 OK\r\n"
         "Content-Type: %s\r\n"
         "Content-Length: %lu\r\n"
         "X-Content-Type-Options: nosniff\r\n"
         "Cache-Control: public, max-age=30\r\n%s\r\n",
         ictype[0] ? ictype : "image/jpeg", (unsigned long)ilen, cors_h(c));
-      mg_send(c, img, ilen);
+      hs_send(c, img, ilen);
       c->is_resp = 0;
       free(img);
       return;
@@ -5565,7 +5771,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
        * over 16 scrapers on the platform's egress and a worker slot, so a
        * plain signed-in user may not fire it. */
       {
-        struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+        hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
         char xtid[128] = {0};
         if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len] = 0; }
         char rk[160], gb[256];
@@ -5625,15 +5831,15 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
       g_cam.channels_skipped = 0;
       g_cam.ingested = 0;
       g_cam.current[0] = 0;
-      jo_iso_now_ms(g_cam.started_at, sizeof g_cam.started_at);
+      jo_iso_now(g_cam.started_at, sizeof g_cam.started_at);
       snprintf(g_cam.run_id, sizeof g_cam.run_id, "cam-%llu",
-               (unsigned long long)mg_millis());
+               (unsigned long long)hs_millis());
       char run_id[40];
       snprintf(run_id, sizeof run_id, "%s", g_cam.run_id);
       pthread_mutex_unlock(&g_camlock);
 
       pthread_t th;
-      if (pthread_create(&th, NULL, cam_trigger_thread, ta) == 0) {
+      if (worker_spawn(&th, cam_trigger_thread, ta) == 0) {
         pthread_detach(th);
         char b[192];
         snprintf(b, sizeof b,
@@ -5678,7 +5884,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
           da->mgr = c->mgr; da->cid = c->id; da->db = g_db;
           snprintf(da->uid, sizeof da->uid, "%s", usr.id);
           da->usr = usr;
-          { struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+          { hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
             if (xt && xt->len < sizeof da->xtid) { memcpy(da->xtid, xt->buf, xt->len); da->xtid[xt->len] = 0; } }
           /* Refuse rather than truncate, like the /run route: a truncated id
            * would serve the layer that happens to share the prefix. `did` and
@@ -5686,9 +5892,9 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
            * guard for whichever of the two is resized first. */
           if (snprintf(da->id, sizeof da->id, "%s", did) < (int)sizeof da->id) {
             pthread_t th;
-            if (pthread_create(&th, NULL, datarun_thread, da) == 0) {
+            if (worker_spawn(&th, datarun_thread, da) == 0) {
               pthread_detach(th);
-              return;    /* reply deferred to MG_EV_WAKEUP — loop stays free */
+              return;    /* reply deferred to HS_EV_WAKEUP — loop stays free */
             }
           }
           free(da);
@@ -5702,7 +5908,7 @@ static void fn(struct mg_connection *c, int ev, void *ev_data) {
         snprintf(ia.uid, sizeof ia.uid, "%s", usr.id);
         snprintf(ia.id, sizeof ia.id, "%s", did);
         ia.db = g_db; ia.usr = usr;
-        { struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+        { hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
           if (xt && xt->len < sizeof ia.xtid) { memcpy(ia.xtid, xt->buf, xt->len); ia.xtid[xt->len] = 0; } }
         int refused = 0;
         if (!body) body = dataapi_layer_admit(g_db, did, data_allow_run, &ia,
@@ -5764,7 +5970,7 @@ static void httpd_install_signal_handlers(void) {
   /* sigaction, not signal(): no SA_RESTART, so a poll already in progress
    * returns EINTR promptly instead of waiting out its timeout, and the
    * disposition does not reset on some platforms. SIGPIPE is ignored because a
-   * client vanishing mid-response must not kill the server — mongoose already
+   * client vanishing mid-response must not kill the server — the server layer already
    * handles the short write. */
   struct sigaction sa;
   memset(&sa, 0, sizeof sa);
@@ -5779,13 +5985,37 @@ static void httpd_install_signal_handlers(void) {
   sigaction(SIGPIPE, &ign, NULL);
 }
 
+/* The event-loop entry. A request that runs SQLite on this thread is bounded by
+ * JO_LOOP_QUERY_MS (core/loopdl.c): an overrun is interrupted, whatever the
+ * route made of the failed query is withdrawn from the send buffer, and the
+ * client is told 503 and why, rather than every client waiting behind it. */
+static void fn_deadline(hs_conn *c, int ev, void *ev_data) {
+  if (ev != HS_EV_HTTP_MSG) { fn(c, ev, ev_data); return; }
+  size_t sent0 = c->send.len;
+  loopdl_arm();
+  fn(c, ev, ev_data);
+  if (loopdl_disarm() && c->send.len >= sent0) {
+    c->send.len = sent0;
+    fprintf(stderr, "[httpd] request exceeded JO_LOOP_QUERY_MS (%ld ms): 503\n", loopdl_ms());
+    char hb[CORS_HDR_MAX + 96];
+    snprintf(hb, sizeof hb, "Content-Type: application/json\r\nRetry-After: 5\r\n%s", cors_h(c));
+    hs_reply(c, 503, hb, "%s", loopdl_body());
+  }
+}
+
 int httpd_serve(db_handle *db, int port) {
   g_db = db;
+  loopdl_install(db->h);   /* armed per request by fn() */
   auth_init();
-  struct mg_mgr mgr;
-  mg_mgr_init(&mgr);
-  /* Loopback by default. There is no TLS anywhere in this server — no mg_tls,
-   * no SSL_CTX, nothing to switch on — and every authenticated request carries
+  hs_mgr *mgr = hs_mgr_new(fn_deadline);
+  if (!mgr) { fprintf(stderr, "[httpd] cannot create the event loop\n"); return 1; }
+  hs_mgr_limits(mgr, JO_MAX_BODY_BYTES,
+                jo_env_int("JO_HTTP_READ_TIMEOUT_SEC", 15, 1, 3600) * 1000L,
+                jo_env_int("JO_HTTP_HEADER_TIMEOUT_SEC", 30, 1, 3600) * 1000L,
+                jo_env_int("JO_HTTP_IDLE_TIMEOUT_SEC", 120, 1, 86400) * 1000L,
+                jo_env_int("JO_HTTP_MAX_CONNS", 1024, 1, 100000));
+  /* Loopback by default. There is no TLS anywhere in this server — no
+   * SSL_CTX, nothing to switch on — and every authenticated request carries
    * a Supabase bearer and X-Tenant-Id, while GET /api/tenant-keys/:name returns
    * a PLAINTEXT upstream API key (Shodan, Censys, HIBP) in its body. Binding
    * 0.0.0.0 unconditionally put all of that on the wire for anyone on the same
@@ -5807,12 +6037,11 @@ int httpd_serve(db_handle *db, int port) {
     fprintf(stderr, "[httpd] WARNING: bound %s in cleartext — bearer tokens and "
                     "plaintext upstream API keys traverse this socket. Put a "
                     "TLS-terminating proxy in front of it.\n", url);
-  if (!mg_http_listen(&mgr, url, fn, NULL)) {
+  if (hs_listen(mgr, url) < 0) {
     fprintf(stderr, "[httpd] cannot bind %s\n", url);
-    mg_mgr_free(&mgr);
+    hs_mgr_free(mgr);
     return 1;
   }
-  mg_wakeup_init(&mgr);   /* enable off-loop replies (async suggest) */
   fprintf(stderr, "[httpd] listening on %s\n", url);
   { int nco = cors_init();
     if (nco) fprintf(stderr, "[httpd] CORS: %d allowed origin(s) from "
@@ -5832,7 +6061,7 @@ int httpd_serve(db_handle *db, int port) {
    * be `volatile sig_atomic_t`, the only type the C standard permits a handler
    * to touch. The 100 ms poll bounds how long the flag goes unnoticed. */
   httpd_install_signal_handlers();
-  while (!g_shutdown_signal) mg_mgr_poll(&mgr, 100);
+  while (!g_shutdown_signal) hs_mgr_poll(mgr, 100);
 
   fprintf(stderr, "[httpd] signal %d received; shutting down\n",
           (int)g_shutdown_signal);
@@ -5846,6 +6075,6 @@ int httpd_serve(db_handle *db, int port) {
   /* Shut the wakeup door and let the threads already inside finish BEFORE the
    * manager (a local of this frame) is freed and this function returns. */
   wake_shutdown();
-  mg_mgr_free(&mgr);
+  hs_mgr_free(mgr);
   return 0;
 }

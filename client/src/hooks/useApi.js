@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { api } from '../api/client.js';
 
 /**
@@ -23,7 +23,7 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
   const seq = useRef(0);
   const lastPath = useRef(path);
   const transformRef = useRef(transform);
-  transformRef.current = transform;
+  useLayoutEffect(() => { transformRef.current = transform; });
 
   /* `query` adds parameters to THIS read only — e.g. `{ fresh: 1 }` after a
    * write, so a route that caches its answer (the source detail's 10 s
@@ -50,7 +50,7 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
     } finally {
       if (my === seq.current) setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo -- caller-supplied `deps` are spread by design
   }, [path, enabled, ...deps]);
 
   useEffect(() => { load(); }, [load]);

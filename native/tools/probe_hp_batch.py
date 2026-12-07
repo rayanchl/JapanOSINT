@@ -1013,6 +1013,10 @@ def _judge(r, url, shift=0, entity=None):
         return (sid, url, "NET_ERR", "", 0, 0, 0, str(e.reason)[:60])
     except socket.timeout:
         return (sid, url, "TIMEOUT", "", 0, 0, 0, "timeout")
+    except jo_http.NeedsCredential as e:
+        # The engine sends nothing to this host without the credential, so the
+        # row is GATED here too - not a dead endpoint and not a pass.
+        return (sid, url, "GATED", "", 0, 0, 0, str(e)[:60])
     except Exception as e:
         return (sid, url, "ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
 

@@ -450,7 +450,7 @@ char *dataapi_layer_fc(db_handle *db, const char *layer_id,
     (row && row->modality) ? cJSON_CreateString(row->modality)
                            : cJSON_CreateNull());
   cJSON_AddNumberToObject(m, "member_count", member_count);
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(m, "fetchedAt", ts);
   /* Rule 2, in-band: the bound and how much lies beyond it. `truncated` is
    * false only when this page really is the whole predicate. */
@@ -513,7 +513,7 @@ static void add_meta(cJSON *fc, const char *source, int record_count,
   cJSON *m = cJSON_AddObjectToObject(fc, "_meta");
   if (source) cJSON_AddStringToObject(m, "source", source);
   else        cJSON_AddNullToObject(m, "source");
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(m, "fetchedAt", ts);
   cJSON_AddNumberToObject(m, "recordCount", record_count);
   cJSON_AddBoolToObject(m, "live", live ? 1 : 0);
@@ -610,7 +610,7 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
     cJSON_AddArrayToObject(o, "features");
     cJSON *m = cJSON_AddObjectToObject(o, "_meta");
     cJSON_AddStringToObject(m, "source", id);
-    char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+    char ts[40]; jo_iso_now(ts, sizeof ts);
     cJSON_AddStringToObject(m, "fetchedAt", ts);
     cJSON_AddNumberToObject(m, "recordCount", 0);
     cJSON_AddBoolToObject(m, "live", 0);
@@ -742,7 +742,7 @@ char *dataapi_layer_admit(db_handle *db, const char *id,
       cJSON_AddItemToObject(fc, "features", feats);   /* empty */
       cJSON *m = cJSON_AddObjectToObject(fc, "_meta");
       cJSON_AddStringToObject(m, "source", id);
-      char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+      char ts[40]; jo_iso_now(ts, sizeof ts);
       cJSON_AddStringToObject(m, "fetchedAt", ts);
       cJSON_AddNumberToObject(m, "recordCount", 0);
       cJSON_AddBoolToObject(m, "live", 0);

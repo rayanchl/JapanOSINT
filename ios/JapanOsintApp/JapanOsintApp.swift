@@ -98,8 +98,8 @@ struct JapanOsintApp: App {
                 // App Intents / Siri / Shortcuts / share-queue drain hand off
                 // here (roadmap 36); the shell switches tabs and runs the work.
                 .onReceive(IntentRouter.shared.$pending) { dispatchIntent($0) }
-                // Permalinks (roadmap 38) and the share extension's deep link
-                // (roadmap 36) both arrive as URLs.
+                // Permalinks (roadmap 38), the inbox widget's link and the
+                // share extension's deep link (roadmap 36) all arrive as URLs.
                 .onOpenURL { handleOpenURL($0) }
                 // A Spotlight hit re-enters here with the item's identifier.
                 .onContinueUserActivity(CSSearchableItemActionType) { handleSpotlight($0) }
@@ -135,7 +135,7 @@ struct JapanOsintApp: App {
 
     /// Fired once the auth gate reaches `.ready`. Seeds the widget snapshot,
     /// (re)builds the Spotlight index, and arms background refresh. All three
-    /// no-op cleanly until their capabilities are configured in Xcode.
+    /// no-op cleanly where the App Group / background capabilities are absent.
     @MainActor
     private func onReady() {
         Task { await WidgetSnapshotBuilder.refresh(api: apiClient.api) }
@@ -161,16 +161,16 @@ struct JapanOsintApp: App {
     /// application (map camera + layers + time window) is a later pass.
     @MainActor
     private func handleOpenURL(_ url: URL) {
-        if url.scheme?.lowercased() == "japanosint",
-           url.host?.lowercased() == "share" {
-            drainShareQueue()
-            return
-        }
         // The inbox widget's link (`japanosint://inbox`): Console › Alerts on
         // its Inbox segment.
         if url.scheme?.lowercased() == "japanosint",
            url.host?.lowercased() == "inbox" {
             mapNav.showAlerts(.inbox)
+            return
+        }
+        if url.scheme?.lowercased() == "japanosint",
+           url.host?.lowercased() == "share" {
+            drainShareQueue()
             return
         }
         if let token = PermalinkResolver.token(from: url) {

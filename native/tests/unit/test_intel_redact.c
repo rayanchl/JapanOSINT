@@ -45,6 +45,7 @@ int main(void) {
   it.properties_json =
     "{\"url\":\"https://api.example.test/v1/sk-unit-0123456789abcdef/list\"}";
   assert(k.emit(&k, &it) >= 0);
+  intel_sink_flush(&k);       /* the default sink batches (JO_SINK_BATCH): write before reading */
 
   char *link = col(&db, "unit-redact|r1", "link");
   char *props = col(&db, "unit-redact|r1", "properties");
@@ -71,6 +72,7 @@ int main(void) {
   j.link = "https://api.example.test/v1?region=eu-west-unit-region-0001";
   j.properties_json = "{}";
   assert(k.emit(&k, &j) >= 0);
+  intel_sink_flush(&k);
   link = col(&db, "unit-redact|r2", "link");
   assert(link && strstr(link, "eu-west-unit-region-0001"));
   printf("  ok   a long value under a non-credential name is not redacted\n");

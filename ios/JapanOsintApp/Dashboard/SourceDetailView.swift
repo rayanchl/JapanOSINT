@@ -21,6 +21,9 @@ struct SourceDetailView: View {
     @EnvironmentObject var nav: MapNavigation
     @EnvironmentObject var apiClient: APIClient
     @EnvironmentObject var auth: AuthSession
+    @EnvironmentObject var appSettings: AppSettings
+    @EnvironmentObject var layerRegistry: LayerRegistry
+    @EnvironmentObject var featureStats: FeatureStats
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
 
@@ -40,6 +43,11 @@ struct SourceDetailView: View {
     @State private var summary: SourceSummaryResponse?
     @State private var summaryLoading = false
     @State private var summaryError: String?
+
+    /// Runs read past the detail's latest 20 (`/api/sources/:id/logs`).
+    @State private var olderRuns: [SourceRunRow] = []
+    @State private var loadingOlderRuns = false
+    @State private var olderRunsError: String?
 
     @State private var running = false
     @State private var runNote: String?
@@ -100,6 +108,9 @@ struct SourceDetailView: View {
         healthSection(d)
         runSection(d)
         dataSection(d)
+        shapeSection(d)
+        mechanismSection(d)
+        mapSection(d)
         scheduleSection(d)
         noticesSection(d)
         runsSection(d)
@@ -302,40 +313,23 @@ struct SourceDetailView: View {
     @ViewBuilder
     private func runSection(_ d: SourceDetailEnvelope) -> some View {
         let pivot = needsEntity(d)
-        let internalOnly = d.registry?.kind == "internal"
+        let pod = d.registry?.kind == "internal"
+        // The server runs a source for a platform operator or the workspace's
+        // owner/admin, and a pod for an operator only (403 otherwise).
+        let allowed = pod ? auth.canRunPods : auth.canRunSources
         section("Run") {
             VStack(alignment: .leading, spacing: 8) {
-                if pivot {
-                    Text("This source is an entity pivot: it answers for one entity at a time and has no scheduled run.")
+                if pod {
+                    Text("This is a maintenance pod, not a feed: it works on data already stored and fetches nothing from outside.")
                         .font(.caption2).foregroundStyle(theme.textMuted)
-                    TextField("Entity to look up (name, id, domain…)", text: $entityText)
-                        .textFieldStyle(.roundedBorder)
-                        .autocorrectionDisabled()
-                        .font(.caption)
                 }
-                HStack {
-                    Button {
-                        runNow(pivot: pivot)
-                    } label: {
-                        HStack(spacing: 6) {
-                            if running { ProgressView().scaleEffect(0.7) } else { Image(systemName: "play.fill").accessibilityHidden(true) }
-                            Text(running ? "Running…" : (pivot ? "Look up" : "Run now"))
-                        }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                    .disabled(running || internalOnly
-                              || (pivot && entityText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
-                    if let n = runNote {
-                        Text(n)
-                            .font(.caption2)
-                            .foregroundStyle(runNoteIsProblem(n) ? theme.danger : theme.textMuted)
-                    }
-                    Spacer()
-                }
-                if internalOnly {
-                    Text("Internal maintenance pod: it has no records to fetch.")
+                if !allowed {
+                    Text(pod
+                         ? "Running a maintenance pod needs the platform-operator role (read-only for you)."
+                         : "Running a source needs the platform-operator role or workspace owner/admin (read-only for you).")
                         .font(.caption2).foregroundStyle(theme.textMuted)
+                } else {
+                    runControls(pivot: pivot, pod: pod)
                 }
             }
             .padding(8)
@@ -344,8 +338,46 @@ struct SourceDetailView: View {
         }
     }
 
+    @ViewBuilder
+    private func runControls(pivot: Bool, pod: Bool) -> some View {
+        if pivot {
+            Text("This source is an entity pivot: it answers for one entity at a time and has no scheduled run.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+            TextField("Entity to look up (name, id, domain…)", text: $entityText)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled()
+                .font(.caption)
+        }
+        HStack {
+            Button {
+                runNow(pivot: pivot)
+            } label: {
+                HStack(spacing: 6) {
+                    if running { ProgressView().scaleEffect(0.7) } else { Image(systemName: "play.fill").accessibilityHidden(true) }
+                    Text(running ? "Running…" : (pivot ? "Look up" : (pod ? "Run pod" : "Run now")))
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+            .disabled(running
+                      || (pivot && entityText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+            if let n = runNote {
+                Text(n)
+                    .font(.caption2)
+                    .foregroundStyle(runNoteIsProblem(n) ? theme.danger : theme.textMuted)
+            }
+            Spacer()
+        }
+        if !pivot {
+            Text("A long run can take many minutes. If the app stops waiting it says so; the server keeps running it.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+        }
+    }
+
     private func runNoteIsProblem(_ n: String) -> Bool {
         n.hasPrefix("failed") || n.hasPrefix("this source is an entity pivot")
+            || n.hasPrefix("not allowed") || n.hasPrefix("rate limited")
+            || n.hasPrefix("this source takes no entity")
     }
 
     private func runNow(pivot: Bool) {
@@ -361,7 +393,11 @@ struct SourceDetailView: View {
                 } else {
                     let rows = r.ingested.map(String.init) ?? "?"
                     let ms = r.duration_ms.map(String.init) ?? "?"
-                    runNote = "ran: \(rows) rows in \(ms) ms"
+                    // `ingested` is the server's lower bound of NEW rows; rows it
+                    // only re-saw and updated are not counted.
+                    runNote = pivot
+                        ? "ran for \"\(entity)\": \(rows) new rows in \(ms) ms"
+                        : "ran: \(rows) new rows in \(ms) ms"
                     await loadAll(quiet: true)
                 }
             } catch {
@@ -386,6 +422,140 @@ struct SourceDetailView: View {
         }
     }
 
+    // MARK: - Data shape and mechanism
+
+    private func histText(_ values: [SourceCountedValue]?, shown: Int?, total: Int?) -> String {
+        let vs = values ?? []
+        if vs.isEmpty { return "none stored" }
+        var s = vs.map { $0.name + " " + SourceFormat.count($0.count) }.joined(separator: ", ")
+        if let t = total, t > vs.count {
+            s += " (top " + String(vs.count) + " of " + t.formatted() + ")"
+        }
+        return s
+    }
+
+    /// What was actually stored, by shape: record types, languages and the
+    /// property keys present on the most recent records, plus the bounding box
+    /// of the geocoded ones. All measured over this source's own rows.
+    @ViewBuilder
+    private func shapeSection(_ d: SourceDetailEnvelope) -> some View {
+        let x = d.data
+        if (x?.item_count ?? 0) > 0 {
+            section("Data shape") {
+                kv("Record types", histText(x?.record_types?.values, shown: x?.record_types?.shown, total: x?.record_types?.total))
+                kv("Languages", histText(x?.languages, shown: nil, total: nil))
+                let fields = x?.field_inventory
+                kv("Fields (sample of \(fields?.sample_size ?? 0))",
+                   histText(fields?.fields?.values, shown: fields?.fields?.shown, total: fields?.fields?.total))
+                if let b = x?.bbox, let a = b.min_lat, let o = b.min_lon, let c = b.max_lat, let e = b.max_lon {
+                    kv("Bounding box", String(format: "%.3f, %.3f → %.3f, %.3f", a, o, c, e))
+                } else {
+                    kv("Bounding box", "no geocoded records")
+                }
+                if let n = x?.db_text_bytes {
+                    kv("Stored text", Int(n).formatted() + " bytes (title + body + properties; not transfer size)")
+                }
+            }
+        }
+    }
+
+    /// How the source is fetched and parsed, as the server declares it: for an
+    /// hpengine row the request template, entity tokens, parsing keys, detail
+    /// hop and paging; for a hand-written collector the engine and its note.
+    @ViewBuilder
+    private func mechanismSection(_ d: SourceDetailEnvelope) -> some View {
+        let lines = d.engine?.lines() ?? []
+        section("Mechanism") {
+            if lines.isEmpty {
+                Text("The server did not declare a mechanism for this source.")
+                    .font(.caption2).foregroundStyle(theme.textMuted)
+                    .padding(8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(theme.surfaceElevated)
+            }
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                kv(line.label, line.text)
+            }
+        }
+    }
+
+    // MARK: - Map
+
+    /// Which map layer this source's records are drawn on, and how many of
+    /// them have a position at all. `layer_id` is the server's own resolution
+    /// (core/layertab); `records_geocoded` is a count over the stored rows.
+    /// A source with none cannot be on the map, and this says so.
+    @ViewBuilder
+    private func mapSection(_ d: SourceDetailEnvelope) -> some View {
+        let items = d.data?.item_count
+        let geo = d.records_geocoded ?? d.data?.records_geocoded ?? d.registry?.records_geocoded ?? d.data?.geocoded
+        let layerId = d.layer_id ?? d.registry?.layer_id
+        let waiting = d.data?.awaiting_geo
+        section("Map") {
+            VStack(alignment: .leading, spacing: 6) {
+                if geo == nil {
+                    Text("Not measured: the server did not report how many records are geocoded.")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                } else if (items ?? 0) == 0 {
+                    Text("Not on the map: nothing is stored for this source yet" + layerHint(layerId) + ".")
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                } else if geo == 0 {
+                    Text(noPositionText(items: items, waiting: waiting, layerId: layerId))
+                        .font(.caption).foregroundStyle(theme.textMuted)
+                } else if let lid = layerId {
+                    Text("Feeds map layer \(layerTitle(lid)): \(SourceFormat.count(geo)) of \(SourceFormat.count(items)) stored records have a position.")
+                        .font(.caption).foregroundStyle(theme.text)
+                    if let note = featureStats.serverBoundNote(for: lid) {
+                        Text("Loaded on the map now: \(note) features of that layer (the server caps a layer response; the rest is paged in up to the app's limit).")
+                            .font(.caption2).foregroundStyle(theme.textMuted)
+                    }
+                    if layerRegistry.layer(for: lid) != nil {
+                        if appSettings.activeLayerIds.contains(lid) {
+                            Label("This layer is switched on", systemImage: "map.fill")
+                                .font(.caption2).foregroundStyle(theme.textMuted)
+                        } else {
+                            Button {
+                                appSettings.toggleLayer(lid)
+                            } label: {
+                                Label("Switch this layer on", systemImage: "map")
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                        }
+                    }
+                } else {
+                    Text("\(SourceFormat.count(geo)) of \(SourceFormat.count(items)) stored records have a position, but the server resolves no named layer for this source: they appear only on the catch-all layer for their record type.")
+                        .font(.caption).foregroundStyle(theme.text)
+                }
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(theme.surfaceElevated)
+        }
+    }
+
+    private func noPositionText(items: Int?, waiting: Int?, layerId: String?) -> String {
+        var s = "Not on the map: none of its " + SourceFormat.count(items)
+        s += " stored records has a position"
+        if let w = waiting, w > 0 {
+            s += " (" + SourceFormat.count(w) + " are waiting for geocoding)"
+        }
+        s += layerHint(layerId) + "."
+        return s
+    }
+
+    private func layerHint(_ layerId: String?) -> String {
+        guard let lid = layerId else { return "" }
+        return " (it would feed layer " + layerTitle(lid) + ")"
+    }
+
+    private func layerTitle(_ lid: String) -> String {
+        if let def = layerRegistry.layer(for: lid) {
+            return layerRegistry.displayName(for: def) + " (" + lid + ")"
+        }
+        return lid
+    }
+
     // MARK: - Schedule
 
     @ViewBuilder
@@ -393,7 +563,7 @@ struct SourceDetailView: View {
         let s = d.schedule
         let policyText: String = {
             guard let p = s?.policyInterval else { return "—" }
-            return SourceFormat.interval(p) + " (" + (s?.policy ?? "policy") + ")"
+            return SourceFormat.interval(p) + " (" + SourceFormat.policy(s?.policy ?? "policy") + ")"
         }()
         let nextDueText: String = {
             guard let due = s?.next_due else { return "—" }
@@ -474,7 +644,7 @@ struct SourceDetailView: View {
 
     @ViewBuilder
     private func runsSection(_ d: SourceDetailEnvelope) -> some View {
-        let runs = d.runs?.recent ?? []
+        let runs = (d.runs?.recent ?? []) + olderRuns
         section("Recent runs") {
             if runs.isEmpty {
                 Text("No runs recorded yet.")
@@ -508,12 +678,41 @@ struct SourceDetailView: View {
                 .background(theme.surfaceElevated)
             }
             if let total = d.runs?.total, total > runs.count {
-                Text("Showing the latest \(runs.count) of \(total.formatted()) runs.")
-                    .font(.caption2).foregroundStyle(theme.textMuted)
-                    .padding(8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(theme.surfaceElevated)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Showing the latest \(runs.count) of \(total.formatted()) runs.")
+                        .font(.caption2).foregroundStyle(theme.textMuted)
+                    if let e = olderRunsError {
+                        Text(e).font(.caption2).foregroundStyle(theme.danger)
+                    }
+                    Button {
+                        Task { await loadOlderRuns(have: runs.count) }
+                    } label: {
+                        if loadingOlderRuns { ProgressView().controlSize(.mini) }
+                        else { Text("Load older runs").font(.caption) }
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(loadingOlderRuns)
+                }
+                .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(theme.surfaceElevated)
             }
+        }
+    }
+
+    /// The next 50 older runs from `/api/sources/:id/logs`.
+    private func loadOlderRuns(have: Int) async {
+        loadingOlderRuns = true
+        olderRunsError = nil
+        defer { loadingOlderRuns = false }
+        do {
+            let env = try await apiClient.api.sourceLogs(sourceId, limit: 50, offset: have)
+            let rows = env.data ?? []
+            if rows.isEmpty { olderRunsError = "The server returned no older runs." }
+            olderRuns.append(contentsOf: rows)
+        } catch {
+            olderRunsError = "Could not load older runs: \(error.localizedDescription)"
         }
     }
 
@@ -560,17 +759,28 @@ struct SourceDetailView: View {
                 if let hi = c.policy?.max_interval_sec, hi > 0 {
                     kv("Ceiling", SourceFormat.interval(Double(hi)))
                 }
+                if let rt = c.policy?.realtime_max_sec, rt > 0 {
+                    kv("Real-time limit", SourceFormat.interval(Double(rt)))
+                }
                 if let e = c.estimate {
                     kv("Runs a day, declared", SourceFormat.count(e.runs_per_day_declared))
                     kv("Runs a day, policy", SourceFormat.count(e.runs_per_day_effective))
                     kv("Scheduled rows", SourceFormat.count(e.scheduled_rows))
                 }
                 kv("Set by", c.updated_by ?? c.source ?? "—")
-                Text("A source set by hand (Settings above) outranks this policy. The policy itself is edited on the web Sources page.")
+                Text(c.can_write == true
+                     ? "A source set by hand (Settings above) outranks this policy. Changing the policy below changes how often every scheduled source runs; it is audited."
+                     : "A source set by hand (Settings above) outranks this policy. Only a platform operator can change the policy.")
                     .font(.caption2).foregroundStyle(theme.textMuted)
                     .padding(8)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(theme.surfaceElevated)
+                if c.can_write == true {
+                    CadencePolicyEditor(policy: c.policy, onSaved: { updated in
+                        cadence = updated
+                        Task { await loadAll(quiet: true) }
+                    })
+                }
             }
         }
     }
@@ -587,6 +797,12 @@ struct SourceDetailView: View {
         }()
         section("Identity") {
             kv("Collector", collectorText)
+            if let also = d.also_listed_under, !also.isEmpty {
+                kv("Also listed under", also.map { x in
+                    let name = (x.label?.isEmpty == false) ? x.label! : (x.collector ?? "")
+                    return x.basis.map { name + " (" + $0 + ")" } ?? name
+                }.joined(separator: "; "))
+            }
             kv("Engine", r?.engine ?? "not reported")
             kv("Kind", r?.kind ?? "not reported")
             kv("Category", r?.category ?? "—")
@@ -655,6 +871,7 @@ struct SourceDetailView: View {
         async let cadenceTask = api.cadencePolicy()
         do {
             detail = try await api.sourceDetail(id)
+            olderRuns = []        // the offsets moved if a run just landed
             loadError = nil
         } catch {
             loadError = error.localizedDescription
@@ -760,6 +977,101 @@ struct SourceDetailView: View {
         case "required": return .accent
         case "anyOf":    return .warning
         default:         return .neutral
+        }
+    }
+}
+
+// ── The system-wide cadence policy (operator) ──────────────────────────────
+
+/// `PUT /api/sources/cadence`: one interval for every scheduled source
+/// (`global`), and a floor and ceiling that clamp each source's own. 0 clears
+/// a field. The server validates (whole seconds, at most a year) and answers
+/// 403 to a non-operator; this form is only drawn when its own GET said
+/// `can_write`.
+private struct CadencePolicyEditor: View {
+    let onSaved: (CadenceEnvelope) -> Void
+
+    @EnvironmentObject var apiClient: APIClient
+    @Environment(\.theme) private var theme
+
+    @State private var globalText: String
+    @State private var minText: String
+    @State private var maxText: String
+    @State private var saving = false
+    @State private var error: String?
+
+    init(policy: CadencePolicy?, onSaved: @escaping (CadenceEnvelope) -> Void) {
+        self.onSaved = onSaved
+        self._globalText = State(initialValue: String(policy?.global_interval_sec ?? 0))
+        self._minText = State(initialValue: String(policy?.min_interval_sec ?? 0))
+        self._maxText = State(initialValue: String(policy?.max_interval_sec ?? 0))
+    }
+
+    private func parsed(_ s: String) -> Int? {
+        guard let v = Int(s.trimmingCharacters(in: .whitespaces)), v >= 0 else { return nil }
+        return v
+    }
+
+    private var valid: Bool {
+        parsed(globalText) != nil && parsed(minText) != nil && parsed(maxText) != nil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            field("Every source (s)", $globalText)
+            field("Floor (s)", $minText)
+            field("Ceiling (s)", $maxText)
+            Text("Whole seconds; 0 clears a field.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+            HStack {
+                Button {
+                    Task { await save() }
+                } label: {
+                    if saving { ProgressView().controlSize(.mini) } else { Text("Save policy") }
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+                .disabled(saving || !valid)
+                Spacer()
+            }
+            if let error {
+                Text(error).font(.caption2).foregroundStyle(theme.danger)
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(theme.surfaceElevated)
+    }
+
+    private func field(_ title: String, _ text: Binding<String>) -> some View {
+        HStack {
+            Text(title).font(.caption).foregroundStyle(theme.textMuted)
+                .frame(width: 110, alignment: .leading)
+            TextField("0", text: text)
+                .textFieldStyle(.roundedBorder)
+                .font(.caption.monospacedDigit())
+                #if os(iOS)
+                .keyboardType(.numberPad)
+                #endif
+        }
+    }
+
+    private func save() async {
+        guard let g = parsed(globalText), let lo = parsed(minText), let hi = parsed(maxText) else { return }
+        saving = true
+        error = nil
+        defer { saving = false }
+        do {
+            let updated = try await apiClient.api.putCadencePolicy(global: g, min: lo, max: hi)
+            onSaved(updated)
+        } catch {
+            if case APIError.http(let code, _) = error, code == 403 {
+                self.error = "Only a platform operator can change the cadence policy."
+            } else if case APIError.http(let code, let body) = error, code == 400 {
+                self.error = "The server refused that policy: \(body.prefix(160))"
+            } else {
+                self.error = error.localizedDescription
+            }
         }
     }
 }

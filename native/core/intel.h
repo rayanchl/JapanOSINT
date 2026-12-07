@@ -25,6 +25,35 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
 int intel_sink_rebind(const intel_sink *base, const char *source_id,
                       intel_sink *out);
 
+/* BATCHED WRITES (core/intel.c, the block above emit()). A sink made here
+ * groups its records into one transaction per JO_SINK_BATCH records (200) or
+ * JO_SINK_BATCH_MS (500) of the oldest record's age, whichever comes first; the
+ * work that needs no database runs in emit() and nothing is held open between
+ * calls. emit() returns 0 for an accepted record (1/0/-1 as source.h says only
+ * with JO_SINK_BATCH=1, and always for a sink from intel_sink_rebind()), -1 for
+ * an item with no uid, and -1 for a record the database refused — reported
+ * LATER, on a following emit of the same kind (record or notice), because the
+ * refusal is learned at flush time.
+ *
+ * Writes whatever is buffered now. Called by intel_sink_stored(),
+ * intel_sink_stored_notices() and intel_sink_free(); public for a caller that
+ * is about to wait a long time. No-op for a NULL or foreign sink. */
+void intel_sink_flush(intel_sink *k);
+
+/* Records the database refused since make(): the TRUE failed count. -1 for a
+ * foreign sink. */
+long intel_sink_failed(const intel_sink *k);
+
+/* Refusals not yet returned through an emit() as -1 (the last batch's, when no
+ * later emit came). A caller that counts emit() failures adds this after
+ * reading intel_sink_stored(), which is what flushes. -1 for a foreign sink. */
+long intel_sink_failed_pending(const intel_sink *k);
+
+/* Write whatever the sink THIS THREAD made most recently (and has not freed)
+ * still holds, and answer how many records that sink has failed to store so
+ * far (0 when the thread has no sink). For code that reads back what the run
+ * wrote, or that must not record progress past records that were lost. */
+long intel_batch_flush_current(void);
 /* intel_sink_rebind(), but the rows are written under `tenant_id` instead of
  * the base sink's tenant. For a pivot run with a WORKSPACE's own key
  * (core/osint_dispatch.c): its records are that workspace's, not the shared
@@ -64,22 +93,13 @@ long intel_sink_stored(const intel_sink *k, int *exact);
  * stored MINUS this. Same -1 contract as intel_sink_stored(). */
 long intel_sink_stored_notices(const intel_sink *k);
 
-/* BATCHED WRITES, opt-in per sink. With n > 1 emit() copies the record and
- * returns 0; records are written n to a transaction, when the batch fills,
- * when the oldest has waited two seconds (checked on the next emit), and
- * always before intel_sink_stored*(), intel_sink_flush() and
- * intel_sink_free(). A record a batch could not store is counted in
- * intel_sink_failed() instead of being reported by emit()'s return value, and
- * a failed COMMIT loses its whole batch. One commit per record costs about
- * 2 ms each under a busy scheduler; see docs/source-scheduling-audit. */
+/* Per-sink override of the batch size (main's API, kept for its callers):
+ * n > 1 batches n records to a transaction, n <= 1 writes each record at once
+ * (the JO_SINK_BATCH=1 behaviour: emit() returns the real 1/0/-1). The default
+ * for a sink from intel_sink_make() is JO_SINK_BATCH (see above), so a caller
+ * that does nothing is already batched. Flushes anything buffered first.
+ * intel_sink_flush() and intel_sink_failed() are declared above. */
 void intel_sink_set_batch(intel_sink *k, int n);
-/* Write whatever the batched sink THIS THREAD is collecting into still holds,
- * and answer how many records that sink has failed to store so far (0 when
- * the thread has no batched sink). For code that reads back what the run
- * wrote, or that must not record progress past records that were lost. */
-long intel_batch_flush_current(void);
-void intel_sink_flush(intel_sink *k);
-long intel_sink_failed(const intel_sink *k);
 
 /* 1 if `it` is a `collector-*-notice` record — collector-truncation-notice,
  * collector-shape-notice, collector-status-notice (which carries

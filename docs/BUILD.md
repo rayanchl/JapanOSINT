@@ -16,7 +16,7 @@ about producing and trusting it.
 | `sqlite3` CLI — not for the build, for CLAUDE.md §4b's `select count(*) from intel_items` check and `tools/bench_concurrency_setup.sh` | `sqlite3` | system |
 | `setarch` — only for `make tsan-test` / `make tsan-sched`, which need ASLR off | `util-linux` | n/a (TSan targets are Linux) |
 
-SQLite, cJSON and mongoose are vendored in `native/third_party/` — do not
+SQLite, cJSON and picohttpparser are vendored in `native/third_party/` — do not
 install them (the `sqlite3` row above is the command-line shell, not the
 library). MeCab is only needed for Japanese FTS segmentation; without a
 dictionary `core/fts.c` sets `g_init_failed` and Latin text still indexes, so

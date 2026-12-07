@@ -381,13 +381,13 @@ int main(void) {
     int t = 0;
     assert(jo_qs_get_tl("a=abcdef", "a", o, 4, JO_QS_DECODE, &t) == 1 && t == 1 && !strcmp(o, "abc")); }
 
-  /* mongoose-backed lookup keeps each caller's tri-state */
+  /* server-layer lookup keeps each caller's tri-state */
   { char o[8]; int tl = 0;
-    assert(jo_qs_get_mg("q=abc", "q", o, sizeof o, &tl) == 1 && !strcmp(o, "abc") && !tl);
-    assert(jo_qs_get_mg("q=", "q", o, sizeof o, &tl) == 0 && !o[0] && !tl);
-    assert(jo_qs_get_mg("x=1", "q", o, sizeof o, &tl) == 0 && !o[0] && !tl);
-    assert(jo_qs_get_mg("q=abcdefghij", "q", o, sizeof o, &tl) == -1 && !o[0] && tl == 1);
-    assert(jo_qs_get_mg(NULL, "q", o, sizeof o, NULL) == 0); }
+    assert(jo_qs_get_hs("q=abc", "q", o, sizeof o, &tl) == 1 && !strcmp(o, "abc") && !tl);
+    assert(jo_qs_get_hs("q=", "q", o, sizeof o, &tl) == 0 && !o[0] && !tl);
+    assert(jo_qs_get_hs("x=1", "q", o, sizeof o, &tl) == 0 && !o[0] && !tl);
+    assert(jo_qs_get_hs("q=abcdefghij", "q", o, sizeof o, &tl) == -1 && !o[0] && tl == 1);
+    assert(jo_qs_get_hs(NULL, "q", o, sizeof o, NULL) == 0); }
 
   /* sha256 hex */
   for (int r = 0; r < 200; r++) {

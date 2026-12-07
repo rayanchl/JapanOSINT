@@ -14,7 +14,7 @@
 
 typedef struct { char key[256]; char *val; time_t exp; } cent;
 static cent CACHE[256]; static int ncache;
-/* This table is touched from at least three threads: the mongoose handler
+/* This table is touched from at least three threads: the request handler
  * (httpd.c's /api/geocode routes) and any number of scheduler workers, since
  * collectors/pod/camera_geocode_pod.c calls geoproxy_geocode_forward(). It was
  * unsynchronised, which made it two bugs at once — cache_get handed out a

@@ -226,7 +226,7 @@ char *permalinkapi(const char *method, const char *token, const char *body,
  *
  *   -- 1. saved searches --------------------------------------------------
  *   if (eq(u, "/api/saved-searches") || starts(u, "/api/saved-searches/")) {
- *     struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *     hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *     char xtid[128] = {0};
  *     if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *     tenant_ctx tc;
@@ -241,7 +241,7 @@ char *permalinkapi(const char *method, const char *token, const char *body,
  *       memcpy(rest, u.buf + 20, rl);
  *       char *sl = strchr(rest, '/');
  *       if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
- *       mg_url_decode(rest, strlen(rest), sid, sizeof sid, 0);
+ *       hs_url_decode(rest, strlen(rest), sid, sizeof sid, 0);
  *     }
  *     char meth[12] = {0};
  *     size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -256,14 +256,14 @@ char *permalinkapi(const char *method, const char *token, const char *body,
  *     int status = 200;
  *     char *body = savedsearchapi(g_db, &tc, meth, sid, act, qsb, bdy, &status);
  *     free(bdy);
- *     if (!body && status == 204) { mg_http_reply(c, 204, "", ""); return; }
+ *     if (!body && status == 204) { hs_reply(c, 204, "", ""); return; }
  *     if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
  *     reply_json(c, status, body); free(body); return;
  *   }
  *
  *   -- 2. search history (collection only, no path params) ------------------
  *   if (eq(u, "/api/search-history")) {
- *     struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *     hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *     char xtid[128] = {0};
  *     if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *     tenant_ctx tc;
@@ -289,7 +289,7 @@ char *permalinkapi(const char *method, const char *token, const char *body,
  *     if (u.len > 15) {                           |* after "/api/permalink/" *|
  *       size_t rl = u.len - 15;
  *       if (rl <= PL_TOKEN_MAX)
- *         mg_url_decode(u.buf + 15, rl, tok, sizeof tok, 0);
+ *         hs_url_decode(u.buf + 15, rl, tok, sizeof tok, 0);
  *       else tok[0] = 0;                          |* over-long → 400 below *|
  *     }
  *     char meth[12] = {0};
@@ -306,7 +306,7 @@ char *permalinkapi(const char *method, const char *token, const char *body,
  *   }
  *
  * `static char tok[]` is safe here: httpd.c's event handler is single-threaded
- * (one mongoose loop) and the buffer is consumed before the call returns. Keep
+ * (one event loop) and the buffer is consumed before the call returns. Keep
  * the permalink block INSIDE the authenticated region with its neighbours —
  * not because the codec needs a session (it does not), but so an unauthenticated
  * scanner cannot use it as a free JSON parser.

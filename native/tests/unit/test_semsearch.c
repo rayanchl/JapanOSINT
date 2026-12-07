@@ -96,7 +96,7 @@ typedef struct {
 
 static void put(const row *r) {
   char now[40];
-  iso_ms(now, sizeof now, wall_ms() - 30000);
+  iso_ms(now, sizeof now, jo_wall_ms() - 30000);
   sqlite3_stmt *s;
   assert(sqlite3_prepare_v2(g_db.h,
     "INSERT INTO intel_items(uid,source_id,title,summary,published_at,fetched_at,"

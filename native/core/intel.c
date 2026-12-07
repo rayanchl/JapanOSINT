@@ -1,6 +1,4 @@
-#include "../lib/joclock.h"
 #include "intel.h"
-#include "../lib/jocore.h"
 #include "fts.h"
 #include "fts_schema.h"
 #include "alert_eval.h"
@@ -14,6 +12,11 @@
 #include <sys/time.h>
 #include <time.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
+#include "lib/joenv.h"
+#include <pthread.h>
+#include <ctype.h>
+#include "../lib/joclock.h"
+#include "../lib/seenset.h"  /* seen_hset: the distinct-uid set of rule 4b */
 
 /* ── `stored`: how many DISTINCT rows a run actually left behind ──────────
  *
@@ -61,7 +64,6 @@
  * and SAYS SO (`stored>=N`) rather than quietly becoming wrong — the same
  * discipline as the rest of this tree: never report a number you did not
  * measure. */
-#define SEEN_INIT 1024u
 #define SEEN_MAX  (1u << 22)
 
 /* `magic` exists so intel_sink_rebind() can prove the sink it was handed is
@@ -90,23 +92,26 @@ typedef struct {
 typedef struct {
   unsigned magic;
   db_handle *db; char source_id[128]; char tenant_id[64];
-  unsigned long long *seen;   /* open-addressed set of uid hashes, 0 = empty  */
-  size_t seen_cap;            /* slots, always a power of two                 */
-  size_t seen_n;              /* distinct uids stored this run                */
+  long simhash_deferred;        /* fingerprints left to the backfill pod under load */
+  seen_hset seen;             /* distinct uids stored this run (lib/seenset); n is a
+                               * floor once .inexact is set                    */
   size_t seen_notice_n;       /* ...of which collector-*-notice records       */
-  int    seen_exact;          /* 0 once the ceiling or an ENOMEM made it a floor */
   sqlite3      *stmt_db;      /* the connection the statements below belong to */
   sqlite3_stmt *q_probe, *q_upsert, *q_touch;
   fts_stmts     fts;
   EVP_MD_CTX   *md;           /* content-hash context, reused across emits */
-  /* BATCHED WRITES (intel_sink_set_batch). Items wait here, deep-copied, and
-   * are written `batch_cap` to a transaction. Nothing holds a database lock
-   * while they wait, so a collector that blocks between emits blocks nobody. */
-  int          batch_cap;     /* 0 = one transaction per record, as before */
-  int          batch_n;
-  intel_item  *batch;         /* batch_cap owned copies */
-  long long    batch_t0;      /* jo_mono_ms() of the oldest waiting item */
-  long         failed;        /* records a batch could not store */
+  /* BATCHED WRITES (see the block above emit()). */
+  struct pend **buf;          /* records accepted, not yet written          */
+  int    nbuf, bufcap;
+  size_t nbytes;              /* rough size of what is buffered             */
+  long long t0_ms;            /* when the oldest buffered record arrived    */
+  int    batch_max;           /* records per transaction; <=1 = per-record  */
+  int    batch_ms;            /* oldest buffered record's age that flushes  */
+  size_t batch_bytes;
+  long   owed_rec, owed_notice;  /* refusals not yet returned by an emit()  */
+  long   failed_total;        /* every record the database refused          */
+  int    trace;               /* JO_SINK_TRACE: report each flush's cost    */
+  void  *prev_cur;            /* the thread's previous current sink (below) */
 } sink_state;
 
 static void fts_stmts_free(fts_stmts *f) {
@@ -143,51 +148,13 @@ int intel_item_is_notice(const intel_item *it) {
          strcmp(rt + n - 7, "-notice") == 0;
 }
 
-static unsigned long long uid_hash(const char *s) {
-  unsigned long long h = 1469598103934665603ULL;      /* FNV-1a 64 offset */
-  for (; *s; s++) { h ^= (unsigned char)*s; h *= 1099511628211ULL; }
-  return h ? h : 1ULL;        /* 0 is the empty-slot marker, never a key */
+/* Record `uid` in the run's distinct set (lib/seenset hset). Returns 1 when
+ * `uid` was new to this run, 0 when it was already there or could not be
+ * recorded; in the latter case the set's `inexact` flag is raised and the
+ * caller reports a floor instead of a wrong number. */
+static int seen_note(sink_state *st, const char *uid) {
+  return seen_hset_add(&st->seen, uid);
 }
-
-static void seen_put(unsigned long long *tab, size_t cap, unsigned long long h) {
-  size_t i = (size_t)(h & (cap - 1));
-  while (tab[i]) {
-    if (tab[i] == h) return;
-    i = (i + 1) & (cap - 1);
-  }
-  tab[i] = h;
-}
-
-/* Record `uid` in the run's distinct set. Silent about everything except the
- * one thing that matters: if it cannot grow, seen_exact drops to 0 and the
- * caller reports a floor instead of a wrong number. Returns 1 when `uid` was
- * new to this run, 0 when it was already there (or could not be recorded). */
-static int seen_add(sink_state *st, const char *uid) {
-  unsigned long long h = uid_hash(uid);
-  if (st->seen && st->seen_n * 10 >= st->seen_cap * 7) {
-    size_t ncap = st->seen_cap * 2;
-    if (ncap > SEEN_MAX) { st->seen_exact = 0; return 0; }
-    unsigned long long *nt = calloc(ncap, sizeof *nt);
-    if (!nt) { st->seen_exact = 0; return 0; }
-    for (size_t i = 0; i < st->seen_cap; i++)
-      if (st->seen[i]) seen_put(nt, ncap, st->seen[i]);
-    free(st->seen); st->seen = nt; st->seen_cap = ncap;
-  } else if (!st->seen) {
-    st->seen = calloc(SEEN_INIT, sizeof *st->seen);
-    if (!st->seen) { st->seen_exact = 0; return 0; }
-    st->seen_cap = SEEN_INIT;
-  }
-  size_t i = (size_t)(h & (st->seen_cap - 1));
-  while (st->seen[i]) {
-    if (st->seen[i] == h) return 0;             /* already stored this run */
-    i = (i + 1) & (st->seen_cap - 1);
-  }
-  st->seen[i] = h;
-  st->seen_n++;
-  return 1;
-}
-
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* Exact Node upsert: INSERT … ON CONFLICT(uid) DO UPDATE, preserving
  * DERIVED geometry across re-runs.
@@ -277,10 +244,35 @@ static void bind_txt(sqlite3_stmt *s, int i, const char *v) {
  * `seg_title`/`seg_body` arrive ALREADY SEGMENTED: emit() hands the same two
  * strings to simhash_on_item_segmented() after the commit, which used to run
  * MeCab over title and body a second time to get them. */
-static void fts_write(sqlite3 *h, fts_stmts *fs, const char *uid,
-                      const char *seg_title, const char *seg_body,
-                      const char *summary, const char *link, const char *author,
-                      const char *tags_json, const char *props_json) {
+/* The five derived strings the FTS insert binds, computed WITHOUT touching the
+ * database. Split out of fts_write() so the batched sink can run MeCab and the
+ * JSON flattening on the collector's thread at emit() time and hold the write
+ * lock only for the statements (see BATCHED WRITES below). */
+typedef struct { char *ss, *sl, *sa, *sg, *sp; } fts_prep;
+
+static void fts_prep_make(fts_prep *p, const char *summary, const char *link,
+                          const char *author, const char *tags_json,
+                          const char *props_json) {
+  p->ss = fts_segment(summary ? summary : "");
+  /* Latin passes fts_segment straight through, so segmenting the URL/author
+   * costs nothing on the common case and still tokenizes a Japanese byline. */
+  p->sl = fts_segment(link ? link : "");
+  p->sa = fts_segment(author ? author : "");
+  char *ftags = fts_flatten_json(tags_json);
+  char *fprops = fts_flatten_json(props_json);
+  p->sg = fts_segment(ftags);
+  p->sp = fts_segment(fprops);
+  free(ftags); free(fprops);
+}
+
+static void fts_prep_free(fts_prep *p) {
+  free(p->ss); free(p->sl); free(p->sa); free(p->sg); free(p->sp);
+  memset(p, 0, sizeof *p);
+}
+
+static void fts_write_prepped(sqlite3 *h, fts_stmts *fs, const char *uid,
+                              const char *seg_title, const char *seg_body,
+                              const fts_prep *pp) {
   sqlite3_stmt *s;
   sqlite3_int64 old = -1;
   if ((s = stmt_get(h, &fs->map_sel,
@@ -289,16 +281,6 @@ static void fts_write(sqlite3 *h, fts_stmts *fs, const char *uid,
     if (sqlite3_step(s) == SQLITE_ROW) old = sqlite3_column_int64(s, 0);
     sqlite3_reset(s);
   }
-  char *ss = fts_segment(summary ? summary : "");
-  /* Latin passes fts_segment straight through, so segmenting the URL/author
-   * costs nothing on the common case and still tokenizes a Japanese byline. */
-  char *sl = fts_segment(link ? link : "");
-  char *sa = fts_segment(author ? author : "");
-  char *ftags = fts_flatten_json(tags_json);
-  char *fprops = fts_flatten_json(props_json);
-  char *sg = fts_segment(ftags);
-  char *sp = fts_segment(fprops);
-  free(ftags); free(fprops);
   /* The rowid must come from THIS insert. Reading last_insert_rowid()
    * unconditionally meant that when the FTS insert failed or was never prepared,
    * the map recorded whatever rowid the preceding intel_items upsert produced —
@@ -335,14 +317,14 @@ static void fts_write(sqlite3 *h, fts_stmts *fs, const char *uid,
     sqlite3_bind_text(s, 1, uid, -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(s, 2, seg_title ? seg_title : "", -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(s, 3, seg_body ? seg_body : "", -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(s, 4, ss, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(s, 4, pp->ss, -1, SQLITE_TRANSIENT);
     /* ?5..?8 exist only in the v2 statement; binding an unused index on the
      * v1 one is a no-op range error, not a failure, but skip it anyway. */
     if (fts_index_is_v2(h)) {
-      sqlite3_bind_text(s, 5, sl, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 6, sa, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 7, sg, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(s, 8, sp, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 5, pp->sl, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 6, pp->sa, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 7, pp->sg, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(s, 8, pp->sp, -1, SQLITE_TRANSIENT);
     }
     inserted = (sqlite3_step(s) == SQLITE_DONE);
     sqlite3_reset(s);
@@ -351,7 +333,6 @@ static void fts_write(sqlite3 *h, fts_stmts *fs, const char *uid,
                     "existing index row is left in place\n",
             uid, sqlite3_errmsg(h));
   }
-  free(ss); free(sl); free(sa); free(sg); free(sp);
   if (!inserted) {
     fprintf(stderr, "[intel] fts insert failed for %s: %s\n", uid, sqlite3_errmsg(h));
     return;                       /* leave the existing map row alone */
@@ -364,6 +345,16 @@ static void fts_write(sqlite3 *h, fts_stmts *fs, const char *uid,
     sqlite3_bind_int64(s, 2, rid);
     sqlite3_step(s); sqlite3_reset(s);
   }
+}
+
+static void fts_write(sqlite3 *h, fts_stmts *fs, const char *uid,
+                      const char *seg_title, const char *seg_body,
+                      const char *summary, const char *link, const char *author,
+                      const char *tags_json, const char *props_json) {
+  fts_prep pp;
+  fts_prep_make(&pp, summary, link, author, tags_json, props_json);
+  fts_write_prepped(h, fs, uid, seg_title, seg_body, &pp);
+  fts_prep_free(&pp);
 }
 
 /* See intel.h. Deliberately routed through the same fts_write() the ingest
@@ -520,6 +511,532 @@ static int content_hash(sink_state *st, const intel_item *it,
   return 1;
 }
 
+/* ── BATCHED WRITES ───────────────────────────────────────────────────────
+ *
+ * One BEGIN…COMMIT per record cost 132.9 KB of WAL per REWRITTEN record
+ * (tests/bench/bench_sink_rewrite.c) and a second transaction for the simhash
+ * fingerprint — a WAL frame is a whole page however few bytes changed, so the
+ * per-commit page set (the row, its ten-plus index pages, the FTS shadow
+ * tables, the uid_map) was paid again for every record. A scheduled run emits
+ * hundreds to hundreds of thousands of records through ONE sink, so the sink
+ * now groups them.
+ *
+ * WHAT IS BATCHED, AND WHAT IS NOT. emit() does everything that needs no
+ * database on the collector's own thread — uid, timestamp, content hash,
+ * MeCab segmentation of title/body/summary/link/author/tags/properties — and
+ * parks the finished record in memory (`pend`). Nothing is written, and NO
+ * TRANSACTION IS OPEN, while the collector goes off to fetch the next page.
+ * flush() then runs the same probe / upsert / FTS statements the per-record
+ * path ran, for up to JO_SINK_BATCH records inside ONE `BEGIN IMMEDIATE …
+ * COMMIT`, and afterwards the side effects that always ran after the commit:
+ * alert_eval_on_item for each NEW row, then simhash_on_item_segmented for each
+ * written row (these in one more transaction, simhash joins an open one).
+ *
+ * WHY DEFER INSTEAD OF HOLDING A TRANSACTION OPEN. The collector's emit()
+ * calls are interleaved with network fetches (a page, a detail hop). A write
+ * transaction left open across one of those holds the WAL's single writer
+ * lock for as long as the upstream takes — tens of seconds on a slow host —
+ * and every other worker, the HTTP loop included, then waits on busy_timeout
+ * (5 s) and fails. A buffered record holds no lock at all. The lock is held
+ * only inside flush(), whose cost is statements only (the CPU-heavy
+ * segmentation was done at emit() time): ~0.1 ms a record, ~20 ms a batch of
+ * 200 on the bench, and it is BEGIN IMMEDIATE so the wait for the lock is
+ * taken up front under busy_timeout rather than discovered halfway as an
+ * un-retryable SQLITE_BUSY_SNAPSHOT.
+ *
+ * WHEN IT FLUSHES: the buffer reaches JO_SINK_BATCH records (default 200) or
+ * JO_SINK_BATCH_BYTES (8 MB, one 5 MB body must not pin 200 of them in
+ * memory), or the OLDEST buffered record is JO_SINK_BATCH_MS old (500) when an
+ * emit() arrives, and always when the stored counters are read, on
+ * intel_sink_flush() and on intel_sink_free(). A buffer left alone while the
+ * collector waits on HTTP is not written until the next emit or the end of
+ * the run: that costs VISIBILITY (the rows are not in the database yet), never
+ * a lock and never a record, because the scheduler always reads the counters
+ * and frees the sink. JO_SINK_BATCH=1 restores the per-record path exactly:
+ * emit() returns 1/0/-1 as source.h documents and nothing is deferred. The
+ * entity-pivot dispatcher's sinks (intel_sink_rebind) are always that kind: its
+ * dual_emit counts emit()'s answer into record_count/any_new and reads
+ * nothing back from the table, but the answer must be exact.
+ *
+ * WHAT A BATCHED emit() RETURNS. 0 for an accepted record (new-ness is not
+ * known until the batch is written; nothing in the tree branches on 1), -1
+ * for an item with no uid, exactly as before. A record the DATABASE refuses
+ * is learned at flush time, so it is reported on a LATER emit() of the same
+ * kind (record or notice) as -1, once per refused record, which is what the
+ * scheduler's `failed=` counter reads; whatever is still owed when the run
+ * ends is intel_sink_failed_pending().
+ *
+ * FAILURE. If anything in a batch fails — a statement refused, the COMMIT
+ * refused — the batch is rolled back and its records are committed ONE BY
+ * ONE, each in its own transaction, with the per-record code's own verdict: so
+ * one bad record cannot cost its neighbours, and only a record that fails on
+ * its own is counted failed. If two consecutive records cannot even BEGIN (a
+ * lock storm, which busy_timeout already waited out twice) the rest of the
+ * batch is counted failed at once instead of waiting 5 s each. `stored` counts a
+ * uid only after the commit that wrote it. */
+typedef struct pend {
+  char uid[UID_CAP];
+  char fetched[40];
+  unsigned char ch[CONTENT_HASH_LEN];
+  int  have_hash, is_notice, has_geo;
+  double lat, lon;
+  char *title, *body, *summary, *link, *author, *lang, *published_at,
+       *geojson, *rtype, *subsrc, *tags, *props;
+  char *seg_title, *seg_body;
+  fts_prep fp;
+  size_t bytes;
+} pend;
+
+static char *dup0(const char *s, size_t *bytes) {
+  if (!s) return NULL;
+  size_t n = strlen(s);
+  *bytes += n;
+  char *d = malloc(n + 1);
+  if (d) memcpy(d, s, n + 1);
+  return d;
+}
+
+static void pend_free(pend *p) {
+  if (!p) return;
+  free(p->title); free(p->body); free(p->summary); free(p->link);
+  free(p->author); free(p->lang); free(p->published_at); free(p->geojson);
+  free(p->rtype); free(p->subsrc); free(p->tags); free(p->props);
+  free(p->seg_title); free(p->seg_body);
+  fts_prep_free(&p->fp);
+  free(p);
+}
+
+/* Everything about a record that needs no database. NULL when the item has no
+ * uid/remote_key (the caller reports -1, as before) or on OOM. */
+static pend *pend_make(sink_state *st, const intel_item *it, int *no_uid) {
+  *no_uid = 0;
+  pend *p = calloc(1, sizeof *p);
+  if (!p) return NULL;
+  if (make_uid(p->uid, st->source_id, it) != 0) {
+    fprintf(stderr, "[intel] %s: item without uid/remote_key skipped\n",
+            st->source_id);
+    *no_uid = 1; free(p); return NULL;
+  }
+  jo_iso_now(p->fetched, sizeof p->fetched);
+  p->have_hash = content_hash(st, it, p->ch);
+  p->is_notice = intel_item_is_notice(it);
+  p->has_geo = it->has_geo; p->lat = it->lat; p->lon = it->lon;
+  size_t b = 0;
+  p->title = dup0(it->title, &b);       p->body = dup0(it->body, &b);
+  p->summary = dup0(it->summary, &b);   p->link = dup0(it->link, &b);
+  p->author = dup0(it->author, &b);     p->lang = dup0(it->lang, &b);
+  p->published_at = dup0(it->published_at, &b);
+  p->geojson = dup0(it->geometry_geojson, &b);
+  p->rtype = dup0(it->record_type, &b); p->subsrc = dup0(it->sub_source_id, &b);
+  p->tags  = dup0(it->tags_json ? it->tags_json : "[]", &b);
+  p->props = dup0(it->properties_json ? it->properties_json : "{}", &b);
+  /* Segmented once, used twice: the FTS mirror inside the transaction and the
+   * simhash fingerprint after it. */
+  p->seg_title = fts_segment(it->title ? it->title : "");
+  p->seg_body  = fts_segment_body(it->body);
+  fts_prep_make(&p->fp, it->summary, it->link, it->author,
+                p->tags ? p->tags : "[]", p->props ? p->props : "{}");
+  p->bytes = b * 2 + sizeof *p;     /* the segmented copies are about as big again */
+  return p;
+}
+
+enum { RW_FAIL = -1, RW_UNCHANGED = 0, RW_WRITTEN = 1 };
+
+/* The per-record statements, with NO transaction handling — the caller owns
+ * BEGIN/COMMIT. Returns RW_FAIL, RW_UNCHANGED (only last_seen_at moved) or
+ * RW_WRITTEN with *is_new set. Counts nothing and runs no side effect: those
+ * belong to what the caller knows about the COMMIT. */
+static int rec_write(sink_state *st, sqlite3 *h, const pend *p, int *is_new_out) {
+  const char *uid = p->uid;
+  *is_new_out = 0;
+  /* Is this genuinely a new row? source.h documents emit() as "1 if a NEW
+   * row, 0 if updated", but that was never true: after
+   * "INSERT ... ON CONFLICT(uid) DO UPDATE" sqlite3_changes() is 1 either
+   * way, so emit() always returned 1. One indexed PK probe makes the
+   * documented contract real.
+   *
+   * This matters now that alert_eval hangs off ingest: without it, a rule
+   * with dedup_window_sec=0 would re-fire on every scheduled refresh of an
+   * unchanged item — a collector on a 60s interval would emit an alert a
+   * minute, forever.
+   *
+   * The same probe reads the row's content hash and whether it has a search
+   * index row, for the unchanged-re-fetch decision below. Inside a batch it
+   * also sees the batch's own earlier writes (same connection), so a uid that
+   * repeats within a batch is probed exactly as it would have been when each
+   * record had its own commit. */
+  int is_new = 1, unchanged = 0;
+  {
+    sqlite3_stmt *ex = stmt_get(h, &st->q_probe,
+      "SELECT i.content_hash,"
+      "       EXISTS(SELECT 1 FROM intel_items_fts_uid_map m WHERE m.uid=i.uid)"
+      "  FROM intel_items i WHERE i.uid=?1");
+    if (ex) {
+      sqlite3_bind_text(ex, 1, uid, -1, SQLITE_TRANSIENT);
+      if (sqlite3_step(ex) == SQLITE_ROW) {
+        is_new = 0;
+        const void *old = sqlite3_column_blob(ex, 0);
+        unchanged = p->have_hash && old &&
+                    sqlite3_column_bytes(ex, 0) == CONTENT_HASH_LEN &&
+                    memcmp(old, p->ch, CONTENT_HASH_LEN) == 0 &&
+                    sqlite3_column_int(ex, 1);
+      }
+      sqlite3_reset(ex);
+    }
+  }
+
+  /* UNCHANGED RE-FETCH. Most scheduled runs re-read a feed that has not
+   * moved, and every one of those records used to be rewritten in full: the
+   * row and its ten-plus indexes (fetched_at is in four of them), a DELETE and
+   * re-INSERT of its FTS row — which also wiped `keywords` and sent
+   * translate.c back to re-sync it — the uid_map upsert, and a MeCab pass for
+   * simhash. Measured (tests/bench/bench_sink_rewrite.c, 20,000 records): the
+   * second, identical pass appended 2.66 GB to the WAL, 132.9 KB per record.
+   *
+   * When the stored hash says nothing changed — and the row is in the search
+   * index, so a row that lost its FTS row still self-heals here as it always
+   * did — the only write is `last_seen_at`, an unindexed column. fetched_at is
+   * deliberately NOT moved: it now means "when this content was written", which
+   * is what its readers want. The embedding pod re-examines any row whose
+   * fetched_at passes its last look (embed_pod.c, DELTA), so bumping it would
+   * re-queue every unchanged row of every scheduled feed; the time-window and
+   * date-fallback filters (COALESCE(published_at, fetched_at)) would otherwise
+   * show an undated, unchanged record as new on every refresh. The one reader
+   * that means "last time the source was fetched" — the per-source freshness
+   * in intel_sources_view() — reads last_seen_at.
+   *
+   * `stored` counts it exactly as before (distinct uids left behind), and it
+   * is not new, so no alert fires — the same answers the full path gives. */
+  if (unchanged) {
+    sqlite3_stmt *t = stmt_get(h, &st->q_touch,
+      "UPDATE intel_items SET last_seen_at=?2 WHERE uid=?1");
+    int trc = SQLITE_ERROR;
+    if (t) {
+      sqlite3_bind_text(t, 1, uid, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(t, 2, p->fetched, -1, SQLITE_TRANSIENT);
+      trc = sqlite3_step(t);
+      sqlite3_reset(t);
+    }
+    if (trc != SQLITE_DONE) {
+      fprintf(stderr, "[intel] %s: last_seen_at update failed for %s (%s) — "
+                      "row not counted\n", st->source_id, uid, sqlite3_errmsg(h));
+      return RW_FAIL;
+    }
+    return RW_UNCHANGED;
+  }
+
+  sqlite3_stmt *s = stmt_get(h, &st->q_upsert, SQL_UPSERT);
+  if (!s) return RW_FAIL;
+  bind_txt(s, 1, uid);
+  bind_txt(s, 2, st->source_id);
+  bind_txt(s, 3, p->title);
+  bind_txt(s, 4, p->body);
+  bind_txt(s, 5, p->summary);
+  bind_txt(s, 6, p->link);
+  bind_txt(s, 7, p->author);
+  bind_txt(s, 8, p->lang);
+  bind_txt(s, 9, p->published_at);
+  bind_txt(s, 10, p->fetched);
+  bind_txt(s, 11, p->tags);
+  bind_txt(s, 12, p->props);
+  if (p->has_geo) { sqlite3_bind_double(s, 13, p->lat); sqlite3_bind_double(s, 14, p->lon); }
+  else { sqlite3_bind_null(s, 13); sqlite3_bind_null(s, 14); }
+  bind_txt(s, 15, p->has_geo ? "native" : NULL);
+  bind_txt(s, 16, p->has_geo ? p->fetched : NULL);
+  bind_txt(s, 17, p->rtype);
+  bind_txt(s, 18, p->subsrc);
+  bind_txt(s, 19, p->geojson);
+  bind_txt(s, 20, st->tenant_id[0] ? st->tenant_id : "legacy");
+  if (p->have_hash) sqlite3_bind_blob(s, 21, p->ch, CONTENT_HASH_LEN, SQLITE_TRANSIENT);
+  else              sqlite3_bind_null(s, 21);
+  int rc = sqlite3_step(s);
+  sqlite3_reset(s);
+  if (rc != SQLITE_DONE) return RW_FAIL;
+
+  int changes = sqlite3_changes(h); /* 1 insert, or update */
+  fts_write_prepped(h, &st->fts, uid, p->seg_title, p->seg_body, &p->fp);
+  *is_new_out = (changes && is_new);
+  return RW_WRITTEN;
+}
+
+/* One transaction around a run of records. Returns 1 when every record in
+ * [lo,hi) was written and the COMMIT took; 0 after a ROLLBACK otherwise (a
+ * record refused, BEGIN or COMMIT failed — *begin_failed says which of the
+ * last two was BEGIN). res[] is filled for the records written. */
+static int txn_write_once(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
+                          int *res, int *isnew, int *begin_failed, int *busy) {
+  *begin_failed = 0;
+  *busy = 0;
+  long long tb0 = jo_mono_ms();
+  db_writer_enter();                      /* queue, do not poll (db.c, the writer gate) */
+  int brc = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL);
+  if (brc != SQLITE_OK) {
+    db_writer_leave();
+    *busy = (brc & 0xff) == SQLITE_BUSY || (brc & 0xff) == SQLITE_LOCKED;
+    fprintf(stderr, "[intel] %s: BEGIN failed (%s, extended code %d) after waiting %lld ms for the writer lock\n",
+            st->source_id, sqlite3_errmsg(h), sqlite3_extended_errcode(h),
+            jo_mono_ms() - tb0);
+    *begin_failed = 1;
+    return 0;
+  }
+  long long tb1 = jo_mono_ms();          /* the lock is ours from here */
+  for (int i = lo; i < hi; i++) {
+    res[i] = rec_write(st, h, b[i], &isnew[i]);
+    if (res[i] == RW_FAIL) {
+      fprintf(stderr, "[intel] %s: write failed for %s (%s)\n", st->source_id,
+              b[i]->uid, sqlite3_errmsg(h));
+      sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+      db_writer_leave();
+      return 0;
+    }
+  }
+  /* THE COMMIT IS THE WRITE. Its return code used to be ignored, so a COMMIT
+   * that failed (SQLITE_FULL on a full volume, SQLITE_IOERR, a lock that
+   * could not be had) left emit() returning success for a row that was never
+   * written, and `stored` counting it. Roll back explicitly — some failures
+   * leave the transaction open on this connection, and the next BEGIN would
+   * then fail and fold it into an unrelated row's transaction. */
+  int crc = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL);
+  if (crc != SQLITE_OK) {
+    *busy = (crc & 0xff) == SQLITE_BUSY || (crc & 0xff) == SQLITE_LOCKED;
+    fprintf(stderr, "[intel] %s: COMMIT failed for %d record(s) starting at %s "
+                    "(%s) — not stored\n", st->source_id, hi - lo, b[lo]->uid,
+            sqlite3_errmsg(h));
+    sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    db_writer_leave();
+    return 0;
+  }
+  db_writer_leave();
+  { long long now = jo_mono_ms(), held = now - tb1, waited = tb1 - tb0;
+    if (held > 2000 || waited > 10000)
+      fprintf(stderr, "[intel] %s: writer lock waited %lld ms, held %lld ms for %d record(s)\n",
+              st->source_id, waited, held, hi - lo); }
+  return 1;
+}
+
+/* How many times a transaction the database refused as BUSY/LOCKED is tried
+ * again before its records are counted failed. $JO_SINK_BUSY_RETRIES, default
+ * 6 (pauses of 1,2,3,4,5,5 s on top of each attempt's own busy wait); 0 is a
+ * single attempt. From main (#104): measured 2026-12-01, 7 / 30 / 67 batches
+ * were lost at 40 / 64 / 96 workers after one attempt. The writer gate
+ * (db_writer_enter) queues this process's own writers; the retry covers a
+ * lock held by ANOTHER connection, which the gate cannot see. */
+static int intel_busy_retries(void) {
+  return jo_env_int("JO_SINK_BUSY_RETRIES", 6, 0, 50);
+}
+
+/* txn_write_once(), retried with a growing pause while the refusal is BUSY or
+ * LOCKED. rec_write() only reads the records and an attempt that did not
+ * commit was rolled back, so a retry leaves no trace of the one before;
+ * res[] and isnew[] are rewritten by each attempt. Any other failure returns
+ * at once, as before. */
+static int txn_write(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
+                     int *res, int *isnew, int *begin_failed) {
+  int tries = intel_busy_retries();
+  for (int attempt = 0;; attempt++) {
+    int busy = 0;
+    if (txn_write_once(st, h, b, lo, hi, res, isnew, begin_failed, &busy)) return 1;
+    if (!busy) return 0;
+    if (attempt >= tries) { *begin_failed = 2; return 0; }   /* 2: busy, retries spent */
+    fprintf(stderr, "[intel] %s: database busy, retrying %d record(s) (attempt %d of %d)\n",
+            st->source_id, hi - lo, attempt + 2, tries + 1);
+    struct timespec ts = { attempt + 1 < 5 ? attempt + 1 : 5, 0 };
+    nanosleep(&ts, NULL);
+  }
+}
+
+/* Write every buffered record, then run the post-commit side effects. Returns
+ * the verdict of the LAST record (RW_WRITTEN with *new_out, RW_UNCHANGED or
+ * RW_FAIL) — which is what emit() returns for a batch of one. */
+static int flush_buf(sink_state *st, int *new_out) {
+  int n = st->nbuf;
+  if (new_out) *new_out = 0;
+  if (n == 0) return RW_UNCHANGED;
+  sqlite3 *h = st->db->h;
+  if (st->stmt_db != h) { sink_stmts_free(st); st->stmt_db = h; }
+  pend **b = st->buf;
+  int *res = calloc((size_t)n, sizeof *res), *isnew = calloc((size_t)n, sizeof *isnew);
+  if (!res || !isnew) {
+    /* Cannot even hold the verdicts: refuse the batch, loudly, as failed. */
+    fprintf(stderr, "[intel] %s: OOM flushing %d record(s) — counted failed\n",
+            st->source_id, n);
+    free(res); free(isnew);
+    for (int i = 0; i < n; i++) {
+      if (b[i]->is_notice) st->owed_notice++; else st->owed_rec++;
+      st->failed_total++;
+      pend_free(b[i]);
+    }
+    st->nbuf = 0; st->nbytes = 0;
+    return RW_FAIL;
+  }
+
+  long long tr0 = jo_mono_ms();
+  int bf = 0;
+  if (!txn_write(st, h, b, 0, n, res, isnew, &bf)) {
+    if (n == 1) {
+      res[0] = RW_FAIL;                 /* the per-record verdict, as before */
+    } else if (bf == 2) {
+      /* The database stayed busy through every retry: a record-at-a-time
+       * redo would wait out the same lock once per record. Counted failed. */
+      for (int i = 0; i < n; i++) res[i] = RW_FAIL;
+    } else {
+      /* One bad record (or one failed COMMIT) must not take its neighbours
+       * with it: redo the batch a record at a time. Two BEGINs refused in a
+       * row is a lock storm — busy_timeout has waited twice already — so the
+       * remainder is failed at once rather than at 5 s apiece. */
+      int storm = 0;
+      for (int i = 0; i < n; i++) {
+        if (storm >= 2) { res[i] = RW_FAIL; continue; }
+        int one_bf = 0;
+        int ok = txn_write(st, h, b, i, i + 1, res, isnew, &one_bf);
+        if (!ok) res[i] = RW_FAIL;
+        storm = one_bf ? storm + 1 : 0;
+      }
+    }
+  }
+
+  /* From here a record is either committed (res >= 0) or refused. */
+  long long tr1 = jo_mono_ms();      /* end of the write transaction(s) */
+  int last = res[n - 1], last_new = isnew[n - 1];
+  const char *ten = st->tenant_id[0] ? st->tenant_id : "legacy";
+  int nsimhash = 0;
+  for (int i = 0; i < n; i++) {
+    if (res[i] == RW_FAIL) {
+      if (b[i]->is_notice) st->owed_notice++; else st->owed_rec++;
+      st->failed_total++;
+      continue;
+    }
+    /* Rule 4b (see the block at the top of this file). Counted only once the
+     * COMMIT has succeeded, so the set holds exactly the uids that are now
+     * rows. */
+    if (seen_note(st, b[i]->uid) && b[i]->is_notice) st->seen_notice_n++;
+    if (res[i] == RW_WRITTEN) nsimhash++;
+  }
+  /* Alert matching (roadmap P0.1) — AFTER the commit, never inside it. An
+   * alert write must not be able to roll back the ingest that produced it,
+   * and a rule evaluation must see the row it is evaluating. Only new rows
+   * are evaluated; re-ingest of an unchanged item is not news. */
+  for (int i = 0; i < n; i++)
+    if (res[i] == RW_WRITTEN && isnew[i])
+      alert_eval_on_item(st->db, ten, b[i]->uid);
+  /* Near-duplicate clustering (roadmap 25). Deliberately NOT gated on is_new:
+   * an UPDATE can change title/body, and a stale fingerprint would cluster the
+   * row by text it no longer has. simhash joins a transaction that is already
+   * open on the connection, so a batch of them shares one commit instead of
+   * paying one each; a failure there leaves simhash NULL for the backfill, as
+   * it always has, and cannot touch the ingest, which is already committed. */
+  /* UNDER LOAD IT STANDS ASIDE. Measured 2026-11-29 (24 workers, 6 min): this
+   * step held the single writer 85% of the time - 3.4 ms a record against the
+   * 0.4 ms it takes to store one - and that, not the worker count, capped the
+   * fleet at ~40 runs a minute. A fingerprint is derived data and its absence
+   * (simhash IS NULL) is exactly the predicate the simhash-backfill pod reads,
+   * so when other writers are queued the rows are left to the pod. */
+  if (nsimhash > 0 && db_writer_waiters() > 0) {
+    /* A NEW row already has simhash NULL. A row whose text CHANGED carries the
+     * fingerprint of the old text, which the pod would never revisit, so it is
+     * reset to NULL here: one indexed statement a row, a few rows a batch. */
+    int stale = 0;
+    for (int i = 0; i < n; i++) if (res[i] == RW_WRITTEN && !isnew[i]) stale++;
+    if (stale > 0) {
+      sqlite3_stmt *z = NULL;
+      db_writer_enter();
+      if (sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK) {
+        if (sqlite3_prepare_v2(h, "UPDATE intel_items SET simhash=NULL WHERE uid=?1 AND simhash IS NOT NULL",
+                               -1, &z, NULL) == SQLITE_OK) {
+          for (int i = 0; i < n; i++) {
+            if (res[i] != RW_WRITTEN || isnew[i]) continue;
+            sqlite3_reset(z);
+            sqlite3_bind_text(z, 1, b[i]->uid, -1, SQLITE_TRANSIENT);
+            sqlite3_step(z);
+          }
+          sqlite3_finalize(z);
+        }
+        if (sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK)
+          sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+      }
+      db_writer_leave();
+    }
+    st->simhash_deferred += nsimhash;
+    nsimhash = 0;
+  }
+  if (nsimhash > 0) {
+    db_writer_enter();
+    int wrap = nsimhash > 1 &&
+               sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
+    for (int i = 0; i < n; i++)
+      if (res[i] == RW_WRITTEN)
+        simhash_on_item_segmented(st->db, ten, b[i]->uid, b[i]->seg_title,
+                                  b[i]->seg_body);
+    if (wrap && sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK) {
+      fprintf(stderr, "[intel] %s: simhash batch COMMIT failed (%s) — "
+                      "fingerprints left for the backfill\n", st->source_id,
+              sqlite3_errmsg(h));
+      sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    }
+    db_writer_leave();
+  }
+
+  if (st->trace)       /* JO_SINK_TRACE=1: what a flush costs, i.e. the lock hold */
+    fprintf(stderr, "[intel-trace] %s flush n=%d write_txn=%lldms post=%lldms\n",
+            st->source_id, n, tr1 - tr0, jo_mono_ms() - tr1);
+  for (int i = 0; i < n; i++) pend_free(b[i]);
+  st->nbuf = 0; st->nbytes = 0;
+  free(res); free(isnew);
+  if (new_out) *new_out = last_new;
+  return last;
+}
+
+
+static int emit_raw(struct intel_sink *self, const intel_item *it);
+static int emit_raw(struct intel_sink *self, const intel_item *it) {
+  sink_state *st = self->ctx;
+  sqlite3 *h = st->db->h;
+  /* Statements belong to a connection; a sink re-pointed at another handle
+   * (never done today) must not step a statement from the old one. */
+  if (st->stmt_db != h) { sink_stmts_free(st); st->stmt_db = h; }
+
+  int no_uid = 0;
+  pend *p = pend_make(st, it, &no_uid);
+  if (!p) return -1;
+
+  /* A refusal learned at an earlier flush is reported here, on an emit of the
+   * same kind, so the scheduler's per-call `failed=` sees it. The record being
+   * emitted now is still buffered and written normally. */
+  int owed = 0;
+  if (p->is_notice ? st->owed_notice > 0 : st->owed_rec > 0) {
+    if (p->is_notice) st->owed_notice--; else st->owed_rec--;
+    owed = 1;
+  }
+
+  if (st->batch_max <= 1) {                       /* per-record: exact answer */
+    if (!st->buf && !(st->buf = malloc(sizeof *st->buf))) { pend_free(p); return -1; }
+    st->bufcap = 1;
+    st->buf[st->nbuf++] = p;
+    int isnew = 0, notice = p->is_notice;
+    int r = flush_buf(st, &isnew);
+    if (r == RW_FAIL) {
+      /* The caller is told by the return value; it is not "owed" as well. */
+      if (notice) st->owed_notice--; else st->owed_rec--;
+      return -1;
+    }
+    return isnew ? 1 : 0;
+  }
+
+  if (st->nbuf == st->bufcap) {
+    int ncap = st->bufcap ? st->bufcap * 2 : 64;
+    pend **nb = realloc(st->buf, sizeof *nb * (size_t)ncap);
+    if (!nb) { pend_free(p); return -1; }
+    st->buf = nb; st->bufcap = ncap;
+  }
+  if (st->nbuf == 0) st->t0_ms = jo_mono_ms();
+  st->buf[st->nbuf++] = p;
+  st->nbytes += p->bytes;
+  if (st->nbuf >= st->batch_max || st->nbytes >= st->batch_bytes ||
+      (st->batch_ms > 0 && jo_mono_ms() - st->t0_ms >= st->batch_ms))
+    flush_buf(st, NULL);
+  return owed ? -1 : 0;
+}
+
 /* ── no credential in a stored record ─────────────────────────────────────
  *
  * Rows put API keys in request URLs (23 hp rows with `api_key={key}` /
@@ -602,7 +1119,6 @@ static char *secrets_scrub_locked(const char *v) {
   return cur;
 }
 
-static int emit_raw(struct intel_sink *self, const intel_item *it);
 static int emit(struct intel_sink *self, const intel_item *it) {
   pthread_mutex_lock(&g_sec_mu);
   time_t now = time(NULL);
@@ -633,416 +1149,58 @@ void intel_secrets_reset(void) {
   pthread_mutex_unlock(&g_sec_mu);
 }
 
-/* What emit_row() leaves for after the COMMIT when it runs inside a batch. */
-typedef struct {
-  char uid[UID_CAP];
-  int  ok, notice, changes, is_new;
-  char *seg_title, *seg_body;       /* owned; NULL on the unchanged path */
-} row_post;
-
-/* One record. `post` NULL: its own transaction and its after-commit work, as
- * always. `post` set: the caller holds one transaction for the whole batch,
- * so this neither begins nor commits, a failed statement undoes only itself,
- * and the after-commit work is handed back in *post. */
-static int emit_row(sink_state *st, const intel_item *it, row_post *post) {
-  sqlite3 *h = st->db->h;
-  /* Statements belong to a connection; a sink re-pointed at another handle
-   * (never done today) must not step a statement from the old one. */
-  if (st->stmt_db != h) { sink_stmts_free(st); st->stmt_db = h; }
-
-  /* uid: explicit → "<source>|<remote_key>" (see make_uid for the long-key
-   * rule). */
-  char uid[UID_CAP];
-  if (make_uid(uid, st->source_id, it) != 0) {
-    fprintf(stderr, "[intel] %s: item without uid/remote_key skipped\n",
-            st->source_id);
-    return -1;
-  }
-
-  char fetched[40]; jo_iso_now_ms(fetched, sizeof fetched);
-  int has_geo = it->has_geo;
-  const char *geom_src = has_geo ? "native" : NULL;
-  unsigned char ch[CONTENT_HASH_LEN];
-  int have_hash = content_hash(st, it, ch);
-
-  /* Is this genuinely a new row? source.h documents emit() as "1 if a NEW
-   * row, 0 if updated", but that was never true: after
-   * "INSERT ... ON CONFLICT(uid) DO UPDATE" sqlite3_changes() is 1 either
-   * way, so emit() always returned 1. One indexed PK probe makes the
-   * documented contract real.
-   *
-   * This matters now that alert_eval hangs off ingest: without it, a rule
-   * with dedup_window_sec=0 would re-fire on every scheduled refresh of an
-   * unchanged item — a collector on a 60s interval would emit an alert a
-   * minute, forever. No existing caller branches on the return value
-   * (checked across all 569 emit() call sites), so tightening it is safe.
-   *
-   * The same probe reads the row's content hash and whether it has a search
-   * index row, for the unchanged-re-fetch decision below. */
-  int is_new = 1, unchanged = 0;
-  {
-    sqlite3_stmt *ex = stmt_get(h, &st->q_probe,
-      "SELECT i.content_hash,"
-      "       EXISTS(SELECT 1 FROM intel_items_fts_uid_map m WHERE m.uid=i.uid)"
-      "  FROM intel_items i WHERE i.uid=?1");
-    if (ex) {
-      sqlite3_bind_text(ex, 1, uid, -1, SQLITE_TRANSIENT);
-      if (sqlite3_step(ex) == SQLITE_ROW) {
-        is_new = 0;
-        const void *old = sqlite3_column_blob(ex, 0);
-        unchanged = have_hash && old &&
-                    sqlite3_column_bytes(ex, 0) == CONTENT_HASH_LEN &&
-                    memcmp(old, ch, CONTENT_HASH_LEN) == 0 &&
-                    sqlite3_column_int(ex, 1);
-      }
-      sqlite3_reset(ex);
-    }
-  }
-
-  /* UNCHANGED RE-FETCH. Most scheduled runs re-read a feed that has not
-   * moved, and every one of those records used to be rewritten in full: the
-   * row and its ten-plus indexes (fetched_at is in four of them), a DELETE and
-   * re-INSERT of its FTS row — which also wiped `keywords` and sent
-   * translate.c back to re-sync it — the uid_map upsert, and a MeCab pass for
-   * simhash. Measured (tests/bench/bench_sink_rewrite.c, 20,000 records): the
-   * second, identical pass appended 2.66 GB to the WAL, 132.9 KB per record.
-   *
-   * When the stored hash says nothing changed — and the row is in the search
-   * index, so a row that lost its FTS row still self-heals here as it always
-   * did — the only write is `last_seen_at`, an unindexed column. fetched_at is
-   * deliberately NOT moved: it now means "when this content was written", which
-   * is what its readers want. The embedding pod re-examines any row whose
-   * fetched_at passes its last look (embed_pod.c, DELTA), so bumping it would
-   * re-queue every unchanged row of every scheduled feed; the time-window and
-   * date-fallback filters (COALESCE(published_at, fetched_at)) would otherwise
-   * show an undated, unchanged record as new on every refresh. The one reader
-   * that means "last time the source was fetched" — the per-source freshness
-   * in intelapi_intel_sources_view() — reads last_seen_at.
-   *
-   * `stored` counts it exactly as before (distinct uids left behind), and it
-   * is not new, so no alert fires — the same answers the full path gives. */
-  if (unchanged) {
-    sqlite3_stmt *t = stmt_get(h, &st->q_touch,
-      "UPDATE intel_items SET last_seen_at=?2 WHERE uid=?1");
-    int trc = SQLITE_ERROR;
-    if (t) {
-      sqlite3_bind_text(t, 1, uid, -1, SQLITE_TRANSIENT);
-      sqlite3_bind_text(t, 2, fetched, -1, SQLITE_TRANSIENT);
-      trc = sqlite3_step(t);
-      sqlite3_reset(t);
-    }
-    if (trc != SQLITE_DONE) {
-      fprintf(stderr, "[intel] %s: last_seen_at update failed for %s (%s) — "
-                      "row not counted\n", st->source_id, uid, sqlite3_errmsg(h));
-      return -1;
-    }
-    if (post) {
-      snprintf(post->uid, sizeof post->uid, "%s", uid);
-      post->ok = 1; post->notice = intel_item_is_notice(it);
-      return 0;
-    }
-    if (seen_add(st, uid) && intel_item_is_notice(it)) st->seen_notice_n++;
-    return 0;
-  }
-
-  /* Segmented once, used twice: the FTS mirror inside the transaction and the
-   * simhash fingerprint after it. */
-  char *seg_title = fts_segment(it->title ? it->title : "");
-  char *seg_body  = fts_segment_body(it->body);
-
-  if (!post) sqlite3_exec(h, "BEGIN", NULL, NULL, NULL);
-  sqlite3_stmt *s = stmt_get(h, &st->q_upsert, SQL_UPSERT);
-  if (!s) {
-    if (!post) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-    free(seg_title); free(seg_body);
-    return -1;
-  }
-  bind_txt(s, 1, uid);
-  bind_txt(s, 2, st->source_id);
-  bind_txt(s, 3, it->title);
-  bind_txt(s, 4, it->body);
-  bind_txt(s, 5, it->summary);
-  bind_txt(s, 6, it->link);
-  bind_txt(s, 7, it->author);
-  bind_txt(s, 8, it->lang);
-  bind_txt(s, 9, it->published_at);
-  bind_txt(s, 10, fetched);
-  bind_txt(s, 11, it->tags_json ? it->tags_json : "[]");
-  bind_txt(s, 12, it->properties_json ? it->properties_json : "{}");
-  if (has_geo) { sqlite3_bind_double(s, 13, it->lat); sqlite3_bind_double(s, 14, it->lon); }
-  else { sqlite3_bind_null(s, 13); sqlite3_bind_null(s, 14); }
-  bind_txt(s, 15, geom_src);
-  bind_txt(s, 16, has_geo ? fetched : NULL);
-  bind_txt(s, 17, it->record_type);
-  bind_txt(s, 18, it->sub_source_id);
-  bind_txt(s, 19, it->geometry_geojson);
-  bind_txt(s, 20, st->tenant_id[0] ? st->tenant_id : "legacy");
-  if (have_hash) sqlite3_bind_blob(s, 21, ch, CONTENT_HASH_LEN, SQLITE_TRANSIENT);
-  else           sqlite3_bind_null(s, 21);
-  int rc = sqlite3_step(s);
-  sqlite3_reset(s);
-  if (rc != SQLITE_DONE) {
-    if (!post) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-    else fprintf(stderr, "[intel] %s: upsert failed for %s (%s) — row not stored\n",
-                 st->source_id, uid, sqlite3_errmsg(h));
-    free(seg_title); free(seg_body);
-    return -1;
-  }
-
-  int changes = sqlite3_changes(h); /* 1 insert, or update */
-  fts_write(h, &st->fts, uid, seg_title, seg_body, it->summary, it->link,
-            it->author, it->tags_json ? it->tags_json : "[]",
-            it->properties_json ? it->properties_json : "{}");
-  /* THE COMMIT IS THE WRITE. Its return code used to be ignored, so a COMMIT
-   * that failed (SQLITE_FULL on a full volume, SQLITE_IOERR, a lock that
-   * could not be had) left emit() returning success for a row that was never
-   * written, and `stored` counting it. Roll back explicitly — some failures
-   * leave the transaction open on this connection, and the next emit's BEGIN
-   * would then fail and fold it into an unrelated row's transaction. */
-  if (post) {
-    snprintf(post->uid, sizeof post->uid, "%s", uid);
-    post->ok = 1; post->notice = intel_item_is_notice(it);
-    post->changes = changes; post->is_new = is_new;
-    post->seg_title = seg_title; post->seg_body = seg_body;
-    return (changes && is_new) ? 1 : 0;
-  }
-  if (sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK) {
-    fprintf(stderr, "[intel] %s: COMMIT failed for %s (%s) — row not stored\n",
-            st->source_id, uid, sqlite3_errmsg(h));
-    sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-    free(seg_title); free(seg_body);
-    return -1;
-  }
-  /* Rule 4b (see the block at the top of this file). Counted only once the
-   * COMMIT has succeeded, so the set holds exactly the uids that are now
-   * rows. */
-  if (seen_add(st, uid) && intel_item_is_notice(it)) st->seen_notice_n++;
-
-  /* Alert matching (roadmap P0.1) — AFTER the commit, never inside it. An
-   * alert write must not be able to roll back the ingest that produced it,
-   * and a rule evaluation must see the row it is evaluating. Only new rows
-   * are evaluated; re-ingest of an unchanged item is not news. */
-  if (changes && is_new)
-    alert_eval_on_item(st->db, st->tenant_id[0] ? st->tenant_id : "legacy", uid);
-
-  /* Near-duplicate clustering (roadmap 25). Deliberately NOT gated on is_new:
-   * an UPDATE can change title/body, and a stale fingerprint would cluster the
-   * row by text it no longer has. */
-  if (changes)
-    simhash_on_item_segmented(st->db, st->tenant_id[0] ? st->tenant_id : "legacy",
-                              uid, seg_title, seg_body);
-  free(seg_title); free(seg_body);
-
-  return (changes && is_new) ? 1 : 0;
+/* See intel.h. */
+void intel_sink_flush(intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return;
+  sink_state *st = k->ctx;
+  if (st->nbuf > 0) flush_buf(st, NULL);
 }
 
-static char *dupz(const char *x) { return x ? strdup(x) : NULL; }
-static void item_free(intel_item *c) {
-  free((char *)c->uid); free((char *)c->remote_key); free((char *)c->title);
-  free((char *)c->body); free((char *)c->summary); free((char *)c->link);
-  free((char *)c->author); free((char *)c->lang); free((char *)c->published_at);
-  free((char *)c->geometry_geojson); free((char *)c->record_type);
-  free((char *)c->sub_source_id); free((char *)c->properties_json);
-  free((char *)c->tags_json);
-  memset(c, 0, sizeof *c);
-}
-static void item_copy(intel_item *c, const intel_item *it) {
-  *c = *it;
-  c->uid = dupz(it->uid); c->remote_key = dupz(it->remote_key);
-  c->title = dupz(it->title); c->body = dupz(it->body);
-  c->summary = dupz(it->summary); c->link = dupz(it->link);
-  c->author = dupz(it->author); c->lang = dupz(it->lang);
-  c->published_at = dupz(it->published_at);
-  c->geometry_geojson = dupz(it->geometry_geojson);
-  c->record_type = dupz(it->record_type);
-  c->sub_source_id = dupz(it->sub_source_id);
-  c->properties_json = dupz(it->properties_json);
-  c->tags_json = dupz(it->tags_json);
-}
-
-/* How many times a batch the database refused as BUSY is tried again before
- * it is counted lost. $JO_SINK_BUSY_RETRIES, default 6 (with the pauses below,
- * about 20 s on top of each attempt's own busy_timeout); 0 restores the old
- * single attempt. */
-static int intel_busy_retries(void) {
-  const char *e = getenv("JO_SINK_BUSY_RETRIES");
-  if (e && *e) { int v = atoi(e); return v < 0 ? 0 : v > 50 ? 50 : v; }
-  return 6;
-}
-
-/* Write everything waiting, in ONE transaction, then do each row's
- * after-commit work. A row whose statement fails is counted and the rest of
- * the batch still commits; a COMMIT that fails loses the whole batch, and
- * every row of it is counted as failed — nothing is reported stored that is
- * not a row. */
-static pthread_mutex_t g_batch_write_mu = PTHREAD_MUTEX_INITIALIZER;
-#define BATCH_BEGIN_TRIES 10   /* x the connection's busy_timeout */
-
-static void batch_flush(sink_state *st) {
-  int n = st->batch_n;
-  if (n <= 0) return;
-  sqlite3 *h = st->db->h;
-  if (st->stmt_db != h) { sink_stmts_free(st); st->stmt_db = h; }
-  row_post *post = calloc((size_t)n, sizeof *post);
-  if (!post) {                       /* no memory for a batch: row by row */
-    for (int i = 0; i < n; i++) {
-      if (emit_row(st, &st->batch[i], NULL) < 0) st->failed++;
-      item_free(&st->batch[i]);
-    }
-    st->batch_n = 0;
-    return;
-  }
-  /* Two mechanisms, one from each session that measured this (2026-11-29 and
-   * 2026-12-01), kept together because they answer different writers.
-   * Batched sinks queue on one process-wide mutex instead of each polling
-   * SQLite's busy handler: the handler SLEEPS between tries, so with two dozen
-   * writers the database sat idle while every one of them napped, and a batch
-   * that out-waited busy_timeout was dropped. A writer outside this file (the
-   * API, a pod) can still hold the lock, so a refused BEGIN or COMMIT is
-   * retried with a growing pause ($JO_SINK_BUSY_RETRIES): the records are
-   * still in memory. The mutex is released while pausing, so one source
-   * waiting on an outside writer does not hold every other sink.
-   * Only BUSY/LOCKED is retried. SQLITE_FULL / IOERR / NOMEM roll the WHOLE
-   * transaction back, not one statement; carrying on would write the rest in
-   * autocommit and count stored rows as failed, so the batch stops there and
-   * every row of it is counted failed. */
-  pthread_mutex_lock(&g_batch_write_mu);
-  int began = 0, committed = 0, rolled_back = 0, row_fail = 0, attempts = 0;
-  int tries = intel_busy_retries();
-  for (;;) {
-    row_fail = 0;
-    int brc = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL);
-    began = brc == SQLITE_OK;
-    int crc = brc;
-    if (began) {
-      for (int i = 0; i < n; i++) {
-        if (emit_row(st, &st->batch[i], &post[i]) < 0) row_fail++;
-        if (sqlite3_get_autocommit(h)) {
-          fprintf(stderr, "[intel] %s: the batch's transaction was rolled back "
-                          "at row %d of %d (%s)\n",
-                  st->source_id, i + 1, n, sqlite3_errmsg(h));
-          rolled_back = 1;
-          break;
-        }
-      }
-      if (rolled_back) { began = 0; break; }
-      crc = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL);
-      committed = crc == SQLITE_OK;
-    }
-    if (committed) break;
-    int busy = (crc & 0xff) == SQLITE_BUSY || (crc & 0xff) == SQLITE_LOCKED;
-    if (!busy || attempts >= tries) break;
-    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-    for (int i = 0; i < n; i++) {
-      free(post[i].seg_title); free(post[i].seg_body);
-      memset(&post[i], 0, sizeof post[i]);
-    }
-    attempts++;
-    fprintf(stderr, "[intel] %s: database busy, retrying a batch of %d record(s) (attempt %d of %d)\n",
-            st->source_id, n, attempts + 1, tries + 1);
-    struct timespec ts = { attempts < 5 ? attempts : 5, 0 };
-    pthread_mutex_unlock(&g_batch_write_mu);
-    nanosleep(&ts, NULL);
-    pthread_mutex_lock(&g_batch_write_mu);
-  }
-  if (rolled_back) {
-    for (int i = 0; i < n; i++) post[i].ok = 0;
-    st->failed += n;
-  } else {
-    st->failed += row_fail;
-  }
-  if (!committed && !rolled_back) {
-    fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
-            st->source_id, n, sqlite3_errmsg(h));
-    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-  }
-  pthread_mutex_unlock(&g_batch_write_mu);
-  if (!committed) {
-    if (!rolled_back)
-      for (int i = 0; i < n; i++) if (post[i].ok || !began) st->failed++;
-  } else {
-    const char *ten = st->tenant_id[0] ? st->tenant_id : "legacy";
-    for (int i = 0; i < n; i++) {
-      if (!post[i].ok) continue;
-      if (seen_add(st, post[i].uid) && post[i].notice) st->seen_notice_n++;
-      if (post[i].changes && post[i].is_new)
-        alert_eval_on_item(st->db, ten, post[i].uid);
-    }
-    /* The fingerprints are a second write per row; one transaction for the
-     * batch's, for the same reason as the rows'. Losing it loses only the
-     * near-duplicate clustering of these rows, never the rows. */
-    pthread_mutex_lock(&g_batch_write_mu);
-    int sb = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
-    for (int i = 0; i < n; i++)
-      if (post[i].ok && post[i].changes && post[i].seg_title)
-        simhash_on_item_segmented(st->db, ten, post[i].uid,
-                                  post[i].seg_title, post[i].seg_body);
-    if (sb && sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) != SQLITE_OK)
-      sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
-    pthread_mutex_unlock(&g_batch_write_mu);
-  }
-  for (int i = 0; i < n; i++) {
-    free(post[i].seg_title); free(post[i].seg_body);
-    item_free(&st->batch[i]);
-  }
-  free(post);
-  st->batch_n = 0;
-}
-
-/* Items wait at most this long for the batch to fill (a websocket collector
- * can emit one record a minute). Checked on the next emit and at the end of
- * the run; nothing is held open in between. */
-#define BATCH_MAX_AGE_MS 2000
-
-static int emit_raw(struct intel_sink *self, const intel_item *it) {
-  sink_state *st = self->ctx;
-  if (st->batch_cap <= 0) {
-    row_post *none = NULL;
-    int r = emit_row(st, it, none);
-    return r;
-  }
-  if (st->batch_n == 0) st->batch_t0 = jo_mono_ms();
-  item_copy(&st->batch[st->batch_n++], it);
-  if (st->batch_n >= st->batch_cap ||
-      jo_mono_ms() - st->batch_t0 >= BATCH_MAX_AGE_MS)
-    batch_flush(st);
-  return 0;
-}
-
-/* The batched sink this THREAD is running a collector into, so code that is
- * about to READ what the run wrote (a camera merge reading its master row, the
- * scheduler storing a reading position) can make the pending rows visible
- * first without being handed the sink. NULL when the thread's sink does not
- * batch. */
-static __thread sink_state *t_batched;
-
-long intel_batch_flush_current(void) {
-  if (!t_batched) return 0;
-  batch_flush(t_batched);
-  return t_batched->failed;
-}
-
+/* Per-sink batch size (main's API, kept for its callers). n <= 1 writes every
+ * record at once and answers emit() exactly (JO_SINK_BATCH=1); n > 1 sets the
+ * records per transaction. Whatever is buffered is written first. The default
+ * for a sink from intel_sink_make() is JO_SINK_BATCH, so a caller that never
+ * calls this is already batched. */
 void intel_sink_set_batch(intel_sink *k, int n) {
   if (!k || !k->ctx || k->emit != emit) return;
   sink_state *st = k->ctx;
-  batch_flush(st);
-  if (n > 4096) n = 4096;
-  free(st->batch); st->batch = NULL; st->batch_cap = 0;
-  if (n > 1 && (st->batch = calloc((size_t)n, sizeof *st->batch)))
-    st->batch_cap = n;
-  if (st->batch_cap) t_batched = st;
-  else if (t_batched == st) t_batched = NULL;
+  if (st->nbuf > 0) flush_buf(st, NULL);
+  if (n > 100000) n = 100000;
+  st->batch_max = n < 1 ? 1 : n;
 }
 
-void intel_sink_flush(intel_sink *k) {
-  if (!k || !k->ctx || k->emit != emit) return;
-  batch_flush(k->ctx);
+/* The sink most recently made on THIS thread and not yet freed, so code that
+ * is about to READ what the run wrote (a camera merge reading its master row,
+ * the scheduler storing a reading position) can write the buffered rows first
+ * without being handed the sink. A stack, because a run can make another sink
+ * (a pivot's rebind) inside its own; a sink freed out of order is unlinked
+ * wherever it sits. */
+static __thread sink_state *t_cur;
+
+static void cur_unlink(sink_state *st) {
+  if (t_cur == st) { t_cur = st->prev_cur; return; }
+  for (sink_state *c = t_cur; c; c = c->prev_cur)
+    if (c->prev_cur == st) { c->prev_cur = st->prev_cur; return; }
+}
+
+long intel_batch_flush_current(void) {
+  sink_state *st = t_cur;
+  if (!st) return 0;
+  if (st->nbuf > 0) flush_buf(st, NULL);
+  return st->failed_total;
 }
 
 long intel_sink_failed(const intel_sink *k) {
-  if (!k || !k->ctx || k->emit != emit) return 0;
-  return ((const sink_state *)k->ctx)->failed;
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  return ((const sink_state *)k->ctx)->failed_total;
 }
+
+long intel_sink_failed_pending(const intel_sink *k) {
+  if (!k || !k->ctx || k->emit != emit) return -1;
+  const sink_state *st = k->ctx;
+  return st->owed_rec + st->owed_notice;
+}
+
 
 /* emit() for a sink that failed to allocate its state. This runs on every
  * collector/dispatch worker thread once per source per cycle — under real
@@ -1068,9 +1226,23 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
   }
   st->magic = SINK_MAGIC;
   st->db = db;
-  st->seen_exact = 1;
+  st->seen.max_slots = SEEN_MAX;
+  { /* JO_SINK_BATCH rules; JO_INGEST_BATCH (the older name, 0 or 1 = one
+     * record each) is read only when it is unset. */
+    int b = jo_env_int("JO_SINK_BATCH", 200, 1, 100000);
+    if (!jo_env_str("JO_SINK_BATCH", NULL)) {
+      int a = jo_env_int("JO_INGEST_BATCH", 200, 0, 100000);
+      b = a < 1 ? 1 : a;
+    }
+    st->batch_max = b;
+  }
+  st->trace       = getenv("JO_SINK_TRACE") != NULL;
+  st->batch_ms    = jo_env_int("JO_SINK_BATCH_MS", 500, 0, 600000);
+  st->batch_bytes = (size_t)jo_env_int("JO_SINK_BATCH_BYTES", 8 << 20, 1 << 16, 1 << 30);
   snprintf(st->source_id, sizeof st->source_id, "%s", source_id ? source_id : "unknown");
   if (tenant_id) snprintf(st->tenant_id, sizeof st->tenant_id, "%s", tenant_id);
+  st->prev_cur = t_cur;
+  t_cur = st;
   intel_sink k; k.ctx = st; k.emit = emit;
   return k;
 }
@@ -1082,15 +1254,17 @@ intel_sink intel_sink_make(db_handle *db, const char *source_id,
 long intel_sink_stored(const intel_sink *k, int *exact) {
   if (exact) *exact = 1;
   if (!k || !k->ctx || k->emit != emit) return -1;
-  batch_flush((sink_state *)k->ctx);   /* waiting rows are not stored yet */
+  /* The count is of COMMITTED rows, so anything still buffered is written
+   * first (the scheduler reads this before it frees the sink). */
+  intel_sink_flush((intel_sink *)k);
   const sink_state *st = k->ctx;
-  if (exact) *exact = st->seen_exact;
-  return (long)st->seen_n;
+  if (exact) *exact = !st->seen.inexact;
+  return (long)st->seen.n;
 }
 
 long intel_sink_stored_notices(const intel_sink *k) {
   if (!k || !k->ctx || k->emit != emit) return -1;
-  batch_flush((sink_state *)k->ctx);
+  intel_sink_flush((intel_sink *)k);
   const sink_state *st = k->ctx;
   return (long)st->seen_notice_n;
 }
@@ -1103,6 +1277,9 @@ int intel_sink_rebind(const intel_sink *base, const char *source_id,
   const sink_state *b = (const sink_state *)base->ctx;
   if (b->magic != SINK_MAGIC) return 0;    /* not an intel sink — refuse */
   *out = intel_sink_make(b->db, source_id, b->tenant_id[0] ? b->tenant_id : NULL);
+  /* The dispatcher counts emit()'s answer (refused / new) into its response,
+   * so a pivot sink writes per record and answers exactly. */
+  if (out->ctx) ((sink_state *)out->ctx)->batch_max = 1;
   return 1;
 }
 
@@ -1113,20 +1290,25 @@ int intel_sink_rebind_tenant(const intel_sink *base, const char *source_id,
   const sink_state *b = (const sink_state *)base->ctx;
   if (b->magic != SINK_MAGIC) return 0;    /* not an intel sink — refuse */
   *out = intel_sink_make(b->db, source_id, tenant_id);
+  /* as intel_sink_rebind: a pivot sink writes per record and answers exactly */
+  if (out->ctx) ((sink_state *)out->ctx)->batch_max = 1;
   return 1;
 }
 
 void intel_sink_free(intel_sink *k) {
   if (!k || !k->ctx) return;
   sink_state *st = k->ctx;
-  if (k->emit == emit) batch_flush(st);   /* never drop what is still waiting */
-  if (t_batched == st) t_batched = NULL;
-  free(st->batch);
+  /* A sink freed with records still buffered writes them first. A free() that
+   * dropped them would be the silent loss this file exists to prevent. Only a
+   * sink this file made has a buffer (emit_oom has no ctx at all). */
+  if (k->emit == emit) intel_sink_flush(k);
+  if (k->emit == emit) cur_unlink(st);
+  free(st->buf);
   /* Before the connection closes: sqlite3_close() refuses (SQLITE_BUSY) a
    * connection that still has prepared statements. */
   sink_stmts_free(st);
   EVP_MD_CTX_free(st->md);
-  free(st->seen);
+  seen_hset_free(&st->seen);
   free(st);
   k->ctx = NULL;
   k->emit = NULL;

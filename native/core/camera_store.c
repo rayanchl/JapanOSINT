@@ -45,7 +45,6 @@
  * if anything else ever adopts that record_type. */
 #define CAMERA_UID_LIKE CAMERA_SOURCE_ID "|%"
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* prevProps.<k> as a non-empty STRING, else NULL (=== JS `||` truthiness for
  * the merged string fields: '' and null and absent all fall through). */
@@ -185,7 +184,7 @@ int camera_upsert(db_handle *db, intel_sink *sink, cJSON *feature,
   if (!m_ctry) m_ctry = str_or_null(p, "country");
   if (!m_ctry) m_ctry = "JP";
 
-  char now_iso[40]; jo_iso_now_ms(now_iso, sizeof now_iso);
+  char now_iso[40]; jo_iso_now(now_iso, sizeof now_iso);
   const char *m_first = str_or_null(pp, "first_seen_at");
   char first_buf[40];
   if (!m_first) { snprintf(first_buf, sizeof first_buf, "%s", now_iso);
@@ -383,7 +382,7 @@ char *camera_fc_json(db_handle *db) {
   cJSON *fc = cJSON_CreateObject();
   cJSON_AddStringToObject(fc, "type", "FeatureCollection");
   cJSON_AddItemToObject(fc, "features", features);
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();        /* getAllCameras _meta block */
   cJSON_AddStringToObject(meta, "source", "camera_store");
   cJSON_AddNumberToObject(meta, "recordCount", count);

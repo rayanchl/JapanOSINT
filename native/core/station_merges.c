@@ -5,9 +5,11 @@
 #include "llm_fault.h"
 #include "prompts.h"
 #include "httpclient.h"
+#include "../lib/joenv.h"
 #include "../lib/vecindex.h"       /* vecindex_served_model: GET /v1/models */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
+#include <limits.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -81,11 +83,9 @@ void station_merges_migrate(db_handle *db) {
 /* ---- the judge ---------------------------------------------------------- */
 
 int station_merges_judge_budget(void) {
-  const char *e = getenv("JO_STATION_JUDGE_MAX");
-  if (!e || !*e) return SM_BUDGET_DEFAULT;
-  char *end = NULL;
-  long v = strtol(e, &end, 10);
-  if (!end || end == e || *end || v < 0) return SM_BUDGET_DEFAULT;
+  /* One typed reader (lib/joenv.h): unset/empty/garbage/negative -> the
+   * default (strict), above the cap -> the cap. */
+  long v = jo_env_long_strict("JO_STATION_JUDGE_MAX", SM_BUDGET_DEFAULT, 0, LONG_MAX);
   return v > SM_BUDGET_MAX ? SM_BUDGET_MAX : (int)v;
 }
 
@@ -247,9 +247,7 @@ int station_merges_judge(db_handle *db, const station_merge_pair *pairs, int n,
     http_client_free(http);
     return -1;
   }
-  int timeout = 30000;
-  { const char *e = getenv("LLM_TIMEOUT_MS");
-    if (e && atoi(e) > 0) timeout = atoi(e); }
+  int timeout = jo_env_int_strict("LLM_TIMEOUT_MS", 30000, 1, INT_MAX);
 
   int nasked = 0, nrec = 0, nbad = 0, deferred = 0;
   for (int i = 0; i < n && nasked < budget; i++) {

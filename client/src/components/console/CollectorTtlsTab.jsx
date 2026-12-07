@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { LuRefreshCw, LuRotateCcw, LuSave, LuPlus } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
@@ -36,7 +36,8 @@ function TtlRow({ row, meta, onChanged }) {
   const [draft, setDraft] = useState(String(row.ttl_ms));
   const [busy, setBusy] = useState(null);
   const [err, setErr] = useState(null);
-  useEffect(() => { setDraft(String(row.ttl_ms)); }, [row.ttl_ms]);
+  const [prevTtl, setPrevTtl] = useState(row.ttl_ms);
+  if (prevTtl !== row.ttl_ms) { setPrevTtl(row.ttl_ms); setDraft(String(row.ttl_ms)); }
   const invalid = validateTtl(draft, meta.min_ttl_ms, meta.max_ttl_ms);
   const dirty = !invalid && Number(draft) !== row.ttl_ms;
   const path = `/api/admin/collector-ttls/${encodeURIComponent(row.key)}`;
@@ -81,12 +82,13 @@ function TtlRow({ row, meta, onChanged }) {
 
 export default function CollectorTtlsTab() {
   const { data, error, loading, reload } = useApi('/api/admin/collector-ttls');
-  const [rows, setRows] = useState([]);
+  const [rows, setRows] = useState(() => (Array.isArray(data?.data) ? data.data : []));
   const [newKey, setNewKey] = useState('');
   const [newTtl, setNewTtl] = useState('');
   const [addBusy, setAddBusy] = useState(false);
   const [addErr, setAddErr] = useState(null);
-  useEffect(() => { setRows(Array.isArray(data?.data) ? data.data : []); }, [data]);
+  const [prevData, setPrevData] = useState(data);
+  if (prevData !== data) { setPrevData(data); setRows(Array.isArray(data?.data) ? data.data : []); }
   const meta = data?.meta || { min_ttl_ms: 60000, max_ttl_ms: 86400000, default_ttl_ms: 900000 };
 
   const changed = (key, row) => setRows((rs) => (row ? rs.map((r) => (r.key === key ? row : r)) : rs.filter((r) => r.key !== key)));
@@ -103,9 +105,9 @@ export default function CollectorTtlsTab() {
 
   return (
     <div className="space-y-4">
-      <Section label="Set a source's cache TTL">
+      <Section label="Set a source&apos;s cache TTL">
         <div className="text-[11px] text-osint-muted mb-2">
-          The key is a registered source id. Allowed: {humanMs(meta.min_ttl_ms)} to {humanMs(meta.max_ttl_ms)} (the cache's own clamp); without a row a source uses {humanMs(meta.default_ttl_ms)}. {meta.applies ? `Applies to ${meta.applies}.` : ''}
+          The key is a registered source id. Allowed: {humanMs(meta.min_ttl_ms)} to {humanMs(meta.max_ttl_ms)} (the cache&apos;s own clamp); without a row a source uses {humanMs(meta.default_ttl_ms)}. {meta.applies ? `Applies to ${meta.applies}.` : ''}
         </div>
         <div className="flex items-end gap-2 flex-wrap">
           <Field label="Source id" className="flex-1 min-w-[12rem]"><Input mono aria-label="new source id" value={newKey} onChange={(e) => setNewKey(e.target.value)} /></Field>
