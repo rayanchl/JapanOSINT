@@ -317,7 +317,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "GITHUB_CODE_SEARCH",
                         "GitHub code search",
                         (const char *const[]){"GITHUB_TOKEN", "GITHUB_API_TOKEN", NULL},
-                        "https://api.github.com/search/code", NULL);
+                        NULL, "a GitHub personal access token");
   }
   cJSON *gr = github_repos(ctx->http, q);
   g_gh_hdr_tl[0] = NULL;                    /* never send the GitHub token to GitLab */

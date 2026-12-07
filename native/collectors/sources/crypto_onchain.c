@@ -149,7 +149,8 @@ static int defi_run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_Delete(data);
   cJSON_Delete(bal);
   if (tx) cJSON_Delete(tx);
-  return e > 0 ? 0 : -1;
+  (void)e;                     /* a sink refusal is the sink's to report */
+  return 0;
 }
 
 /* Every transaction of an Ethereum address, newest first. Exposed for the

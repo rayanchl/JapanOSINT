@@ -171,13 +171,16 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int vr = jo_virustotal_lookup(ctx, sink, svc);
   jo_acc(vr, &n, &failed);
   if (vr >= 0 && jo_env("VIRUSTOTAL_API_KEY")) answered = 1;
-  const char *mbkey = jo_env("ABUSECH_AUTH_KEY");
+  /* abuse.ch's one credential, under the three names this tree reads it by
+   * (lib/threatintel.c: ABUSE_CH_AUTH_KEY; threatfeeds_world.c: the other two). */
+  const char *mbkey = jo_env("ABUSE_CH_AUTH_KEY");
+  if (!mbkey) mbkey = jo_env("ABUSECH_AUTH_KEY");
   if (!mbkey) mbkey = jo_env("MALWAREBAZAAR_AUTH_KEY");
   cJSON *vt = NULL;
   cJSON *mb = NULL;
   if (!mbkey)
     jo_needs_credential(sink, svc, "MalwareBazaar",
-                        (const char *const[]){"ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL},
+                        (const char *const[]){"ABUSE_CH_AUTH_KEY", "ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL},
                         "https://mb-api.abuse.ch/api/v1/", "free abuse.ch account");
   else {
     mb = query_malwarebazaar(ctx->http, hash, mbkey);

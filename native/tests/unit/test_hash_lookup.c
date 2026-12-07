@@ -13,7 +13,7 @@
 
 int main(void) {
   printf("test_hash_lookup\n");
-  unsetenv("VIRUSTOTAL_API_KEY"); unsetenv("ABUSECH_AUTH_KEY"); unsetenv("MALWAREBAZAAR_AUTH_KEY");
+  unsetenv("VIRUSTOTAL_API_KEY"); unsetenv("ABUSECH_AUTH_KEY"); unsetenv("MALWAREBAZAAR_AUTH_KEY"); unsetenv("ABUSE_CH_AUTH_KEY");
   http_client *h = http_client_new();
   pa_cap c = {0};
   intel_sink sink = { &c, pa_emit };
