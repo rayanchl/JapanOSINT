@@ -161,6 +161,12 @@ static int phone_run(const source_ctx *ctx, intel_sink *sink,
                      const char *service, const char *tags, int mode) {
   const char *phone = ctx->entity;
   if (!phone || !*phone) return 0;
+  /* Digits and phone punctuation only. normalize_phone() keeps the digits of
+   * anything, so CVE-2021-44228 became +202144228 (Egypt) and a pair of
+   * coordinates a 13-digit number, each answered with success=1 (pivot sweep
+   * 2026-12-04, finding D; tests/unit/test_digit_pivots.c). */
+  for (const char *p = phone; *p; p++)
+    if (!isdigit((unsigned char)*p) && !strchr("+ -().", *p)) return 0;
   char norm[32]; normalize_phone(phone, norm, sizeof norm);
   size_t digit_count = strlen(norm) - (norm[0] == '+' ? 1 : 0);
   if (digit_count < 7 || digit_count > 15) return 0;  /* not a phone → honest empty */

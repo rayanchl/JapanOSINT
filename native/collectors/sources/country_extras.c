@@ -14,13 +14,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include "_jp_osint.inc"
+#include "core/route_types.h"
 
 
 static int run_de_postal(const source_ctx *ctx, intel_sink *sink, const char *raw) {
-  char code[16]; int i = 0;
-  for (const char *p = raw; *p && i < 15; p++) if (isdigit((unsigned char)*p)) code[i++] = *p;
-  code[i] = 0;
-  if (i < 4) { fprintf(stderr, "[DE_POSTAL] entity must be a German postal code\n"); return 0; }
+  /* EXACTLY five digits (an optional "D-" prefix allowed): reading the
+   * digits of anything asked OpenPLZ about 8888 for 8.8.8.8 (pivot sweep
+   * 2026-12-04, finding D; tests/unit/test_digit_pivots.c). */
+  char code[16];
+  if (!route_digits_exact(raw, 5, code, sizeof code)) {
+    fprintf(stderr, "[DE_POSTAL] entity must be a five-digit German postal code\n");
+    return 0;
+  }
   int n = 0;
   /* Page walk: OpenPLZ paginates, and reading page 1 only threw away
    * every locality past the 20th (docs/SOURCE_EXHAUSTIVENESS.md). Stop

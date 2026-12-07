@@ -1606,7 +1606,11 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 115,762** (2026-12-06, `make source-count` on the
+**The registered count is 115,767** (2026-12-07, `make source-count` on the
+merge of main's 114,560 — its batch 72 of five NHS prescribing rows and the
+camera pass, which added one row and removed one — with this branch's 115,762,
+the binary's registry agreeing, both floors re-recorded). It was **115,762** on
+2026-12-06, `make source-count` on the
 merge of main's 114,555 with this branch, the binary's registry agreeing with
 0 duplicates, 0 dropped and 0 never-runs, both floors re-recorded from that
 build): main's 114,555 plus this branch's 1,207 — the DKAN, Medicaid and WFS
@@ -1806,6 +1810,30 @@ emitted and stored under a page brake; 235 read their table whole each run and
   publish no row id, `rowIds=true` adds `record_number`, and the sort on it is
   validated (an unknown column is HTTP 400) where an unknown PARAMETER is
   ignored — so the validation of the value is the evidence the order holds.
+
+**Main's count was 114,560** (2026-12-06, `make source-count`, both
+floors re-recorded): 114,555 plus **batch 72's five NHS prescribing rows**
+(`collectors/pivot/table/hp3b72_nhsbsa_epd.c`,
+`docs/verified-sources-batch72.tsv`). The English Prescribing Data is one
+~18-million-line table a month, too large for one response, so it is read
+through the NHSBSA portal's SQL endpoint, which answers one table per request:
+every line of the newest month as a keyset walk on a SHA-256 of each line
+(18,028,354 distinct of 18,028,356 in June 2025), 20,000 lines a request over
+a cycle of runs; monthly totals per prescriber and per substance for every
+month since January 2014, walking back one month a request on a computed
+`PREV_MONTH`; and lookups by prescriber and by drug. Three engine additions,
+each in `hptest` 68–68f (66–66f on main; renumbered in
+the merge because this branch's Overpass tests already held 66): **`index_capture`** turns the edition a landing page
+names into `{idx}`; **`snapshot`** makes a cycling row a mirror of one edition —
+the position carries the cycle's start, and when the edition has been read
+whole the source's rows not seen since then are deleted (`core/supersede.c`,
+`source_ctx.supersede`, `test_supersede`), keeping any row a case, annotation,
+alert, evidence or media row references; **`{qsql}`** escapes an entity for a
+quoted SQL string. **A snapshot row holds one month, about 55 GB, and both
+months coexist while the new one is read.** Not measured: a whole-month cycle
+end to end (~902 requests over about nine runs), and what the embedding pod does
+with 18 million new rows a month.
+
 
 **Main's count was 114,555** (2026-12-06, `make source-count` on the
 merge with main's 114,418, the binary's registry agreeing with 0 duplicates,
@@ -7159,6 +7187,97 @@ of the seven defects were. Anything behind a key: 194 pivots answered
 `local_egress` (55 calls here) is a verdict about the machine the sweep ran
 on. And a recoverable UBSan report in vendored `third_party/sqlite3.c`
 (`balance_nonroot`) is carried as a flag, not as a finding against this tree.
+
+## Pivot repair: the right sample, then the cause (2026-12-06)
+
+**Half of what the first pivot sweep filed as failing was the sweep's own
+sample.** It asked 1,864 unlabelled pivots the word `Toyota`, so a detail
+endpoint asked for a case number answered 404 and a crate registry answered
+"no such crate". The repair read each pivot that answered nothing usable —
+URL template, bound parameter, description, the collector — and recorded
+what it takes where routing reads it too: **`core/route_labels.def`**, rows
+of `RL("ID", "primary|accepted", "sample")` appended to `core/route_types.c`'s
+hand table (canonical order untouched). Eight types joined the vocabulary —
+`tax_id`, `vehicle` (the analysis schema's names), `document`, `package`,
+`security`, `date`, `country`, `identifier` (the source's own record id) —
+none with a shape, so no menu changes; they make a pivot refusable for a
+shaped value it does not take, and they carry a sample. **A sample is kept
+only when a live call with it answered DATA** (an id from the publisher's
+own listing, a company's published registration number, a well-known
+package; never a private individual). `--list-pivots` prints `route_types`
+and `route_sample`; `pivot_sweep.py` asks a row's own sample first.
+`test_route_types` checks each sample against its own label and hp gate.
+Labelled pivots: **297 → 918** (of 2,278 after batch 70), 520 table rows
+with a verified sample.
+
+**Measured by sweeping all 2,231 again** (`docs/pivot-repair-2026-12-06.md`,
+per-pivot TSV beside it), per-pivot best outcome before → after: `DATA`
+728 → **1,250**, `NO_DATA` 633 → 339, `FETCH_FAILED` 459 → 256,
+`SERVICE_ERROR` 176 → 156, `TIMEOUT` 18 → 15, `NOT_ASKED` 23 → 21, `GATED`
+194 unchanged (not called). **550 recovered to DATA, 508 of them by their
+own sample.** 28 went the other way: 7 are the gates below refusing the
+wrong-type value that had been their only "success", 4 honest misses on a
+new sample, 17 a 429/5xx/egress on the day. No sanitizer report with an
+in-tree frame (45 calls carry the known vendored-SQLite UBSan note).
+
+**Repairs by cause, each read off the actual answer** (`docs/pivot-repair-
+2026-12-06.md` has the evidence per row): a request the row wrote wrong —
+`AS{q}` turned the gate-admitted `AS2497` into `ASAS2497` on two BGP pages,
+`{q}` encoded the slash of `owner/repo` that OpenSSF Scorecard routes on;
+an upstream's own "nothing matched" read as a refusal — **openFDA answers
+every empty search 404 `"No matches found!"`**, now a declared empty like
+FDSN's wording (hptest 46g), which turned 28 `FETCH_FAILED` into honest
+answers; endpoints that moved on the same publisher — UKRI GtR (`/gtr/api/`
+and its own JSON media type), CFPB (drop `format=json`, now a 404),
+rechtsinformationen.bund.de (the 410 names `/v1/rechtsprechung`); seven
+hosts that omit their intermediate got it in `data/tls/extra-intermediates.pem`
+(six AIA certificates, each chained to the system store — two Let's Encrypt
+YR/YE hosts were not, their roots are not in it). **Seven
+marked down** under rule 1b, each read on 12-04 and again on 12-06: a
+retired RIPEstat data call, OpenAQ v1/v2 (v3 is keyed), MyJVN (404 for every
+method), Keybase `discover.json`, RansomLook's search endpoint, the Estonian
+Land Board's `/ky/` path (410, no forwarding address).
+**Still failing, and why** (of 2,231): 339 answered nothing for the sample
+(mostly HTML search pages and catalogues), 84 HTTP 400/404 (an id-taking row
+with no verified sample yet), 79 refused 401/403 and 76 bot walls (not
+bisected), 54 this container's egress, 43 transport/TLS handshake, 24 5xx,
+19 rate-limited (no gap added without a measurement), 21 `NOT_ASKED`.
+
+**The behavioural findings of 2026-12-04, each pinned by a test that fails
+on the old code:** the four `BREACH_INDEX_*` now answer a miss with a
+`collector-status-notice` (status `no_data`) saying whether an index of that
+type is loaded at all, and do not look up a value of the wrong type
+(`test_breach_index_svc`); digit-reading pivots — RO/PL/VN tax ids, AT/CH/DE
+postcodes, CWE, the phone pivots — refuse a value with another type's shape
+via `route_shape_foreign()` / `route_digits_exact()`, and `DATA_EXTRACTOR`
+no longer finds an SSN inside a phone number (`test_digit_pivots`, 13 checks
+that fail before); an ETH/BTC-gated row's `address=` is the wallet, not a
+place (`test_source_card`); the DoH rows read `Answer`, not the echoed
+`Question` (hptest 10c); callook's `{"status":"INVALID"}` is not a licence
+(10d); ORSR declares windows-1250 (10e) and Bluesky cuts at a character
+(`jo_snprintf_utf8`, `test_utf8_fmt`). The documentation half: 41 credentials
+behind GATED pivots were on no page because hpengine reads `.key_env` at run
+time; `gen_env_doc.py` now scans it (34 of the 41 documented).
+
+**The owner's five follow-ups (same day), each with a failing-first test:**
+`RIPE_WHOIS_SEARCH` takes only `AS3333`-shaped values; an anchor whose
+visible text is a URL is labelled by its `title` attribute (CONSOB stored
+its hits' printed links); `NASA_CMR_GRANULES` asks by collection
+`short_name`; **`{qa}`/`{qb}`** split a `system:name` entity for an endpoint
+with two path identifiers (`DEPSDEV_V3_PACKAGE`), and `NBP_RATE_HISTORY`
+asks the API's maximum 255; the six new types are in the schema enum, the
+extraction grammar and the prompt (pinned by `test_route_types`). Left:
+`US_NHTSA_INVESTIGATIONS` — the API has no recalls-by-make query and a hop
+with three fields per request is not expressible.
+
+**What it does not show.** `--rejudge` of the first sweep's 2,845 recorded
+answers through today's code: 0 changed — the replay re-decides the
+dispatcher's verdict from the recorded records, and every fix here is in a
+collector or the engine's fetch, which a replay does not re-run; the new
+sweep is what measured them. The routing evaluation could not be re-run
+meaningfully here (no embedding server: 0 of 63 queries ranked, so the typed
+menu was not exercised). Bot walls (403/JS challenges) and rate limits were
+not bisected.
 
 ## Embedding pipeline and tenancy (audit of 2026-10-02)
 

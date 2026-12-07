@@ -27,7 +27,12 @@ static const hp_source HP3B21_DELAW[] = {
     .record_type = "court-decision",
     .tags = "\"germany\",\"court\",\"caselaw\",\"ecli\",\"bmj\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://testphase.rechtsinformationen.bund.de/v1/case-law?searchTerm={q}&size=100",
+    /* /v1/rechtsprechung, not /v1/case-law: the old path answers 410 with
+     * {"code":"gone","message":"This endpoint has been removed. Use
+     * /v1/rechtsprechung?… instead."} (pivot sweep 2026-12-04, re-read
+     * 2026-12-06). Same hydra collection, same member[].item fields
+     * (documentNumber, headline, titleLine): 604 decisions for Datenschutz. */
+    .url = "https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung?searchTerm={q}&size=100",
     .array_path = "member",
     .body_keys = "item.titleLine",
     .date_keys = "item.decisionDate",

@@ -192,8 +192,13 @@ static const hp_source HP_RESEARCH[] = {
     .name_ja = "英国UKRI 研究助成データ", .category = "research",
     .portal = "https://gtr.ukri.org", .record_type = "research-grant",
     .tags = "\"research\",\"funding\",\"uk\"", .free_tier = 1,
-    .url = "https://gtr.ukri.org/api/organisations?q={q}&p=1&s=25",
-    .headers = { "Accept: application/json", NULL },
+    /* /gtr/api/, with GtR's own JSON media type (2026-12-06): /api/ now
+     * answers 404 from the portal's own router ("path":"/gtr.portal/api/
+     * organisations"), /gtr/api/ answers XML by default and JSON for this
+     * Accept. The q filter is honoured: 41,378 organisations for
+     * "University of Oxford" of 97,102 unfiltered. */
+    .url = "https://gtr.ukri.org/gtr/api/organisations?q={q}&p=1&s=25",
+    .headers = { "Accept: application/vnd.rcuk.gtr.json-v7", NULL },
     .array_path = "organisation", .title_keys = "name", .id_keys = "id",
     .page_param = "p", .page_start = 1,
     .description = "UK Research and Innovation funding data — organisations, the "

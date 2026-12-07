@@ -180,6 +180,9 @@ static const char *const ENTITY_TYPES_PROMPT =
   "- IDENTITY: ssn, passport, license, national_id, tax_id\n"
   "- TECHNICAL: hash, cve, api_key, jwt, uuid, file_path, registry\n"
   "- DEVICE: imei, imsi, serial, barcode, qr\n"
+  /* 2026-12-06: the pivot labels' own types (core/route_types.h), so the
+   * model can name what the labelled pivots take */
+  "- REFERENCE: document, package, security, date, country, identifier\n"
   "- OTHER: image, keyword, unknown\n";
 
 /* ── prompt_analysis — createAnalysisPrompt(query, servicesList) ──────── */

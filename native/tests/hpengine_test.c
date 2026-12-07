@@ -277,16 +277,27 @@ static void res_capture(const struct source_ctx *ctx, const char *token) {
   g_res_set = 1;
   snprintf(g_res_out, sizeof g_res_out, "%s", token ? token : "");
 }
+static int g_sup_calls;
+static long long g_sup_start;
+static long long sup_capture(const struct source_ctx *ctx, long long cycle_start) {
+  (void)ctx;
+  g_sup_calls++;
+  g_sup_start = cycle_start;
+  return 7;
+}
 static int run_source_resume(const char *id, const char *entity,
                              const char *resume_in) {
   g_ncap = 0;
   g_res_set = 0;
   g_res_out[0] = 0;
+  g_sup_calls = 0;
+  g_sup_start = 0;
   const source_def *d = find_def(id);
   if (!d) { printf("FAIL  no such source %s\n", id); g_fail++; return -99; }
   intel_sink sink = { .ctx = NULL, .emit = cap_emit };
   source_ctx ctx = { .source_id = id, .entity = entity,
-                     .resume_in = resume_in, .resume_out = res_capture };
+                     .resume_in = resume_in, .resume_out = res_capture,
+                     .supersede = sup_capture };
   return d->run(&ctx, &sink);
 }
 
@@ -375,6 +386,19 @@ static const hp_source T[] = {
     .next_path = "next_page_token",
     .next_body = "{\"pkg\":\"{Q}\",\"page_token\":\"{v}\"}", .page_max = 5,
     .record_type = "t-bodycur", .free_tier = 1, .description = "d" },
+  /* 68. A snapshot of one EDITION: the edition is read off an index page
+   * (index_capture), the walk cycles, and a completed cycle supersedes. */
+  { .id = "T_SNAP", .name = "snapshot of the newest edition",
+    .index_url = "https://x.test/edidx", .index_href_must = "/ed_", .index_capture = "/ed_",
+    .url = "https://x.test/sn?ed={idx}&all=1",
+    .array_path = "items", .title_keys = "name", .id_keys = "id",
+    .page_param = "offset", .page_size = 2, .page_max = 2, .page_resume = 1,
+    .snapshot = 1, .interval = 3600,
+    .record_type = "t-snap", .free_tier = 1, .description = "d" },
+  /* 68f. An entity inside a quoted SQL string. */
+  { .id = "T_QSQL", .name = "sql literal", .url = "https://x.test/sql?w='{qsql}'",
+    .array_path = "rows", .id_keys = "id", .record_type = "t-qsql",
+    .free_tier = 1, .description = "d" },
   /* 65c. The control: the same row without next_body. */
   { .id = "T_BODY_CURSOR_OFF", .name = "body cursor, undeclared", .url = "https://x.test/bq",
     .post_body = "{\"pkg\":\"{Q}\"}", .array_path = "vulns", .id_keys = "id",
@@ -2119,6 +2143,142 @@ int main(void) {
      "UK_CH_PSC built the documented CH path");
   ok(strstr(g_cap[0].props, "natures_of_control.0") != NULL,
      "PSC control bands preserved in properties");
+
+  /* 10c. A DoH answer is the Answer section, not the echoed Question
+   *      (2026-12-06). Cloudflare's and Google's JSON DNS answers carry two
+   *      arrays of one element each for a single A record — "Question" (the
+   *      request echoed back) first, then "Answer" — and with no array_path
+   *      the engine mined the first: the pivot sweep stored
+   *      {"name":"github.com","type":1} for github.com and DISCARDED the
+   *      address (rule 2), with its own shape notice naming "Answer" as the
+   *      runner-up. Shipped rows from hp3_netintel2.c, the measured body. */
+  static const char *const doh_rows[] = { "CLOUDFLARE_DNS_QUERY", "GOOGLE_DNS_QUERY", NULL };
+  for (int k = 0; doh_rows[k]; k++) {
+    fx_reset();
+    fx_add("name=github.com", 200,
+      "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,"
+      "\"CD\":false,\"Question\":[{\"name\":\"github.com\",\"type\":1}],"
+      "\"Answer\":[{\"name\":\"github.com\",\"type\":1,\"TTL\":19,"
+      "\"data\":\"140.82.113.3\"}]}");
+    rc = run_source(doh_rows[k], "github.com");
+    int got_addr = 0, shape = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (strstr(g_cap[i].props, "140.82.113.3")) got_addr = 1;
+      if (!strcmp(g_cap[i].rtype, "collector-shape-notice")) shape = 1;
+    }
+    char what[160];
+    snprintf(what, sizeof what, "10c: %s stores the Answer (the address), "
+             "not the echoed Question, and needs no shape guess", doh_rows[k]);
+    ok(rc == 0 && got_addr && !shape, what);
+  }
+
+  /* 10d. callook.info's answer for a callsign that is not licensed is
+   *      {"status":"INVALID"} at HTTP 200, and with nothing requiring a
+   *      licence field the engine stored it as one radio-licence record,
+   *      success=1 (pivot sweep 2026-12-04, finding C, for "Toyota"). The
+   *      measured bodies, on the shipped row. */
+  fx_reset();
+  fx_add("callook.info/TOYOTA/json", 200, "{\n    \"status\": \"INVALID\"\n}");
+  rc = run_source("CALLOOK_FCC_CALLSIGN", "Toyota");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 0, "10d: callook's INVALID answer is not a licence record"); }
+  fx_reset();
+  fx_add("callook.info/W1AW/json", 200,
+    "{\"status\":\"VALID\",\"type\":\"CLUB\",\"current\":{\"callsign\":\"W1AW\","
+    "\"operClass\":\"\"},\"name\":\"ARRL HQ OPERATORS CLUB\"}");
+  rc = run_source("CALLOOK_FCC_CALLSIGN", "W1AW");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++)
+      if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 1, "10d: …and a VALID licence still is one"); }
+
+  /* 10e. ORSR serves windows-1250 (its own meta tag says so; no charset in
+   *      the Content-Type header) and the row declared none, so a title like
+   *      "SLOVENSKÁ" was stored as raw cp1250 bytes — invalid UTF-8 a strict
+   *      reader of the column fails on (pivot sweep 2026-12-04, finding E).
+   *      The shipped row from hp2_eu_central.c; 0xC1 is cp1250 'Á'. */
+  fx_reset();
+  fx_add("orsr.sk/hladaj_subjekt.asp", 200,
+    "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; "
+    "charset=windows-1250\"></head><body><a href=\"vypis.asp?ID=1&SID=2&P=0\">"
+    "SLOVENSK\xC1 SPORITE\xA4\xD2" "A, a.s.</a></body></html>");
+  rc = run_source("SK_ORSR_EXTRACT", "SLOVENSK");
+  { int found = 0, valid = 1;
+    for (int i = 0; i < g_ncap; i++) {
+      if (!strncmp(g_cap[i].rtype, "collector-", 10)) continue;
+      if (strstr(g_cap[i].title, "SLOVENSK\xC3\x81")) found = 1;   /* Á in UTF-8 */
+      if (!csv_is_utf8(g_cap[i].title, strlen(g_cap[i].title))) valid = 0;
+    }
+    ok(rc == 0 && found && valid,
+       "10e: SK_ORSR_EXTRACT transcodes windows-1250 before storing a title"); }
+
+  /* 10f. AN ANCHOR WHOSE VISIBLE TEXT IS A URL is not labelled by it
+   *      (2026-12-06). CONSOB's Liferay search renders each hit as
+   *      <a title="Pagina: NAME"><span>https://…port...</span><h2>NAME</h2></a>,
+   *      and IT_CONSOB_WARNINGS stored "https://www.consob.it/…port...COM_TOYOTA
+   *      TSUSHO METALS LTD" as the title — read by the first pivot sweep as a
+   *      link and nothing else (finding C). The anchor's own title attribute
+   *      names it; an ordinary text anchor keeps its text. */
+  fx_reset();
+  fx_add("/h?q=", 200,
+    "<html><body><a href=\"/rec/1\" title=\"Pagina: ACME METALS LTD\">"
+    "<span>https://x.test/rec/1?p_p_id=very_long_portlet...</span>"
+    "<h2>ACME METALS LTD</h2></a>"
+    "<a href=\"/rec/2\" title=\"ignored tooltip\">Plain Record Title</a></body></html>");
+  rc = run_source("T_HTML", "x");
+  { int url_title = 0, named = 0, plain = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      if (!strncmp(g_cap[i].title, "http", 4)) url_title = 1;
+      if (strstr(g_cap[i].title, "ACME METALS LTD")) named = 1;
+      if (!strcmp(g_cap[i].title, "Plain Record Title")) plain = 1;
+    }
+    ok(rc == 0 && named && !url_title,
+       "10f: an anchor whose text is a URL takes its title attribute as the label");
+    ok(plain, "10f: …and a text anchor keeps its own text"); }
+
+  /* 10g. NASA_CMR_GRANULES asked the CMR for granules by free keyword, which
+   *      it refuses across all collections ("The CMR does not allow querying
+   *      across granules in all collections…", HTTP 400 — pivot sweep
+   *      2026-12-04/06). Granules are asked by the collection's short name. */
+  fx_reset();
+  fx_add("granules.json?short_name=MOD11A1", 200,
+    "{\"feed\":{\"entry\":[{\"id\":\"G1\",\"title\":\"MOD11A1.A2000055.h12v10\","
+    "\"time_start\":\"2000-02-24T00:00:00.000Z\"}]}}");
+  fx_add("granules.json?keyword=", 400,
+    "{\"errors\":[\"The CMR does not allow querying across granules in all collections.\"]}");
+  rc = run_source("NASA_CMR_GRANULES", "MOD11A1");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 1, "10g: NASA_CMR_GRANULES asks for a collection's granules by short name"); }
+
+  /* 10h. TWO PARAMETERS FROM ONE ENTITY (2026-12-06). DEPSDEV_V3_PACKAGE
+   *      was /systems/{ql}/packages/{q} — the whole entity as the system AND
+   *      as the package; NBP_RATE_HISTORY /rates/a/{ql}/last/{qd} — the
+   *      currency code and a count from the same string. {qa}/{qb} split a
+   *      "system:name" entity; NBP's count is the API's own maximum. Both
+   *      shipped rows (hptest links hp3b19_cyber.c and hp3b19_finance.c). */
+  fx_reset();
+  fx_add("/v3/systems/npm/packages/%40types%2Fnode", 200,
+    "{\"packageKey\":{\"system\":\"NPM\",\"name\":\"@types/node\"},\"versions\":["
+    "{\"versionKey\":{\"version\":\"20.0.0\"}},{\"versionKey\":{\"version\":\"20.1.0\"}}]}");
+  rc = run_source("DEPSDEV_V3_PACKAGE", "npm:@types/node");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 2 && strstr(g_last_url, "/systems/npm/packages/%40types%2Fnode"),
+       "10h: DEPSDEV_V3_PACKAGE puts the system and the name in their own places"); }
+  fx_reset();
+  rc = run_source("DEPSDEV_V3_PACKAGE", "react");
+  ok(g_ncalls == 0, "10h: …and a bare name, with no system, is not asked");
+  fx_reset();
+  fx_add("/rates/a/usd/last/255", 200,
+    "{\"table\":\"A\",\"currency\":\"dolar ameryka\u0144ski\",\"code\":\"USD\",\"rates\":["
+    "{\"no\":\"233/A/NBP/2025\",\"effectiveDate\":\"2025-11-28\",\"mid\":3.6577}]}");
+  rc = run_source("NBP_RATE_HISTORY", "USD");
+  { int recs = 0;
+    for (int i = 0; i < g_ncap; i++) if (strncmp(g_cap[i].rtype, "collector-", 10)) recs++;
+    ok(rc == 0 && recs == 1, "10h: NBP_RATE_HISTORY asks a currency code for the API's maximum of 255"); }
 
   /* 10b. the page CEILING, on pages that differ: three distinct pages against
    *      page_max=3 is a walk cut short, and that is disclosed as a truncation
@@ -4876,6 +5036,22 @@ int main(void) {
   ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
      "46f: a plain-text 404 saying 'no data available' is still an honest empty");
 
+  /* 46g. openFDA's own "nothing matched" (2026-12-06). Every api.fda.gov
+   *      search that matches nothing answers HTTP 404 with
+   *        {"error":{"code":"NOT_FOUND","message":"No matches found!"}}
+   *      — measured for drug/label?search=Toyota and drug/shortages?search=
+   *      amoxicillin — and the pivot sweep filed 20+ openFDA pivots as
+   *      FETCH_FAILED "the endpoint has moved or retired" on that answer. It
+   *      is the service's own short no-data message, not a page; 46b and 46e
+   *      stay refusals. */
+  fx_reset();
+  fx_add("/us?per_page=100", 404,
+         "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    "
+         "\"message\": \"No matches found!\"\n  }\n}");
+  rc = run_source("T_URLSIZE", NULL);
+  ok(rc == 0 && cap_count("collector-fetch-failure", NULL) == 0,
+     "46g: openFDA's 404 'No matches found!' is an honest empty, not a refusal");
+
   /* 46d. A WINDOW ROW MUST ADVANCE over a declared empty. The window was read
    *      and held nothing; not advancing would re-read that one empty window
    *      for ever and never reach the records beyond it — the exact opposite of
@@ -6407,6 +6583,62 @@ int main(void) {
        "67m: a 700-byte key is kept whole");
     #undef RING
   }
+
+  /* 68. index_capture: the newest edition named by the index page becomes
+   *     {idx}; a snapshot row stores "s=<cycle start> <url>" and does not
+   *     supersede a cycle it has not finished. */
+  const char *IDX = "<a href=\"/files/ed_202506.csv\">June</a><a href=\"/files/ed_202505.csv\">May</a>";
+  const char *P1 = "{\"items\":[{\"name\":\"a\",\"id\":\"1\"},{\"name\":\"b\",\"id\":\"2\"}]}";
+  const char *P2 = "{\"items\":[{\"name\":\"c\",\"id\":\"3\"},{\"name\":\"d\",\"id\":\"4\"}]}";
+  fx_reset();
+  fx_add("offset=4", 200, "{\"items\":[]}");
+  fx_add("offset=2", 200, P2);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, NULL);
+  ok(rc == 0 && cap_count("t-snap", NULL) == 4 && strstr(g_last_url, "ed=202506"),
+     "68: the edition the index names first is the one read");
+  ok(g_res_set && !strncmp(g_res_out, "s=", 2) && strstr(g_res_out, " https://x.test/sn?ed=202506") &&
+     strstr(g_res_out, "offset=4") && g_sup_calls == 0,
+     "68: the position carries the cycle start, and an unfinished cycle supersedes nothing");
+  /* 68b. The run that finds the end supersedes, with the cycle start it was
+   *      handed, and clears the position. */
+  rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202506&all=1&offset=2");
+  ok(rc == 0 && g_sup_calls == 1 && g_sup_start == 12345 && g_res_set && g_res_out[0] == 0,
+     "68b: a completed cycle supersedes everything not seen since it began");
+  /* 68c. A position for another edition is dropped: the new edition starts at
+   *      its first page with a new cycle start. */
+  rc = run_source_resume("T_SNAP", NULL, "s=12345 https://x.test/sn?ed=202505&all=1&offset=2");
+  ok(rc == 0 && g_cap_ids_has("1") && g_sup_calls == 0 &&
+     !strncmp(g_res_out, "s=", 2) && strtoll(g_res_out + 2, NULL, 10) > 12345,
+     "68c: a stored position of another edition starts a new cycle");
+  /* 68d. A transient failure keeps the failed page as the position; nothing
+   *      is superseded, because the edition was not read whole. */
+  fx_reset();
+  fx_add("offset=2", 503, NULL);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
+  ok(g_sup_calls == 0 && g_res_set && !strncmp(g_res_out, "s=99 ", 5) && strstr(g_res_out, "offset=2"),
+     "68d: a 503 keeps the page that failed, with the same cycle start");
+  /* 68e. THE CONTROL: a 400 is not transient and clears, as for any cycle. */
+  fx_reset();
+  fx_add("offset=2", 400, NULL);
+  fx_add("/edidx", 200, IDX);
+  fx_add("sn?ed=202506&all=1", 200, P1);
+  rc = run_source_resume("T_SNAP", NULL, "s=99 https://x.test/sn?ed=202506&all=1");
+  ok(g_sup_calls == 0 && g_res_set && g_res_out[0] == 0,
+     "68e: a 400 clears the position and supersedes nothing (the control)");
+  /* 68e-ii. No index match: the row fails rather than reading a stale URL. */
+  fx_reset();
+  fx_add("/edidx", 200, "<a href=\"/other.csv\">x</a>");
+  rc = run_source_resume("T_SNAP", NULL, NULL);
+  ok(rc < 0 && g_ncalls == 1 && g_sup_calls == 0, "68e-ii: no edition on the index page is a failure");
+  /* 68f. {qsql}: a quote and a backslash are escaped before URL encoding. */
+  fx_reset();
+  fx_add("w='O%5C%27Br%5C%5Cien'", 200, "{\"rows\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_QSQL", "O'Br\\ien");
+  ok(rc == 0 && g_ncap == 1, "68f: {qsql} escapes a quote and a backslash for a SQL literal");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

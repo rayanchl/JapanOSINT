@@ -1399,26 +1399,6 @@ static const hp_source HP3B68_WEBCAMS[] = {
       "2026-11-16, each with site id and [lat, lon]. The still image of "
       "a site is served by the same host under /map/Cctv/<itemId>." },
 
-  { .id = "JO68_CAM_US_NV_NVROADS_MAPICONS", .name = "NVRoads (Nevada DOT) - complete traffic camera inventory (map "
-      "icons)",
-    .name_ja = "ネバダ州 NVRoads 交通カメラ全件（地図アイコン）",
-    .category = "infrastructure", .portal = "https://www.nvroads.com",
-    .record_type = "camera-location",
-    .tags = "\"webcam\",\"camera\",\"511\",\"traffic\",\"nevada\",\"usa\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.nvroads.com/map/mapIcons/Cameras",
-    .array_path = "item2",
-    .id_keys = "itemId",
-    .interval = 86400,
-    .lat_key = "location.0",
-    .lon_key = "location.1",
-    .timeout_ms = 40000,
-    .title_keys = "itemId",
-    .description = "Unauthenticated map-icon feed of the operator's own camera "
-      "layer: 650 camera sites with 650 distinct itemId read on "
-      "2026-11-16, each with site id and [lat, lon]. The still image of "
-      "a site is served by the same host under /map/Cctv/<itemId>." },
-
   { .id = "JO68_CAM_US_MO_MODOT_STREAMING_CAMS", .name = "MoDOT Traveler Information Map - streaming camera feed",
     .name_ja = "ミズーリ州交通局 MoDOT ストリーミングカメラ一覧",
     .category = "infrastructure", .portal = "https://traveler.modot.org",

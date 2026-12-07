@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 115762 sources)
+# collector census - ./bin/japanosint --collector-census (registry 115767 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -414,7 +414,7 @@ hp3b67_ods	377	open-data:377
 hp3b67_socrata	4856	open-data:4856
 hp3b68_asia	772	government:388;corporate:272;news:43
 hp3b68_jpdisaster	4199	safety:1707;environment:1648;infrastructure:803
-hp3b68_webcams	86	infrastructure:81;webcam:5
+hp3b68_webcams	85	infrastructure:80;webcam:5
 hp3b69_jpacad	39	research:39
 hp3b69_jpcorp	116	corporate:116
 hp3b69_jpculture	842	culture:842
@@ -452,6 +452,8 @@ hp3b70_refsearch	13	cyber:6;corporate:2;research:2
 hp3b70_unproven	2	media:1;news:1
 hp3b71_nhsbsa	69	health:69
 hp3b71_socrata	2745	open-data:2745
+hp3b72_nhsbsa_epd	5	health:5
+hp3b73_cameras	1	infrastructure:1
 hp3b75_cmspd	208	health:208
 hp3b75_hcgov	20	health:20
 hp3b75_openpay	74	health:74
