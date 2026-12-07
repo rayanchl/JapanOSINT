@@ -806,9 +806,9 @@ COLLECTOR("hp_exposure_geo", "Exposure & code search — Nominatim, grep.app, co
 COLLECTOR("hp3b31_survcam", "Road cameras — transport agencies' public cameras (batch 31)", NULL, NULL, "grp_surveillance")  /* 13 src; surveillance 13 */
 COLLECTOR("hp3b31_survsensor", "Environmental sensors — GDACS, air-quality station inventories (batch 31)", NULL, NULL, "grp_surveillance")  /* 10 src; surveillance 10 */
 
-/* Investigation pivots & reference: 13 collector(s), 408 sources */
+/* Investigation pivots & reference: 13 collector(s), 416 sources */
 COLLECTOR("hp3b22_deeparchive", "Web archives (batch 22)", "ウェブアーカイブ", NULL, "grp_osint")  /* 190 src; investigation 123, cyber 41, government 20 */
-COLLECTOR("hp3b70_refhtml", "World — feeds and data files found on the HTML pages OSINTsaas reference rows link to (batch 70)", NULL, NULL, "grp_osint")  /* 70 src; cyber 26, government 15, telecom 12 */
+COLLECTOR("hp3b70_refhtml", "World — feeds and data files found on the HTML pages OSINTsaas reference rows link to (batch 70)", NULL, NULL, "grp_osint")  /* 78 src; cyber 26, government 15, telecom 12 */
 COLLECTOR("osint_investigation", "OSINT pivots — investigation", "OSINTピボット — investigation", "Hand-written entity pivots whose category is investigation (collectors/sources/, DEFR/DEF rows).", "grp_osint")  /* 62 src; investigation 62 */
 COLLECTOR("hp3b19_reference", "Reference — Wikidata classes: refineries, prisons, parties (batch 19)", NULL, NULL, "grp_osint")  /* 28 src; government 7, energy 4, maritime 4 */
 COLLECTOR("hp3b19_idbridge", "Identifier bridges — Wikidata ticker, ICAO & GRID bridges (batch 19)", NULL, NULL, "grp_osint")  /* 15 src; corporate 5, aviation 2, economy 2 */

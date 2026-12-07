@@ -382,6 +382,15 @@ static const hp_source T[] = {
   { .id = "T_PTR", .name = "ptr", .url = "https://x.test/dns?name={qptr}&type=PTR",
     .array_path = "Answer", .id_keys = "data", .record_type = "t-ptr",
     .free_tier = 1, .description = "d" },
+  /* 77. {qbin}: an issuer lookup sends the card prefix, never the number. */
+  { .id = "T_QBIN", .name = "qbin", .url = "https://x.test/bin/{qbin}",
+    .array_path = ".", .require_keys = "scheme", .record_type = "t-qbin",
+    .free_tier = 1, .description = "d" },
+  /* 76. {qaddr}: a public address the host entity resolves to. */
+  { .id = "T_QADDR", .name = "qaddr",
+    .url = "https://x.test/ep?host={qh}&s={qaddr}&fromCache=on",
+    .array_path = ".", .id_keys = "ipAddress", .require_keys = "ipAddress",
+    .record_type = "t-qaddr", .free_tier = 1, .description = "d" },
   /* 72. OAuth: a key "id:secret" exchanged for a bearer token once a run. */
   { .id = "T_OAUTH", .name = "oauth", .url = "https://x.test/api?q={q}",
     .key_env = "HP_TEST_OAUTH", .token_url = "https://auth.test/token",
@@ -6395,6 +6404,40 @@ int main(void) {
   run_source("T_OAUTH2", "acme");
   ok(strstr(g_call_hdrs[1], "X-Basic: aWQ6eDpzMw==") != NULL,
      "75c: {keybasic} is base64(\"<key1>:<key2>\")");
+
+  /* 76. {qaddr}: a literal public address resolves to itself with no network
+   *     (getaddrinfo is numeric for an address), and the record is read. */
+  fx_reset();
+  fx_add("/ep", 200, "{\"ipAddress\":\"8.8.4.1\",\"grade\":\"A\"}");
+  g_ncap = 0; rc = run_source("T_QADDR", "8.8.4.1");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "host=8.8.4.1&s=8.8.4.1&fromCache=on"),
+     "76: {qaddr} carries the host's public address");
+  /* 76b. A loopback, private or link-local address is never handed out. */
+  fx_reset(); run_source("T_QADDR", "127.0.0.1");
+  ok(g_ncalls == 0, "76b: a loopback address does not fire a {qaddr} row");
+  fx_reset(); run_source("T_QADDR", "10.1.2.3");
+  ok(g_ncalls == 0, "76c: an RFC1918 address does not fire a {qaddr} row");
+  fx_reset(); run_source("T_QADDR", "169.254.169.254");
+  ok(g_ncalls == 0, "76d: the metadata address does not fire a {qaddr} row");
+  /* 76e. The upstream's "not found" object has no ipAddress: no record. */
+  fx_reset();
+  fx_add("/ep", 200, "{\"errors\":[{\"message\":\"Endpoint not found\"}]}");
+  g_ncap = 0; rc = run_source("T_QADDR", "8.8.4.1");
+  ok(g_ncalls == 1 && g_ncap == 0, "76e: an endpoint with no stored report stores nothing");
+
+  /* 77. {qbin} sends at most 8 digits of a full card number, 6 of a 6-digit
+   *     prefix, and nothing at all for fewer than 6. */
+  fx_reset();
+  fx_add("/bin/", 200, "{\"scheme\":\"visa\"}");
+  g_ncap = 0; rc = run_source("T_QBIN", "4571 7360 1234 5678");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_last_url, "/bin/45717360") &&
+     !strstr(g_last_url, "1234"), "77: a full card number sends only its first 8 digits");
+  fx_reset();
+  fx_add("/bin/", 200, "{\"scheme\":\"visa\"}");
+  run_source("T_QBIN", "457173");
+  ok(strstr(g_last_url, "/bin/457173") != NULL, "77b: a 6-digit prefix is sent as given");
+  fx_reset(); run_source("T_QBIN", "45717");
+  ok(g_ncalls == 0, "77c: fewer than 6 digits does not fire a {qbin} row");
   unsetenv("HP_TEST_CID"); unsetenv("HP_TEST_CSEC");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);

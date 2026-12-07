@@ -1458,6 +1458,199 @@ static const hp_source HP3B70_REFHTML[] = {
       "and the scratch database grew by about 2.2 GB (the records and "
       "their search index) — the most expensive row in this beat by "
       "far, hence weekly." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_COUNTRIES", .name = "IMF World Economic Outlook - country series (current edition)",
+    .name_ja = "IMF 世界経済見通し Countries",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "macro-forecast",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "SERIES_CODE",
+    .index_href_must = "all.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "COUNTRY",
+    .xlsx_sheet = "Countries",
+    .description = "Fetched 2026-12-06: the October 2026 WEO workbook (5.5 MB, "
+      "published 2026-10-13), sheet 'Countries': 8,668 series (country "
+      "x indicator), each row a series with its indicator, unit, scale "
+      "and one column per year from 1980 to the projection horizon. The "
+      "file is renamed every edition (WEOOct2026all.xlsx), so the row "
+      "reads the WEO dataset page first and follows its link ending "
+      "all.xlsx. The registered datamapper rows read eight WEO "
+      "indicators; this is every series of the edition." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_COUNTRY_GROUPS", .name = "IMF World Economic Outlook - country-group series (current "
+      "edition)",
+    .name_ja = "IMF 世界経済見通し Country Groups",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "macro-forecast",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "SERIES_CODE",
+    .index_href_must = "all.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "COUNTRY",
+    .xlsx_sheet = "Country Groups",
+    .description = "Fetched 2026-12-06: the October 2026 WEO workbook (5.5 MB, "
+      "published 2026-10-13), sheet 'Country Groups': 764 series "
+      "(world, regions, income groups x indicator), each row a series "
+      "with its indicator, unit, scale and one column per year from "
+      "1980 to the projection horizon. The file is renamed every "
+      "edition (WEOOct2026all.xlsx), so the row reads the WEO dataset "
+      "page first and follows its link ending all.xlsx. The registered "
+      "datamapper rows read eight WEO indicators; this is every series "
+      "of the edition." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_COMMODITY_PRICES", .name = "IMF World Economic Outlook - commodity price series (current "
+      "edition)",
+    .name_ja = "IMF 世界経済見通し Commodity Prices",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "macro-forecast",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "SERIES_CODE",
+    .index_href_must = "all.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "INDICATOR",
+    .xlsx_sheet = "Commodity Prices",
+    .description = "Fetched 2026-12-06: the October 2026 WEO workbook (5.5 MB, "
+      "published 2026-10-13), sheet 'Commodity Prices': 75 series, each "
+      "row a series with its indicator, unit, scale and one column per "
+      "year from 1980 to the projection horizon. The file is renamed "
+      "every edition (WEOOct2026all.xlsx), so the row reads the WEO "
+      "dataset page first and follows its link ending all.xlsx. The "
+      "registered datamapper rows read eight WEO indicators; this is "
+      "every series of the edition." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_GROUP_COMPOSITION", .name = "IMF World Economic Outlook - country group composition (current "
+      "edition)",
+    .name_ja = "IMF 世界経済見通し Country Group Composition",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "country-group",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "groupcode+countrycode",
+    .index_href_must = "all.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "countryname",
+    .xlsx_sheet = "Country Group Composition",
+    .description = "Fetched 2026-12-06: the October 2026 WEO workbook (5.5 MB, "
+      "published 2026-10-13), sheet 'Country Group Composition': 626 "
+      "group memberships, each row a series with its indicator, unit, "
+      "scale and one column per year from 1980 to the projection "
+      "horizon. The file is renamed every edition (WEOOct2026all.xlsx), "
+      "so the row reads the WEO dataset page first and follows its link "
+      "ending all.xlsx. The registered datamapper rows read eight WEO "
+      "indicators; this is every series of the edition." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_HIST_NGDP_RPCH", .name = "IMF WEO historical forecasts - real GDP growth",
+    .name_ja = "IMF 世界経済見通し 過去予測 ngdp_rpch",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "macro-forecast-vintage",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\",\"history\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "WEO_Country_Code+year",
+    .index_href_must = "WEOhistorical.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "country",
+    .xlsx_sheet = "ngdp_rpch",
+    .description = "Fetched 2026-12-06: the WEO historical forecast database (10.7 "
+      "MB), sheet 'ngdp_rpch': 8,844 rows of country and year, each "
+      "carrying every spring (S) and fall (F) WEO edition's estimate of "
+      "real GDP growth for that year since 1990, i.e. how the IMF's "
+      "forecast moved over time. The file path carries a content id "
+      "that changes with each release, so the row reads the WEO dataset "
+      "page and follows its link to WEOhistorical.xlsx." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_HIST_PCPI_PCH", .name = "IMF WEO historical forecasts - consumer price inflation",
+    .name_ja = "IMF 世界経済見通し 過去予測 pcpi_pch",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "macro-forecast-vintage",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\",\"history\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "WEO_Country_Code+year",
+    .index_href_must = "WEOhistorical.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "country",
+    .xlsx_sheet = "pcpi_pch",
+    .description = "Fetched 2026-12-06: the WEO historical forecast database (10.7 "
+      "MB), sheet 'pcpi_pch': 8,844 rows of country and year, each "
+      "carrying every spring (S) and fall (F) WEO edition's estimate of "
+      "consumer price inflation for that year since 1990, i.e. how the "
+      "IMF's forecast moved over time. The file path carries a content "
+      "id that changes with each release, so the row reads the WEO "
+      "dataset page and follows its link to WEOhistorical.xlsx." },
+
+  { .id = "JO70_REFHTML_IMF_WEO_HIST_BCA_GDP_BP6", .name = "IMF WEO historical forecasts - current account balance (% of "
+      "GDP)",
+    .name_ja = "IMF 世界経済見通し 過去予測 bca_gdp_bp6",
+    .category = "economy", .portal = "https://data.imf.org/",
+    .record_type = "macro-forecast-vintage",
+    .tags = "\"imf\",\"weo\",\"macroeconomics\",\"forecast\",\"history\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .id_keys = "WEO_Country_Code+year",
+    .index_href_must = "WEOhistorical.xlsx",
+    .index_url = "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    .interval = 604800,
+    .timeout_ms = 180000,
+    .title_keys = "country",
+    .xlsx_sheet = "bca_gdp_bp6",
+    .description = "Fetched 2026-12-06: the WEO historical forecast database (10.7 "
+      "MB), sheet 'bca_gdp_bp6': 8,844 rows of country and year, each "
+      "carrying every spring (S) and fall (F) WEO edition's estimate of "
+      "current account balance (% of GDP) for that year since 1990, "
+      "i.e. how the IMF's forecast moved over time. The file path "
+      "carries a content id that changes with each release, so the row "
+      "reads the WEO dataset page and follows its link to "
+      "WEOhistorical.xlsx." },
+
+  { .id = "JO70_REFHTML_TR_SHGM_HELIPORTS", .name = "Turkey DGCA (SHGM) - register of heliports",
+    .name_ja = "トルコ民間航空総局 ヘリポート一覧",
+    .category = "aviation", .portal = "https://web.shgm.gov.tr/",
+    .record_type = "heliport-register",
+    .tags = "\"turkey\",\"heliports\",\"aviation\",\"register\"",
+    .mode = HP_XLSX, .want = HP_ANY, .free_tier = 1,
+    .url = "https://web.shgm.gov.tr/",
+    .csv_no_header = 1,
+    .csv_skip_lines = 10,
+    .id_keys = "col4",
+    .index_href_must = "havacilik_isletmeleri/RHL",
+    .index_url = "https://web.shgm.gov.tr/",
+    .interval = 604800,
+    .require_keys = "col5",
+    .timeout_ms = 120000,
+    .title_keys = "col5",
+    .description = "Fetched 2026-12-06: the Directorate General of Civil Aviation's "
+      "list of the heliports in Turkey (RHL03122026.xlsx, dated 3 "
+      "December 2026), one row per heliport: location and name with "
+      "coordinates, distance to the provincial centre and elevation, "
+      "type and fire-fighting category, FATO dimensions, surface and "
+      "load, markings and lighting, operator and contact, permitted "
+      "operations. The workbook is re-issued under a dated name, so the "
+      "row reads the SHGM homepage, whose menu links it as 'Ülkemizdeki "
+      "Heliportlara Ait Bilgiler'. Laid out for people (a title block "
+      "and a four-row header in merged cells), so the cells are read by "
+      "position after the first 10 lines; measured 2026-12-06: 86 "
+      "heliports, numbered 1 to 86, every one stored." },
 };
 
 HP_REGISTER_TABLE(HP3B70_REFHTML)

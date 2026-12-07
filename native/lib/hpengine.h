@@ -122,6 +122,12 @@ typedef enum {
  *   {token}  the access token token_url exchanged the key for (headers only)
  *   {qptr}   reverse-DNS name of an IP entity (d.c.b.a.in-addr.arpa, or the
  *            ip6.arpa nibbles); the row does not fire for a non-address
+ *   {qbin}   at most the first 8 digits of the entity (a card BIN/IIN); a
+ *            row using it does not fire for fewer than 6 digits, and never
+ *            sends more than 8
+ *   {qaddr}  one PUBLIC address the host entity resolves to (IPv4 first);
+ *            resolved only for a row that names it, and never a loopback,
+ *            private, link-local or CGNAT address — the row does not fire
  *   {qpath}  the entity as PATH segments, each encoded and '/' kept
  *            ("gb/00102498"); never fires for an empty, "." or ".." segment
  *   {ago:<seconds>}  RFC 3339 UTC of (now - seconds). NOT entity-derived: it

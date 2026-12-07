@@ -22,6 +22,8 @@
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
 #include <ctype.h>
 #include <arpa/inet.h>  /* inet_pton: {qptr} */
+#include <netdb.h>      /* getaddrinfo: {qaddr} */
+#include <sys/socket.h>
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
@@ -212,6 +214,55 @@ static char *hp_ptr_of(const char *e) {
   return NULL;
 }
 
+/* {qaddr}: one public address the host entity resolves to, for an API that
+ * names an endpoint by host AND address (SSL Labs' getEndpointData, whose
+ * fromCache=on answers only from a stored report and never starts a scan).
+ * Resolved only when a row's template uses the token, so no other row makes a
+ * DNS query. IPv4 is preferred, as SSL Labs assesses it first. A name that
+ * resolves only to loopback, private, link-local, CGNAT or unique-local space
+ * yields NULL: handing an internal address to a third party is a leak, and
+ * hp_needs_missing() then keeps the row from firing. */
+static int hp_addr_public4(const unsigned char *a) {
+  if (a[0] == 0 || a[0] == 10 || a[0] == 127) return 0;
+  if (a[0] == 169 && a[1] == 254) return 0;
+  if (a[0] == 172 && (a[1] & 0xf0) == 16) return 0;
+  if (a[0] == 192 && a[1] == 168) return 0;
+  if (a[0] == 100 && (a[1] & 0xc0) == 64) return 0;
+  if (a[0] >= 224) return 0;
+  return 1;
+}
+static int hp_addr_public6(const unsigned char *a) {
+  static const unsigned char z[16] = {0};
+  if (!memcmp(a, z, 15) && (a[15] == 0 || a[15] == 1)) return 0;   /* :: ::1 */
+  if ((a[0] & 0xfe) == 0xfc) return 0;                              /* fc00::/7 */
+  if (a[0] == 0xfe && (a[1] & 0xc0) == 0x80) return 0;              /* fe80::/10 */
+  if (a[0] == 0xff) return 0;                                       /* multicast */
+  if (!memcmp(a, z, 10) && a[10] == 0xff && a[11] == 0xff)          /* v4-mapped */
+    return hp_addr_public4(a + 12);
+  return 1;
+}
+static char *hp_addr_of(const char *host) {
+  if (!host || !*host) return NULL;
+  struct addrinfo hints, *res = NULL;
+  memset(&hints, 0, sizeof hints);
+  hints.ai_family = AF_UNSPEC; hints.ai_socktype = SOCK_STREAM;
+  if (getaddrinfo(host, NULL, &hints, &res) != 0 || !res) return NULL;
+  char buf[INET6_ADDRSTRLEN] = {0}; int found = 0;
+  for (int pass = 0; pass < 2 && !found; pass++) {      /* IPv4 first, then IPv6 */
+    for (struct addrinfo *ai = res; ai && !found; ai = ai->ai_next) {
+      if (pass == 0 && ai->ai_family == AF_INET) {
+        const unsigned char *a = (const unsigned char *)&((struct sockaddr_in *)ai->ai_addr)->sin_addr;
+        if (hp_addr_public4(a) && inet_ntop(AF_INET, a, buf, sizeof buf)) found = 1;
+      } else if (pass == 1 && ai->ai_family == AF_INET6) {
+        const unsigned char *a = (const unsigned char *)&((struct sockaddr_in6 *)ai->ai_addr)->sin6_addr;
+        if (hp_addr_public6(a) && inet_ntop(AF_INET6, a, buf, sizeof buf)) found = 1;
+      }
+    }
+  }
+  freeaddrinfo(res);
+  return found ? strdup(buf) : NULL;
+}
+
 /* Derived forms of the pivot entity. Every pointer member is malloc'd or NULL.
  * The scalars below them drive the {date…} and {page}/{offset…} tokens. */
 typedef struct {
@@ -219,6 +270,8 @@ typedef struct {
        *key, *keyb64;
   char *lat, *lon;   /* {qlat}/{qlon}: the two numbers of a "lat,lon" entity  */
   char *ptr;         /* {qptr}: the reverse-DNS name of an IP entity          */
+  char *addr;        /* {qaddr}: a public address the host resolves to        */
+  char *bin;         /* {qbin}: at most the first 8 digits, NULL under 6      */
   char *path;        /* {qpath}: the entity encoded as PATH SEGMENTS ('/' kept) */
   char *key1, *key2; /* {key1}/{key2}: a key stored "a:b", split at the 1st ':' */
   char *keybasic;    /* {keybasic}: base64 of the key exactly as stored       */
@@ -320,7 +373,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->raw); free(v->enc); free(v->digits); free(v->cik10); free(v->host);
   free(v->user); free(v->lower); free(v->upper); free(v->nospace);
   free(v->key); free(v->keyb64);
-  free(v->lat); free(v->lon); free(v->ptr); free(v->path);
+  free(v->lat); free(v->lon); free(v->ptr); free(v->addr); free(v->bin); free(v->path);
   free(v->key1); free(v->key2); free(v->keybasic); free(v->token);
   memset(v, 0, sizeof *v);
 }
@@ -488,6 +541,16 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
   char *d = hp_digits_of(entity);
   if (d) {
     v->digits = d;
+    /* {qbin}: a card's issuer is named by its first 6 to 8 digits (the BIN/
+     * IIN), so a row asking an issuer lookup never needs more. Sending a
+     * whole card number to a third party for an answer its prefix gives
+     * would be a leak the row's description could only warn about; this
+     * token makes it impossible. Fewer than 6 digits is not a BIN at all. */
+    if (strlen(d) >= 6) {
+      size_t bn = strlen(d) > 8 ? 8 : strlen(d);
+      v->bin = malloc(bn + 1);
+      if (v->bin) { memcpy(v->bin, d, bn); v->bin[bn] = 0; }
+    }
     size_t n = strlen(d);
     if (n <= 10) {
       v->cik10 = malloc(11);
@@ -718,6 +781,8 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "key"))    sub = v->key;
         else if (!strcmp(tok, "keyb64")) sub = v->keyb64;
         else if (!strcmp(tok, "qptr"))     sub = v->ptr;
+        else if (!strcmp(tok, "qaddr"))    sub = v->addr;
+        else if (!strcmp(tok, "qbin"))     sub = v->bin;
         else if (!strcmp(tok, "qpath"))    sub = v->path;
         else if (!strcmp(tok, "key1"))     sub = v->key1;
         else if (!strcmp(tok, "key2"))     sub = v->key2;
@@ -745,9 +810,9 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
  * name). Such a row must not fire a request against a half-built URL. */
 static int hp_needs_missing(const char *tmpl, const hp_vars *v) {
   static const char *toks[] = { "{qd}", "{qc}", "{qh}", "{qu}", "{qlat}", "{qlon}",
-                                "{qptr}", "{qpath}", "{key1}", "{key2}", NULL };
+                                "{qptr}", "{qpath}", "{key1}", "{key2}", "{qaddr}", "{qbin}", NULL };
   const char *vals[] = { v->digits, v->cik10, v->host, v->user, v->lat, v->lon,
-                         v->ptr, v->path, v->key1, v->key2 };
+                         v->ptr, v->path, v->key1, v->key2, v->addr, v->bin };
   if (!tmpl) return 0;
   for (int i = 0; toks[i]; i++)
     if (strstr(tmpl, toks[i]) && !vals[i]) return 1;
@@ -5529,6 +5594,13 @@ static int hp_run(const source_ctx *ctx, intel_sink *sink) {
 
   hp_vars vars;
   hp_vars_build(&vars, e, key);
+  /* {qaddr} costs a DNS lookup, so only a row that names it pays for one. */
+  if (vars.host && ((s->url && strstr(s->url, "{qaddr}")) ||
+                    (s->post_body && strstr(s->post_body, "{qaddr}")))) {
+    char *hn = hp_host_of(e);
+    vars.addr = hp_addr_of(hn);
+    free(hn);
+  }
   if (key2v) {
     /* Two variables: {key1}/{key2} are theirs, not a split of the first. */
     free(vars.key1); free(vars.key2); free(vars.keybasic);

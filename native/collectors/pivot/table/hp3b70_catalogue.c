@@ -22,27 +22,33 @@
 #include "lib/hpengine.h"
 
 static const hp_source HP3B70_CATALOGUE[] = {
-  { .id = "SSLLABS_ANALYZE_CACHED", .name = "Qualys SSL Labs — TLS assessment (cached report)",
+  { .id = "SSLLABS_ANALYZE_CACHED", .name = "Qualys SSL Labs — TLS assessment (stored report only)",
     .name_ja = "SSL Labs TLS評価",
     .category = "cyber", .portal = "https://www.ssllabs.com/ssltest/",
     .record_type = "tls-assessment",
     .tags = "\"tls\",\"certificate\",\"attack-surface\"",
     .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
-    .url = "https://api.ssllabs.com/api/v3/analyze?host={qh}&fromCache=on",
+    .url = "https://api.ssllabs.com/api/v3/getEndpointData?host={qh}&s={qaddr}&fromCache=on",
     .array_path = ".",
-    .date_keys = "testTime",
-    .id_keys = "host",
+    .date_keys = "details.hostStartTime",
+    .id_keys = "ipAddress",
+    .require_keys = "ipAddress",
     .timeout_ms = 45000,
-    .title_keys = "host",
-    .description = "OSINTsaas catalogue row 443. The assessment SSL Labs holds for a "
-      "host: status, and per endpoint the address, grade, grade with "
-      "trust ignored and warnings. Measured 2026-12-04: www.ssllabs.com "
-      "answered status READY with 1 endpoint graded A+ in 384 bytes. "
-      "fromCache=on returns the cached report when one exists. When "
-      "none does SSL Labs STARTS an assessment of the host and answers "
-      "status DNS or IN_PROGRESS with no grade yet, so the record says "
-      "so rather than nothing, and asking again later returns the "
-      "report." },
+    .title_keys = "ipAddress",
+    .description = "OSINTsaas catalogue row 443. The assessment SSL Labs already "
+      "holds for one endpoint of a host: grade, grade with trust ignored, "
+      "warnings, and the full detail block (certificate chains, protocols, "
+      "cipher suites, HSTS, and the Heartbleed, POODLE, ROBOT and other "
+      "checks). It asks getEndpointData with fromCache=on for the host and "
+      "the first public address it resolves to ({qaddr}), which answers "
+      "ONLY from a stored report and never starts an assessment: until "
+      "2026-12-06 this row asked analyze?fromCache=on, which starts a scan "
+      "of the host when SSL Labs holds none, i.e. a third party probing a "
+      "target someone was only looking up. No stored report is an honest "
+      "empty (the API's own 'Endpoint not found'). Only the first address "
+      "is read; a host on several addresses has its other endpoints "
+      "unread. Measured 2026-12-06: www.ssllabs.com at 69.67.183.100, "
+      "grade A+, 36,882 bytes; a host with no report, no record." },
 
   { .id = "BINLIST_BIN_LOOKUP", .name = "binlist.net — card BIN/IIN issuer lookup",
     .name_ja = "カードBIN発行者照会",
@@ -50,7 +56,7 @@ static const hp_source HP3B70_CATALOGUE[] = {
     .record_type = "card-bin",
     .tags = "\"payment\",\"card\",\"issuer\"",
     .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
-    .url = "https://lookup.binlist.net/{qd}",
+    .url = "https://lookup.binlist.net/{qbin}",
     .headers = { "Accept-Version: 3" },
     .array_path = ".",
     .require_keys = "scheme",
@@ -59,9 +65,10 @@ static const hp_source HP3B70_CATALOGUE[] = {
       "prefix: scheme, debit or credit, brand, issuing country and bank "
       "name. Measured 2026-12-04: 45717360 answered scheme visa, type "
       "debit, brand Visa Classic/Dankort, country DK, bank Jyske Bank "
-      "A/S in 232 bytes. Give it the first 6 to 8 digits ONLY: the row "
-      "sends every digit it is given to a third party, and a full card "
-      "number is never needed for this answer. The host throttles hard "
+      "A/S in 232 bytes. The row sends at most the first 8 digits it "
+      "is given ({qbin}) and nothing for fewer than 6, so a full card "
+      "number never leaves this process: the issuer is named by its "
+      "prefix. Until 2026-12-06 it sent every digit. The host throttles hard "
       "(single digit requests an hour without a key)." },
 
   { .id = "OPENIBAN_VALIDATE", .name = "openIBAN — IBAN validation and bank lookup",
