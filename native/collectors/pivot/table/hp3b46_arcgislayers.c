@@ -978,37 +978,6 @@ static const hp_source HP3B46_ARCGISLAYERS[] = {
       "a layer path: the host was already reached by one row naming one "
       "layer, and the directory advertises the rest." },
 
-  { .id = "JO46_AGS_WW8_BUSINESSES_BY_PRIMARY_BU", .name = "The Regional Municipality of York — Businesses by Primary "
-      "Business NAICS Sectors (ArcGIS "
-      "EnterprisePublic/BusinessDirectory layer 1)",
-    .category = "transport", .portal = "https://ww8.yorkmaps.ca",
-    .record_type = "gis-feature",
-    .tags = "\"arcgis\",\"gis\",\"feature-layer\",\"transport\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://ww8.yorkmaps.ca/arcgis/rest/services/EnterprisePublic/BusinessDirectory/MapServer/1/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=OBJECTID%20ASC&resultRecordCount=2000&f=json",
-    .array_path = "features",
-    .id_keys = "attributes.OBJECTID",
-    .interval = 83700,
-    .page_param = "resultOffset",
-    .page_size = 2000,
-    .page_zero_based = 1,
-    .title_keys = "attributes.NAME,attributes.OBJECTID",
-    .description = "Displays a representation of where all the surveyed businesses "
-      "across York Region are located. This data is collected through "
-      "the Region’s annual comprehensive employment survey and each "
-      "record contains employment and business contact information "
-      "about each business with the exception of home and farm-based "
-      "businesses. Home-based businesses are not included as they are "
-      "distributed throughout residential…. That description is the "
-      "layer's own, as published in its ArcGIS metadata. Each record "
-      "carries NAME, FULL_ADDRESS, MUNICIPALITY, WEBSITE, "
-      "GEN_BUS_EMAIL, PHONE_NO, OBJECTID, BUSINESSID, PARENTNAME, "
-      "STREET_NUM, STREET_NAME, STREET_TYPE and further fields. "
-      "Coordinates come back in WGS84 on every record. Found by asking "
-      "this service root for its own directory rather than by guessing "
-      "a layer path: the host was already reached by one row naming one "
-      "layer, and the directory advertises the rest." },
-
   { .id = "JO46_AGS_SERVICES2_ADAM_AUTOMATED_HOS", .name = "Pennsylvania Emergency Management Agency — Adam_Automated_HOS_v2 "
       "(ArcGIS layer 0)",
     .category = "infrastructure", .portal = "https://services2.arcgis.com",
@@ -1511,36 +1480,6 @@ static const hp_source HP3B46_ARCGISLAYERS[] = {
       "root for its own directory rather than by guessing a layer path: "
       "the host was already reached by one row naming one layer, and "
       "the directory advertises the rest." },
-
-  { .id = "JO46_AGS_GIS_WELL_NUMBER", .name = "Texas Railroad Commission — Well Number (ArcGIS "
-      "rrc_public/RRC_Public_Viewer_Srvs layer 0)",
-    .category = "industry", .portal = "https://gis.rrc.texas.gov",
-    .record_type = "extraction-site",
-    .tags = "\"arcgis\",\"gis\",\"feature-layer\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=OBJECTID%20ASC&resultRecordCount=1000&f=json",
-    .array_path = "features",
-    .id_keys = "attributes.OBJECTID",
-    .interval = 89100,
-    .page_param = "resultOffset",
-    .page_resume = 1,
-    .page_size = 1000,
-    .page_zero_based = 1,
-    .title_keys = "attributes.GIS_SYMBOL_DESCRIPTION,attributes.OBJECTID",
-    .description = "The Well Number layer of the rrc_public/RRC_Public_Viewer_Srvs "
-      "service published by Texas Railroad Commission, holding "
-      "1,397,551 records. The upstream publishes no description for it, "
-      "so what follows is the shape that was measured rather than a "
-      "stated purpose. Each record carries UNIQID, API, GIS_API5, "
-      "GIS_WELL_NUMBER, SYMNUM, GIS_SYMBOL_DESCRIPTION, RELIAB, "
-      "GIS_LOCATION_SOURCE, GIS_LAT27, GIS_LONG27, GIS_LAT83, "
-      "GIS_LONG83 and further fields. Coordinates come back in WGS84 on "
-      "every record. Found by asking this service root for its own "
-      "directory rather than by guessing a layer path: the host was "
-      "already reached by one row naming one layer, and the directory "
-      "advertises the rest. At 1000 records a page that is more than "
-      "the 20-page ceiling can take in one run, so the row reads it "
-      "over a cycle." },
 
   { .id = "JO46_AGS_GIS_WELL_LOCATIONS", .name = "Texas Railroad Commission — Well Locations (ArcGIS "
       "rrc_public/RRC_Public_Viewer_Srvs layer 1)",
@@ -3334,33 +3273,6 @@ static const hp_source HP3B46_ARCGISLAYERS[] = {
       "reached by one row naming one layer, and the directory "
       "advertises the rest." },
 
-  { .id = "JO46_AGS_GIS_STREET_CENTRELINES_3", .name = "gis.ekurhuleni.gov.za — Street Centrelines [3] (ArcGIS "
-      "CoE_2023_ProcapMap_MIL1 layer 6)",
-    .category = "transport", .portal = "https://gis.ekurhuleni.gov.za",
-    .record_type = "gis-feature",
-    .tags = "\"arcgis\",\"gis\",\"feature-layer\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://gis.ekurhuleni.gov.za/arcgis/rest/services/CoE_2023_ProcapMap_MIL1/MapServer/6/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=OBJECTID%20ASC&resultRecordCount=2000&f=json",
-    .array_path = "features",
-    .id_keys = "attributes.OBJECTID",
-    .interval = 96300,
-    .page_param = "resultOffset",
-    .page_size = 2000,
-    .page_zero_based = 1,
-    .title_keys = "attributes.FULL_NAME,attributes.OBJECTID",
-    .description = "The Street Centrelines [3] layer of the CoE_2023_ProcapMap_MIL1 "
-      "service published by gis.ekurhuleni.gov.za, holding 39,076 "
-      "records. The upstream publishes no description for it, so what "
-      "follows is the shape that was measured rather than a stated "
-      "purpose. Each record carries SHAPE_Length, OBJECTID, STR_NAME, "
-      "STR_TYPE, FULL_NAME, STATUS, ROUTE, CATEGORY, SUBURB, TOWN, "
-      "METRO, MODIFIED_BY and further fields. The line geometry comes "
-      "back in WGS84 — for a route or a corridor the line is the "
-      "content. Found by asking this service root for its own directory "
-      "rather than by guessing a layer path: the host was already "
-      "reached by one row naming one layer, and the directory "
-      "advertises the rest." },
-
   { .id = "JO46_AGS_MAPS_MSP_PRIORITY_USE", .name = "maps.helcom.fi — MSP Priority Use (ArcGIS "
       "BalticSea2Land/BalticSea2Land layer 242)",
     .category = "geospatial", .portal = "https://maps.helcom.fi",
@@ -4228,41 +4140,6 @@ static const hp_source HP3B46_ARCGISLAYERS[] = {
     .array_path = "features",
     .id_keys = "attributes.OBJECTID",
     .interval = 88200,
-    .page_param = "resultOffset",
-    .page_size = 2000,
-    .page_zero_based = 1,
-    .title_keys = "attributes.name,attributes.OBJECTID",
-    .description = "The Watershed Boundary Dataset (WBD) is a comprehensive "
-      "aggregated collection of hydrologic unit data consistent with "
-      "the national criteria for delineation and resolution. It defines "
-      "the areal extent of surface water drainage to a point except in "
-      "coastal or lake front areas where there could be multiple "
-      "outlets as stated by the \"Federal Standards and Procedures for "
-      "the National Watershed Boundary Dataset (WBD)\"…. That "
-      "description is the layer's own, as published in its ArcGIS "
-      "metadata. Each record carries OBJECTID, huc12, globalid, "
-      "Total_LC_Area, Total_Impervious_Area_phase1, Rip_LC_Area, "
-      "Rip_Impervious_Area_phase1, Total_Forest_Area_phase1, "
-      "Total_Shrub_Area_phase1, Rip_Forest_Area_phase1, "
-      "Rip_Shrub_Area_phase1, Total_Water_Area_phase1 and further "
-      "fields. The ring coordinates are not requested and a WGS84 "
-      "CENTROID is, measured at 1.7% of the ring payload and the part "
-      "this engine can use. Found by asking this service root for its "
-      "own directory rather than by guessing a layer path: the host was "
-      "already reached by one row naming one layer, and the directory "
-      "advertises the rest." },
-
-  { .id = "JO46_AGS_COAST_WATERSHEDS_FOR_CHARTS_5818", .name = "NOAA Office for Coastal Management — watersheds for charts - "
-      "percent impervious (ArcGIS "
-      "CCAP_Water_Quality/ccap_v2_hr_water_quality layer 12)",
-    .category = "environment", .portal = "https://coast.noaa.gov",
-    .record_type = "gis-feature",
-    .tags = "\"arcgis\",\"gis\",\"feature-layer\",\"water\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://coast.noaa.gov/arcgis/rest/services/CCAP_Water_Quality/ccap_v2_hr_water_quality/MapServer/12/query?where=1%3D1&outFields=*&returnGeometry=false&returnCentroid=true&outSR=4326&orderByFields=OBJECTID%20ASC&resultRecordCount=2000&f=json",
-    .array_path = "features",
-    .id_keys = "attributes.OBJECTID",
-    .interval = 93600,
     .page_param = "resultOffset",
     .page_size = 2000,
     .page_zero_based = 1,

@@ -318,6 +318,77 @@ _req_lock = threading.Lock()
 _requests = [0]
 
 
+# One request in flight per HOST (2026-12-07). D.fetch_raw paces the START of
+# requests per host; a slow answer then let a second worker open another
+# connection to the same host, and a burst a tool makes is not a reading of
+# the source.
+_host_locks = collections.defaultdict(threading.Lock)
+_host_locks_guard = threading.Lock()
+
+# A transport failure is ours until shown otherwise. The agent proxy names its
+# own relay failures (`ws_closed_mid_exchange`, `connect_unreachable`, …) per
+# host at $HTTPS_PROXY/__agentproxy/status; one listed for this host since the
+# request started makes the reading LOCAL_EGRESS — about this container, never
+# about the source (tools/audit_page_two.py's rule).
+TRANSPORT = re.compile(r'curl: \((5|6|7|16|18|28|35|52|55|56|92)\)|Connection reset|'
+                       r'Connection refused|Recv failure|timed out|empty reply',
+                       re.I)
+BACKOFF_S = (20, 60)
+
+
+def proxy_relay_failure(host, since_epoch):
+    """The proxy's own record of failing to relay to `host` at or after
+    `since_epoch`, as 'kind' — or '' when it lists none (or cannot be read)."""
+    import datetime
+    import subprocess
+    px = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+    if not px:
+        return ''
+    try:
+        r = subprocess.run(['curl', '-sS', '-m', '10', px.rstrip('/') +
+                            '/__agentproxy/status'], capture_output=True)
+        doc = json.loads(r.stdout.decode('utf-8', 'replace'))
+    except Exception:
+        return ''
+    kinds = []
+    for e in doc.get('recentRelayFailures') or []:
+        h = str(e.get('host', '')).rsplit(':', 1)[0]
+        if h != host:
+            continue
+        try:
+            ts = datetime.datetime.fromisoformat(
+                str(e.get('ts')).replace('Z', '+00:00')).timestamp()
+        except ValueError:
+            continue
+        if ts >= since_epoch - 5:
+            kinds.append(str(e.get('kind', 'relay_failure')))
+    return kinds[-1] if kinds else ''
+
+
+def fetch_paced(url, args, body=None, ctype=None):
+    """D.fetch_raw with one request in flight per host and, on a transport
+    failure, a back-off and up to two more tries. A failure that survives
+    them is returned as `LOCAL_EGRESS: <kind>` when the proxy lists a relay
+    failure for the host, else as the transport error itself."""
+    import time
+    host = url.split('/')[2]
+    with _host_locks_guard:
+        lk = _host_locks[host]
+    with lk:
+        t0 = time.time()
+        raw, err = D.fetch_raw(url, args, body, ctype)
+        for wait in (BACKOFF_S if getattr(args, 'backoff', False) else ()):
+            if raw is not None or not TRANSPORT.search(err or ''):
+                break
+            time.sleep(wait)
+            raw, err = D.fetch_raw(url, args, body, ctype)
+        if raw is None and TRANSPORT.search(err or ''):
+            kind = proxy_relay_failure(host, t0)
+            if kind:
+                err = 'LOCAL_EGRESS: %s (%s)' % (kind, err)
+    return raw, err
+
+
 def observe(url, row, args, body=None):
     """One page-1 request -> dict(status, bytes, count, hashes, err).
     status: '2xx' HTTP code string, or '' for a transport failure (err says
@@ -328,7 +399,7 @@ def observe(url, row, args, body=None):
         _requests[0] += 1
     if body is None and row.get('post_body'):
         body = row['post_body']
-    raw, err = D.fetch_raw(url, args, body, row.get('content_type') or None)
+    raw, err = fetch_paced(url, args, body, row.get('content_type') or None)
     if raw is None:
         m = re.match(r'HTTP (\d+)', err or '')
         if m:
@@ -395,6 +466,8 @@ def judge(real, sib, imp):
     """-> (verdict, reason). The whole decision, with no I/O, so it can be
     pinned offline."""
     for name, o in (('real', real), ('sibling', sib), ('impossible', imp)):
+        if not o['status'] and o['err'].startswith('LOCAL_EGRESS'):
+            return 'LOCAL_EGRESS', '%s request: %s' % (name, o['err'])
         if not o['status']:
             return 'UNMEASURED', '%s request failed: %s' % (name, o['err'])
     if not real['status'].startswith('2'):
@@ -654,6 +727,15 @@ def self_test():
     v, _ = judge(O(h='a'), O(status='500', count=-1), O(count=0))
     check('26 UNMEASURED: the sibling request errored', v == 'UNMEASURED')
 
+    v, _ = judge(O(status='', count=-1,
+                   err='LOCAL_EGRESS: ws_closed_mid_exchange (curl: (35) Recv failure)'),
+                 O(), O())
+    check('27 LOCAL_EGRESS: a failure the proxy lists as its own is not '
+          'UNMEASURED against the source', v == 'LOCAL_EGRESS')
+    check('27b TRANSPORT reads a curl reset and not an HTTP 404',
+          TRANSPORT.search('curl: (35) Recv failure: Connection reset by peer')
+          and not TRANSPORT.search('HTTP 404'))
+
     # ── 2026-12-07: POST-body families and the VRSS/RSSX/VCSV rows. Each of
     # 30-35 was run against the 2026-11-16 tool and FAILS there.
     def P(i, url, body):
@@ -750,6 +832,13 @@ def main():
     ap.add_argument('--only-new', action='store_true',
                     help='only POST-body families and families holding a '
                          'VRSS/RSSX/VCSV row (the coverage added 2026-12-07)')
+    ap.add_argument('--keys-file', default='',
+                    help='measure only these family keys (one per line)')
+    ap.add_argument('--append-out', default='',
+                    help='append each result as it completes; tests already '
+                         'in the file are skipped (resume-safe)')
+    ap.add_argument('--backoff', action='store_true',
+                    help='retry a transport failure after %s s' % (BACKOFF_S,))
     ap.add_argument('--self-test', action='store_true')
     args = ap.parse_args()
     AK.UA = UA                       # D.fetch_raw reads it at call time
@@ -773,6 +862,15 @@ def main():
         gone = sorted(set(want) - seen)
         print('--retry: %d familie(s) asked for, %d found, %d no longer a family'
               % (len(want), len(seen), len(gone)), file=sys.stderr)
+        for g in gone:
+            print('  GONE %s' % g, file=sys.stderr)
+    if args.keys_file:
+        want = {l.rstrip('\n') for l in open(args.keys_file, encoding='utf-8')
+                if l.strip()}
+        fams = [f for f in fams if f['key'] in want]
+        gone = sorted(want - {f['key'] for f in fams})
+        print('--keys-file: %d asked for, %d found, %d no longer a family'
+              % (len(want), len(want) - len(gone), len(gone)), file=sys.stderr)
         for g in gone:
             print('  GONE %s' % g, file=sys.stderr)
     if args.only_new:
@@ -815,31 +913,69 @@ def main():
     print('%d test(s) planned (<= %d requests); %d familie(s) NOT_RUN'
           % (len(plan), committed, len(skipped)), file=sys.stderr)
 
+    cols = ['verdict', 'family_key', 'kind', 'param', 'n_members',
+            'tested_id', 'file', 'real_value', 'sibling_id', 'sibling_value',
+            'impossible_value', 'real_status/bytes/count',
+            'sibling_status/bytes/count', 'impossible_status/bytes/count',
+            'real_first5', 'sibling_first5', 'impossible_first5', 'reason',
+            'real_url', 'impossible_url']
+    app, app_lock = None, threading.Lock()
+    if args.append_out:
+        # Resume-safe: a (family, member) already in the file is not asked
+        # again, and each result is written and flushed as it completes, so
+        # a crash loses at most the tests in flight.
+        done = set()
+        if os.path.exists(args.append_out):
+            for ln in open(args.append_out, encoding='utf-8'):
+                c = ln.rstrip('\n').split('\t')
+                if len(c) > 5:
+                    done.add((c[1], c[5]))
+        before = len(plan)
+        plan = [p for p in plan if (p[0]['key'], p[0]['members'][p[1]]['id'])
+                not in done]
+        print('--append-out: %d of %d test(s) already in %s, skipped'
+              % (before - len(plan), before, args.append_out), file=sys.stderr)
+        new = not os.path.exists(args.append_out)
+        app = open(args.append_out, 'a', encoding='utf-8', newline='\n')
+        if new:
+            app.write('\t'.join(cols + ['measured_at_utc']) + '\n')
+            app.flush()
+
+    def line_of(x):
+        f = x['fam']
+        return [x['verdict'], f['key'], f['kind'], f['param'],
+                len(f['members']), x['id'], x['file'], x['real_v'],
+                x['sib_id'], x['sib_v'], x['imp_v'], fmt(x['real']),
+                fmt(x['sib']), fmt(x['imp']),
+                ' '.join(x['real']['hashes']), ' '.join(x['sib']['hashes']),
+                ' '.join(x['imp']['hashes']), x['why'], x['u_real'],
+                x['u_imp']]
+
     res = []
+    from concurrent.futures import as_completed
+    import time
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        for out in ex.map(lambda p: test_member(p[0], p[1], args), plan):
+        futs = [ex.submit(test_member, p[0], p[1], args) for p in plan]
+        for fu in as_completed(futs):
+            out = fu.result()
             res.append(out)
+            if app:
+                with app_lock:
+                    app.write('\t'.join(str(c).replace('\t', ' ').replace('\n', ' ')
+                                        for c in line_of(out) + [
+                                            time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())])
+                              + '\n')
+                    app.flush()
             print('%-18s %-44s real=%s sib=%s imp=%s  %s' % (
                 out['verdict'], out['id'][:44], fmt(out['real']),
                 fmt(out['sib']), fmt(out['imp']), out['why'][:90]), flush=True)
+    if app:
+        app.close()
     if args.out:
-        cols = ['verdict', 'family_key', 'kind', 'param', 'n_members',
-                'tested_id', 'file', 'real_value', 'sibling_id', 'sibling_value',
-                'impossible_value', 'real_status/bytes/count',
-                'sibling_status/bytes/count', 'impossible_status/bytes/count',
-                'real_first5', 'sibling_first5', 'impossible_first5', 'reason',
-                'real_url', 'impossible_url']
         with open(args.out, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write('\t'.join(cols) + '\n')
             for x in res:
-                f = x['fam']
-                line = [x['verdict'], f['key'], f['kind'], f['param'],
-                        len(f['members']), x['id'], x['file'], x['real_v'],
-                        x['sib_id'], x['sib_v'], x['imp_v'], fmt(x['real']),
-                        fmt(x['sib']), fmt(x['imp']),
-                        ' '.join(x['real']['hashes']), ' '.join(x['sib']['hashes']),
-                        ' '.join(x['imp']['hashes']), x['why'], x['u_real'],
-                        x['u_imp']]
+                line = line_of(x)
                 fh.write('\t'.join(str(c).replace('\t', ' ').replace('\n', ' ')
                                    for c in line) + '\n')
             # A family the budget did not reach is a ROW, never an absence.
