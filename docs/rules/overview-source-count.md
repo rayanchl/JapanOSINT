@@ -7,7 +7,7 @@ Rules and pointers only. Dated measurement history lives in `docs/history/`
 contradicts this file, this file is current. Both core rules are one idea: what
 we display is exactly what we actually obtained.
 
-**Registered source count: 129,149** (measured 2026-12-07, `make source-count` on the merge with main at 868ea850, batch 74's 14,590 Socrata datasets included; main reads 129,150 because this branch keeps the `geojson-file` test fixture behind `JO_TEST_PODS`).
+**Registered source count: 129,169** (measured 2026-12-07, `make source-count` on the merge of main at ea2d5d1e with this branch: main's 129,149 less 20 duplicate rows the frozen-filter pass removed, plus batch 75's 40 reference-coverage rows).
 That number is dated; `make source-count` and `native/tools/registry-floor.txt`
 (plus `source-floor.txt`) are authoritative. A count is a reading of one tree:
 measure after every merge and re-record both floors (`make source-floor-record

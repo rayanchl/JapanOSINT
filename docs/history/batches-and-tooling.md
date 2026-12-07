@@ -1142,3 +1142,25 @@ that failed twice and are kept marked down under rule 1b (11 NYC datasets
 answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
 131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
 short of silently dropping registrations.
+
+**Batch 75 closed batch 70's "not done" list** (2026-12-07,
+`native/collectors/OSINT_SOURCES_BATCH_75_REFERENCE_COVERAGE.md`): 40 rows on
+the OSINTsaas reference hosts, every one engine-measured with stored equal to
+emitted. **The API-worded links were 2,037 once the per-host cap of 10 was
+lifted, and they yielded 2 rows**: 737 are documentation of keyed products and
+794 only matched an API word in a URL — on vendor sites an "API" link is a sales
+page, and the body's own `api key` says so. **The 466 forms re-asked with a
+register-suited word and as POSTs yielded 5**: of batch 70's 89 empty forms 75
+are still empty for every word tried, and 48 POST forms carry session-bound
+state; the two that paid were POST forms that redirect to a stateless GET
+(Brønnøysund announcements by organisation number, Poland's court-judgment
+portal and its stateless grid pager). **The WordPress sweep of 2,073 reference
+hosts found 76 REST roots and shipped 33 collections**, after dropping 20
+`posts` collections whose `/feed/` was already registered and 15 on taken-over
+or injected domains. Paging went onto three batch-70 HTML pivots, and one of
+them showed a shape worth knowing: **a mixed-result search page with no link
+matching `href_must` ends an HTML walk silently** (VirtualBox's page 14 held
+only tickets while pages 15–16 held changesets), so narrow the query to the
+record type rather than the anchor.
+
+Batch 75 was generated as 74 (73 was taken by `hp3b73_cameras.c`) and renumbered to 75 at merge time, because main merged its own batch 74 (14,590 Socrata datasets) while it was being measured: `docs/verified-sources-batch74.tsv` would have collided. The ninth renumbering this tree records.
