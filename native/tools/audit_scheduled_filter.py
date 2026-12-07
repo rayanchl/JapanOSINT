@@ -27,12 +27,19 @@ content hashes.
                          answers fit none of the above — always with a reason,
                          never a verdict by default.
 
-Rows and URLs come from audit_distinctness.py's readers (hp tables and the
-generated VJSON/VGEO macro rows), as do the paced fetch, the CSV/XML readers
-and the record-array resolution: one copy of each (rule 4c). What that means
-for coverage is stated rather than hidden: bespoke REGISTER_SOURCE collectors,
-VRSS/VCSV rows, HP_XLSX/HP_HTML/HP_NDJSON rows and POST-body rows are not
-read here. A row with any `{token}` in its URL is skipped.
+Rows and URLs come from audit_distinctness.py's readers (hp tables, the
+generated VJSON/VGEO macro rows and, since 2026-12-07, the VRSS/RSSX/VCSV
+macro rows), as do the paced fetch, the CSV/XML readers and the record-array
+resolution: one copy of each (rule 4c).
+
+A POST row is a family member by its BODY (2026-12-07): rows on one URL whose
+bodies differ in exactly ONE JSON leaf, or ONE form field, are a `body`
+family, and each request is sent as the engine sends it (POST, the row's
+content type). Before that a POST row was read as a GET of its URL, which is
+another request, and two POST rows on one URL could never form a family.
+What is still not read is stated rather than hidden: bespoke REGISTER_SOURCE
+collectors, HP_XLSX/HP_HTML/HP_NDJSON rows and VJSON_PREP. A row with any
+`{token}` in its URL or body is skipped.
 
 A FILTER_IGNORED verdict is a question for a human: re-ask it by hand once
 before acting on it (a wrong accusation is worse than a miss).
@@ -100,6 +107,8 @@ def join_url(origin, segs, pairs):
 
 
 def swap(url, kind, pos, value):
+    if kind == 'body':
+        return url      # the URL does not change; the body does (swap_body)
     origin, segs, pairs = split_url(url)
     if kind == 'query':
         pairs = list(pairs)
@@ -115,7 +124,62 @@ def piece(url, kind, pos):
     return pairs[pos][1] if kind == 'query' else segs[pos]
 
 
-SKIP_TOKEN = re.compile(r'\{')      # {q, {date, {ago, {wstart, {key}, {page} …
+SKIP_TOKEN = re.compile(r'\{(?!")')  # {q, {date, {ago, {wstart, {key}, {page} …
+# (in a JSON body `{"` opens an object, not a token)
+
+
+# ───────────────────────────── POST body decomposition ───────────────────────
+def body_leaves(body):
+    """-> ('json', doc, [(path, value)]) | ('form', None, [(k, v)]) | None.
+    A leaf is a scalar (string or number) in a JSON body, or one field of an
+    `a=1&b=2` body. Paths are tuples of keys / indices."""
+    if not body:
+        return None
+    try:
+        doc = json.loads(body)
+    except ValueError:
+        doc = None
+    if isinstance(doc, (dict, list)):
+        out = []
+
+        def walk(n, path):
+            if isinstance(n, dict):
+                for k, v in n.items():
+                    walk(v, path + (k,))
+            elif isinstance(n, list):
+                for i, v in enumerate(n):
+                    walk(v, path + (i,))
+            elif isinstance(n, (str, int, float)) and not isinstance(n, bool):
+                out.append((path, n))
+        walk(doc, ())
+        return 'json', doc, out
+    if '=' in body and '{' not in body and '\n' not in body:
+        return 'form', None, [tuple(p.partition('=')[::2]) for p in body.split('&')]
+    return None
+
+
+def swap_body(body, pos, value):
+    """The body with leaf `pos` (index into body_leaves()) replaced by `value`
+    (a string; a numeric leaf stays numeric when the value is digits)."""
+    kind, _doc, leaves = body_leaves(body)
+    if kind == 'form':
+        pairs = list(leaves)
+        pairs[pos] = (pairs[pos][0], value)
+        return '&'.join('%s=%s' % kv for kv in pairs)
+    path, old = leaves[pos]
+    doc = json.loads(body)
+    node = doc
+    for p in path[:-1]:
+        node = node[p]
+    if isinstance(old, (int, float)) and re.fullmatch(r'-?\d+', str(value)):
+        value = int(value)
+    node[path[-1]] = value
+    return json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+
+
+def body_shape(body, pos):
+    """The body with leaf `pos` shown as `*`: a family's key and its label."""
+    return swap_body(body, pos, '*')
 
 
 def families_of(rows, min_size=3):
@@ -127,7 +191,8 @@ def families_of(rows, min_size=3):
     parsed = {}
     for r in rows:
         url = r['url']
-        if SKIP_TOKEN.search(url):
+        body = r.get('post_body') or ''
+        if SKIP_TOKEN.search(url) or SKIP_TOKEN.search(body):
             continue
         sp = split_url(url)
         if not sp:
@@ -135,19 +200,30 @@ def families_of(rows, min_size=3):
         origin, segs, pairs = sp
         parsed[r['id']] = sp
         mode = r.get('mode') or r['engine']
+        # The body is part of every URL family's key: two POST rows whose
+        # URLs differ AND whose bodies differ are not one URL family.
         for i, s in enumerate(segs):
             if not s:
                 continue
             key = ('path', i, mode, origin,
                    tuple(segs[:i]) + ('\0',) + tuple(segs[i + 1:]),
-                   tuple(pairs))
+                   tuple(pairs), body)
             cands[key].setdefault(s, r)
         for i, (k, v) in enumerate(pairs):
             if v is None or v == '' or PAGING.match(k):
                 continue
             key = ('query', i, mode, origin, tuple(segs),
-                   tuple(pairs[:i]) + ((k, '\0'),) + tuple(pairs[i + 1:]))
+                   tuple(pairs[:i]) + ((k, '\0'),) + tuple(pairs[i + 1:]),
+                   body)
             cands[key].setdefault(v, r)
+        bl = body_leaves(body)
+        if bl:
+            for i, (path, v) in enumerate(bl[2]):
+                last = path if bl[0] == 'form' else (path[-1] if path else '')
+                if PAGING.match(str(last)):
+                    continue
+                key = ('body', i, mode, url, body_shape(body, i), ())
+                cands[key].setdefault(str(v), r)
     fams, taken = [], set()
     for key, members in sorted(cands.items(),
                                key=lambda kv: (-len(kv[1]), str(kv[0]))):
@@ -156,7 +232,10 @@ def families_of(rows, min_size=3):
             continue
         kind, pos = key[0], key[1]
         origin, segs, pairs = key[3], key[4], key[5]
-        if kind == 'query':
+        if kind == 'body':
+            name = 'body[%d]' % pos
+            shape = '%s POST %s' % (origin, segs)
+        elif kind == 'query':
             name = pairs[pos][0]
             shape = join_url(origin, segs,
                              [(k, '*' if v == '\0' else v) for k, v in pairs])
@@ -180,7 +259,9 @@ def priority(f):
     piece that selects a DATASET or collection rather than filtering one (a
     resource id, a WordPress REST post type, an opaque path id). Then size."""
     vals = f['values']
-    if f['kind'] == 'query':
+    if f['kind'] == 'body':
+        tier = 1
+    elif f['kind'] == 'query':
         if DATASETISH.match(f['param']):
             tier = 3
         elif FILTERISH.search(f['param']):
@@ -237,13 +318,17 @@ _req_lock = threading.Lock()
 _requests = [0]
 
 
-def observe(url, row, args):
+def observe(url, row, args, body=None):
     """One page-1 request -> dict(status, bytes, count, hashes, err).
     status: '2xx' HTTP code string, or '' for a transport failure (err says
-    which). count is -1 when the body could not be read as records."""
+    which). count is -1 when the body could not be read as records. A row
+    that declares a post_body is POSTed — with `body` when given (a sibling's
+    or the impossible value), else its own — as hpengine posts it."""
     with _req_lock:
         _requests[0] += 1
-    raw, err = D.fetch_raw(url, args)
+    if body is None and row.get('post_body'):
+        body = row['post_body']
+    raw, err = D.fetch_raw(url, args, body, row.get('content_type') or None)
     if raw is None:
         m = re.match(r'HTTP (\d+)', err or '')
         if m:
@@ -267,7 +352,11 @@ def observe(url, row, args):
             recs = D.features_of(doc) if row['engine'] == 'vgeo' else None
             if recs is None:
                 recs, _how = AK.pick_array(doc, row.get('path', ''))
-            recs = [x for x in (recs or []) if isinstance(x, dict)]
+            # A JSON TABLE (row_header_path: rows are arrays, the Austrian
+            # Parliament's shape) is records too; read as dicts only, the
+            # 2026-12-07 run saw 31 MB of rows as "zero records".
+            recs = [x if isinstance(x, dict) else {'row': x}
+                    for x in (recs or []) if isinstance(x, (dict, list))]
     if recs is None:
         return dict(status='200', bytes=len(raw), count=-1, hashes=[],
                     err=perr or 'not parseable')
@@ -281,6 +370,9 @@ def _ok(o):
     return o['status'].startswith('2') and o['count'] >= 0
 
 
+SAME_SIZE_MIN = 100
+
+
 def same_records(a, b):
     """'' when the two answers are NOT the same records, else the basis.
     Both must hold records: two empty answers are not 'the same collection'."""
@@ -288,7 +380,12 @@ def same_records(a, b):
         return ''
     if a['hashes'] == b['hashes']:
         return 'first-5 hashes equal'
-    if a['count'] == b['count'] and a['bytes'] > 0 and \
+    # Count + size is evidence only on a LARGE page (d-portal's unordered 500).
+    # A feed serving a fixed 50 items, or a one-item forecast, has the same
+    # count and nearly the same size for every value it honours: measured
+    # 2026-12-07 on tugatech.com.pt (?f=, 50 items, a different category
+    # each) and weather.go.kr (zone=, one region each) — both read IGNORED.
+    if a['count'] == b['count'] and a['count'] >= SAME_SIZE_MIN and a['bytes'] > 0 and \
             abs(a['bytes'] - b['bytes']) <= 0.01 * max(a['bytes'], b['bytes']):
         return 'count equal and bytes within 1%'
     return ''
@@ -371,7 +468,12 @@ def test_member(fam, idx, args):
     u_real = row['url']
     u_sib = swap(u_real, fam['kind'], fam['pos'], sib_v)
     u_imp = swap(u_real, fam['kind'], fam['pos'], imp_v)
-    real = observe(u_real, row, args)
+    b_real = b_sib = b_imp = None
+    if fam['kind'] == 'body':
+        b_real = row['post_body']
+        b_sib = swap_body(b_real, fam['pos'], sib_v)
+        b_imp = swap_body(b_real, fam['pos'], imp_v)
+    real = observe(u_real, row, args, b_real)
     if not _ok(real) or real['count'] == 0:
         # nothing can be concluded; do not spend the other two requests
         blank = dict(status='-', bytes=-1, count=-1, hashes=[], err='not asked')
@@ -379,8 +481,8 @@ def test_member(fam, idx, args):
                        dict(blank, status='200', count=0))
         sib = imp = blank
     else:
-        sib = observe(u_sib, row, args)
-        imp = observe(u_imp, row, args)
+        sib = observe(u_sib, row, args, b_sib)
+        imp = observe(u_imp, row, args, b_imp)
         v, why = judge(real, sib, imp)
         if v == 'UNMEASURED' and why.startswith('AMBIGUOUS') and \
                 fam['kind'] == 'query' and not imp_v.isdigit():
@@ -396,10 +498,24 @@ def test_member(fam, idx, args):
                 imp, imp_v, u_imp = imp2, alt, swap(u_real, fam['kind'], fam['pos'], alt)
                 v, why = v2, why2 + ' [letters-only impossible value; `%s` had answered %s]' % (
                     impossible(fam['values'], fam['kind']), first)
+    if fam['kind'] == 'body':
+        u_real = '%s POST %s' % (row['url'], b_real)
+        u_imp = '%s POST %s' % (row['url'], b_imp)
     return dict(fam=fam, id=row['id'], file=row['file'], real_v=real_v,
                 sib_id=fam['members'][sib_i]['id'], sib_v=sib_v, imp_v=imp_v,
                 verdict=v, why=why, real=real, sib=sib, imp=imp,
                 u_real=u_real, u_imp=u_imp)
+
+
+def scheduled_rows():
+    """hp + VJSON/VGEO rows, then the VRSS/RSSX/VCSV rows; first id wins."""
+    seen, out = set(), []
+    for r in D.all_rows('') + D.feed_macro_rows(''):
+        if r['id'] in seen:
+            continue
+        seen.add(r['id'])
+        out.append(r)
+    return out
 
 
 # ───────────────────────── self-test (no network, no DB) ──────────────────────
@@ -494,6 +610,14 @@ def self_test():
                  O(nbytes=99800, count=500, h='c'))
     check('20b IGNORED: hashes differ but count equal and bytes within 1%',
           v == 'FILTER_IGNORED')
+    v, _ = judge(O(nbytes=59222, count=50, h='a'), O(nbytes=59661, count=50, h='b'),
+                 O(nbytes=59400, count=50, h='c'))
+    check('20d NOT IGNORED: a 50-item feed per category (same count, size '
+          'within 1%, different records) — tugatech.com.pt', v != 'FILTER_IGNORED')
+    v, _ = judge(O(nbytes=26778, count=1, h='a'), O(nbytes=26628, count=1, h='b'),
+                 O(nbytes=26607, count=1, h='c'))
+    check('20e NOT IGNORED: one forecast item per zone — weather.go.kr',
+          v != 'FILTER_IGNORED')
     v, _ = judge(O(h='bw'), O(h='gh', nbytes=1400, count=14), O(count=0, nbytes=40))
     check('21 HONOURED: impossible -> zero records, siblings differ',
           v == 'FILTER_HONOURED')
@@ -530,6 +654,71 @@ def self_test():
     v, _ = judge(O(h='a'), O(status='500', count=-1), O(count=0))
     check('26 UNMEASURED: the sibling request errored', v == 'UNMEASURED')
 
+    # ── 2026-12-07: POST-body families and the VRSS/RSSX/VCSV rows. Each of
+    # 30-35 was run against the 2026-11-16 tool and FAILS there.
+    def P(i, url, body):
+        r = R(i, url)
+        r['post_body'] = body
+        return r
+    prow = [P('gp-27', 'https://p.gv.at/f/101?all=1', '{"GP":["XXVII"]}'),
+            P('gp-26', 'https://p.gv.at/f/101?all=1', '{"GP":["XXVI"]}'),
+            P('gp-25', 'https://p.gv.at/f/101?all=1', '{"GP":["XXV"]}'),
+            P('lim-1', 'https://m.jp/api/tl', '{"limit":100}'),
+            P('lim-2', 'https://m.jp/api/tl', '{"limit":200}'),
+            P('lim-3', 'https://m.jp/api/tl', '{"limit":300}'),
+            P('fm-1', 'https://f.go.jp/s.do', 'pref=13&kind=a'),
+            P('fm-2', 'https://f.go.jp/s.do', 'pref=27&kind=a'),
+            P('fm-3', 'https://f.go.jp/s.do', 'pref=01&kind=a'),
+            P('pb-1', 'https://u.gov/q/A', '{"t":"x"}'),
+            P('pb-2', 'https://u.gov/q/B', '{"t":"y"}'),
+            P('pb-3', 'https://u.gov/q/C', '{"t":"z"}')]
+    pf = families_of(prow)
+    gp = [f for f in pf if f['kind'] == 'body' and 'p.gv.at' in f['key']]
+    check('30 POST rows on ONE url whose JSON bodies differ in one leaf are a '
+          'body family', len(gp) == 1 and sorted(gp[0]['values']) ==
+          ['XXV', 'XXVI', 'XXVII'])
+    fm = [f for f in pf if f['kind'] == 'body' and 'f.go.jp' in f['key']]
+    check('31 a form-encoded body family', len(fm) == 1 and
+          sorted(fm[0]['values']) == ['01', '13', '27'])
+    check('32 rows whose URLs differ AND whose bodies differ are not a URL '
+          'family (each is a different request)',
+          not any('u.gov' in f['key'] for f in pf))
+    check('32b a paging leaf (`limit`) in a body is not a filter',
+          not any(f['kind'] == 'body' and 'm.jp' in f['key'] for f in pf))
+    check('33 swap_body replaces one JSON leaf and keeps the rest',
+          json.loads(swap_body('{"GP":["XXVII"],"x":1}', 0, 'ZZQQ9')) ==
+          {'GP': ['ZZQQ9'], 'x': 1} and
+          swap_body('pref=13&kind=a', 0, '99') == 'pref=99&kind=a')
+    check('33b a numeric leaf stays numeric',
+          json.loads(swap_body('{"pref":13}', 0, '99')) == {'pref': 99})
+    check('33d a post_body read out of the C is the body SENT (escapes '
+          'resolved), so it parses as JSON',
+          hasattr(D, '_c_unescape') and
+          json.loads(D._c_unescape(r'{\"GP\":[\"XXV\"]}')) == {'GP': ['XXV']})
+    check('33c a JSON body is not mistaken for a {token}',
+          not SKIP_TOKEN.search('{"GP":["XXVII"]}') and
+          SKIP_TOKEN.search('{"q":"{Q}"}'))
+    src = ('VRSS(a1, "feed-a1", "n", "n", "c", "news", "https://h.jp/rss?cat=1",'
+           ' "ja", "t", 3600, "d")\n'
+           'VRSS(a2, "feed-a2", "n", "n", "c", "news", "https://h.jp/rss?cat=2",'
+           ' /* a note, with a comma */ "ja", "t", 3600, "d")\n'
+           'RSSX(a3, "feed-a3", "n", "n", "c", "news", "https://h.jp/rss?cat=3",'
+           ' "ja", "t", 1800, "d")\n'
+           'VCSV(c1, "csv-c1", "n", "n", "c", "gov", "https://h.jp/d.csv",'
+           ' "ja", "t", 86400, "d")\n'
+           'RSSX(a4, "feed-a4", "n", "n", "c", "news", SOME_URL, "ja", "t", 60, "d")\n'
+           'VRSS(a5, "feed-a5", "n", "n", "c", "news", "https://h.jp/rss?cat=5",'
+           ' "ja", "t", 0, "d")\n')
+    fr = D.feed_rows_from_text(src, 'x.c') if hasattr(D, 'feed_rows_from_text') else []
+    check('34 VRSS / RSSX / VCSV rows are read (a comment inside the argument '
+          'list does not shift them); a non-literal URL and an interval of 0 '
+          'are not', sorted(r['id'] for r in fr) ==
+          ['csv-c1', 'feed-a1', 'feed-a2', 'feed-a3'])
+    ff = families_of(fr)
+    check('35 three feed rows differing in one query value are a family, read '
+          'as XML', len(ff) == 1 and ff[0]['param'] == 'cat' and
+          ff[0]['members'][0]['mode'] == 'HP_XML')
+
     print('\n%s (%d failing)' % ('SELF-TEST FAILED' if bad else 'self-test passed',
                                  len(bad)))
     return 1 if bad else 0
@@ -553,13 +742,42 @@ def main():
     ap.add_argument('--max-bytes', type=int, default=40_000_000)
     ap.add_argument('--list-only', action='store_true',
                     help='write the family list and make no request')
+    ap.add_argument('--retry', default='',
+                    help='a previous --out TSV: measure only the families it '
+                         'left UNMEASURED')
+    ap.add_argument('--retry-not-run', action='store_true',
+                    help='with --retry, also the families it left NOT_RUN')
+    ap.add_argument('--only-new', action='store_true',
+                    help='only POST-body families and families holding a '
+                         'VRSS/RSSX/VCSV row (the coverage added 2026-12-07)')
     ap.add_argument('--self-test', action='store_true')
     args = ap.parse_args()
     AK.UA = UA                       # D.fetch_raw reads it at call time
 
-    rows = D.all_rows('')
-    n_tok = sum(1 for r in rows if SKIP_TOKEN.search(r['url']))
+    rows = scheduled_rows()
+    n_tok = sum(1 for r in rows if SKIP_TOKEN.search(r['url']) or
+                SKIP_TOKEN.search(r.get('post_body') or ''))
     fams = families_of(rows)
+    if args.retry:
+        # Re-ask the families a previous run left UNMEASURED (or NOT_RUN with
+        # --retry-not-run), by their family key. A key that no longer exists
+        # is reported, never silently dropped.
+        want, seen = {}, set()
+        for ln in open(args.retry, encoding='utf-8'):
+            c = ln.rstrip('\n').split('\t')
+            if len(c) > 1 and (c[0] == 'UNMEASURED' or
+                               (args.retry_not_run and c[0] == 'NOT_RUN')):
+                want[c[1]] = c[0]
+        fams = [f for f in fams if f['key'] in want]
+        seen = {f['key'] for f in fams}
+        gone = sorted(set(want) - seen)
+        print('--retry: %d familie(s) asked for, %d found, %d no longer a family'
+              % (len(want), len(seen), len(gone)), file=sys.stderr)
+        for g in gone:
+            print('  GONE %s' % g, file=sys.stderr)
+    if args.only_new:
+        fams = [f for f in fams if f['kind'] == 'body' or
+                any(r['engine'] in ('vrss', 'vcsv') for r in f['members'])]
     if args.match:
         rx = re.compile(args.match)
         fams = [f for f in fams if rx.search(f['key']) or
