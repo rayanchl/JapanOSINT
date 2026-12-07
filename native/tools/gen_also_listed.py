@@ -35,7 +35,14 @@ IN_SCOPE = ('tags-disagree', 'mixed-category-one-tag', 'tag-vs-category', 'tax-t
 
 # Mappings dropped from the listings because the accuracy read (docs/audit-2026-11-14/reaudit-2026-12-02/
 # also-listed.md) found them clearly wrong: (subject, regex over the FOLDED label text, reason).
-EXCLUDED = []
+EXCLUDED = [
+    ('education', re.compile(r'schulden'),
+     'tag "Schulden" means debts; the shared tag rule matches the stem "schul" (school) and listed a debt-enforcement table under education'),
+    ('budget', re.compile(r'^economia e finanze$'),
+     'category "Economia e finanze" is a whole-portal bucket; read as budget it listed tourist-arrival tables (2 of 2 wrong in the sample); its economy reading is kept'),
+    ('economy', re.compile(r'persona$'),
+     'tags such as "Industrial & Commercial Persona" name an AUDIENCE of an electricity-network table, not a subject (2 of 3 wrong in the sample)'),
+]
 
 
 def excluded(subject, folded):
@@ -132,6 +139,13 @@ if __name__ == '__main__':
             print('also-listed-check: core/also_listed.def is stale; run `make also-listed`', file=sys.stderr)
             sys.exit(1)
         print('also-listed-check: core/also_listed.def is current (%d listings)' % len(lines))
+    elif a[:1] == ['--sample']:      # --sample N SEED: N random listings with the row's title, for the hand read
+        import random
+        names = {r['id']: r['name'] for r in sb.od_rows()}
+        L = list(lines)
+        random.Random(int(a[2])).shuffle(L)
+        for i, (sid, key, b) in enumerate(L[:int(a[1])]):
+            print('\t'.join([str(i), sid, key, b[:70], names[sid][:100]]))
     elif a[:1] == ['--stats']:
         for k, v in sorted(st.items()):
             print(f'{k}\t{v}')

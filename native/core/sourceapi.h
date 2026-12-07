@@ -47,6 +47,10 @@ typedef struct {
                            * credtab req/any rows) or recorded (a gated
                            * notice naming it). meta.credential says how many. */
   int         has_items;  /* 1 = only sources with stored items; 0 = all     */
+  int         include_also; /* with `collector` or `group`: 1 = also the rows
+                           * ALSO LISTED under it (core/also_listed.def; each
+                           * carries also_listed:{collector,basis}), 2 = ONLY
+                           * those; 0 = the own rows alone (default)         */
   const char *sort;       /* name (default) | id | items | fetched | grade |
                            * collector | interval                            */
   int         desc;       /* 1 = descending                                  */
