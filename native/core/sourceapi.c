@@ -1130,6 +1130,9 @@ static void coll_fold_group(const snapshot *s, const coll_t *c, int n, const cha
     if (strcmp(collector_group_of(l->key), gkey)) continue;
     const reg_ent *e = reg_find(l->id);
     if (!e || al_is_home(e->d, l)) continue;
+    /* a source whose home is in this group is already one of its own rows (the search with
+     * group=gkey returns it as own), so it is not also-listed here */
+    if (!strcmp(collector_group_of(e->d->collector), gkey)) continue;
     last = l->id;
     g->also_sources++;
     const agg_t *a = snap_agg(s, l->id);
