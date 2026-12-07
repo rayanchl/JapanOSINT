@@ -51,6 +51,14 @@ int main(void) {
   assert(!err_of("{\"elements\":[],\"remark\":42}"));
   assert(!overpass_doc_runtime_error(NULL));
   printf("  control: other remark, non-string remark, NULL doc: ok\n");
+  /* The budget split: a later mirror always keeps its share. */
+  assert(overpass_attempt_budget(180000, 300000, 4) == 180000);  /* first mirror: its full attempt */
+  assert(overpass_attempt_budget(180000, 120000, 3) == 30000);   /* 120 s left, three behind */
+  assert(overpass_attempt_budget(180000, 225000, 3) == 135000);  /* a quick failure leaves more */
+  assert(overpass_attempt_budget(180000, 30000, 0) == 30000);    /* the last one takes what is left */
+  assert(overpass_attempt_budget(180000, 12000, 2) == 12000);    /* never more than is left */
+  assert(overpass_attempt_budget(60000, 300000, 0) == 60000);    /* never more than the attempt cap */
+  printf("  every later mirror keeps a share of the budget: ok\n");
   printf("test_overpass_remark: ok\n");
   return 0;
 }

@@ -1606,7 +1606,24 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 114,560** (2026-12-06, `make source-count`, both
+**The registered count is 129,150** (2026-12-07, `make source-count` on the
+merge with main's 114,560, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors re-recorded): plus **batch 74's
+14,590 Socrata datasets** (`collectors/pivot/table/hp3b74_socrata_{1..5}.c`,
+`docs/verified-sources-batch74.tsv`) — every dataset on 242 Socrata portals
+that the registry did not already read, where batch 71 had taken at most 60 a
+portal. Each was probed (100 rows in `:id` order, its own `count(*)`, the
+newest `:created_at`), keyed `$record` when its sampled rows were all created
+within 30 days (1,565) and `:id` otherwise, read 1,000 a page in `:id` order,
+and the 2,790 over 20,000 rows cycle with `page_resume`. Engine reading at
+three pages: 14,378 OK, 186 COLLISION (all `$record` rows collapsing
+byte-identical records), 10 killed at the clock having stored records, and 16
+that failed twice and are kept marked down under rule 1b (11 NYC datasets
+answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
+131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
+short of silently dropping registrations.
+
+**The registered count was 114,560** (2026-12-06, `make source-count`, both
 floors re-recorded): 114,555 plus **batch 72's five NHS prescribing rows**
 (`collectors/pivot/table/hp3b72_nhsbsa_epd.c`,
 `docs/verified-sources-batch72.tsv`). The English Prescribing Data is one
@@ -1868,6 +1885,35 @@ in that pass:
   new key is checked against the distinct count of the data, not against its
   own fixtures.**
 * **Scheduler workers**: see the reading under "Infrastructure audit".
+
+**Three leftovers of that pass were closed on 2026-12-05** (count unchanged):
+
+* **A busy database no longer costs a batch.** `batch_flush()`
+  (`core/intel.c`) tried `BEGIN IMMEDIATE` once and freed the batch on
+  `SQLITE_BUSY`, which is where the 7 / 30 / 67 refused batches came from. The
+  records are still in memory, so a busy BEGIN or COMMIT is retried with a
+  growing pause (`JO_SINK_BUSY_RETRIES`, default 6; 0 is the old single
+  attempt). `test_intel_busy_retry.c` has the old behaviour as its control and
+  a bound on how long a held lock is waited out. Re-measured, 240 s each:
+  40 workers 703 runs, 64 workers 722, **no batch lost at either** (5 retries
+  at 64, all stored). WHAT held the write lock past 30 s was not identified;
+  the retry makes it harmless, it does not explain it.
+* **`$record` is one function, `jo_record_key()` (`lib/jocore.h`)**, read by
+  hpengine and by the `VJSON_IDKEYS` shim, so the two VJSON Socrata rows carry
+  it too: `eur-soc-cat-3gwy-ph5m` stores 331 of 333 and
+  `lat-co-secop1-procesos` 9,745 of 10,000, each equal to the distinct-record
+  count read directly the same day. A nested record and its flattened form
+  give the same key (`test_record_key.c`). **The first engine reading of this
+  change measured the OLD binary**: the shim did not include `jocore.h`, the
+  build printed an implicit-declaration warning and did not link, and both
+  rows "stored" their old numbers. Check the build's own output before
+  believing a reading taken after it — this file's own rule, again.
+* **Every Overpass mirror keeps a share of the budget**
+  (`overpass_attempt_budget()`, 30 s reserved per mirror still behind; the
+  first keeps its full 180 s). `national-parks` with default settings stored
+  14 records on two of four runs; the other two, the one mirror that answers
+  from this container returned a gateway error. The tiled walk is unchanged:
+  it already rotates mirrors per tile.
 
 **Main's count was 111,256** (2026-12-01, `make source-count` on the
 merge with main, the binary's registry agreeing, both floors re-recorded):
@@ -2969,7 +3015,7 @@ The lessons from batches 43–48 that a new batch must not relearn:
 
 * **A registration count is not a website, and a build is not a registry.**
   A quarter of any official-domain register has no server at the root; and
-  `MAX_SOURCES` (`registry.c`, now 131,072) silently dropped 2,392 rows at
+  `MAX_SOURCES` (`registry.c`, now 524,288) silently dropped 2,392 rows at
   43,453 with a clean build — compare a beat's registration count with its
   table, and run `make registry-floor`, before believing an audit.
 * **The engine's measurement outranks the probe, in both directions.** Generate
