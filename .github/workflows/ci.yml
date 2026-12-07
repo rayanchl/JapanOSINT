@@ -195,12 +195,25 @@ jobs:
         run: |
           python3 -W error -m py_compile tools/*.py
           python3 tools/audit_page_two.py --self-test
+          # OPS-13: the consolidated audit CLI; checks every subcommand's --help.
+          python3 tools/jo_audit.py --self-test
+          # Shared jo_registry/manifest code driven through the tools, fake binary.
+          python3 tools/test_audit_tools.py
+          # OPS-07: no core/ or lib/ module may be untested (or un-allow-listed).
+          python3 tools/audit_test_coverage.py --self-test
+          python3 tools/audit_test_coverage.py
 
       # docs/ENVIRONMENT.md is generated from the getenv() calls (OPS-06): a new
       # variable without a regenerated table fails here.
       - name: Environment-variable doc is current
         working-directory: native
         run: make env-doc-check
+
+      # core/also_listed.def is generated from the pass 3 evidence TSV: a
+      # hand edit or a changed mapping without a regenerated file fails here.
+      - name: Also-listed table is current
+        working-directory: native
+        run: make also-listed-check
 
       # A collector that moves out of the build glob stops registering with no
       # error: the build succeeds, the binary links, and only the source count
@@ -223,16 +236,12 @@ jobs:
         working-directory: native
         run: make registry-floor
 
-      # Gated on the strict set, reported everywhere else. audit-sources is a
-      # heuristic scan for discarded data (docs/SOURCE_EXHAUSTIVENESS.md). Any
-      # finding in the strict set — the hp tables (collectors/pivot/table/
-      # hp*_*.c) and the generated deep-record tables (collectors/feed/
-      # generated/hp1[0-9]_*.c) — exits 1 and fails this job. Findings in the
-      # rest of the tree are printed (they were once 146 that no CI run ever
-      # showed) but do not change the exit status; the tree is held at zero by
-      # review, and a deliberate exception carries an `exhaustive-ok:` marker
-      # on the flagged line.
-      - name: Exhaustive-use audit (strict set gated)
+      # audit-sources is a heuristic scan for discarded data
+      # (docs/SOURCE_EXHAUSTIVENESS.md). ANY finding anywhere in the scanned
+      # tree exits 1 and fails this job; the strict-set summary line (hp
+      # tables and generated hp1x tables) is still printed. A deliberate
+      # exception carries an `exhaustive-ok:` marker on the flagged line.
+      - name: Exhaustive-use audit (whole tree gated)
         working-directory: native
         run: make audit-sources
 
@@ -257,33 +266,24 @@ jobs:
       #   python3 tools/batch_exclusions.py --bin ./bin/japanosint --check <new manifest>
       # on the next one, and restore a step pointing at it while it stages.
 
-      # NOT GATING, deliberately and visibly. On 2026-10-06 this reports 104 of
-      # 7,685 rows "declare no pagination but look paged" — all of them in the
-      # batch 18 (96) and batch 19 (8) manifests, 29 in 18.portals alone. Those beats shipped long ago and
-      # CLAUDE.md is explicit that the C, not the manifest, is the maintained
-      # copy, so a flag here may already be fixed in the table (make
-      # audit-sources gates the C for `single-page`). Each needs a human read
-      # against its .c before this can gate; until then it is printed on every
-      # run instead of not at all.
-      - name: Manifest pagination (report only — 104 rows untriaged)
+      # GATING since 2026-12-04. Every manifest row that carries a page size and
+      # declares no paging is either paged in the shipped C, marked
+      # `pagination_ok=<measured reason>`, or named in
+      # docs/pagination-unmeasured.tsv with the dated reading that failed (7
+      # rows whose upstream did not answer from the build container). A ledger
+      # line expires after 60 days and a line matching no flagged row fails, so
+      # the ledger cannot hold a parked finding.
+      - name: Manifest pagination
         working-directory: native
-        continue-on-error: true
         run: |
-          rc=0
-          python3 tools/audit_batch_pagination.py ../docs/candidate-sources-batch*.txt || rc=$?
-          # continue-on-error hides a failure from the checks list; say it on the
-          # run summary page so it is seen every time (OPS-09).
-          if [ "$rc" -ne 0 ]; then
-            echo "::warning::Manifest pagination audit reported findings (exit $rc) - report-only, not gating"
-            echo "**Manifest pagination (report only, non-gating):** exit $rc - findings printed in the step log; 104 rows were untriaged when this was made non-gating." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "**Manifest pagination (report only):** clean." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          python3 tools/audit_batch_pagination.py ../docs/candidate-sources-batch*.txt | tee /tmp/pagination.txt
+          rc=${PIPESTATUS[0]}
+          tail -3 /tmp/pagination.txt | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
 
       # THE SERVER MUST STAY ANSWERABLE WHILE IT IS BUSY.
       #
-      # Twice now a route has been found holding the single mongoose event
+      # Twice now a route has been found holding the single HTTP event
       # loop: a cold /api/data/castles froze /api/health for 20 s (2026-09-07),
       # and three concurrent /api/status did it for 24.8 s (2026-09-11). Both
       # were found by a human running a benchmark by hand, months apart, and
@@ -438,9 +438,24 @@ jobs:
         # entropy current kernels default to, and `setarch -R` is how the
         # Makefile's own tsan targets turn it off.
 
+      # ccache (OPS-12): the TSan tree is a second full compile of ~1,900
+      # objects; the key carries "tsan" because its flags differ from the plain
+      # build, and the Makefile hash because flags live there.
+      - name: Install ccache
+        run: sudo apt-get install -y --no-install-recommends ccache
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
       - name: Unit tests under ThreadSanitizer
         working-directory: native
         env:
+          CC: ccache cc
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_MAXSIZE: 1G
           JO_UNIT_SKIP: '^test_source_category$'
         run: make tsan-test
 
@@ -487,6 +502,13 @@ jobs:
         working-directory: client
         run: npm ci
 
+      # OPS-08: flat config in client/eslint.config.js. Real-bug rules are
+      # errors; the existing style/compiler-rule findings are warnings (see the
+      # file) so this gates new errors without a churn-heavy rewrite.
+      - name: Client lint (ESLint)
+        working-directory: client
+        run: npm run lint
+
       - name: Client tests
         working-directory: client
         run: npx vitest run
@@ -498,9 +520,9 @@ jobs:
         run: npm run build
 
   # 148 Swift files, ~40k lines, zero tests and — until now — zero compilation
-  # check. There are no shared schemes in the .xcodeproj, so this drives
-  # -alltargets directly instead of -scheme; signing is off because CI has no
-  # certificates and this is a compile gate, not a distribution build.
+  # check. The project has one target and Xcode derives its scheme; signing is
+  # off because CI has no certificates and this is a compile gate, not a
+  # distribution build.
   ios-build:
     runs-on: macos-latest
     timeout-minutes: 30
@@ -511,11 +533,35 @@ jobs:
       # provided run destination because no scheme was passed" and builds with
       # SDKROOT=auto, so this step compiled macOS twice and iOS never. The
       # project has one target (JapanOsintApp); its scheme is that target.
+      # The app target depends on JapanOsintWidgets and JapanOsintShare
+      # (ios/EXTENSIONS.md), so building this scheme compiles both extensions
+      # and embeds them in the .app under PlugIns/. Both are unsigned here.
       - name: Build (iOS)
         run: |
           xcodebuild -project ios/JapanOsintApp.xcodeproj \
             -scheme JapanOsintApp \
             -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd-ios" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            -quiet build
+
+      # -quiet hides which targets built, so assert the extensions exist:
+      # a build that silently dropped them must not read as green.
+      - name: Extensions are embedded (iOS)
+        run: |
+          app=$(find "$RUNNER_TEMP/dd-ios/Build/Products" -maxdepth 2 -name JapanOsintApp.app | head -1)
+          echo "app: $app"
+          ls "$app/PlugIns"
+          test -d "$app/PlugIns/JapanOsintWidgets.appex"
+          test -d "$app/PlugIns/JapanOsintShare.appex"
+
+      # Simulator SDK as well: a different slice (x86_64/arm64 simulator) with
+      # its own availability checks, still unsigned.
+      - name: Build (iOS Simulator)
+        run: |
+          xcodebuild -project ios/JapanOsintApp.xcodeproj \
+            -scheme JapanOsintApp \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -quiet build
 
@@ -537,9 +583,31 @@ jobs:
   # use-after-free and over-read, none of which crash reliably, so "it built
   # and produced rows" is not evidence. The asan target already existed and
   # was wired to nothing. Separate job because ASan needs its own object tree.
+  # Four shards, because the whole suite under ASan outran the 60-minute limit
+  # (2026-12-07: cancelled at test_saved_search_workspace, 53 minutes for a-r,
+  # so every test after it had no ASan run at all). The three ONLY regexes and
+  # the one SKIP regex cover every test exactly once: the last shard is "not
+  # a-s", so a test named outside those letters still runs somewhere.
   asan:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: a-h
+            only: '^test_[a-h]'
+            skip: ''
+          - shard: i-r
+            only: '^test_[i-r]'
+            skip: ''
+          - shard: s
+            only: '^test_s'
+            skip: ''
+          - shard: rest
+            only: ''
+            skip: '^test_[a-s]'
+    name: asan (${{ matrix.shard }})
     env:
       DEBIAN_FRONTEND: noninteractive
       JO_SCHEMA: ${{ github.workspace }}/native/core/schema.sql
@@ -570,6 +638,8 @@ jobs:
           CC: ccache cc
           CCACHE_DIR: ${{ runner.temp }}/ccache
           CCACHE_MAXSIZE: 1G
+          JO_UNIT_ONLY: ${{ matrix.only }}
+          JO_UNIT_SKIP: ${{ matrix.skip }}
         run: make asan-test
 
   # libFuzzer smoke (audit OPS-07b): zipread, xlsx, csv, htmlparse and rss_atom
@@ -598,6 +668,7 @@ jobs:
           name: fuzz-crashes
           path: |
             native/crash-*
+            native/tests/fuzz/crashes/*
             native/timeout-*
             native/oom-*
           if-no-files-found: ignore
@@ -636,9 +707,27 @@ jobs:
         # the Ubuntu job: without it core/fts.c degrades to Latin passthrough
         # and the Japanese tokenizer path is never exercised.
 
+      # ccache (OPS-12) on the macOS leg too: a cold clang build of ~1,900
+      # objects is most of this job's 90-minute budget.
+      - name: Install ccache
+        run: brew list --formula ccache >/dev/null 2>&1 || brew install ccache
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-macos-${{ runner.os }}-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-macos-${{ runner.os }}-${{ hashFiles('native/Makefile') }}-
+
       - name: Build
         working-directory: native
-        run: make -j"$(sysctl -n hw.ncpu)"
+        env:
+          CC: ccache cc
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_MAXSIZE: 1G
+        run: |
+          make -j"$(sysctl -n hw.ncpu)"
+          ccache -s | head -8
 
       - name: Selftest
         working-directory: native

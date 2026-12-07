@@ -207,7 +207,7 @@
  *
  *   // ---- Roadmap 24: /api/breach-monitors (tenant-scoped exposure monitors) ----
  *   if (eq(u, "/api/breach-monitors") || starts(u, "/api/breach-monitors/")) {
- *     struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *     hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *     char xtid[128] = {0};
  *     if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *     tenant_ctx tc;
@@ -222,7 +222,7 @@
  *       memcpy(rest, u.buf + 21, rl);
  *       char *sl = strchr(rest, '/');
  *       if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
- *       mg_url_decode(rest, strlen(rest), mid, sizeof mid, 0);
+ *       hs_url_decode(rest, strlen(rest), mid, sizeof mid, 0);
  *     }
  *     char meth[12] = {0};
  *     size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -231,14 +231,14 @@
  *     if (hm->body.len) { bdy = malloc(hm->body.len + 1);
  *       memcpy(bdy, hm->body.buf, hm->body.len); bdy[hm->body.len] = 0; }
  *     char qcu[512] = {0}, qli[16] = {0};
- *     mg_http_get_var(&hm->query, "cursor", qcu, sizeof qcu);
- *     int hl = mg_http_get_var(&hm->query, "limit", qli, sizeof qli);
+ *     hs_get_var(&hm->query, "cursor", qcu, sizeof qcu);
+ *     int hl = hs_get_var(&hm->query, "limit", qli, sizeof qli);
  *     int status = 200;
  *     char *body = breach_monitors_api(g_db, &tc, meth, mid, act, bdy,
  *                                      qcu[0] ? qcu : NULL,
  *                                      hl > 0 ? atoi(qli) : 0, &status);
  *     free(bdy);
- *     if (!body && status == 204) { mg_http_reply(c, 204, "", ""); return; }
+ *     if (!body && status == 204) { hs_reply(c, 204, "", ""); return; }
  *     if (!body) { reply_json(c, status, "{\"error\":\"server_error\"}"); return; }
  *     reply_json(c, status, body); free(body); return;
  *   }

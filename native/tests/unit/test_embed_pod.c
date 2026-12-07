@@ -185,7 +185,7 @@ static long sql_long(const char *q) {
 
 static void meta_str(const char *k, char *out, size_t cap) { meta_get(&g_db, k, out, cap); }
 
-static void ago(char *buf, size_t n, long long ms_ago) { iso_ms(buf, n, wall_ms() - ms_ago); }
+static void ago(char *buf, size_t n, long long ms_ago) { iso_ms(buf, n, jo_wall_ms() - ms_ago); }
 
 static void insert_row(const char *uid, const char *title, const char *pub,
                        const char *fetched, const char *tenant) {
@@ -822,9 +822,9 @@ static void test_bounded_queue_wait(void) {
                    .interactive = 1, .bound_queue_wait = 1 };
   const char *t[1] = { "user query" };
   float *v = NULL; int d = 0; llm_status st = LLM_OK;
-  long long t0 = wall_ms();
+  long long t0 = jo_wall_ms();
   int rc = llm_embed(&c, t, 1, &v, &d, 800, &st);
-  long long took = wall_ms() - t0;
+  long long took = jo_wall_ms() - t0;
   /* LLM_ERR_QUEUE_TIMEOUT, not LLM_ERR_TIMEOUT: it was never sent, and
    * calling that a timeout tells an operator the model is slow. */
   assert(rc != 0 && st == LLM_ERR_QUEUE_TIMEOUT);
@@ -890,9 +890,9 @@ static void test_query_slot(void) {
                    .interactive = 1, .bound_queue_wait = 1 };
   const char *t[1] = { "user query" };
   float *v = NULL; int d = 0; llm_status st = LLM_OK;
-  long long t0 = wall_ms();
+  long long t0 = jo_wall_ms();
   int rc = llm_embed(&c, t, 1, &v, &d, 3500, &st);
-  long long took = wall_ms() - t0;
+  long long took = jo_wall_ms() - t0;
   free(v);
   /* queued behind the batch it would need ~1.7 s + 2 s > its 3.5 s budget */
   assert(rc == 0 && took < 3000);

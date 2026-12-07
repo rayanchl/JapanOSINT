@@ -9,7 +9,7 @@
 #include <math.h>
 #include <sqlite3.h>
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -230,10 +230,10 @@ char *sourceindexapi_search(db_handle *db, const char *tenant, const char *id,
   (void)tenant; (void)id; (void)is_operator;
   char q[1024], kind[16], kk[16], ent[160];
   int tl = 0;
-  jo_qs_get_mg(qs, "q", q, sizeof q, &tl);
-  jo_qs_get_mg(qs, "kind", kind, sizeof kind, &tl);
-  jo_qs_get_mg(qs, "k", kk, sizeof kk, &tl);
-  jo_qs_get_mg(qs, "entity", ent, sizeof ent, &tl);
+  jo_qs_get_hs(qs, "q", q, sizeof q, &tl);
+  jo_qs_get_hs(qs, "kind", kind, sizeof kind, &tl);
+  jo_qs_get_hs(qs, "k", kk, sizeof kk, &tl);
+  jo_qs_get_hs(qs, "entity", ent, sizeof ent, &tl);
   if (tl) return err_body(status, 414, "query_param_too_long", NULL, NULL);
   if (!q[0]) return err_body(status, 400, "q_required", NULL, NULL);
   if (kind[0] && source_kind_parse(kind) < 0)

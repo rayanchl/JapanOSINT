@@ -25,7 +25,11 @@ if [ -z "$RUNNER" ] && command -v setarch >/dev/null 2>&1; then
 fi
 [ -d "$OBJDIR" ] || { echo "no $OBJDIR/ — run make first"; exit 2; }
 
-CFLAGS="-O1 -g -Wall -Wextra -Wno-unused-parameter -pthread -Ithird_party"
+# -Werror=implicit-function-declaration: clang (the macOS CI runner) refuses a call
+# with no declaration in scope as an ERROR where gcc only warns, so a test that
+# calls a function the merge moved or made static failed to BUILD on macOS and
+# built "with a warning" on Linux. Make Linux fail the same way.
+CFLAGS="-O1 -g -Wall -Wextra -Wno-unused-parameter -pthread -Ithird_party -Werror=implicit-function-declaration -Werror=int-conversion -Werror=incompatible-pointer-types"
 # The same two quote-include paths the main Makefile passes. A test that
 # #includes a COLLECTOR reaches `#include "source.h"` and `#include
 # "_jp_osint.inc"`, and "" search starts in the directory of the including
@@ -78,7 +82,7 @@ prune_orphans() {                       # stdin: object paths, stdout: the live 
 }
 
 under_of() {                            # a test's #included .c, as an object path
-  grep -oE '#include "\.\./\.\./[a-z_/]+\.c"' "$1" |
+  grep -oE '#include "\.\./\.\./[a-z0-9_/]+\.c"' "$1" |
     head -1 | sed 's|#include "../../||; s|"$||; s|\.c$|.o|'
 }
 

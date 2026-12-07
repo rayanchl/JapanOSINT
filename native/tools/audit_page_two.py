@@ -453,7 +453,7 @@ def self_test():
             print("SELF-TEST FAIL  %-50s got=%r want=%r" % (label, got, want))
     if not _SIZE_KEYS:
         bad += 1
-        print("SELF-TEST FAIL  hp_url_declared_size's list not parsed from lib/hpengine.c")
+        print("SELF-TEST FAIL  the PWP_HP rows of PW_PAGERS not parsed from lib/pagewalk.c")
     if bad:
         print("\n%d counter fixture(s) failed — the sweep's verdicts would not "
               "mean anything, so it is not run." % bad)
@@ -512,21 +512,28 @@ def code_of(blob):
     return ""
 
 
-# How many records the URL ITSELF asked for — hp_url_declared_size's list,
-# READ OUT OF lib/hpengine.c so there is one list (this tool kept its own:
-# `maxFeatures`, `page[size]`, `n` that the engine never reads, and no `size`,
-# `pagesize`, `perPage`, `take` or `Count`, which 36 rows use and only the
-# engine saw). Same semantics: first occurrence, whole value an integer,
-# 0 < v < 1,000,000, case-sensitive name.
+# How many records the URL ITSELF asked for — the PW_PAGERS rows flagged PWP_HP
+# (lib/pagewalk.c), which is the one table hpengine's hp_url_declared_size
+# reads (pw_declared_size_below(url, PWP_HP, 1000000)). READ OUT OF THE C so
+# there is one list (this tool kept its own: `maxFeatures`, `page[size]`, `n`
+# that the engine never reads, and no `size`, `pagesize`, `perPage`, `take` or
+# `Count`, which 36 rows use and only the engine saw). Same semantics: table
+# order, first spelling that carries a whole-integer value, 0 < v < 1,000,000,
+# case-sensitive name.
 def _c_size_keys():
     try:
         src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                "lib", "hpengine.c"), encoding="utf-8").read()
+                                "lib", "pagewalk.c"), encoding="utf-8").read()
     except OSError:
         return ()
-    m = re.search(r"hp_url_declared_size\(const char \*url\)\s*\{\s*static const char \*SZ\[\]\s*=\s*\{(.*?)\};",
-                  src, re.S)
-    return tuple(re.findall(r'"([^"]+)"', m.group(1))) if m else ()
+    m = re.search(r"const pw_pager PW_PAGERS\[\]\s*=\s*\{(.*?)\n\};", src, re.S)
+    if not m:
+        return ()
+    keys = []
+    for row in re.finditer(r'\{\s*"([^"]+)"\s*,[^{}]*?\b((?:PWP_\w+\s*\|?\s*)+)\}', m.group(1)):
+        if "PWP_HP" in row.group(2):
+            keys.append(row.group(1))
+    return tuple(keys)
 
 
 _SIZE_KEYS = _c_size_keys()

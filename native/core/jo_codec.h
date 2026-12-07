@@ -89,12 +89,12 @@ int jo_qs_get(const char *qs, const char *key, char *out, size_t cap,
 int jo_qs_get_tl(const char *qs, const char *key, char *out, size_t cap,
                  int flags, int *truncated);
 
-/* The same lookup through mongoose's mg_http_get_var (its decoding, which
+/* The same lookup through hs_get_var (its decoding, which
  * REFUSES a malformed %XX rather than keeping it). out is "" unless found.
  * Returns 1 when present and non-empty, 0 when absent or empty, -1 when the
  * value does not fit `cap` or does not decode; *too_long (nullable) is set
  * to 1 in the -1 case and never cleared. */
-int jo_qs_get_mg(const char *qs, const char *key, char *out, size_t cap,
+int jo_qs_get_hs(const char *qs, const char *key, char *out, size_t cap,
                  int *too_long);
 
 /* Lower-case hex SHA-256 of b[0..n), NUL-terminated. */

@@ -18,6 +18,8 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#include "lib/joenv.h"
+#include "../lib/jocore.h"
 
 #ifndef JO_REPO_ROOT
 #define JO_REPO_ROOT "/Users/rayan/OSINTsaas"
@@ -69,20 +71,14 @@ static const char *root_dir(void) {
   const char *e = getenv("JO_EVIDENCE_DIR");
   return (e && *e) ? e : JO_REPO_ROOT "/data/evidence";
 }
-static long long env_ll(const char *name, long long dflt, long long lo) {
-  const char *e = getenv(name);
-  if (!e || !*e) return dflt;
-  long long v = strtoll(e, NULL, 10);
-  return v >= lo ? v : dflt;
-}
 
 static long long g_max_bytes, g_max_blob;
 static int       g_ev_disabled;
 static pthread_once_t g_env_once = PTHREAD_ONCE_INIT;
 
 static void ev_env_probe(void) {
-  g_max_bytes   = env_ll("JO_EVIDENCE_MAX_BYTES", EV_DEFAULT_MAX_BYTES, 1024 * 1024);
-  g_max_blob    = env_ll("JO_EVIDENCE_MAX_BLOB_BYTES", EV_DEFAULT_MAX_BLOB, 1024);
+  g_max_bytes   = jo_env_ll_strict("JO_EVIDENCE_MAX_BYTES", EV_DEFAULT_MAX_BYTES, 1024 * 1024, LLONG_MAX);
+  g_max_blob    = jo_env_ll_strict("JO_EVIDENCE_MAX_BLOB_BYTES", EV_DEFAULT_MAX_BLOB, 1024, LLONG_MAX);
   g_ev_disabled = getenv("JO_NO_EVIDENCE") ? 1 : 0;
 }
 static long long max_bytes(void) {
@@ -122,14 +118,9 @@ static cJSON *safe_json(const char *s, int as_array) {
   if (s && *s) { cJSON *j = cJSON_Parse(s); if (j) return j; }
   return as_array ? cJSON_CreateArray() : cJSON_CreateObject();
 }
-/* datetime('now') format, produced in C so the value we hash is byte-identical
- * to the value we store (a DEFAULT would be applied after we hashed). */
-static void now_utc(char out[20]) {
-  time_t t = time(NULL);
-  struct tm g;
-  gmtime_r(&t, &g);
-  strftime(out, 20, "%Y-%m-%d %H:%M:%S", &g);
-}
+/* datetime('now') format (jo_sql_now), produced in C so the value we hash is
+ * byte-identical to the value we store (a DEFAULT would be applied after we
+ * hashed). */
 static int table_exists(db_handle *db, const char *name) {
   sqlite3_stmt *s; int ok = 0;
   if (sqlite3_prepare_v2(db->h,
@@ -552,7 +543,7 @@ int evidence_capture(db_handle *db, const char *item_uid, const char *source_id,
   }
 
   char rel[80];  blob_rel(sha, rel, sizeof rel);
-  char ts[20];   now_utc(ts);
+  char ts[20];   jo_sql_now(ts, sizeof ts);
   char id[37];   uuid4(id);
   char *rurl = redact_url(url);
   char *rhj  = headers_json(req_headers);
@@ -1080,7 +1071,7 @@ static void *gc_thread(void *arg) {
     fprintf(stderr, "[evidence] cannot open its own DB connection; gc off\n");
     return NULL;
   }
-  int interval = (int)env_ll("JO_EVIDENCE_GC_INTERVAL_SEC", EV_GC_DEFAULT_SEC, 60);
+  int interval = (int)jo_env_ll_strict("JO_EVIDENCE_GC_INTERVAL_SEC", EV_GC_DEFAULT_SEC, 60, LLONG_MAX);
   if (interval > 86400) interval = 86400;
   /* One pass shortly after boot: it replaces the DB-derived byte estimate with
    * a stat()ed total, so capture is not throttled by a stale over-count. */

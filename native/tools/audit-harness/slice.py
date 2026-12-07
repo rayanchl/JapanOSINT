@@ -58,7 +58,11 @@ def refine(r):
 def main():
     n_slices = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     inv = [r for r in load("inventory.jsonl")
-           if not (r.get("collector") or "").startswith("_")]
+           # a maintenance pod or probe is the DECLARED kind, never the
+           # collector's spelling; an inventory from an older binary has no
+           # kind and falls back to the label
+           if not (r["kind"] in ("pod", "probe") if r.get("kind")
+                   else (r.get("collector") or "").startswith("_"))]
     results = {r["id"]: r for r in
                load("results_scheduled.jsonl") + load("results_ondemand.jsonl")}
     probes = {}

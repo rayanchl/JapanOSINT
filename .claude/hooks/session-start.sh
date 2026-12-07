@@ -3,7 +3,7 @@
 #
 # A fresh web container has no C build dependencies, so the first thing any
 # session did was fail on `curl/curl.h: No such file or directory`, then on
-# `mecab.h` once curl was fixed. SQLite, cJSON and mongoose are vendored in
+# `mecab.h` once curl was fixed. SQLite, cJSON and picohttpparser are vendored in
 # native/third_party/, so only the system libraries below are missing.
 #
 # The library list is deliberately the SAME one .github/workflows/ci.yml

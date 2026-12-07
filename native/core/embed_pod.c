@@ -120,6 +120,8 @@
 #include <string.h>
 #include <sys/time.h>
 #include <time.h>
+#include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 #define EMBED_DONE_TABLE "intel_vec_done"
 #define EMBED_SID        "embedding-backfill"
@@ -167,24 +169,17 @@ static const vecindex_spec legacy_spec = {
 
 /* ---- env knobs ----------------------------------------------------------- */
 
-static long env_long(const char *k, long dflt) {
-  const char *v = getenv(k);
-  if (!v || !*v) return dflt;
-  char *end = NULL;
-  long n = strtol(v, &end, 10);
-  return (end && end != v) ? n : dflt;
-}
 
 const char *embed_base_url(void)  { return vecindex_base_url(); }
 const char *embed_query_url(void) { return vecindex_query_url(); }
 
-static long since_days(void)  { long d = env_long("JO_EMBED_SINCE_DAYS", 180); return d > 0 ? d : 180; }
-static int  batch_size(void)  { long b = env_long("JO_EMBED_BATCH", 32); return (b > 0 && b <= 256) ? (int)b : 32; }
-static int  max_per_run(void) { long m = env_long("JO_EMBED_MAX_PER_RUN", 2000); return m > 0 ? (int)m : 2000; }
-static int  max_chars(void)   { long m = env_long("JO_EMBED_MAX_CHARS", 1000); return (m >= 64) ? (int)m : 1000; }
+static long since_days(void)  { long d = jo_env_long("JO_EMBED_SINCE_DAYS", 180, LONG_MIN, LONG_MAX); return d > 0 ? d : 180; }
+static int  batch_size(void)  { long b = jo_env_long("JO_EMBED_BATCH", 32, LONG_MIN, LONG_MAX); return (b > 0 && b <= 256) ? (int)b : 32; }
+static int  max_per_run(void) { long m = jo_env_long("JO_EMBED_MAX_PER_RUN", 2000, LONG_MIN, LONG_MAX); return m > 0 ? (int)m : 2000; }
+static int  max_chars(void)   { long m = jo_env_long("JO_EMBED_MAX_CHARS", 1000, LONG_MIN, LONG_MAX); return (m >= 64) ? (int)m : 1000; }
 /* Rows LOOKED AT per tick (embedded + checked-unchanged + skipped-failed). */
 static long max_walk(void) {
-  long w = env_long("JO_EMBED_MAX_WALK", 0);
+  long w = jo_env_long("JO_EMBED_MAX_WALK", 0, LONG_MIN, LONG_MAX);
   return w > 0 ? w : 25L * max_per_run();
 }
 
@@ -230,22 +225,9 @@ char *embed_bound_text(const char *text) {
 
 /* ---- time ---------------------------------------------------------------- */
 
-static long long wall_ms(void) {
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  return (long long)tv.tv_sec * 1000LL + tv.tv_usec / 1000;
-}
-
 /* The shape of intel_items.fetched_at (core/intel.c iso_now). */
 static void iso_ms(char *buf, size_t n, long long ms) {
-  time_t t = (time_t)(ms / 1000);
-  struct tm tm;
-  gmtime_r(&t, &tm);
-  snprintf(buf, n, "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ",
-           (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
-           (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
-           (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u,
-           (unsigned)(ms % 1000) % 1000u);
+  jo_iso_fmt((time_t)(ms / 1000), (int)((ms % 1000 + 1000) % 1000), buf, n);
 }
 
 /* Parse "YYYY-MM-DDTHH:MM:SS[.mmm]Z" to epoch ms; -1 if it is not that. */
@@ -604,10 +586,10 @@ static void refresh_counts(db_handle *db, const char *since, const char *types,
    * so it is refreshed at most hourly, and the timestamp of the count travels
    * with it. */
   char at[64];
-  long refresh = env_long("JO_EMBED_ELIGIBLE_REFRESH_SEC", 3600);
+  long refresh = jo_env_long("JO_EMBED_ELIGIBLE_REFRESH_SEC", 3600, LONG_MIN, LONG_MAX);
   if (!force && meta_get(db, "eligible_counted_at", at, sizeof at) && at[0]) {
     long long then = parse_iso_ms(at);
-    if (then > 0 && wall_ms() - then < refresh * 1000LL) return;
+    if (then > 0 && jo_wall_ms() - then < refresh * 1000LL) return;
   }
   sqlite3_stmt *s;
   if (sqlite3_prepare_v2(db->h, SQL_ELIGIBLE, -1, &s, NULL) == SQLITE_OK) {
@@ -770,7 +752,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   db_handle *db = db_worker_open(&own, ctx->db);
   ensure_meta(db);
   vecindex_ensure_side_tables(db, SPEC);
-  long long tick_ms = wall_ms();
+  long long tick_ms = jo_wall_ms();
   char now[40], mark[40];
   iso_ms(now, sizeof now, tick_ms);
   iso_ms(mark, sizeof mark, tick_ms - EMBED_OVERLAP_SEC * 1000LL);
@@ -1024,7 +1006,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 }
 
 static const source_def embed_def = {
-  .id = EMBED_SID, .collector = "_maint",
+  .id = EMBED_SID, .collector = "_maint", .kind = SOURCE_KIND_POD,
   .name = "Semantic Embedding Backfill",
   .name_ja = "セマンティック埋め込み補完",
   .description = "Embeds intel_items title+summary into the sqlite-vec index "

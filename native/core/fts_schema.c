@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
+#include "../lib/joclock.h"
 
 /* ── JSON → indexable text ────────────────────────────────────────────── */
 
@@ -177,10 +178,7 @@ static void schema_fingerprint(char out[17]) {
   snprintf(out, 17, "%016llx", hsh);
 }
 
-static double now_ms(void) {
-  struct timeval tv; gettimeofday(&tv, NULL);
-  return tv.tv_sec * 1000.0 + tv.tv_usec / 1000.0;
-}
+static double now_ms(void) { return (double)jo_wall_ms(); }
 
 /* ── the rebuild ─────────────────────────────────────────────────────── */
 

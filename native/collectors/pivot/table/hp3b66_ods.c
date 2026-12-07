@@ -24,7 +24,7 @@
 static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_554B71BC94", .name = "opendata.cangt.fr - Registre des cantines - CANGT",
     .name_ja = "opendata.cangt.fr - Registre des cantines - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_health", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42,7 +42,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_E6DA678C2E", .name = "opendata.cangt.fr - Annuaire des déchèteries du territoire de la "
       "CANGT",
     .name_ja = "opendata.cangt.fr - Annuaire des déchèteries du territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_environment", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -60,7 +60,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_14816B184E", .name = "opendata.cangt.fr - Autorisations d'urbanisme pour la création "
       "de locaux non résidentiels depuis 2013 - Territoire CANGT",
     .name_ja = "opendata.cangt.fr - Autorisations d'urbanisme pour la création de locaux non résidentiels depuis 2013 - Territoire CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -78,7 +78,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_A11BEBDD87", .name = "opendata.cangt.fr - Arrêts du réseau de transport urbain TUNGT",
     .name_ja = "opendata.cangt.fr - Arrêts du réseau de transport urbain TUNGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_transport", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -96,7 +96,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_B4FA278A5A", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Famille de métiers et par Commune",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Famille de métiers et par Commune",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -115,7 +115,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_F1B5908205", .name = "opendata.cangt.fr - Lignes et arrêts du réseau de transport "
       "urbain TUNGT",
     .name_ja = "opendata.cangt.fr - Lignes et arrêts du réseau de transport urbain TUNGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_transport", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -133,7 +133,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_9974169894", .name = "opendata.cangt.fr - Lignes du réseau de transport urbain TUNGT",
     .name_ja = "opendata.cangt.fr - Lignes du réseau de transport urbain TUNGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_transport", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -151,7 +151,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_984A2AAF11", .name = "opendata.cangt.fr - Locaux Commerciaux Vacants - CANGT",
     .name_ja = "opendata.cangt.fr - Locaux Commerciaux Vacants - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -165,7 +165,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_D30577B7E6", .name = "opendata.cangt.fr - Populations légales communes CANGT 2015 2023",
     .name_ja = "opendata.cangt.fr - Populations légales communes CANGT 2015 2023",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_government", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -184,7 +184,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_800FDFD5E3", .name = "opendata.cangt.fr - Annuaire Santé : Liste et localisation des "
       "professionnels de santé sur le territoire de la CANGT",
     .name_ja = "opendata.cangt.fr - Annuaire Santé : Liste et localisation des professionnels de santé sur le territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_health", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -201,7 +201,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_F4A5BA9FC5", .name = "opendata.cangt.fr - Logements Sociaux - CANGT",
     .name_ja = "opendata.cangt.fr - Logements Sociaux - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -234,7 +234,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_CD723285EB", .name = "opendata.cangt.fr - Nombre de Bénéficiaires d'aides au logement "
       "- CANGT",
     .name_ja = "opendata.cangt.fr - Nombre de Bénéficiaires d'aides au logement - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -252,7 +252,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_7154A057AE", .name = "opendata.cangt.fr - Permis d'aménager depuis 2013 - Territoire "
       "CANGT",
     .name_ja = "opendata.cangt.fr - Permis d'aménager depuis 2013 - Territoire CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -269,7 +269,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_DC41BBA432", .name = "opendata.cangt.fr - Foyers fiscaux - Guadeloupe",
     .name_ja = "opendata.cangt.fr - Foyers fiscaux - Guadeloupe",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -287,7 +287,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_F30D107CE0", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Commune et par Niveau",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Commune et par Niveau",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -305,7 +305,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_58221AF566", .name = "opendata.cangt.fr - Subventions versées - CANGT",
     .name_ja = "opendata.cangt.fr - Subventions versées - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_budget", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -323,7 +323,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_EF5388405E", .name = "opendata.cangt.fr - Autorisations d'urbanisme pour la création "
       "de logements depuis 2013 - Territoire CANGT",
     .name_ja = "opendata.cangt.fr - Autorisations d'urbanisme pour la création de logements depuis 2013 - Territoire CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_housing_planning", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -341,7 +341,7 @@ static const hp_source HP3B66_ODS[] = {
 
   { .id = "JO66_EUODS_E3BCCA0229", .name = "opendata.cangt.fr - Délibérations Communautaires - CANGT",
     .name_ja = "opendata.cangt.fr - Délibérations Communautaires - CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_government", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -359,7 +359,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_B1B2EBEEE8", .name = "opendata.cangt.fr - Indice quotidien de qualité de l’air pour "
       "l'année en cours à J+1 pour la Guadeloupe",
     .name_ja = "opendata.cangt.fr - Indice quotidien de qualité de l’air pour l'année en cours à J+1 pour la Guadeloupe",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_environment", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -375,7 +375,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_4F37D6C4BF", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Sexe_Âge et par Commune de la CANGT",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Sexe_Âge et par Commune de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -394,7 +394,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_1DA8ECF61D", .name = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois "
       "à France Travail par Commune et RSA et prime d'activité",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Commune et RSA et prime d'activité",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -468,7 +468,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_C4B37C7ED1", .name = "opendata.cangt.fr - Recensement des équipements sportifs sur le "
       "territoire de la CANGT",
     .name_ja = "opendata.cangt.fr - Recensement des équipements sportifs sur le territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_culture", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -488,7 +488,7 @@ static const hp_source HP3B66_ODS[] = {
       "à France Travail par Commune de la CANGT - Période Depuis 2016 - "
       "Données brutes",
     .name_ja = "opendata.cangt.fr - Demandeurs d'emploi inscrits en fin de mois à France Travail par Commune de la CANGT - Période Depuis 2016 - Données brutes",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_economy", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -507,7 +507,7 @@ static const hp_source HP3B66_ODS[] = {
   { .id = "JO66_EUODS_3734A30DBE", .name = "opendata.cangt.fr - Points d'intérêt touristiques du territoire "
       "de la CANGT",
     .name_ja = "opendata.cangt.fr - Points d'intérêt touristiques du territoire de la CANGT",
-    .category = "open-data", .portal = "https://opendata.cangt.fr/",
+    .category = "open-data", .collector = "hp3b66_ods_culture", .portal = "https://opendata.cangt.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

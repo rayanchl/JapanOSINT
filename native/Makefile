@@ -112,11 +112,11 @@ SRC_SRC  := $(shell find collectors -name '*.c' | sort)
 SRCS     := main.c registry.c $(CORE_SRC) $(LIB_SRC) $(SRC_SRC)
 OBJS     := $(patsubst %.c,$(OBJ)/%.o,$(SRCS)) \
             $(OBJ)/third_party/cJSON.o $(OBJ)/third_party/sqlite3.o \
-            $(OBJ)/third_party/mongoose.o $(OBJ)/third_party/sqlite-vec.o
+            $(OBJ)/third_party/picohttpparser.o $(OBJ)/third_party/sqlite-vec.o
 
 .PHONY: all clean selftest unit authtest pagewalktest htmlparsetest tsan tsan-test tsan-sched asan asan-test \
-        collectors-def collectors-def-check batch-gates tools-selftest \
-        lint-sources lint-baseline source-count
+        collectors-def collectors-def-check also-listed also-listed-check batch-gates \
+        lint-sources lint-baseline source-count tools-selftest test-coverage-list
 all: $(BIN)
 
 $(OBJ)/third_party/sqlite3.o: third_party/sqlite3.c
@@ -136,7 +136,8 @@ $(OBJ)/third_party/cJSON.o: third_party/cJSON.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(OBJ)/third_party/mongoose.o: third_party/mongoose.c
+# picohttpparser (MIT): the request-head parser behind core/httpsrv.c.
+$(OBJ)/third_party/picohttpparser.o: third_party/picohttpparser.c
 	@mkdir -p $(dir $@)
 	$(CC) -O2 -g $(HARDEN_CFLAGS) $(DEPFLAGS) -Ithird_party -c $< -o $@
 
@@ -166,6 +167,11 @@ $(BIN): $(OBJS) $(OBJLIST)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) -o $@ $(LDLIBS)
 	@echo "built $@"
+
+# OPS-07: every core/*.c and lib/*.c module is included or called by a test, or
+# is listed with a reason in tools/test-coverage-allow.txt. Offline.
+test-coverage-list:
+	python3 tools/audit_test_coverage.py
 
 selftest: $(BIN)
 	./$(BIN) --selftest
@@ -207,7 +213,7 @@ audit-sources:
 hptest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/hpengine_test tests/hpengine_test.c lib/hpengine.c lib/datetok.c \
-	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
+	  lib/csv.c lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/joenv.c \
 	  collectors/pivot/table/hp_uk_deep.c collectors/pivot/table/hp3_netintel2.c \
 	  collectors/pivot/table/hp3_sigint.c collectors/pivot/table/hp2_eu_central.c \
 	  collectors/pivot/table/hp_exposure_geo.c collectors/pivot/table/hp3b19_cyber.c \
@@ -226,7 +232,7 @@ rsstest:
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o bin/rss_atom_test tests/rss_atom_test.c lib/rss_atom.c \
 	  lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/htmlparse.c \
-	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c \
+	  lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c lib/pagewalk.c lib/joenv.c \
 	  collectors/pivot/table/hp_uk_deep.c \
 	  third_party/cJSON.c $(LDLIBS) $(ICONV_LIB) -lz
 	./bin/rss_atom_test
@@ -250,9 +256,10 @@ htmlparsetest:
 .PHONY: pagewalktest
 pagewalktest:
 	@mkdir -p bin
-	$(CC) $(CFLAGS) -o bin/pagewalk_test tests/pagewalk_test.c lib/pagewalk.c \
+	$(CC) $(CFLAGS) -o bin/pagewalk_test tests/pagewalk_test.c lib/pagewalk.c lib/joenv.c \
 	  third_party/cJSON.c
 	./bin/pagewalk_test
+	python3 tests/paging_core_single.py
 
 # Offline test for the GTFS Realtime protobuf decoder (lib/gtfsrt.c). Every
 # fixture is hand-encoded bytes: a negative int32 delay (a ten-byte varint),
@@ -389,7 +396,8 @@ sweep-san:
 
 # ── libFuzzer smoke (audit OPS-07b) ─────────────────────────────────────────
 # Harnesses in tests/fuzz/ for the parsers that read untrusted bodies: zipread,
-# xlsx, csv, htmlparse and rss_atom. Needs clang with the fuzzer runtime;
+# xlsx, csv, htmlparse, rss_atom and the HTTP server's request path
+# (httpsrv). Needs clang with the fuzzer runtime;
 # builds under bin/fuzz/ (never the main obj tree) and runs each target for
 # FUZZ_SECS seconds. Any crash, sanitizer report or timeout fails the target.
 #   make fuzz-smoke                    # 20 s each
@@ -402,24 +410,25 @@ FUZZ_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined
               $(PKG_CFLAGS) $(MECAB_CFLAGS) -Ithird_party -iquote . -iquote collectors/sources
 FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c \
                  lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c \
-                 lib/pagewalk.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
+                 lib/pagewalk.c lib/joenv.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
 .PHONY: fuzz-build fuzz-smoke
 fuzz-build:
 	@command -v $(FUZZ_CC) >/dev/null || { echo "fuzz: $(FUZZ_CC) not found (clang with -fsanitize=fuzzer required)"; exit 1; }
 	@mkdir -p $(FUZZ_DIR)
-	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_zipread tests/fuzz/fuzz_zipread.c lib/zipread.c -lz
-	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_xlsx tests/fuzz/fuzz_xlsx.c lib/xlsx.c lib/zipread.c -lz
+	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_zipread tests/fuzz/fuzz_zipread.c lib/zipread.c lib/joenv.c -lz -lm
+	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_xlsx tests/fuzz/fuzz_xlsx.c lib/xlsx.c lib/zipread.c lib/joenv.c -lz -lm
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_csv tests/fuzz/fuzz_csv.c lib/csv.c third_party/cJSON.c $(ICONV_LIB) -lm
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_htmlparse tests/fuzz/fuzz_htmlparse.c lib/htmlparse.c lib/seenset.c
+	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_httpsrv tests/fuzz/fuzz_httpsrv.c core/httpsrv.c third_party/picohttpparser.c -lpthread
 	$(FUZZ_CC) $(FUZZ_FLAGS) -o $(FUZZ_DIR)/fuzz_rss_atom tests/fuzz/fuzz_rss_atom.c $(FUZZ_RSS_SRCS) \
 	  $(LDLIBS) $(ICONV_LIB) -lz
 
 fuzz-smoke: fuzz-build
-	@set -e; for t in zipread xlsx csv htmlparse rss_atom; do \
-	  mkdir -p $(FUZZ_DIR)/corpus-$$t; \
+	@set -e; for t in zipread xlsx csv htmlparse rss_atom httpsrv; do \
+	  mkdir -p $(FUZZ_DIR)/corpus-$$t tests/fuzz/crashes; \
 	  echo "--- fuzz_$$t ($(FUZZ_SECS)s) ---"; \
-	  ASAN_OPTIONS=detect_leaks=0 $(FUZZ_DIR)/fuzz_$$t -max_total_time=$(FUZZ_SECS) -timeout=10 \
-	    -rss_limit_mb=2048 -print_final_stats=1 $(FUZZ_DIR)/corpus-$$t; \
+	  ASAN_OPTIONS=detect_leaks=0 $(FUZZ_DIR)/fuzz_$$t -max_total_time=$(FUZZ_SECS) -timeout=10 -artifact_prefix=tests/fuzz/crashes/$$t- \
+	    -rss_limit_mb=2048 -print_final_stats=1 $(FUZZ_DIR)/corpus-$$t tests/fuzz/corpus/$$t; \
 	done
 
 # docs/ENVIRONMENT.md is generated from the source (audit OPS-06); this fails
@@ -436,6 +445,8 @@ env-doc-check:
 # and can only ratchet down — see tools/lint_sources.py's header.
 lint-sources:
 	python3 tools/lint_sources.py
+	python3 tools/lint_env_readers.py
+	python3 tools/lint_clock.py
 
 # Re-record the baseline after a batch of fixes lands.
 lint-baseline:
@@ -467,15 +478,29 @@ collectors-def-check: $(BIN)
 	python3 tools/gen_collectors_def.py .run/census-check.tsv > /dev/null && \
 	echo "collectors-def-check: every registered collector has a def line"
 
+# core/also_listed.def: the secondary listings of open-data rows whose publisher's
+# labels name more than one subject (tools/gen_also_listed.py). Generated from the
+# pass 3 evidence TSV; also-listed-check fails when the file on disk is stale.
+also-listed:
+	python3 tools/gen_also_listed.py
+also-listed-check:
+	python3 tools/gen_also_listed.py --check
+
 # The measuring tools' own fixtures, offline. Each pins the tool's model of
 # the engine against fixtures the previous model got wrong (see each tool's
 # self_test). measure_thresholds and cleanup_stale_uids run from
 # tests/unit/run.sh already; the rest had a self-test nothing ran, or none.
-TOOLS_SELFTEST := ctable jo_http hpjson gen_hp_batch audit_idkeys \
+TOOLS_SELFTEST := lint_clock ctable jo_http hpjson gen_hp_batch audit_idkeys \
                   diagnose_emit_keys audit_page_two audit_batch_reachable \
                   probe_hp_batch measure_thresholds threshold_label
+# Also (OPS-13): every tool byte-compiles warning-free, the fake-binary audit
+# tests run offline, and the test-coverage audit checks itself.
 tools-selftest:
-	@fail=0; for t in $(TOOLS_SELFTEST); do \
+	@fail=0; \
+	python3 -W error -m py_compile tools/*.py || { echo "tools-selftest: py_compile FAILED"; fail=1; }; \
+	python3 tools/test_audit_tools.py || { echo "tools-selftest: test_audit_tools FAILED"; fail=1; }; \
+	python3 tools/audit_test_coverage.py --self-test || { echo "tools-selftest: audit_test_coverage FAILED"; fail=1; }; \
+	for t in $(TOOLS_SELFTEST); do \
 	  python3 tools/$$t.py --self-test || { echo "tools-selftest: $$t FAILED"; fail=1; }; \
 	done; \
 	python3 tests/audit_source_exhaustiveness.py --selftest-only || { echo "tools-selftest: audit_source_exhaustiveness FAILED"; fail=1; }; \
@@ -551,6 +576,7 @@ registry-floor: $(BIN)
 	 dup=$$(grep -c DUPLICATE tools/.reg.log || true); \
 	 ovf=$$(grep -c OVERFLOW tools/.reg.log || true); \
 	 dead=$$(grep -c NEVER-RUNS tools/.reg.log || true); \
+	 kmm=$$(grep -c KIND-MISMATCH tools/.reg.log || true); \
 	 rm -f tools/.reg.log tools/.reg.count; \
 	 if [ "$$now" -lt "$$floor" ]; then \
 	   echo "REGISTRY REGRESSED: $$now < $$floor (floor in tools/registry-floor.txt)"; \
@@ -567,7 +593,11 @@ registry-floor: $(BIN)
 	   echo "  registry_is_entity_pivot() (no {q…} token, no filter_query), so"; \
 	   echo "  neither the scheduler nor the dispatcher reaches them (house rule 3)"; exit 1; \
 	 fi; \
-	 echo "registry ok: $$now >= $$floor, 0 duplicates, 0 dropped, 0 never-runs"
+	 if [ "$$kmm" -ne 0 ]; then \
+	   echo "$$kmm row(s) KIND-MISMATCH — a collector starting with \"_\" must declare"; \
+	   echo "  .kind = SOURCE_KIND_POD or _PROBE, and a POD/PROBE must use a \"_\" collector"; exit 1; \
+	 fi; \
+	 echo "registry ok: $$now >= $$floor, 0 duplicates, 0 dropped, 0 never-runs, 0 kind-mismatches"
 
 # The floor is committed (tools/source-floor.txt) so CI and a reviewer see the
 # same number the author did.

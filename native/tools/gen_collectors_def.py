@@ -103,7 +103,7 @@ OVERRIDES = {
     # which no KEYWORD or CATEGORY_GROUP rule covers, so without this the
     # check reports it UNASSIGNED. The other two are listed beside it so the
     # grouping is stated rather than left to a substring match on the key.
-    "hp3b54_jpwporg": "grp_legal", "hp3b54_jpwpmedia": "grp_media",
+    "hp3b54_jpwporg": "grp_legal", "hp3b54_jpwpmedia": "grp_government",   # 2026-12-02: see the R6-07 block below
     # Batch 69's residue: hosts whose publisher TYPE the site's own name does
     # not settle (temples and shrines, an ikebana school, foundations, a flower
     # market). Category `organization`, which no rule covers; filed beside the
@@ -151,7 +151,7 @@ OVERRIDES = {
     "hp3b19_landreg": "grp_corporate", "hp3b19_idbridge": "grp_osint",
     "hp3b22_deeparchive": "grp_osint", "hp3b20_standards": "grp_osint", "hp3b19_reference": "grp_osint",
     "hp3b24_jpbulk": "grp_osint", "hp_people_ident": "grp_social",
-    "hp3b22_pastechat": "grp_cyber", "hp3b22_extortion": "grp_cyber", "hp3b22_onion": "grp_cyber",
+    "hp3b22_pastechat": "grp_social", "hp3b22_extortion": "grp_cyber", "hp3b22_onion": "grp_cyber",
     "hp3b23_jpcyber": "grp_cyber", "hp3b19_cyber": "grp_cyber",
     "hp3b25_jpdeep": "grp_cyber", "hp3b28_jpdeepweb": "grp_cyber", "hp3b33_supplychain": "grp_cyber",
     "hp3b35_strings": "grp_cyber", "hp3b34_ndjson": "grp_cyber", "hp_netintel_deep": "grp_cyber",
@@ -234,6 +234,36 @@ OVERRIDES = {
     # 1,151 of 1,160 *.ac.jp university/college sites and had gone to Education
     # through its `education` category.
     "hp3b57_jpedu": "grp_science",
+    # R6-07 collector-by-collector pass (2026-12-02): rows read by name and
+    # category against the group each collector sat in. Each line is a collector
+    # whose group contradicted what its rows are; counts are rows.
+    #   hp3b68_webcams (86): webcams/river cameras, beside hp3b29a_webcams and
+    #     hp3b30_jpcam, filed under Infrastructure by the `infrastructure` category.
+    #   hp3b68_jpdisaster (4,199): ISUT/NIED flood-depth, damage and shelter data;
+    #     Environment's description names "flood and disaster feeds". The word
+    #     `disaster` in the key never matched a keyword (it has no `_` before it),
+    #     so the category tie (safety 1,707 / environment 1,648) decided.
+    #   hp3b22_pastechat (148, set above): 148 of 148 rows are Mastodon / Lemmy /
+    #     PeerTube / Discourse / Nostr / Matrix directories (category social);
+    #     none is a paste site.
+    #   hp3b57_jpinfra (27): 16 community-radio broadcasters, 5 airports, 3 railways,
+    #     3 tourism offices; the radio stations are the majority (media, as the
+    #     community radio of hp3b69_jpmedia).
+    #   hp3b54_jpwpmedia (15, set above): co-operatives, medical and land-surveyor
+    #     associations, a zoo; "information/event" is the WordPress post type, not
+    #     a publisher of media. Its label already says "public facilities & local bodies".
+    #   korea_gov (41): 23 newspaper feeds, 16 KMA forecasts, 2 government; the
+    #     precedent of seasia_gov / sasia_gov (mostly press).
+    #   taiwan_gov (31): 21 Taiwan Stock Exchange / TPEx rows, 8 Legislative Yuan, 2 CWA.
+    #   ua_legal (5): wanted-persons, stolen-vehicle, stolen-device, firearms and
+    #     missing-persons registers of the Ministry of Internal Affairs (police).
+    #   hp3b52_statsgov (2): ONS Algeria statistics releases + a Pakistani council's notices.
+    #   bh_statistics, qa_statistics: one row each, air-quality / coastal environmental
+    #     monitoring stations, not statistics offices.
+    "hp3b68_webcams": "grp_surveillance", "hp3b68_jpdisaster": "grp_environment",
+    "hp3b57_jpinfra": "grp_media", "korea_gov": "grp_media", "taiwan_gov": "grp_corporate",
+    "ua_legal": "grp_safety", "hp3b52_statsgov": "grp_opendata",
+    "bh_statistics": "grp_environment", "qa_statistics": "grp_environment",
     # CKAN / Socrata / OpenDataSoft PORTAL CATALOGUES filed under government because
     # their rows carry category `government`: the group description of Open data
     # portals names exactly these. Measured by name: ckanbulk 87/87 "every dataset",
@@ -475,7 +505,7 @@ LABELS = {
     "hp3b29a_webcams": ("Public webcams (batch 29)", "公開ウェブカメラ", None),
     "hp3b30_jpcam": ("Japan — webcams (batch 30)", "日本 ウェブカメラ", None),
     "hp3b33_supplychain": ("Software supply chain and package registries (batch 33)", "ソフトウェア・サプライチェーン", None),
-    "hp3b22_pastechat": ("Paste sites and chat leaks (batch 22)", "ペーストサイト・チャット", None),
+    "hp3b22_pastechat": ("Fediverse, forum & relay directories — Mastodon, Lemmy, PeerTube, Discourse, Nostr, Matrix (batch 22)", "フェディバース・フォーラム・リレー一覧", None),
     "hp3b22_extortion": ("Extortion and ransomware leak sites (batch 22)", "恐喝・ランサムウェア", None),
     "hp3b22_deeparchive": ("Web archives (batch 22)", "ウェブアーカイブ", None),
     "hp3b35_jpweko": ("Japan — JAIRO Cloud repositories (batch 35)", "日本 機関リポジトリ", None),
@@ -551,7 +581,9 @@ LABELS_AUDIT = {
     "hp3b57_jpmuni": "Japan — municipal & town websites (batch 57)",
     "hp3b57_jppref": "Japan — prefectural websites (batch 57)",
     "hp3b57_jppolice": "Japan — prefectural police websites (batch 57)",
-    "hp3b57_jpinfra": "Japan — airports, railways & transit operators (batch 57)",
+    "hp3b57_jpinfra": "Japan — community radio, airports, railways & tourism offices (batch 57)",
+    "hp3b68_webcams": "Webcams — river, road and municipal public cameras (batch 68)",
+    "hp3b68_jpdisaster": "Japan — disaster data: flood depth, damage and shelters (ISUT / NIED) (batch 68)",
     "hp3b48_igo": "International organisations, associations & institutions (batch 48)",
     # Japan institutions
     "hp3b57_jpedu": "Japan — universities & colleges: WordPress and site feeds (batch 57)",
@@ -678,8 +710,10 @@ LABELS_AUDIT = {
     "hp3b21_providerreg": "Health providers — CMS provider data (batch 21)",
     "hp3b21_foodhygiene": "Food hygiene — FSA FHRS ratings (batch 21)",
     "hp3b21_medreg": "Medical devices — Health Canada MDALL (batch 21)",
+    "hp3b71_nhsbsa": "England — NHSBSA open data read from each resource's CSV: contracts, commercial pipeline, secondary-care medicines (batch 71)",
     "hp3b72_nhsbsa_epd": "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)",
     "hp3b73_cameras": "World — traffic cameras found re-measuring the camera fleet (batch 73)",
+    "hp3b74_socrata": "World — Socrata datasets of every portal not yet read (batch 74)",
     "hp3b21_austrialaw": "Austria — RIS legislation (batch 21)",
     "hp3b21_delaw": "Germany — Rechtsinformationsportal legislation (batch 21)",
     "hp3b22_breachcat": "Data-protection decisions (GDPRhub) & breach databases (batch 22)",
@@ -786,6 +820,140 @@ LABELS_AUDIT = {
     "sasia_gov": "South Asia — news outlets, central banks & agencies",
 }
 LABELS.update({k: (v, None, None) for k, v in LABELS_AUDIT.items() if k not in LABELS})
+
+# ---------------------------------------------------------------------------
+# 2026-11-16 row-level classification (tools/split_beats_by_theme.py).
+#
+# The GIS-layer beats (hp3b46/53/58/59/60/61/62/63/64: ~21,000 ArcGIS and WFS
+# layers) used to be ONE collector per file, so a parcel layer, a hydrant layer
+# and a flood-zone layer all read "Geospatial". Every row now names
+# `<region>_gis_<theme>`; the THEME decides the group, so Transport, Safety,
+# Environment, Education, Health and Infrastructure show the layers they hold.
+# The keys are derived here from the same closed theme set the split tool uses,
+# so a new batch that emits one needs no hand-written line.
+GIS_THEMES = {
+    # theme: (label, label_ja, group)
+    "boundaries": ("boundaries & administrative areas", "境界・行政区域", "grp_geo"),
+    "parcels_landuse": ("parcels, buildings, addresses & land use", "地籍・建物・住所・土地利用", "grp_geo"),
+    "transport": ("roads, transit, parking & bridges", "道路・交通・駐車・橋梁", "grp_transport"),
+    "utilities_infrastructure": ("utilities: water, sewer, hydrants, power & telecom", "水道・下水・消火栓・電力・通信", "grp_infrastructure"),
+    "environment_hazards": ("environment, water bodies, habitats & hazards", "環境・水域・生物・ハザード", "grp_environment"),
+    "safety_emergency": ("emergency, evacuation, fire, police & crashes", "避難・消防・警察・事故", "grp_safety"),
+    "health_social": ("health, care & social services", "保健・福祉・医療", "grp_health"),
+    "education": ("schools & education", "学校・教育", "grp_education"),
+    "planning_zoning": ("planning, zoning & development", "都市計画・用途地域・開発", "grp_geo"),
+    "elections_admin": ("elections, precincts & wards", "選挙・投票区", "grp_government"),
+    "imagery_basemap": ("imagery, elevation & basemap references", "画像・標高・背景地図", "grp_geo"),
+    "culture_recreation": ("parks, recreation, culture & heritage", "公園・文化・遺産", "grp_culture"),
+    "economy_business": ("business, economy & agriculture", "事業所・経済・農業", "grp_corporate"),
+    "other": ("other / unclassified by layer name", "その他・名称から分類不能", "grp_geo"),
+}
+GIS_REGIONS = {
+    "us": ("United States", "米国"),
+    "eu": ("Europe", "欧州"),
+    "jp": ("Japan", "日本"),
+    "world": ("World / publisher not attributable", "世界・提供者不明"),
+}
+for _r, (_rl, _rj) in GIS_REGIONS.items():
+    for _t, (_tl, _tj, _g) in GIS_THEMES.items():
+        _k = f"{_r}_gis_{_t}"
+        OVERRIDES[_k] = _g
+        LABELS[_k] = (f"{_rl} GIS — {_tl}", f"{_rj} GIS — {_tj}",
+                      "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py)."
+                      if _t != "other" else
+                      "Layers whose name, service name and category type nothing: the honest residue.")
+
+# Body-type splits of the mixed government beats (hp3b44_usgov, hp3b47_wdgov,
+# hp3b48_igo and the scheduled `government` feed collector).
+BODY_COLLECTORS = {
+    # key: (label, label_ja, description, group)
+    "usgov_cities": ("United States — cities & towns (.gov)", "米国 — 市・町", "City and town sites from the .gov registry.", "grp_government"),
+    "usgov_counties": ("United States — counties & parishes (.gov)", "米国 — 郡", None, "grp_government"),
+    "usgov_special_districts": ("United States — special & school districts (.gov)", "米国 — 特別区・学区", None, "grp_government"),
+    "usgov_states": ("United States — states, territories & interstate bodies (.gov)", "米国 — 州・準州・州際機関", None, "grp_government"),
+    "usgov_federal": ("United States — federal bodies (.gov)", "米国 — 連邦機関", None, "grp_government"),
+    "usgov_tribes": ("United States — tribal governments (.gov)", "米国 — 部族政府", None, "grp_government"),
+    "usgov_elections": ("United States — election offices (.gov)", "米国 — 選挙管理", None, "grp_government"),
+    "usgov_other": ("United States — other .gov (untyped)", "米国 — その他 .gov", None, "grp_government"),
+    "wdgov_ministries": ("World — ministries & departments", "世界 — 省庁", None, "grp_government"),
+    "wdgov_agencies": ("World — agencies & public bodies (residue)", "世界 — 機関・公的団体（その他）", "Government agencies the name alone does not type further.", "grp_government"),
+    "wdgov_local_regional": ("World — local & regional governments", "世界 — 地方政府", None, "grp_government"),
+    "wdgov_legislatures_courts": ("World — legislatures & courts", "世界 — 議会・裁判所", None, "grp_legal"),
+    "wdgov_regulators_central_banks": ("World — regulators & central banks", "世界 — 規制当局・中央銀行", None, "grp_corporate"),
+    "wdgov_universities_research": ("World — public research bodies, universities & statistics offices", "世界 — 研究機関・大学・統計局", None, "grp_science"),
+    "wdgov_police_security": ("World — police, defence & security services", "世界 — 警察・防衛・治安", None, "grp_safety"),
+    "wdgov_health_education": ("World — health, education, culture & social bodies", "世界 — 保健・教育・文化・社会", None, "grp_health"),
+    "wdgov_economy_infrastructure": ("World — economy, agriculture, energy & transport bodies", "世界 — 経済・農業・エネルギー・交通", None, "grp_infrastructure"),
+    "igo_intergovernmental": ("Intergovernmental organisations", "政府間国際機関", None, "grp_government"),
+    "igo_associations": ("International associations, federations & networks", "国際団体・連盟・ネットワーク", None, "grp_social"),
+    "igo_companies_blogs": ("Companies & studios (filed with IGOs by Wikidata class)", "企業・スタジオ", "Game studios, publishers and company blogs Wikidata classed as think tanks.", "grp_corporate"),
+    # 2026-12-02: 16 of 16 sampled rows are game studios and small companies
+    # (Survios, Nordcurrent, Coatsink, Giochi Preziosi...), the same kind as
+    # igo_companies_blogs; category `international` is Wikidata's claim, not a subject.
+    "igo_other": ("Other / unclassified (Wikidata think-tank class)", "その他・未分類", "Bodies the name alone does not type.", "grp_corporate"),
+    "uk_gov_local": ("UK — councils & local authorities", "英国 — 地方自治体", None, "grp_government"),
+    "uk_gov_departments": ("UK — government departments", "英国 — 省庁", None, "grp_government"),
+    "uk_gov_regulators": ("UK — regulators & commissions", "英国 — 規制当局", None, "grp_government"),
+    "uk_gov_agencies_bodies": ("UK — agencies & public bodies", "英国 — 機関・公的団体", None, "grp_government"),
+    "uk_gov_inquiries_reviews": ("UK — inquiries, reviews & commissioners (mostly closed)", "英国 — 調査委員会・レビュー", None, "grp_government"),
+    "uk_gov_justice_police": ("UK — police, courts & justice bodies", "英国 — 警察・司法", None, "grp_safety"),
+    "uk_gov_health_social": ("UK — health & social-care bodies", "英国 — 保健・福祉", None, "grp_health"),
+    "uk_gov_other": ("UK — other gov.uk bodies (residue)", "英国 — その他", "gov.uk organisations the name alone does not type.", "grp_government"),
+    "jp_gov_cities": ("Japan — city news feeds", "日本 — 市区ニュース", None, "grp_government"),
+    "jp_gov_prefectures": ("Japan — prefecture news feeds", "日本 — 都道府県ニュース", None, "grp_government"),
+    "jp_gov_tokyo": ("Japan — Tokyo open data (metropolis, wards & cities)", "日本 — 東京都オープンデータ", None, "grp_government"),
+    "cn_gov_hongkong": ("Hong Kong — government feeds", "香港 — 政府フィード", None, "grp_government"),
+    "cn_gov_macao": ("Macao — government feeds", "マカオ — 政府フィード", None, "grp_government"),
+    "cn_gov_other": ("China — other government feeds", "中国 — その他政府フィード", None, "grp_government"),
+    "world_gov_eu_bodies": ("EU institutions", "EU機関", None, "grp_government"),
+    "world_gov_intergovernmental": ("World — banks, UN & multilateral bodies", "世界 — 国際機関・開発銀行", None, "grp_government"),
+    "world_gov_data_portals": ("World — government data portals & catalogues", "世界 — 政府データポータル", None, "grp_opendata"),
+    "world_gov_statistics": ("World — statistics offices", "世界 — 統計局", None, "grp_opendata"),
+    "world_gov_agencies": ("World — government agencies & portals (residue)", "世界 — 政府機関（その他）", None, "grp_government"),
+    "us_gov_agencies": ("United States — federal agency feeds", "米国 — 連邦機関フィード", None, "grp_government"),
+}
+for _k, (_l, _j, _d, _g) in BODY_COLLECTORS.items():
+    OVERRIDES[_k] = _g
+    LABELS[_k] = (_l, _j, _d)
+
+# 2026-12-02 row-level subject split of the 12 dataset-per-row open-data portal
+# tables (tools/split_beats_by_theme.py od-plan; 8,667 of 23,247 rows placed by
+# dataset title, the rest stay in the portal collector). Key: `<table>_<subject>`;
+# the SUBJECT decides the group, the portal only the label. The subject set and its
+# groups come from the splitter so the two cannot drift.
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from split_beats_by_theme import OD_SUBJECTS as _OD_SUBJECTS, OD_TABLES as _OD_TABLES
+OD_SUBJECT_LABELS = {
+    "transport": ("transport", "交通"),
+    "health": ("health, food & agriculture", "保健・食品・農業"),
+    "environment": ("environment & climate", "環境・気候"),
+    "energy_utilities": ("energy & utilities", "エネルギー・公共設備"),
+    "safety": ("safety, police & justice", "安全・警察・司法"),
+    "education": ("education", "教育"),
+    "culture": ("culture, sport & tourism", "文化・スポーツ・観光"),
+    "economy": ("economy & business", "経済・事業"),
+    "budget": ("budgets, spending & contracts", "予算・支出・契約"),
+    "government": ("government, elections & councils", "行政・選挙・議会"),
+    "geo": ("geography & boundaries", "地理・境界"),
+    "telecom": ("telecom & connectivity", "通信"),
+    "population": ("population & demographics", "人口・統計"),
+    "housing_planning": ("housing, planning & property", "住宅・都市計画・不動産"),
+}
+OD_PORTAL_LABELS = {
+    "euods": "OpenDataSoft (Europe, b63)", "ods": "OpenDataSoft", "ckands": "CKAN datastore",
+    "socrata": "Socrata", "ckanhost": "CKAN host catalogues",
+}
+for _t in _OD_TABLES:
+    _kind = _t.split("_", 1)[1]
+    _batch = _t[4:6]
+    _pl = OD_PORTAL_LABELS[_kind] + ("" if _kind == "euods" else f" (b{_batch})")
+    for _s, _g in _OD_SUBJECTS.items():
+        _k = f"{_t}_{_s}"
+        OVERRIDES[_k] = _g
+        LABELS[_k] = (f"{_pl}: {OD_SUBJECT_LABELS[_s][0]} datasets", f"{_pl}: {OD_SUBJECT_LABELS[_s][1]}データセット",
+                      "Datasets of an open-data portal typed by title keywords "
+                      "(tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) "
+                      "or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).")
 
 COUNTRY = {
     "ae": "UAE", "ar": "Argentina", "au": "Australia", "be": "Belgium", "bf": "Burkina Faso", "bh": "Bahrain",

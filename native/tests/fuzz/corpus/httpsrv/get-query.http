@@ -1,0 +1,5 @@
+GET /api/intel/items?q=%E6%9D%B1%E4%BA%AC&a=1&limit=50 HTTP/1.1
+Host: x
+Authorization: Bearer abc
+X-Tenant-Id: t1
+

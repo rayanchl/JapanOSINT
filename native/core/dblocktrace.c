@@ -1,5 +1,7 @@
 /* core/dblocktrace.c — see dblocktrace.h. */
 #include "dblocktrace.h"
+#include "../lib/joclock.h"
+#include "../lib/joenv.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,12 +24,6 @@ static pthread_mutex_t lt_mu = PTHREAD_MUTEX_INITIALIZER;
 static struct { char k[LT_KEYLEN + 1]; long long ms, n, commit_ms; } lt_agg[LT_KEYS];
 static int lt_nagg;
 static long long lt_sum, lt_n, lt_bw_max, lt_bw5, lt_bw20, lt_nb, lt_last, lt_start;
-
-static long long now_ms(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
-}
 
 static void oneline(char *dst, size_t n, const char *src) {
   snprintf(dst, n, "%s", src);
@@ -70,7 +66,7 @@ static int on_profile(unsigned t, void *c, void *p, void *x) {
   int writing = sqlite3_txn_state(sqlite3_db_handle(st), NULL) == SQLITE_TXN_WRITE;
   const char *sql = sqlite3_sql(st);
   if (!sql) sql = "?";
-  long long now = now_ms();
+  long long now = jo_mono_ms();
   summary(now);
 
   if (!strncmp(sql, "BEGIN", 5)) {           /* a BEGIN IMMEDIATE's time is its wait */
@@ -121,7 +117,7 @@ static int on_profile(unsigned t, void *c, void *p, void *x) {
 }
 
 void dblocktrace_install(sqlite3 *h) {
-  const char *e = getenv("JO_DB_LOCK_TRACE_MS");
+  const char *e = jo_env_str("JO_DB_LOCK_TRACE_MS", NULL);
   if (!h || !e || !*e) return;
   /* One small block per connection for the process's life: connections here
    * are long-lived, and SQLite gives a trace callback no destructor. */

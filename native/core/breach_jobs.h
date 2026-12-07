@@ -1,7 +1,7 @@
 /* core/breach_jobs.h — async admin breach jobs (ingest / fetch).
  *
  * A breach ingest runs for minutes–hours, so it must never run inline on the
- * single mongoose event loop. Each job runs on a detached thread with its OWN
+ * single event loop. Each job runs on a detached thread with its OWN
  * WAL database connection (never the server's shared handle — a bulk ingest's
  * long transaction + bulk pragmas would otherwise swallow the event loop's
  * writes). Jobs are single-flighted and tracked in a small in-memory table.

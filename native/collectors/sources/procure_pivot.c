@@ -36,6 +36,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "lib/joenv.h"
 #include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 #include "lib/pagewalk.h"   /* jo_page_max_for */
 
@@ -485,11 +486,7 @@ static int run_contract_expiry(const source_ctx *ctx, intel_sink *sink) {
   if (!jo_looks_like_keyword(ctx->entity)) return 0;
 
   int days = 365;
-  const char *cfg = jo_env("JO_CONTRACT_EXPIRY_DAYS");
-  if (cfg) {
-    int v = atoi(cfg);
-    if (v > 0 && v <= 3650) days = v;
-  }
+  days = jo_env_int_strict("JO_CONTRACT_EXPIRY_DAYS", days, 1, 3650);
   char today[16], horizon[16];
   jo_days_ago_iso(0, today, sizeof today);
   jo_days_ago_iso(-days, horizon, sizeof horizon);   /* negative → forward */

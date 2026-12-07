@@ -5,7 +5,6 @@ import { useApi } from '../../hooks/useApi.js';
 import { errorMessage } from '../../api/client.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
 import { useRecordSearch } from '../../api/searchHistory.js';
-import { useAuthOptional } from '../../auth/AuthContext.jsx';
 import { downloadExport } from '../../hooks/useCases.js';
 import { Page, Card, Pill, Button, Input, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, KV, cx, toast } from '../ui/kit.jsx';
 import IntelItemRow from './IntelItemRow.jsx';

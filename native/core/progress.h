@@ -13,8 +13,8 @@
  * it across calls; all access goes back through the lock inside each function.
  *
  * NO EVENT EMITTER. The JS RequestProgress is an EventEmitter that emits
- * 'update'/'done'. In C there is no push: the mongoose SSE handler polls
- * progress_to_json() on MG_EV_POLL and diffs/streams the fresh snapshot
+ * 'update'/'done'. In C there is no push: the SSE request handler polls
+ * progress_to_json() on HS_EV_POLL and diffs/streams the fresh snapshot
  * itself (and treats the snapshot's `done` flag as the JS 'done'/close event).
  *
  * progress_to_json() output matches progressTracker.js toJSON() field-for-

@@ -24,12 +24,16 @@ in the row's description, never its name."""
 import sys, time, subprocess
 from urllib.parse import urlparse
 
-UA = "JapanOSINT-discovery/1.0 (https://github.com/rayanchl/JapanOSINT)"
+# THE request conditions and TLS context (rule 4c): jo_http / jo_tls.
+import jo_http as _jo_http
+import jo_tls as _jo_tls
+JO_CURL_TLS = _jo_tls.curl_args()
 
 
 def sparql(q, timeout=90):
-    r = subprocess.run(["curl", "-sS", "--max-time", str(timeout), "-G", "https://query.wikidata.org/sparql",
-                        "-H", "Accept: text/tab-separated-values", "-A", UA, "--data-urlencode", "query=" + q,
+    r = subprocess.run(["curl", *JO_CURL_TLS, "-sS", "--max-time", str(timeout), "-G", "https://query.wikidata.org/sparql",
+                        *_jo_http.curl_header_args("https://query.wikidata.org/sparql"),
+                        "-H", "Accept: text/tab-separated-values", "--data-urlencode", "query=" + q,
                         "-w", "\n%{http_code}"], capture_output=True)
     b = r.stdout; i = b.rfind(b"\n")
     return b[i + 1:].decode(errors="ignore"), b[:i].decode("utf-8", "ignore")

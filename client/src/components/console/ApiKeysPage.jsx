@@ -22,9 +22,13 @@ import {
  *              GET/PUT /api/tenant-keys/policy {policy,memberId,members[]}
  *   platform   GET /api/keys                   [{name,role,set,hasOverlay}]   (platform operator + admin role)
  *              GET/PUT /api/keys/:name
- * "Used by" comes from the paged search of sources that are waiting on a
- * credential (GET /api/sources/search?health=gated → health.credentials_required).
- * The whole /api/status registry dump is no longer downloaded for it.
+ * "Used by" in the key sheet is the server's own answer: GET
+ * /api/sources/search?key=<NAME> returns every source that needs the
+ * credential (an hpengine key_env, the credential table, a recorded gated
+ * notice), paged, with page.total stating how many exist. The per-key
+ * "waiting" tag in the list still comes from the paged search of sources that
+ * are gated right now (health=gated → health.credentials_required).
+ * The whole /api/status registry dump is no longer downloaded for either.
  */
 
 const ROLE_TONE = { required: 'accent', anyOf: 'warning', optional: 'neutral' };
@@ -126,7 +130,7 @@ export default function ApiKeysPage() {
           <div className="text-xs text-osint-muted flex items-center gap-2">
             {canManage ? <LuKeyRound size={14} className="text-accent" /> : <LuLock size={14} />}
             {canManage
-              ? <span>You can edit this workspace's keys. Policy: <span className="font-mono text-osint-text">{policy || '—'}</span></span>
+              ? <span>You can edit this workspace&apos;s keys. Policy: <span className="font-mono text-osint-text">{policy || '—'}</span></span>
               : <span>Read-only — your workspace owner restricts who can edit keys (policy <span className="font-mono">{policy}</span>).</span>}
           </div>
           {auth.role === 'owner' && <Button size="sm" onClick={() => setShowPolicy(true)}>Key-edit policy</Button>}
@@ -219,8 +223,13 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
   const [saved, setSaved] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const rowName = row?.name;
+  // Every source that needs this key, whether or not it is waiting on it now.
+  const needs = usePagedList(rowName ? `/api/sources/search?key=${encodeURIComponent(rowName)}&sort=id` : '',
+    { pageSize: 25, enabled: Boolean(rowName), deps: [rowName] });
 
-  React.useEffect(() => { setWorking(row); setRevealed(null); setNewValue(''); setError(null); setSaved(false); }, [rowName, row]);
+  // A different (or refreshed) row resets the working copy: derived while rendering.
+  const [workingOf, setWorkingOf] = useState(row);
+  if (workingOf !== row) { setWorkingOf(row); setWorking(row); setRevealed(null); setNewValue(''); setError(null); setSaved(false); }
 
   if (!row || !working) return null;
   const canReveal = auth?.isPlatformAdmin === true && (scope === 'platform' || Boolean(auth?.canManageWorkspace));
@@ -269,7 +278,7 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
           <Row label="Role">{working.role}</Row>
           <Row label="Status"><span className={working.set ? 'text-neon-green' : 'text-accent'}>{working.set ? 'Set' : 'Unset'}</span></Row>
           <Row label="Source"><span className={working.byok ? 'text-accent' : ''}>{sourceLabel}</span></Row>
-          {scope === 'workspace' && <div className="text-[11px] text-osint-muted pt-2">Your key is stored encrypted for this workspace and used for this workspace's on-demand pivots, in place of the platform key; it is redacted from everything those runs store. Scheduled collection uses the platform keys, and a source whose collector is hand-written (not a declarative row) still reads the platform key.</div>}
+          {scope === 'workspace' && <div className="text-[11px] text-osint-muted pt-2">Your key is stored encrypted for this workspace and used for this workspace&apos;s on-demand pivots, in place of the platform key; it is redacted from everything those runs store. Scheduled collection uses the platform keys, and a source whose collector is hand-written (not a declarative row) still reads the platform key.</div>}
         </Section>
 
         <Section label="Current value">
@@ -307,7 +316,7 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
               <Input type="password" mono placeholder="New value" value={newValue} onChange={(e) => setNewValue(e.target.value)} autoComplete="off" />
               <Button type="submit" variant="primary" busy={busy} disabled={!newValue}>Save</Button>
             </form>
-            <div className="text-[11px] text-osint-muted pt-2">Empty values aren't accepted here — use Clear to drop back to the {scope === 'workspace' ? 'platform default' : '.env-baked value'}.</div>
+            <div className="text-[11px] text-osint-muted pt-2">Empty values aren&apos;t accepted here — use Clear to drop back to the {scope === 'workspace' ? 'platform default' : '.env-baked value'}.</div>
             {working.byok && (
               <div className="pt-2">
                 <Button variant="danger" size="sm" busy={busy} onClick={() => setConfirmClear(true)}>Clear</Button>
@@ -320,6 +329,31 @@ function KeyDetailSheet({ row, scope, canManage, statusRows, gatedPaging, onClos
 
         {error && <ErrorNotice error={error} title={error instanceof ApiError && error.status === 403 ? 'The server refused this account' : 'Request failed'} />}
         {saved && !error && <div className="text-xs text-neon-green">Saved.</div>}
+
+        <Section label={`Used by · ${needs.total != null ? needs.total : needs.rows.length} source${needs.total === 1 ? '' : 's'}`}>
+          <div className="text-[11px] text-osint-muted mb-1" data-testid="key-used-by">
+            {needs.error ? 'The source list for this key could not be loaded.'
+              : needs.loading && !needs.loaded ? 'Loading…'
+              : `${needs.total != null ? needs.total : needs.rows.length} source${needs.total === 1 ? '' : 's'} need this key (declared by the source or recorded when it was refused), showing ${needs.rows.length}.`}
+            {' '}<Link className="text-accent hover:underline" to={`/console/sources?key=${encodeURIComponent(row.name)}`} onClick={onClose}>Open in Sources</Link>
+          </div>
+          {needs.error && <ErrorNotice error={needs.error} title="Could not list the sources that use this key" onRetry={needs.reload} />}
+          {needs.loaded && needs.rows.length === 0 && <div className="text-xs text-osint-muted">No registered source declares or reports a need for this key.</div>}
+          <ul className="divide-y divide-osint-border -my-1">
+            {needs.rows.map((s) => (
+              <li key={s.id} className="py-1.5">
+                <button type="button" onClick={() => { onClose(); navigate(`/console/sources?source=${encodeURIComponent(s.id)}`); }} className="w-full flex items-center gap-2 text-left hover:text-accent">
+                  <span className={cx('w-2 h-2 rounded-full flex-shrink-0', `status-${s.status || 'pending'}`)} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs text-osint-text truncate">{s.name || s.id}</span>
+                    <span className="block text-[10px] text-osint-muted">{s.category}{s.health?.state && s.health.state !== 'ok' ? ` · ${s.health.state}` : ''}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <PagedFooter className="mt-2" shown={needs.rows.length} total={needs.total} hasMore={needs.hasMore} busy={needs.loadingMore} onMore={needs.loadMore} error={needs.moreError} noun="sources" />
+        </Section>
 
         <Section label={`Waiting on this key · ${usedBy.length}`}>
           <div className="text-[11px] text-osint-muted mb-1">Sources the server reports as waiting on a credential. Sources whose key is already set are healthy and are not listed here.</div>
@@ -427,7 +461,9 @@ export function KeyPolicySheet({ open, onClose, onSaved }) {
   const [memberId, setMemberId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(null);
-  React.useEffect(() => { if (data) { setPolicy(data.policy); setMemberId(data.memberId ?? null); } }, [data]);
+  // Fetched policy seeds the editable copy (derived while rendering, so a reload re-seeds it).
+  const [seededFrom, setSeededFrom] = useState(null);
+  if (data && seededFrom !== data) { setSeededFrom(data); setPolicy(data.policy); setMemberId(data.memberId ?? null); }
   const members = data?.members || [];
   const cur = policy ?? data?.policy ?? 'owner_only';
 

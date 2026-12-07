@@ -363,6 +363,9 @@ struct BreachCorpusView: View {
                 ForEach(breachSuggestions, id: \.id) { s in
                     Button("\(s.name ?? s.id)") { ingestSourceId = s.id }
                 }
+                if breachSuggestionPool.count > breachSuggestions.count {
+                    Text("Showing \(breachSuggestions.count) of \(breachSuggestionPool.count) — type to narrow")
+                }
             } label: {
                 Image(systemName: "list.bullet")
             }
@@ -373,12 +376,15 @@ struct BreachCorpusView: View {
 
     /// Prefix-matched against what the operator has typed, capped so the menu
     /// never tries to render the whole catalog.
-    private var breachSuggestions: [StatusRow] {
+    private var breachSuggestionPool: [StatusRow] {
         let q = ingestSourceId.lowercased()
-        let pool = q.isEmpty ? breachSources : breachSources.filter {
+        return q.isEmpty ? breachSources : breachSources.filter {
             $0.id.lowercased().contains(q) || ($0.name ?? "").lowercased().contains(q)
         }
-        return Array(pool.prefix(25))
+    }
+
+    private var breachSuggestions: [StatusRow] {
+        Array(breachSuggestionPool.prefix(25))
     }
 
     // MARK: - 5. Jobs

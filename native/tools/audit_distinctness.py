@@ -78,6 +78,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hpjson                       # noqa: E402  the engine's JSON model
 import jo_http                      # noqa: E402  the engine's agent and pacing
+import jo_tls                       # noqa: E402  the one TLS context (rule 4c)
 
 
 class AK:
@@ -569,8 +570,8 @@ def fetch_raw(url, args, body=None, ctype=None):
     """GET, or POST `body` (as hpengine posts: content type
     application/json unless the row declares one)."""
     AK.paced(url.split('/')[2], args.host_gap_ms / 1000.0)
-    cmd = ['curl', '-sSgL', '--compressed', '--max-time', str(args.timeout),
-           '--max-filesize', str(args.max_bytes), '-A', AK.UA,
+    cmd = ['curl', *jo_tls.curl_args(), '-sSgL', '--compressed', '--max-time', str(args.timeout),
+           '--max-filesize', str(args.max_bytes), *jo_http.curl_header_args(url),
            '-w', '\n%{http_code}']
     if body is not None:
         cmd += ['-H', 'Content-Type: ' + (ctype or 'application/json'),

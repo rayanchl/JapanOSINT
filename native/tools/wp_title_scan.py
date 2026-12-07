@@ -11,7 +11,10 @@ has false positives such as a band called SEX MACHINEGUNS), ODDSCRIPT
 """
 import sys, re, json, subprocess, concurrent.futures as cf
 
-UA = 'JapanOSINT/1.0 (+https://github.com/rayanchl/JapanOSINT)'
+# THE request conditions and TLS context (rule 4c): jo_http / jo_tls.
+import jo_http as _jo_http
+import jo_tls as _jo_tls
+JO_CURL_TLS = _jo_tls.curl_args()
 SPAM = re.compile(r'casino|カジノ|slot|スロット|togel|judi|\bbet\b|betting|poker|viagra|cialis|'
                   r'pharmacy|アダルト|\bloan|crypto|bitcoin|\bsex|porn|escort|バカラ|オンカジ|'
                   r'bonus|gacor|khuyến|cá cược|nhà cái', re.I)
@@ -34,7 +37,8 @@ def one(root):
     sep = '&' if 'rest_route=' in root else '?'
     u = root + '/wp/v2/posts' + sep + 'per_page=30&_fields=title,link'
     try:
-        r = subprocess.run(['curl', '-sS', '-L', '--max-time', '30', '-A', UA, u],
+        r = subprocess.run(['curl', *JO_CURL_TLS, '-sS', '-L', '--compressed', '--max-time', '30',
+                            *_jo_http.curl_header_args(u), u],
                            capture_output=True, timeout=45)
         d = json.loads(r.stdout.decode('utf-8', 'replace'))
         ts = [(x.get('title') or {}).get('rendered', '') for x in d
