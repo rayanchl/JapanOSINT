@@ -802,7 +802,46 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
   for (int i = 0; i < cJSON_GetArraySize(ents); i++) {
     cJSON *e = cJSON_GetArrayItem(ents, i);
     const char *shape = route_shape_type(ent_str(e, "value"));
-    if (!shape) continue;                       /* a name, a word: the model's */
+    if (!shape) {
+      /* 4a. a type the characters would show, on a value that does not show
+       * it. Measured 2026-12-07 with Qwen2.5-1.5B through this path: the VIN
+       * 1HGCM82633A004352 came back as an ip, routed to IP_GEOLOCATION,
+       * REVERSE_DNS and ASN_LOOKUP, and nothing here contradicted it — a
+       * value with no shape was left entirely to the model. But ip, email,
+       * cve, asn, subnet, mac and coordinates are decided by shape
+       * (route_shape_authoritative), so a value without that shape is NOT
+       * one: the type becomes unknown and the pivots labelled only for
+       * shaped types are not called; unlabelled and free-text ones stay. */
+      const char *ty = ent_str(e, "type");
+      if (*ty && route_shape_authoritative(ty)) {
+        char had[32], dropped[300] = "";
+        snprintf(had, sizeof had, "%s", ty);
+        size_t dl = 0;
+        int nd = 0;
+        cJSON *sv = ent_services(e, 0);
+        for (int j = sv ? cJSON_GetArraySize(sv) - 1 : -1; j >= 0; j--) {
+          cJSON *sj = cJSON_GetArrayItem(sv, j);
+          if (!cJSON_IsString(sj)) continue;
+          int any = 0;
+          if (!route_pivot_types(sj->valuestring, NULL, &any) || any) continue;
+          if (dl < sizeof dropped - 1) {
+            dl += (size_t)snprintf(dropped + dl, sizeof dropped - dl, "%s%s",
+                                   nd ? ", " : "", sj->valuestring);
+            if (dl >= sizeof dropped) dl = sizeof dropped - 1;
+          }
+          nd++;
+          cJSON_DeleteItemFromArray(sv, j);
+        }
+        ent_set_str(e, "type", "unknown");
+        snprintf(d, sizeof d,
+          "the analysis model typed \"%.100s\" as %s, but it does not have "
+          "the shape of one; its type was set to unknown%s%s", ent_str(e, "value"),
+          had, nd ? " and it was NOT sent to the pivots labelled for typed "
+          "values: " : "", nd ? dropped : "");
+        if (note) note("entity_type_contradicted_by_shape", d, user);
+      }
+      continue;                                 /* a name, a word: the model's */
+    }
 
     /* 4. type by shape */
     char had[32];
