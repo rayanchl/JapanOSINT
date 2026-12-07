@@ -1622,7 +1622,26 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 115,090** (2026-12-07, `make source-count` on the merge of main's batches 72 and 73, its pivot repair and its sink retry with this branch, both floors re-recorded from that build). This branch's own batch 72 is batch 75 now (below). The batch-sink write path met itself in the merge: this branch had put batched writes on one process-wide mutex (2026-11-29), main had retried a BUSY batch with a growing pause (2026-12-01); `batch_flush()` keeps both, the mutex released while it pauses, plus this branch's stop on a whole-transaction rollback. `$record` is `jo_record_key_ex()` in `lib/jocore.h` for both engines, with this branch's `$record-A-B` exclusion carried into it.
+**The registered count is 129,693** (2026-12-07, `make source-count` on the merge of main's batch 74 with this branch, both floors re-recorded from that build): main's 129,150 plus this branch's 543; the arithmetic and the measurement agree to the row. Main's batch 74 (Socrata) landed while this branch's PR waited, so this branch's parties, unions, airports, ports and exchanges beat is batch 75 now, the second renumbering of the same beat in one day. It includes the 13 commercial keyed rows of batch 70's sixth pass (below).
+
+**This branch's count was 115,090** (2026-12-07, before the 13 rows of the sixth pass; `make source-count` on the merge of main's batches 72 and 73, its pivot repair and its sink retry with this branch, both floors re-recorded from that build). This branch's own batch 72 is batch 75 now (below). The batch-sink write path met itself in the merge: this branch had put batched writes on one process-wide mutex (2026-11-29), main had retried a BUSY batch with a growing pause (2026-12-01); `batch_flush()` keeps both, the mutex released while it pauses, plus this branch's stop on a whole-transaction rollback. `$record` is `jo_record_key_ex()` in `lib/jocore.h` for both engines, with this branch's `$record-A-B` exclusion carried into it.
+
+**Main's count was 129,150** (2026-12-07, `make source-count` on the
+merge with main's 114,560, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors re-recorded): plus **batch 74's
+14,590 Socrata datasets** (`collectors/pivot/table/hp3b74_socrata_{1..5}.c`,
+`docs/verified-sources-batch74.tsv`) — every dataset on 242 Socrata portals
+that the registry did not already read, where batch 71 had taken at most 60 a
+portal. Each was probed (100 rows in `:id` order, its own `count(*)`, the
+newest `:created_at`), keyed `$record` when its sampled rows were all created
+within 30 days (1,565) and `:id` otherwise, read 1,000 a page in `:id` order,
+and the 2,790 over 20,000 rows cycle with `page_resume`. Engine reading at
+three pages: 14,378 OK, 186 COLLISION (all `$record` rows collapsing
+byte-identical records), 10 killed at the clock having stored records, and 16
+that failed twice and are kept marked down under rule 1b (11 NYC datasets
+answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
+131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
+short of silently dropping registrations.
 
 **This branch's count was 115,085** (2026-12-07, `make source-count`, both
 floors re-recorded): 115,077 plus **eight workbook rows** that read their
@@ -3170,7 +3189,7 @@ The lessons from batches 43–48 that a new batch must not relearn:
 
 * **A registration count is not a website, and a build is not a registry.**
   A quarter of any official-domain register has no server at the root; and
-  `MAX_SOURCES` (`registry.c`, now 131,072) silently dropped 2,392 rows at
+  `MAX_SOURCES` (`registry.c`, now 524,288) silently dropped 2,392 rows at
   43,453 with a clean build — compare a beat's registration count with its
   table, and run `make registry-floor`, before believing an audit.
 * **The engine's measurement outranks the probe, in both directions.** Generate
