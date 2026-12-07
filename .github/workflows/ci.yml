@@ -583,9 +583,31 @@ jobs:
   # use-after-free and over-read, none of which crash reliably, so "it built
   # and produced rows" is not evidence. The asan target already existed and
   # was wired to nothing. Separate job because ASan needs its own object tree.
+  # Four shards, because the whole suite under ASan outran the 60-minute limit
+  # (2026-12-07: cancelled at test_saved_search_workspace, 53 minutes for a-r,
+  # so every test after it had no ASan run at all). The three ONLY regexes and
+  # the one SKIP regex cover every test exactly once: the last shard is "not
+  # a-s", so a test named outside those letters still runs somewhere.
   asan:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: a-h
+            only: '^test_[a-h]'
+            skip: ''
+          - shard: i-r
+            only: '^test_[i-r]'
+            skip: ''
+          - shard: s
+            only: '^test_s'
+            skip: ''
+          - shard: rest
+            only: ''
+            skip: '^test_[a-s]'
+    name: asan (${{ matrix.shard }})
     env:
       DEBIAN_FRONTEND: noninteractive
       JO_SCHEMA: ${{ github.workspace }}/native/core/schema.sql
@@ -616,6 +638,8 @@ jobs:
           CC: ccache cc
           CCACHE_DIR: ${{ runner.temp }}/ccache
           CCACHE_MAXSIZE: 1G
+          JO_UNIT_ONLY: ${{ matrix.only }}
+          JO_UNIT_SKIP: ${{ matrix.skip }}
         run: make asan-test
 
   # libFuzzer smoke (audit OPS-07b): zipread, xlsx, csv, htmlparse and rss_atom
