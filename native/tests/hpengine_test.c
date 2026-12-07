@@ -238,9 +238,13 @@ static int g_ncap = 0;
  * past the bound (test 36). */
 static char *g_full[MAXCAP];
 
+/* A cancel the watchdog would set mid-run: after this many records (0 = never). */
+static volatile int g_cancel_flag;
+static int g_cancel_after;
 static int cap_emit(struct intel_sink *s, const intel_item *it) {
   (void)s;
   if (g_ncap >= MAXCAP) return -1;
+  if (g_cancel_after && g_ncap + 1 >= g_cancel_after) g_cancel_flag = 1;
   free(g_full[g_ncap]);
   g_full[g_ncap] = strdup(it->properties_json ? it->properties_json : "");
   cap *c = &g_cap[g_ncap++];
@@ -299,6 +303,8 @@ static int run_source_resume(const char *id, const char *entity,
   source_ctx ctx = { .source_id = id, .entity = entity,
                      .resume_in = resume_in, .resume_out = res_capture,
                      .supersede = sup_capture };
+  g_cancel_flag = 0;
+  if (g_cancel_after) ctx.cancel = &g_cancel_flag;
   return d->run(&ctx, &sink);
 }
 
@@ -4297,6 +4303,28 @@ int main(void) {
     ok(nt && strstr(nt->title, "the next run continues the cycle") != NULL,
        "40: and the TITLE says so, not just the properties — \"used 4 of 4\" "
        "read alone is a ceiling nobody passes"); }
+
+  /* 40-cancel. The watchdog's cancel (the scheduler's run window, 900 s by
+   *   default) stops a walk mid-page. The run must store the page it was cut
+   *   on, not clear the position: a collection too big for one window
+   *   (JO40_CNMKT_CSRC_LICENSING_RESULTS, 43,170 records at 20 a page) would
+   *   otherwise restart at page 1 every run and never reach its oldest
+   *   records. The cut page is re-read, not skipped: the records after the cut
+   *   on it were never emitted. */
+  char keep40[1024];                     /* 40b continues from test 40's position */
+  snprintf(keep40, sizeof keep40, "%s", g_res_out);
+  g_cancel_after = 3;                    /* the first record of page 2 */
+  rc = run_source_resume("T_RESUME", NULL, NULL);
+  ok(rc == 0 && cap_count("t-page", NULL) == 3 && g_res_set &&
+     strstr(g_res_out, "offset=2") != NULL,
+     "40-cancel: a run cancelled on page 2 stores page 2, not an empty position");
+  g_cancel_after = 0;
+  { char cut[1024];
+    snprintf(cut, sizeof cut, "%s", g_res_out);
+    rc = run_source_resume("T_RESUME", NULL, cut);
+    ok(rc == 0 && g_cap_ids_has("3") && g_cap_ids_has("4") && !g_cap_ids_has("1"),
+       "40-cancel: the next run re-reads the cut page and goes on, not back to page 1"); }
+  snprintf(g_res_out, sizeof g_res_out, "%s", keep40);
 
   /* 40b. The second run continues where the first stopped — and must not walk
    *      BACKWARDS, which is what resuming by URL alone does when the next

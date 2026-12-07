@@ -58,3 +58,15 @@ table, tag `office of citywide procurement`. 2,420 listings before the exclusion
 Without a collector or group filter the parameter is ignored. `/api/sources/:id/detail`: `also_listed_under:
 [{collector, label, basis}]` (one entry per collector, labels joined with "; "). Pinned by
 `tests/unit/test_sourceapi_also_listed.c`.
+
+## Follow-up read, 2026-12-07
+
+Every listing made by the two tags left in after the sample was read (29), not only the sampled one:
+
+- tag `accident` → safety: 22 of 23 right (California `Parties_*` and `InjuredWitnessPassengers_*` are crash-record
+  tables); the one wrong row, Texas insurance complaints (`JO67_SOCRATA_FD66AA468D`), is excluded by row
+  (`EXCLUDED_ROWS`).
+- tag `office of citywide procurement` → budget: 6 of 6 wrong (civil-service lists from New York City's DCAS);
+  the mapping is excluded (`EXCLUDED`).
+
+2,269 listings after these exclusions.

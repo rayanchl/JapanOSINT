@@ -6569,12 +6569,16 @@ dated_restart:;
     if (page + 1 >= page_max && page_url) st.truncated = 1;   /* ceiling bit */
   }
   free(prev_url);
-  /* Store where this run stopped — but ONLY when the ceiling stopped it, which
-   * is the one exit where `page_url` holds a page that exists and was never
-   * fetched (line "ceiling bit" above sets st.truncated with page_url still in
-   * hand). Every other exit means the walk ENDED: a short page, no next link,
-   * a repeated page, a cancel. Those clear the position so the next run starts
-   * the cycle again — which is the point, not a loss.
+  /* Store where this run stopped when the walk was CUT, not ended: the
+   * ceiling ("ceiling bit" above sets st.truncated with the next, never-fetched
+   * page in hand) or a cancel (the scheduler's run window; the record loop
+   * sets st.truncated and the page loop breaks with the CUT page still in
+   * page_url, so the next run re-reads that page — its records after the cut
+   * were never emitted). hptest 40-cancel pins the cancel case; this comment
+   * said until 2026-12-07 that a cancel clears the position, which the code
+   * never did. Every other exit means the walk ENDED: a short page, no next
+   * link, a repeated page. Those clear the position so the next run starts the
+   * cycle again — which is the point, not a loss.
    *
    * A later page that FAILED also clears it. Bookmarking a page that answered
    * 500 would make the row retry that one page every run forever; starting over

@@ -40,9 +40,20 @@ EXCLUDED = [
      'tag "Schulden" means debts; the shared tag rule matches the stem "schul" (school) and listed a debt-enforcement table under education'),
     ('budget', re.compile(r'^economia e finanze$'),
      'category "Economia e finanze" is a whole-portal bucket; read as budget it listed tourist-arrival tables (2 of 2 wrong in the sample); its economy reading is kept'),
+    ('budget', re.compile(r'^office of citywide procurement$'),
+     'tag names a New York City office (DCAS), not a subject: all 6 listings were civil-service lists (read 2026-12-07)'),
     ('economy', re.compile(r'persona$'),
      'tags such as "Industrial & Commercial Persona" name an AUDIENCE of an electricity-network table, not a subject (2 of 3 wrong in the sample)'),
 ]
+
+
+# One ROW under one subject, where the mapping is right elsewhere: tag "accident"
+# -> safety is right on 22 of 23 rows (California crash-record tables) and wrong
+# on this one.
+EXCLUDED_ROWS = {
+    ('JO67_SOCRATA_FD66AA468D', 'safety'):
+        'Texas insurance complaints: tag "accident" is a complaint category, not road or public safety (read 2026-12-07)',
+}
 
 
 def excluded(subject, folded):
@@ -99,6 +110,9 @@ def build():
             continue
         n = 0
         for subj, bases in lab.items():
+            if (sid, subj) in EXCLUDED_ROWS:
+                st['excluded-row'] += 1
+                continue
             key = table + '_' + subj
             if key not in keys:
                 st['no-collector:' + key] += 1
