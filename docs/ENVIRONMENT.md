@@ -317,7 +317,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SINK_BATCH` | `200` | `1..100000` | `core/intel.c` |
 | `JO_SINK_BATCH_BYTES` |  | `1 << 16..1 << 30` | `core/intel.c` |
 | `JO_SINK_BATCH_MS` | `500` | `0..600000` | `core/intel.c` |
-| `JO_SINK_BUSY_RETRIES` |  |  | `core/intel.c` |
+| `JO_SINK_BUSY_RETRIES` | `6` | `0..50` | `core/intel.c` |
 | `JO_SINK_TRACE` |  |  | `core/intel.c` |
 | `JO_SMTP_FROM` |  |  | `core/alert_deliver.c` |
 | `JO_SMTP_PASS` |  |  | `core/alert_deliver.c` |

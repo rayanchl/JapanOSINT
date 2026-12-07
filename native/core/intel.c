@@ -821,9 +821,7 @@ static int txn_write_once(sink_state *st, sqlite3 *h, pend **b, int lo, int hi,
  * (db_writer_enter) queues this process's own writers; the retry covers a
  * lock held by ANOTHER connection, which the gate cannot see. */
 static int intel_busy_retries(void) {
-  const char *e = getenv("JO_SINK_BUSY_RETRIES");
-  if (e && *e) { int v = atoi(e); return v < 0 ? 0 : v > 50 ? 50 : v; }
-  return 6;
+  return jo_env_int("JO_SINK_BUSY_RETRIES", 6, 0, 50);
 }
 
 /* txn_write_once(), retried with a growing pause while the refusal is BUSY or
