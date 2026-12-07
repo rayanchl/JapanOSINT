@@ -16247,26 +16247,6 @@ static const hp_source HP3B47_WDGOV[] = {
       "10:39:09 +0000. A feed the organisation itself declares or links "
       "on its site root." },
 
-  { .id = "JO47_WD_Q56409313_3", .name = "Norwegian National Cyber Security Centre (government-agency, NO) "
-      "- Kronikker og innlegg fra NSM",
-    .name_ja = "Norwegian National Cyber Security Centre (government-agency, NO) - Kronikker og innlegg fra NSM",
-    .category = "government", .portal = "https://nsm.no/",
-    .record_type = "government-notice",
-    .tags = "\"wdgov\",\"government\",\"notice\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://nsm.no/rss/kronikker-og-innlegg-fra-nsm/",
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 604800,
-    .adaptive_interval = 1,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-10-18: 10 items, RSS2 feed, newest Wed, 20 Apr 2022 "
-      "10:45:35 +0200. A feed the organisation itself declares or links "
-      "on its site root." },
-
   { .id = "JO47_WD_Q30296352", .name = "Nepal Health Research Council (government-agency, NP) - Nepal "
       "Health Research Council",
     .name_ja = "Nepal Health Research Council (government-agency, NP) - Nepal Health Research Council",

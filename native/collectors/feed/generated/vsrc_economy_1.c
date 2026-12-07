@@ -156,13 +156,6 @@ VJSON(eco_hdx_food_prices, "eco-hdx-food-prices", "HDX food price datasets", "HD
   "en", "[\"hdx\",\"food-prices\",\"wfp\",\"humanitarian\"]", 86400,
   "Humanitarian Data Exchange food price datasets, largely WFP market monitoring by country.");
 
-VJSON(eco_ibge_noticias, "eco-ibge-noticias", "Brazil IBGE statistical releases", "ブラジル地理統計院 統計公表",
-  "economy", "statistics",
-  "https://servicodados.ibge.gov.br/api/v3/noticias/?qtd=30",
-  "*",
-  "pt", "[\"brazil\",\"ibge\",\"statistics\",\"inflation\"]", 86400,
-  "Brazilian statistics institute release announcements covering IPCA, GDP and employment.");
-
 VJSON(eco_imf_datamapper_ngdpd, "eco-imf-datamapper-ngdpd", "IMF GDP current prices", "IMF 名目GDP",
   "economy", "statistics",
   "https://www.imf.org/external/datamapper/api/v1/NGDPD",

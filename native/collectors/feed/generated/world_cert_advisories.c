@@ -14,7 +14,7 @@ RSSX(cert_cert_se, "cert-se", "CERT-SE (Sweden)", "CERT-SE (Sweden)", "cyber", "
   "CERT-SE (Sweden) — national cyber-security advisory feed");
 
 RSSX(cert_cert_be, "cert-be", "CERT.be (Belgium)", "CERT.be (Belgium)", "cyber", "cyber",
-  "https://cert.be/en/rss", "en", "[\"cyber\",\"cert\",\"advisory\",\"belgium\"]", 3600,
+  "https://ccb.belgium.be/advisories.xml", "en", "[\"cyber\",\"cert\",\"advisory\",\"belgium\"]", 3600,
   "CERT.be (Belgium) — national cyber-security advisory feed");
 
 RSSX(cert_cert_pl, "cert-pl", "CERT Polska", "CERT Polska", "cyber", "cyber",

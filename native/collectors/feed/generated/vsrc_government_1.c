@@ -54,13 +54,6 @@ VJSON(gov_br_ibge_municipios, "gov-br-ibge-municipios", "IBGE — Municipality R
   "pt", "[\"brazil\",\"geography\",\"registry\",\"latam\"]", 604800,
   "All 5,571 Brazilian municipalities with IBGE codes, microregion and state — a geocoding backbone.");
 
-VJSON(gov_br_ibge_noticias, "gov-br-ibge-noticias", "IBGE — Statistical News", "IBGE ブラジル統計ニュース",
-  "government", "statistics",
-  "https://servicodados.ibge.gov.br/api/v3/noticias/?qtd=50",
-  "items",
-  "pt", "[\"brazil\",\"statistics\",\"ibge\",\"latam\"]", 21600,
-  "Brazilian Institute of Geography and Statistics release announcements and data commentary.");
-
 VRSS(gov_ca_news_en, "gov-ca-news-en", "Government of Canada — News (EN)", "カナダ政府 ニュース（英語）",
   "government", "transparency",
   "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&pick=50&format=atom",
