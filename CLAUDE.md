@@ -1606,7 +1606,24 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 114,560** (2026-12-06, `make source-count`, both
+**The registered count is 129,150** (2026-12-07, `make source-count` on the
+merge with main's 114,560, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors re-recorded): plus **batch 74's
+14,590 Socrata datasets** (`collectors/pivot/table/hp3b74_socrata_{1..5}.c`,
+`docs/verified-sources-batch74.tsv`) — every dataset on 242 Socrata portals
+that the registry did not already read, where batch 71 had taken at most 60 a
+portal. Each was probed (100 rows in `:id` order, its own `count(*)`, the
+newest `:created_at`), keyed `$record` when its sampled rows were all created
+within 30 days (1,565) and `:id` otherwise, read 1,000 a page in `:id` order,
+and the 2,790 over 20,000 rows cycle with `page_resume`. Engine reading at
+three pages: 14,378 OK, 186 COLLISION (all `$record` rows collapsing
+byte-identical records), 10 killed at the clock having stored records, and 16
+that failed twice and are kept marked down under rule 1b (11 NYC datasets
+answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
+131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
+short of silently dropping registrations.
+
+**The registered count was 114,560** (2026-12-06, `make source-count`, both
 floors re-recorded): 114,555 plus **batch 72's five NHS prescribing rows**
 (`collectors/pivot/table/hp3b72_nhsbsa_epd.c`,
 `docs/verified-sources-batch72.tsv`). The English Prescribing Data is one
