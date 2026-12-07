@@ -1638,17 +1638,17 @@ OSINTsaas import, below: "The third pass").
 
 **The registered count was 114,965** (2026-12-06, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
-floors re-recorded): 114,555 plus **batch 72's 410 feeds** of political
+floors re-recorded): 114,555 plus **batch 74's 410 feeds** of political
 parties, labour unions, airports, ports and exchanges in 86 countries, each
 declared on the organisation's own homepage and read by the engine (410 OK,
 9,004 stored, 0 collapsed;
-`native/collectors/OSINT_SOURCES_BATCH_72_PARTIES_UNIONS_TRANSPORT_EXCHANGES.md`).
+`native/collectors/OSINT_SOURCES_BATCH_74_PARTIES_UNIONS_TRANSPORT_EXCHANGES.md`).
 One lesson from it: **a Wikidata official website can point at a domain that
 now belongs to someone else, and no record count shows it.** Reading every row
 whose feed title shares no word with the organisation's name found eleven:
 an airport domain publishing Spanish "sustainability" posts, a law firm on a
 defunct exchange's name, a heliport operator filed as a port. That check
-costs no requests. Batch 71 is main's; this batch took the next free number.
+costs no requests. It was authored as batch 72 and renumbered to 74 at merge time, because main's batches 72 (NHSBSA prescribing) and 73 (cameras) landed first.
 
 **The registered count was 114,555** (2026-12-06, `make source-count` on the
 merge with main's 114,418, the binary's registry agreeing with 0 duplicates,
