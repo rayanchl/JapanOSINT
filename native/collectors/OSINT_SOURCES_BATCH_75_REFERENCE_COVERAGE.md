@@ -1,4 +1,4 @@
-# Batch 74 — the batch-70 reference-host coverage that was left undone
+# Batch 75 — the batch-70 reference-host coverage that was left undone
 
 Batch 70 (the OSINTsaas import) ended with a list of what it had NOT done on
 the 2,076 reference-catalogue rows: the ~1,200 API-worded links it collected
@@ -6,22 +6,22 @@ were never read, the 89 search forms that showed no result block were asked
 only "data" and "bank", POST forms were never tried, no WordPress route sweep
 was run over the reference hosts, and its HTML pivots read page 1 only. This
 batch does each of the five, measured 2026-12-06/07. Batch number: 73 is taken
-on main by `hp3b73_cameras.c`, so this is 74.
+on main by `hp3b73_cameras.c`, so this was generated as 74; main then merged its own batch 74 (14,590 Socrata datasets), so it was renumbered to 75 at merge time.
 
 **40 rows added** (registry 114,560 → 114,600 in this worktree), every one run
 through the engine with `stored == emitted`:
 
 | beat | file | rows | what |
 | --- | --- | --- | --- |
-| refforms | `collectors/pivot/table/hp3b74_refforms.c` | 5 pivots | Brønnøysund announcements by organisation number, Website Informer domain search, Poland's common-courts judgment search (its stateless grid pager walked), EasyDMARC and Sucuri SiteCheck domain readings |
-| refapi | `collectors/pivot/table/hp3b74_refapi.c` | 2 scheduled | scans.io study catalogue (JSON), IATA press releases (RSS) |
-| refwp | `collectors/pivot/table/hp3b74_refwp.c` | 33 scheduled | WordPress collections on 17 reference hosts: Colombia Compra Eficiente (8 custom types), SARS tenders awarded and bids received, Czech CAA news, Rigsarkivet news, Paris MoU downloads, PolitiFact fact-checks and promises, FactCheck SciCheck, LittleSis (4), Flashpoint (4), SOCRadar breach notices and reports, Crystal Intelligence, MalwarePatrol, Dow Jones press room, Plural Policy (Open States), CQ PoliticalMoneyLine, BIPA, VFSC |
+| refforms | `collectors/pivot/table/hp3b75_refforms.c` | 5 pivots | Brønnøysund announcements by organisation number, Website Informer domain search, Poland's common-courts judgment search (its stateless grid pager walked), EasyDMARC and Sucuri SiteCheck domain readings |
+| refapi | `collectors/pivot/table/hp3b75_refapi.c` | 2 scheduled | scans.io study catalogue (JSON), IATA press releases (RSS) |
+| refwp | `collectors/pivot/table/hp3b75_refwp.c` | 33 scheduled | WordPress collections on 17 reference hosts: Colombia Compra Eficiente (8 custom types), SARS tenders awarded and bids received, Czech CAA news, Rigsarkivet news, Paris MoU downloads, PolitiFact fact-checks and promises, FactCheck SciCheck, LittleSis (4), Flashpoint (4), SOCRadar breach notices and reports, Crystal Intelligence, MalwarePatrol, Dow Jones press room, Plural Policy (Open States), CQ PoliticalMoneyLine, BIPA, VFSC |
 
 Plus **paging on three batch-70 HTML pivots** (`hp3b70_refsearch.c`).
 
-Evidence: `docs/verified-sources-batch74.tsv` (40 rows: probe, emitted,
-stored) and `docs/rejected-sources-batch74.tsv` (4,991 rows, each with the
-stage that stopped it). Manifests: `docs/candidate-sources-batch74.{refforms,refapi,refwp}.txt`.
+Evidence: `docs/verified-sources-batch75.tsv` (40 rows: probe, emitted,
+stored) and `docs/rejected-sources-batch75.tsv` (4,991 rows, each with the
+stage that stopped it). Manifests: `docs/candidate-sources-batch75.{refforms,refapi,refwp}.txt`.
 
 ## 1. The API-worded links: 2,037 read, 2 rows
 
@@ -131,8 +131,8 @@ The other nine publish no next link or page parameter on the result page.
 
 ## Proposed CLAUDE.md paragraph
 
-**Batch 74 closed batch 70's "not done" list** (2026-12-07,
-`native/collectors/OSINT_SOURCES_BATCH_74_REFERENCE_COVERAGE.md`): 40 rows on
+**Batch 75 closed batch 70's "not done" list** (2026-12-07,
+`native/collectors/OSINT_SOURCES_BATCH_75_REFERENCE_COVERAGE.md`): 40 rows on
 the OSINTsaas reference hosts, every one engine-measured with stored equal to
 emitted. **The API-worded links were 2,037 once the per-host cap of 10 was
 lifted, and they yielded 2 rows**: 737 are documentation of keyed products and

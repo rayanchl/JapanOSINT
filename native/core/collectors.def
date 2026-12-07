@@ -320,7 +320,7 @@ COLLECTOR("zm_company-registry", "Zambia — company registry", NULL, NULL, "grp
 
 /* Procurement, aid & public spending: 49 collector(s), 220 sources */
 COLLECTOR("transparency", "Transparency & political finance", "透明性・政治資金", NULL, "grp_procurement")  /* 61 src; politics 45, corporate 8, procurement 6 */
-COLLECTOR("hp3b74_refwp", "World — WordPress collections of OSINTsaas reference-row sites (batch 74)", NULL, NULL, "grp_procurement")  /* 33 src; procurement 10, cyber 8, politics 6 */
+COLLECTOR("hp3b75_refwp", "World — WordPress collections of OSINTsaas reference-row sites (Batch 75)", NULL, NULL, "grp_procurement")  /* 33 src; procurement 10, cyber 8, politics 6 */
 COLLECTOR("pa_payroll", "Panama — payroll", NULL, NULL, "grp_procurement")  /* 19 src; payroll 19 */
 COLLECTOR("hp_procurement_aid", "Procurement & aid — Kohesio, USAID, World Bank awards (hp)", NULL, NULL, "grp_procurement")  /* 12 src; government 12 */
 COLLECTOR("ua_procurement", "Ukraine — procurement", NULL, NULL, "grp_procurement")  /* 9 src; procurement 9 */
@@ -487,7 +487,7 @@ COLLECTOR("hp3b45_jpwpscience", "Japan — research institutions, WordPress coll
 COLLECTOR("de_research", "Germany — research", NULL, NULL, "grp_science")  /* 9 src; research 9 */
 COLLECTOR("hp3b69_wwacadfeeds", "World — universities & research repositories, feeds (batch 69)", NULL, NULL, "grp_science")  /* 7 src; research 7 */
 COLLECTOR("hp3_inat", "iNaturalist — species observations", "iNaturalist 生物観測", "Three recency feeds read down the API's own keyset cursor, so a live head does not drift under the walk.", "grp_science")  /* 5 src; biodiversity 5 */
-COLLECTOR("hp3b74_refapi", "World — JSON and feed endpoints linked as APIs by OSINTsaas reference-row sites (batch 74)", NULL, NULL, "grp_science")  /* 2 src; research 1, transport 1 */
+COLLECTOR("hp3b75_refapi", "World — JSON and feed endpoints linked as APIs by OSINTsaas reference-row sites (Batch 75)", NULL, NULL, "grp_science")  /* 2 src; research 1, transport 1 */
 COLLECTOR("it_research", "Italy — research", NULL, NULL, "grp_science")  /* 2 src; research 2 */
 COLLECTOR("hp3b28_jpdb", "Japan — CiNii Research (batch 28)", "日本 CiNii Research", NULL, "grp_science")  /* 1 src; reference 1 */
 
@@ -597,7 +597,7 @@ COLLECTOR("hp3b70_refsearch", "World — search endpoints of sites in the OSINTs
 COLLECTOR("hp3b22_onion", "Tor & ransomware ecosystem statistics (batch 22)", NULL, NULL, "grp_cyber")  /* 11 src; infrastructure 10, threat 1 */
 COLLECTOR("hp3b45_jpwpcyber", "Japan — security organisations, WordPress collections (batch 45)", "日本 セキュリティ団体 WordPress", NULL, "grp_cyber")  /* 9 src; security 9 */
 COLLECTOR("hp3b69_wwtechfeeds", "World — software projects & standards bodies, feeds (batch 69)", NULL, NULL, "grp_cyber")  /* 7 src; cyber 7 */
-COLLECTOR("hp3b74_refforms", "World — search forms of OSINTsaas reference-row sites, re-asked with a register-suited word (batch 74)", NULL, NULL, "grp_cyber")  /* 5 src; cyber 3, corporate 1, legal 1 */
+COLLECTOR("hp3b75_refforms", "World — search forms of OSINTsaas reference-row sites, re-asked with a register-suited word (Batch 75)", NULL, NULL, "grp_cyber")  /* 5 src; cyber 3, corporate 1, legal 1 */
 COLLECTOR("hp3b25_jprecovered", "Japan — recovered rows: advisories, AS numbers, insolvency notices (batch 25)", NULL, NULL, "grp_cyber")  /* 4 src; security 2, business 1, infrastructure 1 */
 COLLECTOR("hp3b35_strings", "Software supply chain — complete package namespaces (batch 35)", NULL, NULL, "grp_cyber")  /* 4 src; cyber 4 */
 COLLECTOR("_breach", "Breach corpus", "漏洩コーパス", NULL, "grp_cyber")  /* 1 src; breach 1 */
