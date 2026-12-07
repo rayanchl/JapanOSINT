@@ -386,7 +386,10 @@ static void test_fewshot_routes_fit(void) {
     }
     /* recommended_services is a subset of what the entities name */
     const cJSON *rec;
-    cJSON_ArrayForEach(rec, resp ? cJSON_GetObjectItem(resp, "recommended_services") : NULL) {
+    /* Hoisted: cJSON_ArrayForEach does not parenthesise its argument, so a
+     * conditional inside it is an int/pointer mismatch on CI's gcc. */
+    const cJSON *rec_arr = resp ? cJSON_GetObjectItem(resp, "recommended_services") : NULL;
+    cJSON_ArrayForEach(rec, rec_arr) {
       int found = 0;
       cJSON_ArrayForEach(e, ents_arr) {
         const cJSON *s;
