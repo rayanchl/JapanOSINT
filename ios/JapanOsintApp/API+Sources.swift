@@ -22,6 +22,9 @@ struct SourceSearchQuery: Equatable {
     var hasItems: Bool = false
     var sort: String? = nil
     var desc: Bool = false
+    /// With `collector`/`group`: "1" adds the rows ALSO listed under it, "only"
+    /// returns just those (each carries `also_listed`).
+    var includeAlso: String? = nil
 
     /// True when anything narrows the registry.
     var isFiltered: Bool {
@@ -54,6 +57,7 @@ extension API {
         if query.hasItems { qs.append(URLQueryItem(name: "has_items", value: "1")) }
         if let v = query.sort { qs.append(URLQueryItem(name: "sort", value: v)) }
         if query.desc { qs.append(URLQueryItem(name: "desc", value: "1")) }
+        if let v = query.includeAlso { qs.append(URLQueryItem(name: "include_also", value: v)) }
         return try await get("/api/sources/search", query: qs)
     }
 

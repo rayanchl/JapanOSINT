@@ -115,7 +115,7 @@ OBJS     := $(patsubst %.c,$(OBJ)/%.o,$(SRCS)) \
             $(OBJ)/third_party/picohttpparser.o $(OBJ)/third_party/sqlite-vec.o
 
 .PHONY: all clean selftest unit authtest pagewalktest htmlparsetest tsan tsan-test tsan-sched asan asan-test \
-        collectors-def collectors-def-check batch-gates \
+        collectors-def collectors-def-check also-listed also-listed-check batch-gates \
         lint-sources lint-baseline source-count tools-selftest test-coverage-list
 all: $(BIN)
 
@@ -477,6 +477,14 @@ collectors-def-check: $(BIN)
 	@mkdir -p .run && JO_DB=.run/census.db ./$(BIN) --collector-census > .run/census-check.tsv && \
 	python3 tools/gen_collectors_def.py .run/census-check.tsv > /dev/null && \
 	echo "collectors-def-check: every registered collector has a def line"
+
+# core/also_listed.def: the secondary listings of open-data rows whose publisher's
+# labels name more than one subject (tools/gen_also_listed.py). Generated from the
+# pass 3 evidence TSV; also-listed-check fails when the file on disk is stale.
+also-listed:
+	python3 tools/gen_also_listed.py
+also-listed-check:
+	python3 tools/gen_also_listed.py --check
 
 # The measuring tools' own fixtures, offline. Each pins the tool's model of
 # the engine against fixtures the previous model got wrong (see each tool's

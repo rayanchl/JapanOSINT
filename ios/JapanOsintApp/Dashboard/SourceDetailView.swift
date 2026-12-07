@@ -797,6 +797,12 @@ struct SourceDetailView: View {
         }()
         section("Identity") {
             kv("Collector", collectorText)
+            if let also = d.also_listed_under, !also.isEmpty {
+                kv("Also listed under", also.map { x in
+                    let name = (x.label?.isEmpty == false) ? x.label! : (x.collector ?? "")
+                    return x.basis.map { name + " (" + $0 + ")" } ?? name
+                }.joined(separator: "; "))
+            }
             kv("Engine", r?.engine ?? "not reported")
             kv("Kind", r?.kind ?? "not reported")
             kv("Category", r?.category ?? "—")

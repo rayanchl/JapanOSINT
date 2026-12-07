@@ -418,6 +418,14 @@ export default function SourceDetailPage() {
       </div>}
     >
       {reg.description && <p className="text-xs text-osint-muted -mt-2">{reg.description}</p>}
+      {Array.isArray(d.also_listed_under) && d.also_listed_under.length > 0 && (
+        <p className="text-xs text-osint-muted -mt-1" data-testid="also-listed-under">
+          Also listed under:{' '}
+          {d.also_listed_under.map((x, i) => (
+            <span key={x.collector}>{i > 0 && '; '}<Link to={`/console/collectors/${encodeURIComponent(x.collector)}`} className="text-accent hover:underline">{x.label || x.collector}</Link> ({x.basis})</span>
+          ))}
+        </p>
+      )}
 
       <Section label="What it is">
         <SummaryCard summary={summary.data} loading={summary.loading && !summary.data} error={summary.error} onRegenerate={isOperator ? regenerate : null} busy={regen} />

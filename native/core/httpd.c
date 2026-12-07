@@ -247,7 +247,7 @@ typedef struct {
   char id[256];                       /* source id, or collector key          */
   char q[256], collector[128], group[64], category[64], engine[32], skind[32],
        status[16], health[16], grade[8], sort[16], credkey[96];
-  int has_items, desc, limit, offset, refresh, fresh;
+  int has_items, include_also, desc, limit, offset, refresh, fresh;
   char key[64];                       /* respcache key                        */
 } sa_arg;
 
@@ -271,6 +271,8 @@ static void sa_parse(hs_req *hm, sa_arg *a) {
   hs_get_var(&hm->query, "key", a->credkey, sizeof a->credkey);
   hs_get_var(&hm->query, "sort", a->sort, sizeof a->sort);
   if (hs_get_var(&hm->query, "has_items", v, sizeof v) > 0) a->has_items = v[0] == '1';
+  if (hs_get_var(&hm->query, "include_also", v, sizeof v) > 0)
+    a->include_also = v[0] == '1' ? 1 : !strcmp(v, "only") ? 2 : 0;
   if (hs_get_var(&hm->query, "desc", v, sizeof v) > 0) a->desc = v[0] == '1';
   if (hs_get_var(&hm->query, "limit", v, sizeof v) > 0) a->limit = atoi(v);
   if (hs_get_var(&hm->query, "offset", v, sizeof v) > 0) a->offset = atoi(v);
@@ -290,15 +292,15 @@ static void sa_make_key(sa_arg *a) {
   h = sa_fnv(h, a->category); h = sa_fnv(h, a->engine); h = sa_fnv(h, a->skind);
   h = sa_fnv(h, a->status); h = sa_fnv(h, a->health); h = sa_fnv(h, a->grade); h = sa_fnv(h, a->sort);
   h = sa_fnv(h, a->credkey);
-  snprintf(a->key, sizeof a->key, "sa:%d:%016llx:%d%d:%d:%d", (int)a->kind, h,
-           a->has_items, a->desc, a->limit, a->offset);
+  snprintf(a->key, sizeof a->key, "sa:%d:%016llx:%d%d%d:%d:%d", (int)a->kind, h,
+           a->has_items, a->include_also, a->desc, a->limit, a->offset);
 }
 static char *sa_build(db_handle *db, const sa_arg *a, int *st) {
   sourceapi_query q = {
     .q = a->q, .collector = a->collector, .group = a->group, .category = a->category,
     .engine = a->engine, .kind = a->skind, .status = a->status, .health = a->health,
     .grade = a->grade, .credkey = a->credkey,
-    .has_items = a->has_items, .sort = a->sort, .desc = a->desc,
+    .has_items = a->has_items, .include_also = a->include_also, .sort = a->sort, .desc = a->desc,
     .limit = a->limit, .offset = a->offset };
   char *b = NULL;
   *st = 200;
