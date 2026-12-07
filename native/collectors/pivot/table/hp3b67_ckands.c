@@ -4049,7 +4049,7 @@ static const hp_source HP3B67_CKANDS[] = {
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=29afed21-d976-4dc9-9684-7be21e96ded5&limit=100&offset=0&sort=_id%20asc",
+    .url = "https://data.chhs.ca.gov/api/3/action/datastore_search?resource_id=f2e9a1b2-0663-4c9c-9f89-c9af59ac44fa&limit=100&offset=0&sort=_id%20asc",
     .array_path = "result.records",
     .id_keys = "_id",
     .interval = 604800,
