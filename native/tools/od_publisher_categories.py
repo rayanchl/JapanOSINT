@@ -53,7 +53,7 @@ def platform_of(r):
 
 def unplaced():
     for r in sb.od_rows():
-        if r['collector']:
+        if r['placed']:
             continue
         r['platform'], r['key'], r['host'] = platform_of(r)
         yield r
@@ -162,7 +162,7 @@ def trim(url, j):
                 tags=[dict(name=t.get('name')) for t in p.get('tags') or []],
                 organization=dict(title=(p.get('organization') or {}).get('title')),
                 resources=[dict(id=x.get('id')) for x in p.get('resources') or []]) for p in r.get('results') or []]))
-        if 'api.us.socrata.com' in url:
+        if 'api.us.socrata.com' in url or 'api.eu.socrata.com' in url:
             return dict(results=[dict(resource=dict(id=x['resource']['id']), classification=x.get('classification'),
                                       metadata=dict(domain=(x.get('metadata') or {}).get('domain'))) for x in j.get('results', [])])
     except Exception:
@@ -186,6 +186,17 @@ def socrata_meta(ids, hosts):
             out[x['resource']['id']] = dict(cat=cl.get('domain_category') or '', cats=cl.get('categories') or [],
                                             tags=cl.get('domain_tags') or [], dom=x.get('metadata', {}).get('domain', ''))
         print(f'socrata {min(i+100,len(ids))}/{len(ids)}', file=sys.stderr)
+    # Socrata keeps the EU-hosted domains (dati.lombardia.it, transparenciacatalunya.cat, opendata.rdw.nl, ...) in a
+    # separate catalogue: ids the US one does not know are asked of api.eu.socrata.com (batch 74, 2026-12-07).
+    miss = [i for i in ids if i not in out]
+    for i in range(0, len(miss), 100):
+        chunk = miss[i:i + 100]
+        j = get('https://api.eu.socrata.com/api/catalog/v1?limit=100&ids=' + ','.join(chunk), hosts)
+        for x in (j or {}).get('results', []):
+            cl = x.get('classification', {})
+            out[x['resource']['id']] = dict(cat=cl.get('domain_category') or '', cats=cl.get('categories') or [],
+                                            tags=cl.get('domain_tags') or [], dom=x.get('metadata', {}).get('domain', ''))
+        print(f'socrata-eu {min(i+100,len(miss))}/{len(miss)}', file=sys.stderr)
     return out
 
 
@@ -236,7 +247,8 @@ def ods_meta(host, hosts):
 
 
 TABLE_ORDER = ['hp3b67_socrata', 'hp3b66_socrata', 'hp3b64_ods', 'hp3b65_ods', 'hp3b64_ckands', 'hp3b65_ckands',
-               'hp3b66_ckands', 'hp3b63_euods', 'hp3b67_ckands', 'hp3b67_ods', 'hp3b66_ods', 'hp3b67_ckanhost']
+               'hp3b66_ckands', 'hp3b63_euods', 'hp3b67_ckands', 'hp3b67_ods', 'hp3b66_ods', 'hp3b67_ckanhost',
+               'hp3b74_socrata_1', 'hp3b74_socrata_2', 'hp3b74_socrata_3', 'hp3b74_socrata_4', 'hp3b74_socrata_5']
 BIG = 3000   # a listing bigger than this is read per row instead of whole
 
 
@@ -445,6 +457,61 @@ PUB_NEVER = re.compile(r'^(other|others|uncategori[sz]ed|miscellaneous|general|g
 # each shipped only because >= NEW_MIN rows needed it.
 NEW_MIN = 50
 
+# Batch 74 (2026-12-07), found by the hand read of the Socrata catalogue's own categories: a placement is
+# DROPPED (the row stays in its portal collector) when the dataset's title says it is not what its portal's
+# category bucket says -- Colombian transparency-law documents (publication scheme, classified-information
+# index, information-asset registers) filed under whatever department publishes them -- or when the category
+# is a department/permit bucket rather than a subject. Only ever removes a placement.
+TITLE_VETO = re.compile(r'esquema de publicacion|informacion (clasificada|reservada)|(clasificada|reservada) y (clasificada|reservada)|'
+                        r'activos? de (la )?informacion|registros? de activos|transferencia documental|cuadro_? ?clasificacion|'
+                        r'tabla de retencion|inventario documental|plan (anual )?de adquisicion|^apps\b|divipola|pensionados|^trd\b|^contratacion\b|'
+                        r'codebook|crosswalk|facturacion|well (application )?permit|community districts', re.I)
+# A broad portal-bucket category places a row only when the dataset's own TITLE carries a word of that
+# subject (hand reads 2026-12-07: "Ordenamiento Territorial" held a hardware-store list and a road network,
+# "Business" an alcohol-free-schools map, "Finance & ..." a hearing-report table). (category regex, title regex)
+CAT_CONFIRM = [
+    (r'^ordenamiento territorial$', r'catastr|cartogr|limite|parcel|predial|geograf|zonific|uso del suelo|poligon|mapa|shape|division|barrio|vereda|capa\b|perimetro|sector|manzana'),
+    (r'^vivienda, ciudad y territorio$', r'vivienda|habitacion|inmueble|predio|barrio|urban|subsidio|hogar|construc|licencia|lote|catastr|asentamiento|propiedad|propiedades|legaliz|deficit|estrato|ocupacion'),
+    (r'^(business|business and economy|economic development|economy|trabajo|community (&|and) economic development|michigan economic development corporation)$',
+     r'business|econom|commerc|empresa|employ|\bjobs?\b|trade|industr|licen|wage|gdp|sales|income|labou?r|workforce|vendor|bidder|compan|corporat|filing|ucc|real estate|retail|tourism|empleo|trabajo|ocupa|desempleo|salari|venta|renaissance|zone|bond|loan|permit|startup|tax|lodging|rental|notary|beverage|handle|commission'),
+    (r'^(finance|city financial data|finance application|auditor|revenue (&|and) expense|public accounts|tax and revenue)$',
+     r'budget|financ|tax|revenue|expens|payment|spend|fund|bond|salar|payroll|presupuest|\bcost|levy|apprais|assess|valu|price|fiscal|contract|account|\bbills?\b|debt|treasur|retire|pension|allocation|disburse|sale|expenditure|credit|deposit|loan'),
+    (r'^(seguridad y defensa|justicia y derecho|legal (&|and) judicial)$',
+     r'crim|homicid|justic|polic|court|juridic|jurisprud|defens|delit|violen|seguridad|\bcase|\bcaso|proceso|fire|emergenc|\bcall|offense|arrest|sheriff|armad|desmoviliz|hearing|defender|judicial|tutela|conciliac|penal|carcel|inpec|victim|incident|casa de justicia|tiro|militar|\barma|investigation|custody|tribunal|sentenc|inmate'),
+    (r'^(recreation and culture|natural and cultural resources|recreation|arts, culture and history|community and culture)$',
+     r'park|recreat|swim|pool|sport|cultur|museum|librar|festival|\bart\b|arts|music|trail|golf|field|playground|heritage|histor|lectura|deport|cancha|escenario|event|tourism|zoo|fair|theat|cine|marriage|pension|camp|beach|boat'),
+    (r'^(natural resources (&|and) environment|natural resources|environment|environment and natural resources|sustainability|fishing and aquaculture|nature and environment|environmental services)$',
+     r'environment|water|\bair\b|climate|waste|recycl|pollut|emission|forest|wildlife|habitat|\btrees?\b|species|\bfish|marine|wetland|river|lake|flood|storm|energy|conserv|soil|natural|ecolog|tide|\bwave|sea level|litter|contamin|storage tank|monitor|enforcement|sustain|permit|radioact|gas\b|green|bay|coast|ocean|hazard|risk|vulnerab'),
+    (r'^public safety( and preparedness)?$',
+     r'crim|polic|\bfire|emergenc|\bcalls?\b|offense|arrest|homicid|shoot|overdose|\bems\b|crash|incident|sheriff|911|dispatch|officer|enforcement|violence|theft|\bforce|jail|court|cadet|collision|response|preparedness|hazard|safety|firearm|gun|prison|inmate|victim|investigation|disaster|rescue|outreach'),
+    (r'^transportation$',
+     r'\bmta\b|transit|\bbus|\brail|road|highway|traffic|\btoll|vehicle|speed|driver|licen|crossing|airport|aeropuerto|aviation|\bbike|bicycl|pedestrian|ferry|vessel|\bport|parking|street|\blane|signal|semaf|bridge|route|fleet|taxi|crash|train|subway|gtfs|paratransit|thruway|cdta|nyct|lirr|dmv|motor|truck|freight|mobility|intersection|comparendo|transport|runt|inmoviliz|despacho|carga|mile|vision zero|bart\b|ridership|passenger'),
+    (r'^(roadway data|roadside data)$', r'road|width|speed|lane|pavement|surface|traffic|median|shoulder|curb|route|highway|hawaii|\btt\d|bridge|sign\b|guardrail'),
+    (r'^(agricultura y desarrollo rural|agriculture)$',
+     r'agro|agric|cultiv|produc|cosecha|pecuari|ganad|rendimiento|evaluacion|cafe|arroz|panela|cerdo|bovin|porcin|asociacion|campesin|siembra|finca|alimento|leche|pesca|fruta|vacun|predios|animal|farm|rural|plantas|semillas'),
+    (r'^(housing (&|and) development|housing and infrastructure|zoning (&|and) property|real estate|land use|building and development|housing|planning, zoning|development services|property (&|and) assessments|facilities and planning|housing and real estate)$',
+     r'hous|dwell|propert|parcel|zoning|zone|\bplan|permit|build|construct|\bland\b|real estate|tax roll|assess|vacant|residen|\brent|\bhome|neighbo|develop|inspection|\bcode|violation|\bsales?\b|\blot|apartment|subsid|\bunits?\b|design|district|\bsite|tenant|evict|condo|mortgage|blight|abandon|demoli|historic|reservation|unhoused|homeless|canal|permits|cases'),
+]
+CAT_CONFIRM = [(re.compile(c, re.I), re.compile(t, re.I)) for c, t in CAT_CONFIRM]
+# a title with fewer than two words of four letters or more ("layer_1", "Zip Code", "Vendor") confirms nothing
+def _opaque(title):
+    return len([w for w in re.split(r'[^a-z]+', title) if len(w) >= 4]) < 2
+
+
+def confirmed(served_cat, title):
+    """False when a broad bucket category is not backed by the title (see CAT_CONFIRM)."""
+    t = sb.od_fold(title)
+    if _opaque(t):
+        return False
+    toks = [sb.od_fold(x.strip()) for x in re.split(r';|\|', served_cat or '') if x.strip()]
+    for crx, trx in CAT_CONFIRM:
+        if any(crx.search(x) for x in toks) and not trx.search(t):
+            return False
+    return True
+
+
+CAT_VETO = re.compile(r'^(finance (&|and) operations|permits? (&|and) licen[cs]ing|legislacio-justicia|urbanisme-infraestructures)$', re.I)
+
 
 def pub_subject(served_cat):
     """-> (subject or '', reason). Considers only the publisher CATEGORY/GROUP string, never tags or the title."""
@@ -466,16 +533,28 @@ def pub_subject(served_cat):
     return hits.pop(), ''
 
 
+def pub_subject_for(served_cat, title):
+    """pub_subject with the batch-74 drop-only checks (TITLE_VETO, CAT_VETO, CAT_CONFIRM) that need the title."""
+    s, why = pub_subject(served_cat)
+    if s and (TITLE_VETO.search(sb.od_fold(title)) or
+              all(CAT_VETO.search(sb.od_fold(t.strip())) for t in re.split(r';|\|', served_cat) if t.strip())):
+        return '', 'vetoed'
+    if s and not confirmed(served_cat, title):
+        return '', 'category-not-confirmed-by-title'
+    return s, why
+
+
 def cmd_map(tables):
     ev = read_evidence()
     ns = collections.Counter()
+    names = {r['id']: r['name'] for r in sb.od_rows()} if tables else {}   # titles: only for a scoped run
     for k, f in ev.items():
         if tables and f[1] not in tables:
             continue
         if not f[4]:
             f[6] = ''
             continue
-        s, why = pub_subject(f[4])
+        s, why = pub_subject_for(f[4], sb.od_title(names[k])) if k in names else pub_subject(f[4])
         f[6] = s
         if not s and not f[7]:
             f[7] = why
@@ -496,9 +575,9 @@ def cmd_plan(out):
         for r in sb.od_rows():
             e = ev.get(r['id'])
             key = '-'
-            if not r['collector'] and e and e[6] in ok:
-                key = f"{r['table']}_{e[6]}"
-                n[(r['table'], e[6])] += 1
+            if not r['placed'] and e and e[6] in ok:
+                key = sb.od_key(r, e[6])
+                n[(r['base'], e[6])] += 1
             f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
     for (t, s_), c in sorted(n.items()):
         print(f'{t:18s} {s_:18s} {c:6d}')

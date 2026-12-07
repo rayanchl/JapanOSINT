@@ -84,6 +84,12 @@ def socrata_batch(rs):
         for x in (j or {}).get('results', []):
             re_ = x.get('resource', {})
             out[re_.get('id')] = (txt(re_.get('name')), clean_desc(txt(re_.get('description'))))
+    miss = [i for i in ids if i not in out]       # EU-hosted Socrata domains live in the EU catalogue
+    for i in range(0, len(miss), 100):
+        j = get('https://api.eu.socrata.com/api/catalog/v1?limit=100&ids=' + ','.join(miss[i:i + 100]))
+        for x in (j or {}).get('results', []):
+            re_ = x.get('resource', {})
+            out[re_.get('id')] = (txt(re_.get('name')), clean_desc(txt(re_.get('description'))))
     return out
 
 
@@ -132,14 +138,24 @@ def tab(s):
 
 def cmd_dump():
     rs, res = fetch_all()
+    mine = {r['id'] for r in rs}
+    keep = []                      # MERGE: description lines of rows outside this run are kept as they are
+    if os.path.exists(EVD):
+        for l in open(EVD, encoding='utf-8'):
+            if l.startswith('#') or l.startswith('id\t'):
+                continue
+            if l.split('\t', 1)[0] not in mine:
+                keep.append(l if l.endswith('\n') else l + '\n')
     with open(EVD, 'w', encoding='utf-8') as f:
         f.write('# Pass 4, group B: description of each open-data row whose publisher serves no tags and no category,\n'
                 '# as served (CKAN notes, Socrata description, ODS metas.default.description; HTML stripped, first 600 chars).\n'
                 '# blank = metadata not obtained (host refused / dataset not found). Tool: tools/od_pass4_fetch.py\n'
                 'id\ttable\tplatform\thost\tpackage_title\tdescription\n')
-        for r in sorted(rs, key=lambda r: (r['table'], r['id'])):
-            t, d = res.get(r['id'], ('', ''))
-            f.write('\t'.join([r['id'], r['table'], r['platform'], r['host'], tab(t)[:200], tab(d)[:600]]) + '\n')
+        lines = [(r['table'], r['id'], '\t'.join([r['id'], r['table'], r['platform'], r['host'], tab(t)[:200], tab(d)[:600]]) + '\n')
+                 for r in rs for t, d in [res.get(r['id'], ('', ''))]]
+        lines += [(l.split('\t')[1], l.split('\t')[0], l) for l in keep]
+        for _t, _i, l in sorted(lines, key=lambda x: (x[0], x[1])):
+            f.write(l)
     got = sum(1 for r in rs if r['id'] in res and res[r['id']][1])
     print(f'rows {len(rs)}, with description {got}, title only {sum(1 for r in rs if r["id"] in res) - got}')
     print(collections.Counter(r['platform'] for r in rs if not (r['id'] in res and res[r['id']][1])))
