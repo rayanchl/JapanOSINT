@@ -1968,8 +1968,13 @@ things came of that:
   80b is the control, records beside a partial-errors list kept).
 * **`{qjson}`** puts the entity inside a quoted JSON string in a POST body,
   escaping `"`, `\` and control characters (`hptest` 79). `{Q}` inserts it raw,
-  so an entity carrying a quote broke the body; the 32 rows using `{Q}`
-  are unchanged.
+  so an entity carrying a quote broke the body. The 21 JSON bodies that used
+  `{Q}` (19 pivots) use `{qjson}` now; `{Q}` stays in URLs and in one form
+  body. Measured through the engine before and after: the 19 answer exactly
+  as before for an ordinary entity (11 with data, 8 gated or refused as
+  before), and for an entity carrying a quote EUIPO, USAspending recipients
+  and Grants.gov went from a failed request to 28, 2 and 37 records while
+  NIH RePORTER went from a failure to an honest empty.
 
 Not registered: portscanner.online (a call starts an active scan of a host we
 name, and the flow is start, poll, fetch) and BuiltWith's x402 endpoints (paid
