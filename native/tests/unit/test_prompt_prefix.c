@@ -13,7 +13,10 @@
  *
  *   1. Two different queries give prompts that are BYTE-IDENTICAL up to the
  *      service menu (the first part that legitimately varies), and that part
- *      is most of the fixed text. Fails on the old layout at byte ~60.
+ *      is most of the fixed text. Fails on the old layout at byte ~60. With
+ *      two DIFFERENT menus the static example block is still shared: it
+ *      precedes the menu (fails on the first 2026-12-07 layout, which put
+ *      the menu before the examples).
  *   2. The fence is as strong as before: the per-call id appears nowhere
  *      before the FENCE_ID line, every untrusted value sits whole between its
  *      own BEGIN and END, nothing untrusted precedes the FENCE_ID line, and a
@@ -26,6 +29,7 @@
  * llama-server and echoes the request body back as the model's answer. */
 #define _GNU_SOURCE                     /* memmem */
 #include "../../core/prompts.h"
+#include "../../core/fewshot.h"
 #include "../../core/llm.h"
 #include "../../core/httpclient.h"
 #include "../../third_party/cJSON.h"
@@ -88,6 +92,31 @@ static void test_analysis_layout(void) {
   const char *fa = strstr(a, "FENCE_ID for this request: ");
   assert(shared >= (size_t)(fa - a));
   assert(fixed > 4000 && "the instructions, not a sliver of them, are shared");
+
+  /* A DIFFERENT MENU (2026-12-07, second pass): the menu varies per query
+   * whenever it is typed or retrieved, and it used to sit before the ~27 KB
+   * static example block, so two such searches shared only the ~4.5 KB of
+   * instructions in front of it. Now every fixed byte — instructions, types
+   * and the whole static example block — precedes the menu. */
+  {
+    const char *menu2 = "VEHICLE_LOOKUP: a VIN\nGBIZINFO: a Japanese company";
+    char *d = prompt_analysis_with("8.8.8.8", menu2, NULL);
+    const char *blk = fewshot_static_block();
+    assert(d && blk && strlen(blk) > 20000);
+    const char *ex = strstr(a, blk);
+    assert(ex && "the static example block is in the prompt whole");
+    size_t ex_end = (size_t)(ex - a) + strlen(blk);
+    size_t shared2 = common_prefix(a, d);
+    printf("  analysis, menus differ: %zu bytes shared; examples end at %zu, "
+           "menu at %zu\n", shared2, ex_end, fixed);
+    assert(ex_end <= fixed && "the examples precede the menu");
+    assert(shared2 >= ex_end && "the examples are reused when the menu differs");
+    assert(shared2 >= fixed && "everything before the menu is byte-identical");
+    /* the examples must not lean on a menu that is no longer above them */
+    assert(!strstr(blk, "above") && !strstr(blk, "menu") &&
+           !strstr(blk, "listed") && "an example refers to text it no longer follows");
+    free(d);
+  }
 
   char id[17];
   fence_id(b, id);

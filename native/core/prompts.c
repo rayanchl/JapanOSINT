@@ -245,11 +245,11 @@ char *prompt_analysis_with(const char *query, const char *services_list,
   fence_token(tok, vals, 1);
 
   /* FIXED PART FIRST, the query LAST (2026-12-07): everything up to the
-   * service list is byte-identical for every search, so llama-server's prompt
-   * cache (cache_prompt, core/llm.c) reuses it instead of re-evaluating it.
-   * The menu and the examples vary per query and follow; the fenced query is
-   * the last block. See sb_add_rule_deferred() for why the fence is no
-   * weaker. */
+   * service list — instructions, types, and the static routing examples — is
+   * byte-identical for every search, so llama-server's prompt cache
+   * (cache_prompt, core/llm.c) reuses it instead of re-evaluating it. The
+   * menu varies per query and follows; the fenced query is the last block.
+   * See sb_add_rule_deferred() for why the fence is no weaker. */
   sb_add_rule_deferred(&b);
   sb_add(&b, "Extract OSINT entities from the USER_QUERY block at the end of "
              "this prompt.\n\n");
@@ -291,18 +291,28 @@ char *prompt_analysis_with(const char *query, const char *services_list,
     "- 'what is X' or 'lookup X': false (purely informational)\n"
     "- Hash/CVE lookups: false (technical data, no personal info)\n"
     "- Simple DNS record queries: false (no personal data to chain)\n\n");
+  /* THE EXAMPLES BEFORE THE MENU (2026-12-07, second pass). The menu varies
+   * per query whenever it is typed or retrieved, and it used to come first:
+   * two searches with different menus then shared only the 1,107 tokens
+   * before it and re-evaluated the ~27 KB static example block behind it.
+   * The examples name their services themselves and never refer to the list,
+   * so they read the same without it above them; the header below says where
+   * the descriptions are. Retrieved examples (an embedding server) vary per
+   * query too, and are no worse here than after the menu. */
+  sb_add(&b,
+    "Routing examples — for each entity, list EVERY service from the Available "
+    "services list (given after these examples) whose description fits the "
+    "entity in the per-entity services[] array (max 8); recommended_services = "
+    "the 1-3 best overall. The examples show the shape of the answer; route "
+    "only to services that are on the list:\n");
+  /* The examples themselves live in grammars/fewshot_analysis.jsonl
+   * (core/fewshot.h): every one of them in file order unless the caller
+   * retrieved the ones nearest this query. */
+  sb_add(&b, examples ? examples : fewshot_static_block());
+  sb_add(&b, "\n");
   sb_add(&b, "Available services:\n");
   sb_add(&b, list);
   sb_add(&b, "\n\n");
-  sb_add(&b,
-    "Routing examples — list EVERY service whose description fits the entity in the\n"
-    "per-entity services[] array (max 8); recommended_services = the 1-3 best overall:\n");
-  /* The examples themselves live in grammars/fewshot_analysis.jsonl
-   * (core/fewshot.h): every one of them in file order — the prompt as it
-   * always was, byte for byte — unless the caller retrieved the ones
-   * nearest this query. */
-  sb_add(&b, examples ? examples : fewshot_static_block());
-  sb_add(&b, "\n");
   sb_add_fence_id(&b, tok);
   sb_add_untrusted(&b, tok, "USER_QUERY", query);
   sb_add(&b, "\n");
