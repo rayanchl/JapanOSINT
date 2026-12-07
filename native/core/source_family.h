@@ -58,6 +58,14 @@ typedef struct {
   const char *accepts;          /* entity types, as source_def.accepts        */
   sf_index index;
   int workers;                  /* fan-out concurrency; 0 → 6                 */
+  /* FUSED TWINS: an explicit, NULL-terminated list of member ids, used
+   * instead of `pattern`. For rows that call the SAME endpoint (same method,
+   * URL and body) and differ only in what they read from the answer — the
+   * owner's decision of 2026-12-07 was to fuse them into one service rather
+   * than retire either. Listed by id because a twin is a fact measured about
+   * two rows, not a platform shape a future row could share. An id that is
+   * not a registered hpengine pivot is skipped and fails the unit test. */
+  const char *const *member_ids;
 } source_family;
 
 /* Every family, in declaration order. */

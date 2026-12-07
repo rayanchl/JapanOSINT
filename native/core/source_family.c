@@ -16,6 +16,18 @@
  * description says what the PLATFORM answers, in the members' own terms
  * (their descriptions were read for it); it names no member it does not
  * fan out to. */
+
+/* ── fused twins (2026-12-07) ─────────────────────────────────────────────
+ * Measured with `--list-pivots`: hpengine rows with the same method and the
+ * same URL template once the entity token and parameter order are
+ * normalised. Each pair below was authored twice, in hp3_netintel.c and
+ * hp_netintel_deep.c, reading different parts of one RIPEstat answer; the CVR
+ * three read one cvrapi.dk answer three ways. A fused run fetches once per
+ * member (no cross-row response cache exists), so it costs what dispatching
+ * the twins separately did — what changes is that the menu, the run view and
+ * the stored rows see one service. Not fused: USASPENDING_AWARDS and
+ * USASPENDING_SUBAWARDS share a URL but POST different queries. */
+#define TWINS(...) ((const char *const[]){ __VA_ARGS__, NULL })
 static const source_family FAMILIES[] = {
   { .id = "WEKO3_REPOSITORIES", .platform = "weko3",
     .name = "Japanese institutional repositories (WEKO3 / JAIRO Cloud)",
@@ -136,6 +148,54 @@ static const source_family FAMILIES[] = {
       "open API by any term across administrative rules, their annexes, "
       "legal terms and old/new comparison tables. Needs the law.go.kr OC "
       "key the members declare." },
+
+  { .id = "RIPESTAT_WHOIS_LOOKUP", .platform = "ripestat",
+    .name = "RIPEstat whois (fused)", .category = "cyber",
+    .accepts = "domain_ip",
+    .member_ids = TWINS("RIPESTAT_WHOIS", "RIPE_WHOIS"),
+    .description = "The raw registry objects RIPEstat gathers for an IP, "
+      "prefix or AS number from the authoritative RIR: inetnum and "
+      "organisation, admin/tech/abuse contacts and maintainers, and the IRR "
+      "route objects." },
+
+  { .id = "RIPESTAT_ABUSE_CONTACT_LOOKUP", .platform = "ripestat",
+    .name = "RIPEstat abuse contact (fused)", .category = "cyber",
+    .accepts = "domain_ip",
+    .member_ids = TWINS("RIPESTAT_ABUSE_CONTACT", "RIPE_ABUSE_CONTACT"),
+    .description = "The abuse-contact address RIPEstat finds for an IP, "
+      "prefix or AS number, with the authoritative RIR." },
+
+  { .id = "RIPESTAT_PREFIX_OVERVIEW_LOOKUP", .platform = "ripestat",
+    .name = "RIPEstat prefix overview (fused)", .category = "cyber",
+    .accepts = "domain_ip",
+    .member_ids = TWINS("RIPESTAT_PREFIX_OVERVIEW", "RIPE_PREFIX_OVERVIEW"),
+    .description = "RIPEstat's overview of a prefix or IP: the announcing "
+      "AS numbers and holders, the covering block and routing visibility." },
+
+  { .id = "RIPESTAT_ADDRESS_HIERARCHY_LOOKUP", .platform = "ripestat",
+    .name = "RIPEstat address-space hierarchy (fused)", .category = "cyber",
+    .accepts = "domain_ip",
+    .member_ids = TWINS("RIPESTAT_ADDRESS_SPACE_HIERARCHY", "RIPE_ADDRESS_HIERARCHY"),
+    .description = "The registry objects above, at and below an IP or "
+      "prefix in RIPEstat's address-space hierarchy: allocations, "
+      "assignments and their holders." },
+
+  { .id = "RIPESTAT_REVERSE_DNS_LOOKUP", .platform = "ripestat",
+    .name = "RIPEstat reverse DNS (fused)", .category = "cyber",
+    .accepts = "domain_ip",
+    .member_ids = TWINS("RIPESTAT_REVERSE_DNS", "RIPE_REVERSE_DNS"),
+    .description = "The reverse-DNS delegations RIPEstat holds for an IP or "
+      "prefix." },
+
+  { .id = "DK_CVR_LOOKUP", .platform = "cvrapi",
+    .name = "Danish company register via cvrapi.dk (fused)",
+    .category = "commercial", .accepts = "company,text",
+    .member_ids = TWINS("DK_CVRAPI_ENTITY", "DK_VIRK_PARTICIPANTS",
+                        "DK_CVR_BRANCH_UNITS"),
+    .description = "Looks a Danish company up by name or CVR number on "
+      "cvrapi.dk and reads every part of the answer: the company record, "
+      "its participants (owners and officers) and its production units. "
+      "Needs the cvrapi.dk token the members declare." },
 };
 #define NFAM ((int)(sizeof FAMILIES / sizeof FAMILIES[0]))
 
@@ -172,7 +232,26 @@ static void build_once(void) {
   if (!g_of) { g_nreg = 0; return; }
   memset(g_of, -1, (size_t)(g_nreg > 0 ? g_nreg : 1));
   int cap[NFAM ? NFAM : 1] = {0};
+  /* Explicit member lists first: a fused twin is named, not matched. */
+  for (int f = 0; f < NFAM; f++) {
+    for (const char *const *m = FAMILIES[f].member_ids; m && *m; m++) {
+      int i = registry_index(*m);
+      if (i < 0 || i >= g_nreg || g_of[i] >= 0) continue;
+      const source_def *d = all[i];
+      if (!d || !d->engine || strcmp(d->engine, "hpengine") != 0 ||
+          !registry_is_entity_pivot(d)) continue;
+      if (g_nids[f] >= cap[f]) {
+        int nc = cap[f] ? cap[f] * 2 : 8;
+        const char **ni = realloc(g_ids[f], (size_t)nc * sizeof *ni);
+        if (!ni) break;
+        g_ids[f] = ni; cap[f] = nc;
+      }
+      g_of[i] = (signed char)f;
+      g_ids[f][g_nids[f]++] = d->id;
+    }
+  }
   for (int i = 0; i < g_nreg; i++) {
+    if (g_of[i] >= 0) continue;                 /* already a named member */
     const source_def *d = all[i];
     if (!d || !d->engine || strcmp(d->engine, "hpengine") != 0) continue;
     if (d->update_interval_sec != 0) continue;            /* pivots only */
@@ -180,6 +259,7 @@ static void build_once(void) {
     const hp_source *h = hp_spec_get(d->id);
     if (!h || !h->url) continue;
     for (int f = 0; f < NFAM; f++) {
+      if (FAMILIES[f].member_ids) continue;     /* named members only */
       if (!source_family_url_matches(&FAMILIES[f], h->url)) continue;
       g_of[i] = (signed char)f;
       if (g_nids[f] >= cap[f]) {
