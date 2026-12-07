@@ -1929,7 +1929,8 @@ static const hp_source HP3B19_DEFENCE[] = {
      * rather than silently ignored, which is what rule 4d says to check. */
     .url = "https://www.datos.gov.co/resource/rpmr-utcd.json?%24limit=100&%24where=upper%28nombre_de_la_entidad%29%20like%20%27%25DEFENSA%25%27&%24select=*,:id&%24order=%3Aid",
     .date_keys = "fecha_inicio_ejecuci_n",
-    .id_keys = ":id",
+    /* 2026-12-07: re-keyed from :id. Every one of the 23,185,236 rows was re-created on or after 2026-11-24, so the publisher replaces the dataset and :id re-mints on each replace. 23,185,236 rows: not read whole, so no key is certified. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 21600,
     .page_param = "%24offset",
     .page_resume = 1,   /* pages past its ceiling and the upstream declares no total (measured 2026-10-12): read over a cycle */
