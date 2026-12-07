@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")` and the `env_int`/`env_long`/`env_ll`/`env_double`/`env_days`/`env_pos`/`env_nonempty`/`env_truthy`/`env_str`/`jo_env`/`sanc_env_int` helpers, and for the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). Names assembled at runtime are not seen by a text scan.
 
-515 variables. A first-boot subset, with example values, is in `.env.example`.
+516 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Read in |
 | --- | --- | --- |
@@ -296,6 +296,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_SCHEMA` |  | `core/db.c` |
 | `JO_SENSORCOMMUNITY_MAX` |  | `collectors/sources/eni_sensor_community_air.c` |
 | `JO_SHAPE_NOTICES` |  | `lib/osintemit.h` |
+| `JO_SINK_BUSY_RETRIES` |  | `core/intel.c` |
 | `JO_SMTP_FROM` |  | `core/alert_deliver.c` |
 | `JO_SMTP_PASS` |  | `core/alert_deliver.c` |
 | `JO_SMTP_URL` |  | `core/alert_deliver.c` |

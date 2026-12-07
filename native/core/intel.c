@@ -868,6 +868,16 @@ static void item_copy(intel_item *c, const intel_item *it) {
   c->tags_json = dupz(it->tags_json);
 }
 
+/* How many times a batch the database refused as BUSY is tried again before
+ * it is counted lost. $JO_SINK_BUSY_RETRIES, default 6 (with the pauses below,
+ * about 20 s on top of each attempt's own busy_timeout); 0 restores the old
+ * single attempt. */
+static int intel_busy_retries(void) {
+  const char *e = getenv("JO_SINK_BUSY_RETRIES");
+  if (e && *e) { int v = atoi(e); return v < 0 ? 0 : v > 50 ? 50 : v; }
+  return 6;
+}
+
 /* Write everything waiting, in ONE transaction, then do each row's
  * after-commit work. A row whose statement fails is counted and the rest of
  * the batch still commits; a COMMIT that fails loses the whole batch, and
@@ -887,13 +897,43 @@ static void batch_flush(sink_state *st) {
     st->batch_n = 0;
     return;
   }
-  int began = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL) == SQLITE_OK;
-  int committed = 0;
-  if (began) {
-    for (int i = 0; i < n; i++)
-      if (emit_row(st, &st->batch[i], &post[i]) < 0) st->failed++;
-    committed = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL) == SQLITE_OK;
+  /* A BUSY database is not a reason to lose the batch: the records are still
+   * in memory, so a refused BEGIN or COMMIT is retried with a growing pause.
+   * Measured 2026-12-01 on a fresh database: 7 / 30 / 67 batches (up to 64
+   * records each) were dropped at 40 / 64 / 96 scheduler workers, each after
+   * one attempt had waited out the connection's busy_timeout — SQLite's busy
+   * handler is not a fair queue, so one writer can starve behind the rest.
+   * Only BUSY/LOCKED is retried; any other failure keeps the old behaviour.
+   * emit_row() inside a batch touches nothing but `post` and the failure
+   * count taken here, so an attempt that did not commit leaves no trace. */
+  int began = 0, committed = 0, row_fail = 0, attempts = 0;
+  int tries = intel_busy_retries();
+  for (;;) {
+    row_fail = 0;
+    int brc = sqlite3_exec(h, "BEGIN IMMEDIATE", NULL, NULL, NULL);
+    began = brc == SQLITE_OK;
+    int crc = brc;
+    if (began) {
+      for (int i = 0; i < n; i++)
+        if (emit_row(st, &st->batch[i], &post[i]) < 0) row_fail++;
+      crc = sqlite3_exec(h, "COMMIT", NULL, NULL, NULL);
+      committed = crc == SQLITE_OK;
+    }
+    if (committed) break;
+    int busy = (crc & 0xff) == SQLITE_BUSY || (crc & 0xff) == SQLITE_LOCKED;
+    if (!busy || attempts >= tries) break;
+    if (began) sqlite3_exec(h, "ROLLBACK", NULL, NULL, NULL);
+    for (int i = 0; i < n; i++) {
+      free(post[i].seg_title); free(post[i].seg_body);
+      memset(&post[i], 0, sizeof post[i]);
+    }
+    attempts++;
+    fprintf(stderr, "[intel] %s: database busy, retrying a batch of %d record(s) (attempt %d of %d)\n",
+            st->source_id, n, attempts + 1, tries + 1);
+    struct timespec ts = { attempts < 5 ? attempts : 5, 0 };
+    nanosleep(&ts, NULL);
   }
+  st->failed += row_fail;
   if (!committed) {
     fprintf(stderr, "[intel] %s: batch of %d record(s) not stored (%s)\n",
             st->source_id, n, sqlite3_errmsg(h));

@@ -155,13 +155,18 @@ VJSON(eur_ods_vendee, "eur-ods-vendee", "Departement de la Vendee open data — 
  * asks the portal for its own row id alongside every column — nothing is
  * dropped — and $order=:id pins the page order. Verified live 2026-09-07:
  * 324 of 324 distinct. */
-VJSON_KEYED(eur_soc_cat_3gwy_ph5m, "eur-soc-cat-3gwy-ph5m", "Generalitat de Catalunya transparency portal — Plans i programes de la Generalitat de Catalunya", "Generalitat de Catalunya transparency portal — Plans i programes de la Generalitat de Catalunya",
+/* Keyed on $record since 2026-12-05 (was ":id"): the dataset is replaced
+ * wholesale, so every row id is re-minted on each refresh and the whole
+ * dataset was stored again; no publisher key reaches the distinct-record
+ * ceiling (docs/socrata-semantic-keys-2026-11-16.tsv). Byte-identical rows
+ * store once; a row the publisher revises arrives as a new record. */
+VJSON_IDKEYS(eur_soc_cat_3gwy_ph5m, "eur-soc-cat-3gwy-ph5m", "Generalitat de Catalunya transparency portal — Plans i programes de la Generalitat de Catalunya", "Generalitat de Catalunya transparency portal — Plans i programes de la Generalitat de Catalunya",
   "europe_data", "opendata",
   "https://analisi.transparenciacatalunya.cat/resource/3gwy-ph5m.json?$limit=1000&$order=:id&$select=*,:id",
   "",
   "ca", "[\"esp\",\"opendata\"]", 86400,
   "Rows of the 'Plans i programes de la Generalitat de Catalunya' dataset published by Generalitat de Catalunya transparency portal.",
-  ":id");
+  "$record");
 
 /* Socrata row id, as on eur-soc-cat-3gwy-ph5m above. Verified live 2026-09-07:
  * 1,000 of 1,000 distinct. */

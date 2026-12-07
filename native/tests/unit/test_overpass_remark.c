@@ -150,6 +150,15 @@ int main(void) {
     ok(rc == 1 && em == 1 && g_calls == 2,
        "8: a mirror's partial answer is dropped for the next mirror's whole one"); }
 
+  /* 9. The budget split (main #104): a later mirror always keeps its share. */
+  ok(overpass_attempt_budget(180000, 300000, 4) == 180000 &&  /* first mirror: its full attempt */
+     overpass_attempt_budget(180000, 120000, 3) == 30000 &&   /* 120 s left, three behind */
+     overpass_attempt_budget(180000, 225000, 3) == 135000 &&  /* a quick failure leaves more */
+     overpass_attempt_budget(180000, 30000, 0) == 30000 &&    /* the last one takes what is left */
+     overpass_attempt_budget(180000, 12000, 2) == 12000 &&    /* never more than is left */
+     overpass_attempt_budget(60000, 300000, 0) == 60000,      /* never more than the attempt cap */
+     "9: every later mirror keeps a share of the budget");
+
   printf(g_fail ? "\n%d FAILURES\n" : "\ntest_overpass_remark: all passed\n", g_fail);
   return g_fail ? 1 : 0;
 }

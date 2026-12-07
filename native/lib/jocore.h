@@ -1024,4 +1024,67 @@ static inline void jo_truncation_notice(intel_sink *sink, const char *source_id,
                           reason, remedy, NULL);
 }
 
+/* ------------------------------------------------------- $record identity */
+/* A key that is a hash of a record's OWN fields, for a register that
+ * publishes no identifier on a platform that re-mints its row id whenever the
+ * dataset is replaced (Socrata's `:id`). One copy, read by hpengine's
+ * `id_keys = "$record"` and by the VJSON_IDKEYS shim.
+ *
+ * Skipped: a top-level name beginning ':' (the platform's system fields) or
+ * '_' (engine annotations), and anything under `detail.` (a merged second
+ * hop). Nested objects and arrays are walked with dotted names, so a flat
+ * record and its nested original hash alike. Per-field hashes are FINALISED
+ * and then summed: the sum makes the key independent of column order, and the
+ * finaliser is what stops a +1 in one figure cancelling a -1 in another
+ * (measured on Oakland's Form 460 summary: 83,609 keys for 97,258 distinct
+ * records without it). */
+static inline void jo_record_key_walk(const cJSON *v, const char *name,
+                                      unsigned long long *h, int *present) {
+  if (!v) return;
+  if (cJSON_IsObject(v) || cJSON_IsArray(v)) {
+    int idx = 0;
+    for (const cJSON *c = v->child; c; c = c->next, idx++) {
+      char sub[512], num[24];
+      const char *leaf = c->string;
+      if (!leaf) { snprintf(num, sizeof num, "%d", idx); leaf = num; }
+      if (!*name && (leaf[0] == ':' || leaf[0] == '_')) continue;
+      snprintf(sub, sizeof sub, "%s%s%s", name, *name ? "." : "", leaf);
+      if (!strncmp(sub, "detail.", 7) || !strcmp(sub, "detail")) continue;
+      jo_record_key_walk(c, sub, h, present);
+    }
+    return;
+  }
+  char buf[64];
+  const char *val = NULL;
+  if (cJSON_IsString(v)) val = v->valuestring && v->valuestring[0] ? v->valuestring : NULL;
+  else if (cJSON_IsNumber(v)) {
+    double d = v->valuedouble;
+    if (d >= -9.2e18 && d < 9.2e18 && d == (double)(long long)d)
+      snprintf(buf, sizeof buf, "%lld", (long long)d);
+    else
+      snprintf(buf, sizeof buf, "%.10g", d);
+    val = buf;
+  } else if (cJSON_IsBool(v)) val = cJSON_IsTrue(v) ? "true" : "false";
+  if (!val || !*val) return;
+  (*present)++;
+  unsigned long long fh = 1469598103934665603ULL;
+  for (const unsigned char *c = (const unsigned char *)name; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+  fh ^= 0x1f; fh *= 1099511628211ULL;
+  for (const unsigned char *c = (const unsigned char *)val; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+  fh ^= fh >> 30; fh *= 0xbf58476d1ce4e5b9ULL;
+  fh ^= fh >> 27; fh *= 0x94d049bb133111ebULL;
+  fh ^= fh >> 31;
+  *h += fh;
+}
+
+/* Writes "r:<16 hex>" into `out`; returns 0 when the record has no field to
+ * hash (the caller then falls back as for any unmatched key). */
+static inline int jo_record_key(const cJSON *rec, char *out, size_t cap) {
+  unsigned long long h = 0; int present = 0;
+  jo_record_key_walk(rec, "", &h, &present);
+  if (!present) return 0;
+  snprintf(out, cap, "r:%016llx", h);
+  return 1;
+}
+
 #endif /* JO_CORE_H */
