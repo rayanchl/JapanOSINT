@@ -26,6 +26,7 @@ int main(void) {
   assert(w == &own);
   assert(db_busy_ms_get(w->h) == 7000 && "the same env var the scheduler reads");
   db_worker_close(&own);
+  db_close(&db);
   printf("test_worker_busy: all passed\n");
   return 0;
 }
