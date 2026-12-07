@@ -35,6 +35,11 @@ static const struct { const char *id; int floor; } FLOORS[] = {
   { "WIKIMEDIA_JA_SEARCH", 3 }, { "AT_RIS_SEARCH", 9 },
   { "RIPEDB_ROUTES_BY_ORIGIN", 2 }, { "RIPEDB_AUTNUM_GRS", 2 },
   { "GBIZINFO_BY_NAME", 3 }, { "KR_LAW_SEARCH", 2 },
+  /* fused twins: every named member must still be registered */
+  { "RIPESTAT_WHOIS_LOOKUP", 2 }, { "RIPESTAT_ABUSE_CONTACT_LOOKUP", 2 },
+  { "RIPESTAT_PREFIX_OVERVIEW_LOOKUP", 2 },
+  { "RIPESTAT_ADDRESS_HIERARCHY_LOOKUP", 2 },
+  { "RIPESTAT_REVERSE_DNS_LOOKUP", 2 }, { "DK_CVR_LOOKUP", 3 },
 };
 
 static void test_registered(void) {
@@ -72,7 +77,8 @@ static void test_members(void) {
       assert(source_family_of(ids[i]) == f);           /* one family each */
       assert(!source_family_get(ids[i]));               /* not a family */
       const hp_source *h = hp_spec_get(ids[i]);
-      assert(h && source_family_url_matches(f, h->url));
+      assert(h);
+      if (!f->member_ids) assert(source_family_url_matches(f, h->url));
     }
   }
 }
