@@ -1501,7 +1501,11 @@ static const hp_source HP3B19_DEFENCE[] = {
     .category = "economy", .portal = "https://comtradeplus.un.org",
     .record_type = "arms-transfer-record",
     .tags = "\"armstransfer\",\"trade\",\"weapons\",\"comtrade\",\"export\"",
-    .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
+    /* HP_ANY, not HP_NUMERIC: an M49 reporter code is THREE digits (842 =
+     * USA) and the numeric gate wants four, so no real reporter could ever be
+     * asked (measured 2026-12-07: 842 → 157 records; 0842 → 400 "reporterCode
+     * is invalid"). {qd} still refuses an entity with no digits at all. */
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode={qd}&period=2022&cmdCode=93&flowCode=X",
     .array_path = "data",
     .date_keys = "period",
@@ -1523,7 +1527,11 @@ static const hp_source HP3B19_DEFENCE[] = {
     .category = "economy", .portal = "https://comtradeplus.un.org",
     .record_type = "arms-transfer-record",
     .tags = "\"armstransfer\",\"trade\",\"weapons\",\"comtrade\",\"import\"",
-    .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
+    /* HP_ANY, not HP_NUMERIC: an M49 reporter code is THREE digits (842 =
+     * USA) and the numeric gate wants four, so no real reporter could ever be
+     * asked (measured 2026-12-07: 842 → 157 records; 0842 → 400 "reporterCode
+     * is invalid"). {qd} still refuses an entity with no digits at all. */
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode={qd}&period=2022&cmdCode=93&flowCode=M",
     .array_path = "data",
     .date_keys = "period",
