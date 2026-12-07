@@ -1,4 +1,5 @@
 #include "db.h"
+#include "dblocktrace.h"     /* $JO_DB_LOCK_TRACE_MS */
 #include "entitystore.h"
 /* sqlite3_vec_init is declared here rather than via third_party/sqlite-vec.h:
  * that header pulls in sqlite3ext.h unless SQLITE_CORE is defined, and this
@@ -386,6 +387,7 @@ static void vec_register(void) {
 }
 
 static void db_apply_pragmas(sqlite3 *h) {
+  dblocktrace_install(h);
   sqlite3_exec(h, "PRAGMA journal_mode=WAL;",  NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA foreign_keys=ON;",   NULL, NULL, NULL);
   sqlite3_exec(h, "PRAGMA busy_timeout=5000;", NULL, NULL, NULL);
