@@ -117,6 +117,25 @@ def cat_hits(served_cat):
     return hits
 
 
+def b74_check(r, e, subj, tags, ch):
+    """Batch 74 (Socrata) tag placements are DROPPED unless the dataset's own title and the publisher's labels
+    back the tag (2026-12-07 hand read: a lone `housing` tag on a contractor-usage table, `school` on a meal
+    payment table, `traffic` on a web-analytics table). -> note when dropped, '' when kept."""
+    import od_pass4 as P4
+    title = sb.od_title(r['name'])
+    if pc.TITLE_VETO.search(sb.od_fold(title)):
+        return 'title-vetoed'
+    if not pc.confirmed(e[4] if e else '', title):
+        return 'category-not-confirmed-by-title'
+    th = P4.desc_subjects(title)
+    if th and subj not in th:
+        return 'tag-vs-title'
+    n_tags = sum(1 for t in tags if tag_subject(t) == subj)
+    if subj in th or subj in ch or n_tags >= 2:
+        return ''
+    return 'one-tag-unbacked'
+
+
 def classify(r, e):
     """-> (subject, basis, note). e = pass 2 evidence line (or None)."""
     cat = e[4] if e else ''
@@ -142,6 +161,10 @@ def classify(r, e):
             return '', '', 'tag-vs-title'
         if subj not in sb.OD_SUBJECTS:      # budget_tax is a veto marker (a tax roll is not a housing table), never a subject
             return '', '', 'tax-tag'
+        if r.get('base') == 'hp3b74_socrata':
+            why = b74_check(r, e, subj, tags, ch)
+            if why:
+                return '', '', why
         return subj, 'tags+title' if pkt == subj else 'tags', ''
     if pkt and not (ch and pkt not in ch) and not tags:
         return pkt, 'pkg-title', ''
@@ -231,7 +254,7 @@ def cmd_sample(n, seed):
     import random
     ev = read3()
     names = {r['id']: r['name'] for r in pc.unplaced()}
-    ids = sorted(k for k, f in ev.items() if f[6])
+    ids = sorted(k for k, f in ev.items() if f[6] and k in names)
     random.Random(seed).shuffle(ids)
     for k in ids[:n]:
         f = ev[k]
