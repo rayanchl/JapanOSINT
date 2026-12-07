@@ -18,6 +18,7 @@
  *
  * Pure: no database, no network. */
 #include "../../core/result_judge.c"
+#include "../../lib/hpengine.h"
 
 #include <assert.h>
 
@@ -72,6 +73,44 @@ int main(void) {
   expect("declared not_obtained (jo_outcome)", "Anything",
          "{\"jo_outcome\":\"not_obtained\",\"name\":\"x\"}", "acme",
          RJ_NOT_OBTAINED, "declared");
+
+  /* hpengine's outcome_when (2026-12-07). The two answers the recorded sweeps
+   * show the structural judge reading as data — it is right to be timid about
+   * `count` and `error` as field names, so the ROW declares instead. The
+   * undeclared form is pinned as data on purpose: if the judge ever learns
+   * these shapes itself, this says the declarations can go. */
+  expect("IHR count:0, undeclared", "routing-record 0",
+         "{\"count\":0}", "320193", RJ_DATA, NULL);
+  expect("IHR count:0, outcome_when count=0:empty", "routing-record 0",
+         "{\"count\":0,\"jo_outcome\":\"empty\"}", "320193", RJ_EMPTY, "declared");
+  expect("GST error:true, outcome_when error=true:not_obtained", "in-gst-registration 1001",
+         "{\"error\":true,\"code\":1001,\"message\":\"paramter missing\","
+         "\"jo_outcome\":\"not_obtained\"}", "Toyota", RJ_NOT_OBTAINED, "declared");
+  {
+    /* every registered hpengine row's outcome_when parses: a malformed one
+     * would stamp nothing, silently */
+    const source_def **all = registry_all();
+    int n = registry_count(), declared = 0, bad = 0;
+    for (int i = 0; i < n; i++) {
+      const hp_source *h = all[i] ? hp_spec_get(all[i]->id) : NULL;
+      if (!h || !h->outcome_when) continue;
+      declared++;
+      char why[200];
+      if (!hp_outcome_when_check(h->outcome_when, why, sizeof why)) {
+        fprintf(stderr, "FAIL %s: outcome_when \"%s\": %s\n", h->id, h->outcome_when, why);
+        bad++;
+      }
+    }
+    assert(!bad);
+    assert(declared >= 2 && "IHR_HEGEMONY_PREFIXES and IN_GST_TAXPAYER declare one");
+    char why[200];
+    assert(hp_outcome_when_check("a=b:empty,c.d=0:not_obtained", why, sizeof why));
+    assert(hp_outcome_when_check("x=a:b:data", why, sizeof why));     /* value "a:b" */
+    assert(!hp_outcome_when_check("count=0:nothing", why, sizeof why) && strstr(why, "nothing"));
+    assert(!hp_outcome_when_check("count:empty", why, sizeof why));
+    assert(!hp_outcome_when_check("=0:empty", why, sizeof why));
+    printf("  outcome_when: %d registered row(s) declare one, all well-formed: ok\n", declared);
+  }
 
   /* data — and must stay data */
   expect("a title that names something", "Forsberg Committee",
