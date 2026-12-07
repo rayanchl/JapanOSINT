@@ -1606,7 +1606,16 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 115,767** (2026-12-07, `make source-count` on the
+**The registered count is 130,357** (2026-12-07, `make source-count` on the
+merge of main's 129,150 — its batch 74 of 14,590 Socrata datasets, below —
+with this branch's 115,767, the binary's registry agreeing, both floors
+re-recorded). `make static-cadence` was re-run on the merged tree: 53,534 of
+128,075 scheduled rows are static (12,537 of them batch 74's, most declared
+weekly or slower), so the batch costs ~3,565 runs a day under the 24 h policy
+(`--schedule`: 201,976 → 205,541). `docs/static-cadence-2026-12-07.tsv` is
+that reading.
+
+It was **115,767** earlier on 2026-12-07 (`make source-count` on the
 merge of main's 114,560 — its batch 72 of five NHS prescribing rows and the
 camera pass, which added one row and removed one — with this branch's 115,762,
 the binary's registry agreeing, both floors re-recorded). It was **115,762** on
@@ -1810,6 +1819,23 @@ emitted and stored under a page brake; 235 read their table whole each run and
   publish no row id, `rowIds=true` adds `record_number`, and the sort on it is
   validated (an unknown column is HTTP 400) where an unknown PARAMETER is
   ignored — so the validation of the value is the evidence the order holds.
+
+**Main's count was 129,150** (2026-12-07, `make source-count` on the
+merge with main's 114,560, the binary's registry agreeing with 0 duplicates,
+0 dropped and 0 never-runs, both floors re-recorded): plus **batch 74's
+14,590 Socrata datasets** (`collectors/pivot/table/hp3b74_socrata_{1..5}.c`,
+`docs/verified-sources-batch74.tsv`) — every dataset on 242 Socrata portals
+that the registry did not already read, where batch 71 had taken at most 60 a
+portal. Each was probed (100 rows in `:id` order, its own `count(*)`, the
+newest `:created_at`), keyed `$record` when its sampled rows were all created
+within 30 days (1,565) and `:id` otherwise, read 1,000 a page in `:id` order,
+and the 2,790 over 20,000 rows cycle with `page_resume`. Engine reading at
+three pages: 14,378 OK, 186 COLLISION (all `$record` rows collapsing
+byte-identical records), 10 killed at the clock having stored records, and 16
+that failed twice and are kept marked down under rule 1b (11 NYC datasets
+answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
+131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
+short of silently dropping registrations.
 
 **Main's count was 114,560** (2026-12-06, `make source-count`, both
 floors re-recorded): 114,555 plus **batch 72's five NHS prescribing rows**
@@ -3214,7 +3240,7 @@ The lessons from batches 43–48 that a new batch must not relearn:
 
 * **A registration count is not a website, and a build is not a registry.**
   A quarter of any official-domain register has no server at the root; and
-  `MAX_SOURCES` (`registry.c`, now 131,072) silently dropped 2,392 rows at
+  `MAX_SOURCES` (`registry.c`, now 524,288) silently dropped 2,392 rows at
   43,453 with a clean build — compare a beat's registration count with its
   table, and run `make registry-floor`, before believing an audit.
 * **The engine's measurement outranks the probe, in both directions.** Generate
