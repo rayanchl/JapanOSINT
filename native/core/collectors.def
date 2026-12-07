@@ -100,12 +100,12 @@ COLLECTOR("hp3b19_usstate", "United States — state agencies: environment, corp
 COLLECTOR("osint_government", "OSINT pivots — government", "OSINTピボット — government", "Hand-written entity pivots whose category is government (collectors/sources/, DEFR/DEF rows).", "grp_government")  /* 142 src; government 142 */
 COLLECTOR("hp3b30_jpprefcity2", "Japan — prefecture & city facility data and BODIK catalogues (batch 30)", NULL, NULL, "grp_government")  /* 133 src; government 53, disaster 26, health 8 */
 COLLECTOR("hp3b23_jpnational", "Japan — national bodies: NDL, PMDA, ministries (batch 23)", NULL, NULL, "grp_government")  /* 127 src; government 58, archive 39, health 19 */
-COLLECTOR("hp3b74_parties", "parties (batch 74)", NULL, NULL, "grp_government")  /* 127 src; politics 127 */
+COLLECTOR("hp3b75_parties", "parties (batch 75)", NULL, NULL, "grp_government")  /* 127 src; politics 127 */
 COLLECTOR("fr_prefectural", "France — prefectures", "フランス 県", NULL, "grp_government")  /* 121 src; government 121 */
 COLLECTOR("europe_gov", "European government", "欧州政府", NULL, "grp_government")  /* 117 src; politics 49, statistics 44, economy 11 */
 COLLECTOR("hp3b69_jpgov", "Japan — towns & villages, WordPress collections (batch 69)", NULL, NULL, "grp_government")  /* 116 src; government 116 */
 COLLECTOR("hp3b25_jppref", "Japan — prefectural press-release and assembly feeds (batch 25)", NULL, NULL, "grp_government")  /* 110 src; government 110 */
-COLLECTOR("hp3b74_unions", "unions (batch 74)", NULL, NULL, "grp_government")  /* 108 src; labour 108 */
+COLLECTOR("hp3b75_unions", "unions (batch 75)", NULL, NULL, "grp_government")  /* 108 src; labour 108 */
 COLLECTOR("frgov_etat", "France — state, regional & departmental administration", "フランス — 国・地域・県の行政機関", "Prefectures, directions, departmental and regional councils, agencies and national bodies.", "grp_government")  /* 107 src; government 107 */
 COLLECTOR("hp3b29b_govosint", "Government OSINT — CERT feeds, campaign-finance enforcement, FOI logs (batch 29)", NULL, NULL, "grp_government")  /* 90 src; politics 56, government 16, spending 10 */
 COLLECTOR("mena_gov", "Middle East & North Africa — gov", NULL, NULL, "grp_government")  /* 89 src; transport 21, economy 17, environment 13 */
@@ -261,7 +261,7 @@ COLLECTOR("finreg", "Financial regulation", "金融規制", NULL, "grp_corporate
 COLLECTOR("hp3b38_usa", "United States — Congress, Treasury & EIA statistics (batch 38)", NULL, NULL, "grp_corporate")  /* 36 src; economy 23, government 9, environment 2 */
 COLLECTOR("hp3b39_cn39", "China — exchange announcements & environmental monitoring (batch 39)", NULL, NULL, "grp_corporate")  /* 31 src; finance 20, transport 4, environment 2 */
 COLLECTOR("hp3b32_jpregister", "Japan — Tokyo & Hokkaido registers: NPOs, trade, waste (batch 32)", NULL, NULL, "grp_corporate")  /* 29 src; registry 21, finance 5, government 3 */
-COLLECTOR("hp3b74_exchanges", "exchanges (batch 74)", NULL, NULL, "grp_corporate")  /* 25 src; markets 25 */
+COLLECTOR("hp3b75_exchanges", "exchanges (batch 75)", NULL, NULL, "grp_corporate")  /* 25 src; markets 25 */
 COLLECTOR("osint_economy", "OSINT pivots — economy", "OSINTピボット — economy", "Hand-written entity pivots whose category is economy (collectors/sources/, DEFR/DEF rows).", "grp_corporate")  /* 25 src; economy 25 */
 COLLECTOR("hp3b40_cnmkt", "China — exchange & CSRC market data (batch 40)", NULL, NULL, "grp_corporate")  /* 23 src; finance 11, regulatory 10, registry 2 */
 COLLECTOR("hp3b42_jpcptbank", "Japan — bank sites, WordPress custom post types (batch 42)", "日本 銀行サイト カスタム投稿", NULL, "grp_corporate")  /* 21 src; finance 21 */
@@ -649,11 +649,11 @@ COLLECTOR("pa_infrastructure", "Panama — infrastructure", NULL, NULL, "grp_inf
 
 /* Transport, aviation & maritime: 20 collector(s), 760 sources */
 COLLECTOR("transport", "Transport", "交通", NULL, "grp_transport")  /* 191 src; transport 110,  39, transit 30 */
-COLLECTOR("hp3b74_airports", "airports (batch 74)", NULL, NULL, "grp_transport")  /* 105 src; aviation 105 */
+COLLECTOR("hp3b75_airports", "airports (batch 75)", NULL, NULL, "grp_transport")  /* 105 src; aviation 105 */
 COLLECTOR("aviation", "Aviation & airspace", "航空・空域", NULL, "grp_transport")  /* 91 src; airspace 49, aviation-safety 20, space 14 */
 COLLECTOR("hp3b19_transport", "Transport — rail, flight plans & freight rates (batch 19)", NULL, NULL, "grp_transport")  /* 79 src; transport 42, maritime 16, aviation 14 */
 COLLECTOR("maritime", "Maritime", "海事", NULL, "grp_transport")  /* 77 src; transport 29, navwarning 19, shipping 16 */
-COLLECTOR("hp3b74_ports", "ports (batch 74)", NULL, NULL, "grp_transport")  /* 45 src; maritime 45 */
+COLLECTOR("hp3b75_ports", "ports (batch 75)", NULL, NULL, "grp_transport")  /* 45 src; maritime 45 */
 COLLECTOR("hp3b20_airspace", "Aviation — FAA airport mapping & NASR pending cycles (batch 20)", NULL, NULL, "grp_transport")  /* 41 src; aviation 41 */
 COLLECTOR("osint_transport", "OSINT pivots — transport", "OSINTピボット — transport", "Hand-written entity pivots whose category is transport (collectors/sources/, DEFR/DEF rows).", "grp_transport")  /* 27 src; transport 27 */
 COLLECTOR("hp3b21_vehiclereg", "Vehicle registers — RDW roadworthiness & recalls (batch 21)", NULL, NULL, "grp_transport")  /* 19 src; transport 19 */

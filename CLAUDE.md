@@ -1622,7 +1622,7 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 115,090** (2026-12-07, `make source-count` on the merge of main's batches 72 and 73, its pivot repair and its sink retry with this branch, both floors re-recorded from that build). This branch's own batch 72 is batch 74 now (below). The batch-sink write path met itself in the merge: this branch had put batched writes on one process-wide mutex (2026-11-29), main had retried a BUSY batch with a growing pause (2026-12-01); `batch_flush()` keeps both, the mutex released while it pauses, plus this branch's stop on a whole-transaction rollback. `$record` is `jo_record_key_ex()` in `lib/jocore.h` for both engines, with this branch's `$record-A-B` exclusion carried into it.
+**The registered count is 115,090** (2026-12-07, `make source-count` on the merge of main's batches 72 and 73, its pivot repair and its sink retry with this branch, both floors re-recorded from that build). This branch's own batch 72 is batch 75 now (below). The batch-sink write path met itself in the merge: this branch had put batched writes on one process-wide mutex (2026-11-29), main had retried a BUSY batch with a growing pause (2026-12-01); `batch_flush()` keeps both, the mutex released while it pauses, plus this branch's stop on a whole-transaction rollback. `$record` is `jo_record_key_ex()` in `lib/jocore.h` for both engines, with this branch's `$record-A-B` exclusion carried into it.
 
 **This branch's count was 115,085** (2026-12-07, `make source-count`, both
 floors re-recorded): 115,077 plus **eight workbook rows** that read their
@@ -1640,17 +1640,17 @@ OSINTsaas import, below: "The third pass").
 
 **The registered count was 114,965** (2026-12-06, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
-floors re-recorded): 114,555 plus **batch 74's 410 feeds** of political
+floors re-recorded): 114,555 plus **batch 75's 410 feeds** of political
 parties, labour unions, airports, ports and exchanges in 86 countries, each
 declared on the organisation's own homepage and read by the engine (410 OK,
 9,004 stored, 0 collapsed;
-`native/collectors/OSINT_SOURCES_BATCH_74_PARTIES_UNIONS_TRANSPORT_EXCHANGES.md`).
+`native/collectors/OSINT_SOURCES_BATCH_75_PARTIES_UNIONS_TRANSPORT_EXCHANGES.md`).
 One lesson from it: **a Wikidata official website can point at a domain that
 now belongs to someone else, and no record count shows it.** Reading every row
 whose feed title shares no word with the organisation's name found eleven:
 an airport domain publishing Spanish "sustainability" posts, a law firm on a
 defunct exchange's name, a heliport operator filed as a port. That check
-costs no requests. It was authored as batch 72 and renumbered to 74 at merge time, because main's batches 72 (NHSBSA prescribing) and 73 (cameras) landed first.
+costs no requests. It was authored as batch 72 and renumbered to 74 at merge time, because main's batches 72 (NHSBSA prescribing) and 73 (cameras) landed first, and to 75 on the next merge, because main's batch 74 (14,590 Socrata datasets) landed while this branch's PR waited.
 
 **Main's count was 114,560** (2026-12-06, `make source-count`, both
 floors re-recorded): 114,555 plus **batch 72's five NHS prescribing rows**
