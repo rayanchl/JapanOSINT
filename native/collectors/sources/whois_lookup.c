@@ -29,11 +29,14 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   http_response hr = {0};
   int hc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 15000, 2, &hr);
+  long http_st = hc == 0 ? hr.status : 0;
   cJSON *json = (hc == 0 && hr.status == 200 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
 
-  /* query_rdap_domain failure path → emit nothing (honest empty). */
-  if (!json) return 0;
+  /* rdap.org's 404 is "no such domain" (the honest empty); anything else that
+   * produced no record is a failed lookup, -1 — it used to be 0 as well
+   * (audit 2026-12-07, docs/osintsaas-port-audit-2026-12-07.tsv). */
+  if (!json) return http_st == 404 ? 0 : -1;
 
   /* Real fetched RDAP fields, emitted directly as the body. */
   cJSON *out = cJSON_CreateObject();
