@@ -919,7 +919,7 @@ for _k, (_l, _j, _d, _g) in BODY_COLLECTORS.items():
 # the SUBJECT decides the group, the portal only the label. The subject set and its
 # groups come from the splitter so the two cannot drift.
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-from split_beats_by_theme import OD_SUBJECTS as _OD_SUBJECTS, OD_TABLES as _OD_TABLES
+from split_beats_by_theme import OD_SUBJECTS as _OD_SUBJECTS, OD_BASES as _OD_TABLES
 OD_SUBJECT_LABELS = {
     "transport": ("transport", "交通"),
     "health": ("health, food & agriculture", "保健・食品・農業"),

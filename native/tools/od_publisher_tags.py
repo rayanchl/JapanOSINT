@@ -117,6 +117,30 @@ def cat_hits(served_cat):
     return hits
 
 
+def b74_check(r, e, subj, tags, ch):
+    """Batch 74 (Socrata) tag placements are DROPPED unless the dataset's own title and the publisher's labels
+    back the tag (2026-12-07 hand read: a lone `housing` tag on a contractor-usage table, `school` on a meal
+    payment table, `traffic` on a web-analytics table). -> note when dropped, '' when kept."""
+    import od_pass4 as P4
+    title = sb.od_title(r['name'])
+    if pc.TITLE_VETO.search(sb.od_fold(title)):
+        return 'title-vetoed'
+    if not pc.confirmed(e[4] if e else '', title):
+        return 'category-not-confirmed-by-title'
+    cats = [x.strip() for x in re.split(r';|\|', e[4] if e else '') if x.strip()]
+    if cats and all(pc.CAT_VETO.search(sb.od_fold(x)) for x in cats):
+        return 'category-vetoed'
+    th = P4.desc_subjects(title)
+    if th and subj not in th:
+        return 'tag-vs-title'
+    n_tags = sum(1 for t in tags if tag_subject(t) == subj)
+    if subj in th or subj in ch:
+        return ''
+    if n_tags >= 2 and not (e and e[4] and not ch):
+        return ''           # two tags back it, unless the publisher's category exists and our rules cannot read it (Sanità, Seguretat)
+    return 'one-tag-unbacked'
+
+
 def classify(r, e):
     """-> (subject, basis, note). e = pass 2 evidence line (or None)."""
     cat = e[4] if e else ''
@@ -142,6 +166,10 @@ def classify(r, e):
             return '', '', 'tag-vs-title'
         if subj not in sb.OD_SUBJECTS:      # budget_tax is a veto marker (a tax roll is not a housing table), never a subject
             return '', '', 'tax-tag'
+        if r.get('base') == 'hp3b74_socrata':
+            why = b74_check(r, e, subj, tags, ch)
+            if why:
+                return '', '', why
         return subj, 'tags+title' if pkt == subj else 'tags', ''
     if pkt and not (ch and pkt not in ch) and not tags:
         return pkt, 'pkg-title', ''
@@ -169,7 +197,7 @@ def cmd_map():
         # pass-2 category rule first (rows whose host was unreachable in pass 2 and has now been read)
         s, basis, note = '', '', ''
         if e and e[4]:
-            ps, why = pc.pub_subject(e[4])
+            ps, why = pc.pub_subject_for(e[4], sb.od_title(r['name']))
             if ps:
                 s, basis = ps, 'category'
         if not s:
@@ -182,6 +210,9 @@ def cmd_map():
         else:
             notes[note] += 1
     order = {t: i for i, t in enumerate(sb.OD_TABLES)}
+    # MERGE: evidence of rows outside this run (earlier passes, rows since placed) is kept as it is
+    mine = {l[0] for l in out}
+    out += [f for k, f in read3().items() if k not in mine]
     out.sort(key=lambda f: (order.get(f[1], 99), f[0]))
     with open(EVID3, 'w', encoding='utf-8') as f:
         f.write(HEAD3)
@@ -215,9 +246,9 @@ def cmd_plan(out):
         for r in sb.od_rows():
             e = ev.get(r['id'])
             key = '-'
-            if not r['collector'] and e and e[6] in ok:
-                key = f"{r['table']}_{e[6]}"
-                n[(r['table'], e[6])] += 1
+            if not r['placed'] and e and e[6] in ok:
+                key = sb.od_key(r, e[6])
+                n[(r['base'], e[6])] += 1
             f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
     for (t, s_), c in sorted(n.items()):
         print(f'{t:18s} {s_:18s} {c:6d}')
@@ -228,7 +259,7 @@ def cmd_sample(n, seed):
     import random
     ev = read3()
     names = {r['id']: r['name'] for r in pc.unplaced()}
-    ids = sorted(k for k, f in ev.items() if f[6])
+    ids = sorted(k for k, f in ev.items() if f[6] and k in names)
     random.Random(seed).shuffle(ids)
     for k in ids[:n]:
         f = ev[k]

@@ -66,7 +66,7 @@ TAG_RULES4 = [
                  r'\bdebt\b', r'\bdette\b', r'\bdeuda\b', r'treasury', r'accounting', r'comptab', r'\bledger\b', r'financial (data|transparency)', r'\bgrants?\b', r'subventions?\b', r'subsidi')),
     ('government', R(r'diario oficial', r'arretes?\b', r'decrets?\b', r'decretos?\b', r'ordonnance', r'journal officiel', r'amtsblatt',
                      r'розпорядження', r'рішення', r'municipal code', r'conseil municipal', r'gemeinderat',
-                     r'stadtrat', r'consejo municipal', r'mayors?\b', r'alcaldes?\b', r'prefeit', r'vereador', r'votacion', r'\bvoters?\b',
+                     r'stadtrat', r'consejo municipal', r'(?<!adulto )(?<!colombia )(?<!persona )mayors?\b', r'alcaldes?\b', r'prefeit', r'vereador', r'votacion', r'\bvoters?\b',
                      r'\bballots?\b', r'scrutin', r'turnout', r'public servants?', r'fonctionnaires')),
     ('geo', R(r'limites administratives', r'limites administrativas', r'orthophoto', r'ortofoto',
               r'digital elevation', r'gazetteer', r'nomenclator', r'callejero', r'stradario', r'strassenverzeichnis', r'street index',
@@ -116,7 +116,33 @@ def classify_a(r, e):
         return '', '', 'tag-vs-title'
     if subj not in sb.OD_SUBJECTS:
         return '', '', 'tax-tag'
+    if r.get('base') == 'hp3b74_socrata':
+        why = b74_check4(r, e, subj, tags)
+        if why:
+            return '', '', why
     return subj, 'tags4+title' if pkt == subj else 'tags4', ''
+
+
+def b74_check4(r, e, subj, tags):
+    """Batch 74 (Socrata): the pass-3 check (od_publisher_tags.b74_check) with this pass's tag vocabulary."""
+    title = sb.od_title(r['name'])
+    if pc.TITLE_VETO.search(sb.od_fold(title)):
+        return 'title-vetoed'
+    if not pc.confirmed(e[4], title):
+        return 'category-not-confirmed-by-title'
+    cats = [x.strip() for x in re.split(r';|\|', e[4]) if x.strip()]
+    if cats and all(pc.CAT_VETO.search(sb.od_fold(x)) for x in cats):
+        return 'category-vetoed'
+    th = desc_subjects(title)
+    if th and subj not in th:
+        return 'tag-vs-title'
+    n_tags = sum(1 for t in tags if tag_subject4(t) == subj)
+    ch = T.cat_hits(e[4])
+    if subj in th or subj in ch:
+        return ''
+    if n_tags >= 2:
+        return ''
+    return 'one-tag-unbacked'
 
 
 # ---------------------------------------------------------------- group B: description keyword rules
@@ -163,7 +189,7 @@ DESC_RULES = [
                  r'\brecettes\b', r'\bsalaries\b', r'\bsalary (data|scale|range)')),
     ('government', R(r'\belections?\b', r'\bvoter', r'\bballots?\b', r'\bcity council\b', r'\bcouncil (meetings?|members?|minutes|decisions?)',
                      r'\bcampaign (finance|contribution)', r'\bparliament', r'\bwahl(en|ergebnis)', r'\belecciones\b', r'\belezioni\b', r'\belections\b',
-                     r'\bmayors?\b', r'\b311\b', r'\bconseil municipal\b',
+                     r'(?<!adulto )(?<!colombia )(?<!persona )\bmayors?\b', r'\b311\b', r'\bconseil municipal\b',
                      r'\bgemeinderat', r'\bstadtrat')),
     ('geo', R(r'\bcadastr', r'\bboundar(y|ies)\b', r'\bgeospatial\b', r'\bshapefiles?\b', r'\blidar\b', r'\borthophoto', r'\btopograph',
               r'\bdigital elevation\b', r'\baerial (imagery|photo)', r'\bsatellite imag', r'\bgeoreferenc', r'\bgis (layer|data)', r'\bgazetteer\b',
@@ -202,6 +228,9 @@ def load_desc():
     return d
 
 
+B74_GEO_TITLE = re.compile(r'district|boundar|footprint|\\bplaces\\b|tract|polling|offices', re.I)
+
+
 def classify_b(r, desc):
     t, d = desc.get(r['id'], ('', ''))
     if not (t or d):
@@ -222,6 +251,13 @@ def classify_b(r, desc):
     p1 = sb.od_subject(own)
     if p1 and p1 != subj:
         return '', '', '', 'description-vs-title'
+    if r.get('base') == 'hp3b74_socrata':
+        # hand read of the whole pool 2026-12-07: a census/school/housing word in the DESCRIPTION of a district, boundary,
+        # footprint, place or office layer names the layer's attribute, not its subject -> only geo may place those
+        if pc.TITLE_VETO.search(sb.od_fold(own)):
+            return '', '', '', 'title-vetoed'
+        if subj != 'geo' and B74_GEO_TITLE.search(sb.od_fold(own)):
+            return '', '', '', 'title-geographic'
     return subj, 'desc' + ('+title' if p1 == subj else ''), ','.join(hits[subj][:6]), ''
 
 
@@ -260,6 +296,8 @@ def cmd_map():
         out.append([r['id'], r['table'], r['platform'], r['host'], g, cat, tg, s, basis, ev, note, today])
         (placed.update([(g, s, basis)]) if s else notes.update([(g, note)]))
     order = {t: i for i, t in enumerate(sb.OD_TABLES)}
+    mine = {l[0] for l in out}
+    out += [f for k, f in read4().items() if k not in mine]       # MERGE: rows outside this run are kept as they are
     out.sort(key=lambda f: (f[4], order.get(f[1], 99), f[0]))
     with open(EVID4, 'w', encoding='utf-8') as f:
         f.write(HEAD4)
@@ -295,9 +333,9 @@ def cmd_plan(out):
         for r in sb.od_rows():
             e = ev.get(r['id'])
             key = '-'
-            if not r['collector'] and e and e[7] in ok:
-                key = f"{r['table']}_{e[7]}"
-                n[(r['table'], e[7])] += 1
+            if not r['placed'] and e and e[7] in ok:
+                key = sb.od_key(r, e[7])
+                n[(r['base'], e[7])] += 1
             f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
     for (t, s_), c in sorted(n.items()):
         print(f'{t:18s} {s_:18s} {c:6d}')
@@ -308,7 +346,7 @@ def cmd_sample(g, n, seed):
     ev = read4()
     desc = load_desc()
     names = {r['id']: r['name'] for r in all_rows()}
-    ids = sorted(k for k, f in ev.items() if f[7] and f[4] == g)
+    ids = sorted(k for k, f in ev.items() if f[7] and f[4] == g and k in names)
     random.Random(seed).shuffle(ids)
     for k in ids[:n]:
         f = ev[k]
