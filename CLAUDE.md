@@ -1622,7 +1622,11 @@ that replaced them survive, so no coverage is lost. **A sweep's verdict is
 about the URL it sent, not about the row's name** — re-read a removal against
 the row as it stands now.
 
-**The registered count is 115,077** (2026-12-06, `make source-count`, the
+**The registered count is 115,085** (2026-12-07, `make source-count`, both
+floors re-recorded): 115,077 plus **eight workbook rows** that read their
+landing page first (below: "The fifth pass").
+
+**The registered count was 115,077** (2026-12-06, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
 floors re-recorded): 115,007 plus **70 rows of batch 70's fourth pass** (below:
 "The fourth pass").
@@ -1875,20 +1879,36 @@ in the two rejection files ("Third pass 2026-12-06: …"):
   rows in 202 s and about 2.2 GB of database, so it is weekly. Not kept: 23 NIST
   topic feeds (slices of the news feed already registered), nine ARCEP feeds whose
   every item is in another kept ARCEP feed, documentation and vendor samples, and
-  two workbooks renamed every edition (IMF WEO, Turkey's SHGM operator list) that
-  want an `index_url` row.
+  two workbooks renamed every edition (IMF WEO, Turkey's SHGM operator list),
+  registered in the fifth pass below.
 * **The HTML pivots page where their site pages**: Ghostarchive, onion.live, the
   UCI ML repository and VirtualBox Trac read every result page (220, 92, 461 of
   461, 167 at the ceiling). The other HTML pivots were asked page 2 under each
   spelling their result page links, and none answers a different page.
-* **The sanitizers**: `make asan-test` passes (0 failing). TSan: see the commit
-  that records it. **The macOS job runs only on a pull request or a push to main**,
+* **The sanitizers**: `make asan-test` passes (0 failing). `make tsan` ran the
+  whole suite (111 tests) with 0 failing and no ThreadSanitizer report. **The macOS job runs only on a pull request or a push to main**,
   and the workflow-dispatch API is refused to this integration (403).
+
+**The fifth pass (2026-12-07), the three items the fourth left open.**
+* **Two new tokens** (`lib/hpengine.c`). `{qbin}` is the first 6 to 8 digits of
+  a numeric entity, and a row using it does not fire for fewer than 6 (`hptest`
+  77–77c): `BINLIST_BIN_LOOKUP` sends the bank prefix, never a whole card
+  number. `{qaddr}` is the entity host's first PUBLIC address, resolved once a
+  run; a host resolving only to a private, loopback, link-local or metadata
+  address does not fire (`hptest` 76–76e).
+* **SSL Labs reads stored reports only.** `analyze?fromCache=on` still STARTS an
+  assessment when no cached report exists; `getEndpointData?host=…&s={qaddr}&fromCache=on`
+  never does, and answers "Endpoint not found" (stored as nothing) instead.
+* **Eight workbook rows read their landing page first** (`index_url`, in
+  `hp3b70_refhtml.c`): four sheets of the IMF WEO database and three of its
+  historical vintages, found from `data.imf.org`'s dataset page, and the SHGM
+  heliport register (86 heliports — the file the HTML read had called the
+  operator list), found from `web.shgm.gov.tr`. `probe_hp_batch.py`'s xlsx
+  check now honours `csv_no_header`.
 
 **Still not done.** Commercial keyed APIs found by their OpenAPI documents
 (BuiltWith, PublicWWW, PhoneValidator, portscanner.online, Anymailfinder) were
-not registered. `BINLIST_BIN_LOOKUP` still sends every digit it is given, and
-SSL Labs has no cache-only form of `analyze`.
+not registered.
 
 **Main's count was 114,418** (2026-12-05, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both
