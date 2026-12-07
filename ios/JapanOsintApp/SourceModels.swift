@@ -81,6 +81,13 @@ struct SourceSearchTrust: Decodable, Hashable {
 }
 
 /// One row of GET /api/sources/search (the compact row every list shares).
+/// Why a row is on a collector page that is not its home: the publisher's own
+/// label (`publisher tag: covid19`). Present only on `include_also` results.
+struct SourceAlsoListedRef: Decodable, Hashable {
+    let collector: String?
+    let basis: String?
+}
+
 struct SourceSearchRow: Decodable, Identifiable, Hashable {
     let id: String
     let name: String?
@@ -111,6 +118,8 @@ struct SourceSearchRow: Decodable, Identifiable, Hashable {
     let response_time_ms: Double?
     let error_message: String?
     let trust: SourceSearchTrust?
+    /// Set when this row is an ALSO-listing under the searched collector.
+    let also_listed: SourceAlsoListedRef?
 
     var displayName: String { name ?? id }
 
@@ -201,6 +210,12 @@ struct CollectorStatusCounts: Decodable, Hashable {
     let pending: Int?
 }
 
+/// Rows also listed under a collector (secondary; never part of its own totals).
+struct CollectorAlsoListed: Decodable, Hashable {
+    let sources: Int?
+    let items: Int?
+}
+
 /// One collector, or one GROUP of collectors (`is_group`, `collectors` = the
 /// member keys). Groups come back in `CollectorsEnvelope.groups`.
 struct CollectorSummary: Decodable, Identifiable, Hashable {
@@ -223,8 +238,10 @@ struct CollectorSummary: Decodable, Identifiable, Hashable {
     let categories: SourceFacetSet?
     let collectors: [String]?
     let collector_count: Int?
+    let also_listed: CollectorAlsoListed?
 
     var id: String { key }
+    var alsoListedCount: Int { also_listed?.sources ?? 0 }
     var displayName: String { (label?.isEmpty == false) ? label! : key }
     var sourceCount: Int { sources ?? 0 }
     var onlineCount: Int { status?.online ?? 0 }
@@ -528,8 +545,17 @@ struct SourceDetailPacing: Decodable, Hashable {
     let min_gap_ms: Double?
 }
 
+/// One other collector a source is also listed under, with the publisher's
+/// own label behind it (`/api/sources/:id/detail` -> `also_listed_under`).
+struct SourceAlsoListedUnder: Decodable, Hashable {
+    let collector: String?
+    let label: String?
+    let basis: String?
+}
+
 struct SourceDetailEnvelope: Decodable {
     let registry: SourceDetailRegistry?
+    let also_listed_under: [SourceAlsoListedUnder]?
     let schedule: SourceDetailSchedule?
     let status: SourceDetailStatus?
     let data: SourceDetailData?

@@ -48,6 +48,9 @@ struct SourceDashboardTab: View {
     @State private var collectorPages: [String: SourcePageInfo] = [:]
     @State private var collectorBusy: Set<String> = []
     @State private var collectorErrors: [String: String] = [:]
+    // Rows ALSO listed under an expanded collector (secondary; separate from its own rows).
+    @State private var alsoRows: [String: [SourceSearchRow]] = [:]
+    @State private var alsoErrors: [String: String] = [:]
 
     // Flat results of a search or a filter, paged on demand.
     @State private var flatRows: [SourceSearchRow] = []
@@ -678,6 +681,8 @@ struct SourceDashboardTab: View {
             isExpanded: expanded.contains(c.id),
             isLoadingRows: collectorBusy.contains(c.id),
             rowsError: collectorErrors[c.id],
+            alsoRows: alsoRows[c.id] ?? [],
+            alsoError: alsoErrors[c.id],
             isRefreshing: refreshing.contains(c.id),
             refreshError: refreshError[c.id],
             canRun: auth.canRunSources,
@@ -725,6 +730,23 @@ struct SourceDashboardTab: View {
             collectorErrors.removeValue(forKey: key)
         } catch {
             collectorErrors[key] = error.localizedDescription
+        }
+        if reset { await loadAlsoRows(key) }
+    }
+
+    /// The rows ALSO listed under one collector (`include_also=only`): a
+    /// separate list, never mixed into the collector's own rows or totals.
+    private func loadAlsoRows(_ key: String) async {
+        guard (collectorList.first(where: { $0.id == key })?.alsoListedCount ?? 0) > 0 else { return }
+        var q = SourceSearchQuery()
+        q.collector = key
+        q.includeAlso = "only"
+        do {
+            let env = try await apiClient.api.searchSources(q, limit: 500, offset: 0)
+            alsoRows[key] = env.data ?? []
+            alsoErrors.removeValue(forKey: key)
+        } catch {
+            alsoErrors[key] = error.localizedDescription
         }
     }
 
@@ -991,6 +1013,9 @@ struct CollectorRow: View {
     let isExpanded: Bool
     let isLoadingRows: Bool
     let rowsError: String?
+    /// Rows also listed under this collector (their home is another collector).
+    let alsoRows: [SourceSearchRow]
+    let alsoError: String?
     let isRefreshing: Bool
     let refreshError: String?
     /// The server lets only a platform operator or the workspace's
@@ -1089,10 +1114,42 @@ struct CollectorRow: View {
                         error: rowsError,
                         noun: "sources",
                         loadMore: loadMore)
+            if collector.alsoListedCount > 0 { alsoListedSection }
             if canRun { refreshFooter }
         }
         .padding(.horizontal, 6)
         .padding(.bottom, 6)
+    }
+
+    /// "Also listed here (N)": rows whose publisher's own labels name this
+    /// subject as well as another. Each says why (the basis); they are not in
+    /// this collector's counts above.
+    private var alsoListedSection: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Also listed here (\(collector.alsoListedCount.formatted()))")
+                .font(.caption.bold())
+                .foregroundStyle(theme.textMuted)
+            Text("Their home is another collector; not counted in the totals above.")
+                .font(.caption2).foregroundStyle(theme.textMuted)
+            if let alsoError {
+                Text(alsoError).font(.caption2).foregroundStyle(theme.danger)
+            }
+            ForEach(alsoRows) { src in
+                VStack(alignment: .leading, spacing: 0) {
+                    SourceRow(row: src) { selectSource(src) }
+                    if let basis = src.also_listed?.basis, !basis.isEmpty {
+                        Text(basis)
+                            .font(.caption2)
+                            .foregroundStyle(theme.textMuted)
+                            .padding(.horizontal, 8)
+                            .padding(.bottom, 4)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(8)
+        .background(theme.surfaceElevated)
     }
 
     /// What the server says this collector is made of: its description and how
