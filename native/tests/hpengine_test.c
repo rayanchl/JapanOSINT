@@ -394,6 +394,11 @@ static const hp_source T[] = {
     .snapshot = 1, .interval = 3600,
     .record_type = "t-snap", .free_tier = 1, .description = "d" },
   /* 66f. An entity inside a quoted SQL string. */
+  { .id = "T_ERRARR", .name = "error array, no path", .url = "https://x.test/errarr?q={q}",
+    .id_keys = "Domain", .record_type = "t-errarr", .interval = 0 },
+  { .id = "T_QJSON", .name = "json literal", .url = "https://x.test/qjson",
+    .post_body = "{\"email\":\"{qjson}\"}", .array_path = "rows", .id_keys = "id",
+    .record_type = "t-qjson", .interval = 0 },
   { .id = "T_QSQL", .name = "sql literal", .url = "https://x.test/sql?w='{qsql}'",
     .array_path = "rows", .id_keys = "id", .record_type = "t-qsql",
     .free_tier = 1, .description = "d" },
@@ -6670,6 +6675,32 @@ int main(void) {
   fx_add("w='O%5C%27Br%5C%5Cien'", 200, "{\"rows\":[{\"id\":\"1\"}]}");
   g_ncap = 0; rc = run_source("T_QSQL", "O'Br\\ien");
   ok(rc == 0 && g_ncap == 1, "78f: {qsql} escapes a quote and a backslash for a SQL literal");
+
+  /* 79. {qjson}: a quote, a backslash and a control character are escaped so
+   * the POST body stays one valid JSON string; {Q} inserted the raw entity. */
+  fx_reset();
+  fx_add("/qjson", 200, "{\"rows\":[{\"id\":\"1\"}]}");
+  g_ncap = 0; rc = run_source("T_QJSON", "a\"b\\c\td");
+  ok(rc == 0 && g_ncap == 1 && !strcmp(g_last_body, "{\"email\":\"a\\\"b\\\\c\\u0009d\"}"),
+     "79: {qjson} escapes a quote, a backslash and a control character for a JSON string");
+  { cJSON *j = cJSON_Parse(g_last_body);
+    ok(j && !strcmp(cJSON_GetObjectItem(j, "email")->valuestring, "a\"b\\c\td"),
+       "79b: the body parses and the string round-trips to the entity");
+    cJSON_Delete(j); }
+
+  /* 80. A row with no array_path whose only array is the root's `Errors`
+   * member stores nothing: BuiltWith's bad-key answer, measured. */
+  fx_reset();
+  fx_add("/errarr", 200, "{\"Errors\":[{\"Message\":\"You need to login\",\"Code\":-2}]}");
+  g_ncap = 0; rc = run_source("T_ERRARR", "acme");
+  ok(cap_count("t-errarr", NULL) == 0 && cap_count("collector-fetch-failure", NULL) == 1, "80: an Errors array is not mined as records when no array_path is declared");
+  /* 80b. The control: an envelope with records AND an errors list keeps the
+   * records (two candidates, so the guess is not overridden). */
+  fx_reset();
+  fx_add("/errarr", 200, "{\"Companies\":[{\"Domain\":\"a.com\"},{\"Domain\":\"b.com\"}],"
+                         "\"errors\":[{\"message\":\"one lookup failed\"}]}");
+  g_ncap = 0; rc = run_source("T_ERRARR", "acme");
+  ok(rc == 0 && cap_count("t-errarr", NULL) == 2 && cap_count("collector-fetch-failure", NULL) == 0, "80b: records beside a partial-errors list are kept");
 
   printf(g_fail ? "\n%d FAILURES\n" : "\nall passed\n", g_fail);
   return g_fail ? 1 : 0;

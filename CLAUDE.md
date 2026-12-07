@@ -1930,9 +1930,31 @@ in the two rejection files ("Third pass 2026-12-06: …"):
   operator list), found from `web.shgm.gov.tr`. `probe_hp_batch.py`'s xlsx
   check now honours `csv_no_header`.
 
-**Still not done.** Commercial keyed APIs found by their OpenAPI documents
-(BuiltWith, PublicWWW, PhoneValidator, portscanner.online, Anymailfinder) were
-not registered.
+**The sixth pass (2026-12-07): the commercial keyed APIs.** 13 rows in
+`hp3b70_keyed.c`, each read off the publisher's OpenAPI document or API
+reference and listed in `docs/unproven-sources-batch70.tsv`: PublicWWW's
+source-code search, four Anymailfinder calls (reverse e-mail, verify, a
+company's addresses, the address of a LinkedIn profile), PhoneValidator's
+lookup, and seven BuiltWith calls (domain technologies, relationships, company
+to URL, tags, redirects in and out, the free summary; the key goes in the
+`Authorization: API` header, never the URL). Without a key each stores one
+needs-credential notice and makes no request; each was also asked with a dummy
+key, answered a refusal, and stored nothing but a fetch-failure record. Two
+things came of that:
+* **A row with no `array_path` stored BuiltWith's bad-key answer as a
+  record**: `{"Errors":[{"Message":…,"Code":-2}]}` is an array of objects, so
+  discovery took it as the record set and the error-document check never ran.
+  When discovery's only candidate is the root's `error`/`errors`/`fault`
+  member, there are no records now (`hptest` 80, which fails without the fix;
+  80b is the control, records beside a partial-errors list kept).
+* **`{qjson}`** puts the entity inside a quoted JSON string in a POST body,
+  escaping `"`, `\` and control characters (`hptest` 79). `{Q}` inserts it raw,
+  so an entity carrying a quote broke the body; the 32 rows using `{Q}`
+  are unchanged.
+
+Not registered: portscanner.online (a call starts an active scan of a host we
+name, and the flow is start, poll, fetch) and BuiltWith's x402 endpoints (paid
+per request in a cryptocurrency micropayment, which no row can express).
 
 **Main's count was 114,418** (2026-12-05, `make source-count`, the
 binary's registry agreeing with 0 duplicates, 0 dropped and 0 never-runs, both

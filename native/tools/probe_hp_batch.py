@@ -426,6 +426,7 @@ IMPOSSIBLE = {
     "qU": "ZZQX9NONEXISTENT7Q",
     "qn": "Zzqx9NonexistentEntity7Q",
     "qsql": "zzqx9nonexistent7q",
+    "qjson": "zzqx9nonexistent7q",
     "Q":  "zzqx9nonexistent7q",
     # {qbin}: a prefix no card scheme issues under. {qaddr}: TEST-NET-1, an
     # address reserved for documentation, so no endpoint report exists for it.
@@ -440,7 +441,7 @@ IMPOSSIBLE = {
 # --check-filter silently skipped the honoured-filter check for it entirely
 # -- a PASS that never actually asked the question, which is exactly the
 # failure class rule 4d exists to catch.
-TOKEN_RE = re.compile(r"\{(qlat|qlon|qbin|qaddr|qsql|q[cdhlnuU]?|Q)\}")
+TOKEN_RE = re.compile(r"\{(qlat|qlon|qbin|qaddr|qsql|qjson|q[cdhlnuU]?|Q)\}")
 # What a pivot row's POST body is probed with. The manifest's `probe` field
 # carries a URL with the author's entity already inlined, but a body template
 # has no such field, so it gets one fixed, common term.

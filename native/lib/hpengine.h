@@ -130,6 +130,10 @@ typedef enum {
  *   {qaddr}  one PUBLIC address the host entity resolves to (IPv4 first);
  *            resolved only for a row that names it, and never a loopback,
  *            private, link-local or CGNAT address — the row does not fire
+ *   {qjson}  the entity inside a quoted JSON string in a POST body: '"' and
+ *            '\\' backslash-escaped, a control character as \u00XX; not
+ *            URL-encoded. Use it where {Q} would end the string
+ *   {qsql}   the entity inside a quoted SQL string literal, then URL-encoded
  *   {qpath}  the entity as PATH segments, each encoded and '/' kept
  *            ("gb/00102498"); never fires for an empty, "." or ".." segment
  *   {ago:<seconds>}  RFC 3339 UTC of (now - seconds). NOT entity-derived: it

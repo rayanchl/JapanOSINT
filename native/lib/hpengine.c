@@ -303,6 +303,7 @@ typedef struct {
   char *pa, *pb;     /* {qa}/{qb}: the halves of a "system:name" entity       */
   char *idx;         /* {idx}: the edition index_capture read off the index  */
   char *sqls;        /* {qsql}: the entity as a SQL string literal's inside  */
+  char *jsons;       /* {qjson}: the entity as a JSON string literal's inside */
   time_t now;        /* the run's instant; {date…} tokens are relative to it */
   int    tz_min;     /* minutes east of UTC the date is rendered in          */
   int    day_shift;  /* steps taken back by date_back …                      */
@@ -402,7 +403,7 @@ static void hp_vars_free(hp_vars *v) {
   free(v->key); free(v->keyb64);
   free(v->lat); free(v->lon); free(v->ptr); free(v->addr); free(v->bin); free(v->path);
   free(v->key1); free(v->key2); free(v->keybasic); free(v->token);
-  free(v->idx); free(v->sqls);
+  free(v->idx); free(v->sqls); free(v->jsons);
   free(v->pa); free(v->pb);
   memset(v, 0, sizeof *v);
 }
@@ -656,6 +657,26 @@ static void hp_vars_build(hp_vars *v, const char *entity, const char *key) {
       free(e);
     }
   }
+  /* {qjson}: for an entity placed INSIDE a quoted JSON string in a POST body
+   * ("{\"email\":\"{qjson}\"}"). A quote or backslash is backslash-escaped
+   * and a control character becomes \u00XX; nothing is URL-encoded, because a
+   * JSON body is not a URL. {Q} is inserted raw, so an entity carrying a
+   * quote ended the string and the body no longer parsed - or, worse, the
+   * rest of the entity was read as JSON keys. */
+  if (entity) {
+    size_t n = strlen(entity);
+    char *e = malloc(n * 6 + 1);
+    if (e) {
+      char *o = e;
+      for (const unsigned char *p = (const unsigned char *)entity; *p; p++) {
+        if (*p < 0x20 || *p == 0x7f) { o += sprintf(o, "\\u%04x", *p); continue; }
+        if (*p == '"' || *p == '\\') *o++ = '\\';
+        *o++ = (char)*p;
+      }
+      *o = 0;
+      v->jsons = e;
+    }
+  }
 }
 
 /* Set `key=value` in a URL's query string: REPLACE an existing occurrence,
@@ -860,6 +881,7 @@ static char *hp_expand(const char *tmpl, const hp_vars *v,
         else if (!strcmp(tok, "token"))    sub = v->token;
         else if (!strcmp(tok, "idx"))    sub = v->idx;
         else if (!strcmp(tok, "qsql"))   sub = v->sqls;
+        else if (!strcmp(tok, "qjson"))  sub = v->jsons;
         else if (extra_name && !strcmp(tok, extra_name)) sub = extra_val;
         if (sub) skip = tn + 2;
       }
@@ -3136,6 +3158,20 @@ static int hp_run_json(hp_run_state *st, const char *body) {
     hp_arrfind f = { 0 };
     hp_find_array(doc, 0, "", &f);
     arr = f.best;
+    /* Discovery must not mine an ERROR REPORT as the record set. BuiltWith
+     * answers a bad key with HTTP 200 and {"Errors":[{"Message":…,"Code":-2}]}
+     * (measured 2026-12-07 with a dummy key): an array of objects, so on a row
+     * that declares no array_path it was the only candidate and its one error
+     * object was stored as a finding. When the sole candidate IS the root's
+     * error/errors/fault member, there are no records, and the error-document
+     * check below names the refusal. With another candidate beside it the
+     * guess is left alone, so a document that carries records and a list of
+     * partial errors keeps its records. */
+    if (arr && f.cands == 1 && cJSON_IsObject(doc)) {
+      static const char *EK[] = { "error", "errors", "fault", NULL };
+      for (int i = 0; EK[i]; i++)
+        if (cJSON_GetObjectItem(doc, EK[i]) == arr) { arr = NULL; break; }
+    }
     /* Shape notice (b): the guess was made between several arrays. One
      * candidate is not a guess; a root array is the document itself. */
     if (arr && arr != doc && f.cands >= 2) {
@@ -7716,7 +7752,7 @@ static void hp_desc_int(cJSON *o, const char *k, int v) {
  * POST-body form; the rest are the {q…} family hp_vars renders. */
 static void hp_desc_tokens(cJSON *arr, const char *tmpl) {
   static const char *toks[] = { "{q}", "{qd}", "{qc}", "{qh}", "{qu}", "{ql}",
-                                "{qU}", "{qn}", "{qsql}", "{qlat}", "{qlon}", "{qa}", "{qb}",
+                                "{qU}", "{qn}", "{qsql}", "{qjson}", "{qlat}", "{qlon}", "{qa}", "{qb}",
                                 "{Q}", NULL };
   if (!tmpl) return;
   for (int i = 0; toks[i]; i++) {

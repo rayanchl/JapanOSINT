@@ -361,6 +361,324 @@ static const hp_source HP3B70_KEYED[] = {
       "names are taken from the publisher documentation, not from a "
       "measured answer. Until the variable is set the row stores one "
       "needs-credential notice and nothing else." },
+
+  { .id = "PUBLICWWW_SOURCE_SEARCH", .name = "PublicWWW — websites whose page source contains a code fragment",
+    .name_ja = "PublicWWW ソースコード断片検索",
+    .category = "cyber", .portal = "https://publicwww.com",
+    .record_type = "source-code-match",
+    .tags = "\"publicwww\",\"source-code\",\"tracking-id\",\"infrastructure\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.publicwww.com/v1/search?query={q}&page=1&per_page=100",
+    .headers = { "Authorization: Bearer {key}", "Accept: application/json" },
+    .array_path = "results",
+    .id_keys = "url",
+    .key_env = "PUBLICWWW_API_KEY",
+    .link_keys = "url",
+    .page_delay_ms = 6500,
+    .page_max = 3,
+    .page_param = "page",
+    .page_start = 1,
+    .title_keys = "domain,url",
+    .description = "Websites whose HTML, JavaScript or CSS contains a given fragment "
+      "(an analytics or advertising id, a script path, a phrase), most "
+      "popular first: domain, url and rank. For linking sites that "
+      "share a tracking id or a kit. The plan's per-minute limit is 10 "
+      "requests, so pages are 6.5 s apart, and page x per_page may not "
+      "exceed the plan's row limit; past it the API answers 400 "
+      "per_page_too_large, which the walk discloses. Found by its "
+      "OpenAPI document (api.publicwww.com/openapi.json). UNPROVEN "
+      "2026-12-07: the key is not set in the authoring environment, so "
+      "this endpoint has never been called from here and its field "
+      "names are taken from the publisher documentation, not from a "
+      "measured answer. Until the variable is set the row stores one "
+      "needs-credential notice and nothing else." },
+
+  { .id = "ANYMAILFINDER_REVERSE_EMAIL", .name = "Anymailfinder — the person behind an e-mail address",
+    .name_ja = "Anymailfinder メールアドレス逆引き(人物)",
+    .category = "investigation", .portal = "https://anymailfinder.com",
+    .record_type = "person-profile",
+    .tags = "\"email\",\"person\",\"linkedin\",\"reverse-lookup\"",
+    .mode = HP_JSON, .want = HP_EMAIL, .free_tier = 1,
+    .url = "https://api.anymailfinder.com/v5.1/reverse-email-lookup",
+    .post_body = "{\"email\":\"{qjson}\"}",
+    .headers = { "Authorization: {key}", "Accept: application/json" },
+    .array_path = ".",
+    .id_keys = "input.email",
+    .key_env = "ANYMAILFINDER_API_KEY",
+    .link_keys = "person_linkedin_url",
+    .require_keys = "person_full_name",
+    .title_keys = "person_full_name",
+    .description = "The professional profile an e-mail address resolves to: full "
+      "name, job title, company name and LinkedIn URL. An address with "
+      "no match answers null fields, which require_keys keeps from "
+      "being stored as a person. Each call is charged in credits. Found "
+      "by its OpenAPI document. UNPROVEN 2026-12-07: the key is not set "
+      "in the authoring environment, so this endpoint has never been "
+      "called from here and its field names are taken from the "
+      "publisher documentation, not from a measured answer. Until the "
+      "variable is set the row stores one needs-credential notice and "
+      "nothing else." },
+
+  { .id = "ANYMAILFINDER_VERIFY_EMAIL", .name = "Anymailfinder — whether an e-mail address delivers",
+    .name_ja = "Anymailfinder メールアドレス到達確認",
+    .category = "investigation", .portal = "https://anymailfinder.com",
+    .record_type = "email-verification",
+    .tags = "\"email\",\"verification\",\"mx\"",
+    .mode = HP_JSON, .want = HP_EMAIL, .free_tier = 1,
+    .url = "https://api.anymailfinder.com/v5.1/verify-email",
+    .post_body = "{\"email\":\"{qjson}\"}",
+    .headers = { "Authorization: {key}", "Accept: application/json" },
+    .array_path = ".",
+    .id_keys = "input.email",
+    .key_env = "ANYMAILFINDER_API_KEY",
+    .require_keys = "email_status",
+    .title_keys = "email_status",
+    .description = "Whether an address is deliverable (valid, risky or invalid) and "
+      "the domain's primary MX host and its root domain. Each call is "
+      "charged in credits. Found by its OpenAPI document. UNPROVEN "
+      "2026-12-07: the key is not set in the authoring environment, so "
+      "this endpoint has never been called from here and its field "
+      "names are taken from the publisher documentation, not from a "
+      "measured answer. Until the variable is set the row stores one "
+      "needs-credential notice and nothing else." },
+
+  { .id = "ANYMAILFINDER_COMPANY_EMAILS", .name = "Anymailfinder — e-mail addresses found for a company domain",
+    .name_ja = "Anymailfinder 企業ドメインのメールアドレス",
+    .category = "investigation", .portal = "https://anymailfinder.com",
+    .record_type = "email-address",
+    .tags = "\"email\",\"company\",\"domain\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.anymailfinder.com/v5.1/find-email/company",
+    .post_body = "{\"domain\":\"{qjson}\"}",
+    .headers = { "Authorization: {key}", "Accept: application/json" },
+    .array_path = "valid_emails",
+    .id_keys = "value",
+    .key_env = "ANYMAILFINDER_API_KEY",
+    .title_keys = "value",
+    .description = "Up to 20 verified addresses at a company's domain, read from "
+      "valid_emails, which the API fills only when email_status is "
+      "valid; a domain with none is stored as nothing. Each call is "
+      "charged in credits. Found by its OpenAPI document. UNPROVEN "
+      "2026-12-07: the key is not set in the authoring environment, so "
+      "this endpoint has never been called from here and its field "
+      "names are taken from the publisher documentation, not from a "
+      "measured answer. Until the variable is set the row stores one "
+      "needs-credential notice and nothing else." },
+
+  { .id = "ANYMAILFINDER_EMAIL_BY_LINKEDIN", .name = "Anymailfinder — the verified work e-mail of a LinkedIn profile",
+    .name_ja = "Anymailfinder LinkedIn プロフィールの業務メール",
+    .category = "investigation", .portal = "https://anymailfinder.com",
+    .record_type = "email-address",
+    .tags = "\"email\",\"person\",\"linkedin\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.anymailfinder.com/v5.1/find-email/person",
+    .post_body = "{\"linkedin_url\":\"{qjson}\"}",
+    .headers = { "Authorization: {key}", "Accept: application/json" },
+    .array_path = ".",
+    .id_keys = "input.linkedin_url",
+    .key_env = "ANYMAILFINDER_API_KEY",
+    .require_keys = "email",
+    .title_keys = "email",
+    .description = "For a LinkedIn profile URL, the person's verified work address, "
+      "its status and the domain's MX host; the publisher documents that the "
+      "profile URL can be sent on its own and that the answer may be at the "
+      "person's newer company. A profile with no address answers a null "
+      "email, which require_keys keeps from being stored. The entity gate "
+      "is the domain-shaped one, so any dotted value is sent and charged; "
+      "give it a profile URL. Each call is charged in credits. Found by its "
+      "OpenAPI document. UNPROVEN 2026-12-07: the key is not set in the "
+      "authoring environment, so this endpoint has never been called from "
+      "here and its field names are taken from the publisher "
+      "documentation, not from a measured answer. Until the variable is set "
+      "the row stores one needs-credential notice and nothing else." },
+
+  { .id = "PHONEVALIDATOR_LOOKUP", .name = "PhoneValidator — carrier, line type and location of a phone number",
+    .name_ja = "PhoneValidator 電話番号照会(回線種別・事業者)",
+    .category = "investigation", .portal = "https://www.phonevalidator.com",
+    .record_type = "phone-lookup",
+    .tags = "\"phone\",\"carrier\",\"line-type\",\"voip\"",
+    .mode = HP_JSON, .want = HP_NUMERIC, .free_tier = 1,
+    .url = "https://api.phonevalidator.com/v5/lookups",
+    .post_body = "{\"phone_number\":\"{qjson}\"}",
+    .headers = { "Authorization: Bearer {key}", "Accept: application/json" },
+    .array_path = ".",
+    .id_keys = "phone_number",
+    .key_env = "PHONEVALIDATOR_API_KEY",
+    .require_keys = "phone_number",
+    .title_keys = "phone_number",
+    .description = "For one number: whether it is valid and why not, its national "
+      "and international formats, country, region, city and time zone, "
+      "line type (mobile, landline, VoIP), carrier, whether it was "
+      "ported, VoIP provider details and SMS capability. Each lookup is "
+      "charged. Found by its OpenAPI document (www.phonevalidator.com). "
+      "UNPROVEN 2026-12-07: the key is not set in the authoring "
+      "environment, so this endpoint has never been called from here "
+      "and its field names are taken from the publisher documentation, "
+      "not from a measured answer. Until the variable is set the row "
+      "stores one needs-credential notice and nothing else." },
+
+  { .id = "BUILTWITH_DOMAIN_TECHNOLOGIES", .name = "BuiltWith — technologies detected on a website, current and past",
+    .name_ja = "BuiltWith ウェブサイト利用技術",
+    .category = "cyber", .portal = "https://builtwith.com",
+    .record_type = "web-technology",
+    .tags = "\"builtwith\",\"technology\",\"domain\",\"infrastructure\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.builtwith.com/v27/api.json?LOOKUP={qh}",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .array_path = "Results.Result.Paths.Technologies",
+    .id_keys = "Name",
+    .key_env = "BUILTWITH_API_KEY",
+    .link_keys = "Link",
+    .title_keys = "Name",
+    .description = "Every technology BuiltWith has indexed on a domain and its sub- "
+      "domain paths: name, parent, description, link, categories and "
+      "first and last detection. The key is sent in the Authorization "
+      "header the API accepts, never in the URL. An invalid key answers "
+      "HTTP 200 with an Errors list (measured with a dummy key), which "
+      "no Technologies path matches. UNPROVEN 2026-12-07: the key is "
+      "not set in the authoring environment, so this endpoint has never "
+      "been called from here and its field names are taken from the "
+      "publisher documentation, not from a measured answer. Until the "
+      "variable is set the row stores one needs-credential notice and "
+      "nothing else." },
+
+  { .id = "BUILTWITH_RELATIONSHIPS", .name = "BuiltWith — websites sharing an identifier with a domain",
+    .name_ja = "BuiltWith 共有識別子によるサイト関連",
+    .category = "cyber", .portal = "https://builtwith.com",
+    .record_type = "shared-identifier",
+    .tags = "\"builtwith\",\"relationships\",\"analytics-id\",\"infrastructure\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.builtwith.com/rv5/api.json?LOOKUP={qh}&PAGE=1",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .array_path = "Relationships.Identifiers",
+    .id_keys = "Type+Value+Matches.0.Domain",
+    .key_env = "BUILTWITH_API_KEY",
+    .page_max = 3,
+    .page_param = "PAGE",
+    .page_start = 1,
+    .title_keys = "Value,Type",
+    .description = "The identifiers found on a domain (analytics and advertising "
+      "account ids, IP addresses and the like) and, for each, the other "
+      "domains that carry it, with first and last detection and whether "
+      "the use overlapped. Pages hold up to 1,000 matches and one "
+      "identifier can span pages, so the key adds the page's first "
+      "match domain and each page's part is kept rather than "
+      "overwritten. UNPROVEN 2026-12-07: the key is not set in the "
+      "authoring environment, so this endpoint has never been called "
+      "from here and its field names are taken from the publisher "
+      "documentation, not from a measured answer. Until the variable is "
+      "set the row stores one needs-credential notice and nothing else." },
+
+  { .id = "BUILTWITH_COMPANY_TO_URL", .name = "BuiltWith — websites for a company name",
+    .name_ja = "BuiltWith 企業名からのウェブサイト",
+    .category = "corporate", .portal = "https://builtwith.com",
+    .record_type = "company-website",
+    .tags = "\"builtwith\",\"company\",\"domain\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.builtwith.com/ctu5/api.json?COMPANY={q}",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .id_keys = "Domain",
+    .key_env = "BUILTWITH_API_KEY",
+    .title_keys = "CompanyName,Domain",
+    .description = "The domains BuiltWith relates to a company name, ranked: domain, "
+      "company name on record, estimated monthly technology spend, "
+      "rank, country, state, city, postcode and social links. No "
+      "array_path is declared because the documentation names the list "
+      "only as Companies[Company]; the engine takes the record array it "
+      "finds and files a shape notice naming it. UNPROVEN 2026-12-07: "
+      "the key is not set in the authoring environment, so this "
+      "endpoint has never been called from here and its field names are "
+      "taken from the publisher documentation, not from a measured "
+      "answer. Until the variable is set the row stores one needs- "
+      "credential notice and nothing else." },
+
+  { .id = "BUILTWITH_TAG_SHARED_SITES", .name = "BuiltWith — websites using one tag (analytics id, ad id, IP)",
+    .name_ja = "BuiltWith 同一タグ使用サイト",
+    .category = "cyber", .portal = "https://builtwith.com",
+    .record_type = "shared-identifier-site",
+    .tags = "\"builtwith\",\"tag\",\"analytics-id\",\"ip\"",
+    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
+    .url = "https://api.builtwith.com/tag1/api.json?LOOKUP={q}",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .id_keys = "Domain",
+    .key_env = "BUILTWITH_API_KEY",
+    .title_keys = "Domain",
+    .description = "Domains that carry one attribute, written TYPE-CODE as the API "
+      "takes it (IP-98.158.194.127, CA-PUB-1894893914772263), with "
+      "first and last detection. No array_path is declared because the "
+      "documentation gives the shape only as "
+      "Tag1[Identifiers->Identifier[Match]]; the engine takes the "
+      "record array it finds and files a shape notice naming it. "
+      "UNPROVEN 2026-12-07: the key is not set in the authoring "
+      "environment, so this endpoint has never been called from here "
+      "and its field names are taken from the publisher documentation, "
+      "not from a measured answer. Until the variable is set the row "
+      "stores one needs-credential notice and nothing else." },
+
+  { .id = "BUILTWITH_REDIRECTS_INBOUND", .name = "BuiltWith — sites that redirect to it of a domain",
+    .name_ja = "BuiltWith リダイレクト(流入)",
+    .category = "cyber", .portal = "https://builtwith.com",
+    .record_type = "redirect-inbound",
+    .tags = "\"builtwith\",\"redirect\",\"domain\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.builtwith.com/redirect1/api.json?LOOKUP={qh}",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .array_path = "Inbound",
+    .id_keys = "Domain",
+    .key_env = "BUILTWITH_API_KEY",
+    .title_keys = "Domain",
+    .description = "The sites that redirect to it of a root domain (the Inbound "
+      "list), with the dates the redirect was first and last detected. "
+      "A pair with BUILTWITH_REDIRECTS_OUTBOUND, because a record "
+      "carries no direction of its own. UNPROVEN 2026-12-07: the key is "
+      "not set in the authoring environment, so this endpoint has never "
+      "been called from here and its field names are taken from the "
+      "publisher documentation, not from a measured answer. Until the "
+      "variable is set the row stores one needs-credential notice and "
+      "nothing else." },
+
+  { .id = "BUILTWITH_REDIRECTS_OUTBOUND", .name = "BuiltWith — sites it redirects to of a domain",
+    .name_ja = "BuiltWith リダイレクト(流出)",
+    .category = "cyber", .portal = "https://builtwith.com",
+    .record_type = "redirect-outbound",
+    .tags = "\"builtwith\",\"redirect\",\"domain\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.builtwith.com/redirect1/api.json?LOOKUP={qh}",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .array_path = "Outbound",
+    .id_keys = "Domain",
+    .key_env = "BUILTWITH_API_KEY",
+    .title_keys = "Domain",
+    .description = "The sites it redirects to of a root domain (the Outbound list), "
+      "with the dates the redirect was first and last detected. A pair "
+      "with BUILTWITH_REDIRECTS_INBOUND, because a record carries no "
+      "direction of its own. UNPROVEN 2026-12-07: the key is not set in "
+      "the authoring environment, so this endpoint has never been "
+      "called from here and its field names are taken from the "
+      "publisher documentation, not from a measured answer. Until the "
+      "variable is set the row stores one needs-credential notice and "
+      "nothing else." },
+
+  { .id = "BUILTWITH_FREE_SUMMARY", .name = "BuiltWith — technology group counts for a domain",
+    .name_ja = "BuiltWith 技術カテゴリ集計",
+    .category = "cyber", .portal = "https://builtwith.com",
+    .record_type = "web-technology-summary",
+    .tags = "\"builtwith\",\"technology\",\"domain\"",
+    .mode = HP_JSON, .want = HP_DOMAIN, .free_tier = 1,
+    .url = "https://api.builtwith.com/free1/api.json?LOOKUP={qh}",
+    .headers = { "Authorization: API {key}", "Accept: application/json" },
+    .array_path = "groups",
+    .id_keys = "name",
+    .key_env = "BUILTWITH_API_KEY",
+    .title_keys = "name",
+    .description = "The free tier: for each technology group on a root domain (cms, "
+      "analytics, hosting …) the live and dead counts, the oldest and "
+      "latest detection, and the same per category inside it. One "
+      "request a second. UNPROVEN 2026-12-07: the key is not set in the "
+      "authoring environment, so this endpoint has never been called "
+      "from here and its field names are taken from the publisher "
+      "documentation, not from a measured answer. Until the variable is "
+      "set the row stores one needs-credential notice and nothing else." },
 };
 
 HP_REGISTER_TABLE(HP3B70_KEYED)
