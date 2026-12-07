@@ -25,7 +25,7 @@ static const hp_source HP_PROCUREMENT[] = {
     .portal = "https://www.usaspending.gov", .record_type = "us-federal-subaward",
     .tags = "\"us\",\"procurement\",\"subcontracts\"", .free_tier = 1,
     .url = "https://api.usaspending.gov/api/v2/search/spending_by_award/",
-    .post_body = "{\"filters\":{\"keywords\":[\"{Q}\"],\"award_type_codes\":"
+    .post_body = "{\"filters\":{\"keywords\":[\"{qjson}\"],\"award_type_codes\":"
                  "[\"A\",\"B\",\"C\",\"D\"]},\"subawards\":true,\"fields\":"
                  "[\"Sub-Award ID\",\"Sub-Awardee Name\",\"Sub-Award Amount\","
                  "\"Sub-Award Date\",\"Awarding Agency\",\"Prime Recipient Name\"],"
