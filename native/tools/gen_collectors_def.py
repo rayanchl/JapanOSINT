@@ -710,6 +710,7 @@ LABELS_AUDIT = {
     "hp3b71_nhsbsa": "England — NHSBSA open data read from each resource's CSV: contracts, commercial pipeline, secondary-care medicines (batch 71)",
     "hp3b72_nhsbsa_epd": "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)",
     "hp3b73_cameras": "World — traffic cameras found re-measuring the camera fleet (batch 73)",
+    "hp3b74_socrata": "World — Socrata datasets of every portal not yet read (batch 74)",
     "hp3b21_austrialaw": "Austria — RIS legislation (batch 21)",
     "hp3b21_delaw": "Germany — Rechtsinformationsportal legislation (batch 21)",
     "hp3b22_breachcat": "Data-protection decisions (GDPRhub) & breach databases (batch 22)",
