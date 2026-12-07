@@ -22,6 +22,9 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
   const [loadedAt, setLoadedAt] = useState(null);
   const seq = useRef(0);
   const lastPath = useRef(path);
+  /* The path the current error belongs to, as STATE: reading the ref during
+   * render is what react-hooks/refs forbids. */
+  const [errPath, setErrPath] = useState(path);
   const transformRef = useRef(transform);
   useLayoutEffect(() => { transformRef.current = transform; });
 
@@ -34,6 +37,7 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
     const my = ++seq.current;
     if (lastPath.current !== path) {               // a different resource: drop the old one's body and error
       lastPath.current = path;
+      setErrPath(path);
       setDataRaw(null); setDataPath(null); setError(null); setLoadedAt(null);
     }
     if (!silent) setLoading(true);
@@ -73,7 +77,7 @@ export function useApi(path, { deps = [], transform, enabled = true, poll = 0 } 
   /* Masked as well as cleared: the render BETWEEN a path change and the
    * effect that starts the new request must not show the old body either. */
   const current = dataPath === path;
-  return { data: current ? data : null, error: lastPath.current === path ? error : null, loading, loadedAt: current ? loadedAt : null, reload: load, setData };
+  return { data: current ? data : null, error: errPath === path ? error : null, loading, loadedAt: current ? loadedAt : null, reload: load, setData };
 }
 
 /** Imperative mutation wrapper: `const { run, busy, error } = useMutation(fn)`. */

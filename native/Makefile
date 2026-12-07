@@ -408,7 +408,7 @@ FUZZ_DIR  := bin/fuzz
 FUZZ_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined \
               -fno-sanitize-recover=undefined -DJO_REPO_ROOT='"$(REPO_ROOT)"' \
               $(PKG_CFLAGS) $(MECAB_CFLAGS) -Ithird_party -iquote . -iquote collectors/sources
-FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c lib/joenv.c \
+FUZZ_RSS_SRCS := lib/rss_atom.c lib/feedlib.c lib/csv.c lib/hpengine.c lib/datetok.c \
                  lib/htmlparse.c lib/seenset.c lib/xlsx.c lib/zipread.c lib/jsonlist.c \
                  lib/pagewalk.c lib/joenv.c collectors/pivot/table/hp_uk_deep.c third_party/cJSON.c
 .PHONY: fuzz-build fuzz-smoke

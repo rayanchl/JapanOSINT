@@ -79,6 +79,9 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
    * reload of the SAME path keeps them. */
   const [rowsPath, setRowsPath] = useState(null);
   const lastPath = useRef(path);
+  /* The path the current error belongs to, as STATE: reading the ref during
+   * render is what react-hooks/refs forbids. */
+  const [errPath, setErrPath] = useState(path);
   const [page, setPage] = useState(null);
   const [meta, setMeta] = useState(null);
   const [error, setError] = useState(null);
@@ -98,6 +101,7 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     const my = ++seq.current;
     if (lastPath.current !== path) {               // a different list: drop the old one's rows and errors
       lastPath.current = path;
+      setErrPath(path);
       setRowsRaw(NO_ROWS); setRowsPath(null); setPage(null); setMeta(null);
       setError(null); setMoreError(null); setLoaded(false);
     }
@@ -141,7 +145,7 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     }
   }, [path, page, pageSize, key]);
 
-  const samePath = lastPath.current === path;
+  const samePath = errPath === path;
   const { total, hasMore } = pageBound(current ? page : null, rows.length);
   return { rows, page: current ? page : null, meta: current ? meta : null, total, hasMore, error: samePath ? error : null, moreError: samePath ? moreError : null, loading, loaded: loaded && current, loadingMore, loadMore, reload, setRows };
 }
