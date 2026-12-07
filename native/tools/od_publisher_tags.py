@@ -182,6 +182,9 @@ def cmd_map():
         else:
             notes[note] += 1
     order = {t: i for i, t in enumerate(sb.OD_TABLES)}
+    # MERGE: evidence of rows outside this run (earlier passes, rows since placed) is kept as it is
+    mine = {l[0] for l in out}
+    out += [f for k, f in read3().items() if k not in mine]
     out.sort(key=lambda f: (order.get(f[1], 99), f[0]))
     with open(EVID3, 'w', encoding='utf-8') as f:
         f.write(HEAD3)
@@ -215,9 +218,9 @@ def cmd_plan(out):
         for r in sb.od_rows():
             e = ev.get(r['id'])
             key = '-'
-            if not r['collector'] and e and e[6] in ok:
-                key = f"{r['table']}_{e[6]}"
-                n[(r['table'], e[6])] += 1
+            if not r['placed'] and e and e[6] in ok:
+                key = sb.od_key(r, e[6])
+                n[(r['base'], e[6])] += 1
             f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
     for (t, s_), c in sorted(n.items()):
         print(f'{t:18s} {s_:18s} {c:6d}')

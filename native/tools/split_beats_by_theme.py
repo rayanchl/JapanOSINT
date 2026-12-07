@@ -514,11 +514,16 @@ def cmd_apply(plan, files):
             _, key, cat = plan[sid]
             if key == '-':
                 out.append(sep + row); continue
-            if re.search(r'\.collector\s*=', row):
+            fam = re.match(r'(.*?)(?:_\d+)?$', os.path.basename(f)[:-2]).group(1)
+            if re.search(r'\.collector\s*=\s*"' + re.escape(fam) + '"', row):
+                # batch 74: the generator wrote the family key; the subject key replaces it (nothing else changes)
+                row2, k = re.subn(r'(\.collector\s*=\s*)"' + re.escape(fam) + '"', lambda m: m.group(1) + f'"{key}"', row, count=1)
+            elif re.search(r'\.collector\s*=', row):
                 raise SystemExit(f'{f}: {sid} already names a collector')
-            row2, k = re.subn(r'\.category = "[^"]*",', f'.category = "{cat}", .collector = "{key}",', row, count=1)
+            else:
+                row2, k = re.subn(r'\.category = "[^"]*",', f'.category = "{cat}", .collector = "{key}",', row, count=1)
             if k != 1:
-                raise SystemExit(f'{f}: {sid}: category line not found')
+                raise SystemExit(f'{f}: {sid}: category/collector line not found')
             n += 1; out.append(sep + row2)
         if miss:
             raise SystemExit(f'{f}: {len(miss)} rows not in plan: {miss[:3]}')
@@ -585,7 +590,19 @@ import unicodedata
 
 OD_TABLES = ['hp3b63_euods', 'hp3b64_ckands', 'hp3b65_ckands', 'hp3b66_ckands', 'hp3b67_ckands',
              'hp3b64_ods', 'hp3b65_ods', 'hp3b66_ods', 'hp3b67_ods', 'hp3b66_socrata',
-             'hp3b67_socrata', 'hp3b67_ckanhost']
+             'hp3b67_socrata', 'hp3b67_ckanhost',
+             # batch 74 (2026-12-07): five files, ONE collector family `hp3b74_socrata_<subject>` (see od_base)
+             'hp3b74_socrata_1', 'hp3b74_socrata_2', 'hp3b74_socrata_3', 'hp3b74_socrata_4', 'hp3b74_socrata_5']
+
+
+def od_base(t):
+    """The collector family of a table file: hp3b74_socrata_3 -> hp3b74_socrata (a batch split over several
+    files keeps one collector per subject); every earlier table is its own family."""
+    return re.sub(r'_\d+$', '', t)
+
+
+# The distinct collector families, in table order (gen_collectors_def.py labels `<base>_<subject>`).
+OD_BASES = list(dict.fromkeys(od_base(t) for t in OD_TABLES))
 
 # subject: (group, label). The group names are the existing ones (gen_collectors_def.py).
 OD_SUBJECTS = {
@@ -699,23 +716,36 @@ OD_SHIP = set(OD_SUBJECTS)
 
 
 def od_rows():
+    """Every dataset row of the portal tables. r['base'] is its collector family; r['placed'] is true once
+    the row names a SUBJECT collector (batch 74 rows carry the family key itself, `hp3b74_socrata`, from
+    the generator: that is not a placement). JO_OD_ONLY=<prefix>[,<prefix>] restricts the walk to tables
+    whose name starts with one of them (the tools then touch only those rows)."""
+    only = [p for p in os.environ.get('JO_OD_ONLY', '').split(',') if p]
     for t in OD_TABLES:
+        if only and not any(t.startswith(p) for p in only):
+            continue
         for r in rows_full(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'collectors', 'pivot', 'table', t + '.c')):
             r['table'] = t
+            r['base'] = od_base(t)
+            r['placed'] = bool(r['collector']) and r['collector'] != r['base']
             yield r
+
+
+def od_key(r, subject):
+    return f"{r['base']}_{subject}"
 
 
 def cmd_od_plan(ship=None):
     ship = OD_SHIP if ship is None else ship
     tally = collections.Counter()
     for r in od_rows():
-        if r['collector']:
+        if r['placed']:
             print(f"{r['id']}\t{r['table']}\t-\t{r['cat']}")
             tally[(r['table'], '(already explicit)')] += 1
             continue
         s = od_subject(r['name'])
         if s in ship:
-            key = f"{r['table']}_{s}"
+            key = od_key(r, s)
         else:
             key = '-'
             s = '(left)'

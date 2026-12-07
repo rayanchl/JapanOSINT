@@ -53,7 +53,7 @@ def platform_of(r):
 
 def unplaced():
     for r in sb.od_rows():
-        if r['collector']:
+        if r['placed']:
             continue
         r['platform'], r['key'], r['host'] = platform_of(r)
         yield r
@@ -236,7 +236,8 @@ def ods_meta(host, hosts):
 
 
 TABLE_ORDER = ['hp3b67_socrata', 'hp3b66_socrata', 'hp3b64_ods', 'hp3b65_ods', 'hp3b64_ckands', 'hp3b65_ckands',
-               'hp3b66_ckands', 'hp3b63_euods', 'hp3b67_ckands', 'hp3b67_ods', 'hp3b66_ods', 'hp3b67_ckanhost']
+               'hp3b66_ckands', 'hp3b63_euods', 'hp3b67_ckands', 'hp3b67_ods', 'hp3b66_ods', 'hp3b67_ckanhost',
+               'hp3b74_socrata_1', 'hp3b74_socrata_2', 'hp3b74_socrata_3', 'hp3b74_socrata_4', 'hp3b74_socrata_5']
 BIG = 3000   # a listing bigger than this is read per row instead of whole
 
 
@@ -496,9 +497,9 @@ def cmd_plan(out):
         for r in sb.od_rows():
             e = ev.get(r['id'])
             key = '-'
-            if not r['collector'] and e and e[6] in ok:
-                key = f"{r['table']}_{e[6]}"
-                n[(r['table'], e[6])] += 1
+            if not r['placed'] and e and e[6] in ok:
+                key = sb.od_key(r, e[6])
+                n[(r['base'], e[6])] += 1
             f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
     for (t, s_), c in sorted(n.items()):
         print(f'{t:18s} {s_:18s} {c:6d}')

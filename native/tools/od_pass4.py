@@ -260,6 +260,8 @@ def cmd_map():
         out.append([r['id'], r['table'], r['platform'], r['host'], g, cat, tg, s, basis, ev, note, today])
         (placed.update([(g, s, basis)]) if s else notes.update([(g, note)]))
     order = {t: i for i, t in enumerate(sb.OD_TABLES)}
+    mine = {l[0] for l in out}
+    out += [f for k, f in read4().items() if k not in mine]       # MERGE: rows outside this run are kept as they are
     out.sort(key=lambda f: (f[4], order.get(f[1], 99), f[0]))
     with open(EVID4, 'w', encoding='utf-8') as f:
         f.write(HEAD4)
@@ -295,9 +297,9 @@ def cmd_plan(out):
         for r in sb.od_rows():
             e = ev.get(r['id'])
             key = '-'
-            if not r['collector'] and e and e[7] in ok:
-                key = f"{r['table']}_{e[7]}"
-                n[(r['table'], e[7])] += 1
+            if not r['placed'] and e and e[7] in ok:
+                key = sb.od_key(r, e[7])
+                n[(r['base'], e[7])] += 1
             f.write(f"{r['id']}\t{r['table']}\t{key}\t{r['cat']}\n")
     for (t, s_), c in sorted(n.items()):
         print(f'{t:18s} {s_:18s} {c:6d}')

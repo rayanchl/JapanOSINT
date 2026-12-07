@@ -89,7 +89,8 @@ def labels(cat, tags_s):
 
 def build():
     keys = set(re.findall(r'^COLLECTOR\("([^"]+)"', open(DEF, encoding='utf-8').read(), re.M))
-    home = {r['id']: (r['collector'] or r['table']) for r in sb.od_rows()}
+    rows = {r['id']: r for r in sb.od_rows()}
+    home = {k: (r['collector'] or r['base']) for k, r in rows.items()}
     lines, st = set(), collections.Counter()
     for l in open(pt.EVID3, encoding='utf-8'):
         if l.startswith('#') or l.startswith('id\t'):
@@ -113,7 +114,7 @@ def build():
             if (sid, subj) in EXCLUDED_ROWS:
                 st['excluded-row'] += 1
                 continue
-            key = table + '_' + subj
+            key = rows[sid]['base'] + '_' + subj
             if key not in keys:
                 st['no-collector:' + key] += 1
                 continue
