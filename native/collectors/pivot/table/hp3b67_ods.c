@@ -101,7 +101,7 @@ static const hp_source HP3B67_ODS[] = {
 
   { .id = "JO67_ODS_0A5F7F47CF", .name = "opendata.brussel.be - Statistiques démographiques",
     .name_ja = "opendata.brussel.be - Statistiques démographiques",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -620,7 +620,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_8F83B01703", .name = "opendata.brussel.be - Statistiques sur les produits et services "
       "délivrés aux citoyens par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Statistiques sur les produits et services délivrés aux citoyens par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_safety", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1125,7 +1125,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_3F3DE693B2", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2023 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2023 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1394,7 +1394,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DDBEDB866C", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2022 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2022 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1697,7 +1697,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_AA3814B7BA", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2024 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2024 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1714,7 +1714,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_1BDA0AB20B", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2019 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2019 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2593,7 +2593,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_A752DC1D3D", .name = "opendata.brussel.be - Projection 2012-2024 de l'évolution de la "
       "population bruxelloise (avec soldes)",
     .name_ja = "opendata.brussel.be - Projection 2012-2024 de l'évolution de la population bruxelloise (avec soldes)",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_population", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2768,7 +2768,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_DE906AE6FE", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2021 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2021 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3067,7 +3067,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_2E27CCEB42", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2020 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2020 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3462,7 +3462,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_AA79B9F98F", .name = "opendata.brussel.be - Espaces publics de séjour situés sur le "
       "territoire de la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Espaces publics de séjour situés sur le territoire de la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_culture", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3672,7 +3672,7 @@ static const hp_source HP3B67_ODS[] = {
   { .id = "JO67_ODS_CCD23B4AC5", .name = "opendata.brussel.be - Inventaire des subsides octroyés en 2025 "
       "par la Ville de Bruxelles",
     .name_ja = "opendata.brussel.be - Inventaire des subsides octroyés en 2025 par la Ville de Bruxelles",
-    .category = "open-data", .portal = "https://opendata.brussel.be/",
+    .category = "open-data", .collector = "hp3b67_ods_budget", .portal = "https://opendata.brussel.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

@@ -949,7 +949,7 @@ for _t in _OD_TABLES:
         LABELS[_k] = (f"{_pl}: {OD_SUBJECT_LABELS[_s][0]} datasets", f"{_pl}: {OD_SUBJECT_LABELS[_s][1]}データセット",
                       "Datasets of an open-data portal typed by title keywords "
                       "(tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) "
-                      "or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py).")
+                      "or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).")
 
 COUNTRY = {
     "ae": "UAE", "ar": "Argentina", "au": "Australia", "be": "Belgium", "bf": "Burkina Faso", "bh": "Bahrain",

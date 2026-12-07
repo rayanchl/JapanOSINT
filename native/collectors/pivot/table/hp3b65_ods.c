@@ -109,7 +109,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8A73D4D882", .name = "data.chateauroux-metropole.fr - Liste des prénoms donnés à "
       "Châteauroux en 2024",
     .name_ja = "data.chateauroux-metropole.fr - Liste des prénoms donnés à Châteauroux en 2024",
-    .category = "open-data", .portal = "https://data.chateauroux-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.chateauroux-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -521,7 +521,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_62A56CDBBA", .name = "data.occitanie.education.gouv.fr - Campus connectés",
     .name_ja = "data.occitanie.education.gouv.fr - Campus connectés",
-    .category = "open-data", .portal = "https://data.occitanie.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.occitanie.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1176,7 +1176,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_2FD2D33233", .name = "saintgermainlescorbeil-grandparissud.opendatasoft.com - Données "
       "essentielles Marchés Publics",
     .name_ja = "saintgermainlescorbeil-grandparissud.opendatasoft.com - Données essentielles Marchés Publics",
-    .category = "open-data", .portal = "https://saintgermainlescorbeil-grandparissud.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://saintgermainlescorbeil-grandparissud.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4296,7 +4296,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2D1C4239EB", .name = "data.brugge.be - subsidieregister",
     .name_ja = "data.brugge.be - subsidieregister",
-    .category = "open-data", .portal = "https://data.brugge.be/",
+    .category = "open-data", .collector = "hp3b65_ods_budget", .portal = "https://data.brugge.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5548,7 +5548,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_33A646D9B2", .name = "data.ville-bondoufle.fr - REGISTRE DES ARRETES - VILLE DE "
       "BONDOUFLE",
     .name_ja = "data.ville-bondoufle.fr - REGISTRE DES ARRETES - VILLE DE BONDOUFLE",
-    .category = "open-data", .portal = "https://data.ville-bondoufle.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.ville-bondoufle.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6387,7 +6387,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3DABE6253A", .name = "opendata.fluvius.be - Verbruiksgegevens per statistische sector "
       "met NACE sector en NACE subsector",
     .name_ja = "opendata.fluvius.be - Verbruiksgegevens per statistische sector met NACE sector en NACE subsector",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7518,7 +7518,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F921BEE3A7", .name = "data.saint-pierre-du-perray.fr - Arrêtés du Maire 2026 STPDP",
     .name_ja = "data.saint-pierre-du-perray.fr - Arrêtés du Maire 2026 STPDP",
-    .category = "open-data", .portal = "https://data.saint-pierre-du-perray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.saint-pierre-du-perray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7874,7 +7874,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_B5A984ED43", .name = "newexp-troussos.opendatasoft.com - lastfm-data",
     .name_ja = "newexp-troussos.opendatasoft.com - lastfm-data",
-    .category = "open-data", .portal = "https://newexp-troussos.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_culture", .portal = "https://newexp-troussos.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9574,7 +9574,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A57931559D", .name = "data.ville-bondoufle.fr - POINTS D'INTÉRÊT BONDOUFLE",
     .name_ja = "data.ville-bondoufle.fr - POINTS D'INTÉRÊT BONDOUFLE",
-    .category = "open-data", .portal = "https://data.ville-bondoufle.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.ville-bondoufle.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12726,7 +12726,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F595BC3DA4", .name = "data.stmalo-agglomeration.fr - Nombre annuel de mariages à "
       "Saint-Malo",
     .name_ja = "data.stmalo-agglomeration.fr - Nombre annuel de mariages à Saint-Malo",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13687,7 +13687,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8A00BDBCD3", .name = "www.opendata56.fr - Fichier des prénoms - Edition 2016 pour le "
       "département du Morbihan – copie",
     .name_ja = "www.opendata56.fr - Fichier des prénoms - Edition 2016 pour le département du Morbihan – copie",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14263,7 +14263,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_F8F0771CC0", .name = "opendata.fluvius.be - Aantal actieve allocatiepunten",
     .name_ja = "opendata.fluvius.be - Aantal actieve allocatiepunten",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14281,7 +14281,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3F9EFFFB6C", .name = "data.pays-de-la-loire.education.gouv.fr - Indices de position "
       "sociale (à partir de la rentrée 2023)",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Indices de position sociale (à partir de la rentrée 2023)",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14559,7 +14559,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_2B4F0C40C1", .name = "epn-agglo.opendatasoft.com - Wifi Smart Evreux",
     .name_ja = "epn-agglo.opendatasoft.com - Wifi Smart Evreux",
-    .category = "open-data", .portal = "https://epn-agglo.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_telecom", .portal = "https://epn-agglo.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16974,7 +16974,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_3B33A6BE6F", .name = "observatoire-climat.toulouse-metropole.fr - Taux de "
       "renouvellement des réseaux d'eau et d'assainissement",
     .name_ja = "observatoire-climat.toulouse-metropole.fr - Taux de renouvellement des réseaux d'eau et d'assainissement",
-    .category = "open-data", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://observatoire-climat.toulouse-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17418,7 +17418,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_DE3D994326", .name = "data.combs-la-ville.fr - Prénoms de Combs-la-Villais nés depuis "
       "2013",
     .name_ja = "data.combs-la-ville.fr - Prénoms de Combs-la-Villais nés depuis 2013",
-    .category = "open-data", .portal = "https://data.combs-la-ville.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.combs-la-ville.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17931,7 +17931,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C9A6716914", .name = "opendata.fluvius.be - Verbruiksgegevens per straat",
     .name_ja = "opendata.fluvius.be - Verbruiksgegevens per straat",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17950,7 +17950,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_89482C60EC", .name = "data.pays-de-la-loire.education.gouv.fr - Territoires Label E3D",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Territoires Label E3D",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18873,7 +18873,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A3223008AE", .name = "prc.digitalwallonia.be - Liste projets Last mile",
     .name_ja = "prc.digitalwallonia.be - Liste projets Last mile",
-    .category = "open-data", .portal = "https://prc.digitalwallonia.be/",
+    .category = "open-data", .collector = "hp3b65_ods_telecom", .portal = "https://prc.digitalwallonia.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20893,7 +20893,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_4CD39C1F57", .name = "www.opendata56.fr - Fichier des prénoms - Edition 2016 pour le "
       "département du Morbihan",
     .name_ja = "www.opendata56.fr - Fichier des prénoms - Edition 2016 pour le département du Morbihan",
-    .category = "open-data", .portal = "https://www.opendata56.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://www.opendata56.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22593,7 +22593,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_40935B6A89", .name = "data.saint-pierre-du-perray.fr - ARRETES DU MAIRE 2020 - "
       "SERVICES TECHNIQUES",
     .name_ja = "data.saint-pierre-du-perray.fr - ARRETES DU MAIRE 2020 - SERVICES TECHNIQUES",
-    .category = "open-data", .portal = "https://data.saint-pierre-du-perray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.saint-pierre-du-perray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22614,7 +22614,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E5DF8D8714", .name = "sedif.opendatasoft.com - Données générales par commune",
     .name_ja = "sedif.opendatasoft.com - Données générales par commune",
-    .category = "open-data", .portal = "https://sedif.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://sedif.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23242,7 +23242,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_00BA04DBA2", .name = "data.lamayenne.fr - Liste des villes bénéficiaires du programme "
       "petites villes de demain, en Mayenne",
     .name_ja = "data.lamayenne.fr - Liste des villes bénéficiaires du programme petites villes de demain, en Mayenne",
-    .category = "open-data", .portal = "https://data.lamayenne.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.lamayenne.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24825,7 +24825,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_78501E756F", .name = "opendata.fluvius.be - Totaal gealloceerd volume",
     .name_ja = "opendata.fluvius.be - Totaal gealloceerd volume",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25550,7 +25550,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_859082D059", .name = "data.bmcc.nsw.gov.au - Sustainability - MOVE",
     .name_ja = "data.bmcc.nsw.gov.au - Sustainability - MOVE",
-    .category = "open-data", .portal = "https://data.bmcc.nsw.gov.au/",
+    .category = "open-data", .collector = "hp3b65_ods_transport", .portal = "https://data.bmcc.nsw.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25695,7 +25695,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_67514E6271", .name = "birdz.opendatasoft.com - Référentiel des Captages d'Alimentation "
       "en Eau Potable - AEP",
     .name_ja = "birdz.opendatasoft.com - Référentiel des Captages d'Alimentation en Eau Potable - AEP",
-    .category = "open-data", .portal = "https://birdz.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://birdz.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26289,7 +26289,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_C3E84F417F", .name = "data.chateauroux-metropole.fr - Liste des prénoms donnés à "
       "Châteauroux en 2023",
     .name_ja = "data.chateauroux-metropole.fr - Liste des prénoms donnés à Châteauroux en 2023",
-    .category = "open-data", .portal = "https://data.chateauroux-metropole.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.chateauroux-metropole.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26666,7 +26666,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_24EA876A41", .name = "data.gers.fr - Structures en charge de l'assainissement "
       "collectif des eaux usées par commune du SAGE NRG",
     .name_ja = "data.gers.fr - Structures en charge de l'assainissement collectif des eaux usées par commune du SAGE NRG",
-    .category = "open-data", .portal = "https://data.gers.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.gers.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27973,7 +27973,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CF1CF8BF01", .name = "data.etiolles.fr - Arrêtés municipaux - 2026",
     .name_ja = "data.etiolles.fr - Arrêtés municipaux - 2026",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29662,7 +29662,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5C5D25CBB1", .name = "data.tco.re - Les stations des eaux usées du Territoire de "
       "l'Ouest",
     .name_ja = "data.tco.re - Les stations des eaux usées du Territoire de l'Ouest",
-    .category = "open-data", .portal = "https://data.tco.re/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://data.tco.re/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31065,7 +31065,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A3E73017FB", .name = "data.pays-de-la-loire.education.gouv.fr - Etablissements Label "
       "E3D",
     .name_ja = "data.pays-de-la-loire.education.gouv.fr - Etablissements Label E3D",
-    .category = "open-data", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_education", .portal = "https://data.pays-de-la-loire.education.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32502,7 +32502,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_5315C38ACF", .name = "data.stmalo-agglomeration.fr - Prénoms donnés aux enfants nés à "
       "Saint-Malo",
     .name_ja = "data.stmalo-agglomeration.fr - Prénoms donnés aux enfants nés à Saint-Malo",
-    .category = "open-data", .portal = "https://data.stmalo-agglomeration.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.stmalo-agglomeration.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33868,7 +33868,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_49D941EBAD", .name = "data.etiolles.fr - Arrêtés municipaux - 2025",
     .name_ja = "data.etiolles.fr - Arrêtés municipaux - 2025",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33909,7 +33909,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_C178EB5386", .name = "opendata.fluvius.be - Aantal digitale meters met prepaid",
     .name_ja = "opendata.fluvius.be - Aantal digitale meters met prepaid",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34859,7 +34859,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_5A62AD0DB3", .name = "data.saint-pierre-du-perray.fr - Arrêtés du Maire 2025 STPDP",
     .name_ja = "data.saint-pierre-du-perray.fr - Arrêtés du Maire 2025 STPDP",
-    .category = "open-data", .portal = "https://data.saint-pierre-du-perray.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.saint-pierre-du-perray.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36686,7 +36686,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_07A42A8D7A", .name = "data.etiolles.fr - Arrêtés municipaux - 2023",
     .name_ja = "data.etiolles.fr - Arrêtés municipaux - 2023",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40353,7 +40353,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_E017B8E39E", .name = "cachan.opendatasoft.com - Prénoms 2015-2020",
     .name_ja = "cachan.opendatasoft.com - Prénoms 2015-2020",
-    .category = "open-data", .portal = "https://cachan.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://cachan.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40475,7 +40475,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9AC2CB35DF", .name = "northernpowergrid.opendatasoft.com - Technical Limits",
     .name_ja = "northernpowergrid.opendatasoft.com - Technical Limits",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42368,7 +42368,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_1EC498AA55", .name = "codeforcary.opendatasoft.com - Cary Building Inspections",
     .name_ja = "codeforcary.opendatasoft.com - Cary Building Inspections",
-    .category = "open-data", .portal = "https://codeforcary.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_housing_planning", .portal = "https://codeforcary.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43747,7 +43747,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CA729BE54A", .name = "www.e-zybw.be - Nombre habitants par commune du Brabant wallon - "
       "2026",
     .name_ja = "www.e-zybw.be - Nombre habitants par commune du Brabant wallon - 2026",
-    .category = "open-data", .portal = "https://www.e-zybw.be/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://www.e-zybw.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44416,7 +44416,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_CB3ECE5672", .name = "data.etiolles.fr - Arrêtés municipaux - 2022",
     .name_ja = "data.etiolles.fr - Arrêtés municipaux - 2022",
-    .category = "open-data", .portal = "https://data.etiolles.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_government", .portal = "https://data.etiolles.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45052,7 +45052,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_F1F5636CC0", .name = "acoss.opendatasoft.com - Nombre trimestriel de travailleurs "
       "indépendants actifs",
     .name_ja = "acoss.opendatasoft.com - Nombre trimestriel de travailleurs indépendants actifs",
-    .category = "open-data", .portal = "https://acoss.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://acoss.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45271,7 +45271,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_53375266DC", .name = "data.meudon.fr - Liste des prénoms",
     .name_ja = "data.meudon.fr - Liste des prénoms",
-    .category = "open-data", .portal = "https://data.meudon.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_population", .portal = "https://data.meudon.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45307,7 +45307,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_12EE4590AF", .name = "open.urssaf.fr - Nombre trimestriel de travailleurs indépendants "
       "actifs",
     .name_ja = "open.urssaf.fr - Nombre trimestriel de travailleurs indépendants actifs",
-    .category = "open-data", .portal = "https://open.urssaf.fr/",
+    .category = "open-data", .collector = "hp3b65_ods_economy", .portal = "https://open.urssaf.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51240,7 +51240,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9622A65FF7", .name = "opendata.fluvius.be - Aantal actieve toegangspunten",
     .name_ja = "opendata.fluvius.be - Aantal actieve toegangspunten",
-    .category = "open-data", .portal = "https://opendata.fluvius.be/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://opendata.fluvius.be/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51545,7 +51545,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_0EA124AD30", .name = "ssentransmission.opendatasoft.com - ETYS 23 (2023/24) – SSEN "
       "Transmission – Circuits",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 23 (2023/24) – SSEN Transmission – Circuits",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51567,7 +51567,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_1099B59C45", .name = "northernpowergrid.opendatasoft.com - Smart Meter Penetration "
       "Volumes",
     .name_ja = "northernpowergrid.opendatasoft.com - Smart Meter Penetration Volumes",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51713,7 +51713,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_31948B381D", .name = "ssentransmission.opendatasoft.com - ETYS 24 Year 01 (2024/25) – "
       "SSEN Transmission – Fault Levels (Summer)",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 24 Year 01 (2024/25) – SSEN Transmission – Fault Levels (Summer)",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51837,7 +51837,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_53FBABF791", .name = "northernpowergrid.opendatasoft.com - Flexibility Dispatch by EHV "
       "Zone",
     .name_ja = "northernpowergrid.opendatasoft.com - Flexibility Dispatch by EHV Zone",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51858,7 +51858,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_58F90C64FA", .name = "ssentransmission.opendatasoft.com - ETYS 23 Year 01 (2023/24) – "
       "SSEN Transmission – Fault Levels (Winter)",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 23 Year 01 (2023/24) – SSEN Transmission – Fault Levels (Winter)",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51963,7 +51963,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_73A59DFE34", .name = "northernpowergrid.opendatasoft.com - LV Underground Cables",
     .name_ja = "northernpowergrid.opendatasoft.com - LV Underground Cables",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52049,7 +52049,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_8AE887E515", .name = "ssentransmission.opendatasoft.com - ETYS 24 Year 09 (2032/33) – "
       "SSEN Transmission – Fault Levels (Winter)",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 24 Year 09 (2032/33) – SSEN Transmission – Fault Levels (Winter)",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52131,7 +52131,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_9E8F817E51", .name = "northernpowergrid.opendatasoft.com - HV Underground Cables",
     .name_ja = "northernpowergrid.opendatasoft.com - HV Underground Cables",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52171,7 +52171,7 @@ static const hp_source HP3B65_ODS[] = {
 
   { .id = "JO65_EUODS_A09209BEEB", .name = "northernpowergrid.opendatasoft.com - EHV Overhead Feeders",
     .name_ja = "northernpowergrid.opendatasoft.com - EHV Overhead Feeders",
-    .category = "open-data", .portal = "https://northernpowergrid.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://northernpowergrid.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52191,7 +52191,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_A309FB2048", .name = "ssentransmission.opendatasoft.com - ETYS 23 Year 06 (2028/29) – "
       "SSEN Transmission – Fault Levels (Winter)",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 23 Year 06 (2028/29) – SSEN Transmission – Fault Levels (Winter)",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52385,7 +52385,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_CA1F5E9BBE", .name = "ssentransmission.opendatasoft.com - ETYS 22 Year 10 (2031/32) – "
       "SSEN Transmission – Fault Levels (Winter)",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 22 Year 10 (2031/32) – SSEN Transmission – Fault Levels (Winter)",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -52468,7 +52468,7 @@ static const hp_source HP3B65_ODS[] = {
   { .id = "JO65_EUODS_E5F613D1A9", .name = "ssentransmission.opendatasoft.com - ETYS 22 Year 01 (2022/23) – "
       "SSEN Transmission – Fault Levels (Winter)",
     .name_ja = "ssentransmission.opendatasoft.com - ETYS 22 Year 01 (2022/23) – SSEN Transmission – Fault Levels (Winter)",
-    .category = "open-data", .portal = "https://ssentransmission.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b65_ods_energy_utilities", .portal = "https://ssentransmission.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

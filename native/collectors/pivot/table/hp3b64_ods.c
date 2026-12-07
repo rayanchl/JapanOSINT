@@ -644,7 +644,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_FDDCFBF5BF", .name = "spi-digitalwallonia.opendatasoft.com — Provinces belges - "
       "Limites administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Provinces belges - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -747,7 +747,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_BDBD95F692", .name = "cityofsalinas.opendatasoft.com — Vegetation - Low Vegetation "
       "2024",
     .name_ja = "cityofsalinas.opendatasoft.com — Vegetation - Low Vegetation 2024",
-    .category = "open-data", .portal = "https://cityofsalinas.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://cityofsalinas.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1538,7 +1538,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_E8D30A857B", .name = "spi-digitalwallonia.opendatasoft.com — Communes belges - Limites "
       "administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Communes belges - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1559,7 +1559,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_2A1978DCDA", .name = "daten.stadt.sg.ch — Legislaturziele Stadt St.Gallen",
     .name_ja = "daten.stadt.sg.ch — Legislaturziele Stadt St.Gallen",
-    .category = "open-data", .portal = "https://daten.stadt.sg.ch/",
+    .category = "open-data", .collector = "hp3b64_ods_government", .portal = "https://daten.stadt.sg.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1600,7 +1600,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_E9AE4AB9C3", .name = "transparencia.sns.gov.pt — Formação Médica / Médicos "
       "Recém-Especialistas",
     .name_ja = "transparencia.sns.gov.pt — Formação Médica / Médicos Recém-Especialistas",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2514,7 +2514,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_BBBF8B4188", .name = "spi-digitalwallonia.opendatasoft.com — Régions belges - Limites "
       "administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Régions belges - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2580,7 +2580,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_550C447801", .name = "transparencia.sns.gov.pt — Chamadas de Emergência Transferidas "
       "para o SNS24",
     .name_ja = "transparencia.sns.gov.pt — Chamadas de Emergência Transferidas para o SNS24",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4312,7 +4312,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_60F6B447A2", .name = "spi-digitalwallonia.opendatasoft.com — Belgique - Limites "
       "administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Belgique - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4371,7 +4371,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_7269C4192C", .name = "transparencia.sns.gov.pt — Formação Médica / Vagas para Formação "
       "Geral (Internato Médico)",
     .name_ja = "transparencia.sns.gov.pt — Formação Médica / Vagas para Formação Geral (Internato Médico)",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4767,7 +4767,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_94DB51BEA6", .name = "odisse.santepubliquefrance.fr — Tabac : Prévalence selon le sexe",
     .name_ja = "odisse.santepubliquefrance.fr — Tabac : Prévalence selon le sexe",
-    .category = "open-data", .portal = "https://odisse.santepubliquefrance.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://odisse.santepubliquefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5639,7 +5639,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_143F4EEEEB", .name = "odisse.santepubliquefrance.fr — Tabac : Prévalence selon la "
       "situation professionnelle",
     .name_ja = "odisse.santepubliquefrance.fr — Tabac : Prévalence selon la situation professionnelle",
-    .category = "open-data", .portal = "https://odisse.santepubliquefrance.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://odisse.santepubliquefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5894,7 +5894,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_0079753B63", .name = "openenergyhub.ornl.gov — Historic Geomac Perimeters, All Years, "
       "2000-2018",
     .name_ja = "openenergyhub.ornl.gov — Historic Geomac Perimeters, All Years, 2000-2018",
-    .category = "open-data", .portal = "https://openenergyhub.ornl.gov/",
+    .category = "open-data", .collector = "hp3b64_ods_safety", .portal = "https://openenergyhub.ornl.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6149,7 +6149,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_D1417B7E04", .name = "transparencia.sns.gov.pt — Dispensa de Medicamentos",
     .name_ja = "transparencia.sns.gov.pt — Dispensa de Medicamentos",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7893,7 +7893,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_036AEBE956", .name = "spi-digitalwallonia.opendatasoft.com — Quartiers statistiques "
       "wallons - Limites administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Quartiers statistiques wallons - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8316,7 +8316,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_0F29726E3C", .name = "data.leicester.gov.uk — Accounts Payable - Supplier payments "
       "summary",
     .name_ja = "data.leicester.gov.uk — Accounts Payable - Supplier payments summary",
-    .category = "open-data", .portal = "https://data.leicester.gov.uk/",
+    .category = "open-data", .collector = "hp3b64_ods_budget", .portal = "https://data.leicester.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9076,7 +9076,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_2B6B3F5EF5", .name = "cityobservatory.birmingham.gov.uk — 4G premises: signal from 3 "
       "operators - WMCA",
     .name_ja = "cityobservatory.birmingham.gov.uk — 4G premises: signal from 3 operators - WMCA",
-    .category = "open-data", .portal = "https://cityobservatory.birmingham.gov.uk/",
+    .category = "open-data", .collector = "hp3b64_ods_telecom", .portal = "https://cityobservatory.birmingham.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9747,7 +9747,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_8659E2F39F", .name = "transparencia.sns.gov.pt — Evolução Mensal do Stock da Reserva "
       "Estratégica de Medicamentos",
     .name_ja = "transparencia.sns.gov.pt — Evolução Mensal do Stock da Reserva Estratégica de Medicamentos",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10993,7 +10993,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_090370C4AC", .name = "www.data.gov.bh — Natural Increase Rate",
     .name_ja = "www.data.gov.bh — Natural Increase Rate",
-    .category = "open-data", .portal = "https://www.data.gov.bh/",
+    .category = "open-data", .collector = "hp3b64_ods_population", .portal = "https://www.data.gov.bh/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11517,7 +11517,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_5E5D30D8AF", .name = "daten.stadt.sg.ch — Handlungsfelder Stadt St.Gallen",
     .name_ja = "daten.stadt.sg.ch — Handlungsfelder Stadt St.Gallen",
-    .category = "open-data", .portal = "https://daten.stadt.sg.ch/",
+    .category = "open-data", .collector = "hp3b64_ods_government", .portal = "https://daten.stadt.sg.ch/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16048,7 +16048,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_F7FF78FF3E", .name = "spi-digitalwallonia.opendatasoft.com — Secteurs statistiques "
       "belges - Limites administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Secteurs statistiques belges - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17778,7 +17778,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_9B30A4FD79", .name = "data.blois.agglopolys.fr — Agglopolys - marches publics 2024 < "
       "40 000 € HT",
     .name_ja = "data.blois.agglopolys.fr — Agglopolys - marches publics 2024 < 40 000 € HT",
-    .category = "open-data", .portal = "https://data.blois.agglopolys.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_budget", .portal = "https://data.blois.agglopolys.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20437,7 +20437,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_493865E67C", .name = "opendata.ha-py.fr — Installations de production et de stockage "
       "d'électricité dans les Hautes-Pyrénées (au 31/12/2024)",
     .name_ja = "opendata.ha-py.fr — Installations de production et de stockage d'électricité dans les Hautes-Pyrénées (au 31/12/2024)",
-    .category = "open-data", .portal = "https://opendata.ha-py.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_energy_utilities", .portal = "https://opendata.ha-py.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20460,7 +20460,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_FC13A33492", .name = "openenergyhub.ornl.gov — WFIGS Current Interagency Fire "
       "Perimeters",
     .name_ja = "openenergyhub.ornl.gov — WFIGS Current Interagency Fire Perimeters",
-    .category = "open-data", .portal = "https://openenergyhub.ornl.gov/",
+    .category = "open-data", .collector = "hp3b64_ods_safety", .portal = "https://openenergyhub.ornl.gov/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24306,7 +24306,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_8628B42108", .name = "spi-digitalwallonia.opendatasoft.com — Arrondissements belges - "
       "Limites administratives",
     .name_ja = "spi-digitalwallonia.opendatasoft.com — Arrondissements belges - Limites administratives",
-    .category = "open-data", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_geo", .portal = "https://spi-digitalwallonia.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24363,7 +24363,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_1CECCAB012", .name = "transparencia.sns.gov.pt — Unidades Funcionais",
     .name_ja = "transparencia.sns.gov.pt — Unidades Funcionais",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24775,7 +24775,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_BC8FE4EDB9", .name = "opendata.rhein-kreis-neuss.de — Rhein-Kreis Neuss: 2018 "
       "Arbeitsmarkt im Überblick",
     .name_ja = "opendata.rhein-kreis-neuss.de — Rhein-Kreis Neuss: 2018 Arbeitsmarkt im Überblick",
-    .category = "open-data", .portal = "https://opendata.rhein-kreis-neuss.de/",
+    .category = "open-data", .collector = "hp3b64_ods_economy", .portal = "https://opendata.rhein-kreis-neuss.de/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27089,7 +27089,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_118ED781BE", .name = "cityofsalinas.opendatasoft.com — Vegetation - Low Vegetation "
       "(0.5m-2m) 2025",
     .name_ja = "cityofsalinas.opendatasoft.com — Vegetation - Low Vegetation (0.5m-2m) 2025",
-    .category = "open-data", .portal = "https://cityofsalinas.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://cityofsalinas.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27942,7 +27942,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_F4AE74A382", .name = "transparencia.sns.gov.pt — Contactos de Enfermagem nos Cuidados "
       "de Saúde Primários",
     .name_ja = "transparencia.sns.gov.pt — Contactos de Enfermagem nos Cuidados de Saúde Primários",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28914,7 +28914,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_F6E703D50C", .name = "cityofsalinas.opendatasoft.com — Vegetation - Low Vegetation "
       "2023",
     .name_ja = "cityofsalinas.opendatasoft.com — Vegetation - Low Vegetation 2023",
-    .category = "open-data", .portal = "https://cityofsalinas.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://cityofsalinas.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30441,7 +30441,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_FE4A2FB706", .name = "opendata.wuerzburg.de — wiz_gesundheit_und_soziales",
     .name_ja = "opendata.wuerzburg.de — wiz_gesundheit_und_soziales",
-    .category = "open-data", .portal = "https://opendata.wuerzburg.de/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://opendata.wuerzburg.de/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32215,7 +32215,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_5DAAB1EC82", .name = "opendata.ha-py.fr — Installations de production et de stockage "
       "d'électricité dans les Hautes-Pyrénées (au 30/11/2025)",
     .name_ja = "opendata.ha-py.fr — Installations de production et de stockage d'électricité dans les Hautes-Pyrénées (au 30/11/2025)",
-    .category = "open-data", .portal = "https://opendata.ha-py.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_energy_utilities", .portal = "https://opendata.ha-py.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37056,7 +37056,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_F2DFA01BB2", .name = "transparencia.sns.gov.pt — Saúde Oral",
     .name_ja = "transparencia.sns.gov.pt — Saúde Oral",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -45410,7 +45410,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_EE95E90ADC", .name = "odisse.santepubliquefrance.fr — Tabac : Prévalence selon le "
       "revenu",
     .name_ja = "odisse.santepubliquefrance.fr — Tabac : Prévalence selon le revenu",
-    .category = "open-data", .portal = "https://odisse.santepubliquefrance.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://odisse.santepubliquefrance.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46138,7 +46138,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_49CAE4ACF6", .name = "cityobservatory.birmingham.gov.uk — 4G premises: signal from 2 "
       "operators - WMCA",
     .name_ja = "cityobservatory.birmingham.gov.uk — 4G premises: signal from 2 operators - WMCA",
-    .category = "open-data", .portal = "https://cityobservatory.birmingham.gov.uk/",
+    .category = "open-data", .collector = "hp3b64_ods_telecom", .portal = "https://cityobservatory.birmingham.gov.uk/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46429,7 +46429,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_8BDA56528B", .name = "data.drees.solidarites-sante.gouv.fr — ISD - Personnes âgées",
     .name_ja = "data.drees.solidarites-sante.gouv.fr — ISD - Personnes âgées",
-    .category = "open-data", .portal = "https://data.drees.solidarites-sante.gouv.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://data.drees.solidarites-sante.gouv.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46528,7 +46528,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_31C1F937C2", .name = "opendata.ha-py.fr — Stations d’épurations des Hautes-Pyrénées",
     .name_ja = "opendata.ha-py.fr — Stations d’épurations des Hautes-Pyrénées",
-    .category = "open-data", .portal = "https://opendata.ha-py.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_energy_utilities", .portal = "https://opendata.ha-py.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46796,7 +46796,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_289EB0628C", .name = "transparencia.sns.gov.pt — Utentes Inscritos em Cuidados de "
       "Saúde Primários",
     .name_ja = "transparencia.sns.gov.pt — Utentes Inscritos em Cuidados de Saúde Primários",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48313,7 +48313,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_6AA6309790", .name = "opendata.wuerzburg.de — Migration - Kommunalstatistik",
     .name_ja = "opendata.wuerzburg.de — Migration - Kommunalstatistik",
-    .category = "open-data", .portal = "https://opendata.wuerzburg.de/",
+    .category = "open-data", .collector = "hp3b64_ods_population", .portal = "https://opendata.wuerzburg.de/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -48493,7 +48493,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_60C641E1D9", .name = "transparencia.sns.gov.pt — Evolução Mensal da Distribuição da "
       "Reserva Estratégica de Medicamentos",
     .name_ja = "transparencia.sns.gov.pt — Evolução Mensal da Distribuição da Reserva Estratégica de Medicamentos",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_health", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50213,7 +50213,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_19A8F0DFE3", .name = "transparencia.sns.gov.pt — Acordos Quadro e Sistemas de "
       "Aquisição Dinâmicos na área de Bens e Serviços da Saúde",
     .name_ja = "transparencia.sns.gov.pt — Acordos Quadro e Sistemas de Aquisição Dinâmicos na área de Bens e Serviços da Saúde",
-    .category = "open-data", .portal = "https://transparencia.sns.gov.pt/",
+    .category = "open-data", .collector = "hp3b64_ods_budget", .portal = "https://transparencia.sns.gov.pt/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50296,7 +50296,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_05A1DCFDA9", .name = "spenergynetworks.opendatasoft.com — Smart Meter Penetration "
       "(SPEN_022) Data Quality Checks",
     .name_ja = "spenergynetworks.opendatasoft.com — Smart Meter Penetration (SPEN_022) Data Quality Checks",
-    .category = "open-data", .portal = "https://spenergynetworks.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_energy_utilities", .portal = "https://spenergynetworks.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50400,7 +50400,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_10B920FE97", .name = "spenergynetworks.opendatasoft.com — SPD Primary Substation "
       "Polygons",
     .name_ja = "spenergynetworks.opendatasoft.com — SPD Primary Substation Polygons",
-    .category = "open-data", .portal = "https://spenergynetworks.opendatasoft.com/",
+    .category = "open-data", .collector = "hp3b64_ods_energy_utilities", .portal = "https://spenergynetworks.opendatasoft.com/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

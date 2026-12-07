@@ -591,7 +591,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_C4826B0F69", .name = "humboldtgov.data.socrata.com - Humboldt County Measure Z",
     .name_ja = "humboldtgov.data.socrata.com - Humboldt County Measure Z",
-    .category = "open-data", .portal = "https://humboldtgov.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://humboldtgov.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -1969,7 +1969,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_FBB63F41B5", .name = "camden.demo.socrata.com - Planning Applications",
     .name_ja = "camden.demo.socrata.com - Planning Applications",
-    .category = "open-data", .portal = "https://camden.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://camden.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3332,7 +3332,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_0BDC40385B", .name = "mi-treasury.data.socrata.com - layer_0",
     .name_ja = "mi-treasury.data.socrata.com - layer_0",
-    .category = "open-data", .portal = "https://mi-treasury.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_education", .portal = "https://mi-treasury.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4019,7 +4019,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_36966B9BDA", .name = "nih-ncats.data.socrata.com - N3C Contributing Sites",
     .name_ja = "nih-ncats.data.socrata.com - N3C Contributing Sites",
-    .category = "open-data", .portal = "https://nih-ncats.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_health", .portal = "https://nih-ncats.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5701,7 +5701,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_59762E3833", .name = "opendata-augusta.data.socrata.com - CountyDistrict",
     .name_ja = "opendata-augusta.data.socrata.com - CountyDistrict",
-    .category = "open-data", .portal = "https://opendata-augusta.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_government", .portal = "https://opendata-augusta.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6407,7 +6407,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_A97EC9F919", .name = "data.honolulu.gov - Building Permits - January 1, 2005 through "
       "June 30, 2025",
     .name_ja = "data.honolulu.gov - Building Permits - January 1, 2005 through June 30, 2025",
-    .category = "open-data", .portal = "https://data.honolulu.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://data.honolulu.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -7938,7 +7938,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_79B92BA813", .name = "data.wcad.org - Texas A&M Housing Activity for Williamson County "
       "2024",
     .name_ja = "data.wcad.org - Texas A&M Housing Activity for Williamson County 2024",
-    .category = "open-data", .portal = "https://data.wcad.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://data.wcad.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8799,7 +8799,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_7A624EF387", .name = "citydata.mesaaz.gov - Homeless Services Program Demographics",
     .name_ja = "citydata.mesaaz.gov - Homeless Services Program Demographics",
-    .category = "open-data", .portal = "https://citydata.mesaaz.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://citydata.mesaaz.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8820,7 +8820,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_19809ED42C", .name = "usc.data.socrata.com - Computer & Internet Access (CV)",
     .name_ja = "usc.data.socrata.com - Computer & Internet Access (CV)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_telecom", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10383,7 +10383,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_B38B1EC508", .name = "austin-metro.demo.socrata.com - Issued Construction Permits - "
       "2017",
     .name_ja = "austin-metro.demo.socrata.com - Issued Construction Permits - 2017",
-    .category = "open-data", .portal = "https://austin-metro.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://austin-metro.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11984,7 +11984,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_9CB3307294", .name = "performance.princegeorgescountymd.gov - 110- FY 2019 Proposed, "
       "Performance Metrics, Obj 4.1",
     .name_ja = "performance.princegeorgescountymd.gov - 110- FY 2019 Proposed, Performance Metrics, Obj 4.1",
-    .category = "open-data", .portal = "https://performance.princegeorgescountymd.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://performance.princegeorgescountymd.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14247,7 +14247,7 @@ static const hp_source HP3B67_SOCRATA[] = {
       "servings of fruits and vegetables per day, New Jersey, by year: "
       "Beginning 2011",
     .name_ja = "healthdata.nj.gov - Percent of adults consuming five or more servings of fruits and vegetables per day, New Jersey, by year: Beginning 2011",
-    .category = "open-data", .portal = "https://healthdata.nj.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_health", .portal = "https://healthdata.nj.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14692,7 +14692,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_FF723CC1AE", .name = "kc-performance.demo.socrata.com - 2010 U. S. Census Population "
       "Counts King County And Its Cities April 1 2010",
     .name_ja = "kc-performance.demo.socrata.com - 2010 U. S. Census Population Counts King County And Its Cities April 1 2010",
-    .category = "open-data", .portal = "https://kc-performance.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://kc-performance.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17165,7 +17165,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_C658F076CB", .name = "austin-metro.demo.socrata.com - Building Permits BLDS Standard_2",
     .name_ja = "austin-metro.demo.socrata.com - Building Permits BLDS Standard_2",
-    .category = "open-data", .portal = "https://austin-metro.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://austin-metro.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17737,7 +17737,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_9238A7934C", .name = "parkeronline.data.socrata.com - CIP 2 Dataset",
     .name_ja = "parkeronline.data.socrata.com - CIP 2 Dataset",
-    .category = "open-data", .portal = "https://parkeronline.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://parkeronline.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18863,7 +18863,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_14F702EC9D", .name = "data.nj.gov - NJ Mayors Directory",
     .name_ja = "data.nj.gov - NJ Mayors Directory",
-    .category = "open-data", .portal = "https://data.nj.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_government", .portal = "https://data.nj.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21416,7 +21416,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_2D6700858B", .name = "data.mo.gov - New Liquor Licenses",
     .name_ja = "data.mo.gov - New Liquor Licenses",
-    .category = "open-data", .portal = "https://data.mo.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_health", .portal = "https://data.mo.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21521,7 +21521,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_FCE85E6E79", .name = "data.cityofnewyork.us - Film Permits",
     .name_ja = "data.cityofnewyork.us - Film Permits",
-    .category = "open-data", .portal = "https://data.cityofnewyork.us/",
+    .category = "open-data", .collector = "hp3b67_socrata_culture", .portal = "https://data.cityofnewyork.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22834,7 +22834,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_A1F39B9055", .name = "www.transparentrichmond.org - Richmond Water Consumption Data",
     .name_ja = "www.transparentrichmond.org - Richmond Water Consumption Data",
-    .category = "open-data", .portal = "https://www.transparentrichmond.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_energy_utilities", .portal = "https://www.transparentrichmond.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25526,7 +25526,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_08A3A40CEC", .name = "camden.demo.socrata.com - Census KS102 EW - RM Test",
     .name_ja = "camden.demo.socrata.com - Census KS102 EW - RM Test",
-    .category = "open-data", .portal = "https://camden.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://camden.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28224,7 +28224,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_4FAFE7EE3D", .name = "carsoncity.data.socrata.com - Bureau Of Labor Statistics",
     .name_ja = "carsoncity.data.socrata.com - Bureau Of Labor Statistics",
-    .category = "open-data", .portal = "https://carsoncity.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_economy", .portal = "https://carsoncity.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30779,7 +30779,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_A2ADAEBE09", .name = "columbiasc.data.socrata.com - Council Districts",
     .name_ja = "columbiasc.data.socrata.com - Council Districts",
-    .category = "open-data", .portal = "https://columbiasc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_geo", .portal = "https://columbiasc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32823,7 +32823,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_C3E6D644BB", .name = "siouxfalls.data.socrata.com - Building Inspection Districts_data",
     .name_ja = "siouxfalls.data.socrata.com - Building Inspection Districts_data",
-    .category = "open-data", .portal = "https://siouxfalls.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://siouxfalls.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33520,7 +33520,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_7F4FBC6004", .name = "usc.data.socrata.com - Affordable Housing (CV)",
     .name_ja = "usc.data.socrata.com - Affordable Housing (CV)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37278,7 +37278,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_7DB6CC32D3", .name = "coa-internal.demo.socrata.com - Emergency Service Districts",
     .name_ja = "coa-internal.demo.socrata.com - Emergency Service Districts",
-    .category = "open-data", .portal = "https://coa-internal.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_safety", .portal = "https://coa-internal.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38758,7 +38758,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_CEDECB4141", .name = "cos-data.seattle.gov - Notice of Medallion Transfers",
     .name_ja = "cos-data.seattle.gov - Notice of Medallion Transfers",
-    .category = "open-data", .portal = "https://cos-data.seattle.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_transport", .portal = "https://cos-data.seattle.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38946,7 +38946,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_D086907863", .name = "corstat.coronaca.gov - CorStat - Commercial Building Permits",
     .name_ja = "corstat.coronaca.gov - CorStat - Commercial Building Permits",
-    .category = "open-data", .portal = "https://corstat.coronaca.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://corstat.coronaca.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40187,7 +40187,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_BCB6EE0390", .name = "internal.open.piercecountywa.gov - HS WSU SNAP-Ed outcomes",
     .name_ja = "internal.open.piercecountywa.gov - HS WSU SNAP-Ed outcomes",
-    .category = "open-data", .portal = "https://internal.open.piercecountywa.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_health", .portal = "https://internal.open.piercecountywa.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42794,7 +42794,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_B9EFF922BD", .name = "www.data.act.gov.au - Historic marriage index",
     .name_ja = "www.data.act.gov.au - Historic marriage index",
-    .category = "open-data", .portal = "https://www.data.act.gov.au/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://www.data.act.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -43549,7 +43549,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_B6125500EE", .name = "gainesville-govstat.demo.socrata.com - Initiative 3.5 - Violence "
       "Prevention",
     .name_ja = "gainesville-govstat.demo.socrata.com - Initiative 3.5 - Violence Prevention",
-    .category = "open-data", .portal = "https://gainesville-govstat.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_safety", .portal = "https://gainesville-govstat.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44119,7 +44119,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_D5226166D6", .name = "data.cityofnewyork.us - Evictions",
     .name_ja = "data.cityofnewyork.us - Evictions",
-    .category = "open-data", .portal = "https://data.cityofnewyork.us/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://data.cityofnewyork.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -44181,7 +44181,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_825AE68139", .name = "data.sustainablesm.org - HD 2 Public Safety",
     .name_ja = "data.sustainablesm.org - HD 2 Public Safety",
-    .category = "open-data", .portal = "https://data.sustainablesm.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_safety", .portal = "https://data.sustainablesm.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47266,7 +47266,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_C0A2FAEA8D", .name = "opendata.fcc.gov - Fixed Broadband Deployment Data: Dec, 2018 "
       "Status V1",
     .name_ja = "opendata.fcc.gov - Fixed Broadband Deployment Data: Dec, 2018 Status V1",
-    .category = "open-data", .portal = "https://opendata.fcc.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_telecom", .portal = "https://opendata.fcc.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47307,7 +47307,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_B6DAD2F488", .name = "www.transparentrichmond.org - Single Family Water Consumption",
     .name_ja = "www.transparentrichmond.org - Single Family Water Consumption",
-    .category = "open-data", .portal = "https://www.transparentrichmond.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_energy_utilities", .portal = "https://www.transparentrichmond.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -49367,7 +49367,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_BC952F8128", .name = "carsoncity.data.socrata.com - Bureau Of Labor Statistics 04-2016",
     .name_ja = "carsoncity.data.socrata.com - Bureau Of Labor Statistics 04-2016",
-    .category = "open-data", .portal = "https://carsoncity.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_economy", .portal = "https://carsoncity.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -50701,7 +50701,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_4720BCCA3E", .name = "www.data.act.gov.au - Notifiable Invoices Register",
     .name_ja = "www.data.act.gov.au - Notifiable Invoices Register",
-    .category = "open-data", .portal = "https://www.data.act.gov.au/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://www.data.act.gov.au/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51015,7 +51015,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_B74F137AE7", .name = "sharefulton.fultoncountyga.gov - Monthly Eviction Filings",
     .name_ja = "sharefulton.fultoncountyga.gov - Monthly Eviction Filings",
-    .category = "open-data", .portal = "https://sharefulton.fultoncountyga.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://sharefulton.fultoncountyga.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -51099,7 +51099,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_0A9FF3B2C8", .name = "performance.ci.janesville.wi.us - Financial Sustainability Data",
     .name_ja = "performance.ci.janesville.wi.us - Financial Sustainability Data",
-    .category = "open-data", .portal = "https://performance.ci.janesville.wi.us/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://performance.ci.janesville.wi.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -54951,7 +54951,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_C5E0061FA9", .name = "www.transparentrichmond.org - Multi-Family Water Consumption",
     .name_ja = "www.transparentrichmond.org - Multi-Family Water Consumption",
-    .category = "open-data", .portal = "https://www.transparentrichmond.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_energy_utilities", .portal = "https://www.transparentrichmond.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -55097,7 +55097,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_599FD17A97", .name = "gainesville-govstat.demo.socrata.com - Housing Metrics",
     .name_ja = "gainesville-govstat.demo.socrata.com - Housing Metrics",
-    .category = "open-data", .portal = "https://gainesville-govstat.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://gainesville-govstat.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -55369,7 +55369,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_4726DB23C2", .name = "www.datos.gov.co - Base de datos beneficiarios Colombia mayor",
     .name_ja = "www.datos.gov.co - Base de datos beneficiarios Colombia mayor",
-    .category = "open-data", .portal = "https://www.datos.gov.co/",
+    .category = "open-data", .collector = "hp3b67_socrata_government", .portal = "https://www.datos.gov.co/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -57403,7 +57403,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_2A52F5E289", .name = "usc.data.socrata.com - Computer & Internet Access (LA)",
     .name_ja = "usc.data.socrata.com - Computer & Internet Access (LA)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_telecom", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -57631,7 +57631,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_8D1CFFA4DE", .name = "data.michigan.gov - MI TIP Data",
     .name_ja = "data.michigan.gov - MI TIP Data",
-    .category = "open-data", .portal = "https://data.michigan.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_education", .portal = "https://data.michigan.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -62059,7 +62059,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_ACB87793E3", .name = "data.winnipeg.ca - Adjudication Results",
     .name_ja = "data.winnipeg.ca - Adjudication Results",
-    .category = "open-data", .portal = "https://data.winnipeg.ca/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://data.winnipeg.ca/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -64093,7 +64093,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_8EDE208FAE", .name = "data.montgomeryschoolsmd.org - Teachers Hired By Fiscal Year",
     .name_ja = "data.montgomeryschoolsmd.org - Teachers Hired By Fiscal Year",
-    .category = "open-data", .portal = "https://data.montgomeryschoolsmd.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_education", .portal = "https://data.montgomeryschoolsmd.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -66209,7 +66209,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_E93B805FA5", .name = "www.datos.gov.co - EMPRESAS CÁMARA DE COMERCIO DE BUCARAMANGA",
     .name_ja = "www.datos.gov.co - EMPRESAS CÁMARA DE COMERCIO DE BUCARAMANGA",
-    .category = "open-data", .portal = "https://www.datos.gov.co/",
+    .category = "open-data", .collector = "hp3b67_socrata_economy", .portal = "https://www.datos.gov.co/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -67709,7 +67709,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_6D1AF3AC74", .name = "data.montgomeryschoolsmd.org - FY2017 Parent Academy Workshop "
       "Attendees Demographic Breakdown",
     .name_ja = "data.montgomeryschoolsmd.org - FY2017 Parent Academy Workshop Attendees Demographic Breakdown",
-    .category = "open-data", .portal = "https://data.montgomeryschoolsmd.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://data.montgomeryschoolsmd.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -68838,7 +68838,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_88E8D324E7", .name = "highways.hidot.hawaii.gov - USA Historic Sites",
     .name_ja = "highways.hidot.hawaii.gov - USA Historic Sites",
-    .category = "open-data", .portal = "https://highways.hidot.hawaii.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_culture", .portal = "https://highways.hidot.hawaii.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -69556,7 +69556,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_BA5A4C209B", .name = "gainesville-govstat.demo.socrata.com - Initiative 1.1 Reduce "
       "Gang Violence",
     .name_ja = "gainesville-govstat.demo.socrata.com - Initiative 1.1 Reduce Gang Violence",
-    .category = "open-data", .portal = "https://gainesville-govstat.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_safety", .portal = "https://gainesville-govstat.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -71225,7 +71225,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_8D93F9343F", .name = "data.montgomeryschoolsmd.org - FY2015- FY2018 New Teacher Hires",
     .name_ja = "data.montgomeryschoolsmd.org - FY2015- FY2018 New Teacher Hires",
-    .category = "open-data", .portal = "https://data.montgomeryschoolsmd.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_education", .portal = "https://data.montgomeryschoolsmd.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -71676,7 +71676,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_BB97376177", .name = "usc.data.socrata.com - Immigration (CV)",
     .name_ja = "usc.data.socrata.com - Immigration (CV)",
-    .category = "open-data", .portal = "https://usc.data.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://usc.data.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -76097,7 +76097,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_1E17BA21EE", .name = "performance.ci.janesville.wi.us - commercial building permit "
       "graph",
     .name_ja = "performance.ci.janesville.wi.us - commercial building permit graph",
-    .category = "open-data", .portal = "https://performance.ci.janesville.wi.us/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://performance.ci.janesville.wi.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -76265,7 +76265,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_29BC573900", .name = "data.montgomeryschoolsmd.org - Support Staff Promoted to "
       "Teachers",
     .name_ja = "data.montgomeryschoolsmd.org - Support Staff Promoted to Teachers",
-    .category = "open-data", .portal = "https://data.montgomeryschoolsmd.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_education", .portal = "https://data.montgomeryschoolsmd.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -77988,7 +77988,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_71616342E6", .name = "gainesville-govstat.demo.socrata.com - Initiative 6.1 Affordable "
       "Housing",
     .name_ja = "gainesville-govstat.demo.socrata.com - Initiative 6.1 Affordable Housing",
-    .category = "open-data", .portal = "https://gainesville-govstat.demo.socrata.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://gainesville-govstat.demo.socrata.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -81579,7 +81579,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_98D3237A5A", .name = "performance.smcgov.org - Client Equity Data By CalWORKs (CW) "
       "Recipients Successfully Referred To Permanent Housing",
     .name_ja = "performance.smcgov.org - Client Equity Data By CalWORKs (CW) Recipients Successfully Referred To Permanent Housing",
-    .category = "open-data", .portal = "https://performance.smcgov.org/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://performance.smcgov.org/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -82169,7 +82169,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_96E026706E", .name = "data.texas.gov - Statewide Eligible Training Providers List",
     .name_ja = "data.texas.gov - Statewide Eligible Training Providers List",
-    .category = "open-data", .portal = "https://data.texas.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://data.texas.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -83702,7 +83702,7 @@ static const hp_source HP3B67_SOCRATA[] = {
       "Individuals And Dollars 2004 - Current Monthly County & "
       "Statewide Human Services",
     .name_ja = "data.pa.gov - Supplemental Nutrition Assistance Program Individuals And Dollars 2004 - Current Monthly County & Statewide Human Services",
-    .category = "open-data", .portal = "https://data.pa.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_health", .portal = "https://data.pa.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -84289,7 +84289,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_FE26FFF84F", .name = "data.providenceri.gov - SNAP Vendor List",
     .name_ja = "data.providenceri.gov - SNAP Vendor List",
-    .category = "open-data", .portal = "https://data.providenceri.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_health", .portal = "https://data.providenceri.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -85319,7 +85319,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_4720EBF140", .name = "www.datahub.va.gov - Korean War Veterans by State, FY 2020 "
       "(VetPop Model 2018)",
     .name_ja = "www.datahub.va.gov - Korean War Veterans by State, FY 2020 (VetPop Model 2018)",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -86981,7 +86981,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_F3C0E825A6", .name = "www.datahub.va.gov - Korean War Era Veterans by Age Group, FY "
       "2020",
     .name_ja = "www.datahub.va.gov - Korean War Era Veterans by Age Group, FY 2020",
-    .category = "open-data", .portal = "https://www.datahub.va.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://www.datahub.va.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -87760,7 +87760,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_16E2F33B33", .name = "performance.ci.janesville.wi.us - Cash on hand data",
     .name_ja = "performance.ci.janesville.wi.us - Cash on hand data",
-    .category = "open-data", .portal = "https://performance.ci.janesville.wi.us/",
+    .category = "open-data", .collector = "hp3b67_socrata_budget", .portal = "https://performance.ci.janesville.wi.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -93383,7 +93383,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_8A192D4799", .name = "data.oaklandca.gov - Mayor Jean Quan Calendar January 2011 to "
       "October 2013",
     .name_ja = "data.oaklandca.gov - Mayor Jean Quan Calendar January 2011 to October 2013",
-    .category = "open-data", .portal = "https://data.oaklandca.gov/",
+    .category = "open-data", .collector = "hp3b67_socrata_government", .portal = "https://data.oaklandca.gov/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -97158,7 +97158,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_82C8339DDB", .name = "impact.stlouisco.com - ACS 2010-2014 Demographics",
     .name_ja = "impact.stlouisco.com - ACS 2010-2014 Demographics",
-    .category = "open-data", .portal = "https://impact.stlouisco.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_population", .portal = "https://impact.stlouisco.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -98965,7 +98965,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_F0188F8F02", .name = "opendata.fcgov.com - Current Building Permits",
     .name_ja = "opendata.fcgov.com - Current Building Permits",
-    .category = "open-data", .portal = "https://opendata.fcgov.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://opendata.fcgov.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -99298,7 +99298,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_18EBA61152", .name = "data.miamigov.com - Building Permits Issued By City Of Miami "
       "From 2014 To Present",
     .name_ja = "data.miamigov.com - Building Permits Issued By City Of Miami From 2014 To Present",
-    .category = "open-data", .portal = "https://data.miamigov.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://data.miamigov.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -99403,7 +99403,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_E15E9EE5BC", .name = "performance.cityofdavenportiowa.com - Number of Construction "
       "Permits",
     .name_ja = "performance.cityofdavenportiowa.com - Number of Construction Permits",
-    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://performance.cityofdavenportiowa.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -99656,7 +99656,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_98407362BD", .name = "performance.cityofdavenportiowa.com - Housing and Infrastructure "
       "Projects w/ Federal Funds",
     .name_ja = "performance.cityofdavenportiowa.com - Housing and Infrastructure Projects w/ Federal Funds",
-    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://performance.cityofdavenportiowa.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -101175,7 +101175,7 @@ static const hp_source HP3B67_SOCRATA[] = {
   { .id = "JO67_SOCRATA_CB06697C91", .name = "performance.cityofrc.us - Fire Emergency Management Program "
       "Tracking",
     .name_ja = "performance.cityofrc.us - Fire Emergency Management Program Tracking",
-    .category = "open-data", .portal = "https://performance.cityofrc.us/",
+    .category = "open-data", .collector = "hp3b67_socrata_safety", .portal = "https://performance.cityofrc.us/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -102037,7 +102037,7 @@ static const hp_source HP3B67_SOCRATA[] = {
 
   { .id = "JO67_SOCRATA_7C28A8842A", .name = "performance.cityofdavenportiowa.com - Housing Vouchers",
     .name_ja = "performance.cityofdavenportiowa.com - Housing Vouchers",
-    .category = "open-data", .portal = "https://performance.cityofdavenportiowa.com/",
+    .category = "open-data", .collector = "hp3b67_socrata_housing_planning", .portal = "https://performance.cityofdavenportiowa.com/",
     .record_type = "dataset-record",
     .tags = "\"socrata\",\"open-data\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

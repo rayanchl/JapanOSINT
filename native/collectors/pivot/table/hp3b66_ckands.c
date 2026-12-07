@@ -5229,7 +5229,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C305CE6E74", .name = "energydata.info - Global Dams Database Metadata",
     .name_ja = "energydata.info - Global Dams Database Metadata",
-    .category = "open-data", .portal = "https://energydata.info",
+    .category = "open-data", .collector = "hp3b66_ckands_energy_utilities", .portal = "https://energydata.info",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5758,7 +5758,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_2C2A86D92B", .name = "ckan.pbh.gov.br - Autorizações_11/11/26 - Publicação: 13/11/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_11/11/26 - Publicação: 13/11/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6374,7 +6374,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CB39C5CCF5", .name = "energydata.info - Global Dams Database 2020",
     .name_ja = "energydata.info - Global Dams Database 2020",
-    .category = "open-data", .portal = "https://energydata.info",
+    .category = "open-data", .collector = "hp3b66_ckands_energy_utilities", .portal = "https://energydata.info",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6906,7 +6906,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C81E5F41A2", .name = "ckan.pbh.gov.br - Autorizações_10/11/26 - Publicação: 11/11/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_10/11/26 - Publicação: 11/11/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8026,7 +8026,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C18B513AA3", .name = "ckan.pbh.gov.br - Autorizações_05/11/26 - Publicação: 06/11/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_05/11/26 - Publicação: 06/11/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9182,7 +9182,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_65B1929FF5", .name = "ckan.pbh.gov.br - Autorizações_04/11/26 - Publicação: 05/11/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_04/11/26 - Publicação: 05/11/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10285,7 +10285,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_BB2C375091", .name = "ckan.pbh.gov.br - Autorizações_28/10/26 - Publicação: 29/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_28/10/26 - Publicação: 29/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10568,7 +10568,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D060FE1A8E", .name = "data.ok.gov - Ratification Lines and Spend Master Spreadsheet",
     .name_ja = "data.ok.gov - Ratification Lines and Spend Master Spreadsheet",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10889,7 +10889,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_30A6315CE1", .name = "energydata.info - panama8cities_rooftop_solar_potential.csv",
     .name_ja = "energydata.info - panama8cities_rooftop_solar_potential.csv",
-    .category = "open-data", .portal = "https://energydata.info",
+    .category = "open-data", .collector = "hp3b66_ckands_energy_utilities", .portal = "https://energydata.info",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11423,7 +11423,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_D70611E6E7", .name = "ckan.pbh.gov.br - Autorizações_27/10/26 - Publicação: 28/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_27/10/26 - Publicação: 28/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11688,7 +11688,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_71B85F4F64", .name = "data.ok.gov - Sole Source Lines and Spend Master Spreadsheet",
     .name_ja = "data.ok.gov - Sole Source Lines and Spend Master Spreadsheet",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12027,7 +12027,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CDE5D1273A", .name = "energydata.info - Panama_rooftop_solar_potential_metadata.xlsx",
     .name_ja = "energydata.info - Panama_rooftop_solar_potential_metadata.xlsx",
-    .category = "open-data", .portal = "https://energydata.info",
+    .category = "open-data", .collector = "hp3b66_ckands_energy_utilities", .portal = "https://energydata.info",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12541,7 +12541,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_68C8EF80F3", .name = "ckan.pbh.gov.br - Autorizações_23/10/26 - Publicação: 24/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_23/10/26 - Publicação: 24/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13662,7 +13662,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0E10FA0B82", .name = "ckan.pbh.gov.br - Autorizações_22/10/26 - Publicação: 23/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_22/10/26 - Publicação: 23/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14836,7 +14836,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_647CBADA62", .name = "ckan.pbh.gov.br - Autorizações_21/10/26 - Publicação: 22/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_21/10/26 - Publicação: 22/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15845,7 +15845,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_52AA744FCE", .name = "africaopendata.org - 10th Parliament of Uganda",
     .name_ja = "africaopendata.org - 10th Parliament of Uganda",
-    .category = "open-data", .portal = "https://africaopendata.org",
+    .category = "open-data", .collector = "hp3b66_ckands_government", .portal = "https://africaopendata.org",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15977,7 +15977,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_3AED9C07DB", .name = "ckan.pbh.gov.br - Autorizações_20/10/26 - Publicação: 22/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_20/10/26 - Publicação: 22/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17152,7 +17152,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6E6A07849C", .name = "ckan.pbh.gov.br - Autorizações_15/10/26 - Publicação: 16/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_15/10/26 - Publicação: 16/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17916,7 +17916,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_1AF6432094", .name = "opendata.muenchen.de - Oktoberfest 1985 - 2025",
     .name_ja = "opendata.muenchen.de - Oktoberfest 1985 - 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18320,7 +18320,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6A9624C3D1", .name = "ckan.pbh.gov.br - Autorizações_14/10/26 - Publicação: 15/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_14/10/26 - Publicação: 15/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19106,7 +19106,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_CD7474F8C4", .name = "opendata.muenchen.de - Oktoberfest Bierkonsum 1985 - 2025",
     .name_ja = "opendata.muenchen.de - Oktoberfest Bierkonsum 1985 - 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19489,7 +19489,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_4A53BFF288", .name = "ckan.pbh.gov.br - Autorizações_07/10/26 - Publicação: 08/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_07/10/26 - Publicação: 08/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20280,7 +20280,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_DD814D2EAB", .name = "opendata.muenchen.de - Oktoberfest Bierpreise 1985 - 2025",
     .name_ja = "opendata.muenchen.de - Oktoberfest Bierpreise 1985 - 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -20661,7 +20661,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F889DB3C06", .name = "ckan.pbh.gov.br - Autorizações_06/10/26 - Publicação: 08/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_06/10/26 - Publicação: 08/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21454,7 +21454,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_B4A9C1DB37", .name = "opendata.muenchen.de - Oktoberfest Besucherinnen und Besucher "
       "1985 - 2025",
     .name_ja = "opendata.muenchen.de - Oktoberfest Besucherinnen und Besucher 1985 - 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21571,7 +21571,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_80C2BD85EB", .name = "www.opendata.nhs.scot - Demographics",
     .name_ja = "www.opendata.nhs.scot - Demographics",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21855,7 +21855,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_56B5632DDF", .name = "ckan.pbh.gov.br - Autorizações_30/09/26 - Publicação: 01/10/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_30/09/26 - Publicação: 01/10/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22670,7 +22670,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_E266988F75", .name = "opendata.muenchen.de - Oktoberfest Bierpreise in den Festzelten "
       "2000 - 2025",
     .name_ja = "opendata.muenchen.de - Oktoberfest Bierpreise in den Festzelten 2000 - 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23070,7 +23070,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_172F61EDCA", .name = "ckan.pbh.gov.br - Autorizações_25/09/26 - Publicação: 26/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_25/09/26 - Publicação: 26/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23842,7 +23842,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_C76E769CD0", .name = "opendata.muenchen.de - Oktoberfest Speisen und Getränkepreise in "
       "den Festzelten 2018 - 2025",
     .name_ja = "opendata.muenchen.de - Oktoberfest Speisen und Getränkepreise in den Festzelten 2018 - 2025",
-    .category = "open-data", .portal = "https://opendata.muenchen.de",
+    .category = "open-data", .collector = "hp3b66_ckands_culture", .portal = "https://opendata.muenchen.de",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -23960,7 +23960,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_F44BEF5848", .name = "www.opendata.nhs.scot - Referral Source",
     .name_ja = "www.opendata.nhs.scot - Referral Source",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24224,7 +24224,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_45C5A20BDC", .name = "ckan.pbh.gov.br - Autorizações_24/09/26 - Publicação: 25/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_24/09/26 - Publicação: 25/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -24482,7 +24482,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_B712649F60", .name = "data.ok.gov - Ratification Lines and Spend Master Spreadsheet",
     .name_ja = "data.ok.gov - Ratification Lines and Spend Master Spreadsheet",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25113,7 +25113,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_35EA7A3DC7", .name = "www.opendata.nhs.scot - Discharge",
     .name_ja = "www.opendata.nhs.scot - Discharge",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25378,7 +25378,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_43D4F42718", .name = "ckan.pbh.gov.br - Autorizações_23/09/26 - Publicação: 24/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_23/09/26 - Publicação: 24/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25637,7 +25637,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_E7FD20BB4F", .name = "data.ok.gov - Sole Source Lines and Spend Master Spreadsheet",
     .name_ja = "data.ok.gov - Sole Source Lines and Spend Master Spreadsheet",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26264,7 +26264,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5B387E5276", .name = "www.opendata.nhs.scot - When",
     .name_ja = "www.opendata.nhs.scot - When",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26531,7 +26531,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7F15D6062E", .name = "ckan.pbh.gov.br - Autorizações_21/09/26 - Publicação: 22/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_21/09/26 - Publicação: 22/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -26679,7 +26679,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_C63F0D4CAB", .name = "data.city.fukuyama.hiroshima.jp - （１）二酸化硫黄.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （１）二酸化硫黄.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27416,7 +27416,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5C248E6FD9", .name = "www.opendata.nhs.scot - Multiple Attendances",
     .name_ja = "www.opendata.nhs.scot - Multiple Attendances",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27702,7 +27702,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_367629ECAF", .name = "ckan.pbh.gov.br - Autorizações_17/09/26 - Publicação: 18/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_17/09/26 - Publicação: 18/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27850,7 +27850,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_14DA7D6523", .name = "data.city.fukuyama.hiroshima.jp - （２）一酸化窒素.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （２）一酸化窒素.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28572,7 +28572,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_076F588C94", .name = "www.opendata.nhs.scot - Multiple Attendances Demographics",
     .name_ja = "www.opendata.nhs.scot - Multiple Attendances Demographics",
-    .category = "open-data", .portal = "https://www.opendata.nhs.scot",
+    .category = "open-data", .collector = "hp3b66_ckands_health", .portal = "https://www.opendata.nhs.scot",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28858,7 +28858,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_02AAAFA221", .name = "ckan.pbh.gov.br - Autorizações_15/09/26 - Publicação: 16/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_15/09/26 - Publicação: 16/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29005,7 +29005,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_28707CD0AB", .name = "data.city.fukuyama.hiroshima.jp - （３）二酸化窒素.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （３）二酸化窒素.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29348,7 +29348,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_A02F377B05", .name = "donnees.montreal.ca - Qualité bactériologique et physicochimique "
       "des ruisseaux et plans d’eau intérieurs (année courante)",
     .name_ja = "donnees.montreal.ca - Qualité bactériologique et physicochimique des ruisseaux et plans d’eau intérieurs (année courante)",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30000,7 +30000,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_36A448735D", .name = "ckan.pbh.gov.br - Autorizações_14/09/26 - Publicação: 15/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_14/09/26 - Publicação: 15/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30148,7 +30148,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_ED7000061E", .name = "data.city.fukuyama.hiroshima.jp - （４）窒素酸化物.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （４）窒素酸化物.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30511,7 +30511,7 @@ static const hp_source HP3B66_CKANDS[] = {
   { .id = "JO66_CKANDS_7BD1A48C25", .name = "donnees.montreal.ca - Qualité bactériologique et physicochimique "
       "des ruisseaux et plans d’eau intérieurs (depuis 2012)",
     .name_ja = "donnees.montreal.ca - Qualité bactériologique et physicochimique des ruisseaux et plans d’eau intérieurs (depuis 2012)",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31162,7 +31162,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_5E22C03087", .name = "ckan.pbh.gov.br - Autorizações_11/09/26 - Publicação: 14/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_11/09/26 - Publicação: 14/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31309,7 +31309,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_9EF2B0274C", .name = "data.city.fukuyama.hiroshima.jp - （５）一酸化炭素.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （５）一酸化炭素.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31421,7 +31421,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_65794B9C38", .name = "data.ok.gov - Ratification Lines Monthly Count Bar Chart",
     .name_ja = "data.ok.gov - Ratification Lines Monthly Count Bar Chart",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31668,7 +31668,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_6407B2AB5F", .name = "donnees.montreal.ca - RSMA – Données RUISSO 2011",
     .name_ja = "donnees.montreal.ca - RSMA – Données RUISSO 2011",
-    .category = "open-data", .portal = "https://donnees.montreal.ca",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://donnees.montreal.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32319,7 +32319,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_7960C9DCF1", .name = "ckan.pbh.gov.br - Autorizações_10/09/26 - Publicação: 11/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_10/09/26 - Publicação: 11/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32466,7 +32466,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0A440AED56", .name = "data.city.fukuyama.hiroshima.jp - （６）光化学オキシダント.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （６）光化学オキシダント.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32578,7 +32578,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_473CCFC528", .name = "data.ok.gov - Ratification Lines Monthly Spend Bar Chart",
     .name_ja = "data.ok.gov - Ratification Lines Monthly Spend Bar Chart",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33494,7 +33494,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_0B0600D7AF", .name = "ckan.pbh.gov.br - Autorizações_09/09/26 - Publicação: 10/09/26",
     .name_ja = "ckan.pbh.gov.br - Autorizações_09/09/26 - Publicação: 10/09/26",
-    .category = "open-data", .portal = "https://ckan.pbh.gov.br",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://ckan.pbh.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33642,7 +33642,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_A2DC505D48", .name = "data.city.fukuyama.hiroshima.jp - （７）非メタン炭化水素.csv",
     .name_ja = "data.city.fukuyama.hiroshima.jp - （７）非メタン炭化水素.csv",
-    .category = "open-data", .portal = "https://data.city.fukuyama.hiroshima.jp",
+    .category = "open-data", .collector = "hp3b66_ckands_environment", .portal = "https://data.city.fukuyama.hiroshima.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33754,7 +33754,7 @@ static const hp_source HP3B66_CKANDS[] = {
 
   { .id = "JO66_CKANDS_ABBB6A6A8C", .name = "data.ok.gov - Sole Source Lines Monthly Count Bar Chart",
     .name_ja = "data.ok.gov - Sole Source Lines Monthly Count Bar Chart",
-    .category = "open-data", .portal = "https://data.ok.gov",
+    .category = "open-data", .collector = "hp3b66_ckands_budget", .portal = "https://data.ok.gov",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,

@@ -1627,7 +1627,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_04B0E6F7C7", .name = "catalog-data.city.kanazawa.ishikawa.jp - 金沢市休日当番医情報.csv",
     .name_ja = "catalog-data.city.kanazawa.ishikawa.jp - 金沢市休日当番医情報.csv",
-    .category = "open-data", .portal = "https://catalog-data.city.kanazawa.ishikawa.jp",
+    .category = "open-data", .collector = "hp3b64_ckands_health", .portal = "https://catalog-data.city.kanazawa.ishikawa.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -2317,7 +2317,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_06BDDD855C", .name = "data.kyivcity.gov.ua - 100_projects.csv",
     .name_ja = "data.kyivcity.gov.ua - 100_projects.csv",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3410,7 +3410,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_6A65E1625A", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - "
       "short-term-rental-registrations-data",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - short-term-rental-registrations-data",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -3821,7 +3821,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_D8FD9D9A5F", .name = "data.kyivcity.gov.ua - 100_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 100_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5289,7 +5289,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_CF8CD4D5FA", .name = "data.kyivcity.gov.ua - 105_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 105_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5488,7 +5488,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_6B708AD0CC", .name = "dati.comune.milano.it - DS918_20261113-230126_loginCountZone.csv",
     .name_ja = "dati.comune.milano.it - DS918_20261113-230126_loginCountZone.csv",
-    .category = "open-data", .portal = "https://dati.comune.milano.it",
+    .category = "open-data", .collector = "hp3b64_ckands_telecom", .portal = "https://dati.comune.milano.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6266,7 +6266,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_E5DF2B7B61", .name = "catalog.opendata.pref.kanagawa.jp - "
       "公衆無線LAN（Wi-Fi)アクセスポイント設置県有施設一覧",
     .name_ja = "catalog.opendata.pref.kanagawa.jp - 公衆無線LAN（Wi-Fi)アクセスポイント設置県有施設一覧",
-    .category = "open-data", .portal = "https://catalog.opendata.pref.kanagawa.jp",
+    .category = "open-data", .collector = "hp3b64_ckands_telecom", .portal = "https://catalog.opendata.pref.kanagawa.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6969,7 +6969,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_E81E2F8F82", .name = "dati.comune.milano.it - DS919_20261113-230126_Registered.csv",
     .name_ja = "dati.comune.milano.it - DS919_20261113-230126_Registered.csv",
-    .category = "open-data", .portal = "https://dati.comune.milano.it",
+    .category = "open-data", .collector = "hp3b64_ckands_telecom", .portal = "https://dati.comune.milano.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8192,7 +8192,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_6C9D07CC2E", .name = "data.kyivcity.gov.ua - 104_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 104_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8413,7 +8413,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_AB0F234013", .name = "datos.jus.gob.ar - Base Infoleg Normativa Nacional - Muestreo",
     .name_ja = "datos.jus.gob.ar - Base Infoleg Normativa Nacional - Muestreo",
-    .category = "open-data", .portal = "https://datos.jus.gob.ar",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://datos.jus.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9367,7 +9367,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_523F7C1382", .name = "dados.prefeitura.sp.gov.br - aceleracoes_proponentes_abril - "
       "2025.xlsx",
     .name_ja = "dados.prefeitura.sp.gov.br - aceleracoes_proponentes_abril - 2025.xlsx",
-    .category = "open-data", .portal = "https://dados.prefeitura.sp.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_economy", .portal = "https://dados.prefeitura.sp.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9638,7 +9638,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_E305E187FA", .name = "data.kyivcity.gov.ua - 101_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 101_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9846,7 +9846,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_2908B5E615", .name = "dati.comune.milano.it - "
       "DS921_20261113-230126_sessionDuration.csv",
     .name_ja = "dati.comune.milano.it - DS921_20261113-230126_sessionDuration.csv",
-    .category = "open-data", .portal = "https://dati.comune.milano.it",
+    .category = "open-data", .collector = "hp3b64_ckands_telecom", .portal = "https://dati.comune.milano.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -9867,7 +9867,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_BB15CB6FD7", .name = "datos.jus.gob.ar - Base Complementaria Infoleg de Normas "
       "Modificadas - Muestreo",
     .name_ja = "datos.jus.gob.ar - Base Complementaria Infoleg de Normas Modificadas - Muestreo",
-    .category = "open-data", .portal = "https://datos.jus.gob.ar",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://datos.jus.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11114,7 +11114,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_49C1B3C857", .name = "data.kyivcity.gov.ua - 102_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 102_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11317,7 +11317,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_56362E3D02", .name = "dati.comune.milano.it - DS917_20261113-230126_uniqueUserZone.csv",
     .name_ja = "dati.comune.milano.it - DS917_20261113-230126_uniqueUserZone.csv",
-    .category = "open-data", .portal = "https://dati.comune.milano.it",
+    .category = "open-data", .collector = "hp3b64_ckands_telecom", .portal = "https://dati.comune.milano.it",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11338,7 +11338,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_0F1E063B10", .name = "datos.jus.gob.ar - Base Complementaria Infoleg de Normas "
       "Modificatorias - Muestreo",
     .name_ja = "datos.jus.gob.ar - Base Complementaria Infoleg de Normas Modificatorias - Muestreo",
-    .category = "open-data", .portal = "https://datos.jus.gob.ar",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://datos.jus.gob.ar",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -11633,7 +11633,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_83C96A3CD3", .name = "opencom.no - StromPriserSørlandetEURogNOKSone1.csv "
       "2026-11-14-2026-11-15.csv",
     .name_ja = "opencom.no - StromPriserSørlandetEURogNOKSone1.csv 2026-11-14-2026-11-15.csv",
-    .category = "open-data", .portal = "https://opencom.no",
+    .category = "open-data", .collector = "hp3b64_ckands_energy_utilities", .portal = "https://opencom.no",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12561,7 +12561,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_0164CC51C0", .name = "data.kyivcity.gov.ua - legalActs",
     .name_ja = "data.kyivcity.gov.ua - legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13042,7 +13042,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_CBE9C6290D", .name = "opencom.no - StromPriserSørlandetEURogNOKSone2.csv "
       "2026-11-14-2026-11-15.csv",
     .name_ja = "opencom.no - StromPriserSørlandetEURogNOKSone2.csv 2026-11-14-2026-11-15.csv",
-    .category = "open-data", .portal = "https://opencom.no",
+    .category = "open-data", .collector = "hp3b64_ckands_energy_utilities", .portal = "https://opencom.no",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13937,7 +13937,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_86BC142FBB", .name = "data.kyivcity.gov.ua - legalActs_KMVA",
     .name_ja = "data.kyivcity.gov.ua - legalActs_KMVA",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -14417,7 +14417,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_61F0A26FAB", .name = "opencom.no - StromPriserSørlandetEURogNOKSone3.csv "
       "2026-11-14-2026-11-15.csv",
     .name_ja = "opencom.no - StromPriserSørlandetEURogNOKSone3.csv 2026-11-14-2026-11-15.csv",
-    .category = "open-data", .portal = "https://opencom.no",
+    .category = "open-data", .collector = "hp3b64_ckands_energy_utilities", .portal = "https://opencom.no",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15214,7 +15214,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_53CFAA5705", .name = "data.data4citizen.jp - 【会津若松の市勢】小学校の概要",
     .name_ja = "data.data4citizen.jp - 【会津若松の市勢】小学校の概要",
-    .category = "open-data", .portal = "https://data.data4citizen.jp",
+    .category = "open-data", .collector = "hp3b64_ckands_education", .portal = "https://data.data4citizen.jp",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15349,7 +15349,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_211C58CE0F", .name = "data.kyivcity.gov.ua - legalActs_KMG",
     .name_ja = "data.kyivcity.gov.ua - legalActs_KMG",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -15849,7 +15849,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_8886C5F5C8", .name = "opencom.no - StromPriserSørlandetEURogNOKSone4.csv "
       "2026-11-14-2026-11-15.csv",
     .name_ja = "opencom.no - StromPriserSørlandetEURogNOKSone4.csv 2026-11-14-2026-11-15.csv",
-    .category = "open-data", .portal = "https://opencom.no",
+    .category = "open-data", .collector = "hp3b64_ckands_energy_utilities", .portal = "https://opencom.no",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -16785,7 +16785,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_2C679BC97F", .name = "data.kyivcity.gov.ua - projects",
     .name_ja = "data.kyivcity.gov.ua - projects",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -17267,7 +17267,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_E005680240", .name = "opencom.no - StromPriserSørlandetEURogNOKSone5.csv "
       "2026-11-14-2026-11-15.csv",
     .name_ja = "opencom.no - StromPriserSørlandetEURogNOKSone5.csv 2026-11-14-2026-11-15.csv",
-    .category = "open-data", .portal = "https://opencom.no",
+    .category = "open-data", .collector = "hp3b64_ckands_energy_utilities", .portal = "https://opencom.no",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19660,7 +19660,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_982438C331", .name = "data.kyivcity.gov.ua - 103_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 103_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -21095,7 +21095,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_FE3E9BAE2A", .name = "data.kyivcity.gov.ua - 106_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 106_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25374,7 +25374,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_586D5F4F94", .name = "data.kyivcity.gov.ua - 107_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 107_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -27861,7 +27861,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_309FDF7F5B", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Active Applications",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Active Applications",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28229,7 +28229,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_F1BD3F614F", .name = "data.kyivcity.gov.ua - 108_legalActs",
     .name_ja = "data.kyivcity.gov.ua - 108_legalActs",
-    .category = "open-data", .portal = "https://data.kyivcity.gov.ua",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "https://data.kyivcity.gov.ua",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29114,7 +29114,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_135B98AF05", .name = "dados.recife.pe.gov.br - Diário Oficial 2026",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2026",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29277,7 +29277,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_6D0570DCA1", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "since 2017",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications since 2017",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30559,7 +30559,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_D9B2F0F8C7", .name = "dados.recife.pe.gov.br - Diário Oficial 2025",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2025",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30723,7 +30723,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_4937CC774E", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2016",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2016",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31992,7 +31992,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_4C0BAC7E99", .name = "dados.recife.pe.gov.br - Diário Oficial 2024",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2024",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32152,7 +32152,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_58B37B7AA2", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2015",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2015",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33357,7 +33357,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_EE309BBFB1", .name = "dados.recife.pe.gov.br - Diário Oficial 2023",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2023",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33519,7 +33519,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_12957EB3CF", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2014",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2014",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34802,7 +34802,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_8BF997D768", .name = "dados.recife.pe.gov.br - Diário Oficial 2022",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2022",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34964,7 +34964,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_D3360FE491", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2013",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2013",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36232,7 +36232,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_D8963502EE", .name = "dados.recife.pe.gov.br - Diário Oficial 2021",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2021",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -36396,7 +36396,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_44BB2FC2AE", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2012",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2012",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37669,7 +37669,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_E76FDAA1E9", .name = "dados.recife.pe.gov.br - Diário Oficial 2020",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2020",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -37829,7 +37829,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_1F1ACDCEE1", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2011",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2011",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39069,7 +39069,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_10198F7BF6", .name = "dados.recife.pe.gov.br - Diário Oficial 2019",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2019",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39232,7 +39232,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_67A54D746A", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2010",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2010",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40499,7 +40499,7 @@ static const hp_source HP3B64_CKANDS[] = {
 
   { .id = "JO64_CKANDS_4E8BD3CAE4", .name = "dados.recife.pe.gov.br - Diário Oficial 2018",
     .name_ja = "dados.recife.pe.gov.br - Diário Oficial 2018",
-    .category = "open-data", .portal = "http://dados.recife.pe.gov.br",
+    .category = "open-data", .collector = "hp3b64_ckands_government", .portal = "http://dados.recife.pe.gov.br",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40644,7 +40644,7 @@ static const hp_source HP3B64_CKANDS[] = {
   { .id = "JO64_CKANDS_1490A274A3", .name = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications "
       "2009",
     .name_ja = "ckan0.cf.opendata.inter.prod-toronto.ca - Closed Applications 2009",
-    .category = "open-data", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
+    .category = "open-data", .collector = "hp3b64_ckands_housing_planning", .portal = "https://ckan0.cf.opendata.inter.prod-toronto.ca",
     .record_type = "dataset-record",
     .tags = "\"ckan\",\"datastore\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
