@@ -254,7 +254,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       emitted += btc_from_rawaddr(sink, ts, addr, j, &avail, &read);
       cJSON_Delete(j);
       if (emitted > 0 && avail > read) {
-        char scope[160]; snprintf(scope, sizeof scope, "btc-txs:%s", addr);
+        char scope[140]; snprintf(scope, sizeof scope, "btc-txs:%.120s", addr);
         jo_trunc_notice_scoped(sink, ctx->source_id ? ctx->source_id : "CRYPTO_TRACKER",
                                scope, "blockchain.info/rawaddr", read, avail,
                                "the address's most recent 50 transactions are read; "

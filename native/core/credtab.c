@@ -53,6 +53,7 @@ static const cred_def CREDS[] = {
   {"PEP_CHECK",           {"OPENSANCTIONS_API_KEY"},{0},{0}},
   {"WATCHLIST_CHECK_NEW", {"OPENSANCTIONS_API_KEY"},{0},{0}},
   {"SANCTIONS_CHECK",     {"OPENSANCTIONS_API_KEY"},{0},{0}},
+  {"OPENSANCTIONS",       {"OPENSANCTIONS_API_KEY"},{0},{0}},
   {"PATENT_SEARCH",       {"PATENTSVIEW_API_KEY"},{0},{0}},
   {"DEFI_TRACKER",        {"ETHERSCAN_API_KEY"},{0},{0}},
   {"EXCHANGE_FLOW",       {"ETHERSCAN_API_KEY"},{0},{0}},
