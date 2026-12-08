@@ -714,6 +714,7 @@ LABELS_AUDIT = {
     "hp3b75_ckan": "World — CKAN datastore tables of every portal already read (batch 75)",
     "hp3b76_ckan": "World — CKAN datastore tables of every portal already read (batch 76)",
     "hp3b77_ckan": "World — CKAN datastore tables of every portal already read (batch 77)",
+    "hp3b78_ckan": "World — CKAN datastore tables of every portal already read (batch 78)",
     "hp3b21_austrialaw": "Austria — RIS legislation (batch 21)",
     "hp3b21_delaw": "Germany — Rechtsinformationsportal legislation (batch 21)",
     "hp3b22_breachcat": "Data-protection decisions (GDPRhub) & breach databases (batch 22)",
