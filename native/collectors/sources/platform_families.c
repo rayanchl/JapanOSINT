@@ -304,6 +304,7 @@ typedef struct {
   pthread_mutex_t mu;           /* guards the counters and every emit       */
   jo_env_resolver_fn rfn; void *rctx;     /* the caller's credential view   */
   const char *key_name, *key_val;
+  http_memo *memo;              /* answers already fetched in this run      */
 } fan_t;
 
 typedef struct {
@@ -356,6 +357,7 @@ static void *fan_worker(void *arg) {
   fan_t *w = (fan_t *)arg;
   http_client *h = http_client_new();
   if (!h) return NULL;
+  if (w->memo) http_client_set_memo(h, w->memo);
   db_handle own;
   db_handle *db = w->ctx->db ? db_worker_open(&own, w->ctx->db) : NULL;
   if (w->rfn) jo_env_resolver_set(locked_resolve, w);
@@ -473,7 +475,13 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   pthread_mutex_init(&w.mu, NULL);
   jo_env_resolver_get(&w.rfn, &w.rctx);
   hp_run_key_get(&w.key_name, &w.key_val);
-  int nt = f->workers > 0 ? f->workers : FAM_DEFAULT_WORKERS;
+  /* One memo per run: a member that asks what another member already asked
+   * (fused twins call ONE endpoint) is answered without a second request.
+   * Twins run one after another so the second always finds the first's
+   * answer; platform tenants run in parallel (different hosts, no overlap). */
+  w.memo = http_memo_new();
+  int nt = f->member_ids ? 1
+         : (f->workers > 0 ? f->workers : FAM_DEFAULT_WORKERS);
   if (nt > FAM_MAX_WORKERS) nt = FAM_MAX_WORKERS;
   if (nt > nrun) nt = nrun;
   pthread_t th[FAM_MAX_WORKERS];
@@ -483,6 +491,9 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   if (started == 0) fan_worker(&w);                /* degrade, never drop */
   for (int i = 0; i < started; i++) pthread_join(th[i], NULL);
   pthread_mutex_destroy(&w.mu);
+  int memo_hits = http_memo_hits(w.memo);
+  http_memo_free(w.memo);
+  w.memo = NULL;
 
   /* The caller's own resolver and run key: fan_worker cleared the ones it set
    * on ITS thread, and when it ran on this one (started == 0) that cleared
@@ -493,8 +504,8 @@ static int family_run(const source_ctx *ctx, intel_sink *sink) {
   }
 
   fprintf(stderr, "[family:%s] %s: asked %d of %d members, %d ok, %d failed, "
-                  "%d record(s)\n", f->id, ctx->entity, nrun, n, w.ok, w.failed,
-          w.records);
+                  "%d record(s), %d answer(s) reused\n", f->id, ctx->entity,
+          nrun, n, w.ok, w.failed, w.records, memo_hits);
   family_notice(sink, f, w.records ? "ok" : (w.ok ? "no_data" : "fetch_failed"),
                 index_name, why[0] ? why : NULL, n, nrun, w.failed);
   if (run_ids != (const char **)ids) free(run_ids);
