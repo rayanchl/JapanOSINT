@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 182,420** (measured 2026-12-08 on main at eff3c096 plus batches 76 and 77: 35,484 CKAN datastore tables, less 205 batch-75 tables found to duplicate another). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 200,019** (measured 2026-12-08 on main at 77c7360e plus batch 78's 17,599 CKAN datastore tables). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
