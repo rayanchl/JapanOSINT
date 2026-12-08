@@ -164,7 +164,6 @@ JO76_CKAN_020FD71F12	https://data.virginia.gov	babe09f4-abed-40e6-9f4c-7a1d849e5
 JO76_CKAN_0212F31D5E	https://datos.madrid.es	209163-266-padron-municipal-historico-csv	233844		OK	3000	3001
 JO76_CKAN_02194AF3A0	https://api.neso.energy	339bbc15-2e83-4928-a07f-e09b6d60edfc	648		OK	648	648
 JO76_CKAN_021FE445A0	https://data.boston.gov	c093700f-d78a-49de-a8fe-508ba834ff6f	112315	vendor_name	OK	3000	3001
-JO76_CKAN_02237ECE9C	http://dados.recife.pe.gov.br	1dacf45e-ad74-413a-be66-e868739f352a	3	parceria	OK	3	3
 JO76_CKAN_02251464E2	https://opendata.com.pk	1fe128ce-b793-43d2-b0e4-f708fd0fcae8	35		OK	35	35
 JO76_CKAN_0225B401DD	http://dados.recife.pe.gov.br	6e441aa8-23a7-427e-8971-2018fda922f1	103990		OK	1500	1501
 JO76_CKAN_023334A2BF	https://dados.prefeitura.sp.gov.br	8b4d007e-3dce-4463-8282-dd4ae9c2a028	12547		OK	3000	3001
@@ -336,7 +335,6 @@ JO76_CKAN_0493D619C3	https://africaopendata.org	30deb18c-366b-4603-b84b-4534d435
 JO76_CKAN_049846EEB1	https://catalog.data.metro.tokyo.lg.jp	83737509-e215-41c9-91bd-a6a5165567f4	26	地域	OK	26	26
 JO76_CKAN_049D2A3E9F	https://data.opendevelopmentcambodia.net	1f251b9d-1e89-45df-b373-199bbcd92211	4	Name	OK	4	4
 JO76_CKAN_04A13BE2BB	https://data.gov.lv	90200a86-fdf8-492b-aa39-392c7630f021	122989		OK	3000	3001
-JO76_CKAN_04A6D390DF	https://data.gov.gr	fdad0de0-f15c-4668-bb1e-b1cc863c61a6	12	TOPOThESIA	OK	12	12
 JO76_CKAN_04A85D7DD6	https://data.gov.il	d4901968-dad3-4845-a9b0-a57d027f11ab	1272	שם_ישוב	OK	1272	1272
 JO76_CKAN_04B2475D70	https://www.datosabiertos.gob.pa	aea8094e-1c50-4cb7-afde-74ea2c659138	13	DETALLE	OK	13	13
 JO76_CKAN_04BF461B5D	https://opendata.muenchen.de	34e46c29-08e9-48f6-a017-f69ad5b4e775	186		OK	186	186
@@ -351,7 +349,6 @@ JO76_CKAN_04D8B49F91	https://data.ok.gov	9750bd80-5eec-4ff3-b564-bf6fbf5e5c74	13
 JO76_CKAN_04E1CDABDE	https://data.chhs.ca.gov	1e1d503c-b594-4316-be11-4472df8a0a06	447	FAC_NAME	OK	447	447
 JO76_CKAN_04E5309BA4	https://data.chhs.ca.gov	14d7087a-3b3e-473b-b222-75c48f50db99	24		OK	24	24
 JO76_CKAN_04E932568E	https://www.opendata.nhs.scot	ca7f1c8a-553f-40ee-a169-26b3c4edc4a3	1375089	BNFItemDescription	OK	3000	3001
-JO76_CKAN_04EBF570A4	https://catalogodatos.gub.uy	7321d732-c76c-45be-b3bb-ef0d7adbbcc2	2	Sexo	OK	2	2
 JO76_CKAN_04EF06553E	https://ckan0.cf.opendata.inter.prod-toronto.ca	9da03ed6-cd19-4df7-9b0a-03f81bf4995c	2189		OK	2189	2190
 JO76_CKAN_04F63EE19F	https://dados.es.gov.br	0aac043d-4944-435b-92a7-c91cf02d4805	6619	Documento	OK	3000	3001
 JO76_CKAN_04FF1A0FCC	https://dati.comune.milano.it	9b3f88a1-28e9-497c-8478-77b3cf0b07c8	43	Gruppo	OK	43	43
@@ -1176,14 +1173,12 @@ JO76_CKAN_10D9876948	https://www.offenesdatenportal.de	2995bc95-a4a0-4f30-8497-f
 JO76_CKAN_10DC5372F4	https://donnees.ville.montreal.qc.ca	bec2e474-e8d2-4bf0-8722-78f561ab92bc	450	Cote/Titre	OK	450	450
 JO76_CKAN_10E245CB33	https://geoscience.data.qld.gov.au	geo-doc1343291-cr129598	1	LEASE_NUM	OK	1	1
 JO76_CKAN_10E325E78C	https://www.opendata.nhs.scot	06231f90-9ad0-4a9a-a4fb-b30a21b1e301	1259624	BNFItemDescription	OK	3000	3001
-JO76_CKAN_10E3423BEF	http://dados.recife.pe.gov.br	d4c33d8b-350e-41b5-9120-d8ecc3d851d9	562	referencia	OK	500	500
 JO76_CKAN_10E9A336AC	https://ckan.pf-sapporo.jp	8631d194-1db1-440b-b221-fd63df4b9977	52560		OK	3000	3001
 JO76_CKAN_10EA1AC9C4	https://datosabiertos.navarra.es	07bc211d-8ba2-48f7-908f-637bf5ae7ff8	107275		OK	3000	3001
 JO76_CKAN_10ED4E8F33	https://data.gov.lv	b2baa03b-c1c1-4b50-9609-21acac127341	35	CPV koda atšifrējums	OK	35	35
 JO76_CKAN_10EE53AAF5	https://opendata.hawaii.gov	2f86e966-da6f-489d-8638-87ef90c55118	125	unit	OK	125	125
 JO76_CKAN_10EF13CE9A	https://data.ca.gov	b3e5e192-70a1-4834-9ae4-c6dc966c64de	1336272	Water System Name	OK	3000	3001
 JO76_CKAN_10F190D4E5	https://www.datosabiertos.gob.pa	36918436-136b-4fa5-8bc6-f76ceaa2ba37	34	Categoría	OK	34	34
-JO76_CKAN_10F1BDB966	https://data.milwaukee.gov	6e43e97a-fcca-43ca-8d75-bb4ee778aca8	327		OK	327	327
 JO76_CKAN_10F89042D0	https://data.ca.gov	f84e2110-e5aa-497a-b159-589d941771de	3130	Department	OK	3000	3001
 JO76_CKAN_10FA5E3C83	https://geoscience.data.qld.gov.au	geo-doc1343468-cr129672	1	LEASE_NUM	OK	1	1
 JO76_CKAN_10FC6314FD	https://ckan.pf-sapporo.jp	52213ef0-1295-45dc-bd01-94a46f5b0594	52704		OK	3000	3001
@@ -1293,7 +1288,6 @@ JO76_CKAN_12C5256903	https://data.gov.lv	b526a84e-bf16-46e1-950e-728a81929780	10
 JO76_CKAN_12C561F549	https://data.virginia.gov	dab1fc9a-efb6-4027-a638-bf640dd3c67e	92	Start Label	OK	92	92
 JO76_CKAN_12C9C521D1	https://dati.comune.milano.it	bbf93984-543d-427f-8540-54c846c6ca21	55	Zona_Descr	OK	55	55
 JO76_CKAN_12DB4335E5	https://api.neso.energy	eba5fd0a-ea22-4c00-84c2-35260e328736	10627	location	OK	3000	3001
-JO76_CKAN_12E0C1995E	https://discover.data.vic.gov.au	ff3190f5-f318-4245-b9cb-6b3659fdaf9b	288	Data items	OK	288	288
 JO76_CKAN_12ED446891	https://www.datosabiertos.gob.pa	0a5ee1c8-97af-4838-a0b9-d8143bffab65	836	DETALLE	OK	836	836
 JO76_CKAN_12F1E54EC8	https://data.gov.lv	efe42864-8924-46cd-855d-841d3e0b1ebf	33		OK	33	33
 JO76_CKAN_12F6E42D0A	https://dados.es.gov.br	c2c3ad5b-a80d-4723-af18-9ae3a411ea0a	31	DESTINO	OK	31	31
@@ -1602,7 +1596,6 @@ JO76_CKAN_1747B936EC	https://gifu-opendata.pref.gifu.lg.jp	f06c26e1-d987-4dbb-93
 JO76_CKAN_17509D71A9	https://data.qld.gov.au	b6e2a508-c2dd-4177-9221-a604fd4e34bf	2043	Page	OK	2043	2044
 JO76_CKAN_1750D7BAE7	https://api.neso.energy	5b3e6c2c-b7cf-4f6b-8f1b-dc0fdd26b365	1861726	auctionUnit	OK	3000	3001
 JO76_CKAN_1759307A17	https://www.datosabiertos.gob.pa	25e7c0e9-d0fd-4446-9b7d-e90347968517	21	NOMBRE	OK	21	21
-JO76_CKAN_1759F7DDB3	https://africaopendata.org	b4c7b6b1-1bb5-45cf-bd04-5769893bd4c0	308	Current payments	OK	308	308
 JO76_CKAN_176855E72C	https://data.ontario.ca	6e410689-89f8-4cba-9fa0-548d06cce8fb	143		OK	143	143
 JO76_CKAN_1769B293D6	https://admin.opendatani.gov.uk	6ec48870-9bec-4b6e-8630-b52fe488fc75	1606	Road_Name	OK	1606	1606
 JO76_CKAN_176A456213	https://dados.prefeitura.sp.gov.br	74322ce5-616c-4cbe-bc9f-f35287558e62	4590	ProjAtiv_Descricao	OK	3000	3001
@@ -1610,7 +1603,6 @@ JO76_CKAN_176B622E27	https://donnees.ville.montreal.qc.ca	82510915-f8e5-4bdb-b87
 JO76_CKAN_176B6AFBDE	https://datosabiertos.navarra.es	ad3d415b-7dc5-42be-8f59-dfdeef200bcd	8760		OK	3000	3001
 JO76_CKAN_176D0AA163	https://geoscience.data.qld.gov.au	geo-doc681634-cr109257	165	Description	OK	165	165
 JO76_CKAN_177364FEB7	https://podatki.gov.si	f8711982-df42-48e6-9c07-92fcb89cb15c	957		OK	957	957
-JO76_CKAN_1774AD6926	https://data.wprdc.org	28a82cb6-8a8b-4317-8c08-54d9171c8623	20	Column Name	OK	20	20
 JO76_CKAN_177BA34217	https://data.gov.lv	37cc56a8-80d9-4455-9d74-8e9c568c29e8	101		OK	101	101
 JO76_CKAN_1782C4087B	https://data.milwaukee.gov	f1297f80-8971-4db4-abca-22ae666aa4b1	23		OK	23	23
 JO76_CKAN_17847ACFA6	http://dados.recife.pe.gov.br	137881df-0392-41c1-bb75-88a907deea92	297675		OK	1500	1501
@@ -1997,7 +1989,6 @@ JO76_CKAN_1CFE464465	https://www.datosabiertos.gob.pa	f4b0f071-eda8-43e6-ad91-6e
 JO76_CKAN_1D0048403C	https://data.qld.gov.au	bcee1b69-2eea-4cbb-a8c1-4253951f4c9f	69809		OK	3000	3001
 JO76_CKAN_1D053D3663	https://ckan0.cf.opendata.inter.prod-toronto.ca	69f853e7-1886-4ee2-a0f4-325d785ac6cc	10469	ADDRESS ST	OK	3000	3001
 JO76_CKAN_1D062E7C4D	https://datos.madrid.es	209163-142-padron-municipal-historico-csv	233073		OK	3000	3001
-JO76_CKAN_1D0A08E83A	https://catalogodatos.gub.uy	af074f89-29a1-4c81-9f35-d0549262ab50	19	departamento	OK	19	19
 JO76_CKAN_1D0EC1018A	https://geoscience.data.qld.gov.au	geo-doc1343196-bh073536	2	WELL_NAME	OK	2	2
 JO76_CKAN_1D0F992A01	https://data.ca.gov	f315ad3f-b696-415d-8fe6-7a20480bbac6	31	RATE_GROUP	OK	31	31
 JO76_CKAN_1D136A83F5	https://opendata.muenchen.de	c0b9f554-ea43-4d43-8654-57fbcfb079d5	17280		OK	3000	3001
@@ -2323,7 +2314,6 @@ JO76_CKAN_21C7AA01DF	http://dados.recife.pe.gov.br	9771bedc-6f2e-43f0-bd4c-25b0d
 JO76_CKAN_21C7FC21A1	https://datosabiertos.navarra.es	a56cba03-4fdb-43f2-9071-aaca92ffd56c	79	Des_titulacion	OK	79	79
 JO76_CKAN_21C9484749	https://data.gov.ie	8c6cbe70-8f3d-4cbe-92e6-edee6a864397	794		OK	794	794
 JO76_CKAN_21CC7E8FC6	https://africaopendata.org	dd7bc8cd-e5f3-444e-abb4-4d91eb6940e0	24	Region	OK	24	24
-JO76_CKAN_21D2981BB5	https://data.opendevelopmentcambodia.net	69efd11e-6736-49ae-a8c3-e2886447b50d	623641	full_plusc	OK	3000	3001
 JO76_CKAN_21D685B33B	https://datos.madrid.es	207240-0-trafico-cabezas-semaforos-csv	58761		OK	3000	3001
 JO76_CKAN_21DA47BA35	https://www.opendata.nhs.scot	944765d7-d0d9-46a0-b377-abb3de51d08e	43	HSCPName	OK	43	43
 JO76_CKAN_21DC4AEB4F	https://api.neso.energy	75acd396-3895-4538-998b-ed4c45574c40	826		OK	826	826
@@ -2440,7 +2430,6 @@ JO76_CKAN_23A46A84F0	http://dados.recife.pe.gov.br	c071dc17-7fc0-4799-a242-558af
 JO76_CKAN_23A48F82C9	https://www.opendata.nhs.scot	b287dcbe-8026-4c0b-9838-9f815be22e62	1459	DispLocationAddress1	OK	1459	1459
 JO76_CKAN_23AA0DF051	https://data.wprdc.org	c8703488-7f4b-4a4c-9047-7e42aa0fe4a7	64	filename	OK	64	64
 JO76_CKAN_23AA9693B2	https://dados.prefeitura.sp.gov.br	454323e2-5782-479c-83ee-79332a8c9f22	35600	NOME	OK	3000	3001
-JO76_CKAN_23AC21B439	http://dados.recife.pe.gov.br	63ceb66f-2557-47d4-a673-43ebc884d9ce	69467	ID_DOCENTE	OK	1500	1501
 JO76_CKAN_23AE17BD2B	https://data.ca.gov	fda00a5a-64c8-4162-9a84-86d2e415c82b	1346352	Water System Name	OK	3000	3001
 JO76_CKAN_23AE555790	https://datosabiertos.navarra.es	e2cd7f40-3f9d-4c17-89e0-be9f4c09702d	325	Descripcion	OK	325	325
 JO76_CKAN_23B1FA250C	https://data.chhs.ca.gov	3c3c7db4-dd23-4f98-ad00-779b843b2d45	492965	msdrgcode	OK	3000	3001
@@ -3055,7 +3044,6 @@ JO76_CKAN_2BDC3C84A7	https://dados.prefeitura.sp.gov.br	3e159db1-a56d-4411-8346-
 JO76_CKAN_2BE0C35A87	https://data.chhs.ca.gov	91550dbb-89f2-4907-a8c6-ae3079136136	354	Client County	OK	354	354
 JO76_CKAN_2BE9FD09DB	https://podatki.gov.si	1965962f-bc8b-47d5-8ad3-11da574899ad	99		OK	99	99
 JO76_CKAN_2BEAC0B898	http://dados.recife.pe.gov.br	bda7b808-4c5a-4946-a84f-6246240e6472	58001		OK	1500	1501
-JO76_CKAN_2BEB14BB91	http://dados.recife.pe.gov.br	4b4e9c97-261e-4a04-a52f-b9fa088839b5	347728		OK	1500	1501
 JO76_CKAN_2BEF8B0EB4	https://admin.opendatani.gov.uk	6c88c917-c71b-478e-9866-102ebda042c8	88	SERVICE	OK	88	88
 JO76_CKAN_2BF0371E09	https://data.smartdublin.ie	f98e2c30-f8ca-49e3-8b6c-674a0d01848f	78	Name	OK	78	78
 JO76_CKAN_2BF1B72D0D	https://ckan0.cf.opendata.inter.prod-toronto.ca	a0fa1b20-a8a6-45da-8c50-a5f75a686eaa	160		OK	160	160
@@ -3164,7 +3152,6 @@ JO76_CKAN_2D86E21AF5	https://gifu-opendata.pref.gifu.lg.jp	066b7e9e-062e-41e5-b2
 JO76_CKAN_2D87CB25D4	https://catalog-data.city.kanazawa.ishikawa.jp	cc96fab0-5b8c-477d-80f2-26ec23df71fe	84		OK	84	84
 JO76_CKAN_2D8912F887	https://www.datosabiertos.gob.pa	899264be-7b38-4ed2-b92f-326006245f3b	17		OK	17	17
 JO76_CKAN_2D8925C1B2	https://catalog-data.city.kanazawa.ishikawa.jp	6956f918-9370-4f72-b1b8-510d66b50396	84		OK	84	84
-JO76_CKAN_2D89A52C62	https://data.gov.il	347c1246-2e48-4ef1-9ae6-172486374dce	1272	שם_ישוב	OK	1272	1272
 JO76_CKAN_2D89D12DE1	https://africaopendata.org	f167bc01-f5ae-40ab-85af-0c304b03fac5	7		OK	7	7
 JO76_CKAN_2D8E958E84	https://datos.madrid.es	209163-124-padron-municipal-historico-csv	234067		OK	3000	3001
 JO76_CKAN_2D92235F96	https://api.neso.energy	6f037ebe-110d-4099-ab82-0ac3185e3f18	9		OK	9	9
@@ -3214,7 +3201,6 @@ JO76_CKAN_2E0F7C134F	https://dati.comune.milano.it	ff878a9c-2bab-42ad-a8ed-6d982
 JO76_CKAN_2E0FBEA173	https://opendata.aragon.es	b45ab342-b839-4991-a5ec-72df9db7cdcd	200	nombre_pai	OK	200	200
 JO76_CKAN_2E101712F0	https://donnees.ville.montreal.qc.ca	dec45249-18a8-4e55-a33c-898db237f0b3	5100		OK	3000	3001
 JO76_CKAN_2E12C61A02	https://data.qld.gov.au	f2eda85f-3f7f-437a-86a0-b120102b6275	1472	Page	OK	1472	1472
-JO76_CKAN_2E179F6D5F	https://catalogodatos.gub.uy	cacefc56-f703-4bee-9ece-21e22c2ad312	4	Área de Residencia	OK	4	4
 JO76_CKAN_2E1986A4D1	https://opendata.muenchen.de	a641ce6a-4e01-4f4b-9976-1ae6a47e3762	26	stadtbezirk	OK	26	26
 JO76_CKAN_2E1CF6B175	https://gifu-opendata.pref.gifu.lg.jp	cc1c6acf-0192-468a-9bc8-47ddcb3a2587	4		OK	4	4
 JO76_CKAN_2E21F677CF	https://api.neso.energy	d71b4155-1ee3-492e-9446-4b99b19a8e63	1484	la_code	OK	1484	1484
@@ -3257,7 +3243,6 @@ JO76_CKAN_2E8E9E8490	https://dados.prefeitura.sp.gov.br	401d75c9-40eb-44e3-ace8-
 JO76_CKAN_2E92AC94E8	https://data.gov.il	702f9bd7-c97b-4cff-92c8-0383d95e5955	29431	תיאור בקשה	OK	3000	3001
 JO76_CKAN_2EA0CBAD54	https://gifu-opendata.pref.gifu.lg.jp	31256613-bcc6-4be0-bca6-dd73c0a3f3f0	53	名称	OK	53	53
 JO76_CKAN_2EA3C76A1C	https://opendata.com.pk	6f5973d8-917a-4a77-9f25-29809480d175	35		OK	35	35
-JO76_CKAN_2EA4607FE1	https://opendata.com.pk	632035fe-b65b-4d52-8b0c-46cdedc1c77d	264	Country Name	OK	264	264
 JO76_CKAN_2EA4F6E4D7	https://gifu-opendata.pref.gifu.lg.jp	f3a8170f-6500-4c19-ace2-b267f443cf90	3	データ名称	OK	3	3
 JO76_CKAN_2EAAF17D1C	https://datos.madrid.es	209548-627-censo-locales-historico-csv	144996	rotulo	OK	3000	3001
 JO76_CKAN_2EAC45CCCE	http://dados.recife.pe.gov.br	48a5a25f-d1a1-423a-b512-61e34ec283cb	505		OK	500	500
@@ -3364,7 +3349,6 @@ JO76_CKAN_302DBF3A80	https://catalogodatos.gub.uy	e07f7f49-a26e-4936-abae-6ce63e
 JO76_CKAN_302F066390	https://data.opendevelopmentcambodia.net	7632be5c-beff-4fb2-8e3e-eed875aa4563	17	state_region	OK	17	17
 JO76_CKAN_302FC6B047	https://dati.comune.milano.it	7cc1ab08-1d4a-4576-9ac9-9aeeebe529d0	14	NOME_LOTTO	OK	14	14
 JO76_CKAN_3033F438A9	https://data.gov.lv	59a099a1-e72c-4467-80ec-487d4739de32	163	Plānošanas dokumenta nosaukums	OK	163	163
-JO76_CKAN_30368EE292	http://dados.recife.pe.gov.br	b4696fcf-5c75-4d61-99f4-71ca776faaf2	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_303918F61A	https://dados.prefeitura.sp.gov.br	f74bf07a-8b6a-4652-b2b7-a8e63c5e0aba	3149	NOME UNIDADE	OK	3000	3001
 JO76_CKAN_303EEDF332	https://data.gov.il	04f046d0-643b-47ea-8a72-e9c079cd67d2	94	Kadisha	OK	94	94
 JO76_CKAN_304394EAD9	https://admin.opendata.dk	90514528-ca81-4448-a380-8f8bbc4ba44d	290	Instnavn	OK	290	290
@@ -3608,7 +3592,6 @@ JO76_CKAN_33DB3D660F	https://opendata.com.pk	9b773902-e027-465d-bdf8-9b4bb123103
 JO76_CKAN_33DBBF8C56	https://www.offenesdatenportal.de	f4578524-ec31-49f4-9ba4-1f3df1d39b56	763	Nachname	OK	763	763
 JO76_CKAN_33DE481F4F	https://dati.comune.milano.it	fbeb71d8-db54-42ab-81b6-5836bdeb8542	40	Descrizione	OK	40	40
 JO76_CKAN_33DF13212F	https://catalog-data.city.kanazawa.ishikawa.jp	3e6ff5a6-d2d9-42a6-abfe-0a596db9df9e	818	町丁名	OK	818	818
-JO76_CKAN_33E13249E8	https://catalogodatos.gub.uy	7a478cc5-a4e0-44c0-b27e-9c40a8411516	38		OK	38	38
 JO76_CKAN_33E4B99F92	https://catalog.data.metro.tokyo.lg.jp	bff33100-58b9-4527-b69f-3a8c48dd2ab6	3	年	OK	3	3
 JO76_CKAN_33E70C7415	https://catalog-data.city.kanazawa.ishikawa.jp	9edbe046-834f-4d0e-b4d3-21d7944d95f6	53		OK	53	53
 JO76_CKAN_33E77ADED4	https://dados.prefeitura.sp.gov.br	4ebdab24-84fe-4492-8b62-52c576765dc7	3514	NOME UNIDADE	OK	3000	3001
@@ -3757,7 +3740,6 @@ JO76_CKAN_35C99C52AC	https://data.ca.gov	17907100-6632-462f-9b51-519c754837b9	18
 JO76_CKAN_35CB29945D	https://opendata.hawaii.gov	98532f60-bf92-4ad4-bbf6-db420fecc30e	474		OK	474	474
 JO76_CKAN_35CB43D476	http://dados.recife.pe.gov.br	5e929537-d1e8-46dc-9b84-cf27599b36b9	372682	ID_ALUNO	OK	1500	1501
 JO76_CKAN_35CB8D7AEC	https://data.gov.lv	3b5f4b66-464a-453c-ab26-1e8ba7202ee2	35	CPV koda atšifrējums	OK	35	35
-JO76_CKAN_35CC0F94E9	https://admin.opendatani.gov.uk	a79ef73d-97af-4355-800e-d5918d8ae750	41		OK	41	41
 JO76_CKAN_35D5E90C9C	https://opendata.aragon.es	6c4c8261-9205-41d1-8d6e-470114d9b216	8780	Descripcion	OK	3000	3001
 JO76_CKAN_35DDF5643A	https://opendata.aragon.es	790700d0-fd82-4d76-be8e-7d4c817cd892	23	nombre_cargo	OK	23	23
 JO76_CKAN_35E112360D	https://opendata.hawaii.gov	7223e5af-37c7-4977-9c57-3d4b51fbdfa9	24	Year	OK	24	24
@@ -3800,7 +3782,6 @@ JO76_CKAN_366906DA1F	https://catalog.city.utsunomiya.tochigi.jp	c2357e9c-db1b-41
 JO76_CKAN_366937DF77	https://datosabiertos.navarra.es	5f80bc78-be60-45bc-9db3-a51d1ab6b805	696	Descripcion radicacion	OK	696	696
 JO76_CKAN_366D47277F	https://dados.prefeitura.sp.gov.br	f03f4a55-ab5e-4056-8c7f-19eb1354ed28	77	SUPORTE	OK	77	77
 JO76_CKAN_366E6D0EC5	https://discover.data.vic.gov.au	e525b033-ae67-5998-83db-32d288a6d04f	5	geo_shape	OK	5	5
-JO76_CKAN_366FE3ED74	http://dados.recife.pe.gov.br	f6f84a48-0415-48eb-a7bf-06242b9cb447	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_3672B32807	https://www.opendata.nhs.scot	f0df380b-3f9b-4536-bb87-569e189b727a	763324	BNFItemDescription	OK	3000	3001
 JO76_CKAN_36732F4F90	https://dati.comune.milano.it	f3db4bdc-1563-40e1-9576-77f664ca7cb6	237	descrizione	OK	237	237
 JO76_CKAN_3675939A48	https://data.gov.ie	c13f6043-2013-4abc-a82c-1f5930fab74a	532		OK	532	532
@@ -3857,7 +3838,6 @@ JO76_CKAN_3743DAA04B	https://www.opendata.nhs.scot	58f982d6-47e7-4773-bb6e-50641
 JO76_CKAN_37447DDB42	https://api.neso.energy	fb2e0eea-b1c0-4ba3-a817-0561182a6e26	49296		OK	3000	3001
 JO76_CKAN_374EF8055A	https://opendata.com.pk	bc30334f-bf47-48f5-a53d-0d167fd30eda	13		OK	13	13
 JO76_CKAN_37585FA0CC	https://catalogodatos.gub.uy	018ace11-9793-40b5-92fe-42310be59fca	29	Descripcion	OK	29	29
-JO76_CKAN_375DA13C22	https://dados.prefeitura.sp.gov.br	2a6f4824-6ea2-4abe-9284-85cf079dd64b	43559		OK	3000	3001
 JO76_CKAN_375DEE52FC	https://www.offenesdatenportal.de	c2ed1ddb-9fe0-41a2-a4c5-74711c104e53	13		OK	13	13
 JO76_CKAN_375EB8566D	https://www.offenesdatenportal.de	a4c1e1b3-eb93-456e-a017-4a8760bc2394	9	Prüfmerkmal	OK	9	9
 JO76_CKAN_3760476A60	https://data.ok.gov	f13861b3-2991-42ac-adc8-0f8ee9ad6671	9		OK	9	9
@@ -3889,7 +3869,6 @@ JO76_CKAN_37A83CB050	https://data.gov.gr	8546c6ad-944f-41cc-96aa-c728d27a91bd	10
 JO76_CKAN_37A92EF95D	https://opendata.city.minato.tokyo.jp	3ba186d1-4c48-4497-860f-fea63ac2e929	7		OK	7	7
 JO76_CKAN_37A946A625	https://www.opendata.nhs.scot	f1f22bee-6ec2-4d33-a041-9cebaffd992e	1345	DispLocationAddress1	OK	1345	1345
 JO76_CKAN_37AB338DDA	https://opendata.city.minato.tokyo.jp	8ee4b171-6e06-442d-ad44-6985de9f89a6	3		OK	3	3
-JO76_CKAN_37ADE927A0	http://dados.recife.pe.gov.br	d74c11f8-0ec2-4735-8d2c-e5b4c980c578	166712		OK	1500	1501
 JO76_CKAN_37AF9FF42D	https://podatki.gov.si	fba72aa9-0894-4468-bc09-39444228f35f	10	Ime društva	OK	10	10
 JO76_CKAN_37B3CE7726	https://dados.es.gov.br	7b7a877d-18e2-4225-8de3-d9d940f8b517	22	TipoVeiculoDesc	OK	22	22
 JO76_CKAN_37BD73CE21	https://gifu-opendata.pref.gifu.lg.jp	56c88147-7a5f-4dc4-84ca-8429fd26fb5f	187673		OK	3000	3001
@@ -3964,7 +3943,6 @@ JO76_CKAN_38E98400BA	https://catalog.data.metro.tokyo.lg.jp	ab4125b1-0dd5-43c1-9
 JO76_CKAN_38EFD1982B	https://catalog-data.city.kanazawa.ishikawa.jp	edbd9291-4543-408a-ab52-134f13787319	5973	事項	OK	3000	3001
 JO76_CKAN_38F7B9C271	https://africaopendata.org	400b5fd7-9fb2-4ee8-a61b-3cbf6e03e091	191		OK	191	191
 JO76_CKAN_38F93FC264	http://dados.recife.pe.gov.br	6080dd4d-f16c-48ed-a1dc-a9e946ebe17d	132	Local	OK	132	132
-JO76_CKAN_38FBA1D2A1	https://donnees.ville.montreal.qc.ca	99ff3353-cdc9-468e-b90d-39263b29aa70	48474		OK	3000	3001
 JO76_CKAN_38FEA311C0	https://data.gov.ie	2ce8429f-f5cf-432a-8fda-09e173f80bc9	3240		OK	3000	3001
 JO76_CKAN_390830D096	https://ckan.pf-sapporo.jp	535deccd-307e-4caf-a018-1e2bc55c0998	236		OK	236	236
 JO76_CKAN_39086D4D08	http://dados.recife.pe.gov.br	a1867d75-0008-4e1e-b44a-4a2f50078521	38		OK	38	38
@@ -4097,7 +4075,6 @@ JO76_CKAN_3AD50FA8C2	https://api.neso.energy	51f4ada0-407e-49f4-bca8-ffe67c5beb9
 JO76_CKAN_3ADD399E69	https://data.gov.lv	f67a1d73-f920-4a93-96ae-82377ac50d39	254		OK	254	254
 JO76_CKAN_3AE0248B6E	https://data.gov.il	b7bfe395-a977-452a-8429-e258b71c5b10	59571		OK	3000	3001
 JO76_CKAN_3AE436BA1E	https://catalogodatos.gub.uy	b22c4f82-b6d2-4577-826b-7c0c64d435f3	31	Cuenta_Banco	OK	31	31
-JO76_CKAN_3AE4DBA109	https://data.milwaukee.gov	7e650c8c-2932-4d62-87d7-c00c106581a2	19		OK	19	19
 JO76_CKAN_3AE762671D	https://www.datosabiertos.gob.pa	161e5ed6-a861-4d5c-a0d5-5021643afb2b	242	descripcionArticuloCompra	OK	242	242
 JO76_CKAN_3AE890FA4C	https://data.qld.gov.au	ed6a9c52-0cb6-4b92-b958-15ea74832021	8760		OK	3000	3001
 JO76_CKAN_3AE8C163C3	https://opendata.hawaii.gov	e8f64230-c513-4807-98e0-b4ea8ce52b97	11	Month of Occurrence	OK	11	11
@@ -4177,13 +4154,11 @@ JO76_CKAN_3BD68333BB	https://opendata.city.minato.tokyo.jp	eec53de9-64d2-482c-86
 JO76_CKAN_3BD79E53D0	https://data.ok.gov	159582fd-b017-4097-ab35-a316c46d89de	1330	Class-Fund Description	OK	1330	1330
 JO76_CKAN_3BDA6F13BA	https://www.opendata.nhs.scot	13042cf7-fa4e-464c-aa9f-18c5213fb7b0	1216413	BNFItemDescription	OK	3000	3001
 JO76_CKAN_3BE0501629	https://data.qld.gov.au	c56cd3c5-fe54-46b7-90ca-e3d03dfc163d	18191		OK	3000	3001
-JO76_CKAN_3BE1625AC7	https://catalogodatos.gub.uy	1b7ae15d-6dbb-4aa2-b279-6943940e7d82	247		OK	247	247
 JO76_CKAN_3BE4EE8FA2	http://dados.recife.pe.gov.br	edfe9ed5-ab63-48a7-96bd-b1c28be02476	1588	Descrição da ação	OK	1000	1000
 JO76_CKAN_3BE55CE3EB	https://dati.comune.milano.it	ec2b4383-9e42-4a87-b0ea-421789bac056	314502		OK	3000	3001
 JO76_CKAN_3BE62D6886	https://www.opendata-hro.de	0bdf2f74-3cf4-4db3-8fe9-ecb2c125bb72	1584	uuid	OK	1583	1583
 JO76_CKAN_3BE930BAEB	https://donnees.ville.montreal.qc.ca	c3fb4bea-7141-4da6-be0d-c324e63f3572	996	Informations sur les fichiers	OK	996	996
 JO76_CKAN_3BF03980F8	https://opendata.com.pk	66f2778d-edde-4903-bb6f-1a679745639c	49	Player Name	OK	49	49
-JO76_CKAN_3BF06918E4	https://acikveri.bizizmir.com	2c66fad9-3b2a-40c1-96c9-bf47d4126ff0	8		OK	8	8
 JO76_CKAN_3BF5F5BCDD	https://catalogodatos.gub.uy	53981daa-af39-427a-9e3d-b4855a6dd750	9	Tipo Organismo	OK	9	9
 JO76_CKAN_3BF887C7F3	https://datosabiertos.navarra.es	7f7381d8-7a27-4469-996d-2ee6e309f404	45625		OK	3000	3001
 JO76_CKAN_3BFD567521	https://ckan.pref.akita.lg.jp	d4e8d122-7767-441c-afc7-67e3f4a51c3f	25	市町村名	OK	25	25
@@ -4401,7 +4376,6 @@ JO76_CKAN_3EC6C215B3	https://data.boston.gov	9c58a0c8-02c3-4712-850b-7b06f16e8fd
 JO76_CKAN_3EC8F72A1C	https://api.neso.energy	302141a1-6c74-4c2f-a1dc-298e485d59d9	1250		OK	1250	1250
 JO76_CKAN_3ECAC44197	https://discover.data.vic.gov.au	3f74c45e-3855-5635-b33b-4ff0934c7632	54715	geo_shape	OK	3000	3001
 JO76_CKAN_3ECF449913	https://datosabiertos.navarra.es	e893e728-699a-4f77-8202-4fb8af0da16e	26	Descripcion entidad	OK	26	26
-JO76_CKAN_3ECF46A3A0	http://dados.recife.pe.gov.br	65d381f1-060d-4d08-9d6a-cbe99a8bc96e	69467	ID_DOCENTE	OK	1500	1501
 JO76_CKAN_3ED5D96007	https://data.virginia.gov	ed0efb2e-e98c-49eb-84dd-6755a01cacb4	39	NAME	OK	39	39
 JO76_CKAN_3EE13C919A	https://www.opendata.nhs.scot	44bc24dd-3a8e-4056-8ee2-eb903bc352ac	1181479	BNFItemDescription	OK	3000	3001
 JO76_CKAN_3EE16620B7	https://data.milwaukee.gov	feffd844-d2ef-4c4d-aa03-c474c5364455	250		OK	250	250
@@ -4504,7 +4478,6 @@ JO76_CKAN_4045EDE3D1	https://catalog-data.city.kanazawa.ishikawa.jp	015877e7-dc2
 JO76_CKAN_40485CB391	https://data.gov.ie	597d9abb-f88c-4f12-9046-53c5b5284da8	40		OK	40	40
 JO76_CKAN_404C7EC05D	https://data.wprdc.org	d7778721-e9c7-4d2f-a9c1-4f317db140a1	37	Name	OK	37	37
 JO76_CKAN_4050150807	https://catalog-data.city.kanazawa.ishikawa.jp	eaa6efcd-1fa4-4c5a-a246-bc0639f64e56	55		OK	55	55
-JO76_CKAN_40505804B1	http://dados.recife.pe.gov.br	39bbfe53-c87c-4c09-90be-bc1b6f7b1946	197474		OK	1500	1501
 JO76_CKAN_4051363171	https://data.virginia.gov	6e090ad2-d039-4e1e-a3a7-bef87db823d8	21	PLACE_NAME	OK	21	21
 JO76_CKAN_4051BE8231	https://catalog-data.city.kanazawa.ishikawa.jp	d4a5e58b-ee7f-4791-925d-17066a443c08	198		OK	198	198
 JO76_CKAN_405224F5DB	https://data.milwaukee.gov	cf82475d-ca7e-4f5b-ad94-8582d773a33f	22		OK	22	22
@@ -4644,7 +4617,6 @@ JO76_CKAN_427068C137	https://data.virginia.gov	b7320a34-1d70-4299-a96a-ff1f864a1
 JO76_CKAN_4271B6FD9C	https://data.opendevelopmentcambodia.net	c692b2b3-b10a-422a-8e74-e006e7651ecc	7	Chi_tieu	OK	7	7
 JO76_CKAN_427CF34550	https://catalog-data.city.kanazawa.ishikawa.jp	6f424fdd-9135-47ae-bdc0-c810998b5a37	819	町丁名	OK	819	819
 JO76_CKAN_428448EBF4	https://data.milwaukee.gov	16a10ada-6858-48ba-9b02-5f8367f79782	16490	IndividualColKey	OK	3000	3001
-JO76_CKAN_42860C95D7	https://catalogodatos.gub.uy	dc61186e-e946-4640-9752-38c37afea579	68		OK	68	68
 JO76_CKAN_428C316DC8	https://data.ca.gov	9cd9c434-b612-4863-b11d-0ae967d04270	742	SUPPLIER_NAME	OK	742	742
 JO76_CKAN_4292111126	https://discover.data.vic.gov.au	b7ba1935-60d5-5447-ab8e-58b4bf8f9aca	59		OK	59	59
 JO76_CKAN_4295C0E185	https://data.wprdc.org	c07b1fcd-1662-4517-ab7b-eb73de4accee	10172	AFFGEOID	OK	3000	3001
@@ -4753,7 +4725,6 @@ JO76_CKAN_44002B4436	https://discover.data.vic.gov.au	0483d591-5d68-4a54-a53e-42
 JO76_CKAN_4401895962	http://dados.recife.pe.gov.br	9dca9a83-e033-4b4f-97d0-c194e8c2f4a5	96334		OK	1500	1501
 JO76_CKAN_44053F7C3E	https://data.wprdc.org	4fca1ec7-2ee5-43d5-97ad-3f7e7ac57f6f	277	service_name	OK	277	277
 JO76_CKAN_440624B9B5	https://dati.comune.milano.it	2538dfba-4c80-49d3-be3f-eadc59696d5f	48		OK	48	48
-JO76_CKAN_440D17B573	https://data.smartdublin.ie	048ce9c0-eaa8-40e2-905c-f828b8335fb5	6	Location (2)	OK	6	6
 JO76_CKAN_441123DE2E	https://data.ca.gov	def09150-f81b-485f-8213-ead85881160d	748608	Water System Name	OK	3000	3001
 JO76_CKAN_4413AC137E	https://dati.comune.milano.it	38cf68c3-5849-492e-9fc3-5fb931cab2df	52		OK	52	52
 JO76_CKAN_44175FEEED	https://discover.data.vic.gov.au	9a46ee66-8056-4936-a674-2287a88ce547	308	Project Title	OK	308	308
@@ -4832,7 +4803,6 @@ JO76_CKAN_44F262BA3B	https://opendata.aragon.es	a85ee7fb-59e5-4863-8c97-6d5e69cc
 JO76_CKAN_44F5F2D9E0	https://opendata.hawaii.gov	9cded2b5-91e1-47dc-9160-4c53188a628d	34	moku	OK	34	34
 JO76_CKAN_44FBC5A88F	https://data.virginia.gov	2be09bb5-4900-4b93-9b1b-3774ae16a429	1579	Organization	OK	1579	1579
 JO76_CKAN_4500943B10	https://podatki.gov.si	991f000a-23ea-494a-a8f0-c1d500d898b1	9	Naziv	OK	9	9
-JO76_CKAN_4500BC3789	https://data.milwaukee.gov	ca2456e6-c6f2-4afb-aa3e-893672a729c0	26		OK	26	26
 JO76_CKAN_4503D06681	https://www.datosabiertos.gob.pa	fff531e1-72dd-4fff-be95-c108ef914e4c	84	Nombre del Proyecto	OK	84	84
 JO76_CKAN_4507D52157	https://data.gov.gr	00829eb0-2ee6-4279-a62f-439f76a2a72a	33	ADA	OK	33	33
 JO76_CKAN_450C224B07	https://opendata.aragon.es	2785ce7d-f42a-44f5-b1e8-979f49545c99	107	ESTUDIO	OK	107	107
@@ -4980,7 +4950,6 @@ JO76_CKAN_46DBA16A6D	https://donnees.ville.montreal.qc.ca	30c67aa4-4f3e-4b15-9b1
 JO76_CKAN_46DBDDC133	https://data.gov.gr	a0c42092-c875-4356-b105-9d101da9541f	54	ADA KUA	OK	54	54
 JO76_CKAN_46DD6E3F15	https://data.gov.il	7b2896c1-7b0f-4f26-82c4-04989263242c	34732		OK	3000	3001
 JO76_CKAN_46E010BF9C	https://data.gov.il	5825080f-905c-40f7-9f53-8ea1cf8ed394	1029990	שורה	OK	3000	3001
-JO76_CKAN_46E1932332	https://data.opendevelopmentcambodia.net	6cc24ee2-5220-433f-826b-36165e73319e	106	school_nam	OK	106	106
 JO76_CKAN_46E7E9E5C6	https://datos.madrid.es	209548-577-censo-locales-historico-csv	142485	rotulo	OK	3000	3001
 JO76_CKAN_46F2AB0778	https://data.qld.gov.au	64b72263-c1d4-4f1f-aa1f-68bc0266c719	1		OK	1	1
 JO76_CKAN_46F3CD1915	https://catalog.data.metro.tokyo.lg.jp	2f4de2b8-1735-41d3-9660-516d2d20944e	19	名称	OK	19	19
@@ -5051,7 +5020,6 @@ JO76_CKAN_47CD8A72A6	https://datos.madrid.es	209163-103-padron-municipal-histori
 JO76_CKAN_47D0919D92	https://dados.prefeitura.sp.gov.br	acddbecb-c657-4a84-b13b-6150cfbc8bf7	6615	NOME	OK	3000	3001
 JO76_CKAN_47D416CD35	http://dados.recife.pe.gov.br	f5d000dd-42d6-4cc2-8f47-9f0d4dbcc0ee	5707	nome_instituicao	OK	1500	1501
 JO76_CKAN_47D733B6EB	https://data.qld.gov.au	1117dc8b-7c38-4d0d-9c62-eac400c82261	2	Name of Recipient	OK	2	2
-JO76_CKAN_47D86DB23F	https://data.gov.ie	181adbf1-0441-4174-91f3-57c6a91aa1c2	5	Charities Regulator Concerns received 2025	OK	5	5
 JO76_CKAN_47D96A383A	https://data.smartdublin.ie	56488d6c-a7af-4b12-ac8f-51b5a9f81ab9	1502		OK	1502	1502
 JO76_CKAN_47DFC8604F	https://opendata.hawaii.gov	8773be3e-50af-4f70-b0ff-a5c7e19c0326	25	Name	OK	25	25
 JO76_CKAN_47E16D4DBC	https://data.wprdc.org	fb2cb765-458c-4deb-8252-0a18d7ce9a78	460	NAME	OK	460	460
@@ -5137,7 +5105,6 @@ JO76_CKAN_4917526D24	https://data.ontario.ca	1f56d934-0900-4614-bb75-97be0f3b197
 JO76_CKAN_491AED2AE5	https://opendata.hawaii.gov	b456cf29-6d67-4703-9660-c11cef1d20a8	313	address	OK	313	313
 JO76_CKAN_49273283BF	https://data.gov.ie	b782c17c-aad7-4272-880c-b9b0339bd1b0	33	Reason for Participation	OK	33	33
 JO76_CKAN_492E198F1D	https://data.milwaukee.gov	311ec38e-0e3d-4566-900f-6190db5d4423	327		OK	327	327
-JO76_CKAN_4933CFFB39	https://catalogodatos.gub.uy	f233e89c-a0ef-4ccc-bc46-aa6725851ae1	60		OK	60	60
 JO76_CKAN_493779603C	https://data.ok.gov	710c0017-c445-469c-b04e-74d6fccb104e	664	Vendor	OK	664	664
 JO76_CKAN_493A8080C7	https://podatki.gov.si	f3a88830-f127-43d6-8054-d54a23accc62	6	Naslov sedeža	OK	6	6
 JO76_CKAN_4940D3A3F5	https://data.opendevelopmentcambodia.net	45866002-f97c-4606-8e9d-817b61cf7129	754		OK	754	754
@@ -5419,7 +5386,6 @@ JO76_CKAN_4CD81313B6	https://catalogodatos.gub.uy	90d47ad8-c530-4f2f-afef-29163e
 JO76_CKAN_4CD9D75E83	https://gifu-opendata.pref.gifu.lg.jp	7c0bd4ff-37a8-4ba0-9053-8d32510a525e	17	名称	OK	17	17
 JO76_CKAN_4CDA01A9C0	https://www.opendata.nhs.scot	6ce0616a-5fde-4663-bed4-46ff0908343d	1341	DispLocationAddress1	OK	1341	1341
 JO76_CKAN_4CDB79529F	https://data.milwaukee.gov	5bc308f6-171d-4eb7-a6c6-db1ff879ee68	27		OK	27	27
-JO76_CKAN_4CDB9BA502	https://catalogodatos.gub.uy	74fbcc3f-a4bb-4a9f-84fd-769821f970ee	12		OK	12	12
 JO76_CKAN_4CDBC662CF	https://ckan.pf-sapporo.jp	b755db32-ce5f-4fe9-a253-bb36f1a1e47c	52704		OK	3000	3001
 JO76_CKAN_4CE186F839	https://opendata.hawaii.gov	a69fb356-d29e-4a77-b274-cff56a59b162	6		OK	6	6
 JO76_CKAN_4CEC1FF762	https://data.gov.lv	edd2e8c7-8cd7-44b6-8793-9cda78052e3c	178	Valstiska_piederiba	OK	178	178
@@ -5484,7 +5450,6 @@ JO76_CKAN_4DC8249AC1	https://www.datosabiertos.gob.pa	d6c0cecb-dcdb-47f8-9283-98
 JO76_CKAN_4DCCF8694F	https://data.milwaukee.gov	72444b0e-2f93-44f9-a832-6308c9f7f3b1	327		OK	327	327
 JO76_CKAN_4DCF4968BB	https://opendata.hawaii.gov	aed69d13-fe07-4e91-8abf-a51c8a408e1f	3932	Full Name	OK	3000	3001
 JO76_CKAN_4DCFB92683	https://opendata.aragon.es	771c67c6-ed34-4f4b-99ca-5b9fde304836	626	DESCRIPCION CORTA	OK	626	626
-JO76_CKAN_4DCFF43023	https://catalogodatos.gub.uy	85f97d41-da8a-4dd6-8e53-938a6912207d	19	departamento	OK	19	19
 JO76_CKAN_4DCFF9503F	https://datosabiertos.navarra.es	96d5f3a2-75c2-4acc-80aa-83e3df6159de	347	Descripcion	OK	347	347
 JO76_CKAN_4DD68C43E3	https://geoscience.data.qld.gov.au	geo-doc1343092-cr129529	1	LEASE_NUM	OK	1	1
 JO76_CKAN_4DD6BE8DAE	https://discover.data.vic.gov.au	3ca2a92c-9bf0-4320-9061-747cc4b398f5	4		OK	4	4
@@ -5832,7 +5797,6 @@ JO76_CKAN_52D8A26780	https://data.chhs.ca.gov	c159bb5f-9e91-4cf5-a962-7cf877571e
 JO76_CKAN_52DAC41253	https://dados.es.gov.br	1b4bac7c-ed9e-4d86-905a-a534771c9b17	450447	Nome	OK	3000	3001
 JO76_CKAN_52DF811C9B	https://data.chhs.ca.gov	cbd12741-5df9-439f-8a3f-fe8cedaa6e45	10286		OK	3000	3001
 JO76_CKAN_52E34C20A0	https://data.ca.gov	36f8049b-0342-4dbe-9ed2-78775751fe7b	832	unsafe__14	OK	832	832
-JO76_CKAN_52E70F033F	https://catalogodatos.gub.uy	85681956-c4ae-44fb-b915-354bf6a2ebe5	1		OK	1	1
 JO76_CKAN_52E7E8617C	https://opendata.hawaii.gov	9a54a7a8-e6a0-4211-9cd3-9cbaad770e8f	11	name	OK	11	11
 JO76_CKAN_52E81A84F2	https://www.offenesdatenportal.de	dbb839e2-45d2-4c30-97c2-65aa63ddddb5	1404	KNR	OK	1404	1404
 JO76_CKAN_52EC15DCCA	https://data.chhs.ca.gov	1c96c48e-3031-417f-b524-71b96eb18ca8	33	FAC_NAME	OK	33	33
@@ -6121,7 +6085,6 @@ JO76_CKAN_572B8FE9F0	https://www.datosabiertos.gob.pa	14f09dd1-68af-405c-9cbf-a6
 JO76_CKAN_572ED10E61	https://africaopendata.org	f388591a-f12b-41b1-bf54-9c8d23501757	43	Distribution of Total Fertility Rate by State 2016/17	OK	43	43
 JO76_CKAN_572F4B144C	https://gifu-opendata.pref.gifu.lg.jp	9cf8df9e-d990-4b57-8d47-a0f815c16fab	328	介護サービス事業所名称	OK	328	328
 JO76_CKAN_5732C4E59B	https://www.opendata.nhs.scot	da1053b6-f02c-4010-9226-964151f1d2ee	1346	DispLocationAddress1	OK	1346	1346
-JO76_CKAN_57347C444D	https://data.smartdublin.ie	f3124a38-4ccb-4da3-9b14-136854c13cee	109	Limits of Appointed Stand (3)	OK	109	109
 JO76_CKAN_573FCAE479	https://opendata.aragon.es	46073b92-5758-4a12-8724-e202eb4081d0	116	NOMBRE_LOCALIDAD	OK	116	116
 JO76_CKAN_5745D52542	https://ckan.pf-sapporo.jp	57af434e-ef48-4445-853a-33c2ce241f02	52560		OK	3000	3001
 JO76_CKAN_57475D850A	https://ckan0.cf.opendata.inter.prod-toronto.ca	beaaa552-6338-4c81-95be-411e6cef6b89	42947	FACILITYID	OK	3000	3001
@@ -6179,7 +6142,6 @@ JO76_CKAN_57F7C671F7	https://data.opendevelopmentcambodia.net	dbc7615f-130a-4645
 JO76_CKAN_57FDAE4113	https://data.gov.lv	4718f117-a695-48b8-9427-0e6cedac9245	83	Identifikators	OK	83	83
 JO76_CKAN_57FDF7DE05	https://ckan.pf-sapporo.jp	457d3b5f-bc13-428e-bd99-63b9edf4958e	12	名称	OK	12	12
 JO76_CKAN_57FEF2E43B	https://ckan.pf-sapporo.jp	8a2746ad-9495-4fcf-932b-5bb2955510ec	128	名称	OK	128	128
-JO76_CKAN_58020EC3A4	http://dados.recife.pe.gov.br	89e8f805-a54f-411e-b449-130d35a26ea3	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_5805461BA2	https://data.gov.ie	5dfe0012-68bb-4e5b-90d9-e0cafee574c5	1386		OK	1386	1386
 JO76_CKAN_580B53D992	https://data.qld.gov.au	0d40db70-a258-4716-aa8d-5b0517f2fd9b	2877	Supplier name	OK	2877	2878
 JO76_CKAN_58133EBC7C	https://africaopendata.org	349ec7cf-209a-4012-84c1-9e1c421bb0f6	25	Region	OK	25	25
@@ -6308,7 +6270,6 @@ JO76_CKAN_59AAE3014B	https://data.gov.il	45539f27-f569-47b8-9f25-dac8a47adecd	1	
 JO76_CKAN_59AB2CA836	https://dati.comune.milano.it	9eb0b516-6b0a-4fe5-9a5f-c804c7a2d339	872	ClasseNOME	OK	872	872
 JO76_CKAN_59AE46ED3E	https://opendata.city.minato.tokyo.jp	0162a892-069f-4886-977f-5cfa97ceb150	6		OK	6	6
 JO76_CKAN_59B0BE1F4D	https://admin.opendata.dk	9b9398d7-b07f-4fc3-b95e-b7f0b7c87566	13	projektomr	OK	13	13
-JO76_CKAN_59BCC97569	http://dados.recife.pe.gov.br	a3cfa023-c016-4942-bdc8-c148feceac65	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_59BD591BF7	https://catalog.data.metro.tokyo.lg.jp	d0686f21-0185-4dd6-9a35-5b4dc6126818	9		OK	9	9
 JO76_CKAN_59C5B74DFF	https://opendata.city.minato.tokyo.jp	da1a9c8e-fc9d-49d5-beb6-4a1d2530314b	24		OK	24	24
 JO76_CKAN_59C6F7D42E	https://data.opendevelopmentcambodia.net	1dd65217-329d-4bff-ad55-dbc7fec3cdcb	63	State/province	OK	63	63
@@ -6459,7 +6420,6 @@ JO76_CKAN_5BDEEE75CC	https://data.gov.lv	3c377236-7928-4f8f-9167-1a3880e27f5c	10
 JO76_CKAN_5BDFFAFA09	https://api.neso.energy	f8c698d9-244c-4eaf-9599-4f466224afac	24	Month	OK	24	24
 JO76_CKAN_5BE234D1B6	https://discover.data.vic.gov.au	30d48221-846d-54ae-9cc1-37dd203ecbc9	142	property_address	OK	142	142
 JO76_CKAN_5BE3B57035	https://opendata.city.minato.tokyo.jp	5a4e4d43-d711-4a25-aa53-4626a7d4177d	51	調査回答者の属性	OK	51	51
-JO76_CKAN_5BE93F60D1	http://dados.recife.pe.gov.br	e95b2469-c443-4052-a3ac-6626cfd82054	174678		OK	1500	1501
 JO76_CKAN_5BEEA3D9B9	https://discover.data.vic.gov.au	edec33b6-2b0e-4e99-bc1b-1da89d1a7c07	70	Subcatchment	OK	70	70
 JO76_CKAN_5BF657C8F0	https://data.qld.gov.au	a0980b43-4f3f-4129-9746-cb611c966023	25	Contract description	OK	25	25
 JO76_CKAN_5BF678626D	https://catalog.data.metro.tokyo.lg.jp	bcbbfb60-c0f8-4f1f-a6c3-52bfc147c005	48	年平均・月・前年同月比	OK	48	48
@@ -6503,7 +6463,6 @@ JO76_CKAN_5C59D93B28	https://www.opendata.nhs.scot	50f65219-8bc7-48ea-a5ca-cf13f
 JO76_CKAN_5C5B59506A	https://dados.es.gov.br	cff23426-ff82-4db6-b3e1-0e2a8d9b1f2b	2	DADOS	OK	2	2
 JO76_CKAN_5C5D46CD85	https://opendata.hawaii.gov	10cd2060-2791-4851-a729-2215db6bf2ad	52	Name	OK	52	52
 JO76_CKAN_5C5DA6A40E	https://data.gov.ie	091eb95f-b34d-429a-9f27-f8938d8dab56	14	Type of Urban or Rural Area	OK	14	14
-JO76_CKAN_5C6143CCD0	https://catalogodatos.gub.uy	fd136b10-a20d-45ab-a938-e0e120be00b1	13		OK	13	13
 JO76_CKAN_5C61ED9874	https://data.wprdc.org	a01fd271-ec85-4968-9e8a-bbcde47582c9	11	id	OK	11	11
 JO76_CKAN_5C76B33285	https://opendata.ugr.es	be87cafa-b043-4bc8-84b6-86d03ed59df5	55	PROVINCIA	OK	55	55
 JO76_CKAN_5C7A60F108	https://africaopendata.org	3a4e35de-69a1-4e2f-996a-18cb5abbfcde	592	NAME OF VET INSTITUTIONS	OK	592	592
@@ -6571,7 +6530,6 @@ JO76_CKAN_5D635B8FA5	https://data.milwaukee.gov	998c5456-e874-4c02-b957-dd8a5274
 JO76_CKAN_5D6657385F	https://admin.opendata.dk	333b25a4-6312-42e6-9567-7433e50d3644	21500		OK	3000	3001
 JO76_CKAN_5D698E3CDC	https://donnees.ville.montreal.qc.ca	54f250f7-f1f9-4681-a1b0-bc0b3a233382	44	Titre	OK	44	44
 JO76_CKAN_5D6B9E6864	https://data.gov.gr	4fac7bf5-54d2-4909-8788-6dc7f9891368	435	Onomasia	OK	435	435
-JO76_CKAN_5D6D811497	https://data.opendevelopmentcambodia.net	b4a374fa-98b2-47fe-b34f-a62a9c27ef3b	253	map_id	OK	253	253
 JO76_CKAN_5D6EB96262	https://africaopendata.org	525af18a-8615-4bba-9dbc-76544cc0ab43	7071	FACILITY_NAME	OK	3000	3001
 JO76_CKAN_5D764F7C9A	https://data.gov.il	e1666064-8b58-41ec-b770-c909a5075134	189	NAME	OK	189	189
 JO76_CKAN_5D7A0E7451	https://data.ontario.ca	3aa6aea7-7752-4ecb-8699-c2de9e826623	859		OK	859	859
@@ -6587,7 +6545,6 @@ JO76_CKAN_5D9AC6D5C9	https://data.chhs.ca.gov	d48da3bb-71b7-46d9-b0b0-2c4211b2b1
 JO76_CKAN_5D9BDD8E2B	https://datos.madrid.es	209548-773-censo-locales-historico-csv	33000	desc_vial_edificio	OK	3000	3001
 JO76_CKAN_5D9CF2D0F5	https://data.chhs.ca.gov	b6094214-6556-4e86-bb2c-fe570c4230d4	49	FAC_NAME	OK	49	49
 JO76_CKAN_5DA3DE1432	https://data.gov.il	6790e967-1eee-4223-af88-91f32ed2f02e	201		OK	201	201
-JO76_CKAN_5DA6B132F4	https://catalogodatos.gub.uy	04e29ca2-7d22-4d16-9f78-33d3e0281f83	266		OK	266	266
 JO76_CKAN_5DABE6CD0D	https://catalog.city.utsunomiya.tochigi.jp	1bcff662-19a8-4cf9-850a-64bbfc1bf547	1260		OK	1260	1260
 JO76_CKAN_5DAC04A333	https://opendata.hawaii.gov	8c3c1def-4d1a-4d83-9af6-3c1f1ad3aabb	18	route_name	OK	18	18
 JO76_CKAN_5DB5CE0BD0	https://data.gov.gr	5d140f31-2dc9-44cd-b723-64fac7ba6937	14		OK	14	14
@@ -6694,7 +6651,6 @@ JO76_CKAN_5F08CC159E	https://data.gov.ie	b811cdf9-937a-4863-a349-ec0d914607d2	30
 JO76_CKAN_5F117972A9	https://data.wprdc.org	d6f00ebe-f400-4c45-aaa4-ac60eefbea72	20	safe_place_name	OK	20	20
 JO76_CKAN_5F1F6C7813	https://data.data4citizen.jp	6297d9a0-9bae-4a56-94f5-efbe7bcc9ab9	15	bus_stop_name	OK	15	15
 JO76_CKAN_5F236466EE	http://dados.recife.pe.gov.br	b7930fef-9ba6-4751-ac6a-54d722011f91	68090		OK	1500	1501
-JO76_CKAN_5F290B4C2C	https://catalogodatos.gub.uy	629b6a43-6e77-41b7-bc42-2d28a0a543f9	72		OK	72	72
 JO76_CKAN_5F29592F33	https://ckan.pf-sapporo.jp	ced2595f-1c11-4903-bae6-146016760765	26	名称	OK	26	26
 JO76_CKAN_5F2C94B9CB	https://www.opendata.nhs.scot	3630d659-1fff-4261-b4d1-004d51999851	1514598	BNFItemDescription	OK	3000	3001
 JO76_CKAN_5F2DBEE505	https://africaopendata.org	4a6cacd3-27ef-494f-9a12-43c7e5997dd4	152		OK	152	152
@@ -6856,7 +6812,6 @@ JO76_CKAN_61400DFD5A	https://datos.madrid.es	209548-749-censo-locales-historico-
 JO76_CKAN_61468549F4	https://data.chhs.ca.gov	47071d9e-0a0e-4184-a3e0-869282917975	9	Field Title	OK	9	9
 JO76_CKAN_6148FB7456	https://donnees.ville.montreal.qc.ca	7a8ffc9d-fd7b-41b3-b224-7b08d5384962	1702	Categorie	OK	1702	1702
 JO76_CKAN_6149034483	https://datosabiertos.navarra.es	02e30607-3cfd-401c-9ca2-57d602ad0d9f	8760		OK	3000	3001
-JO76_CKAN_614A9314FD	http://dados.recife.pe.gov.br	4f314665-d8f6-4a0e-af32-a703c1c27ec6	50393		OK	1500	1501
 JO76_CKAN_61537C10F6	https://data.gov.il	c87e08c6-63b8-48b3-9188-d1eb0b8cd99d	105	name	OK	105	105
 JO76_CKAN_61581285EE	https://data.gov.il	daea8017-f845-49db-ac7b-7823bf9a4135	222	כתובת הספרייה	OK	222	222
 JO76_CKAN_6163D6F2AE	https://catalogodatos.gub.uy	b0e30e93-67c3-423a-bfd5-9a0b39fd20af	38		OK	38	38
@@ -6898,7 +6853,6 @@ JO76_CKAN_61D3968DCE	https://data.gov.lv	76592e00-7bb2-44ec-b2ac-83814f7d2d6b	51
 JO76_CKAN_61D4737FF5	https://www.opendata.nhs.scot	d442b584-fe34-4c8d-acd0-3de9ac568eaf	27343		OK	3000	3001
 JO76_CKAN_61D72B4658	https://donnees.ville.montreal.qc.ca	960d7d6f-5c86-4eca-ae96-167440d5656c	9470791	LinkId	OK	3000	3001
 JO76_CKAN_61D74DFFB4	https://www.opendata.nhs.scot	f422ba81-7aee-4c75-bd4a-c54e0955255f	1496909	BNFItemDescription	OK	3000	3001
-JO76_CKAN_61DDDCF54A	https://catalogodatos.gub.uy	3ff622de-6149-4f64-ba23-3ff161f63f19	456		OK	456	456
 JO76_CKAN_61E82E0213	https://opendata.city.minato.tokyo.jp	b16597da-67fd-4e06-919c-a13e8f6b2ca9	144		OK	144	144
 JO76_CKAN_61E9836054	https://data.chhs.ca.gov	e2000075-f231-4f20-89b4-8550e39515fb	128	FAC_NAME	OK	128	128
 JO76_CKAN_61E9B1345E	https://admin.opendatani.gov.uk	fd7945b8-328c-4ea0-8eaf-1bafbea54a3d	40	Name	OK	40	40
@@ -6952,7 +6906,6 @@ JO76_CKAN_626BB24FAF	https://ckan.pf-sapporo.jp	b0c60cb0-46ca-40f3-83e6-5b8433dc
 JO76_CKAN_626F063AA2	http://dados.recife.pe.gov.br	31a89737-fa20-4ff6-b536-b09056dbfb53	167298		OK	1500	1501
 JO76_CKAN_6271AA92F8	https://catalog.city.utsunomiya.tochigi.jp	061648e0-1fc2-4e1a-826c-2fee10046b7a	9		OK	9	9
 JO76_CKAN_6275F20A4F	https://dados.prefeitura.sp.gov.br	0f6c4824-9781-4336-8d4d-f87554782b44	30002	NOME	OK	3000	3001
-JO76_CKAN_627CB86050	https://catalogodatos.gub.uy	1e240d55-ad9a-4d53-9d98-bb4d76d3fd00	8	Tramo de edad	OK	8	8
 JO76_CKAN_627E1BA236	https://ckan0.cf.opendata.inter.prod-toronto.ca	16c9b5bb-10e0-4687-a8bb-e5733c72e223	166	ORGANIZATION_ADDRESS	OK	166	166
 JO76_CKAN_62800011AE	https://donnees.ville.montreal.qc.ca	83f95a90-a505-4257-886d-c84aea7b14fa	229472		OK	3000	3001
 JO76_CKAN_62806E579D	https://admin.opendatani.gov.uk	9cc8d1ea-b049-4d0d-ba74-931cf9b7980d	7115		OK	3000	3001
@@ -7039,7 +6992,6 @@ JO76_CKAN_638868229A	https://gifu-opendata.pref.gifu.lg.jp	26cc57b7-f45d-48cd-b8
 JO76_CKAN_638A3B8DD4	https://data.gov.ie	779433d4-5cdc-42df-95a2-45df19f442b2	576		OK	576	576
 JO76_CKAN_638FA3329C	https://www.opendata.nhs.scot	5c667230-4201-4a09-949d-3e6cc3a4ec19	1185077	BNFItemDescription	OK	3000	3001
 JO76_CKAN_6391D0599C	https://www.datosabiertos.gob.pa	767608bf-1c8c-476b-b410-c95104e2dba2	442	Nombre	OK	442	442
-JO76_CKAN_63981C9CDE	https://data.gov.il	8490ec86-bd06-4d64-948b-0ddd1e9a5f66	1272	שם_ישוב	OK	1272	1272
 JO76_CKAN_63A229FA00	https://catalog.data.metro.tokyo.lg.jp	e4b9a3a1-a3e6-4a6c-9eac-99f4ea9f3b79	9		OK	9	9
 JO76_CKAN_63A2691D36	https://data.gov.lv	8363441e-fc41-47af-b75a-645093c713c7	122	Lapa	OK	122	122
 JO76_CKAN_63B72EE78B	https://data.gov.il	9c4ff2f3-4596-41a7-9e04-36f22c5556f3	137	Address	OK	137	137
@@ -7097,7 +7049,6 @@ JO76_CKAN_64B5889906	https://data.gov.ie	8268978e-cacf-404a-a56b-c7b9b5522d67	37
 JO76_CKAN_64B7770196	https://data.chhs.ca.gov	42fe0140-aea9-4512-9923-9fc255559184	446	FAC_NAME	OK	446	446
 JO76_CKAN_64BF037DA0	https://data.qld.gov.au	3618eac1-0146-41da-adf9-1b53bfd52fdb	1603	Page	OK	1603	1603
 JO76_CKAN_64C0C329BF	https://data.virginia.gov	3a1d03bb-4302-4ac4-b687-08cbf9967302	85511	Asset ID	OK	3000	3001
-JO76_CKAN_64C24E8646	https://donnees.ville.montreal.qc.ca	4ff424b3-912b-49f8-b3a9-fcc89b698e32	70		OK	70	70
 JO76_CKAN_64C711B400	https://www.opendata.nhs.scot	b38c8723-e6fa-4800-8b57-18e23196f489	1352736	BNFItemDescription	OK	3000	3001
 JO76_CKAN_64D0ACF000	https://datos.madrid.es	209548-84-censo-locales-historico-csv	145466	desc_vial_edificio	OK	3000	3001
 JO76_CKAN_64DA1933F1	https://data.chhs.ca.gov	2ed730f2-0dcd-4d4e-9503-422d704ed969	77	State of California	OK	77	77
@@ -7129,7 +7080,6 @@ JO76_CKAN_6559CA6F8D	https://data.gov.gr	3abc175c-6ca9-4a16-a8cc-b2bd20e83f91	3	
 JO76_CKAN_655C35A504	https://data.wprdc.org	a61b6617-2f06-4745-8731-165139d41667	122	Field Name	OK	122	122
 JO76_CKAN_655EAA0155	https://datos.madrid.es	209548-395-censo-locales-historico-csv	142575	rotulo	OK	3000	3001
 JO76_CKAN_655ECBB044	https://data.gov.ie	c74930e9-2d77-4017-9608-7c7cd30d333f	64		OK	64	64
-JO76_CKAN_655FDAA2A2	https://catalogodatos.gub.uy	2b4b1d4a-655c-42ba-8f51-716ccd82c631	120		OK	120	120
 JO76_CKAN_65642568A1	https://data.gov.lv	c4f87d9c-6bf3-4d5f-952f-9d3d94b9ac79	601	Ter_ied_vien_nos	OK	601	601
 JO76_CKAN_656468B234	https://www.offenesdatenportal.de	4f653d95-abfb-4ace-a4bb-9031aeb0322e	32		OK	32	32
 JO76_CKAN_656741E784	https://data.chhs.ca.gov	e02234f7-9548-4022-8ae1-c6ce27afd60f	446	FAC_NAME	OK	446	446
@@ -7232,7 +7182,6 @@ JO76_CKAN_66D543AEEA	https://data.gov.il	7d4c61e2-2416-453e-8efb-bd02ec89db35	31
 JO76_CKAN_66D6E13B94	https://opendata.com.pk	3f3c3bc1-68b5-4a87-9a15-eaf2db999624	26	District	OK	26	26
 JO76_CKAN_66DA99798D	https://datosabiertos.navarra.es	8b7a4466-0c04-4300-b817-18298ce09154	654	Descripcion radicacion	OK	654	654
 JO76_CKAN_66DC20B6CD	https://ckan.pref.akita.lg.jp	fea2c914-1cdc-4ad7-80b7-8e9420e200f8	11	調査地点	OK	11	11
-JO76_CKAN_66DE85FED3	https://catalogodatos.gub.uy	941f9a03-5c09-4cbc-a38b-a55539303768	36		OK	36	36
 JO76_CKAN_66E2F137B1	https://opendata.com.pk	0e48f3a5-4dc8-4eb8-8bed-6f6b3a813c16	6468		OK	3000	3001
 JO76_CKAN_66E9B76210	https://data.wprdc.org	8ca1e86d-e7d4-4451-9d1d-3acbf07d7475	100	Station Name	OK	100	100
 JO76_CKAN_66EC999448	https://api.neso.energy	8fad0617-c238-4bbf-b6f3-418862dcbf17	36	Month	OK	36	36
@@ -7268,7 +7217,6 @@ JO76_CKAN_674E5C7197	https://data.ca.gov	33047e47-7d44-46aa-9e0f-1a0f1b0cad66	94
 JO76_CKAN_674F4134E0	https://data.boston.gov	3171b187-4b3e-455d-b1df-eda0c26884aa	1390	Project Name	OK	1390	1390
 JO76_CKAN_6756775A7F	https://datos.madrid.es	209548-377-censo-locales-historico-csv	145065	desc_vial_edificio	OK	3000	3001
 JO76_CKAN_6757F54067	https://ckan.pf-sapporo.jp	45fb309d-370a-452b-8e53-13f161894f04	52560		OK	3000	3001
-JO76_CKAN_67591F4CAE	http://dados.recife.pe.gov.br	ffc97cee-8b37-49fb-930d-63e15ee24328	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_675C783D73	https://admin.opendatani.gov.uk	286bdd0f-9646-40da-83a2-34a5b108b29c	12473	HRG Label	OK	3000	3001
 JO76_CKAN_67636AC322	https://datos.madrid.es	209548-137-censo-locales-historico-csv	500	desc_vial_edificio	OK	500	500
 JO76_CKAN_6764C866D4	https://data.ca.gov	b5a860f6-bb22-4dba-9366-00746e317a27	3421	Department	OK	3000	3001
@@ -7670,7 +7618,6 @@ JO76_CKAN_6CF3F7034A	https://www.offenesdatenportal.de	2a8fafd0-b87f-4342-82b6-6
 JO76_CKAN_6CF47A733F	https://data.qld.gov.au	c6aad554-daf6-4a42-87c3-26f4e627d1c3	1544	Page	OK	1544	1544
 JO76_CKAN_6CF5B0D17F	https://ckan.pf-sapporo.jp	9c288337-1ab7-4517-bcee-3e9e2c49e22d	236		OK	236	236
 JO76_CKAN_6CF692B0A3	https://api.neso.energy	963cf73a-138e-4521-986b-12079f45b78d	24	Month	OK	24	24
-JO76_CKAN_6CF8F63B1E	https://data.smartdublin.ie	0cc13a3e-db23-4949-9e9d-7bb8f3f68900	4444		OK	3000	3001
 JO76_CKAN_6CFC7198A5	https://dados.prefeitura.sp.gov.br	2310c151-58b2-4ab8-98e5-02090c0e3e05	3250		OK	3000	3001
 JO76_CKAN_6D016DEDAE	https://datosabiertos.navarra.es	3d361226-03ce-4648-b8e7-3f65b61438bc	217	Denominacion	OK	217	217
 JO76_CKAN_6D058C231A	https://data.gov.gr	a4660aa0-7d9c-4db2-bbeb-8db4b2dcd9b2	192		OK	192	192
@@ -7855,7 +7802,6 @@ JO76_CKAN_6FBCAD38F0	https://data.gov.il	142afde2-6228-49f9-8a29-9b6c3a0cbe40	10
 JO76_CKAN_6FBCE354CF	https://data.smartdublin.ie	47d28489-44e5-4eee-93a8-a31e110f6cce	35924	Address	OK	3000	3001
 JO76_CKAN_6FBD61B1C8	https://podatki.gov.si	44b91e98-e17e-4cf7-bee4-18f2a21a385b	1126	Naslov	OK	1126	1126
 JO76_CKAN_6FBE1C6C3D	https://discover.data.vic.gov.au	ccc3ae98-41b8-4d3b-a8e9-78567a936b14	157	COUNTRY_OR_STATE	OK	157	157
-JO76_CKAN_6FC0A1D9EF	https://catalogodatos.gub.uy	51c37e8d-12b7-4af2-841d-243cc449e513	13		OK	13	13
 JO76_CKAN_6FC3271430	https://ckan.pf-sapporo.jp	0fa7f32e-36e7-434b-86cf-fd630c32c2f5	3	区	OK	3	3
 JO76_CKAN_6FC51CFDF1	https://www.datosabiertos.gob.pa	826b6a87-4ce8-4fc4-ba44-78e9a4793feb	32	Nombre	OK	32	32
 JO76_CKAN_6FC6141E3B	https://discover.data.vic.gov.au	d273491a-901d-4648-ab8e-4374c1bd88b7	4115	Locality Name	OK	3000	3001
@@ -7959,7 +7905,6 @@ JO76_CKAN_70EC08B549	https://data.qld.gov.au	1f2a7cbb-e74b-48ca-9b5d-f93decb7bc1
 JO76_CKAN_70EDEC105D	https://ckan.pf-sapporo.jp	f5f3a18d-e476-409f-b2e4-235a7e414cfa	4774		OK	3000	3001
 JO76_CKAN_70EF69AEB6	http://dados.recife.pe.gov.br	d09900c8-14f2-4dc4-a128-b73a514ec791	37904	endereco_empreendimento	OK	1500	1501
 JO76_CKAN_70F4A2343F	https://data.ok.gov	4039e188-93cf-4dca-ae8a-aa993b3ade51	37688	LAST_NAME	OK	3000	3001
-JO76_CKAN_70F4DC408E	https://donnees.ville.montreal.qc.ca	43e262be-1f94-4c99-9f66-d43b040e4515	101	detenteur	OK	101	101
 JO76_CKAN_70FACCEC60	https://data.gov.gr	df8225f7-75d3-4a06-9e80-0aaa04e2dddd	427	Onomasia	OK	427	427
 JO76_CKAN_70FADBAAF7	https://opendata.hawaii.gov	d26272a2-6d09-4d1e-8498-6f46c8940d0a	24	title	OK	24	24
 JO76_CKAN_710564CA3F	http://dados.recife.pe.gov.br	b8588358-8c3b-4cb1-80fd-533c3c87f691	143	viatura_descricao	OK	143	143
@@ -8350,7 +8295,6 @@ JO76_CKAN_769F9338F9	https://admin.opendata.dk	d086923a-9657-42aa-8968-a820f4558
 JO76_CKAN_76A6AE5CA6	https://donnees.ville.montreal.qc.ca	bb380faa-1ba5-458b-b520-9e2287bcc07f	2896	nomprojet	OK	2896	2897
 JO76_CKAN_76AA50ACB4	https://opendata.com.pk	001dd010-cb8e-4edd-9c1b-b6ad86634911	32	District	OK	32	32
 JO76_CKAN_76B5B443C3	https://data.qld.gov.au	c95c967c-2e01-4897-b4e0-89aeba768bd9	51576		OK	3000	3001
-JO76_CKAN_76B8842AC4	https://donnees.ville.montreal.qc.ca	eff33c42-bad4-4d8c-9059-28e4b425b7e2	238	Cote/Titre	OK	238	238
 JO76_CKAN_76BE142D6F	https://data.gov.lv	f46e4fcd-8aca-41c2-a72e-ef90a56c34f3	363	Administratīvā teritorija	OK	363	363
 JO76_CKAN_76C0C93953	https://discover.data.vic.gov.au	27ffd2b7-0c74-4b61-8572-97f80fb8cbba	11	Suburb	OK	11	11
 JO76_CKAN_76C19B76B7	https://data.qld.gov.au	4c455acb-db08-4e4e-a6c7-fa48e1225057	1	Type of Gift/ Benefit	OK	1	1
@@ -8409,7 +8353,6 @@ JO76_CKAN_77AD86494F	https://africaopendata.org	4ce9e073-ea5c-46b4-9bc5-89700d05
 JO76_CKAN_77B0823DC5	https://admin.opendatani.gov.uk	62dcc183-d83f-4137-b97a-ab3de261eb50	51	Publisher	OK	51	51
 JO76_CKAN_77B24716B6	https://data.gov.gr	6e57fdbd-b974-438c-8e96-40cd2e0b0e10	69	ADA	OK	69	69
 JO76_CKAN_77B98175AC	https://data.ok.gov	8ca3a27a-1ac5-4916-a70c-bd84867d6080	8		OK	8	8
-JO76_CKAN_77BB50DC1D	https://catalogodatos.gub.uy	5c0c0dec-a3f7-46af-86d6-6d6f2972b91d	4	Parentesco	OK	4	4
 JO76_CKAN_77CF8CDE34	https://data.virginia.gov	657cdc2e-47d8-4460-9f9e-998fdd0cc5d8	151	Date	OK	151	151
 JO76_CKAN_77D282FABB	https://data.milwaukee.gov	f627092f-d19d-430c-9d97-0c7abcbbb0b6	34		OK	34	34
 JO76_CKAN_77D43C6CCE	https://www.offenesdatenportal.de	97e7bdc8-966a-44f2-b26e-04c1bbe897ad	29		OK	29	29
@@ -8442,7 +8385,6 @@ JO76_CKAN_784F406621	https://data.ca.gov	788d4363-5361-4f56-9e3f-6704d0d5fc5b	39
 JO76_CKAN_7850D2B99A	https://data.gov.lv	8cf1fe42-4aab-4790-a2b2-82431b30d1a6	10	Iepirkuma līguma nosaukums	OK	10	10
 JO76_CKAN_785ABFAFB7	https://catalog-data.city.kanazawa.ishikawa.jp	6a7936b9-0e8f-4964-a84d-11138487b2e8	198		OK	198	198
 JO76_CKAN_785C2CE5B5	https://opendata.hawaii.gov	cb3c8c7a-d1c4-4120-88fa-2034f8d6e66c	1	name	OK	1	1
-JO76_CKAN_785DCD255E	http://dados.recife.pe.gov.br	bf7a3ee4-e845-4460-8c1a-7511a27b2194	76551		OK	1500	1501
 JO76_CKAN_78605779C2	https://data.qld.gov.au	b072350f-5e7b-4c02-8981-8466d45e6ee8	219	Page	OK	219	219
 JO76_CKAN_7862B4C316	https://data.gov.lv	e0b9f0d1-d771-4797-b7a4-86e2de8d0c97	13		OK	13	13
 JO76_CKAN_786B3EEEAF	https://data.qld.gov.au	71c7a7ee-a125-4cca-897a-f72bb72f3175	5	Name of Recipient	OK	5	5
@@ -8505,7 +8447,6 @@ JO76_CKAN_792BD8E36C	https://opendata.com.pk	f3073a36-91c1-4362-a36c-599d0a5f226
 JO76_CKAN_793095BDD0	https://www.datosabiertos.gob.pa	6586c13b-ec28-46dc-af9b-a520ec38511b	62	Nombre del Banco	OK	62	62
 JO76_CKAN_7930C9B709	https://data.ok.gov	7bd4fbe0-8675-4552-8895-9e407244f592	322	Item Description	OK	322	322
 JO76_CKAN_793452ABA3	https://data.ontario.ca	349cecd7-0673-4298-afd1-ed7058a4e43f	13	Nom de l’organisme	OK	13	13
-JO76_CKAN_793BC9E294	http://dados.recife.pe.gov.br	232fd4ca-4b9c-49d4-97b7-29938a548039	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_793D8AFF9F	https://data.virginia.gov	f15d5b6c-f13f-4737-afe3-49a8591a719b	11943		OK	3000	3001
 JO76_CKAN_793F2748DC	https://data.ontario.ca	23b68aa0-cc01-4952-bc80-21305213f074	113	Recipient	OK	113	113
 JO76_CKAN_793FD3A5E0	https://data.virginia.gov	be491c55-6d53-4c45-8c48-022c84c30af1	9341	DOING BUSINESS AS NAME	OK	3000	3001
@@ -8580,10 +8521,8 @@ JO76_CKAN_7A3B9475FE	https://catalog-data.city.kanazawa.ishikawa.jp	58174b36-4c9
 JO76_CKAN_7A418E72D4	https://dados.prefeitura.sp.gov.br	dfa2e046-b975-4ff5-983f-dacfd8cb06b2	6878	NOMESC	OK	3000	3001
 JO76_CKAN_7A42A1A19A	https://datosabiertos.navarra.es	c2555ef9-51c9-4cd4-9a1e-daddf943c83b	4558	Partida Presupuestaria	OK	3000	3001
 JO76_CKAN_7A446A9E6C	https://datosabiertos.navarra.es	f461022c-70fa-45b9-ac28-8a6ef5e65bc7	499	DESCRIPCION	OK	499	499
-JO76_CKAN_7A4C02F25B	https://data.opendevelopmentcambodia.net	ff4fc32e-e1d9-451c-bfee-517c503f9463	40	commune	OK	40	40
 JO76_CKAN_7A556EF057	https://donnees.ville.montreal.qc.ca	12382aee-b5c8-4106-9056-f117bcab2cd5	793	Nom	OK	793	793
 JO76_CKAN_7A5B3F85F4	https://data.ca.gov	d50080ed-226e-450d-975f-a7f5b7aa1bda	12807	APPLICATION_ID_1	OK	3000	3001
-JO76_CKAN_7A5DE8B46E	https://catalogodatos.gub.uy	154ce9e2-ccea-4da3-9c84-fd2faa929b85	4	Tramo de edad	OK	4	4
 JO76_CKAN_7A60990455	https://geoscience.data.qld.gov.au	geo-doc1343194-bh073536	7		OK	7	7
 JO76_CKAN_7A61444048	https://data.chhs.ca.gov	5aef85db-d1ad-4938-95ed-360b1d60f88a	80		OK	80	80
 JO76_CKAN_7A64FB7924	http://dados.recife.pe.gov.br	b1420e7c-e6cb-451b-aad3-1ec2e65857bc	19	nome_empreendimento	OK	19	19
@@ -8720,7 +8659,6 @@ JO76_CKAN_7C9B8CB129	https://donnees.ville.montreal.qc.ca	e1a0a893-9817-4a70-8e3
 JO76_CKAN_7C9EBFB9A8	https://data.ok.gov	f9081c3c-7bc5-48c8-a320-0fba3f878904	76	Lender Name and ID	OK	76	76
 JO76_CKAN_7CA3F7F62F	https://admin.opendatani.gov.uk	d45f44ea-20a4-4c18-8053-8a94b9d3743b	4558	HRG Label	OK	3000	3001
 JO76_CKAN_7CA552EAD7	https://catalog.data.metro.tokyo.lg.jp	6e8cbb23-c3b2-439e-9cb8-1d92aab881fe	9	年度末	OK	9	9
-JO76_CKAN_7CA6681A3F	http://dados.recife.pe.gov.br	b2f96deb-5845-4a99-8fa6-0ce90fc18005	62	logradouro	OK	62	62
 JO76_CKAN_7CA7614E3D	https://www.offenesdatenportal.de	c9748608-4611-42a8-963a-617fb908ab32	20		OK	20	20
 JO76_CKAN_7CADB55A61	https://data.opendevelopmentcambodia.net	a22a8340-97bb-4320-b313-1d77dca0e2ab	1333	name	OK	1333	1333
 JO76_CKAN_7CAE70304E	https://data.gov.il	818d4f42-4a28-479e-932a-49a67cecd5b4	454	שם התכנית	OK	454	454
@@ -8737,7 +8675,6 @@ JO76_CKAN_7CD901865E	https://data.data4citizen.jp	4c75c6b1-90ab-40cb-8fdf-1d8da4
 JO76_CKAN_7CDE9140E0	https://data.smartdublin.ie	d15086d6-c546-4849-8afb-4b7519d273b5	63	Park	OK	63	63
 JO76_CKAN_7CE4D54912	https://data.gov.gr	c81d3e52-2609-4de5-bd74-1993b8b3c434	33	ONOMA	OK	33	33
 JO76_CKAN_7CE979C00D	https://opendata.city.minato.tokyo.jp	aa89fdd0-6af3-4209-82a6-44659afa2794	48	施設名称	OK	48	48
-JO76_CKAN_7CEE5D20DD	https://data.gov.gr	94fd8d47-d1ef-49e5-93e5-2abc76a8d451	4372	Column_1	OK	3000	3001
 JO76_CKAN_7CEEC51716	https://data.chhs.ca.gov	72d62373-a6c3-4790-9720-4fc5b29e0891	17		OK	17	17
 JO76_CKAN_7CF2FF81C2	https://data.opendevelopmentcambodia.net	2a774723-c1ee-4b30-9515-83808d56df69	465	village	OK	465	465
 JO76_CKAN_7CF30C3998	https://data.milwaukee.gov	f2eb6bb8-3dc5-4342-ae9c-2f7388babade	41136	CollKey	OK	3000	3001
@@ -8767,7 +8704,6 @@ JO76_CKAN_7D2E3CE42D	https://opendata.aragon.es	f65d0b43-9c84-4211-b3af-2e89ec62
 JO76_CKAN_7D302694B1	https://data.smartdublin.ie	5ce4c713-6587-4731-8290-47695448bb13	87	Facility Name	OK	87	87
 JO76_CKAN_7D30A8A69B	https://catalog-data.city.kanazawa.ishikawa.jp	27c2a323-ad4a-4a19-bfe6-a7f8a36c86c6	6	ID	OK	6	6
 JO76_CKAN_7D3568F080	https://opendata.city.minato.tokyo.jp	4bc66cbc-4192-43d6-bd7c-83954f1922f7	6		OK	6	6
-JO76_CKAN_7D37E33742	https://data.ca.gov	8c633f58-b064-4290-82bc-ed68c9015bf6	1843053	Water System Name	OK	3000	3001
 JO76_CKAN_7D3A3700C1	https://dati.comune.milano.it	89442f7d-93ac-4652-b171-ba31f2941b3c	33	Biblioteca	OK	33	33
 JO76_CKAN_7D3B5241A2	https://opendata.city.minato.tokyo.jp	be968c15-bb2d-4d06-897c-8b439901e602	94		OK	94	94
 JO76_CKAN_7D3B7AFB8E	https://datos.madrid.es	209548-691-censo-locales-historico-csv	27000	rotulo	OK	3000	3001
@@ -8856,7 +8792,6 @@ JO76_CKAN_7EACC371EA	https://data.chhs.ca.gov	3c6ba8e0-3580-4547-bb7b-7508acd48f
 JO76_CKAN_7EAD58C5FD	https://datos.madrid.es	209548-193-censo-locales-historico-csv	148099	desc_vial_edificio	OK	3000	3001
 JO76_CKAN_7EB24C123B	https://geoscience.data.qld.gov.au	geo-doc1343225-cr129571	1	WELL_NAME	OK	1	1
 JO76_CKAN_7EB32C65CB	https://data.ontario.ca	c9dde0a8-9c20-4138-b90e-f310006e1564	6776		OK	3000	3001
-JO76_CKAN_7EB3C530BA	https://donnees.ville.montreal.qc.ca	d53263dc-7df9-4cb4-a92e-e4be24ee7e18	48	Cote/Titre	OK	48	48
 JO76_CKAN_7EBB949F6E	https://datosabiertos.navarra.es	024217e5-7409-448b-ab25-7a9220ce7d17	659	Descripcion radicacion	OK	659	659
 JO76_CKAN_7EBBE589C1	https://data.virginia.gov	839ca04b-e796-41c2-8111-4212c276e202	5189	DOING BUSINESS AS NAME	OK	3000	3001
 JO76_CKAN_7EC0C147DA	https://data.gov.il	744081f3-c3e7-40a0-b2e4-6262b7589b80	6011		OK	3000	3001
@@ -8892,7 +8827,6 @@ JO76_CKAN_7F345155B3	https://gifu-opendata.pref.gifu.lg.jp	fcff5c3b-ad6b-4fec-94
 JO76_CKAN_7F366FCEAB	https://gifu-opendata.pref.gifu.lg.jp	4c5b0065-532b-48b5-a961-800857167b49	197	名称	OK	197	197
 JO76_CKAN_7F37AF4553	https://opendata.city.minato.tokyo.jp	817bf018-b0fb-44ab-bd5e-78f0ce5dad8e	51	調査回答者の属性	OK	51	51
 JO76_CKAN_7F39EA5586	https://catalog-data.city.kanazawa.ishikawa.jp	987d9d2e-9785-4e44-9452-91b020def1ae	55		OK	55	55
-JO76_CKAN_7F3AED92E7	https://catalogodatos.gub.uy	1129d1f8-ded8-4cf2-996b-6ae84a1dcb36	26	Actividades de Participación	OK	26	26
 JO76_CKAN_7F46505453	https://dados.prefeitura.sp.gov.br	a70f37ec-42e1-496b-af53-0901be10c2a8	9	SUPORTE	OK	9	9
 JO76_CKAN_7F47AA4549	https://admin.opendatani.gov.uk	d3ba12bf-2d40-40a8-9706-4b9ee82d5bdd	24	Pupils by school type and management type 2002/03	OK	24	24
 JO76_CKAN_7F4A4D9DBD	https://geoscience.data.qld.gov.au	geo-doc653537-cr089735	281		OK	281	281
@@ -9163,11 +9097,9 @@ JO76_CKAN_834718AFEE	https://data.gov.il	004aa170-6bf7-4a07-a3d6-4e076c7c1884	37
 JO76_CKAN_83472F6248	https://data.ok.gov	2d21c693-05d7-4333-8502-732e043a2aa4	7		OK	7	7
 JO76_CKAN_834B8E86FF	https://data.ontario.ca	9b01afeb-4d14-47d7-bdda-70757f724cff	35	Établissement	OK	35	35
 JO76_CKAN_834CBC6825	https://data.chhs.ca.gov	b6224ed5-1e6f-46e5-9ed9-06d9f8827693	97	State of California	OK	97	97
-JO76_CKAN_8352103EAF	https://catalogodatos.gub.uy	a3853f9b-9e4d-483c-b655-386fe2fc7388	24		OK	24	24
 JO76_CKAN_83559AF7FB	https://opendata.hawaii.gov	02a033a9-f43e-48dc-98ed-4c7521ec1a87	25	X Values	OK	25	25
 JO76_CKAN_8355DC8164	https://ckan.pf-sapporo.jp	7d1387b2-7434-41e0-b069-9fdafdc5db51	52560		OK	3000	3001
 JO76_CKAN_8356DD4263	https://dados.prefeitura.sp.gov.br	84b92fc7-f35c-4864-bd82-345288773d4e	5368	NOME	OK	3000	3001
-JO76_CKAN_8358D166CD	http://dados.recife.pe.gov.br	f1b25318-49a4-4ee0-b3ab-7c5f5babc82c	292669		OK	1500	1501
 JO76_CKAN_8359C3F9BB	https://opendata.com.pk	62132631-a8db-4ebc-96bc-b266c41e05aa	366	University	OK	366	366
 JO76_CKAN_835C9DD312	https://data.gov.ie	898984f7-7c85-4b91-9c14-8d68e810ff57	196		OK	196	196
 JO76_CKAN_8360F0EB87	https://dados.es.gov.br	c2009970-6d0e-451f-bc5b-f8e705f279fc	455638	Nome	OK	3000	3001
@@ -9426,7 +9358,6 @@ JO76_CKAN_86E7282BBF	https://catalog.data.metro.tokyo.lg.jp	437a7975-d488-42ce-9
 JO76_CKAN_86EA95D697	https://africaopendata.org	afed8f2b-0932-49bf-bc3c-da5d8c6892a4	9801		OK	3000	3001
 JO76_CKAN_86F5EF1FA5	https://gifu-opendata.pref.gifu.lg.jp	bbff5ef1-ddf1-4ed0-8867-81d653a1c1c2	27	名称	OK	27	27
 JO76_CKAN_86F800CBE6	https://catalog-data.city.kanazawa.ishikawa.jp	5ad25faa-57f8-4511-9525-2314e2f1e971	53		OK	53	53
-JO76_CKAN_86FBF1F200	http://dados.recife.pe.gov.br	623aefd1-ba73-43cc-829c-47b6c21ac8f0	1050	ID_GESTOR	OK	550	550
 JO76_CKAN_86FE96219E	https://data.gov.ie	f508c063-3154-41ac-8fe6-4018ac470524	469		OK	469	469
 JO76_CKAN_8703D1FE09	https://ckan0.cf.opendata.inter.prod-toronto.ca	4c849ea5-6f98-4b50-9613-3e9b3f5c7183	845	SiteName	OK	845	845
 JO76_CKAN_870B801EE4	https://gifu-opendata.pref.gifu.lg.jp	690e9b4a-05c3-4c64-a2ae-63fe3314feb3	3	データ名称	OK	3	3
@@ -9459,7 +9390,6 @@ JO76_CKAN_875FDB48CE	https://data.ca.gov	9f6dc19b-ab64-4aa2-bf20-30e8ae4394f6	17
 JO76_CKAN_8764E09907	https://datos.madrid.es	207075-1-bibliotecas-prestamos-csv	121	Descripcion	OK	121	121
 JO76_CKAN_8772BA7FAF	https://gifu-opendata.pref.gifu.lg.jp	a4698129-ada0-4736-92f2-962f2f564857	17	名称	OK	17	17
 JO76_CKAN_8779A683E4	https://catalog-data.city.kanazawa.ishikawa.jp	8dab3386-70d5-495b-8fe2-1eb1a5ec7306	13	作品／資料名	OK	13	13
-JO76_CKAN_877A6CBB46	https://data.opendevelopmentcambodia.net	76c7642b-fc9d-4666-829b-ac179957c6bb	106	school_nam	OK	106	106
 JO76_CKAN_8786875D54	https://data.gov.lv	3801045f-a76d-4f63-98bc-ab62baf7de04	10	Iepirkuma līguma nosaukums	OK	10	10
 JO76_CKAN_8789266B96	https://data.data4citizen.jp	e55c8265-8933-4710-acdc-b01ddb25389f	4		OK	4	4
 JO76_CKAN_878C1F4494	https://datosabiertos.navarra.es	81335117-8df3-4621-bbfa-68ea41d7faed	8760		OK	3000	3001
@@ -9500,7 +9430,6 @@ JO76_CKAN_88270A104E	https://donnees.ville.montreal.qc.ca	16c8198c-8adc-47e6-8db
 JO76_CKAN_882ADEED5F	https://data.virginia.gov	77b01788-2c87-44f6-88fe-5a97ada0a227	156369	FAC_NAME	OK	3000	3001
 JO76_CKAN_882BB50318	https://data.gov.il	b9257d8f-f93a-4c7d-84dd-e4b0838eadaa	800	workName	OK	800	800
 JO76_CKAN_882BC9C85C	https://datosabiertos.navarra.es	4abb3e58-1309-447f-b94f-a5e3db24399e	50668		OK	3000	3001
-JO76_CKAN_882C800139	https://donnees.ville.montreal.qc.ca	c6e12ed5-8a9d-4559-a96c-f50689a41c44	272	Cote/Titre	OK	272	272
 JO76_CKAN_882E05B4DC	https://opendata.com.pk	96237690-6953-46bb-b84f-08da136864ea	11		OK	11	11
 JO76_CKAN_8832741CD3	https://data.gov.gr	3f6ae737-a45b-41c9-8c15-824bdf73e72e	69		OK	69	69
 JO76_CKAN_883715CD5D	https://dados.es.gov.br	89096f83-d0e6-4682-8c83-65529eb8854a	789	Nome	OK	789	789
@@ -9551,9 +9480,7 @@ JO76_CKAN_88C5166C9D	https://dados.es.gov.br	1ff71f5d-f881-4883-a391-0b4440612fd
 JO76_CKAN_88C9A65DEB	https://data.gov.ie	3dd7c19d-71d6-4f08-afdc-03e1fff4446e	12762		OK	3000	3001
 JO76_CKAN_88D2EAA945	https://data.ok.gov	8be9a42f-57e3-4e06-ba4b-ed36ef1df8f9	7374	DEPTDESCR	OK	3000	3001
 JO76_CKAN_88DCB8A4F8	https://dados.es.gov.br	0924f0b7-ed5a-4d3b-ac47-4154e2fe570c	9020	Documento	OK	3000	3001
-JO76_CKAN_88DD086996	http://dados.recife.pe.gov.br	82448416-7e34-48ca-8814-c7dbce9edf72	283999		OK	1500	1501
 JO76_CKAN_88DDB38643	https://opendata.com.pk	3b7ed855-214b-44d2-91af-4bc7923c0426	15		OK	15	15
-JO76_CKAN_88DF5B3628	https://donnees.ville.montreal.qc.ca	9c3b4bad-2be2-4ff5-96d2-9868c55bc443	48474		OK	3000	3001
 JO76_CKAN_88E1F5CAA2	https://data.opendevelopmentcambodia.net	1a3202bb-6cd5-43b6-bddd-55f1cf38353f	10099	Bệnh nhân	OK	3000	3001
 JO76_CKAN_88EF7066F7	https://opendata.city.minato.tokyo.jp	0e7c2922-6ae4-45ae-a8da-4be981e9024f	51	調査回答者の属性	OK	51	51
 JO76_CKAN_88F0701839	https://catalog.data.metro.tokyo.lg.jp	0dcc4612-5152-44ba-b106-bc9e6aaba4c4	3	N()	OK	3	3
@@ -9695,9 +9622,7 @@ JO76_CKAN_8AD52C0DD7	https://api.neso.energy	48839508-12a8-4415-a74c-473f0b8e350
 JO76_CKAN_8AD9538360	https://data.gov.lv	6a475f09-68a5-4cb1-bf75-606e50956bb9	363	Administratīvā teritorija	OK	363	363
 JO76_CKAN_8ADD6EDBA1	https://data.opendevelopmentcambodia.net	48169c4c-42b4-4a4c-b0eb-6b20d95b87ec	22	Commune	OK	22	22
 JO76_CKAN_8AE08DE4D3	https://dati.comune.milano.it	a1f8c348-9350-4cb8-adbb-9e5de9d84a8e	20		OK	20	20
-JO76_CKAN_8AE908D285	https://data.milwaukee.gov	e337b0c8-9c38-401c-a15c-22507057710e	29		OK	29	29
 JO76_CKAN_8AE91AC7A4	https://dados.prefeitura.sp.gov.br	43d65892-caba-411e-aed3-3e0490822d3a	356583		OK	3000	3001
-JO76_CKAN_8AE932CB22	https://catalogodatos.gub.uy	b2a01055-9b69-466b-b614-272587bfc52b	12		OK	12	12
 JO76_CKAN_8AF0F733DB	https://data.wprdc.org	d159c6b3-f70a-439b-bd2b-0cb8735d76d4	91	Neighborhood	OK	91	91
 JO76_CKAN_8AF5D94521	https://data.chhs.ca.gov	bcb94b04-8472-4e60-b123-2b8170e778ae	468	Facility_Name	OK	468	468
 JO76_CKAN_8AF88DB8B5	https://donnees.ville.montreal.qc.ca	26659739-540d-4fe2-8107-5f35ab7e807c	848	Intersection	OK	848	848
@@ -9804,7 +9729,6 @@ JO76_CKAN_8C61131E5D	https://www.opendata.nhs.scot	4ba68159-7373-4f73-9429-bf401
 JO76_CKAN_8C65AA060D	https://africaopendata.org	a3814503-27e7-4a41-9248-ee9544c5b144	343		OK	343	343
 JO76_CKAN_8C67450813	https://data.wprdc.org	c7906d31-9f79-4fe4-894e-3441f3dabf3e	50	NAMELSAD	OK	50	50
 JO76_CKAN_8C6A7C6D08	https://data.gov.il	5c78e9fa-c2e2-4771-93ff-7f400a12f7ba	1327	שם_ישוב	OK	1327	1327
-JO76_CKAN_8C6E2F7A27	https://catalogodatos.gub.uy	cd394ca9-7c35-4641-bac4-82b1ced0bc0e	4	Compatibilidad Hora	OK	4	4
 JO76_CKAN_8C6FF12C06	https://data.gov.ie	6ab6ea12-ab5c-47f0-9ffa-77e96d5d4ffb	818		OK	818	818
 JO76_CKAN_8C7192640D	https://discover.data.vic.gov.au	3b200751-c392-4fdd-9c34-4d3b0fe3901b	263	Project Title	OK	263	263
 JO76_CKAN_8C743543C6	https://data.gov.il	f6cb34b6-7027-4e80-9f34-5ffdd0eb5161	453230		OK	3000	3001
@@ -9813,7 +9737,6 @@ JO76_CKAN_8C760415A4	https://ckan.pf-sapporo.jp	f9db5f72-0dda-481a-bf9c-c7f5ad15
 JO76_CKAN_8C77DCAD25	https://data.chhs.ca.gov	108a751b-7377-4e8e-aab8-8016f55b846f	416	OSHPD Provider Name	OK	416	416
 JO76_CKAN_8C799122B5	https://data.gov.ie	a4fc0e44-ca54-42a0-bc41-79968e54bfaa	384		OK	384	384
 JO76_CKAN_8C7CE89F11	https://data.gov.il	4b87697a-cb28-4b5d-85c1-5e2c3325e1e9	72	Name	OK	72	72
-JO76_CKAN_8C7FBBF9CD	https://donnees.ville.montreal.qc.ca	eed5a75e-9784-425a-9062-46b9a78b1e08	48474		OK	3000	3001
 JO76_CKAN_8C802670F5	http://dados.recife.pe.gov.br	a0a5f130-e7d0-4cdc-8746-5b5e014c853d	130	endereco	OK	130	130
 JO76_CKAN_8C887C90E5	https://catalogodatos.gub.uy	0669a6ae-8702-4e61-8f98-4b12a5752f98	55		OK	55	55
 JO76_CKAN_8C8A22A3F6	https://opendata.city.minato.tokyo.jp	ee8fecde-3ba1-4eef-9a8c-04865eb63cf5	7		OK	7	7
@@ -9829,7 +9752,6 @@ JO76_CKAN_8CA6294AD9	https://data.ca.gov	78f7c606-d672-4c09-aa03-596bbc5782cf	36
 JO76_CKAN_8CA637E6A4	https://data.chhs.ca.gov	33fae2eb-e9d7-4e8d-9fb5-c6d2cc572612	392		OK	392	392
 JO76_CKAN_8CA8963CEE	https://ckan0.cf.opendata.inter.prod-toronto.ca	d7099c91-5268-410c-9664-f3bdcb832f44	596		OK	596	596
 JO76_CKAN_8CA95A01BB	https://www.offenesdatenportal.de	dab0c2f6-432c-419b-98f8-157b7428af5d	31		OK	31	31
-JO76_CKAN_8CAC45AAC1	https://donnees.ville.montreal.qc.ca	c1447072-882a-4fec-878c-9dff4bc4b134	48474		OK	3000	3001
 JO76_CKAN_8CB09ED6AD	https://catalogodatos.gub.uy	11f691bc-2b19-422f-ace9-6f60c23b19a4	72		OK	72	72
 JO76_CKAN_8CB0A0DDEC	https://opendata.com.pk	769628fc-bdc0-4739-87a5-fd78ad448a25	86	Type	OK	86	86
 JO76_CKAN_8CB40C460B	https://discover.data.vic.gov.au	8c24c4c9-bdd0-4e63-a9d4-1fb31306c842	302	address	OK	302	302
@@ -9923,7 +9845,6 @@ JO76_CKAN_8E00C1CE5C	https://www.opendata.nhs.scot	9c22675d-c83f-4245-a0bd-0f1de
 JO76_CKAN_8E04F4937D	https://admin.opendata.dk	89f83975-7071-4aa8-908b-c87221fe6a9e	10470		OK	3000	3001
 JO76_CKAN_8E05B3532C	https://www.opendata-hro.de	764dc481-147d-4971-8d0b-f6db38785159	2561	uuid	OK	2561	2562
 JO76_CKAN_8E0894D6C8	https://discover.data.vic.gov.au	fea0be9b-3510-5ebb-b20d-5034de4e77bd	17721		OK	3000	3001
-JO76_CKAN_8E09209E93	https://catalogodatos.gub.uy	93bbfd0b-20de-4e1e-be4b-c60f5e119f02	2		OK	2	2
 JO76_CKAN_8E0B531BEA	https://data.gov.ie	ac3c5d65-4986-416f-a3e5-215664d09fd9	2700		OK	2700	2701
 JO76_CKAN_8E0FD8CD3A	https://opendata.com.pk	d966e08d-e2e2-4203-b17a-54be10ed160d	10		OK	10	10
 JO76_CKAN_8E19A12451	https://catalog-data.city.kanazawa.ishikawa.jp	8a980b0a-09bb-4fa9-bc0c-935d41ecd02a	170	ID	OK	170	170
@@ -10062,7 +9983,6 @@ JO76_CKAN_8FDCF7F86D	https://opendata.city.minato.tokyo.jp	9751ea32-9236-4df2-87
 JO76_CKAN_8FDF6CF0A9	https://gifu-opendata.pref.gifu.lg.jp	7ddc1081-203a-43fd-9d96-c0550343d209	64		OK	64	64
 JO76_CKAN_8FE3A04139	https://admin.opendata.dk	ac7d99de-5c04-48ff-8ef3-983431c592a8	6106		OK	3000	3001
 JO76_CKAN_8FE62665C6	https://dados.es.gov.br	bb517753-dd2a-4b87-a8cc-7f69bf71493f	296	Nome da Pessoa Juridica	OK	296	296
-JO76_CKAN_8FE6E475D6	https://catalogodatos.gub.uy	0910036e-aa94-4cdb-a467-997eeb5fad6f	132		OK	132	132
 JO76_CKAN_8FE82B9D23	https://data.gov.gr	88731c2d-5432-420c-9825-f0abb88a60b5	1	Titlos	OK	1	1
 JO76_CKAN_8FEB0FC24C	https://dados.es.gov.br	9d57a994-7f54-49c2-8be0-095a750fe73b	2	DADOS	OK	2	2
 JO76_CKAN_8FEBE564CC	https://gifu-opendata.pref.gifu.lg.jp	4529daac-edee-419c-b082-d12b207a4690	196	名称	OK	196	196
@@ -10075,7 +9995,6 @@ JO76_CKAN_8FFA3A0C72	https://www.datosabiertos.gob.pa	fbb9094e-38ba-4151-9c85-56
 JO76_CKAN_8FFFFD5E1B	https://data.ca.gov	1e1054dc-b863-4ba7-b8d6-2c03e647c6c2	574	COMPANY NAME	OK	574	574
 JO76_CKAN_900277FEAD	https://data.ontario.ca	34499967-9475-4d43-a218-6cf98807152f	64218	Prénom	OK	3000	3001
 JO76_CKAN_90094816D9	https://data.milwaukee.gov	a066e26d-fb00-4794-b586-35fc7d00374b	3		OK	3	3
-JO76_CKAN_9017D69DED	http://dados.recife.pe.gov.br	efe57a0b-59ed-4ceb-b9f7-13da8d3e46c4	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_901CDD79FE	https://data.chhs.ca.gov	c390257f-953e-4743-a12b-9196a647f7e1	1159	FAC_ADDRESS_ONE	OK	1159	1159
 JO76_CKAN_9020359018	https://data.ok.gov	9c3681d0-3d17-4107-8ab0-3eb30f392590	6		OK	6	6
 JO76_CKAN_9020500E64	https://ckan.pf-sapporo.jp	8ca83ed1-0c87-4947-948c-393501fa0fc6	33	区	OK	33	33
@@ -10106,7 +10025,6 @@ JO76_CKAN_907C94465D	https://www.datosabiertos.gob.pa	09509e25-a36b-4761-8aa7-97
 JO76_CKAN_907DB0E610	https://www.offenesdatenportal.de	fdd83fc9-3cc6-4a2d-af01-847845a7b40e	764	Nachname	OK	764	764
 JO76_CKAN_908B498303	https://api.neso.energy	d39fcf5e-32f9-4e44-a69d-b622effc165d	17538		OK	3000	3001
 JO76_CKAN_908E63CD09	https://geoscience.data.qld.gov.au	geo-doc1343319-bh069885	2	WELL_NAME	OK	2	2
-JO76_CKAN_90914E7548	https://admin.opendatani.gov.uk	2218faa2-ef27-4867-b96e-b83ba0199ffd	1205	HRG Label	OK	1205	1205
 JO76_CKAN_9092D71F22	https://opendata.com.pk	05e3276c-ea02-4a73-bbc1-f9d7d513721d	46	Province/division/ district	OK	46	46
 JO76_CKAN_909BDC9682	https://catalog.data.metro.tokyo.lg.jp	2700769e-5b6f-4c5a-8983-3822e815b1b2	214	項目名	OK	214	214
 JO76_CKAN_909E66184C	https://catalog-data.city.kanazawa.ishikawa.jp	2cd934ac-67f7-45fb-8f6e-bd934a0697fc	819	町丁名	OK	819	819
@@ -10152,7 +10070,6 @@ JO76_CKAN_9126D1AD28	https://api.neso.energy	bacc45e5-11ac-4bac-88ef-6872f499db9
 JO76_CKAN_912B642EAE	http://dados.recife.pe.gov.br	081eed8c-e56d-4107-ae74-6ec2c921b14a	894	RAZÃO SOCIAL	OK	500	500
 JO76_CKAN_912C90DB92	https://data.ok.gov	d152808a-03ec-4b44-8573-9ca8e3448546	150248		OK	3000	3001
 JO76_CKAN_912D366BC4	https://data.gov.il	b32e442a-02b1-448e-aa2e-3f087de40682	12565	שם ההשתלמות	OK	3000	3001
-JO76_CKAN_912E6B5B51	https://data.virginia.gov	87fac58c-2191-4f81-8340-e48120f40aff	31	RESIDENCY_NAME	OK	31	31
 JO76_CKAN_9130B18652	http://dados.recife.pe.gov.br	c0140f2f-9ec0-4df7-a3ee-3926f0bc0a2d	147987		OK	1500	1501
 JO76_CKAN_9134406598	https://data.milwaukee.gov	562e3c33-d7c0-4fa2-b7da-6aa31026ae53	9057	Name	OK	3000	3001
 JO76_CKAN_913D2EC5BB	https://data.milwaukee.gov	34c914a0-534c-44de-ae2b-ea70933fcb0f	78		OK	78	78
@@ -10164,7 +10081,6 @@ JO76_CKAN_91487D6B58	https://www.datosabiertos.gob.pa	50f7bfa7-d99a-4586-b3d9-44
 JO76_CKAN_914CDC2788	https://gifu-opendata.pref.gifu.lg.jp	0a319b3e-4a1c-4612-8369-081bf9dac1a9	218	申請者名(漢字)	OK	218	218
 JO76_CKAN_914F0B8DC9	https://donnees.ville.montreal.qc.ca	4b2d8744-a257-4102-8897-95a30a20de34	1941	FOURNISSEUR	OK	1941	1941
 JO76_CKAN_9156006F9B	https://opendata.hawaii.gov	8570a455-0ff8-4d03-b311-b5c8c637d947	4972	contour	OK	3000	3001
-JO76_CKAN_9156F621C0	https://catalogodatos.gub.uy	9db16723-dcf7-4a37-827c-7a36545e4ce1	10	Región	OK	10	10
 JO76_CKAN_9158832D07	https://data.ca.gov	e4348369-536e-4325-8ad5-23fcb9cc8d18	724131		OK	3000	3001
 JO76_CKAN_915A01DB27	https://dados.es.gov.br	dd66c1d0-8e22-4d14-bc40-ef08ef2e6452	30		OK	30	30
 JO76_CKAN_915E3D054D	http://dados.recife.pe.gov.br	af7abe71-58e2-48dd-b5fe-91fa87967f16	26	descricao_disciplina	OK	26	26
@@ -10397,7 +10313,6 @@ JO76_CKAN_94511F599B	https://data.gov.lv	de870a7c-ee1b-46aa-878f-ff1c6d1e1ad1	14
 JO76_CKAN_94541DF234	https://data.data4citizen.jp	8fa225e4-c7e5-447f-bad2-a055ea98d98d	36		OK	36	36
 JO76_CKAN_9454C1D94D	https://catalogodatos.gub.uy	6abe4116-2152-4921-841c-4503e32c9afb	8	Tramo de edad	OK	8	8
 JO76_CKAN_9457429ADF	https://opendata.aragon.es	3c72cacf-c0cf-4b14-8221-bad6a0c6707f	234	nombre_cargo	OK	234	234
-JO76_CKAN_945F34742B	https://catalogodatos.gub.uy	cc6d0d09-561c-4fcc-ae0d-4213cc6dcd6d	228		OK	228	228
 JO76_CKAN_94606B3166	https://dados.es.gov.br	47aea8a0-fdfd-4100-a0ec-54d6b331536f	10	Tipo de Infracao	OK	10	10
 JO76_CKAN_946096CA4D	https://opendata.aragon.es	de123cc6-3c14-4efd-9d8a-888eca615df4	1	groupName	OK	1	1
 JO76_CKAN_9462281FB6	https://opendata.hawaii.gov	9a51db34-f9d8-4700-abce-241024fe5e53	686	Project	OK	686	686
@@ -10499,7 +10414,6 @@ JO76_CKAN_95A2036471	https://gifu-opendata.pref.gifu.lg.jp	2ace5d5e-3c87-4ec2-a8
 JO76_CKAN_95A6D189E1	https://data.smartdublin.ie	a4d52dde-6749-4d6f-87db-26c7ec87b205	15753	Address	OK	3000	3001
 JO76_CKAN_95A796C14C	https://www.datosabiertos.gob.pa	f5c56a62-8544-4620-99f1-78e18b75b296	433	Nombre	OK	433	433
 JO76_CKAN_95A7989F95	https://ckan0.cf.opendata.inter.prod-toronto.ca	e3ba1827-b099-417f-89a3-bb309d580ea7	205		OK	205	205
-JO76_CKAN_95B04166B2	https://catalogodatos.gub.uy	c8d3db2d-b5d7-4bbd-939c-d805be135eda	27		OK	27	27
 JO76_CKAN_95B18550DB	https://opendata.city.minato.tokyo.jp	59a4828f-cba3-4d08-87ce-791cd13e98df	6		OK	6	6
 JO76_CKAN_95B4D79AF3	https://ckan0.cf.opendata.inter.prod-toronto.ca	b1fc714c-c533-424c-8ce4-4994e9c6fb1d	85	DESCRIPTION	OK	85	85
 JO76_CKAN_95B51A4C80	https://opendata.aragon.es	eb071ed3-d65a-4a22-a6ee-6ec64b661229	497	Titulo	OK	497	497
@@ -10814,7 +10728,6 @@ JO76_CKAN_99F0A1E1E2	https://dados.prefeitura.sp.gov.br	683da6cd-278e-428c-8f26-
 JO76_CKAN_99F254C09C	https://data.wprdc.org	9a1a0b33-40a9-4663-8b13-a807bbde0dc4	20		OK	20	20
 JO76_CKAN_9A00A31AA9	https://opendata.muenchen.de	b7155508-0639-4d10-a471-0a7de11fba17	186		OK	186	186
 JO76_CKAN_9A0A01F048	https://data.chhs.ca.gov	85d7e0b3-40ec-4ddc-959b-a1a7aed97481	108		OK	108	108
-JO76_CKAN_9A0CBC5EF5	http://dados.recife.pe.gov.br	8dc513a1-af58-4f4e-9dec-a4529b48c508	562	referencia	OK	500	500
 JO76_CKAN_9A0CBE689B	https://data.milwaukee.gov	8cc06bf3-45ab-422d-8c88-a187366b3418	11		OK	11	11
 JO76_CKAN_9A0D772714	https://datosabiertos.navarra.es	764b0bf8-535c-4dfe-ade9-56e2ab7eb333	8760		OK	3000	3001
 JO76_CKAN_9A11C80F60	https://opendata.aragon.es	5980766d-987b-41c0-96e3-ca109f828fc6	66	ESTUDIO	OK	66	66
@@ -11097,7 +11010,6 @@ JO76_CKAN_9DDF4F144C	https://opendata.aragon.es	c663470a-c5ce-45e2-a61a-e8ec8d13
 JO76_CKAN_9DE3B4EEB0	https://ckan0.cf.opendata.inter.prod-toronto.ca	c6cf1531-f1a8-414d-a531-43f5fe4a97e4	1838	Title	OK	1838	1838
 JO76_CKAN_9DE96496CA	https://data.gov.ie	cb3db357-9401-49b6-8e2f-72b4d05170ac	28012		OK	3000	3001
 JO76_CKAN_9DF19C4318	https://data.smartdublin.ie	919361c4-b060-4169-ab21-9385f979f1f4	1867	Address Line 1	OK	1867	1867
-JO76_CKAN_9DF21DAF40	http://dados.recife.pe.gov.br	769a6f91-6e5b-4ea6-b851-d6cff659a7da	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_9DF3E3C048	https://data.chhs.ca.gov	a058bb7f-0100-4fb0-925b-cdfa7258141f	160	DX_TOP10_DESC	OK	160	160
 JO76_CKAN_9DF5D40FC6	https://data.virginia.gov	1e9546c6-d1f5-4473-aea3-b72e72cc5a4f	250	WQS_ID	OK	250	250
 JO76_CKAN_9DF5F86200	https://opendata.ugr.es	17645a87-0cfb-4d4f-b415-c16ccbd7433c	106	Denominación	OK	106	106
@@ -11116,7 +11028,6 @@ JO76_CKAN_9E21D86C4F	https://data.chhs.ca.gov	88433daa-9abf-4ebc-bc26-a44c85c403
 JO76_CKAN_9E24AE29F9	https://data.gov.il	c6973571-70b3-4e07-abd7-f590a8bea275	429	PRJ_ID	OK	429	429
 JO76_CKAN_9E255DED63	https://opendata.com.pk	2048c18b-dcb7-4014-8b9f-3a6332c00419	82		OK	82	82
 JO76_CKAN_9E26C0C050	https://opendata.aragon.es	492daf19-1e42-45cf-b171-8b089830e505	538		OK	538	538
-JO76_CKAN_9E28C95D54	https://catalogodatos.gub.uy	e3515036-51f7-4bcc-837b-8489295f3e66	72		OK	72	72
 JO76_CKAN_9E29B3503B	https://opendata.aragon.es	d12c1fa2-4aa0-4ddc-83e6-ea2ff32a6282	620923	nombre_calle	OK	3000	3001
 JO76_CKAN_9E2D542681	https://podatki.gov.si	3c4813fa-15e2-4ca7-8d22-63c0bb3e2070	9	naslov	OK	9	9
 JO76_CKAN_9E2D651E40	https://data.gov.lv	e49719ad-fcd9-494f-84e2-af054bdbf791	45		OK	45	45
@@ -11235,7 +11146,6 @@ JO76_CKAN_9F89724121	https://catalogodatos.gub.uy	0eebc588-79ed-4097-9183-54162f
 JO76_CKAN_9F8EACDC26	https://datosabiertos.navarra.es	894305b9-2ea8-4620-9cf5-065ebbf35c66	95	URLNombreCast	OK	95	95
 JO76_CKAN_9F8EF28562	https://data.gov.ie	03f5b168-bf69-45f1-a1a4-d5da0fd449c7	72		OK	72	72
 JO76_CKAN_9F9035CBAB	https://datos.madrid.es	209163-351-padron-municipal-historico	241246	DESC_BARRIO	OK	3000	3001
-JO76_CKAN_9F91243B22	http://dados.recife.pe.gov.br	a8bb7b02-013f-414a-9939-1a2cd5ff3272	3	parceria	OK	3	3
 JO76_CKAN_9F92D3A736	https://opendata.aragon.es	b62e4196-483c-472d-aeee-3b2308c39b47	847		OK	847	847
 JO76_CKAN_9F93600095	https://geoscience.data.qld.gov.au	geo-doc1343071-cr129519	1	LEASE_NUM	OK	1	1
 JO76_CKAN_9F96CEBE56	https://www.opendata.nhs.scot	9fa98edc-4462-4e83-87a6-24c61946e695	1329890	BNFItemDescription	OK	3000	3001
@@ -11328,7 +11238,6 @@ JO76_CKAN_A1027D43B0	https://donnees.ville.montreal.qc.ca	74e369e1-3a41-41f2-934
 JO76_CKAN_A10372FE21	https://catalog.data.metro.tokyo.lg.jp	090f8c2d-ae86-4ee5-af72-f9bccc1160e8	13	年度	OK	13	13
 JO76_CKAN_A103D3A441	https://data.chhs.ca.gov	f0591dad-1f88-4ca6-831b-e2e175a40e3a	446	FAC_NAME	OK	446	446
 JO76_CKAN_A104F74953	https://geoscience.data.qld.gov.au	geo-doc1302480-cr122731	35		OK	35	35
-JO76_CKAN_A1059A2B89	https://catalogodatos.gub.uy	5a139450-15cb-4815-869b-95386a074dab	90		OK	90	90
 JO76_CKAN_A107B293E8	https://data.gov.ie	4102e600-7867-4410-838e-3c2d6d654508	15407		OK	3000	3001
 JO76_CKAN_A10BA28AD2	https://dados.prefeitura.sp.gov.br	f123d709-bf62-4d84-ad0d-7537e3d7d756	131	CONTA	OK	131	131
 JO76_CKAN_A111ECDCC3	https://admin.opendatani.gov.uk	78f4356c-907d-4bd5-9043-e99217c86423	997	Title of Dataset	OK	997	997
@@ -11426,7 +11335,6 @@ JO76_CKAN_A278023E09	https://admin.opendatani.gov.uk	071b501a-b53f-4ff7-9d56-855
 JO76_CKAN_A2804E02CC	https://data.wprdc.org	a784b91f-1f32-4714-8611-0e2defb898ef	73	event_name	OK	73	73
 JO76_CKAN_A281892AE3	https://opendata.city.minato.tokyo.jp	acdc8842-a87c-4b72-b09d-dd95b4a4c7b4	5	調査項目	OK	5	5
 JO76_CKAN_A2853EDC3D	https://discover.data.vic.gov.au	c9554043-805a-5a3b-b41f-24caddbfee40	60	site_name	OK	60	60
-JO76_CKAN_A28560608B	https://catalogodatos.gub.uy	041b1113-ebdd-46da-ac3b-ae1206d4fa1d	12	Tipo de limitación	OK	12	12
 JO76_CKAN_A287D05AD2	https://data.chhs.ca.gov	3fc10c5b-310c-4e3f-8513-bf664a9552ff	788	Facility_Name	OK	788	788
 JO76_CKAN_A28E05333E	https://discover.data.vic.gov.au	9227784f-c19c-4317-bcfc-ae246b147be7	1920	School Name	OK	1920	1920
 JO76_CKAN_A28E214209	https://catalog-data.city.kanazawa.ishikawa.jp	8cd1c89c-6b0f-477a-aacf-279bc16c56c8	847	町丁名	OK	847	847
@@ -11438,7 +11346,6 @@ JO76_CKAN_A29BE24531	https://www.opendata.nhs.scot	a5677672-cc57-4b36-a884-84d6b
 JO76_CKAN_A29C78DD5E	https://data.ok.gov	a833b4d7-a52a-4246-a301-c6a1de3c9da7	6		OK	6	6
 JO76_CKAN_A2A2103B8B	https://data.gov.ie	1be94639-9040-441b-a41d-ead02cb646d0	83		OK	83	83
 JO76_CKAN_A2A3F1EE26	https://opendata.aragon.es	4e6a026c-220a-4453-a80c-878fee894a75	10128	Descripcion	OK	3000	3001
-JO76_CKAN_A2A6508699	http://dados.recife.pe.gov.br	684e1bb3-282c-42ee-a6c1-1dbbcfddf563	225645		OK	1500	1501
 JO76_CKAN_A2AB90FFC7	http://dados.recife.pe.gov.br	79026c79-2143-4d79-8925-0b981e872dba	2897	subalinea_receita_nome	OK	1500	1501
 JO76_CKAN_A2B0A1A878	https://opendata.hawaii.gov	3ca3ba6a-2cd1-4960-8e35-de8db85f84f8	4	County	OK	4	4
 JO76_CKAN_A2B719568C	https://data.gov.gr	97c1dffc-61a0-484c-bad6-4ad521629a3a	1286	ADA	OK	1286	1286
@@ -11549,7 +11456,6 @@ JO76_CKAN_A3E7258750	https://geoscience.data.qld.gov.au	geo-doc1343246-cr129575	
 JO76_CKAN_A3EB4F1C90	https://donnees.ville.montreal.qc.ca	ae633a98-3940-429c-87ff-a31525385e4b	12	FICHE	OK	12	12
 JO76_CKAN_A3EC1DDA00	https://data.ca.gov	0c441948-5bb9-4d50-9f3c-ca7dab256056	998346		OK	3000	3001
 JO76_CKAN_A3EE0DE79D	https://ckan0.cf.opendata.inter.prod-toronto.ca	ea594605-f31a-4af8-a1de-8a0644bd3f9f	1008862		OK	3000	3001
-JO76_CKAN_A3F5F2E828	https://catalogodatos.gub.uy	baf86402-9112-411e-81c6-6b74ec52d088	8	Tramo de edad	OK	8	8
 JO76_CKAN_A3F8DF7516	https://www.offenesdatenportal.de	df837e9b-8313-47ea-8395-7a8a35de9090	34		OK	34	34
 JO76_CKAN_A3FB1C009A	https://datosabiertos.navarra.es	2bc97aec-10c3-4cc6-80f7-52ffdd498768	228	Denominacion	OK	228	228
 JO76_CKAN_A3FE3019D6	https://data.ca.gov	18e052dd-0433-4a75-b15b-1021ad6c4e16	1400940	Water System Name	OK	3000	3001
@@ -11559,7 +11465,6 @@ JO76_CKAN_A408475F9F	https://dati.comune.milano.it	7d9e5f65-3fa1-4a5e-8ea1-a2e3e
 JO76_CKAN_A4091B9C5E	https://data.ontario.ca	2d7d0e15-eef8-406e-b45e-3f6893cd673b	48		OK	48	48
 JO76_CKAN_A40AFC833B	https://dados.prefeitura.sp.gov.br	4e663774-1b27-4ddd-b7bc-b33dbf95bf10	5736	NOME	OK	3000	3001
 JO76_CKAN_A40BAA9A1A	https://data.wprdc.org	674c503a-891c-45a4-aeb5-9dc6a46d3694	13	LABEL	OK	13	13
-JO76_CKAN_A40E045014	https://catalogodatos.gub.uy	897dba47-ae2c-41b0-8a5a-76510dfa9fa7	2	Sexo	OK	2	2
 JO76_CKAN_A41113B0CD	https://data.gov.ie	65ccf572-3a26-4d3a-ab80-5c4a573e9d1a	675		OK	675	675
 JO76_CKAN_A419EDFC3E	https://opendata.aragon.es	2c319b62-d1f6-499e-8641-eea67706268e	57	nombre	OK	57	57
 JO76_CKAN_A41CE55B1D	https://catalogodatos.gub.uy	c2f622b4-ce01-4eb0-8d14-ec164f04a9d3	144		OK	144	144
@@ -11824,7 +11729,6 @@ JO76_CKAN_A7A4E136AE	https://catalog.data.metro.tokyo.lg.jp	1fb5e5f2-ae88-453d-b
 JO76_CKAN_A7A5F267F2	https://data.milwaukee.gov	33a4ec7a-ad7b-4f29-b2b1-4ef260474642	3621	agencyAgencySpace	OK	3000	3001
 JO76_CKAN_A7A96A5982	https://data.qld.gov.au	0743e2ec-bedb-4d76-9cb4-c8e9368972e9	1	Description of Gift or Benefit	OK	1	1
 JO76_CKAN_A7A9D9A0D9	https://data.gov.lv	6c487799-219b-43a0-ba17-ee01e49e598f	13		OK	13	13
-JO76_CKAN_A7B34DAB46	https://catalogodatos.gub.uy	dba4d6ff-2e3a-4244-a178-5a66b960b026	24		OK	24	24
 JO76_CKAN_A7B5218A91	https://opendata.com.pk	0bc4219f-73a5-45d6-87e5-f8882758be49	4477		OK	3000	3001
 JO76_CKAN_A7BD58A843	https://admin.opendata.dk	fad3aeb7-af3d-4ab3-b9a3-99ef8879135b	8867		OK	3000	3001
 JO76_CKAN_A7C4198478	https://data.opendevelopmentcambodia.net	97335cde-a0be-4cb2-b2b1-08490ed3ea4b	10099	Patient	OK	3000	3001
@@ -11854,7 +11758,6 @@ JO76_CKAN_A83833C98B	https://opendata.com.pk	03d55c74-95b5-42ee-a50a-7c3b04dd8ef
 JO76_CKAN_A83D74E2F2	https://api.neso.energy	0b7edf10-4328-4b85-a0af-e6daa6bb8428	99091		OK	3000	3001
 JO76_CKAN_A844E4194A	https://datosabiertos.navarra.es	4f0a735c-a9c3-4813-a105-63df8d6ee5fc	2567		OK	2567	2568
 JO76_CKAN_A8593CEBD4	https://dados.es.gov.br	a15975e4-ebbd-4d8c-98e0-aed4aac8e8fa	27	Nome	OK	27	27
-JO76_CKAN_A85944884D	https://catalogodatos.gub.uy	b70fca51-d9ab-4271-b9f5-6d54740c850e	2		OK	2	2
 JO76_CKAN_A85C043FC4	https://geoscience.data.qld.gov.au	geo-doc1314534-cr128119	5321	Altitude	OK	3000	3001
 JO76_CKAN_A8610A9075	https://data.gov.lv	0dc7bc00-6509-45bc-b415-9a1e8cdccc31	382741		OK	3000	3001
 JO76_CKAN_A86617E4F8	https://data.gov.lv	43b299b5-1346-424c-a11a-635dbb926145	27	Tūristu piesaistes objekti/pasākumi	OK	27	27
@@ -11933,7 +11836,6 @@ JO76_CKAN_A9630D8475	https://dati.comune.milano.it	b1676485-5f31-4cbd-aa12-320c2
 JO76_CKAN_A96BD5B23B	https://data.gov.ie	a3e5bc93-5b33-45b4-849b-b1b56a094d05	18	Area	OK	18	18
 JO76_CKAN_A96DAEE09D	https://ckan.pf-sapporo.jp	ea55ef81-fe8e-423e-8fd0-5a5960712368	236		OK	236	236
 JO76_CKAN_A97576263F	https://data.ok.gov	5d102d05-fd8b-4bc2-9e64-8283e8e6e510	499090	Last Name	OK	3000	3001
-JO76_CKAN_A975CF5925	https://catalogodatos.gub.uy	c016f268-6d3f-4d6f-a95c-5e9c5964f924	12		OK	12	12
 JO76_CKAN_A976CBD6F0	https://opendata.city.minato.tokyo.jp	9fbbde1f-45c6-4d7b-8a97-f6ab895fed52	3		OK	3	3
 JO76_CKAN_A9789A3C95	https://data.ok.gov	a7fcc9e1-08da-4f79-9a47-ada3c3493779	8		OK	8	8
 JO76_CKAN_A979EC84EF	https://admin.opendatani.gov.uk	0f465324-10d7-41a6-94f0-b535eba50689	5	HSCTname	OK	5	5
@@ -11978,7 +11880,6 @@ JO76_CKAN_A9F60395C9	http://dados.recife.pe.gov.br	bdf2d83a-c489-4b09-8890-e628d
 JO76_CKAN_A9F69FBAC3	https://opendata.com.pk	faa3b721-394b-4a5c-b584-c44d7d3a1b78	10		OK	10	10
 JO76_CKAN_AA06F9086E	https://data.chhs.ca.gov	d95a31ff-2813-4215-a681-6dcc38959f27	448	FAC_NAME	OK	448	448
 JO76_CKAN_AA070DD8B3	https://opendata.hawaii.gov	a89fe4eb-b578-401b-8d60-46217b758c8b	9	Covered Populations	OK	9	9
-JO76_CKAN_AA0D204DB8	http://dados.recife.pe.gov.br	cc4c0d7a-138c-46eb-ac16-eaa3a861616b	371059	ID_ALUNO	OK	1500	1501
 JO76_CKAN_AA0E8CAC75	https://dados.prefeitura.sp.gov.br	042e1458-dc01-44ce-9499-a20f822a8637	5750		OK	3000	3001
 JO76_CKAN_AA10FD1CE3	https://data.virginia.gov	9e558ca7-ea66-4fd7-820e-5b285f844cb5	55008		OK	3000	3001
 JO76_CKAN_AA132F37BB	https://opendata.hawaii.gov	56c98771-e955-4197-8fd5-75c1669a4e27	27	Name	OK	27	27
@@ -12030,7 +11931,6 @@ JO76_CKAN_AAB97D5D6F	https://dados.prefeitura.sp.gov.br	808ce440-4323-4034-aba8-
 JO76_CKAN_AABB0E0706	https://data.chhs.ca.gov	9c222cad-d124-4a96-a92c-afc346c7c036	17		OK	17	17
 JO76_CKAN_AABBB45501	https://data.gov.gr	2af7166e-026e-416b-9f69-df74d2dbc829	120		OK	120	120
 JO76_CKAN_AAC15CC8C2	https://data.gov.lv	e41cdb60-8ad7-4dd2-8082-e46d1fbca83f	15		OK	15	15
-JO76_CKAN_AAC606C527	https://data.smartdublin.ie	32e49892-c83c-42d2-9445-2d3954660812	698		OK	698	698
 JO76_CKAN_AAC9FDCD5B	https://datosabiertos.navarra.es	71985c9e-c98d-4c37-811f-d9d8e729e867	26	Descripcion entidad	OK	26	26
 JO76_CKAN_AACC55EA32	https://donnees.ville.montreal.qc.ca	37f846ef-36f9-4607-b162-88a400c009e1	43	COMPLET	OK	43	43
 JO76_CKAN_AACFE6A9F7	https://api.neso.energy	f352265b-01c4-4f45-b0e4-bef889b74d23	837		OK	837	837
@@ -12046,7 +11946,6 @@ JO76_CKAN_AAF69B08B1	https://dados.prefeitura.sp.gov.br	cb8719cb-e70b-47f8-ad6a-
 JO76_CKAN_AB0922F64B	https://opendata.hawaii.gov	cfa5053a-b5bb-4d0e-aaf5-eef8a85a04fb	18		OK	18	18
 JO76_CKAN_AB0B2255C9	https://www.opendata.nhs.scot	95f7f250-bd04-4e4a-b853-5df75b00a632	1265703	BNFItemDescription	OK	3000	3001
 JO76_CKAN_AB0B60369F	https://discover.data.vic.gov.au	a2db2549-430a-4c29-af88-469226849474	246	Project Title	OK	246	246
-JO76_CKAN_AB11810F75	https://data.opendevelopmentcambodia.net	56ab6ea1-e0cb-4b66-8449-da38ecfda156	40	commune	OK	40	40
 JO76_CKAN_AB118EC059	https://data.ca.gov	5642307f-30c2-4ddb-b811-507b338e0b4d	2879	Industry Title	OK	2879	2880
 JO76_CKAN_AB1C2BDB88	http://dados.recife.pe.gov.br	982d6c85-906a-4ea8-90e0-31f55eac63f9	54877	endereco_empreendimento	OK	1500	1501
 JO76_CKAN_AB2117CCAD	https://geoscience.data.qld.gov.au	geo-doc1302500-cr122731	26		OK	26	26
@@ -12110,7 +12009,6 @@ JO76_CKAN_AC2CD925EB	https://data.smartdublin.ie	aa49bda4-ed4e-422f-a24d-63e367d
 JO76_CKAN_AC2DA41467	https://data.opendevelopmentcambodia.net	107d1c3a-d861-479e-95ef-1110fd60eea4	56	com_name	OK	56	56
 JO76_CKAN_AC31460D2E	https://catalog.data.metro.tokyo.lg.jp	016456da-6c0e-4c5f-9928-938d5cd1f1de	32	男女・年	OK	32	32
 JO76_CKAN_AC3183CEC7	https://data.ca.gov	ec8afd0a-5303-4db2-9450-289fd77b4c11	782	Project Title	OK	782	782
-JO76_CKAN_AC3FCF4A8F	https://catalogodatos.gub.uy	509057e9-5730-498c-b701-74015cc3fdde	19	departamento	OK	19	19
 JO76_CKAN_AC4274F7DE	https://data.opendevelopmentcambodia.net	456f6d6e-ad01-49a4-998f-204a5efcc0f6	1	name	OK	1	1
 JO76_CKAN_AC5C7C8460	https://discover.data.vic.gov.au	2babd7b8-8b62-41f6-8658-0d2eeebaf027	238	MXUNITID	OK	238	238
 JO76_CKAN_AC5D5BD91A	https://data.chhs.ca.gov	a1529ed1-8603-41ce-b9bb-68fa7601efd6	438	FAC_NAME	OK	438	438
@@ -12238,7 +12136,6 @@ JO76_CKAN_AE03A4DAE6	https://dati.comune.milano.it	1421a3c7-9745-40d5-9c6b-82ca8
 JO76_CKAN_AE09497340	https://data.ok.gov	1bea6f6b-587f-430d-beeb-aec93d39098a	7		OK	7	7
 JO76_CKAN_AE0C13DD4D	https://data.wprdc.org	ac56f178-eb19-4126-bd03-75173801c558	20	safe_place_name	OK	20	20
 JO76_CKAN_AE110E600C	https://data.gov.il	e6b2df0b-2908-4cda-9adc-eb3c4d3fbf55	122	Address	OK	122	122
-JO76_CKAN_AE124181BD	https://catalogodatos.gub.uy	eda0f91a-8517-47f0-920f-9e6ada656d1d	532		OK	532	532
 JO76_CKAN_AE18B4639D	https://data.smartdublin.ie	98e8bdae-2c36-4c66-bbc3-9eacde07bcf6	23	DEPARTMENT / DIVISON /SECTION	OK	23	23
 JO76_CKAN_AE19073929	https://data.gov.gr	5fc05a76-d2fd-4532-8bb7-2b24cfec4665	143	EPONUMO	OK	143	143
 JO76_CKAN_AE21B91085	https://ckan.pf-sapporo.jp	a2026f72-10a3-40eb-a3a4-ad7e2acb50b0	52560		OK	3000	3001
@@ -12386,7 +12283,6 @@ JO76_CKAN_AFED1A1385	https://catalogodatos.gub.uy	25b90a94-4f4d-4074-815a-70217b
 JO76_CKAN_AFEE144EA0	https://opendata.city.minato.tokyo.jp	1dc1753d-f735-4e38-9ad3-2fd5e6a5b944	7		OK	7	7
 JO76_CKAN_AFF15C4E41	https://dados.prefeitura.sp.gov.br	c4a9febc-d1c3-4973-ae6a-973dd569d443	27395	NOME	OK	3000	3001
 JO76_CKAN_AFF92F8536	https://dados.es.gov.br	c57528a9-3e44-44f9-b8cd-316373be4170	902	Bairro Residencia	OK	902	902
-JO76_CKAN_AFF9D57BCD	https://data.gov.gr	6738991d-2769-42ae-9b1a-d639f026fb69	365	tlgla	OK	365	365
 JO76_CKAN_B000431254	https://data.smartdublin.ie	5771444f-f4f3-4bdd-adb6-7c7e00b79b00	25	TicketNo	OK	25	25
 JO76_CKAN_B00686E045	https://data.gov.lv	cbae75e7-470e-4c1a-84cf-3ce68f19f7a0	45	Pašvaldības_nosaukums	OK	45	45
 JO76_CKAN_B006DDF673	https://data.gov.gr	a4383803-cf6b-4d19-94a0-51b4d9a7fac9	14		OK	14	14
@@ -12446,7 +12342,6 @@ JO76_CKAN_B0921C7557	https://data.gov.ie	8662d1c8-d5d9-4e8d-9a0d-f246e9306258	68
 JO76_CKAN_B098332E37	https://admin.opendatani.gov.uk	4dd19671-289d-45d8-9023-9085b87349c8	21	Pupils by school type and management type 2013/14	OK	21	21
 JO76_CKAN_B09A49E9AE	https://www.datosabiertos.gob.pa	b2a4ad8b-b0e5-457c-89cc-b59079f6c480	497	NOMBRE	OK	497	497
 JO76_CKAN_B09BFED122	https://data.ok.gov	5558ae25-2308-46fd-85cc-947b55a45f46	35414	LAST_NAME	OK	3000	3001
-JO76_CKAN_B0A636AEE5	https://catalogodatos.gub.uy	e666ddf8-95ec-4e73-a84a-1761e6f72eef	12		OK	12	12
 JO76_CKAN_B0AE38F191	https://dados.prefeitura.sp.gov.br	5223d4c4-5859-4b8d-a9ce-8da4fde6e1a0	1000	Nome completo	OK	1000	1000
 JO76_CKAN_B0B489EA7A	https://datosabiertos.navarra.es	cf8b32b7-ff57-4eca-b1a5-1702fadae80b	26	Descripcion entidad	OK	26	26
 JO76_CKAN_B0B652EB70	https://data.qld.gov.au	2b5025d9-b618-4dcf-9f66-5b1f85126886	157	Contract description/name	OK	157	157
@@ -12464,7 +12359,6 @@ JO76_CKAN_B0ECBA2216	https://ckan0.cf.opendata.inter.prod-toronto.ca	5ec37615-d9
 JO76_CKAN_B0F1F57488	https://opendata.city.minato.tokyo.jp	be8c5ec7-cb6f-4adf-9b10-582a058cef8a	7		OK	7	7
 JO76_CKAN_B0F27A7A9E	https://catalog.city.utsunomiya.tochigi.jp	074bf014-2968-4c05-8688-4ff2ddafe5e5	176		OK	176	176
 JO76_CKAN_B0F38F25C0	https://www.opendata.nhs.scot	72bc7a85-d0aa-4629-b3b5-83dedd3885a8	288		OK	288	288
-JO76_CKAN_B0F429F8F7	https://data.opendevelopmentcambodia.net	3dae0524-0303-402e-b9ac-8933c6c53959	106	school_nam	OK	106	106
 JO76_CKAN_B0F6487D4F	https://catalog.data.metro.tokyo.lg.jp	919fd019-f8ae-4784-ba1e-dc77075f4b15	24		OK	24	24
 JO76_CKAN_B0F82B6174	https://dados.es.gov.br	16890dd8-c932-4031-9002-daffd41ff542	472799	Nome	OK	3000	3001
 JO76_CKAN_B0F84F3968	https://geoscience.data.qld.gov.au	geo-doc654972-cr091862	3183		OK	3000	3001
@@ -12540,7 +12434,6 @@ JO76_CKAN_B1B14F1C05	https://datos.madrid.es	209548-364-censo-locales-historico-
 JO76_CKAN_B1B5E8B010	https://opendata.aragon.es	52492a40-ec17-4e28-9905-86e22cfe3651	530		OK	530	530
 JO76_CKAN_B1BA6D025B	https://data.qld.gov.au	b3fe94a6-881e-421b-ae56-25779b3e6263	158	Page	OK	158	158
 JO76_CKAN_B1BB43B966	https://dados.es.gov.br	86451c9c-b05a-4e8f-b82c-12ca2c867a8c	9828	No PROCEDIMENTO	OK	3000	3001
-JO76_CKAN_B1BDFA4870	https://catalogodatos.gub.uy	13c0c309-a6db-4a8b-9e24-6815226e8210	3	Remuneración	OK	3	3
 JO76_CKAN_B1BED7FF50	https://opendata.hawaii.gov	20702c43-0d9f-4595-92b7-4a842bd1e25d	24		OK	24	24
 JO76_CKAN_B1C66D8000	https://api.neso.energy	6c78a777-b885-4bb6-bc35-8100f9e137a2	620		OK	620	620
 JO76_CKAN_B1CB942DC1	https://data.gov.ie	5932e4bb-88fb-4ff3-a212-60cb24a04262	405		OK	405	405
@@ -12587,7 +12480,6 @@ JO76_CKAN_B2789C40B6	https://africaopendata.org	fc94c1e2-5e9f-4339-afa1-61d1dcc1
 JO76_CKAN_B280D41392	https://dati.comune.milano.it	52926391-34e3-4799-98ee-2586d6e5be65	92422		OK	3000	3001
 JO76_CKAN_B2818E3C8F	https://catalog.data.metro.tokyo.lg.jp	159c3301-7467-4b78-af8c-734498ec5faf	24	年次・月次	OK	24	24
 JO76_CKAN_B2835A2064	https://ckan0.cf.opendata.inter.prod-toronto.ca	8550465e-1222-43f6-b9cd-1ddd3ad70b92	1942	FA_ADDRESS_GIVEN	OK	1942	1942
-JO76_CKAN_B28D13339F	https://data.opendevelopmentcambodia.net	d1a6fd0b-5b9a-4645-ac54-cd0500c01008	40	commune	OK	40	40
 JO76_CKAN_B2938B62B7	https://data.gov.gr	95e7190e-0e7c-41d4-bc6f-740f93e0fe56	2	Eidos epikheireses	OK	2	2
 JO76_CKAN_B29EC937EC	https://discover.data.vic.gov.au	cb1a732d-739e-47c5-90a9-06a0585d56ed	3282	ZONE_CODE	OK	3000	3001
 JO76_CKAN_B29FD36DF4	https://www.opendata.nhs.scot	f00adb28-0e00-4948-8136-32088b4d303f	1398714	BNFItemDescription	OK	3000	3001
@@ -12643,7 +12535,6 @@ JO76_CKAN_B35D6FC8B4	https://opendata.ugr.es	a34de441-a1a7-4d15-8994-1c39dc7abf2
 JO76_CKAN_B35FA661C5	https://dati.comune.milano.it	9c6e9aaf-8c38-4016-b278-0372139e5247	17520		OK	3000	3001
 JO76_CKAN_B361980CA8	https://data.opendevelopmentcambodia.net	54152ba9-19ce-4914-82d5-d17c9d3c2ad6	765	name_en	OK	765	765
 JO76_CKAN_B365DC628B	https://dados.prefeitura.sp.gov.br	16ecfcd5-3395-4863-928b-543439b444de	5333	NOME	OK	3000	3001
-JO76_CKAN_B36604F514	https://catalogodatos.gub.uy	e9e0d793-2374-47f2-aa76-9eafd7ed4fa3	70		OK	70	70
 JO76_CKAN_B3707D8726	https://ckan0.cf.opendata.inter.prod-toronto.ca	5c94704e-68aa-41fa-b079-819ce62fcb2b	134538	INCIDENT_NUMBER	OK	3000	3001
 JO76_CKAN_B372066F7C	https://discover.data.vic.gov.au	bce94704-2a64-47f9-a6e8-f13b3fe6cb2d	262	Agency	OK	262	262
 JO76_CKAN_B377171155	https://datos.madrid.es	207515-8-entrada-registro-csv	1125927		OK	3000	3001
@@ -12681,7 +12572,6 @@ JO76_CKAN_B3EC2661E9	https://data.gov.lv	7d01257f-5cba-49fe-bd1e-bea1fccf6591	20
 JO76_CKAN_B3ECF294E5	https://catalog.data.metro.tokyo.lg.jp	a9492e83-097a-4b6b-8d53-693ed9f5905e	16	年次	OK	16	16
 JO76_CKAN_B3EDCD38F9	https://www.datosabiertos.gob.pa	774d2d74-a73d-4331-bb12-b4311ed0a0cc	13		OK	13	13
 JO76_CKAN_B3F61C0517	https://data.opendevelopmentcambodia.net	0aade52c-8d39-45cc-bed7-0c3881218478	232	type of service	OK	232	232
-JO76_CKAN_B3F629A8AF	https://catalogodatos.gub.uy	fc78d3a5-2e50-470d-88d8-5f434c3499a6	7		OK	7	7
 JO76_CKAN_B3F9D2D026	https://opendata.aragon.es	688db394-5aaa-46ca-9a75-e016a2530d46	34534	grid	OK	3000	3001
 JO76_CKAN_B3F9FDA6DF	https://admin.opendata.dk	51b87a90-4e74-4302-befd-3b9e67eb4407	20	Skoledistrikt	OK	20	20
 JO76_CKAN_B3FAAA89DC	http://dados.recife.pe.gov.br	3d4fcf57-d9bc-47b5-b2a7-ea21578799a7	153		OK	153	153
@@ -12695,7 +12585,6 @@ JO76_CKAN_B41D025DCB	https://opendata.hawaii.gov	3a0b8368-71a7-4402-b9c7-9fc5a39
 JO76_CKAN_B4252A9CBE	https://api.neso.energy	b2df172c-dbfe-4c96-9e33-7e2c0e64a0c4	684		OK	684	684
 JO76_CKAN_B42EB634AC	https://data.wprdc.org	76b0946a-b54c-4666-920d-c1d371815dcf	894	Account Description	OK	894	894
 JO76_CKAN_B432A6D2F0	https://data.ca.gov	64f25cad-2e10-4a66-8368-79293f56c2f1	53595	FACILITY NAME	OK	3000	3001
-JO76_CKAN_B44F2F344E	https://catalogodatos.gub.uy	13cd580d-f126-49a3-a4ac-907aea97bd19	180		OK	180	180
 JO76_CKAN_B451BBB3FB	https://data.ca.gov	57411d59-fc84-4da2-87e5-68a5e7db7d9c	67	RATE_GROUP	OK	67	67
 JO76_CKAN_B453DBE354	https://data.chhs.ca.gov	12751526-4930-49ab-856e-f16143d17e74	443	FAC_NAME	OK	443	443
 JO76_CKAN_B4541AA24E	https://data.wprdc.org	50111b67-7904-47f8-ac23-edd60de6dad9	108	NAME	OK	108	108
@@ -12798,7 +12687,6 @@ JO76_CKAN_B5B3949FCF	https://catalog.data.metro.tokyo.lg.jp	1140a4bc-c9fd-43b6-9
 JO76_CKAN_B5BC2010A1	https://data.gov.ie	ec0c4327-40ac-4421-af59-f242a0299a5c	4215		OK	3000	3001
 JO76_CKAN_B5BDC8CA63	https://data.gov.ie	48af9a33-5c3a-43c6-9126-80371c6312ae	216		OK	216	216
 JO76_CKAN_B5BF4391CB	https://geoscience.data.qld.gov.au	geo-doc679168-cr106292	48	Hole_Name	OK	48	48
-JO76_CKAN_B5C86D9B61	https://catalogodatos.gub.uy	9b29689d-cc55-4f04-acbe-f6a6687d9fbb	253	Titulo del Proyecto	OK	253	253
 JO76_CKAN_B5C9A4A495	https://datosabiertos.navarra.es	4a6a6fd6-9173-43b3-a5f5-1a156ed9953a	26	Descripcion entidad	OK	26	26
 JO76_CKAN_B5CAE2BAEA	https://data.gov.gr	9475b198-3008-48b2-8397-fdde5eac0a72	53	Khora	OK	53	53
 JO76_CKAN_B5CB39C98A	https://opendata.hawaii.gov	7a97cc82-ddb5-4580-a663-e75c9a019745	116	Address	OK	116	116
@@ -12816,7 +12704,6 @@ JO76_CKAN_B5F53713F2	https://ckan.pf-sapporo.jp	82a7fccd-5d4f-4355-b719-6d7f7184
 JO76_CKAN_B5F99F491D	https://data.ontario.ca	2e2df793-3a7a-4096-a001-d1366ef1bc47	3250		OK	3000	3001
 JO76_CKAN_B5F9A6E9B1	https://datosabiertos.navarra.es	e3cbd1b8-1175-4bee-89ce-155df9d54f3c	653	Descripcion radicacion	OK	653	653
 JO76_CKAN_B6093740A1	https://catalogodatos.gub.uy	43963fdb-1137-4436-babd-265f1a5f74c9	69	Nombre funcionario	OK	69	69
-JO76_CKAN_B609ECB6AA	http://dados.recife.pe.gov.br	9398f515-144d-43ca-a6f1-454e0ff4cb31	339810		OK	1500	1501
 JO76_CKAN_B60DA8E1D6	https://admin.opendata.dk	bb7e1e53-3741-4a59-8109-5841eafeafc1	415	A - Socialdemokratiet	OK	415	415
 JO76_CKAN_B612AA0D39	https://data.chhs.ca.gov	213ef1d3-afce-4bcd-a9cf-a3ff16cc615e	12	Field	OK	12	12
 JO76_CKAN_B612FD08AB	https://data.qld.gov.au	263a0c78-44d7-4046-8ad0-95c2b17f73bd	1	Type of Gift/ Benefit	OK	1	1
@@ -12827,7 +12714,6 @@ JO76_CKAN_B61E0834E8	https://opendata.com.pk	62f642a2-9609-4640-882b-461ba71fe59
 JO76_CKAN_B623F09F58	https://gifu-opendata.pref.gifu.lg.jp	936e69ba-2e1f-456a-86be-09f01878cb18	44	名称	OK	44	44
 JO76_CKAN_B624518236	https://data.gov.gr	8607eb55-0395-41ba-94df-024d15e74104	126	Institouto	OK	126	126
 JO76_CKAN_B625258A77	https://data.ca.gov	e1e089d0-3ac0-4413-9e1e-f1ea0efa0a04	7	DATASET_NAME	OK	7	7
-JO76_CKAN_B62A94E5B3	https://data.opendevelopmentcambodia.net	ce477ce0-2ef1-4a26-8925-bf03cbf71780	1621	comnameeng	OK	1621	1621
 JO76_CKAN_B62B7B8908	https://donnees.ville.montreal.qc.ca	cefac8cc-48f3-487e-be60-fb8bd4ef4a67	410		OK	410	410
 JO76_CKAN_B62BC1C2C5	https://dados.prefeitura.sp.gov.br	cba70b89-0db1-4d25-91d1-9e7cfab8cef9	311	NOM_RZAO_SOCI_SOF	OK	311	311
 JO76_CKAN_B62D2B0098	https://data.gov.lv	319c6000-eb05-4ef1-bb12-18885130be59	30		OK	30	30
@@ -12894,10 +12780,8 @@ JO76_CKAN_B71237E0A2	https://data.chhs.ca.gov	1faf940e-50f1-4fd3-922a-995183cff5
 JO76_CKAN_B7187C8C9F	https://data.chhs.ca.gov	07fcb3be-6151-4c9f-a933-695e76b20a31	129920		OK	3000	3001
 JO76_CKAN_B71B3283C6	https://data.wprdc.org	6a208a87-6ff1-4ee0-a7b4-6a201cdfaa69	828		OK	828	828
 JO76_CKAN_B71E015CCE	https://africaopendata.org	0f929d3e-2029-412e-bbcb-08d379b45a4e	16145	SCHOOL NAME	OK	3000	3001
-JO76_CKAN_B7218355D3	https://catalogodatos.gub.uy	43a903f7-3713-45f0-9d6e-11c127bbebac	4	Tramo de edad	OK	4	4
 JO76_CKAN_B721AD4E32	http://dados.recife.pe.gov.br	32866a80-1746-4171-bc5a-d4f799ecd8f1	308640		OK	1500	1501
 JO76_CKAN_B723B17F83	https://datos.madrid.es	209548-511-censo-locales-historico-csv	202053	rotulo	OK	3000	3001
-JO76_CKAN_B726C51AC7	https://catalogodatos.gub.uy	fa9145ed-c294-429f-98e2-f80bb053b9ea	120		OK	120	120
 JO76_CKAN_B726E74992	https://dados.prefeitura.sp.gov.br	5904dcc3-2c60-42c5-9b8e-1e0dbf0a63be	33058	NOME	OK	3000	3001
 JO76_CKAN_B7307D8E93	https://opendata.hawaii.gov	0f78231f-9c99-4607-a1a1-ada25e3f7bc4	4	County	OK	4	4
 JO76_CKAN_B73A90486D	https://data.ontario.ca	5056eb6e-011e-4f83-87d9-3f1058e1a0f3	94070		OK	3000	3001
@@ -12905,7 +12789,6 @@ JO76_CKAN_B73BD72940	https://data.wprdc.org	1f48b0c6-e51b-470e-8ebc-f65027fb5368
 JO76_CKAN_B7431CECFF	https://data.gov.il	e5ff9ad0-6db2-4660-a94e-4499fce9475d	957056	שורה	OK	3000	3001
 JO76_CKAN_B744203049	https://datos.madrid.es	209548-615-censo-locales-historico-csv	9250	rotulo	OK	3000	3001
 JO76_CKAN_B74AD172DC	https://donnees.ville.montreal.qc.ca	2aae14e0-62c0-40b3-89f6-d865cda158e2	17176	De	OK	3000	3001
-JO76_CKAN_B74B9568F3	https://www.datosabiertos.gob.pa	b6facfef-ab28-4417-a22b-96fa92d17871	455	Nombre	OK	455	455
 JO76_CKAN_B7502362FC	https://opendata.hawaii.gov	111dc389-00c4-42b3-b6d6-655d427d1966	11		OK	11	11
 JO76_CKAN_B750594B4A	https://ckan.pf-sapporo.jp	7d2ba8bf-1d4e-4df8-99a5-ac1b7872ca94	11500		OK	3000	3001
 JO76_CKAN_B751515B09	https://datosabiertos.navarra.es	3f29f080-0936-446b-8537-9d0f68ed19e5	8760		OK	3000	3001
@@ -12956,7 +12839,6 @@ JO76_CKAN_B7CC538B23	https://africaopendata.org	b35007fc-6c96-41d5-a256-2b3b56da
 JO76_CKAN_B7CEBA5789	https://catalog.data.metro.tokyo.lg.jp	b3a5b475-61c6-4f74-b8f9-f346c69013b2	3		OK	3	3
 JO76_CKAN_B7D2CF18CC	https://data.virginia.gov	430ff18a-15bc-4e5f-860d-f0ec1535c264	1970	Healthcare Provider	OK	1970	1970
 JO76_CKAN_B7D397764E	https://data.qld.gov.au	158f8a7c-e10f-49c6-bd7a-5ec8e6a69acf	8760		OK	3000	3001
-JO76_CKAN_B7D98493A6	https://data.gov.ie	8c323336-a188-47bd-a3e1-803d2385d4c6	151	CATEGORY	OK	151	151
 JO76_CKAN_B7DD8665CA	https://data.opendevelopmentcambodia.net	d7d8f67c-83a5-44ee-981d-87c8d92d1870	9515		OK	3000	3001
 JO76_CKAN_B7DDCBC4C4	https://data.ok.gov	d4845ba8-1caa-43fb-821c-b902d3520b06	4324	Vendor Name	OK	3000	3001
 JO76_CKAN_B7E4608BE3	https://donnees.ville.montreal.qc.ca	86fa03a2-6197-4740-be88-4a1f6b8c1eba	920	Titre	OK	920	920
@@ -12964,7 +12846,6 @@ JO76_CKAN_B7E61E1AEC	https://www.opendata-hro.de	d8668960-9d7e-4e76-903f-1baa380
 JO76_CKAN_B7E941FF41	https://ckan0.cf.opendata.inter.prod-toronto.ca	82b6b099-4f19-407b-946c-fdad94b65607	1987	FA_ADDRESS_GIVEN	OK	1987	1987
 JO76_CKAN_B7E9B46CC0	https://data.wprdc.org	cbf2ed8c-b2b7-42f8-9ed7-366f3d8fefca	6	filename	OK	6	6
 JO76_CKAN_B7E9FFB0C4	https://data.chhs.ca.gov	3f5efea1-48e0-401b-82f0-14c369fc5d86	6300	SPOKEN_LANG_CD_DESC	OK	3000	3001
-JO76_CKAN_B7EABE8CB3	https://catalogodatos.gub.uy	4ddfe379-58d0-4c69-b492-f2824e34b709	2		OK	2	2
 JO76_CKAN_B7EC6A6721	https://data.ca.gov	cb5fe61f-a1af-4e53-83e2-fd3e19d0e707	53	Field Title	OK	53	53
 JO76_CKAN_B7F40289A9	https://datos.madrid.es	207794-2-empresas-alojadas-vivero-csv	99	PROYECTO/EMPRESA:	OK	99	99
 JO76_CKAN_B7F558A08B	https://data.opendevelopmentcambodia.net	bf8987c5-5faa-4a51-ae97-a1cd62f4db6a	197	DIS_NAME	OK	197	197
@@ -13001,11 +12882,9 @@ JO76_CKAN_B862A9987C	https://ckan.pf-sapporo.jp	51c3cfd4-6b16-4cb1-8892-1c3135f3
 JO76_CKAN_B86BBDDA92	https://data.qld.gov.au	e9c23d23-11e4-486c-83f1-4ffa648ab4ff	16	Name of officer / member and position	OK	16	16
 JO76_CKAN_B86C671C14	https://data.smartdublin.ie	4a2e2731-e0d0-4751-bba1-2c8da56ad457	119	Abbreviation	OK	119	119
 JO76_CKAN_B870E02AFA	https://data.gov.il	24a68c2d-2f6f-4cac-9662-6cd07b3b21c3	94		OK	94	94
-JO76_CKAN_B8720D05FD	https://catalogodatos.gub.uy	6f66af76-e3c0-49a1-a2e7-d1663a5331ad	72		OK	72	72
 JO76_CKAN_B872A46AB0	https://catalog-data.city.kanazawa.ishikawa.jp	5ef6d58c-8b94-47b1-b4c2-8bb968a4d827	180	名称	OK	180	180
 JO76_CKAN_B873B69627	https://opendata.com.pk	eaf44518-9cc4-4e39-b8a8-6a56a7b873d0	13	Offence	OK	13	13
 JO76_CKAN_B874F32647	https://data.ca.gov	060d905b-eda4-476f-98c9-ac5e712e13f6	3267	fare_product_name	OK	3000	3001
-JO76_CKAN_B875647DB5	https://dados.prefeitura.sp.gov.br	d321a490-20f2-4467-84df-0f28df0d77ca	181		OK	181	181
 JO76_CKAN_B879820896	https://data.ontario.ca	c51be957-3d47-4870-beb5-2f69da67e3be	121		OK	121	121
 JO76_CKAN_B8800E8D8E	https://data.ontario.ca	49ba96e0-1602-4d52-9a73-a837fe1c6842	33	Adresse	OK	33	33
 JO76_CKAN_B885FE55BF	https://catalog-data.city.kanazawa.ishikawa.jp	242243cd-c013-498a-aaa3-0423410053ff	84		OK	84	84
@@ -13019,7 +12898,6 @@ JO76_CKAN_B8A621125E	https://ckan0.cf.opendata.inter.prod-toronto.ca	1357ce89-cc
 JO76_CKAN_B8A831B112	https://www.opendata.nhs.scot	f2598c24-bf00-4171-b7ef-a469bbacbf6c	2370		OK	2370	2371
 JO76_CKAN_B8A94784A1	https://api.neso.energy	b87d78c8-a961-4b6b-8f64-7e0ccb4156f2	843		OK	843	843
 JO76_CKAN_B8AF549CE0	https://data.opendevelopmentcambodia.net	ad45d153-d682-48e0-8d92-de3bfe6bf8ac	2169		OK	2169	2170
-JO76_CKAN_B8B53B63B6	https://data.opendevelopmentcambodia.net	66af726d-1977-4797-8a37-697c36433628	40	commune	OK	40	40
 JO76_CKAN_B8B630C6D0	https://data.qld.gov.au	bc7102c2-a167-4e9c-976e-8d00fc9f3e5c	3	month	OK	3	3
 JO76_CKAN_B8BBCA86D8	https://africaopendata.org	8ccc8e0b-9e05-472e-a108-441c4302f28e	21		OK	21	21
 JO76_CKAN_B8BC21F28D	https://ckan.pf-sapporo.jp	dcd148aa-96f1-4108-8ba3-09cb653c7ef4	10	名称	OK	10	10
@@ -13032,7 +12910,6 @@ JO76_CKAN_B8D378D473	https://data.wprdc.org	94f52ddb-acf3-4728-93b9-4544988f1d6f
 JO76_CKAN_B8D8F80EB9	https://opendata.com.pk	49b0d430-4a69-4907-98cf-981b263c7bd8	22		OK	22	22
 JO76_CKAN_B8E3647185	https://data.ok.gov	82d151be-d988-49c2-9952-f0c9be3352b0	8		OK	8	8
 JO76_CKAN_B8E54CF419	https://africaopendata.org	705854e4-6fb6-4933-bcaa-6c4ff2b08732	675		OK	675	675
-JO76_CKAN_B8EC23C70C	https://catalogodatos.gub.uy	60b210a0-2d28-4989-96a6-54e797705880	95		OK	95	95
 JO76_CKAN_B8EE4FC626	https://datos.madrid.es	207794-22-empresas-alojadas-vivero-csv	97	NOMBRE DE LA EMPRESA	OK	97	97
 JO76_CKAN_B8F34A790F	https://data.smartdublin.ie	c15514fb-69b9-48e1-a3f7-60fcca8e1c1b	42	Title	OK	42	42
 JO76_CKAN_B8FA22673D	https://www.opendata.nhs.scot	c12c905b-3a2d-4b7a-b5d2-8c359b786beb	1131982	BNFItemDescription	OK	3000	3001
@@ -13079,7 +12956,6 @@ JO76_CKAN_B985E4713E	https://opendata.city.minato.tokyo.jp	a23cc444-6481-4bca-98
 JO76_CKAN_B9887E8545	https://data.wprdc.org	32514d72-d08e-4cc7-8338-ac654c051e6a	46	Address	OK	46	46
 JO76_CKAN_B98D9972F1	https://www.datosabiertos.gob.pa	a9acefac-3997-413c-9797-6fe04f74e344	3	DETALLE	OK	3	3
 JO76_CKAN_B98F24A421	https://admin.opendata.dk	d5f8f59f-78f1-4775-bc04-63992b9387fb	19301	FID	OK	3000	3001
-JO76_CKAN_B9901FD467	https://catalogodatos.gub.uy	5511bab9-0e5a-4766-9a86-48eb4ab33f9a	40		OK	40	40
 JO76_CKAN_B994A00025	https://data.gov.il	ae360a31-7a5c-4382-a7d0-c8114f0c54a2	12891		OK	3000	3001
 JO76_CKAN_B997BB92B4	https://data.gov.il	96ba107d-cc15-41cf-b223-5bb592e14666	259		OK	259	259
 JO76_CKAN_B99AC08939	https://api.neso.energy	3c889f7e-4254-4822-9e2d-6bc58baf111e	1484	la_code	OK	1484	1484
@@ -13167,8 +13043,6 @@ JO76_CKAN_BABD45A68C	https://www.datosabiertos.gob.pa	4c68dbd3-63b0-47bc-81a2-cb
 JO76_CKAN_BAC0662A1E	https://admin.opendatani.gov.uk	bdc4048d-1de7-49d2-9f1b-02ed3c734c38	11	Type	OK	11	11
 JO76_CKAN_BAC0FEFE46	https://data.wprdc.org	d54200cc-3127-4dba-9080-3dcb7f66708c	1666	event_name	OK	1666	1666
 JO76_CKAN_BAC17B9D1F	https://opendata.aragon.es	f8fe688b-d794-484a-9411-c56fa0acae44	2447	d_nucleo_i	OK	2447	2448
-JO76_CKAN_BAC61A0A63	https://catalogodatos.gub.uy	332d92d4-1e58-4133-a347-88dc59295e9b	8	Edades en meses	OK	8	8
-JO76_CKAN_BACA676CDC	https://catalogodatos.gub.uy	d7ba6a2f-4030-4a9d-89ba-5666fe24d23e	4	Genero	OK	4	4
 JO76_CKAN_BACD0D0F63	https://discover.data.vic.gov.au	feeb83a0-792c-4828-9b7e-a4f593020ec4	20		OK	20	20
 JO76_CKAN_BACDCE8908	https://ckan0.cf.opendata.inter.prod-toronto.ca	9430cd42-05fd-42ae-8a01-86f9269e8ebd	46	ADDRESS_FULL	OK	46	46
 JO76_CKAN_BACEA6B045	https://data.gov.gr	9cf23e75-d823-4842-bb0e-a466a01ba809	163	FACT	OK	163	163
@@ -13203,10 +13077,8 @@ JO76_CKAN_BB46BF87A0	https://opendata.hawaii.gov	6a9fd581-8211-4a56-9681-7ada9c2
 JO76_CKAN_BB55CF3BF2	https://data.qld.gov.au	a2e287df-9207-436d-bea3-3ca41e45d8d9	9	Name of provider	OK	9	9
 JO76_CKAN_BB57CBE1B9	https://africaopendata.org	d2b0e573-1d47-4867-af3f-5c59240ad522	76	state	OK	76	76
 JO76_CKAN_BB57FF1B50	https://data.opendevelopmentcambodia.net	d9d53f54-c9c6-498c-89a0-4e97f051ad2f	64		OK	64	64
-JO76_CKAN_BB59C46278	https://data.smartdublin.ie	67d6088f-1936-48ff-957e-659301c75485	56	Limits of Appointed Stand (3)	OK	56	56
 JO76_CKAN_BB5A997BB1	https://data.smartdublin.ie	213ac57f-7209-4525-b381-a3889de88cf5	40	Title	OK	40	40
 JO76_CKAN_BB63B58BBF	https://data.opendevelopmentcambodia.net	7f4860dc-5be5-4830-8a77-8e606421ef22	60	Area	OK	60	60
-JO76_CKAN_BB6BADDB90	https://data.gov.gr	7da13320-6416-44aa-88ea-a86119574c35	93	arithmos_mitrwou	OK	93	93
 JO76_CKAN_BB6E3472B5	https://catalog.data.metro.tokyo.lg.jp	574d3705-a00f-40b7-9102-1fa23997e97e	11	年度	OK	11	11
 JO76_CKAN_BB70D64AE7	https://opendata.aragon.es	0f9c1b60-92aa-42d7-b6d5-0c45a3022812	2621		OK	2621	2622
 JO76_CKAN_BB77A5D05C	https://data.ontario.ca	e115824e-5a53-41a5-a379-27dfdd9254a2	3916	Prénom	OK	3000	3001
@@ -13215,7 +13087,6 @@ JO76_CKAN_BB783F528C	https://data.qld.gov.au	cd2d6669-0274-41d3-9a7b-87ff45db2ff
 JO76_CKAN_BB81022F5A	https://api.neso.energy	71221dca-c792-4fb6-b6b4-893f392d893a	1462		OK	1462	1462
 JO76_CKAN_BB826868DE	https://data.milwaukee.gov	18d887be-4254-4386-b9b4-f1a8c016db38	127798	Final Location	OK	3000	3001
 JO76_CKAN_BB829B89A6	https://dati.comune.milano.it	28d11e96-0f6a-49b4-afa0-f7619d704093	12510		OK	3000	3001
-JO76_CKAN_BB83216DB3	http://dados.recife.pe.gov.br	cfbce95a-6dc7-4fd2-9d1f-4fdc686d65ae	69467	ID_DOCENTE	OK	1500	1501
 JO76_CKAN_BB89187227	https://opendata.city.minato.tokyo.jp	34458852-6b01-48a0-89cf-699d3aebb4a1	14	選択肢	OK	14	14
 JO76_CKAN_BB8919F16F	https://gifu-opendata.pref.gifu.lg.jp	e0cd8637-d66e-4a58-8110-139d355b0da2	13	業種	OK	13	13
 JO76_CKAN_BB8EDC780B	https://data.gov.ie	517291e3-fa7a-4dca-bee9-60e483e954d6	268		OK	268	268
@@ -13704,7 +13575,6 @@ JO76_CKAN_C2866AE4E3	https://www.offenesdatenportal.de	c5d85873-3093-4a93-9ae2-b
 JO76_CKAN_C28ECD8E57	https://data.chhs.ca.gov	7d140e72-4dc6-4c5f-88b2-22e96a9876e1	1045		OK	1045	1045
 JO76_CKAN_C28FAC8381	https://catalog-data.city.kanazawa.ishikawa.jp	a61cc052-e3e2-44b2-af33-d77d15488879	8760		OK	3000	3001
 JO76_CKAN_C29360E24F	https://gifu-opendata.pref.gifu.lg.jp	ced8ed85-b2b4-4527-b5f4-c16e24fb3837	39	名称	OK	39	39
-JO76_CKAN_C293B8402E	https://data.opendevelopmentcambodia.net	892e97ee-3830-440e-b8e5-4a7ed1fc7703	195	name	OK	195	195
 JO76_CKAN_C2A9599C33	https://data.opendevelopmentcambodia.net	750df518-16d8-4da6-9417-964fec757402	32	name	OK	32	32
 JO76_CKAN_C2A9A37817	https://podatki.gov.si	0b48f65d-2cbc-4d4c-8efd-8374cc1805d6	1256		OK	1256	1256
 JO76_CKAN_C2AFFA054A	https://datosabiertos.navarra.es	03c3dda2-a7ed-47a5-badc-d9026c0864f1	596	Descripcion radicacion	OK	596	596
@@ -13843,7 +13713,6 @@ JO76_CKAN_C45C3E0632	https://www.opendata.nhs.scot	c52ad369-c552-43a1-ae30-02b5f
 JO76_CKAN_C45C742589	https://catalog.data.metro.tokyo.lg.jp	75cc8c20-925e-46b3-8e68-1abeb4fe3c51	44	年平均・月・前年同月比	OK	44	44
 JO76_CKAN_C45ECDC512	https://data.opendevelopmentcambodia.net	130665a5-1e64-477a-a756-51fa65eeec02	73	Short label	OK	73	73
 JO76_CKAN_C46C4EC493	https://data.opendevelopmentcambodia.net	6c6e3adf-5b95-4550-8699-7dd9e7f23327	184	Country name	OK	184	184
-JO76_CKAN_C46E75D127	https://catalogodatos.gub.uy	4222cac3-bf65-41f6-b591-dfaca425f6aa	144		OK	144	144
 JO76_CKAN_C46EC50B3B	https://data.ontario.ca	b69435c6-2f7e-4c66-a1b0-873d66344aa1	373	Legal Name	OK	373	373
 JO76_CKAN_C46F3AD9C3	https://data.virginia.gov	5274b84d-94df-4781-b577-bbad5ba9a45e	9319	DOING BUSINESS AS NAME	OK	3000	3001
 JO76_CKAN_C473057280	https://opendata.com.pk	27522edf-902d-467f-86c1-67c8d8881fb8	55		OK	55	55
@@ -13874,7 +13743,6 @@ JO76_CKAN_C4C8C7FB82	https://catalog.data.metro.tokyo.lg.jp	a87f19c8-e9a5-4b11-a
 JO76_CKAN_C4CCD1055D	https://data.gov.il	9f86f584-2241-418d-8015-de29e77c9de4	10721		OK	3000	3001
 JO76_CKAN_C4CCE4CCFE	https://data.ok.gov	d3bd763e-5179-49f1-8263-81e96570c3a5	12	Months	OK	12	12
 JO76_CKAN_C4D0446517	https://data.gov.il	36084185-8381-443b-8e57-ae612722e276	15771		OK	3000	3001
-JO76_CKAN_C4D6049397	https://catalogodatos.gub.uy	104c9004-a289-4d3c-b316-4d92c39fc021	120		OK	120	120
 JO76_CKAN_C4DC869776	https://opendata.aragon.es	d0a0d044-10c2-4c8a-954f-0dbde4e31326	111713	denominacion	OK	3000	3001
 JO76_CKAN_C4DD532103	https://geoscience.data.qld.gov.au	geo-doc536025-cr115720	521	SampleID	OK	521	521
 JO76_CKAN_C4DDB190BC	https://dati.comune.milano.it	fa2e8fe5-539b-447f-86ce-469c2691c856	63		OK	63	63
@@ -13885,10 +13753,8 @@ JO76_CKAN_C4E15C6C10	https://opendata.com.pk	169a8b33-83d0-4b0a-9df2-10c28e31076
 JO76_CKAN_C4E1B458D7	https://dados.prefeitura.sp.gov.br	090e3ec1-d64e-4e5b-8f94-b664ea15142f	57345	NOME	OK	3000	3001
 JO76_CKAN_C4E2655FA5	https://dati.comune.milano.it	cc4b92b1-7f7c-4a17-8587-b252c80e3bec	8	Categoria	OK	8	8
 JO76_CKAN_C4E3513DAD	https://data.opendevelopmentcambodia.net	4315b700-b3fd-4267-8873-b1d298c4302e	32	name	OK	32	32
-JO76_CKAN_C4E995C1D7	https://data.milwaukee.gov	8fdfadad-fa5a-4978-bc38-dd34e728bca2	32		OK	32	32
 JO76_CKAN_C4EF4BCD29	https://admin.opendatani.gov.uk	312d9e37-3afd-45c8-be6d-5b90e1fced98	2		OK	2	2
 JO76_CKAN_C4F10F2BA3	https://data.ca.gov	90731a7d-3e33-4d45-9bde-1b0fd65c51cb	449	LOCATION_ID	OK	449	449
-JO76_CKAN_C504A1D77C	http://dados.recife.pe.gov.br	c024919c-88e1-4a33-b3ec-2ea29e8bd733	505		OK	500	500
 JO76_CKAN_C50723E096	https://data.wprdc.org	1a1329e2-418c-4bd3-af2c-cc334e7559af	405474	facility_name	OK	3000	3001
 JO76_CKAN_C50B9CC2A9	https://dati.comune.milano.it	b8bea3ff-b447-4874-82b5-7f4550c48d2e	1253	Sede	OK	1253	1253
 JO76_CKAN_C50BF7F18E	https://donnees.ville.montreal.qc.ca	2f03128f-8057-4e3c-8fa9-d115350888b0	152	Description	OK	152	152
@@ -13974,7 +13840,6 @@ JO76_CKAN_C61C51B7E0	https://data.gov.ie	6d86bffa-042c-4f83-b6a5-1475da22c5af	94
 JO76_CKAN_C61FE15273	https://data.wprdc.org	f5282701-4689-4629-9333-06a01989c551	69	Site Name	OK	69	69
 JO76_CKAN_C620323A1B	https://ckan.pf-sapporo.jp	98775af0-d7ad-43c1-8dc9-f6583b1fa002	11550		OK	3000	3001
 JO76_CKAN_C62132A881	http://dados.recife.pe.gov.br	ca3d1086-f36e-4cfc-9d5f-e9b79f1192ff	116321		OK	1500	1501
-JO76_CKAN_C621E01857	https://catalogodatos.gub.uy	8dac49d4-e132-490d-bf28-c235dfdd8dce	39		OK	39	39
 JO76_CKAN_C62D48B952	https://data.ok.gov	3e5babe1-cbac-477e-8f47-cf771da1e8a0	6527	DEPTDESCR	OK	3000	3001
 JO76_CKAN_C63039C12A	https://data.gov.lv	34cd291f-72ce-4bb4-a29a-2e77e0b7adf4	396388		OK	3000	3001
 JO76_CKAN_C638327B8B	https://dados.es.gov.br	e6b4d29a-45eb-4641-8dc3-6bcbdcd87d32	15	DADO	OK	15	15
@@ -14003,7 +13868,6 @@ JO76_CKAN_C6920B1020	https://www.opendata-hro.de	423b5abf-d893-40f4-98dc-25473e7
 JO76_CKAN_C69471E0A6	https://www.opendata.nhs.scot	0bc89016-e791-4a8a-9b2f-5bcffc402ce5	1166764	BNFItemDescription	OK	3000	3001
 JO76_CKAN_C695C3666F	https://opendata.com.pk	a23d45d4-aa29-4e9d-9770-c1362354383e	216		OK	216	216
 JO76_CKAN_C696F8A54D	https://africaopendata.org	ea09069d-e602-4738-9fe1-e60b7755201b	24	Region	OK	24	24
-JO76_CKAN_C698A717DB	https://catalogodatos.gub.uy	dae1e80d-2d76-42fe-a941-73cfd92f77e2	1		OK	1	1
 JO76_CKAN_C69B6E59A4	https://catalog.data.metro.tokyo.lg.jp	577542c3-6132-4b38-9777-269a303aeeac	44	年平均・月・前年同月比	OK	44	44
 JO76_CKAN_C6A27F30B0	https://ckan0.cf.opendata.inter.prod-toronto.ca	86509cde-be45-4f22-9158-48ad4b88aa32	210		OK	210	210
 JO76_CKAN_C6AACD7EEC	https://ckan0.cf.opendata.inter.prod-toronto.ca	e33e036f-a898-4b90-b626-84abba557bbd	46	Name and Construction Contract Number	OK	46	46
@@ -14032,7 +13896,6 @@ JO76_CKAN_C6F0D01A7F	https://data.ok.gov	b29e8c6e-7369-4ffc-a17e-279997cd521b	11
 JO76_CKAN_C6F31A8A9E	https://gifu-opendata.pref.gifu.lg.jp	7c2d7663-b168-4c6f-8f2e-827b88f66c94	28		OK	28	28
 JO76_CKAN_C6F3329E0A	https://discover.data.vic.gov.au	42d108fa-a76d-5a90-b653-2065ccf70b44	436	sub_category	OK	436	436
 JO76_CKAN_C6F56C812A	https://data.gov.il	9209e586-2b5c-4783-9837-e61ba6642132	105	name	OK	105	105
-JO76_CKAN_C6F926C221	http://dados.recife.pe.gov.br	f4c3a349-9956-4294-9ac3-998aa420a92d	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_C6FD0315C3	https://ckan.pf-sapporo.jp	31d67a4a-3787-4db4-9a30-9fb759cd811f	52704		OK	3000	3001
 JO76_CKAN_C70A4FEBF5	https://data.gov.il	6ee77f09-2096-464a-a951-354abb05eba2	9		OK	9	9
 JO76_CKAN_C70B4BB019	https://donnees.ville.montreal.qc.ca	eb552de8-43bc-4164-8b58-8b5aabd0eb92	563	Nom route	OK	563	563
@@ -14042,7 +13905,6 @@ JO76_CKAN_C714FAB8B8	https://ckan.pf-sapporo.jp	cbdfd690-b9e0-4237-ba61-efe618ec
 JO76_CKAN_C71FA567B2	https://data.smartdublin.ie	74b48310-e795-4edb-90c3-ef21199102f8	18	!table	OK	18	18
 JO76_CKAN_C7276C4D0D	https://api.neso.energy	58f3079a-1440-4a70-b227-f4e661defee7	8988	Trade ID	OK	3000	3001
 JO76_CKAN_C72BB41391	https://data.gov.lv	b9a624e0-9d12-42aa-982b-234419c5b787	5	Day	OK	5	5
-JO76_CKAN_C73020E5DB	https://catalogodatos.gub.uy	b45d59d3-2a7e-42a9-8680-0810b9f28c78	19		OK	19	19
 JO76_CKAN_C7356B9BD5	http://dados.recife.pe.gov.br	bbd17050-36b6-4435-b060-9835ab3149bd	301067		OK	1500	1501
 JO76_CKAN_C738D46E7B	https://data.virginia.gov	23326ffc-a6f1-44ef-985a-647b96ed082c	164131	eventid	OK	3000	3001
 JO76_CKAN_C73B8002ED	https://dados.prefeitura.sp.gov.br	6d8492d7-d762-4558-8d9b-f6e0a01ead56	28051	CARDAPIO	OK	3000	3001
@@ -14098,7 +13960,6 @@ JO76_CKAN_C7DC53E348	https://data.gov.gr	8d0d0b2a-2a19-4d9a-ba7b-778efa3eefc3	99
 JO76_CKAN_C7E0FB0C27	https://datos.madrid.es	209548-506-censo-locales-historico-csv	6470	desc_nombre	OK	3000	3001
 JO76_CKAN_C7E1579196	https://opendata.com.pk	7a07e164-a724-4bea-92b8-a69c5de352e1	22		OK	22	22
 JO76_CKAN_C7E8C85723	https://opendata.hawaii.gov	c26f067d-5b96-478d-a612-2314b5c0f20f	2		OK	2	2
-JO76_CKAN_C7EA1F64EC	http://dados.recife.pe.gov.br	5741e020-7d93-4d6b-8cae-a5ce08a5b344	371059	ID_ALUNO	OK	1500	1501
 JO76_CKAN_C7EB04BE46	https://api.neso.energy	47e35617-1df4-46d4-9900-874f034792b1	1285		OK	1285	1285
 JO76_CKAN_C7EB4FF9AB	https://data.ca.gov	da3ee28a-2ac7-4c96-9151-f040ea5cf5f2	22		OK	22	22
 JO76_CKAN_C7F1DE2DF3	https://datosabiertos.navarra.es	64d85d9a-951d-46f7-be29-c6d69b3b968f	6199	Partida Presupuestaria	OK	3000	3001
@@ -14149,13 +14010,10 @@ JO76_CKAN_C8855D1F65	https://dati.comune.milano.it	f31c8996-358d-49dc-9488-5a485
 JO76_CKAN_C88B3B1382	https://data.ok.gov	258bc5b0-db32-490f-b6af-eb904a5bfd50	182	BUSNAME	OK	182	182
 JO76_CKAN_C88FBFC790	https://datos.madrid.es	209548-785-censo-locales-historico-csv	145035	desc_vial_edificio	OK	3000	3001
 JO76_CKAN_C8908D0CC1	https://data.gov.lv	ce4c6f81-7da5-4851-aa4d-82566c086b42	20		OK	20	20
-JO76_CKAN_C8918044E9	http://dados.recife.pe.gov.br	cbd0cf6a-683e-4d4d-9897-907cd6f9ba2f	175913		OK	1500	1501
 JO76_CKAN_C893E5D31B	https://dati.comune.milano.it	b36d2a45-94c5-4364-a33b-ec5a7ab3fb96	10	Profilo professionale	OK	10	10
-JO76_CKAN_C8961E3A1F	https://catalogodatos.gub.uy	a6d59c05-f056-45bc-a56c-f17182c5ccf7	8	Modalidad	OK	8	8
 JO76_CKAN_C897F36886	https://admin.opendata.dk	ef4f9094-6544-4412-b3c8-67198bd6eb54	56		OK	56	56
 JO76_CKAN_C89A0640C2	https://data.gov.il	4164fef3-9d1b-4cc9-a77b-d8e4161d166c	6304	שם חשבון	OK	3000	3001
 JO76_CKAN_C89A5FE681	https://data.gov.gr	7e0d8e96-cd2e-412e-b857-9e501f149a8d	46	omolasia tlglatos	OK	46	46
-JO76_CKAN_C8A2636D5A	https://www.datosabiertos.gob.pa	66ff4d42-8ea8-46dc-a46c-0bab181dbb40	8	IV TRIMESTRE	OK	8	8
 JO76_CKAN_C8A3610BE7	https://data.gov.ie	536373c8-c273-4cb8-8968-3402f1dbad54	9	Region	OK	9	9
 JO76_CKAN_C8A635AC46	https://dati.comune.milano.it	543ce8ee-be33-4cde-8aad-f8d5aaaaeee1	473		OK	473	473
 JO76_CKAN_C8A73A083B	https://data.gov.il	faa2354d-913c-4a84-9b3e-736d9198c649	3711		OK	3000	3001
@@ -14226,7 +14084,6 @@ JO76_CKAN_C998A2CEC4	https://data.gov.ie	840e5df0-fa1f-47bf-a8f4-cb577bc35471	14
 JO76_CKAN_C99AC6BF44	https://data.data4citizen.jp	e0167c4e-f83e-4976-a350-9727f0e0c9ee	202		OK	202	202
 JO76_CKAN_C99BE8DFCD	https://opendata.hawaii.gov	376e17c3-bc5f-41e3-b266-e30432fe3760	15		OK	15	15
 JO76_CKAN_C9A44D1535	https://www.datosabiertos.gob.pa	edd447d7-8a02-4f10-aac7-8d4aa8aa0b7f	13	MESES	OK	13	13
-JO76_CKAN_C9A46EC283	http://dados.recife.pe.gov.br	2f8f3a95-c8dc-41dd-b396-e586276fed5c	173	solicitacao_descricao	OK	173	173
 JO76_CKAN_C9A8217A2F	https://data.gov.ie	dc432b1b-36b6-455c-a6f3-4f8fd8126f41	3564		OK	3000	3001
 JO76_CKAN_C9A925F8C5	https://opendata.aragon.es	89d2faeb-df29-4c61-b768-278bae27daf4	16	notas	OK	16	16
 JO76_CKAN_C9AD2E8294	http://dados.recife.pe.gov.br	eb877bc9-1f08-4f2b-a4ad-ac6894aca10d	314863		OK	1500	1501
@@ -14266,7 +14123,6 @@ JO76_CKAN_CA383C94A8	https://data.ca.gov	5021fd6f-4944-4dc6-9c31-15c042c321bc	24
 JO76_CKAN_CA388A2726	https://data.qld.gov.au	4f38dc47-11b9-422b-93ba-82913e972b36	17520		OK	3000	3001
 JO76_CKAN_CA3CD550C2	https://data.opendevelopmentcambodia.net	5308f92a-c69d-4e39-afa9-6b20af202006	62	Vị trí	OK	62	62
 JO76_CKAN_CA3FD2CEAB	https://www.opendata.nhs.scot	07bf8588-35ab-45f9-96ae-8d184a8faf19	1008		OK	1008	1008
-JO76_CKAN_CA42180F6F	https://catalogodatos.gub.uy	299b83f4-a0b3-49b9-8a56-debded5d2583	19	departamento	OK	19	19
 JO76_CKAN_CA45B6D580	https://data.qld.gov.au	10169c3f-1a28-4d32-bce4-58194b87b1e0	1	Period covered	OK	1	1
 JO76_CKAN_CA475892E0	https://ckan.pref.akita.lg.jp	1030703c-7f5c-4768-a01d-f0c3354f7817	97		OK	97	97
 JO76_CKAN_CA4CBB4380	https://www.opendata.nhs.scot	e926b17e-91f5-4faf-be83-9a5ed6f4dddf	165		OK	165	165
@@ -14376,7 +14232,6 @@ JO76_CKAN_CBA74DE9FD	https://data.gov.ie	da15d4e2-1ff8-4515-8c3b-87fb814bf016	10
 JO76_CKAN_CBABDB0F1E	https://data.gov.il	112378c8-3d0c-41b3-bb2c-c3761622d723	29	yechida	OK	29	29
 JO76_CKAN_CBAF3B3217	https://data.ok.gov	e590365d-3bd5-436e-bb1e-40fda87289ed	12	Months	OK	12	12
 JO76_CKAN_CBAFF2A601	https://data.ok.gov	e9163b49-c4a3-4793-9a18-5f5ae454b2ef	37660	LAST_NAME	OK	3000	3001
-JO76_CKAN_CBB1E63AED	https://data.opendevelopmentcambodia.net	06de67eb-6e9d-43f8-800c-096076767e17	66	commune	OK	66	66
 JO76_CKAN_CBB1E8596B	https://data.virginia.gov	72f1c4b4-5aa0-49a7-ad25-21cd4de56e05	139	Region & School Division	OK	139	139
 JO76_CKAN_CBB2D16C1A	https://catalog-data.city.kanazawa.ishikawa.jp	b2f29d71-98bd-4f9c-80db-6ce397a429b9	931	町丁名	OK	931	931
 JO76_CKAN_CBB7EF9A64	https://data.smartdublin.ie	6e1691f1-4c95-4ed7-989b-8a1130f66d6d	443	Address_1	OK	443	443
@@ -14414,7 +14269,6 @@ JO76_CKAN_CC31627757	https://datosabiertos.navarra.es	8d4ce5ab-e770-462b-8f9f-eb
 JO76_CKAN_CC385F5E17	https://opendata.com.pk	de539fb9-6dd9-443e-816b-15978d214564	50		OK	50	50
 JO76_CKAN_CC3A981632	https://datos.madrid.es	209548-390-censo-locales-historico-csv	143988	rotulo	OK	3000	3001
 JO76_CKAN_CC3C05B5EE	https://dati.comune.milano.it	3922a40c-3c2d-46e2-b2f8-a0e4318f9705	15	city	OK	15	15
-JO76_CKAN_CC439FB3C8	https://data.smartdublin.ie	4999136b-13f4-4230-982a-e2485d17bbbe	717		OK	717	717
 JO76_CKAN_CC447AEE3E	https://data.gov.lv	cbb7a228-c064-4541-848c-7139d3dae687	591	Ter_ied_vien_nos	OK	591	591
 JO76_CKAN_CC48B76A14	https://data.gov.il	5e18d101-5856-4b9e-9dfa-1e2d7b41372a	35	name	OK	35	35
 JO76_CKAN_CC49D7A4F9	https://opendata.muenchen.de	43be98e1-e73f-41e3-9327-cf6f7519b90b	17856		OK	3000	3001
@@ -14436,7 +14290,6 @@ JO76_CKAN_CC6F0BC5C8	https://data.gov.lv	fd8fd423-7b6c-40bf-bdee-29565b1c9a44	45
 JO76_CKAN_CC74EC82D0	https://ckan0.cf.opendata.inter.prod-toronto.ca	fb32967d-ee16-4d46-a880-0614c18f2137	812		OK	812	812
 JO76_CKAN_CC761E2C61	https://ckan.pf-sapporo.jp	f2228ede-a8c6-49b6-9255-a88d31f7aea1	11910		OK	3000	3001
 JO76_CKAN_CC7E463E6B	https://dados.prefeitura.sp.gov.br	fa20c904-5414-4160-9b67-068c7e0d28bc	398	NÃºmero da OB	OK	398	398
-JO76_CKAN_CC81F4DD97	https://catalogodatos.gub.uy	156c8b01-77f0-4fda-b122-d1abc83a6699	8	Tramo de edad	OK	8	8
 JO76_CKAN_CC835AEC68	https://data.qld.gov.au	1116570b-8f05-4aa8-8d9f-f210fa3a6db0	2065	Page	OK	2065	2066
 JO76_CKAN_CC90643449	https://datosabiertos.navarra.es	c79a198c-e273-48f6-8247-8e190383b0d8	697	Descripcion radicacion	OK	697	697
 JO76_CKAN_CC9B2E81F6	https://opendata.muenchen.de	f98bf568-c84d-4f9f-b3d3-ebc985933f7b	5928		OK	3000	3001
@@ -14445,12 +14298,10 @@ JO76_CKAN_CCA12E573B	https://www.opendata.nhs.scot	aeaf91af-80d7-4cd8-b6fa-f81ef
 JO76_CKAN_CCA2368A6D	https://opendata.aragon.es	7cecf675-0258-499a-92d9-89d1ba2aee1d	704		OK	704	704
 JO76_CKAN_CCA6EA8A1B	https://dati.comune.milano.it	5ed534c0-b13c-4a7d-a8b4-0f485ce745e3	166	Decodifica	OK	166	166
 JO76_CKAN_CCAB42FFDF	https://opendata.com.pk	0fd181fc-4c86-4469-ac90-f5bb75226d92	10		OK	10	10
-JO76_CKAN_CCAC2060D3	https://catalogodatos.gub.uy	77299f02-f807-4c8f-a815-3fd0a5a4b5cd	8		OK	8	8
 JO76_CKAN_CCB1231B43	https://dados.es.gov.br	2f95bf53-f7f5-419f-aa34-af96283a343c	161	OBRA	OK	161	161
 JO76_CKAN_CCB1D90D5E	https://data.gov.il	cbceb2be-59fa-48bd-859c-cacbd18ad4a9	5	NAME	OK	5	5
 JO76_CKAN_CCB4C7B694	https://catalog-data.city.kanazawa.ishikawa.jp	631bd027-6b5b-45c2-a552-a562e84feaff	53		OK	53	53
 JO76_CKAN_CCBBF8D941	https://catalog-data.city.kanazawa.ishikawa.jp	aef3f6ce-505b-4c0c-adad-f5822e50ce5c	50	名称	OK	50	50
-JO76_CKAN_CCBD056D17	https://catalogodatos.gub.uy	d5545aff-64d3-45d2-8f56-b64502ddc020	44		OK	44	44
 JO76_CKAN_CCBD5DFE5A	https://dados.prefeitura.sp.gov.br	4672bede-0a6f-487d-9438-78b17cdeb48a	131	CONTA	OK	131	131
 JO76_CKAN_CCC768FD7D	https://data.gov.ie	30242414-62be-415d-9458-f71292f316aa	445		OK	445	445
 JO76_CKAN_CCC78C2C6B	https://api.neso.energy	67b9dc17-9680-465c-8811-d0701608a9de	99658		OK	3000	3001
@@ -14515,7 +14366,6 @@ JO76_CKAN_CDC257A833	https://opendata.city.minato.tokyo.jp	39847716-8ab2-4bd0-bf
 JO76_CKAN_CDC7952FD6	https://opendata.hawaii.gov	b99f2e07-9038-4956-a75a-b42353a22d23	7	X Values	OK	7	7
 JO76_CKAN_CDC7C8875A	https://datosabiertos.navarra.es	d2e34bf7-73ba-41eb-86be-6556e625b4c4	20	Descripcion	OK	20	20
 JO76_CKAN_CDC8431542	https://data.smartdublin.ie	77631788-f3bf-49ec-8241-b3bdcdaa7466	434	Vendor Name	OK	434	434
-JO76_CKAN_CDCB002634	https://data.gov.gr	cd229933-332f-42b4-94ca-62b30a5b4fe7	4	Tupos Elegkhou	OK	4	4
 JO76_CKAN_CDCB74EA80	https://data.wprdc.org	bf0f1c08-435e-4619-878c-0ba04547e5bb	6	filename	OK	6	6
 JO76_CKAN_CDCC6C5D3F	https://gifu-opendata.pref.gifu.lg.jp	ed6b944e-77d2-45db-9269-c9884c06bc48	7	名称	OK	7	7
 JO76_CKAN_CDCDA3D9D4	https://data.gov.gr	cd0d8295-1177-40a8-80a0-fc1e6ab6cb07	29	Kodikos	OK	29	29
@@ -14557,7 +14407,6 @@ JO76_CKAN_CE8206C2AE	https://data.ca.gov	8a0ed456-ca69-4b29-9c5b-5de3958dc963	12
 JO76_CKAN_CE831290C5	https://opendata.hawaii.gov	6117dc10-85ce-45cd-8335-44c7437ee427	336		OK	336	336
 JO76_CKAN_CE861F3D53	https://catalogodatos.gub.uy	27d4aaae-71d1-4c71-90af-481c63c72785	31		OK	31	31
 JO76_CKAN_CE86F5BEAC	https://discover.data.vic.gov.au	c825c741-17dc-4332-9b1e-92f1e33bff27	209015		OK	3000	3001
-JO76_CKAN_CE8825322E	https://donnees.ville.montreal.qc.ca	09a0893e-3142-4950-8c54-1250540bde13	3923	Cote/Titre	OK	3000	3001
 JO76_CKAN_CE8B148296	https://data.ontario.ca	e4760a28-c142-4fdb-9df7-81a94fa43e57	640	Organization name	OK	640	640
 JO76_CKAN_CE91D1B556	https://data.wprdc.org	29feecc2-5329-44d5-9d95-9467203414da	814		OK	814	814
 JO76_CKAN_CE92969FBE	https://data.gov.il	76dc35a8-1dfe-4bbd-92be-6ce74d3e431e	10251		OK	3000	3001
@@ -14592,11 +14441,9 @@ JO76_CKAN_CEF5112158	https://gifu-opendata.pref.gifu.lg.jp	9d718655-13e9-4a92-ad
 JO76_CKAN_CEF6E1011C	https://www.opendata.nhs.scot	a817d8ec-0caa-4d89-ace7-9d71867822c3	1466944	BNFItemDescription	OK	3000	3001
 JO76_CKAN_CEF8E8E01F	https://catalog.data.metro.tokyo.lg.jp	1ea06109-7633-4460-956b-a3e182d7a179	67	年月	OK	67	67
 JO76_CKAN_CEFD947061	https://www.datosabiertos.gob.pa	b603061d-1445-4a65-a79a-be55f986f9fc	3	Pa!s de Origen	OK	3	3
-JO76_CKAN_CEFEF26221	https://catalogodatos.gub.uy	c8f11e75-d5f3-4a66-ad1b-ebb0f90359af	19	departamento	OK	19	19
 JO76_CKAN_CF011DF805	https://dados.prefeitura.sp.gov.br	d8213103-d255-4a75-9764-5bd2e846a061	22		OK	22	22
 JO76_CKAN_CF03458CFC	https://datos.madrid.es	209163-86-padron-municipal-historico-csv	238835	DESC_BARRIO	OK	3000	3001
 JO76_CKAN_CF03B3467E	https://data.gov.gr	8837c042-dd3a-4e8e-a481-496c467522e5	328	municipality	OK	328	328
-JO76_CKAN_CF0526878C	https://data.milwaukee.gov	43bab392-7ee2-4111-9bb5-5957105c0038	31		OK	31	31
 JO76_CKAN_CF05AD0AAB	https://data.ontario.ca	3415edcf-6597-42c5-a09f-f5ae9d218ece	1076	Description du projet	OK	1076	1076
 JO76_CKAN_CF08CABAD9	https://dados.prefeitura.sp.gov.br	a850d5e3-ea49-4264-8f9c-0258c52e5fd7	19000	NOME	OK	3000	3001
 JO76_CKAN_CF09306868	https://data.wprdc.org	002593af-04ec-4a44-9b5b-8ce8c3aba45e	127	Actions	OK	127	127
@@ -14674,7 +14521,6 @@ JO76_CKAN_CFF6BFF4AA	https://discover.data.vic.gov.au	f1b9aafd-ad82-4ac4-8416-58
 JO76_CKAN_CFF6D1FBAA	https://ckan.pf-sapporo.jp	9faac6be-29ad-4663-a467-4438fd694ede	144	店舗（支店）・イベント・施設名	OK	144	144
 JO76_CKAN_D003113634	https://datos.madrid.es	209548-729-censo-locales-historico-csv	202203	rotulo	OK	3000	3001
 JO76_CKAN_D0045FEA54	https://data.ontario.ca	062322a1-1672-4baa-9d65-c988ff390db9	155	College program standard	OK	155	155
-JO76_CKAN_D004616D67	http://dados.recife.pe.gov.br	1439ffee-f247-4c86-9357-06f96daa1ada	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_D007FFA0DF	https://gifu-opendata.pref.gifu.lg.jp	308dce69-ab47-4d47-9509-77383d9fc8ff	14	名称	OK	14	14
 JO76_CKAN_D00DDCCF2B	https://admin.opendatani.gov.uk	ba754703-c78f-4a08-b6b8-7bded1aed91b	24	Pupils by school type and management type 2003/04	OK	24	24
 JO76_CKAN_D00EC951A9	https://catalog-data.city.kanazawa.ishikawa.jp	fcead3cd-887a-4c76-b46e-f9c9dcb26130	305	ID	OK	305	305
@@ -14727,7 +14573,6 @@ JO76_CKAN_D0BCB99C43	https://africaopendata.org	32715af1-00f7-4ff7-ae5f-f3c45248
 JO76_CKAN_D0CD15A798	https://data.ca.gov	06a21a8e-dba3-4e7e-8726-f2e992cc1a80	47973		OK	3000	3001
 JO76_CKAN_D0CD320197	https://data.wprdc.org	217b235c-c395-4de6-b0ec-d5b3e5276194	27	fieldName	OK	27	27
 JO76_CKAN_D0CE84A089	https://www.opendata.nhs.scot	d1a220a7-d88f-4a8c-ba87-e5e5d584246c	1359	Address1	OK	1359	1359
-JO76_CKAN_D0D1BBC959	https://africaopendata.org	323f0053-f14a-4a88-aaac-d51ea9623384	136	LGAs	OK	136	136
 JO76_CKAN_D0D4785FA0	https://africaopendata.org	b487482a-6cf2-42cf-bb61-4c520c2fd437	150		OK	150	150
 JO76_CKAN_D0D507A864	https://dati.comune.milano.it	cbbbeba0-95dd-42da-803b-d9992f391a00	1730		OK	1730	1730
 JO76_CKAN_D0DC0A6E6A	https://data.gov.ie	83b980e8-f92e-4bd1-bdf4-38b7dc168ba4	104		OK	104	104
@@ -14804,7 +14649,6 @@ JO76_CKAN_D1FAB6A057	https://opendata.ugr.es	e69d5fe5-b0a7-4b58-ae85-30bc13038dd
 JO76_CKAN_D202BBF871	https://data.wprdc.org	0335f47a-ed05-4664-8ba3-7ddffd6828bc	53035		OK	3000	3001
 JO76_CKAN_D2068DECD1	https://podatki.gov.si	4c96f7f9-0cb6-47e8-b591-f75040c93573	157	K4_NAME	OK	157	157
 JO76_CKAN_D207703C4B	https://donnees.ville.montreal.qc.ca	8a80342e-9c3e-4d1f-836a-f1bfab671dc3	126	NumeroContrat	OK	126	126
-JO76_CKAN_D20A0030F8	https://catalogodatos.gub.uy	d61c13dc-c803-497a-bd41-2569e2d62ea8	24		OK	24	24
 JO76_CKAN_D20A08DC50	https://podatki.gov.si	71d1d043-83f2-425d-8017-2da42c5dabcc	3778	program	OK	3000	3001
 JO76_CKAN_D20E077AE9	https://datosabiertos.navarra.es	93f8bec4-b604-4708-9db5-99472bb6bc8b	86587		OK	3000	3001
 JO76_CKAN_D2140E2E4C	https://data.data4citizen.jp	71abe7ea-e683-4d51-b7e9-587f6d57b517	1203	node_id	OK	1203	1203
@@ -14830,7 +14674,6 @@ JO76_CKAN_D2692997C9	https://data.gov.il	2c9e53cd-20d0-4264-a549-03155613a4eb	15
 JO76_CKAN_D26AEC2D23	https://gifu-opendata.pref.gifu.lg.jp	d0212cbf-730d-488f-9408-5b399a6b9004	328	介護サービス事業所名称	OK	328	328
 JO76_CKAN_D26DF13275	https://data.gov.gr	9eb92fde-b851-4464-8a84-229590fb49ff	10	PERIGRAPhE	OK	10	10
 JO76_CKAN_D26E2E293D	https://data.opendevelopmentcambodia.net	a1dd99fd-3dd4-496b-bd54-ef0eda5146d8	32	name	OK	32	32
-JO76_CKAN_D2741F0910	http://dados.recife.pe.gov.br	c394160a-ea01-4ea4-a6f5-afae75ca2246	103	LOGRADOURO	OK	103	103
 JO76_CKAN_D274289B30	https://data.qld.gov.au	f68680e2-5d9f-4e79-9b1d-18926aaf9305	3	month	OK	3	3
 JO76_CKAN_D276DA1603	https://data.chhs.ca.gov	4a7e0519-7659-4790-a149-23499948dae3	69	State of California	OK	69	69
 JO76_CKAN_D28308603B	https://geoscience.data.qld.gov.au	geo-doc1302505-cr122731	26		OK	26	26
@@ -14845,7 +14688,6 @@ JO76_CKAN_D2A20A7FBD	https://data.ontario.ca	04dd99aa-0e65-4f69-a990-05fd37781dc
 JO76_CKAN_D2A451C29D	https://datosabiertos.navarra.es	6fad75d1-6bb7-4efc-917e-94a4f3991543	594	Descripcion radicacion	OK	594	594
 JO76_CKAN_D2A5B1B43B	http://dados.recife.pe.gov.br	debf0603-17ad-4a19-953f-86b1c8ffae6c	124	nome_formacao	OK	124	124
 JO76_CKAN_D2A77F8D50	https://data.opendevelopmentcambodia.net	7c1ffc91-22fa-4c5d-bd8f-00e77d36f301	199	Country name (linked to FAOSTAT-Country profile)	OK	199	199
-JO76_CKAN_D2AB4E0B80	https://catalogodatos.gub.uy	a1d9399d-0280-4daf-889a-8cfaedf1a479	7	Principal agresor	OK	7	7
 JO76_CKAN_D2B3B05BAC	https://data.smartdublin.ie	f0288278-32e4-4117-803e-9ac10b83a882	8959		OK	3000	3001
 JO76_CKAN_D2B8AC3850	https://data.ontario.ca	482ce3cd-1be7-4616-8e95-c40c24088788	19017		OK	3000	3001
 JO76_CKAN_D2BFE6F2EC	https://gifu-opendata.pref.gifu.lg.jp	4fb87723-3c28-4b83-8856-7d50ff26c864	1677		OK	1677	1677
@@ -14911,7 +14753,6 @@ JO76_CKAN_D39A41EA2F	https://data.gov.ie	c00d304b-4c64-48c4-91ce-de85c67a9eaa	9	
 JO76_CKAN_D39B3CE8E5	https://data.qld.gov.au	6b71d7d2-0dbf-4ab0-a842-42ab075e2c7d	45	Page	OK	45	45
 JO76_CKAN_D39CEE9020	https://data.gov.gr	404ac402-0801-4775-95eb-3f3f612ae77e	1724	firstName	OK	1724	1724
 JO76_CKAN_D3A2E95D8C	https://data.milwaukee.gov	1c50ad9f-8cbd-4595-8f4b-2110038aed1c	47		OK	47	47
-JO76_CKAN_D3A54E95E0	http://dados.recife.pe.gov.br	f618a766-1533-4e0d-9feb-6a4bb5993c28	1466348		OK	1500	1501
 JO76_CKAN_D3A7963700	https://dati.comune.milano.it	1ed6eadb-0a0b-48bb-9104-ee226ce1aeb4	141	DENOMINAZIONE	OK	141	141
 JO76_CKAN_D3ADEBB4FE	https://gifu-opendata.pref.gifu.lg.jp	24d6d8fa-7799-4c57-926e-933ec7713187	24	名称	OK	24	24
 JO76_CKAN_D3B2B3090F	https://dados.prefeitura.sp.gov.br	7ff8521d-0072-4bdf-874e-711376909a64	290	NOM_RZAO_SOCI_SOF	OK	290	290
@@ -14924,7 +14765,6 @@ JO76_CKAN_D3CE2A6BD5	https://data.wprdc.org	cba99c7b-f06d-46cf-87d2-42898728fc3f
 JO76_CKAN_D3D1FBF0E7	https://data.ok.gov	5757e093-bbab-493b-a366-8e6ea8b43393	29		OK	29	29
 JO76_CKAN_D3DE06E3AA	https://data.gov.lv	89b4b594-e43d-4802-bf89-d2205f11d648	1176		OK	1176	1176
 JO76_CKAN_D3DF6C9BA4	https://africaopendata.org	3ff46935-2318-40a1-bc1c-4123b0d9cb37	25	Region	OK	25	25
-JO76_CKAN_D3E042E31E	https://donnees.ville.montreal.qc.ca	c1f53a2a-008e-4568-bb34-2685975e885f	70		OK	70	70
 JO76_CKAN_D3E8FA06FE	https://geoscience.data.qld.gov.au	geo-doc1362052-cr138493	16		OK	16	16
 JO76_CKAN_D3ED06FCBC	https://gifu-opendata.pref.gifu.lg.jp	2d27cd97-9f43-4013-b272-38ba87b2aa6c	131	名称	OK	131	131
 JO76_CKAN_D3F1DE16BE	https://www.datosabiertos.gob.pa	835b790c-617e-4ae0-8244-4a07061ed9d8	17	DESCRIPCIàN	OK	17	17
@@ -14948,7 +14788,6 @@ JO76_CKAN_D43AD89199	https://data.virginia.gov	5dcb1845-305c-42e4-ac52-22da64774
 JO76_CKAN_D43B910A1E	https://data.virginia.gov	95f0dcb4-7c9a-4f17-8ccc-6c18601ba46d	10	CBSA	OK	10	10
 JO76_CKAN_D43CD6D39D	https://discover.data.vic.gov.au	44ccae2a-f98f-46a6-bc4f-f0a4edf0bcbc	1092129		OK	3000	3001
 JO76_CKAN_D43ED5B0B1	https://api.neso.energy	8b8cfa4a-e445-4e94-937b-dbfb1c09dcee	36	Month	OK	36	36
-JO76_CKAN_D441FD9B78	https://admin.opendatani.gov.uk	649409d2-6030-4f0f-8068-392364513f8d	1055	ROAD_NAME	OK	1055	1055
 JO76_CKAN_D44345756B	https://data.gov.gr	33fb8bfe-d7da-4d7c-b55f-532d21b56130	9		OK	9	9
 JO76_CKAN_D44B5E877C	https://geoscience.data.qld.gov.au	geo-doc1343321-bh069885	13	ADDITIVE_NAME	OK	13	13
 JO76_CKAN_D451C1F62F	https://catalog.data.metro.tokyo.lg.jp	a50f9177-d8ff-4794-a310-dc102eb66b8f	3	年	OK	3	3
@@ -14974,7 +14813,6 @@ JO76_CKAN_D48EDDC65E	https://dados.es.gov.br	3c178712-cf1b-40fb-bc00-958146070b5
 JO76_CKAN_D49B9B2961	https://datosabiertos.navarra.es	4bbe9d53-4d4a-4316-af80-9764aff09524	3457	Adjudicatario	OK	3000	3001
 JO76_CKAN_D49D8E13F4	https://www.opendata.nhs.scot	e9ee3d7e-6132-49ae-96ef-0cec5242f86d	1355	Address1	OK	1355	1355
 JO76_CKAN_D4A32AC7B7	https://opendata.hawaii.gov	98e55dfa-c17a-430b-aa7b-07d8ea8bb3a7	17	Date	OK	17	17
-JO76_CKAN_D4A34F7998	https://data.gov.il	5f75cd96-d670-43b0-bf6d-583436c5d054	1273	שם_ישוב	OK	1273	1273
 JO76_CKAN_D4A716D2B7	https://datosabiertos.navarra.es	5f4e5b69-d51c-4685-b4e2-717d00bfaa81	49076		OK	3000	3001
 JO76_CKAN_D4A994E217	https://data.ok.gov	4d4f89f7-d685-431d-8e1a-241993e57d0c	36223	LAST_NAME	OK	3000	3001
 JO76_CKAN_D4AD61240D	https://discover.data.vic.gov.au	54e41e66-cb94-44eb-b1e5-a6b9488b267e	8	Unit of measure	OK	8	8
@@ -14984,7 +14822,6 @@ JO76_CKAN_D4B33238D5	https://opendata.city.minato.tokyo.jp	3b82e4da-8577-443e-a1
 JO76_CKAN_D4BA248264	https://www.opendata-hro.de	5c7428cd-d8f6-4c3a-b61a-86fe0506aaa5	171	uuid	OK	171	171
 JO76_CKAN_D4C8B7C059	https://data.smartdublin.ie	083b1565-5b8d-445c-8cf9-3b33718cca31	31417	INCIDENT_ADDRESS	OK	3000	3001
 JO76_CKAN_D4CA2E4950	https://opendata.hawaii.gov	ef5b9b06-4956-4620-9939-a91b6ea044e7	7		OK	7	7
-JO76_CKAN_D4CC8FA90F	https://catalogodatos.gub.uy	2dd43513-3e53-40cb-a637-e02411240993	1		OK	1	1
 JO76_CKAN_D4D197EB58	https://data.boston.gov	01a5c35c-19e3-419e-a8b5-cb623525b96d	149969		OK	3000	3001
 JO76_CKAN_D4D9CCF6A5	https://data.chhs.ca.gov	a5f4dcc3-8db8-4071-b3a3-342645869382	126672		OK	3000	3001
 JO76_CKAN_D4DDDCE5EA	https://data.gov.lv	e12dbd33-157d-4206-b51c-b4cadf4a2316	36	CPV koda atšifrējums	OK	36	36
@@ -15041,7 +14878,6 @@ JO76_CKAN_D5A67DFEA0	https://data.opendevelopmentcambodia.net	0094d3c4-662a-4995
 JO76_CKAN_D5A876FA22	https://ckan.pf-sapporo.jp	f95b344c-b180-479d-9d36-7b0777e82ef6	52560		OK	3000	3001
 JO76_CKAN_D5A8AFA3F3	https://api.neso.energy	9fb5211f-9689-4d6f-a73e-cf28f03c5885	53	Building Block ID Number	OK	53	53
 JO76_CKAN_D5AD36BF09	https://opendata.com.pk	480d3501-e4e8-489d-a787-5a675acff553	3	Heads	OK	3	3
-JO76_CKAN_D5AD86063B	https://data.opendevelopmentcambodia.net	d0b1430c-558a-496a-80fc-0a7747f0e86c	64	commune	OK	64	64
 JO76_CKAN_D5B0140464	http://dados.recife.pe.gov.br	99f75cce-f13b-444f-bd2e-a986643d60f0	12311	codigo_turma	OK	1500	1501
 JO76_CKAN_D5B400DC62	https://dati.comune.milano.it	3ae0131a-54b1-45bd-88ff-18d1c5b08c6c	20		OK	20	20
 JO76_CKAN_D5B42406ED	https://podatki.gov.si	31e97bd9-8950-4c4b-a137-2e007c9b7db9	9070	PROJECT_PU_KNAME	OK	3000	3001
@@ -15070,7 +14906,6 @@ JO76_CKAN_D5F1D0C381	http://dados.recife.pe.gov.br	142cbf53-86ae-4e09-bae6-da9cb
 JO76_CKAN_D5F37CD3A5	https://data.gov.il	85bfda85-7221-4e46-a7cd-5eb499a688d5	865		OK	865	865
 JO76_CKAN_D5FA9B30C7	https://data.ca.gov	16afa29b-4748-4f83-9ae9-8eacbe016157	43		OK	43	43
 JO76_CKAN_D5FB65FE0B	https://data.smartdublin.ie	9df5a367-a248-48a1-a025-a2c81371f389	78	Name of recipient	OK	78	78
-JO76_CKAN_D5FDD03C82	http://dados.recife.pe.gov.br	41d63717-1e2e-4233-8857-be3917d8dae4	1050	ID_GESTOR	OK	550	550
 JO76_CKAN_D5FE716B29	https://catalog.data.metro.tokyo.lg.jp	ac715b07-ff45-47d8-8f86-19b446c75cdb	44	年平均・月・前年同月比	OK	44	44
 JO76_CKAN_D5FF57B736	http://dados.recife.pe.gov.br	5b1b5eda-c20b-4462-b2d2-1a271d58795a	287690		OK	1500	1501
 JO76_CKAN_D60D68EDFB	https://dados.es.gov.br	80d9a787-c825-4cfc-90ac-a55ebdf8bf49	250		OK	250	250
@@ -15094,7 +14929,6 @@ JO76_CKAN_D63E2963DC	https://data.chhs.ca.gov	888c1740-e315-4397-97cf-c58e42927a
 JO76_CKAN_D64152159D	https://ckan.pf-sapporo.jp	dc531c2d-0ac3-42bf-9b48-a09c4aca4b2c	11550		OK	3000	3001
 JO76_CKAN_D64175B7E3	https://data.qld.gov.au	3854dc0a-f625-4806-9c49-e94e85c31eb1	117		OK	117	117
 JO76_CKAN_D645891927	https://data.chhs.ca.gov	5e4dcb4c-c513-48da-8383-b5446d2cc4db	38784		OK	3000	3001
-JO76_CKAN_D64C012ABC	https://catalogodatos.gub.uy	d3519fe7-c5b5-4242-9143-51431aa87b52	1		OK	1	1
 JO76_CKAN_D64D682DCE	https://ckan.pf-sapporo.jp	96d2af35-e2ab-4a6c-8553-136aabf4ca19	10780		OK	3000	3001
 JO76_CKAN_D6544B8A9A	https://gifu-opendata.pref.gifu.lg.jp	6165edc1-c613-40fa-9ef0-f518d6ddbaf1	20	平成10年	OK	20	20
 JO76_CKAN_D654A56464	https://data.wprdc.org	e919ecd3-bb11-4883-a041-bded25dc651c	2563	Inspection #	OK	2563	2564
@@ -15220,7 +15054,6 @@ JO76_CKAN_D8368D29FB	https://admin.opendata.dk	ec225bef-36e8-4747-afd7-1239b07ab
 JO76_CKAN_D83916ACA5	https://data.qld.gov.au	348d49e2-3764-423a-8658-fb3294ae81d6	28	Supplier name	OK	28	28
 JO76_CKAN_D83A7D8531	https://www.opendata-hro.de	ca9005d2-33f9-43ab-9079-f4864c2fb49d	584	uuid	OK	598	598
 JO76_CKAN_D83DCA0C2F	https://data.gov.gr	a7da0e5f-1778-42cf-be29-bdbf13b1293e	80	Onomasia Semeiou	OK	80	80
-JO76_CKAN_D8415ED0AE	https://donnees.ville.montreal.qc.ca	5023618e-8f5a-45f1-b968-d1c2a754bfb3	104	detenteur	OK	104	104
 JO76_CKAN_D8451D7061	https://www.offenesdatenportal.de	d6e997db-d093-476e-ac1c-210485c3e368	40		OK	40	40
 JO76_CKAN_D846EE2339	https://opendata.com.pk	697508cb-fa46-43b9-9928-74ba3c22d0ab	4	Province	OK	4	4
 JO76_CKAN_D847672396	https://dados.es.gov.br	a2ca0c52-3d40-4c45-8029-8c45475c2a3e	444545	Nome	OK	3000	3001
@@ -15277,7 +15110,6 @@ JO76_CKAN_D8F8D1293B	https://data.opendevelopmentcambodia.net	2500ee0a-331a-46aa
 JO76_CKAN_D8FD82B360	https://gifu-opendata.pref.gifu.lg.jp	01032a05-24e0-4373-b973-60a4be72b25e	193		OK	193	193
 JO76_CKAN_D9051EAD62	https://data.gov.lv	731c38f5-22ba-470e-ad84-0ac6e46568a3	1742	Nosaukums	OK	1742	1742
 JO76_CKAN_D9059BCAF0	https://ckan.pf-sapporo.jp	440848a0-66a7-4f74-b153-e675f62c7d6e	52560		OK	3000	3001
-JO76_CKAN_D90AEA2DB4	https://catalogodatos.gub.uy	671e8750-762b-42e6-815f-3cb09fb2af44	4	Tramo de edad	OK	4	4
 JO76_CKAN_D90CD1946C	https://catalog.city.utsunomiya.tochigi.jp	924dbe29-b6bc-440a-8faf-e14ca507a3e9	344		OK	344	344
 JO76_CKAN_D90DB768BB	https://discover.data.vic.gov.au	82ba892c-75b4-46d6-977d-5a4ec4c64e51	383		OK	383	383
 JO76_CKAN_D90EF929F6	https://data.ontario.ca	506719b7-468f-4666-b789-f5b8082b37b9	42		OK	42	42
@@ -15322,17 +15154,14 @@ JO76_CKAN_D9B56A9CFA	http://dados.recife.pe.gov.br	e4962183-1c23-40b9-a674-e8e3f
 JO76_CKAN_D9B60E9957	https://gifu-opendata.pref.gifu.lg.jp	8f891b49-79f3-45b9-b6ee-e57af22dc258	16		OK	16	16
 JO76_CKAN_D9BB9EBBBF	https://api.neso.energy	3c9e6c70-5cff-42e6-8c9e-ca7f51111ba8	945	AssetID	OK	945	945
 JO76_CKAN_D9BCBB23E4	https://catalogodatos.gub.uy	8f162f26-23a9-4aa8-b322-9f293e88ae5f	55121		OK	3000	3001
-JO76_CKAN_D9C2C79134	https://www.datosabiertos.gob.pa	0c61b803-e121-40ae-9cea-ff20af32ef64	44	SECCION	OK	44	44
 JO76_CKAN_D9C8D6DCF3	https://opendata.hawaii.gov	6a0c57ee-5b42-44c6-9e2d-35989768d1b7	4820		OK	3000	3001
 JO76_CKAN_D9CB3BB950	https://opendata.hawaii.gov	19c0f37b-bffe-4c18-adc4-8b7bd55f028b	4	County	OK	4	4
 JO76_CKAN_D9CE5431C0	https://data.milwaukee.gov	d9c62732-2787-4e6d-934e-3f51bbc64ee6	26		OK	26	26
-JO76_CKAN_D9D289374F	https://catalogodatos.gub.uy	aebcc4cd-bfc1-42f5-a528-37528a9951d3	1		OK	1	1
 JO76_CKAN_D9D2CDCF4E	https://opendata.hawaii.gov	8dffd9d5-7646-4d3b-abb8-19987f0a3683	16	Sector	OK	16	16
 JO76_CKAN_D9D561C568	https://api.neso.energy	817036a8-10af-442e-93d4-8f21ae038b52	2	CP_Name	OK	2	2
 JO76_CKAN_D9D5D74AFC	https://data.gov.gr	6dc7dfd1-e259-4aa3-b97f-1d6937d663f6	4		OK	4	4
 JO76_CKAN_D9D9DAB4F8	https://opendata.aragon.es	964ebc7f-25e6-4a3b-acf4-435ef8b5ec1f	108	ESTUDIO	OK	108	108
 JO76_CKAN_D9DDAA6529	https://api.neso.energy	b954c63f-c108-4e71-9b43-b249d0d92a1b	11778	location	OK	3000	3001
-JO76_CKAN_D9DDF041CD	https://www.datosabiertos.gob.pa	6bfdc9c4-8c91-4369-82a6-a2f122e3f774	44	SECCION	OK	44	44
 JO76_CKAN_D9E962F8C5	https://opendata.muenchen.de	ed35d65a-1a0a-4907-94d2-c8e86223fee6	4339		OK	3000	3001
 JO76_CKAN_D9EE81F961	https://www.datosabiertos.gob.pa	76fd53f2-1963-475b-a4e1-134a989ad93e	4	Administradoras de Inversion de Fondos de Jubilacion y Pensione	OK	4	4
 JO76_CKAN_D9EFA6DAE9	https://geoscience.data.qld.gov.au	geo-doc1343040-cr129499	1	LEASE_NUM	OK	1	1
@@ -15362,7 +15191,6 @@ JO76_CKAN_DA387DE472	https://www.offenesdatenportal.de	52fc0671-6e31-48db-9311-0
 JO76_CKAN_DA3D6887A0	https://data.smartdublin.ie	5123e4e6-f832-4a29-9726-c1c222bee852	1960709		OK	3000	3001
 JO76_CKAN_DA59D6694F	https://gifu-opendata.pref.gifu.lg.jp	41dc8839-f310-483b-8419-1749d4f86873	15		OK	15	15
 JO76_CKAN_DA5BC099F8	https://api.neso.energy	c2861f81-b400-4456-870e-d51a4b530331	26		OK	26	26
-JO76_CKAN_DA5D46ED73	https://www.datosabiertos.gob.pa	b5a77262-247a-4996-ada8-f99a8614abdd	5		OK	5	5
 JO76_CKAN_DA60EDABA6	https://data.wprdc.org	395ca98e-75a4-407b-9b76-d2519da28c4a	100	Station Name	OK	100	100
 JO76_CKAN_DA618CA733	https://donnees.ville.montreal.qc.ca	358b04dc-b0f2-4628-acae-75f223ec728c	551	Nom route	OK	551	551
 JO76_CKAN_DA61DE99DF	https://data.ontario.ca	6783a586-6b05-4a73-9663-e60a6963c91e	444	Municipality	OK	444	444
@@ -15416,7 +15244,6 @@ JO76_CKAN_DB2300463E	https://data.wprdc.org	9ef484b1-f0fa-4468-9c50-7d22aea47574
 JO76_CKAN_DB26E8CA64	https://opendata.hawaii.gov	7cbdd3b5-aded-4d90-85b4-d1553c62db12	11	Item Description	OK	11	11
 JO76_CKAN_DB275ECB4F	https://catalog-data.city.kanazawa.ishikawa.jp	293fa1e1-e4a3-4a71-9714-29805913fc12	25	名称	OK	25	25
 JO76_CKAN_DB2D4D330E	https://opendata.city.minato.tokyo.jp	2ad2e478-b665-473b-9384-27a06d252e90	51	調査回答者の属性	OK	51	51
-JO76_CKAN_DB2E244293	https://catalogodatos.gub.uy	2c396aab-c66e-4b10-8e24-4d70772a1e37	4	Área de Residencia	OK	4	4
 JO76_CKAN_DB2ECB12E3	https://data.gov.ie	eea3a523-c249-478e-8d1b-000e44ed2418	1416	Scheme/Project Name	OK	1416	1416
 JO76_CKAN_DB2F9A793D	https://catalogodatos.gub.uy	ca19d00b-8d19-4f46-bea6-7105e7f4b92e	15	Tipo de Bebida	OK	15	15
 JO76_CKAN_DB328FD854	https://data.ontario.ca	dcb1f851-2dc7-4e5b-a1bf-6e6c695b9c81	2101	Employeur	OK	2101	2102
@@ -15463,7 +15290,6 @@ JO76_CKAN_DBDEA471A6	https://opendata.aragon.es	4e966cc2-dc4b-413b-849b-971a378e
 JO76_CKAN_DBE187E6D5	https://data.qld.gov.au	5e99829e-65b0-4871-b88a-d0499315ae27	6	Complaints management system	OK	6	6
 JO76_CKAN_DBE7728982	https://datos.madrid.es	209548-500-censo-locales-historico-csv	143185	rotulo	OK	3000	3001
 JO76_CKAN_DBEC1F1698	https://data.qld.gov.au	6f2be18f-a1fa-4f5b-b347-b0ec1375722c	8760		OK	3000	3001
-JO76_CKAN_DBF11274DD	https://data.opendevelopmentcambodia.net	cab6f84e-9bc0-4746-97e5-ac9099e14394	25	province	OK	25	25
 JO76_CKAN_DBF15208E7	https://admin.opendata.dk	4d6ad7f8-5c99-47f3-9849-3c6c0d4bc4e5	6034	FID	OK	3000	3001
 JO76_CKAN_DBF76369F4	https://podatki.gov.si	dbe8e6ea-628d-4400-b21e-c8bd44346241	5	Naziv	OK	5	5
 JO76_CKAN_DC0210F3AE	https://gifu-opendata.pref.gifu.lg.jp	dd204b4a-baa0-4ee5-9068-89a08be0ae4d	16		OK	16	16
@@ -15488,8 +15314,6 @@ JO76_CKAN_DC478C71D3	https://data.milwaukee.gov	6ffdd08b-4395-4c34-8184-b7848298
 JO76_CKAN_DC4AA7D510	https://discover.data.vic.gov.au	56204516-7fbb-5856-a1ac-36899ab8a8b6	1	layer	OK	1	1
 JO76_CKAN_DC4B34593C	https://opendata.com.pk	457cb51d-73c7-421a-8253-3f89c53b754d	21	Country	OK	21	21
 JO76_CKAN_DC50FCD3A6	https://data.gov.ie	3bed88a9-a5c3-482f-8209-10ba542ee709	9353		OK	3000	3001
-JO76_CKAN_DC53F41623	https://catalogodatos.gub.uy	76bd2ef7-5ef0-4105-bf30-c5a87813bd87	2		OK	2	2
-JO76_CKAN_DC56813BE0	https://data.gov.gr	9c1a985e-0cbf-468d-b723-7de7ee58c45b	8	DRASTERIOTETA	OK	8	8
 JO76_CKAN_DC57B6C4F5	https://catalog.data.metro.tokyo.lg.jp	67a4f063-2b42-4ec8-adac-0daf68bebb81	9		OK	9	9
 JO76_CKAN_DC58610FC7	https://ckan.pf-sapporo.jp	e6eaee34-6136-4dfc-8487-76752c76482c	52560		OK	3000	3001
 JO76_CKAN_DC5C52D58E	https://catalog.data.metro.tokyo.lg.jp	8492511b-6003-4b30-8e07-3830e307be1e	12	年別	OK	12	12
@@ -15511,7 +15335,6 @@ JO76_CKAN_DC8A13B06E	https://data.gov.lv	cb8a48b8-1966-4ed7-91ad-03bb69b8d2f9	29
 JO76_CKAN_DC8C15743C	https://data.ca.gov	12f45d61-5190-4351-887d-15c38c73ee43	236525	gm_chemical_name	OK	3000	3001
 JO76_CKAN_DC8CF98060	https://catalog.data.metro.tokyo.lg.jp	a2ed650a-a742-46b7-b020-8e88f6d2eed7	61	区分	OK	61	61
 JO76_CKAN_DC93CB1C96	https://www.datosabiertos.gob.pa	5697eb93-f942-4e95-8cdf-a2bc7b3ba892	17	DESCRIPCIîN	OK	17	17
-JO76_CKAN_DC95AC295B	http://dados.recife.pe.gov.br	484bc575-b589-40a5-a5a0-890c09c69f24	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_DC9647665D	https://catalogodatos.gub.uy	dc3de061-fb76-46b8-a146-5f5ddf3a61e4	65528		OK	3000	3001
 JO76_CKAN_DC978D4C8D	https://api.neso.energy	3d943305-737e-4da3-af80-d02da7ab89e7	1127		OK	1127	1127
 JO76_CKAN_DC9966D81E	https://data.ok.gov	82323353-233c-4801-80ee-4060ac3247f9	10299		OK	3000	3001
@@ -15525,7 +15348,6 @@ JO76_CKAN_DCC082F1D4	https://datosabiertos.navarra.es	14d63c8f-dfb1-4fda-bf21-d0
 JO76_CKAN_DCC125B66D	https://geoscience.data.qld.gov.au	geo-doc1345486-cr130669	16		OK	16	16
 JO76_CKAN_DCC1B15F77	https://dados.prefeitura.sp.gov.br	fe5271d4-7cdc-4c4c-abd8-4bbc3df9db44	11250		OK	3000	3001
 JO76_CKAN_DCC23E9184	https://datosabiertos.navarra.es	356a3d7a-c78a-4012-8701-2600e570e665	371	Descripcion	OK	371	371
-JO76_CKAN_DCC5E6E1B0	https://data.wprdc.org	fcef40df-757c-4487-b9e4-aa8724577d4b	91	Neighborhood	OK	91	91
 JO76_CKAN_DCC5E9EF89	https://donnees.ville.montreal.qc.ca	7dc7f1e0-5ea1-4518-b845-cd62e32589da	920	Titre	OK	920	920
 JO76_CKAN_DCC9EEECC4	https://opendata.aragon.es	9fdde693-1752-4aca-89e2-df1b9de719d4	358	Localidad:	OK	358	358
 JO76_CKAN_DCCB8627A1	https://data.chhs.ca.gov	c2f005e6-fc0e-4594-8297-d23b59f9b0ad	6	Field Title	OK	6	6
@@ -15573,7 +15395,6 @@ JO76_CKAN_DD4F4CC087	https://gifu-opendata.pref.gifu.lg.jp	dd31245c-d2a1-4ea3-8a
 JO76_CKAN_DD5150FA84	https://data.smartdublin.ie	d2acedba-a60d-40b8-9b57-2fca6f929740	638	Vendor Name	OK	638	638
 JO76_CKAN_DD57E9D151	https://dados.prefeitura.sp.gov.br	f2a3b758-8866-4a5f-a563-aa8835b19019	128	CONTA	OK	128	128
 JO76_CKAN_DD58FF5D25	https://opendata.com.pk	ae61ce6f-2355-4ee2-99e9-e97810c0f0df	29500	NAME	OK	3000	3001
-JO76_CKAN_DD5E409C21	https://catalogodatos.gub.uy	b5d3a61c-d277-4e75-bcaf-ac64638541ba	100		OK	100	100
 JO76_CKAN_DD5E9CCEC5	https://ckan.pf-sapporo.jp	a053de9d-4c76-42f2-9df4-f38e7a29bb9a	236		OK	236	236
 JO76_CKAN_DD6806AF2D	https://api.neso.energy	5b443736-832a-4412-be9c-0288e3ddb199	24	Month	OK	24	24
 JO76_CKAN_DD6C9DCA1D	https://admin.opendatani.gov.uk	e35c07b0-8ed9-4716-b40b-7e8db316889e	1876	HRG Label	OK	1876	1876
@@ -15628,7 +15449,6 @@ JO76_CKAN_DE4150D9E6	https://data.virginia.gov	d2971fab-1ff6-4bb6-8427-5654a992e
 JO76_CKAN_DE455E26C5	https://www.datosabiertos.gob.pa	8750e00a-1c74-4561-8a2b-c8ee4b5ce43d	204		OK	204	204
 JO76_CKAN_DE45B02ED4	https://dados.es.gov.br	6acaafda-5692-412a-b7c0-f5a22baa6d56	798039		OK	3000	3001
 JO76_CKAN_DE47FFA41F	https://data.gov.il	35f4cd27-0707-4f43-bb4d-bef61b4ea4e7	1239		OK	1239	1239
-JO76_CKAN_DE4BF0D7F1	http://dados.recife.pe.gov.br	98511425-9936-4adc-a864-e721229e14b9	311776		OK	1500	1501
 JO76_CKAN_DE4EE24623	https://opendata.city.minato.tokyo.jp	1ab0d9ab-1cbc-407e-a5b5-36a9df01ba93	7		OK	7	7
 JO76_CKAN_DE50415A17	https://catalogodatos.gub.uy	971e94f5-579c-45e5-9fae-a714d0cc92f3	1	Nombre del atributo	OK	1	1
 JO76_CKAN_DE504CEC56	https://www.offenesdatenportal.de	61437560-a122-45b4-affb-82f7d6e96353	25		OK	25	25
@@ -15641,7 +15461,6 @@ JO76_CKAN_DE5E41487B	https://data.wprdc.org	9a533fec-78e9-4ca8-98a4-6a6b24e049a0
 JO76_CKAN_DE61C7B235	https://opendata.hawaii.gov	b2b11176-561c-4cd2-b4d4-991528c77ea3	27249	fullname	OK	3000	3001
 JO76_CKAN_DE662F38DE	https://dados.prefeitura.sp.gov.br	f158c096-c9fb-4175-a868-c45333faaf5f	4	Pergunta	OK	4	4
 JO76_CKAN_DE666BE352	https://opendata.city.minato.tokyo.jp	e8897b16-8c3c-4b83-a80a-5a3444a4b814	51	調査回答者の属性	OK	51	51
-JO76_CKAN_DE6680EE6C	http://dados.recife.pe.gov.br	3c171694-811e-47a2-9078-9f716a10ffb1	15446	NO_TURMA	OK	1500	1501
 JO76_CKAN_DE690B9831	https://data.gov.lv	1062ceba-529b-4043-8622-4acdb7f9e5ea	88754	AdrParFull	OK	3000	3001
 JO76_CKAN_DE6A2C479D	https://datos.madrid.es	209548-132-censo-locales-historico-csv	151287	rotulo	OK	3000	3001
 JO76_CKAN_DE6A57893F	https://data.opendevelopmentcambodia.net	23e25def-d260-41ce-9296-b8a04b8f0cf1	862	name	OK	862	862
@@ -15672,7 +15491,6 @@ JO76_CKAN_DECBF4C8F8	https://data.gov.ie	87bf448c-ae91-4f39-b0fb-d2d78ce68b5f	11
 JO76_CKAN_DECDFDD0FE	https://data.chhs.ca.gov	a53bff11-c905-4779-a61f-4008413e916c	6	Facility_Name	OK	6	6
 JO76_CKAN_DED2ABAF59	https://africaopendata.org	a36132fe-2f9f-473d-bf3c-b60c252f2461	585	NAME OF VET INSTITUTION	OK	585	585
 JO76_CKAN_DED43F2406	https://data.virginia.gov	98612790-b1db-456a-90f5-5093e9cdb5c8	10	None	OK	10	10
-JO76_CKAN_DED6D89A68	https://data.ca.gov	a741acad-3022-40a8-8f20-b818a72f124e	19	Project Name	OK	19	19
 JO76_CKAN_DED95EA405	https://discover.data.vic.gov.au	6398bed4-d06c-47df-8329-e981d8a14eb4	80	Municipality	OK	80	80
 JO76_CKAN_DEDA35108B	https://datos.madrid.es	209548-143-censo-locales-historico-csv	169656	rotulo	OK	3000	3001
 JO76_CKAN_DEEB669B41	https://data.chhs.ca.gov	8f804127-40f0-4b25-b303-982956c19b73	4716	Building Name	OK	3000	3001
@@ -15680,7 +15498,6 @@ JO76_CKAN_DEEE9ED5B4	https://admin.opendata.dk	e48d8d37-c59e-4dbe-9fb8-4e1c99f5c
 JO76_CKAN_DEEEE045A4	https://www.datosabiertos.gob.pa	524fa188-fb29-47c8-93fe-74631260a622	9	Nombre de Proyecto	OK	9	9
 JO76_CKAN_DEEF8D99F8	https://catalog.data.metro.tokyo.lg.jp	05bee327-1480-4f39-b4a1-cb9bec8423ae	44	年平均・月・前年同月比	OK	44	44
 JO76_CKAN_DEF0C3BA0D	https://dados.es.gov.br	19173aa1-dcfd-4f30-b1b3-9878ac59ecea	45806		OK	3000	3001
-JO76_CKAN_DEF2007E2C	https://catalogodatos.gub.uy	c0605557-7655-43b4-8b90-2b4e3876ac2f	39		OK	39	39
 JO76_CKAN_DEF55F5B6A	https://data.smartdublin.ie	199e7778-95c5-4d70-aef8-a98f21415850	72	Site Name	OK	72	72
 JO76_CKAN_DEF6E87A8C	https://dati.comune.milano.it	ffa1aa55-d229-4909-9b91-8ecc2b3b0cab	16	Orari di Apertura	OK	16	16
 JO76_CKAN_DEF89AA4AC	https://data.gov.gr	a6f406e1-7a4a-40d5-b360-3d99098b4480	9992	Akte	OK	3000	3001
@@ -15721,7 +15538,6 @@ JO76_CKAN_DF7853EC97	https://opendata.city.minato.tokyo.jp	c0e1ca17-ab9c-4892-8b
 JO76_CKAN_DF7E27B0ED	https://api.neso.energy	f9ccf645-4721-4516-9a07-60326618da95	36	Month	OK	36	36
 JO76_CKAN_DF7FD528FD	https://catalog.data.metro.tokyo.lg.jp	a9278334-4c86-450d-b6af-255fc48276a5	37	産業	OK	37	37
 JO76_CKAN_DF8010A3AB	https://dados.es.gov.br	d0ad5151-3582-47e2-a84d-a716b5c020ae	498474	Nome	OK	3000	3001
-JO76_CKAN_DF8FF9B2FD	https://data.opendevelopmentcambodia.net	8bb1281e-1b84-438a-ade9-bbde01a5a14f	156	address	OK	156	156
 JO76_CKAN_DF95D0E3F5	https://www.datosabiertos.gob.pa	7a83c399-091c-44a3-aba5-0507f3359602	443	Nombre	OK	443	443
 JO76_CKAN_DF95D5A8E2	https://dados.prefeitura.sp.gov.br	32f9e1dc-90e3-4151-8c7a-db7b01073743	307	Documento: OB (Número)	OK	307	307
 JO76_CKAN_DF96D87665	https://data.wprdc.org	e4f2cef4-27bb-4ba2-9303-c0d910af19ec	37		OK	37	37
@@ -15802,7 +15618,6 @@ JO76_CKAN_E0827503C9	https://data.gov.il	3d5499f7-2ee5-419f-8c41-4f6e11925461	60
 JO76_CKAN_E0836E29B6	https://opendata.aragon.es	5300e01e-8cd3-4eab-b7a4-200454a47d4e	182	ESTUDIO	OK	182	182
 JO76_CKAN_E08A32AA7A	https://data.gov.gr	dd7281ab-3f10-4da3-8260-ba0794cc9c46	20		OK	20	20
 JO76_CKAN_E092061019	https://opendata.aragon.es	2971770e-29fc-4893-a019-e23064698f2f	8474		OK	3000	3001
-JO76_CKAN_E09816D486	http://dados.recife.pe.gov.br	d7c98300-5043-4d6c-92d7-20a519b25366	1	mes	OK	1	1
 JO76_CKAN_E0A5F336B0	https://data.ok.gov	0672779c-49d0-4a90-b01a-c0135b3395cf	10	Investment Type	OK	10	10
 JO76_CKAN_E0A98038E8	https://opendata.city.minato.tokyo.jp	90a33b8e-21c6-4817-8525-44dae4f4ee7f	7		OK	7	7
 JO76_CKAN_E0AA3459D7	https://datos.madrid.es	209163-319-padron-municipal-historico-csv	233261		OK	3000	3001
@@ -15837,7 +15652,6 @@ JO76_CKAN_E10B25E04D	https://api.neso.energy	ef004890-679a-4d28-ac00-427ff6e7260
 JO76_CKAN_E11460D633	https://data.ca.gov	038b7354-06e8-4082-a4a1-40debd3110d5	40	base64_url	OK	40	40
 JO76_CKAN_E1153F3AAC	https://data.gov.ie	98dae9ac-46c3-41ec-8028-3f344e167a9b	6	Livelihood Status	OK	6	6
 JO76_CKAN_E118B215FB	https://data.data4citizen.jp	f37623a0-73c9-4a06-9d91-d0ead05ebf56	28	details_name 1	OK	28	28
-JO76_CKAN_E118DAE0E4	https://catalogodatos.gub.uy	0ec09e18-1c7d-4ff0-9fba-3df5475933f7	2	Sitios	OK	2	2
 JO76_CKAN_E1193A059F	https://admin.opendatani.gov.uk	6c17dbe1-b0b8-49a1-b919-eb2d07da2c1c	1545	HRG Label	OK	1545	1545
 JO76_CKAN_E11A6BA0D0	https://data.wprdc.org	1bda730e-fb66-4d25-8e6d-8d5d69e8c3d9	178	service_name	OK	178	178
 JO76_CKAN_E11BC15E22	https://data.opendevelopmentcambodia.net	b4d21f48-420c-435f-b96b-4fb39d8f02d4	25	hrpcode	OK	25	25
@@ -15884,7 +15698,6 @@ JO76_CKAN_E1BF6153DA	https://datos.madrid.es	209548-778-censo-locales-historico-
 JO76_CKAN_E1BF768038	https://ckan.pf-sapporo.jp	c14fc684-72c5-4ca4-9084-90d7b0cf0a61	4774		OK	3000	3001
 JO76_CKAN_E1C93844A1	https://catalog-data.city.kanazawa.ishikawa.jp	dba2e37b-302e-4b5a-9c93-5f340363f06e	53		OK	53	53
 JO76_CKAN_E1D4D62FD2	https://api.neso.energy	8cf964b6-b94c-4d35-88f4-312834aa6e8c	7470	Trade ID	OK	3000	3001
-JO76_CKAN_E1D5500865	http://dados.recife.pe.gov.br	e0396cf2-d8c3-4721-b76b-bfcd17e77768	73564		OK	1500	1501
 JO76_CKAN_E1D567D9CE	https://data.ca.gov	2a1b28fc-9fbb-4268-9c5b-e157cd4837ca	577872	Water System Name	OK	3000	3001
 JO76_CKAN_E1D5AC471D	https://geoscience.data.qld.gov.au	geo-doc1343585-bh071406	1		OK	1	1
 JO76_CKAN_E1D7C4F012	https://data.ca.gov	899f3ebc-538b-428e-8f1f-d591445a847c	92237	StationName	OK	3000	3001
@@ -15908,7 +15721,6 @@ JO76_CKAN_E229868F48	https://data.ontario.ca	d8c43ed1-5e83-4c15-bea8-70fa516e14b
 JO76_CKAN_E22BA2EA66	https://opendata.aragon.es	834c17ab-ff6e-46ef-a45f-30ae352edffa	2542		OK	2542	2543
 JO76_CKAN_E22F379D17	https://www.opendata.nhs.scot	8a430c87-e19f-44dc-9e55-164d570bfc6e	6665	HSCP	OK	3000	3001
 JO76_CKAN_E22F7292B4	https://data.chhs.ca.gov	833ddd94-d5ea-4bbc-8980-ba236ab64bf8	4009		OK	3000	3001
-JO76_CKAN_E2368C8579	https://donnees.ville.montreal.qc.ca	f1c97750-8147-4204-ba68-e9983e491e91	50	FICHE	OK	50	50
 JO76_CKAN_E2396BD913	https://data.opendevelopmentcambodia.net	094c4a7c-622d-4361-8850-c4d6223710d3	25	province	OK	25	25
 JO76_CKAN_E239B4998C	https://africaopendata.org	817753f6-eef9-4fe5-b5ca-7117fc9fae83	8	Background characteristic	OK	8	8
 JO76_CKAN_E23B3DDD58	https://data.qld.gov.au	e099707f-f021-44a3-ab3d-e2ab06220fee	17	Statistical Area	OK	17	17
@@ -15947,7 +15759,6 @@ JO76_CKAN_E2A9055572	https://opendata.city.minato.tokyo.jp	f46138e8-11a1-4d23-80
 JO76_CKAN_E2AA717DDA	https://www.opendata.nhs.scot	c1fa6e29-7005-4f5f-a5f3-5277f0bbaf04	44849		OK	3000	3001
 JO76_CKAN_E2B69075CB	https://opendata.hawaii.gov	2da97cd7-211e-4a3c-ba13-bafce79c7d2c	114		OK	114	114
 JO76_CKAN_E2BEBDFFFC	https://data.gov.gr	5b70d8f5-d28b-4ad8-b1e4-f5be54fa16d1	67	ETAIROI/METOKhOI: POSOSTO SUMMETOKhES (BASEI STOIKhEION PD 310/	OK	67	67
-JO76_CKAN_E2BFE738C4	https://donnees.ville.montreal.qc.ca	f25ca3c7-db63-45a9-9dcd-f68980a8bee9	48474		OK	3000	3001
 JO76_CKAN_E2C4F04BDC	https://catalog-data.city.kanazawa.ishikawa.jp	dcb29e60-efd7-462e-9754-6b31388f9ff7	53		OK	53	53
 JO76_CKAN_E2C9375F76	https://dati.comune.milano.it	f0889a85-102f-447b-90c0-ab66e443bf4b	183		OK	183	183
 JO76_CKAN_E2D34DBCE5	https://data.ok.gov	cf9de86d-d24b-45ec-b406-16e779e40863	9		OK	9	9
@@ -16008,16 +15819,13 @@ JO76_CKAN_E38B54815C	https://data.gov.gr	d1788f52-2687-4eb0-9b4e-7bd7c89448de	47
 JO76_CKAN_E38FCEDE5D	https://datosabiertos.navarra.es	79057b0e-055f-4a80-8c5a-f4a7260359f0	42009	Zona Basica	OK	3000	3001
 JO76_CKAN_E399E15BD0	https://www.opendata.nhs.scot	353a8a48-9dbf-436d-bf18-f584c439a0ae	17850		OK	3000	3001
 JO76_CKAN_E39B130099	https://data.gov.lv	34086b34-3a1f-4586-85e8-d5509eb03301	1003		OK	1003	1003
-JO76_CKAN_E39BBBA9FA	http://dados.recife.pe.gov.br	76698cb4-e5d8-41b2-a942-b33141b3dbbf	331721		OK	1500	1501
 JO76_CKAN_E39BE7E58A	https://discover.data.vic.gov.au	d9a0f6b8-d237-5a98-a855-de87ec3cdfa1	108435		OK	3000	3001
 JO76_CKAN_E3A5143E40	https://opendata.aragon.es	bed263a8-738f-4251-b953-1d11ea0a5422	1821		OK	1821	1821
 JO76_CKAN_E3AB1C3122	https://africaopendata.org	7dfb8de8-91ea-4940-8957-ee1a58f1cebf	81		OK	81	81
 JO76_CKAN_E3AE317F9B	https://data.ontario.ca	00a68e22-4ac8-4ab1-8628-98f5eae0df2f	18	ProjectTitle	OK	18	18
 JO76_CKAN_E3AF6E1FAF	https://data.gov.il	86b983c3-5acf-4776-8871-2a3af97f9b0d	4089		OK	3000	3001
-JO76_CKAN_E3B2B1FD07	https://catalogodatos.gub.uy	c80d776a-3509-446f-9ce5-e1d58b84870f	55		OK	55	55
 JO76_CKAN_E3B35ED8D2	https://africaopendata.org	7ad5e908-5814-4581-a9df-a6f37c56d5bd	88		OK	88	88
 JO76_CKAN_E3BAEE75F2	https://datos.madrid.es	209548-559-censo-locales-historico-csv	250	desc_vial_edificio	OK	250	250
-JO76_CKAN_E3BB2C7392	https://catalogodatos.gub.uy	aa26cebb-478f-4029-a3f4-6040dbf23d03	836		OK	836	836
 JO76_CKAN_E3BCCCA00E	https://data.wprdc.org	d802d628-bd44-47cc-bbc9-c691f9026ca1	331	venue_name	OK	331	331
 JO76_CKAN_E3C0548F85	https://www.opendata-hro.de	d0a66731-d869-4079-a590-9a1c81e82433	229	uuid	OK	229	229
 JO76_CKAN_E3C719CF55	https://data.chhs.ca.gov	2e5edf2f-5f89-4496-8fdd-4c2358a99baf	20	FAC_NAME	OK	20	20
@@ -16046,8 +15854,6 @@ JO76_CKAN_E40FABFBD9	https://dati.comune.milano.it	b9b08f03-058f-4f91-af5c-1b987
 JO76_CKAN_E414D64756	https://ckan.pf-sapporo.jp	f7c2c314-f2a1-4af2-ace1-f1b17dd862cf	52560		OK	3000	3001
 JO76_CKAN_E417C9FFB9	https://dados.es.gov.br	c08318dc-291f-43a4-b7c5-5518ab01aa00	484309	Nome	OK	3000	3001
 JO76_CKAN_E41A9C5E60	https://data.chhs.ca.gov	c7e89e77-8729-40a5-a616-d1cd41e7e689	97	State of California	OK	97	97
-JO76_CKAN_E41C860E77	https://catalogodatos.gub.uy	c480732c-b1d5-4223-9fff-524508d0981e	19	departamento	OK	19	19
-JO76_CKAN_E421DE01EE	https://catalogodatos.gub.uy	0a5b6f2c-d455-4ee9-b607-ec259b8d5acd	1200		OK	1200	1200
 JO76_CKAN_E422ACD82C	https://datos.madrid.es	209548-743-censo-locales-historico-csv	151162	desc_vial_edificio	OK	3000	3001
 JO76_CKAN_E42EC9DC14	https://data.opendevelopmentcambodia.net	6f1a5d2f-f493-499f-81f2-de5a1bd0cf69	77	dname	OK	77	77
 JO76_CKAN_E4359C49C7	https://api.neso.energy	02b3937a-4ba1-46a5-9082-bf7b4fd995cf	1133		OK	1133	1133
@@ -16140,7 +15946,6 @@ JO76_CKAN_E5367CAB5F	https://opendata.hawaii.gov	39672e05-d9cf-49e7-bc70-9cd9250
 JO76_CKAN_E53785ED55	https://data.qld.gov.au	08e83322-c318-46da-928c-e7b2c06badab	9	Waste region	OK	9	9
 JO76_CKAN_E540574428	https://catalog.data.metro.tokyo.lg.jp	4115c020-4242-431c-b3ec-5559fd5245af	67	年	OK	67	67
 JO76_CKAN_E540D9D3CA	https://opendata.hawaii.gov	fb6d9e90-8b11-4497-ba06-9bf5335a63b9	381	name	OK	381	381
-JO76_CKAN_E5463CEDA3	https://datosabiertos.navarra.es	ba5210f5-6103-470d-8883-a09d5e9c0cb2	20	Descripcion	OK	20	20
 JO76_CKAN_E549809914	https://donnees.ville.montreal.qc.ca	1f1c6d2f-0a96-4a86-8020-588a0b484482	15	Nom	OK	15	15
 JO76_CKAN_E549B784D7	https://geoscience.data.qld.gov.au	geo-doc1350738-cr132897	316	ANALYSIS_ID	OK	316	316
 JO76_CKAN_E54F09A1CF	https://data.opendevelopmentcambodia.net	c9c75acb-aa12-4713-9817-5dfee09782b2	49		OK	49	49
@@ -16183,7 +15988,6 @@ JO76_CKAN_E5F1405901	https://admin.opendatani.gov.uk	d50bf33d-a855-4db9-bb49-d32
 JO76_CKAN_E5F45256ED	https://dados.es.gov.br	1f534fc4-b25e-464b-9598-89ca0dc08a29	487133	NomePensionista	OK	3000	3001
 JO76_CKAN_E5F71D23E8	https://dati.comune.milano.it	a52bd884-3e42-4e7a-ba95-c651be0f4523	11	Tipologia veicolo	OK	11	11
 JO76_CKAN_E6006241A9	https://api.neso.energy	11af9f47-0adf-475e-8bc4-0265db7903b4	26	Month	OK	26	26
-JO76_CKAN_E60EE8D932	http://dados.recife.pe.gov.br	21593c1f-827c-48ee-85d7-61d63f2f7cb3	342796		OK	1500	1501
 JO76_CKAN_E614B299AC	https://data.ontario.ca	b96594ad-652f-43ff-ad0b-fe84a4289d7d	1056	Livestock Species	OK	1056	1056
 JO76_CKAN_E61C0904D2	https://www.opendata.nhs.scot	63d145e7-0e30-4c8e-9ac4-f02112101444	1344	DispLocationAddress1	OK	1344	1344
 JO76_CKAN_E62241DC3E	https://donnees.ville.montreal.qc.ca	29db5545-89a4-4e4a-9e95-05aa6dc2fd80	32	nom	OK	32	32
@@ -16235,7 +16039,6 @@ JO76_CKAN_E6C08E758D	https://data.smartdublin.ie	4f018541-cd85-4fa5-a618-801f989
 JO76_CKAN_E6C2970527	https://opendata.city.minato.tokyo.jp	5e5dbdd7-afb3-45a4-8bd2-f5d130e18128	81	科目	OK	81	81
 JO76_CKAN_E6C42E5591	https://africaopendata.org	2151c33c-919e-44ba-8d94-aeb3bb38107a	25	Region	OK	25	25
 JO76_CKAN_E6C4F00DAB	https://data.gov.ie	1903f474-d97f-45b3-949a-5d8e7e5df1e0	534		OK	534	534
-JO76_CKAN_E6C771F314	https://catalogodatos.gub.uy	72b4523c-a974-4c63-8b93-c912a56a3b75	1		OK	1	1
 JO76_CKAN_E6C7A8599E	https://ckan.pref.akita.lg.jp	d70cfa27-658c-429e-ac8c-35319118b357	11	調査地点	OK	11	11
 JO76_CKAN_E6CC16617B	https://datosabiertos.navarra.es	2aaccb03-9e7a-4396-84d8-ebd7f11193c8	440	Texto de la clasificacion	OK	440	440
 JO76_CKAN_E6CC466047	https://data.gov.il	4006d6c4-e688-47ee-a680-91deef50592c	651	שם_רחוב	OK	651	651
@@ -16435,7 +16238,6 @@ JO76_CKAN_E9D7CEC3FF	https://data.gov.lv	461ce3b0-7712-452d-a991-2bc745d3b8b0	7	
 JO76_CKAN_E9D8972822	https://api.neso.energy	6a1d99c2-a3c5-4ae0-b66a-21e4c15a9ae6	340920		OK	3000	3001
 JO76_CKAN_E9DED77619	https://www.opendata.nhs.scot	70e10191-6607-4f67-8132-ce14f57cbb28	329633		OK	3000	3001
 JO76_CKAN_E9EDDE351F	https://geoscience.data.qld.gov.au	geo-doc1343254-cr129579	1	LEASE_NUM	OK	1	1
-JO76_CKAN_E9F0350A53	https://catalogodatos.gub.uy	8a5ac8ff-8b0c-4dc6-b407-7f6f9198c466	2		OK	2	2
 JO76_CKAN_E9F21A8DEA	https://admin.opendata.dk	0cd7f38a-62f2-4d77-9849-896ef925484a-csv	4	navn	OK	4	4
 JO76_CKAN_E9F222B37D	https://dati.comune.milano.it	5261b92b-7f7d-40a7-bbc9-0e529507340d	46	Profilo professionale	OK	46	46
 JO76_CKAN_E9F8A899DF	https://admin.opendatani.gov.uk	b83f07c5-aa80-45d5-990f-4374df13a415	81		OK	81	81
@@ -16547,7 +16349,6 @@ JO76_CKAN_EBD38BE95E	https://dados.prefeitura.sp.gov.br	656a750d-bf1a-4111-863e-
 JO76_CKAN_EBD62CB3AB	https://admin.opendatani.gov.uk	633dc6bc-69bd-4b0f-bf5a-7540b5247c9e	19278		OK	3000	3001
 JO76_CKAN_EBD82C54F1	https://africaopendata.org	e5f734fd-2ad5-4a2f-8578-a6f91b398374	3	Characteristic	OK	3	3
 JO76_CKAN_EBD920E025	http://dados.recife.pe.gov.br	218fc77d-469e-4697-b179-f8ae6f403de0	1	N_Identificador	OK	1	1
-JO76_CKAN_EBDD168B16	https://donnees.ville.montreal.qc.ca	909eb60c-9530-4415-afec-4755bde192ab	449	Cote/Titre	OK	449	449
 JO76_CKAN_EBDFDDE8F8	https://data.ca.gov	c80ad677-54f6-49a8-b0ec-ffd52ab6af05	742	SUPPLIER_NAME	OK	742	742
 JO76_CKAN_EBE429846F	https://data.qld.gov.au	de89b606-fcd8-4fc0-9bd3-87451bc1242c	1911	Site	OK	1911	1911
 JO76_CKAN_EBE7FCB046	https://data.qld.gov.au	aaaee77f-1ab8-4621-94e0-0db7da50cd0b	1922	Page	OK	1922	1922
@@ -16663,7 +16464,6 @@ JO76_CKAN_ED4267354B	https://data.milwaukee.gov	dc8bacef-663c-4c32-bef9-e70d1e9e
 JO76_CKAN_ED442722F2	https://data.wprdc.org	501b2f84-ac1c-40a3-8099-e4e431f993df	13	LABEL	OK	13	13
 JO76_CKAN_ED460082A3	https://catalog-data.city.kanazawa.ishikawa.jp	3dfda29b-5275-4066-9af6-67a03ad76bb6	53		OK	53	53
 JO76_CKAN_ED47035C6F	https://admin.opendatani.gov.uk	8fa969cc-2ec6-478a-bacc-553ec1f225b6	55	Publisher	OK	55	55
-JO76_CKAN_ED4A2D1277	http://dados.recife.pe.gov.br	826d5c46-8cf6-4be9-811d-b8eb32839f57	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_ED559713F0	https://data.ca.gov	16bb2698-c243-4b66-a6e8-4861ee66f8bf	198505	sample_id	OK	3000	3001
 JO76_CKAN_ED5C09EDA4	https://opendata.city.minato.tokyo.jp	7000f149-02c4-4bcc-b04a-d9a293dbe7b5	7		OK	7	7
 JO76_CKAN_ED5EB09323	https://data.gov.gr	abd516d9-5b0e-466a-b313-85bea2e9d397	47		OK	47	47
@@ -16679,7 +16479,6 @@ JO76_CKAN_ED724D4966	https://data.gov.lv	ec81b68f-52c9-46d1-b42f-5c0d365d0223	30
 JO76_CKAN_ED84DB1CFC	https://ckan.pf-sapporo.jp	7f7e2492-dff5-408c-9e10-5f27a0ad5778	236		OK	236	236
 JO76_CKAN_ED86E3C48A	https://data.virginia.gov	deace07f-493a-461a-a072-38d848ffdd91	30445	Occupation Title	OK	3000	3001
 JO76_CKAN_ED86F6443F	https://geoscience.data.qld.gov.au	geo-doc1254247-cr114345	332	Description	OK	332	332
-JO76_CKAN_ED8988339F	https://catalogodatos.gub.uy	7f842d73-77d2-4496-a01f-fe7fb67c6c7e	3	Tramo de edad	OK	3	3
 JO76_CKAN_ED8ACB1772	https://discover.data.vic.gov.au	ecad58a0-4426-42cc-8e8e-64f3897d6745	120749	suburb	OK	3000	3001
 JO76_CKAN_ED8D786BF2	https://dados.es.gov.br	d1e189d6-f643-4ec6-ad99-edd147cf2403	638308	Nome	OK	3000	3001
 JO76_CKAN_ED922B3593	https://ckan.pf-sapporo.jp	fadc09ef-711d-4212-9224-341757159191	236		OK	236	236
@@ -16711,7 +16510,6 @@ JO76_CKAN_EDCA593C42	https://data.qld.gov.au	0ca97595-6b44-4673-89df-83b9b8a32e1
 JO76_CKAN_EDCA72A6F6	https://geoscience.data.qld.gov.au	638f50c5-8b85-408e-a860-ac0dbbd918a2	55		OK	55	55
 JO76_CKAN_EDCC2F1CFE	https://dados.es.gov.br	683f458a-f2eb-4856-aacc-b1f9391c990f	479133	Nome	OK	3000	3001
 JO76_CKAN_EDCEF32B59	https://data.virginia.gov	a9c122d9-26d1-44e2-b5a1-def5b46553c6	394	county_name	OK	394	394
-JO76_CKAN_EDCF660F9D	http://dados.recife.pe.gov.br	36dd66e9-5662-4902-8858-46aa8db9ce6d	1517	NO_ENTIDADE	OK	1000	1000
 JO76_CKAN_EDCF70AAC9	https://api.neso.energy	0a4e2125-5e97-4c28-b707-056c7f295419	1566		OK	1566	1566
 JO76_CKAN_EDD49521BE	https://data.qld.gov.au	cc1d89d3-5557-4c06-ab5f-17d6d3b1cfb1	2462	Page	OK	2462	2463
 JO76_CKAN_EDDE9E7A4C	https://data.gov.gr	34bff23a-5279-455c-bf14-2247eb2d6227	6	EKBASE	OK	6	6
@@ -16738,7 +16536,6 @@ JO76_CKAN_EE29D06F2D	https://podatki.gov.si	00058b3e-00a3-44f4-92b8-3cef50c5fe44
 JO76_CKAN_EE2A2862A4	https://data.gov.il	9921a347-8466-4ef4-81f9-22523c5c4632	1215	שם ישוב	OK	1215	1215
 JO76_CKAN_EE2A2CBEFC	https://africaopendata.org	47fcd2c1-2af7-4f33-a00b-e64b64d13dbb	15750	NAMBA YA SHULE	OK	3000	3001
 JO76_CKAN_EE2FC52AF6	https://data.ok.gov	c37c1b62-b874-4ecb-9fc3-97ca9a8b839f	4		OK	4	4
-JO76_CKAN_EE33DC715D	http://dados.recife.pe.gov.br	43991b73-2ab5-4d4c-b9fb-ffe0f1453700	212579		OK	1500	1501
 JO76_CKAN_EE3559B17E	https://discover.data.vic.gov.au	fd1fa023-f388-57f9-bb34-adecfebea69b	20861		OK	3000	3001
 JO76_CKAN_EE42AD1CAD	https://admin.opendatani.gov.uk	ce5b5526-264a-441a-826a-1203d8a6ed79	19278		OK	3000	3001
 JO76_CKAN_EE4782D559	https://data.virginia.gov	9c56b9e2-21ec-45fb-8f02-e62bb60c6e52	2	RAILWAY_NM	OK	2	2
@@ -16830,11 +16627,9 @@ JO76_CKAN_EFAAB9E481	https://data.qld.gov.au	478e1d15-a7bb-475a-86ff-6a631df5c68
 JO76_CKAN_EFAAE7E7E1	https://data.gov.gr	5e95ccc0-4b02-4256-a72e-623b136f6749	34	Titlos Ekpompes	OK	34	34
 JO76_CKAN_EFAB58B6C5	https://data.gov.lv	2e789529-1032-4760-aa1e-dd1ceaa167be	35	CPV koda atšifrējums	OK	35	35
 JO76_CKAN_EFAE2911FB	https://opendata.com.pk	8ebf8283-e4ae-4b9f-8fa6-b8720c59a4f3	46	Division / District	OK	46	46
-JO76_CKAN_EFB0DC9DAF	https://catalogodatos.gub.uy	af817dc4-3116-4a98-b83d-0c1515b36e9c	182		OK	182	182
 JO76_CKAN_EFB814E27B	https://data.gov.ie	0de803e8-a826-4d18-a575-ee3a66097ae7	56		OK	56	56
 JO76_CKAN_EFC49501F2	https://catalog-data.city.kanazawa.ishikawa.jp	ea3b46a2-d2c9-48bb-9175-b6a033169de6	53		OK	53	53
 JO76_CKAN_EFC4C7A40A	https://data.gov.gr	b0e548cd-dc25-46d7-8074-e8a16f884c96	9992	Akte	OK	3000	3001
-JO76_CKAN_EFCD3ED2ED	https://catalogodatos.gub.uy	40f1d37e-4f82-4194-a210-fe0a2c9668d9	11	Cuidador	OK	11	11
 JO76_CKAN_EFD6BAD6D9	https://africaopendata.org	0889d3c3-7696-478f-9db0-ce599a23e5fb	84	District/Small Town Urban Water Authorities	OK	84	84
 JO76_CKAN_EFDAB2230D	https://discover.data.vic.gov.au	c2086d4d-1061-4810-9464-6a7abebab415	19	Key performance indicator	OK	19	19
 JO76_CKAN_EFE9786034	https://catalog-data.city.kanazawa.ishikawa.jp	087bba58-fbcd-48a3-a9af-3824f339d4e1	198		OK	198	198
@@ -16852,7 +16647,6 @@ JO76_CKAN_F005BB575E	https://dati.comune.milano.it	76e1386c-4a32-405a-bf11-347b2
 JO76_CKAN_F009E76FD6	https://data.gov.il	8ac70e4e-1eca-4b8b-95f0-0bf9d0982523	6328		OK	3000	3001
 JO76_CKAN_F00D107476	https://opendata.ugr.es	13dc982b-28e9-454e-8cb2-aa2974462cf3	50	Actuaciones	OK	50	50
 JO76_CKAN_F015BF74A2	http://dados.recife.pe.gov.br	c335dc09-38e3-4c10-91ec-fa1d0ae7f03a	360691		OK	1500	1501
-JO76_CKAN_F019B174A3	https://data.gov.il	b7cf8f14-64a2-4b33-8d4b-edb286fdbd37	1272	שם_ישוב	OK	1272	1272
 JO76_CKAN_F01BF2F9E2	http://dados.recife.pe.gov.br	76472250-3361-4ac4-8c8c-9607743b4c86	305652		OK	1500	1501
 JO76_CKAN_F023090087	https://data.ontario.ca	b6bfd1a2-ae32-497e-9c74-1b5969770c6a	259	Last Name	OK	259	259
 JO76_CKAN_F02A5B46F9	https://dati.comune.milano.it	13169565-2a5b-4ab4-b716-508e5f113e0f	12516		OK	3000	3001
@@ -16880,7 +16674,6 @@ JO76_CKAN_F07C1FE58A	https://admin.opendatani.gov.uk	ec6a46e1-871a-4c33-a570-68e
 JO76_CKAN_F07FD4174F	https://catalog-data.city.kanazawa.ishikawa.jp	40d5cb96-62c8-4e41-9f93-a6d5068ed2cf	198		OK	198	198
 JO76_CKAN_F088FDFFEC	https://catalog-data.city.kanazawa.ishikawa.jp	3b20c032-138b-4a4a-b43a-64a6b6e80958	865	町丁名	OK	865	865
 JO76_CKAN_F0891BF702	https://africaopendata.org	351b37d1-27eb-4518-961e-2f28e6a2702b	25	Region	OK	25	25
-JO76_CKAN_F08CE82D73	https://dados.prefeitura.sp.gov.br	829632c3-e2e8-4b11-b3a3-3a41c7448a8c	1000	Nome completo	OK	1000	1000
 JO76_CKAN_F08DDE79C2	https://catalog.data.metro.tokyo.lg.jp	c4a15fee-5e31-41f7-b6a8-c6cb9ec47605	73	和暦（年次）・(各年1月1日)	OK	73	73
 JO76_CKAN_F097107482	https://data.gov.il	dadb68b2-ed9f-45e6-b41b-80b23f72ec20	2	ORIGIN	OK	2	2
 JO76_CKAN_F097473A3D	https://www.datosabiertos.gob.pa	9221a533-d6cb-4090-93ee-b95b1cf58eb3	4	Administradoras de InversiC/n de Fondos de JubilaciC/n y Pensio	OK	4	4
@@ -16905,7 +16698,6 @@ JO76_CKAN_F0E0D7A27F	https://dati.comune.milano.it	e69b3d33-ea8d-4932-b35c-7f8d3
 JO76_CKAN_F0E6C98170	https://discover.data.vic.gov.au	4192d311-eddb-4acd-90f4-bfb57bb090da	3	Financial statements	OK	3	3
 JO76_CKAN_F0E7D2BAAC	https://opendata.com.pk	09c1c8bd-0f43-42ef-9641-0249bbf7fdb5	10		OK	10	10
 JO76_CKAN_F0E9175858	https://datos.madrid.es	209548-736-censo-locales-historico-csv	221074	desc_vial_edificio	OK	3000	3001
-JO76_CKAN_F0F38A8539	https://data.opendevelopmentcambodia.net	2c49b7f7-df46-4486-9cec-d5bd07e2f96f	4	Average monthly income per person by sector	OK	4	4
 JO76_CKAN_F0F390563C	https://discover.data.vic.gov.au	942a5805-9ba7-5073-bfde-6fb7b968f817	20	description	OK	20	20
 JO76_CKAN_F0F75AE187	https://data.gov.ie	d68dd981-f619-4a11-8a77-d3f95ed8101d	5608		OK	3000	3001
 JO76_CKAN_F11A53D8D9	https://www.offenesdatenportal.de	941bf173-2357-4832-9b00-1fe91fab53f4	8		OK	8	8
@@ -16921,7 +16713,6 @@ JO76_CKAN_F128012EA3	https://data.gov.gr	b0b39f62-162f-4443-9fba-65f63bcc09bf	14
 JO76_CKAN_F12B82CE7E	https://ckan0.cf.opendata.inter.prod-toronto.ca	3ad8e86d-f166-4279-85e8-69b752248c16	174	IBMS Address	OK	174	174
 JO76_CKAN_F12BE32DB6	https://data.wprdc.org	83b2018d-70e5-4bad-b99d-89781f7425ed	394	NAMELSAD	OK	394	394
 JO76_CKAN_F12C4DC4A5	https://data.ontario.ca	c72df879-4b2e-4ae1-a6b5-febc153d9fca	2881		OK	2881	2882
-JO76_CKAN_F12F33DC6A	https://catalogodatos.gub.uy	75aba247-8cf5-4748-8e2f-2556b451b12f	240		OK	240	240
 JO76_CKAN_F13451A259	https://data.milwaukee.gov	2302dca5-4592-4bb0-97d9-5fbfca880ae3	1816	Id	OK	1816	1816
 JO76_CKAN_F134945A7E	https://opendata.com.pk	53523d27-a6c7-4192-8cb6-391c87e3d07c	305		OK	305	305
 JO76_CKAN_F137AE3D03	https://data.smartdublin.ie	4b73844e-a5f8-41dc-a61a-648b91e1a6bf	2027747		OK	3000	3001
@@ -16974,7 +16765,6 @@ JO76_CKAN_F1F54FE2B7	https://data.gov.ie	e8c882d8-52bf-45c8-8d75-21b24dc64ca8	71
 JO76_CKAN_F204ADBEF3	https://gifu-opendata.pref.gifu.lg.jp	50e2d63f-b336-4307-9c8b-4bbaeaeb5613	902	名称	OK	902	902
 JO76_CKAN_F205923C5D	https://www.opendata.nhs.scot	27a72cc8-d6d8-430c-8b4f-3109a9ceadb1	2025		OK	2025	2026
 JO76_CKAN_F205B8A619	https://catalogodatos.gub.uy	32ba3544-b7b5-4fca-9b6d-99d952009464	750		OK	750	750
-JO76_CKAN_F208E6E92F	https://catalogodatos.gub.uy	79dc65a7-127c-46ee-a446-021729444b0f	10	Motivos	OK	10	10
 JO76_CKAN_F20D6E7480	https://admin.opendatani.gov.uk	a28db795-431c-4881-8616-ddeeda719aab	3378	HRG Label	OK	3000	3001
 JO76_CKAN_F20DAEC248	https://data.ok.gov	ef3920d9-f501-452f-81a6-7c59837f323b	1241	Class-Fund Description	OK	1241	1241
 JO76_CKAN_F2109549F1	https://africaopendata.org	c6463b76-1522-4399-9d70-88900e2ac2c3	15750	NAME	OK	3000	3001
@@ -17013,7 +16803,6 @@ JO76_CKAN_F26267484B	https://admin.opendatani.gov.uk	a7b9ce74-4dac-4866-9695-fa9
 JO76_CKAN_F26D33D23F	https://geoscience.data.qld.gov.au	geo-doc1302457-cr122731	26		OK	26	26
 JO76_CKAN_F26EF9F9C1	https://data.ok.gov	9cc07fff-442b-4f7f-adfa-ce142ab80644	1095	Class Description	OK	1095	1095
 JO76_CKAN_F27125C7AA	https://catalog-data.city.kanazawa.ishikawa.jp	f24ca7f4-be6c-4c9c-b809-814782feb41d	84		OK	84	84
-JO76_CKAN_F27726A93E	https://data.opendevelopmentcambodia.net	c9981aa1-78e8-4f22-863b-d4ea4000ecd1	106	school_nam	OK	106	106
 JO76_CKAN_F278A6CA41	https://opendata.com.pk	0f3a4f5b-b077-47ad-9cf9-d2e3325ab025	1	Province	OK	1	1
 JO76_CKAN_F27DB5E28B	https://data.data4citizen.jp	846e03c7-8121-4a75-8cf8-edd379a6f791	36		OK	36	36
 JO76_CKAN_F28032A51F	https://data.gov.ie	98752a68-dd3c-4099-950f-ce591127c540	12584	Townlands	OK	3000	3001
@@ -17039,7 +16828,6 @@ JO76_CKAN_F2B64AC676	https://opendata.hawaii.gov	b399a9bc-9318-419c-a2d4-3132828
 JO76_CKAN_F2B778F804	https://data.ca.gov	ce211c51-05a2-4a7c-be18-298099a0dcd2	468275	StationName	OK	3000	3001
 JO76_CKAN_F2BB198453	https://www.opendata-hro.de	25b53a1e-01ed-42e9-97f9-8665ae951ce2	921	vorname	OK	921	921
 JO76_CKAN_F2BDAEF430	https://data.opendevelopmentcambodia.net	bd4a51cd-2506-4b41-8adc-8008ee4bacf3	366	name_of_ic	OK	366	366
-JO76_CKAN_F2C27DFEBC	https://catalogodatos.gub.uy	5bddf317-b5e8-4c71-bcfc-799fb3254151	17		OK	17	17
 JO76_CKAN_F2C76DCD3B	http://dados.recife.pe.gov.br	ade58fbf-d2a8-4e0b-bf1d-759e2e409788	332815		OK	1500	1501
 JO76_CKAN_F2C78580F2	https://data.qld.gov.au	b7edb448-04b0-4f1d-804f-c30f298e0260	4	Name of Recipient	OK	4	4
 JO76_CKAN_F2C8437E24	https://www.datosabiertos.gob.pa	8ab30fdc-700b-458b-aa68-57787535fe8f	17		OK	17	17
@@ -17058,7 +16846,6 @@ JO76_CKAN_F2F0BD9394	https://gifu-opendata.pref.gifu.lg.jp	7e34e74a-5867-4ce3-8e
 JO76_CKAN_F2F52D1B5C	https://data.gov.gr	c8e7e165-b13a-4593-9863-c15cc010818b	3	Parakhorese demosion ektaseon pros ulopoiese skopon koines ophe	OK	3	3
 JO76_CKAN_F2F642DF7E	https://data.ok.gov	40a8c1c4-01f3-4957-9b4c-69872cd28a35	8		OK	8	8
 JO76_CKAN_F2F76CE371	http://dados.recife.pe.gov.br	a180cc4a-14fc-4e9e-82ce-937048a85409	246230		OK	1500	1501
-JO76_CKAN_F301D6FC96	https://data.milwaukee.gov	0029d91a-53d7-4910-8d41-1faa7e90dd41	27		OK	27	27
 JO76_CKAN_F301E1D259	https://data.milwaukee.gov	59dc4164-b490-4a67-b68b-00488723a34b	327		OK	327	327
 JO76_CKAN_F30340934C	https://admin.opendata.dk	be9d26bd-7c72-4230-84df-8252ba079064-csv	1		OK	1	1
 JO76_CKAN_F307DFF7EB	https://www.opendata.nhs.scot	e22e4207-8aca-44db-bcd0-2e2b94f2e41e	70		OK	70	70
@@ -17098,7 +16885,6 @@ JO76_CKAN_F35A39B47A	https://api.neso.energy	83809a38-17f3-4a79-98e3-55a080d205f
 JO76_CKAN_F363A35AE6	https://dados.prefeitura.sp.gov.br	e0e88ba3-4f08-49e3-8ec6-d512099330f7	19000	NOME	OK	3000	3001
 JO76_CKAN_F365FF0061	https://catalog-data.city.kanazawa.ishikawa.jp	27a96bf2-f953-4ab8-af3e-4d3fc866dac4	59		OK	59	59
 JO76_CKAN_F369DCA2AD	https://api.neso.energy	835d50b9-2d7c-4318-bd04-c7f94b149041	20	Unit	OK	20	20
-JO76_CKAN_F37116B2D7	https://catalogodatos.gub.uy	6114c132-3b0d-42b3-9f09-a98475b150c6	6	Días por semana	OK	6	6
 JO76_CKAN_F3749CC074	https://admin.opendatani.gov.uk	a278a6a3-ff0a-4495-8d7a-ae8a91526f3a	6281		OK	3000	3001
 JO76_CKAN_F375BD066A	https://data.ontario.ca	3df60172-a663-4c8f-a0b2-b7d2aa42e139	143		OK	143	143
 JO76_CKAN_F37EB5972E	https://data.gov.ie	08fd6a94-0d3c-48a5-a68a-6f8678b4720e	18	Area	OK	18	18
@@ -17132,7 +16918,6 @@ JO76_CKAN_F3BB0E2364	https://datosabiertos.navarra.es	0d3a86f0-a34a-4971-9463-74
 JO76_CKAN_F3BE79898D	https://data.ontario.ca	23cbb307-185e-4c71-a075-099a463eaab9	7	Trusts and Miscellaneous Statements	OK	7	7
 JO76_CKAN_F3C452368C	https://data.smartdublin.ie	d6298d23-0351-469d-959f-0859eaec35b7	8	!table	OK	8	8
 JO76_CKAN_F3C9B530ED	https://catalog.data.metro.tokyo.lg.jp	3884db1b-e8ec-40b3-94cd-1b043e68b288	7	主な出火原因	OK	7	7
-JO76_CKAN_F3CA4842FA	http://dados.recife.pe.gov.br	5705fb50-958e-4af3-a132-5457b36d8139	1050	ID_GESTOR	OK	550	550
 JO76_CKAN_F3CB504D18	http://dados.recife.pe.gov.br	a5b295c0-e2d5-4637-bc04-6e75352f72a3	106164		OK	1500	1501
 JO76_CKAN_F3CD652DAF	https://data.chhs.ca.gov	519af6e5-80c7-49b4-86d0-b05463838021	150		OK	150	150
 JO76_CKAN_F3CE9D8410	https://dados.es.gov.br	f07af7e6-80f1-4726-b938-632123dfe30e	589316		OK	3000	3001
@@ -17254,7 +17039,6 @@ JO76_CKAN_F58C86F92F	https://data.gov.il	ac080ca8-48d0-41c5-a9c5-6f46023ef56e	50
 JO76_CKAN_F58CB94FF8	https://api.neso.energy	aba2f13c-39ed-4991-a28b-288c94f1b800	138353		OK	3000	3001
 JO76_CKAN_F58CF59B59	https://donnees.ville.montreal.qc.ca	83b36089-560c-445a-bad4-7c47ef834da2	1928		OK	1928	1928
 JO76_CKAN_F58F3FC66D	https://data.ok.gov	adcb0d65-fef9-4f78-a0bc-9d0e61ac6889	6		OK	6	6
-JO76_CKAN_F5930E7A4E	https://data.opendevelopmentcambodia.net	4c157ab5-a7f5-4e1e-a135-9ae08b991849	9	dis_name	OK	9	9
 JO76_CKAN_F597BA60B4	https://data.ok.gov	dd27543c-d7ab-4ebf-8262-8e441491980b	5		OK	5	5
 JO76_CKAN_F59A26C254	https://dati.comune.milano.it	47ce8007-498c-449c-a458-97f5a05daf1e	43	Gruppo	OK	43	43
 JO76_CKAN_F59CB4F62E	https://ckan.pf-sapporo.jp	74dff4c7-5030-47fa-9e21-2a7962d84b7a	236		OK	236	236
@@ -17360,7 +17144,6 @@ JO76_CKAN_F722C36725	https://data.gov.il	63d0ac1a-2329-498a-b723-d02ef29a4c81	18
 JO76_CKAN_F72468669D	https://opendata.aragon.es	13158eb9-800b-4bf3-85db-fbb615a9f83b	19		OK	19	19
 JO76_CKAN_F7272555E5	https://data.ontario.ca	bf452ec7-678e-4783-a7e1-9f36f0e05440	15571	Bénéficiaire	OK	3000	3001
 JO76_CKAN_F72C66C350	https://data.qld.gov.au	7c83495e-b49a-4222-9398-20ca46098b55	125	Contract description/name	OK	125	125
-JO76_CKAN_F72D61C352	http://dados.recife.pe.gov.br	b9ca3810-bda7-40ab-a78f-d7abee2e4105	273529		OK	1500	1501
 JO76_CKAN_F72E351D5F	https://data.ontario.ca	156da244-f8ba-47a2-9390-1bc5d7e2cad2	276		OK	276	276
 JO76_CKAN_F72FBDE247	https://data.opendevelopmentcambodia.net	306f2227-7e1c-46d1-8ddf-425782d7940e	12		OK	12	12
 JO76_CKAN_F736B3F847	http://dados.recife.pe.gov.br	efe6fb9e-69c6-4a5c-a829-8c59473c82a9	18	especificacao	OK	18	18
@@ -17408,7 +17191,6 @@ JO76_CKAN_F7E60549F7	https://data.virginia.gov	ead21ea8-3593-4048-8ed9-f5c0428e2
 JO76_CKAN_F7EEE0C662	https://ckan.pf-sapporo.jp	0994209a-80de-44f8-8708-060be25e8f0e	236		OK	236	236
 JO76_CKAN_F7F2E579F6	https://dados.prefeitura.sp.gov.br	184f93cc-9ab4-4047-8095-d1c0fa39ce6a	103	Distrito	OK	103	103
 JO76_CKAN_F7F5C43E0E	https://catalogodatos.gub.uy	cee14c73-78ad-4af4-bf49-e1649ea15a56	81	INCISO	OK	81	81
-JO76_CKAN_F7F833F515	https://catalogodatos.gub.uy	a73becc8-0b39-4c9e-be49-8f3785ebab96	57	departamento	OK	57	57
 JO76_CKAN_F7F992E53D	https://catalog-data.city.kanazawa.ishikawa.jp	1d4e621e-8982-4036-b385-be4a5e049326	4457	事項	OK	3000	3001
 JO76_CKAN_F7FD4C494D	https://data.milwaukee.gov	72c00ff2-196d-4c97-90d0-c42f55bb193f	3159	Id	OK	3000	3001
 JO76_CKAN_F7FD939221	https://data.ok.gov	7b74fea8-1f31-4515-8606-016ede0d4b7c	7		OK	7	7
@@ -17424,7 +17206,6 @@ JO76_CKAN_F80DDBC225	https://dados.prefeitura.sp.gov.br	5fb53d3e-9a04-4248-842a-
 JO76_CKAN_F81073E6D7	https://data.boston.gov	bfdeffc7-ab5e-4e28-9561-d4e84c9674e4	1491	Project_Name	OK	1491	1491
 JO76_CKAN_F8114FA537	https://data.gov.lv	45423211-260a-4b0b-9002-2d30b45562d1	45		OK	45	45
 JO76_CKAN_F812B685C9	https://dados.es.gov.br	0bce288d-e1de-46eb-aa7f-49931054b10d	2370		OK	2370	2371
-JO76_CKAN_F813E973EB	https://catalogodatos.gub.uy	5e052c51-ee20-462d-98d8-ca18ac7cc57a	12		OK	12	12
 JO76_CKAN_F818BC8D7A	https://opendata.com.pk	c1e14d3e-324a-488c-bf84-43be8c68e76a	35		OK	35	35
 JO76_CKAN_F81E670532	https://admin.opendatani.gov.uk	1a32e5c2-903f-4fc2-a01d-7104bb3a103a	2		OK	2	2
 JO76_CKAN_F81EA02E39	https://api.neso.energy	2057abe9-465d-4ca0-84d1-ec67e9cdb7c8	979		OK	979	979
@@ -17569,7 +17350,6 @@ JO76_CKAN_FA3559ECB9	http://dados.recife.pe.gov.br	a1b28cfe-1a02-4a02-9ea0-1375e
 JO76_CKAN_FA35FE6562	https://africaopendata.org	d4703a57-3fa1-4464-a459-683e3dfc5e04	14908	NAME	OK	3000	3001
 JO76_CKAN_FA36C82FB9	https://opendata.com.pk	2e163181-e7cb-4f2a-8fe8-4a00f9a6e3a5	46	Province/division/ district	OK	46	46
 JO76_CKAN_FA38289952	https://podatki.gov.si	177be359-cc4c-4c60-91e7-03354cadbfd9	5356		OK	3000	3001
-JO76_CKAN_FA40DA7DC8	https://data.milwaukee.gov	30ad5403-40ab-4ee4-8086-406be24bddfc	32		OK	32	32
 JO76_CKAN_FA4185AE91	https://www.opendata.nhs.scot	5f91ec4d-d96e-40c9-b69a-7e087e5e6414	390		OK	390	390
 JO76_CKAN_FA477447F3	https://data.ontario.ca	feaa1663-1067-495a-b8ff-a6de5feeb9f5	110	Taxable Income Brackets	OK	110	110
 JO76_CKAN_FA4F7CC87D	https://gifu-opendata.pref.gifu.lg.jp	512666a8-eed3-46c8-acdd-4773c62888f3	44		OK	44	44
@@ -17601,16 +17381,13 @@ JO76_CKAN_FA9D748045	https://data.milwaukee.gov	15a05eaf-64f9-43b8-9e96-8ab7cc99
 JO76_CKAN_FA9F2EB9FB	https://data.opendevelopmentcambodia.net	03cac822-e857-4748-bacd-97a9f9cb8c6c	25	province	OK	25	25
 JO76_CKAN_FAA0822EF6	https://www.datosabiertos.gob.pa	c1169c08-11b7-4894-a037-9f5654eef70c	62	Nombre del Banco	OK	62	62
 JO76_CKAN_FAA2361A4C	https://data.virginia.gov	403ff045-0f17-40f7-a839-e873d5ce3a56	26	Start Label	OK	26	26
-JO76_CKAN_FAA483025C	https://catalogodatos.gub.uy	6d99db87-b9ac-4009-9c8c-3985751765f8	190		OK	190	190
 JO76_CKAN_FAA4D5CDCC	https://data.virginia.gov	7e886a8c-c0b9-4d01-978c-f83721bf175c	292	Program Name	OK	292	292
 JO76_CKAN_FAA7F8D787	https://catalogodatos.gub.uy	0822ccc2-684c-4334-8144-23c70b982e1d	3	Nombre Inciso	OK	3	3
 JO76_CKAN_FAAB85BC36	https://africaopendata.org	44eb885d-f5b8-4865-8c6e-77847a424922	52	Region	OK	52	52
 JO76_CKAN_FAACADA382	https://data.virginia.gov	c5291801-c8c4-4a03-9947-1f1e07424c59	2807		OK	2807	2808
 JO76_CKAN_FAAD1AD0A9	https://opendata.com.pk	f5ef63c3-ad5f-401e-b3ca-914acd5ba837	46	Province/ division/district	OK	46	46
-JO76_CKAN_FAAEEF9890	https://catalogodatos.gub.uy	fdc1c424-95ae-4f37-8428-257a17fe19f5	3	Trabaja/ó	OK	3	3
 JO76_CKAN_FAB189115F	https://gifu-opendata.pref.gifu.lg.jp	cc791d07-b8e1-40cf-8f4b-9f121d82ecb6	3	データ名称	OK	3	3
 JO76_CKAN_FAB2D79130	https://data.virginia.gov	e949fb64-f0ec-4bf1-806f-92b6830668fc	3642150	Destination County	OK	3000	3001
-JO76_CKAN_FAB8E4AD64	https://data.gov.gr	49fd19d4-8169-48fc-a042-c86e4a9143ab	6	Stokhos	OK	6	6
 JO76_CKAN_FAB92548FF	https://www.datosabiertos.gob.pa	8c9c2aa7-2863-4220-a8db-3a12ac958147	4		OK	4	4
 JO76_CKAN_FABB198BBE	https://api.neso.energy	f012de08-b258-408b-bc41-f885e183f97f	1728		OK	1728	1728
 JO76_CKAN_FAC900E4B1	https://opendata.com.pk	b37f247f-170c-48be-9093-12ab69d9a627	13	Month	OK	13	13
@@ -17703,7 +17480,6 @@ JO76_CKAN_FC113BCBA0	https://data.gov.ie	bb99e7df-c500-4616-aee4-0b32e5385180	20
 JO76_CKAN_FC19739AB8	https://admin.opendata.dk	51132ab0-55e2-460c-99a9-d34c91989279	10276		OK	3000	3001
 JO76_CKAN_FC1A45C855	http://dados.recife.pe.gov.br	fe90f85a-e0f6-4580-8003-130b9e2f71b0	2	nome_oficial	OK	2	2
 JO76_CKAN_FC1DB38F24	https://africaopendata.org	55921013-ec82-4a23-a1bc-98368cf9bdf2	48		OK	48	48
-JO76_CKAN_FC1FB8E7DF	http://dados.recife.pe.gov.br	fe8bcd7d-2010-42f3-b0f7-ff26644012a1	301067		OK	1500	1501
 JO76_CKAN_FC2383FF99	https://gifu-opendata.pref.gifu.lg.jp	31b5dbb1-8887-4826-9942-3cbc08398f0e	44		OK	44	44
 JO76_CKAN_FC2D7BD0E0	https://data.virginia.gov	acf78838-31d0-48f3-b731-3fadb69e8a5a	937601	Route Signing	OK	3000	3001
 JO76_CKAN_FC2F3924DB	https://dati.comune.milano.it	258f3f16-198b-49fe-b9bf-aa31934ede32	8	Categoria	OK	8	8
@@ -17799,7 +17575,6 @@ JO76_CKAN_FD391B9BBD	https://africaopendata.org	736bdd02-65de-4070-80df-21327fd5
 JO76_CKAN_FD392D9D6A	https://data.opendevelopmentcambodia.net	10b01a7a-f6ae-417f-8f28-75184f64dd96	25	hrpcode	OK	25	25
 JO76_CKAN_FD39704200	https://opendata.muenchen.de	4dba28f0-bb46-45fb-9e1e-e8cf22085f2e	186		OK	186	186
 JO76_CKAN_FD401AFC4D	https://dados.prefeitura.sp.gov.br	f202c325-4b91-4c45-be55-e411ef5dee9e	33480	NOME	OK	3000	3001
-JO76_CKAN_FD42107FE3	https://www.datosabiertos.gob.pa	a343effd-f5c5-48e2-a288-085ac6856daa	45	SECCION	OK	45	45
 JO76_CKAN_FD4262F93B	https://data.qld.gov.au	773bd14f-2789-41f3-ac01-837bbde6c5a0	1713	Page	OK	1713	1713
 JO76_CKAN_FD427CDF4C	https://data.data4citizen.jp	20d0cf17-a0eb-4d02-a65f-0fc5581a2148	1428		OK	1428	1428
 JO76_CKAN_FD4521AB99	https://data.opendevelopmentcambodia.net	3fdcba94-1270-4e72-8d8e-ee516f0bf1bb	73	Toan bo cac xa vung dan toc thieu so	OK	73	73
@@ -17809,7 +17584,6 @@ JO76_CKAN_FD4FFA8C33	https://catalog-data.city.kanazawa.ishikawa.jp	324ec668-5c7
 JO76_CKAN_FD50D5F4F0	https://data.gov.il	6f121a68-f4ea-4108-ad0c-8c307c0bf6c3	75121		OK	3000	3001
 JO76_CKAN_FD5674A853	https://www.offenesdatenportal.de	a2f576d7-f04f-40b7-ba3c-4c8d226190a5	101		OK	101	101
 JO76_CKAN_FD5713A8F4	https://africaopendata.org	c38ab259-7718-4f47-8d5b-642a102647e7	96	Management: Governance of Public Administration	OK	96	96
-JO76_CKAN_FD59546D9B	https://opendata.com.pk	6e7a48f3-a769-476d-aa6b-59801a713822	10		OK	10	10
 JO76_CKAN_FD5B3D3D11	https://datosabiertos.navarra.es	e1493a1f-aab0-4855-948c-181d28e508e1	696	Descripcion radicacion	OK	696	696
 JO76_CKAN_FD5D0ED4E1	https://opendata.com.pk	911d972e-1e61-44ab-b601-8084756759ba	18	Region/Province	OK	18	18
 JO76_CKAN_FD5EBFA3E4	https://data.gov.gr	abd8c6ca-a6c4-4da0-a681-8dc3f09324b3	190		OK	190	190
@@ -17839,7 +17613,6 @@ JO76_CKAN_FDAB3E2AD9	https://opendata.city.minato.tokyo.jp	99250b74-40d9-436c-a2
 JO76_CKAN_FDB1668480	http://dados.recife.pe.gov.br	b7c0476a-f252-4be6-b28a-f9b372d9e824	58644	logradouro_residencia	OK	1500	1501
 JO76_CKAN_FDB25B42DE	https://data.virginia.gov	402b97df-428e-4cdf-8a3d-d77b52df5a45	3341	Fdt_Sta_Id	OK	3000	3001
 JO76_CKAN_FDB5139F8D	https://www.opendata.nhs.scot	bd7aa5c9-d708-4d0b-9b28-a9d822c84e34	1118777	BNFItemDescription	OK	3000	3001
-JO76_CKAN_FDB5796CC0	https://catalogodatos.gub.uy	6f2b3435-1030-4101-a41a-31cac66d3162	14	Tramo de edad	OK	14	14
 JO76_CKAN_FDBEB5CBC8	https://data.ca.gov	f8dcda5d-0c6d-4c70-b5f5-6716adcf6ffc	3001		OK	3000	3001
 JO76_CKAN_FDC1F4638D	https://data.gov.lv	6091ba1a-9fef-40a2-baea-7e64252b1b1e	36	CPV koda atšifrējums	OK	36	36
 JO76_CKAN_FDC202EBC6	https://catalog.data.metro.tokyo.lg.jp	5c4edea7-425f-4f46-9051-b592335b2b12	46	年平均・月・前年同月比	OK	46	46
@@ -17862,7 +17635,6 @@ JO76_CKAN_FE06943569	https://opendata.aragon.es	9c30de06-50a2-42a5-a0a2-5b5684f5
 JO76_CKAN_FE0DDF1E8C	https://data.opendevelopmentcambodia.net	d9d27198-120d-4ba7-9d21-e15e1c3da0ad	197	Name	OK	197	197
 JO76_CKAN_FE1462FCCD	https://datos.madrid.es	209548-542-censo-locales-historico-csv	6613	DESC_NOMBRE	OK	3000	3001
 JO76_CKAN_FE154D445F	https://data.milwaukee.gov	f6d4be25-3521-400e-873a-719f39c016c3	3		OK	3	3
-JO76_CKAN_FE1B4D5BBC	https://dados.prefeitura.sp.gov.br	a66f443c-92bf-4c71-bb5f-655298aeddc5	5228	Ds_Projeto_Atividade	OK	3000	3001
 JO76_CKAN_FE1C3C9781	https://datos.madrid.es	209548-41-censo-locales-historico-csv	223175	rotulo	OK	3000	3001
 JO76_CKAN_FE1DE145AA	https://data.smartdublin.ie	c05a7b98-8a7a-4ae6-8e73-bd35bf6840c0	2086	Address Line 1	OK	2086	2087
 JO76_CKAN_FE1F7B6902	https://data.wprdc.org	08c150ee-5bd6-4121-9db5-3cf5a189036b	42	TName	OK	42	42

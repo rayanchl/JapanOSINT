@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 183141 sources)
+# collector census - ./bin/japanosint --collector-census (registry 182420 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -616,9 +616,9 @@ hp3b74_socrata_population	260	open-data:260
 hp3b74_socrata_safety	467	open-data:467
 hp3b74_socrata_telecom	51	open-data:51
 hp3b74_socrata_transport	985	open-data:985
-hp3b75_ckan	17992	open-data:17992
-hp3b76_ckan	18000	open-data:18000
-hp3b77_ckan	18000	open-data:18000
+hp3b75_ckan	17787	open-data:17787
+hp3b76_ckan	17772	open-data:17772
+hp3b77_ckan	17712	open-data:17712
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8
