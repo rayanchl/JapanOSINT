@@ -117,8 +117,8 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
    `RIPESTAT_WHOIS_LOOKUP`, `RIPESTAT_ABUSE_CONTACT_LOOKUP`,
    `RIPESTAT_PREFIX_OVERVIEW_LOOKUP`, `RIPESTAT_ADDRESS_HIERARCHY_LOOKUP`,
    `RIPESTAT_REVERSE_DNS_LOOKUP`, `DK_CVR_LOOKUP`. Live: 193.0.6.139 →
-   2 members, 15 records. A fused run still fetches once per member (there
-   is no cross-row response cache).
+   2 members, 15 records. (Since 2026-12-08 a fused run fetches the
+   endpoint once — see 6.)
 2. **WEKO3 routes when provable.** Every IRDB record must name a member
    repository in dc:source, directly or through a handle resolved one by one
    via the Handle.net API (≤ 40 per run, ≤ 1,000 records). Live: a title held
@@ -160,9 +160,17 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
    clean; `make tools-selftest` passes. `docs/manifest-drift-2026-12-07.tsv`
    is the record of the drift BEFORE the mirror.
 
+6. **One fetch per fused endpoint** (2026-12-08). A per-run response memo
+   on the HTTP client (`http_memo_new`, keyed on method, effective URL,
+   every header and the body; only completed 2xx answers; never outlives
+   the run) is attached to every platform run; fused twins run in sequence,
+   so the second reads the first's answer. Live on 193.0.6.139:
+   `RIPESTAT_WHOIS_LOOKUP` and `RIPESTAT_PREFIX_OVERVIEW_LOOKUP` each made one
+   request instead of two, records unchanged (15 and 2). Unit-tested in
+   `test_http_memo.c`.
+
 ## Open
 
-1. A response cache for fused twins, so one RIPEstat answer is fetched once.
-2. More families as they appear: the pattern table is in
+1. More families as they appear: the pattern table is in
    `core/source_family.c`; `test_source_family.c` holds a member floor per
    family so a pattern that stops matching fails the build.
