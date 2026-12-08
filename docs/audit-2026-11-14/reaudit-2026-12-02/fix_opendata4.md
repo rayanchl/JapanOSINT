@@ -40,3 +40,22 @@ Hosts that answer now (rows store): data.virginia.gov (HA_NOCOLLECTOR already), 
 - 401 hosts and go.gov.br "Acesso Negado": a credential or WAF question, needs the owner or a different network.
 - bndes / Jersey: the egress path resets TLS; a run from another environment would settle them (recorded as unmeasured, not dead).
 - Dead A rows were read by body on a sample per platform, not every row's body by hand.
+
+## teo-paysdelaloire re-read, 2026-12-08 (after the daily 429 reset at 00:00Z)
+
+All 31 TRANSIENT rows on `data.teo-paysdelaloire.fr` were run through the engine one at a time on a scratch
+database: all 31 answer (rc=0) and store records; verdict WORKS in `opendata-unplaced-recheck.tsv`. None is
+marked down.
+
+Two rows read the `/records` API, which stopped at 20 pages: `JO64_EUODS_42008CA09F` used 2,000 of
+1,233,000 and `JO64_EUODS_44F306E86C` 2,000 of 70,028 (each disclosed by a `collector-truncation-notice`).
+Both now read `/exports/json`, as the portal's other 29 rows do: 70,028 of 70,028 stored (92 s), and
+1,233,000 of 1,233,000 (378 s, inside the scheduler's 900 s run window) once the row's `timeout_ms` was raised
+from 40 s, which failed twice at the transport level before the export began, to the 300 s the portal's other
+large exports use.
+
+Metadata: the host's catalogue was fetched (pass 2, `od_publisher_categories.py fetch --table hp3b64_ods`, with
+only this host's 2026-12-06 `blocked` mark cleared). 29 rows are placed by the publisher's own category under
+the shipped pass-2 rules (environment 26, housing_planning 2, economy 1); 2 stay in `hp3b64_ods`
+(`Territoires` is uninformative; one `Environnement` row's title does not confirm it). Only these 31 lines of
+`opendata-publisher-categories.tsv` changed.
