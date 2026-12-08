@@ -59,3 +59,20 @@ only this host's 2026-12-06 `blocked` mark cleared). 29 rows are placed by the p
 the shipped pass-2 rules (environment 26, housing_planning 2, economy 1); 2 stay in `hp3b64_ods`
 (`Territoires` is uninformative; one `Environnement` row's title does not confirm it). Only these 31 lines of
 `opendata-publisher-categories.tsv` changed.
+
+## BNDES re-read, 2026-12-08
+
+`dadosabertos.bndes.gov.br` answers from the measuring container on 2026-12-08 (the TLS reset is gone). All
+79 UNREACHABLE rows on that host were run through the engine one at a time on scratch databases: all 79
+return rc=0 and store (43,644 records on the first pass). Verdict WORKS in `opendata-unplaced-recheck.tsv`;
+their 79 lines were deleted from `docs/down-sources.tsv` (rule 1b).
+
+14 of them stopped at the 20-page ceiling at 100 rows a page, each disclosed by a
+`collector-truncation-notice`; the true totals (`datastore_search limit=0`) run from 1,904 to 3,836,397.
+Those 14 now use the tree's large-CKAN shape (`limit=1000`, `page_size 1000`, `page_max 20`,
+`page_resume 1`, `sort=_id asc`; the host was measured honouring both the limit and the sort). Re-run:
+8 read in full in one run (1,904 to 11,653 records); 6 (24,031 to 3,836,397) read 20,000 a run and resume
+at the stored offset, so the whole table is read over successive weekly runs, each slice disclosed.
+
+`opendata.gov.je` (86 rows) still resets every TLS connect from here (TLS 1.2, 1.3 and HTTP/1.1 tried;
+plain HTTP answers 503). They stay on the down list as unmeasured from here rather than dead.
