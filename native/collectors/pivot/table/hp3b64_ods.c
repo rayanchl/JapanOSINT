@@ -766,7 +766,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_BD391004ED", .name = "data.teo-paysdelaloire.fr — Masses d'eau prioritaires des PAOT "
       "des Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Masses d'eau prioritaires des PAOT des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -4475,7 +4475,7 @@ static const hp_source HP3B64_ODS[] = {
 
   { .id = "JO64_EUODS_11598D42D4", .name = "data.teo-paysdelaloire.fr — Historique du parc de logements",
     .name_ja = "data.teo-paysdelaloire.fr — Historique du parc de logements",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_housing_planning", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -5391,7 +5391,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_A92CEED72E", .name = "data.teo-paysdelaloire.fr — Les OTEX du recensement agricole "
       "2020 à l'échelle EPCI en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Les OTEX du recensement agricole 2020 à l'échelle EPCI en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -6252,16 +6252,16 @@ static const hp_source HP3B64_ODS[] = {
       "Explore2 TRACC avec détail des points de simulation - Format "
       "statistiques",
     .name_ja = "data.teo-paysdelaloire.fr — Indicateurs de débits futurs Explore2 TRACC avec détail des points de simulation - Format statistiques",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_debits-futurs-statistiques-stations-pdl/records?limit=100&offset=0&order_by=resultat%2Ccode_territoire%2Ccode_point",
-    .array_path = "results",
+    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_debits-futurs-statistiques-stations-pdl/exports/json",
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
-    .timeout_ms = 40000,
+    /* the whole export, as this portal's other rows read it: the records API
+     * stopped at 2,000 of its rows on 2026-12-08 (a collector-truncation-notice) */
+    .timeout_ms = 300000,  /* a 1.2 M-row export: 40 s failed twice on 2026-12-08; this portal's other large exports run at 300 s */
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset "
       "'837810944_debits-futurs-statistiques-stations-pdl' "
@@ -7127,7 +7127,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_08EE94DF25", .name = "data.teo-paysdelaloire.fr — Prélèvements en eau et/ou rejets "
       "d'eau des établissements IREP",
     .name_ja = "data.teo-paysdelaloire.fr — Prélèvements en eau et/ou rejets d'eau des établissements IREP",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -8934,7 +8934,7 @@ static const hp_source HP3B64_ODS[] = {
       "Explore2 TRACC avec détail des points de simulation - Format "
       "narraTRACCs",
     .name_ja = "data.teo-paysdelaloire.fr — Indicateurs de débits futurs Explore2 TRACC avec détail des points de simulation - Format narraTRACCs",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -10766,7 +10766,7 @@ static const hp_source HP3B64_ODS[] = {
       "la Loire - Maille régionale & départementale - Historiques "
       "cumulés",
     .name_ja = "data.teo-paysdelaloire.fr — Demandes de raccordement en Pays de la Loire - Maille régionale & départementale - Historiques cumulés",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -12566,7 +12566,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_CE1E47E7D5", .name = "data.teo-paysdelaloire.fr — SEM - Suivi complémentaire des "
       "étiages en Mayenne",
     .name_ja = "data.teo-paysdelaloire.fr — SEM - Suivi complémentaire des étiages en Mayenne",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -13459,7 +13459,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_6546294910", .name = "data.teo-paysdelaloire.fr — Installations de valorisation du "
       "biogaz en projet en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Installations de valorisation du biogaz en projet en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18051,7 +18051,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_B135EDF323", .name = "data.teo-paysdelaloire.fr — Empreinte carbone des habitants des "
       "Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Empreinte carbone des habitants des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -18957,7 +18957,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_603B97766B", .name = "data.teo-paysdelaloire.fr — Enveloppes de la taxe GEMAPI en Pays "
       "de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Enveloppes de la taxe GEMAPI en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_economy", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -19885,7 +19885,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_1340EE3364", .name = "data.teo-paysdelaloire.fr — Projets de solutions d'adaptation "
       "fondées sur la nature (SAFN) en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Projets de solutions d'adaptation fondées sur la nature (SAFN) en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -22677,7 +22677,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_EF089F55F5", .name = "data.teo-paysdelaloire.fr — [RARE] [Back-office] Structure "
       "Collecte OMR",
     .name_ja = "data.teo-paysdelaloire.fr — [RARE] [Back-office] Structure Collecte OMR",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -25364,15 +25364,15 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_44F306E86C", .name = "data.teo-paysdelaloire.fr — [RARE] Organisation nationale de la "
       "compétence Collecte des Ordures Ménagères Résiduelles (OMR)",
     .name_ja = "data.teo-paysdelaloire.fr — [RARE] Organisation nationale de la compétence Collecte des Ordures Ménagères Résiduelles (OMR)",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_rare_comp_omr_national/records?limit=100&offset=0",
-    .array_path = "results",
+    .url = "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets/837810944_rare_comp_omr_national/exports/json",
+    .array_path = ".",
     .interval = 604800,
-    .page_param = "offset",
-    .page_size = 100,
+    /* the whole export, as this portal's other rows read it: the records API
+     * stopped at 2,000 of its rows on 2026-12-08 (a collector-truncation-notice) */
     .timeout_ms = 40000,
     .title_keys = "nom,name,libelle,titre,title,denomination,intitule,label,bezeichnung,nome",
     .description = "OpenDataSoft dataset '837810944_rare_comp_omr_national' ('[RARE] "
@@ -28050,7 +28050,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_B69E8D6F74", .name = "data.teo-paysdelaloire.fr — Parc de logements sociaux en Pays de "
       "la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Parc de logements sociaux en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_housing_planning", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -28953,7 +28953,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_BA0C1146AB", .name = "data.teo-paysdelaloire.fr — Couverture LCZ du Cerema en Pays de "
       "la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Couverture LCZ du Cerema en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -29863,7 +29863,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_E59DF2BAFB", .name = "data.teo-paysdelaloire.fr — Obstacles à l'écoulement des cours "
       "d'eau en Pays de la Loire (ROE)",
     .name_ja = "data.teo-paysdelaloire.fr — Obstacles à l'écoulement des cours d'eau en Pays de la Loire (ROE)",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -30770,7 +30770,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_0961B51DE3", .name = "data.teo-paysdelaloire.fr — Observations Onde en Pays de la "
       "Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Observations Onde en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -31681,7 +31681,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_C2593208D7", .name = "data.teo-paysdelaloire.fr — [Flux de matières] Extraction "
       "intérieure utilisée en Pays de la Loire en 2017",
     .name_ja = "data.teo-paysdelaloire.fr — [Flux de matières] Extraction intérieure utilisée en Pays de la Loire en 2017",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -32567,7 +32567,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_46EA21F573", .name = "data.teo-paysdelaloire.fr — Cours d'eau identifiés liste 1 avec "
       "leur référence BDTOPAGE",
     .name_ja = "data.teo-paysdelaloire.fr — Cours d'eau identifiés liste 1 avec leur référence BDTOPAGE",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -33487,7 +33487,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_7513D675B3", .name = "data.teo-paysdelaloire.fr — Loi Egalim : Qualité des produits "
       "servis en restauration collective en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Loi Egalim : Qualité des produits servis en restauration collective en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -34394,7 +34394,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_3AB235D599", .name = "data.teo-paysdelaloire.fr — Installations de la filière bois fin "
       "de vie en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Installations de la filière bois fin de vie en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -38948,7 +38948,7 @@ static const hp_source HP3B64_ODS[] = {
       "logements par commune exposés au retrait-gonflements des argiles "
       "(RGA)",
     .name_ja = "data.teo-paysdelaloire.fr — Déprécié - Superficie et nombre de logements par commune exposés au retrait-gonflements des argiles (RGA)",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -39853,7 +39853,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_53112639A1", .name = "data.teo-paysdelaloire.fr — Référentiel des captages en Pays de "
       "la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Référentiel des captages en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -40747,7 +40747,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_3005631BB2", .name = "data.teo-paysdelaloire.fr — Indicateurs de débits futurs "
       "Explore2 TRACC agrégés par territoire - Format statistiques",
     .name_ja = "data.teo-paysdelaloire.fr — Indicateurs de débits futurs Explore2 TRACC agrégés par territoire - Format statistiques",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -42489,7 +42489,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_45CF6D4BDD", .name = "data.teo-paysdelaloire.fr — EDL 2019 - Masses d'eau de surface "
       "des Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — EDL 2019 - Masses d'eau de surface des Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46010,7 +46010,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_C116229229", .name = "data.teo-paysdelaloire.fr — Les chiffres clés du recensement "
       "agricole en 2020 à l'échelle EPCI en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Les chiffres clés du recensement agricole en 2020 à l'échelle EPCI en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -46902,7 +46902,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_AECC9EAA4D", .name = "data.teo-paysdelaloire.fr — Performance Énergétique du parc de "
       "logements en Pays de la Loire",
     .name_ja = "data.teo-paysdelaloire.fr — Performance Énergétique du parc de logements en Pays de la Loire",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
@@ -47765,7 +47765,7 @@ static const hp_source HP3B64_ODS[] = {
   { .id = "JO64_EUODS_FC43CDEA98", .name = "data.teo-paysdelaloire.fr — SMiB - Suivi complémentaire des "
       "étiages",
     .name_ja = "data.teo-paysdelaloire.fr — SMiB - Suivi complémentaire des étiages",
-    .category = "open-data", .portal = "https://data.teo-paysdelaloire.fr/",
+    .category = "open-data", .collector = "hp3b64_ods_environment", .portal = "https://data.teo-paysdelaloire.fr/",
     .record_type = "dataset-record",
     .tags = "\"ods\",\"opendatasoft\",\"europe\",\"open-data\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
