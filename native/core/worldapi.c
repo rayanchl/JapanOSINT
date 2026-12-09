@@ -222,7 +222,10 @@ static char *wikidata_country(const char *cc, const char **why) {
   int rc = h ? http_request(h, "GET", url, hdr, NULL, 0, 8000, 0, &r) : -1;
   if (h) http_client_free(h);
   if (rc || r.status != 200 || !r.body) {
-    *why = "Wikidata did not answer";
+    static __thread char wbuf[96];
+    if (rc) snprintf(wbuf, sizeof wbuf, "Wikidata did not answer (transport failure)");
+    else snprintf(wbuf, sizeof wbuf, "Wikidata did not answer (HTTP %ld)", r.status);
+    *why = wbuf;
     http_response_free(&r);
     return NULL;
   }
@@ -311,8 +314,9 @@ static char *places_country(db_handle *db, const char *qs, int *st) {
   cJSON *o = country_obj(db, c);
   if (cJSON_IsNull(cJSON_GetObjectItem(o, "geonames")) &&
       cJSON_IsNull(cJSON_GetObjectItem(o, "wikidata"))) {
-    cJSON_Delete(o);
-    return errj(st, 404, "country not found (GeoNames list not stored, Wikidata no answer)");
+    cJSON_AddStringToObject(o, "error",
+      "country not found (GeoNames list not stored, Wikidata no answer)");
+    return done(o, st, 404);
   }
   return done(o, st, 200);
 }
