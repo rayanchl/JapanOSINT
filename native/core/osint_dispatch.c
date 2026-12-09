@@ -14,6 +14,7 @@
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
 #include "../lib/hpengine.h" /* hp_source_get, hp_run_key_set */
+#include "../lib/derive_pivot.h" /* a scheduled row answering an entity */
 #include <openssl/crypto.h>  /* OPENSSL_cleanse */
 #include <time.h>
 #include "../third_party/cJSON.h"
@@ -989,7 +990,21 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * attributed to the entity it was asked about (rule 4d), and naming
    * PORT_SCANNER got a connect scan its collector="_probe" was meant to keep
    * out of the request path. Refused by name, before anything runs. */
-  if (def && !operator_call && !is_entity_pivot(def)) {
+  /* A DERIVED PIVOT (lib/derive_pivot.h, 2026-12-09): a scheduled hp row on
+   * a platform whose search parameter has been MEASURED to honour the filter
+   * answers the entity through its own URL with that parameter set. Only an
+   * exact id reaches this — the near-name resolver stays pivot-only. */
+  char drv_url[4096];
+  derive_info drv = {0};
+  int derived = 0;
+  if (def && !is_entity_pivot(def) && def->update_interval_sec > 0) {
+    const hp_source *h0 = hp_source_get(def->id);
+    if (h0 && h0->url &&
+        derive_pivot_url(h0->url, h0->post_body != NULL, drv_url, sizeof drv_url, &drv) &&
+        drv.enabled)
+      derived = 1;
+  }
+  if (def && !operator_call && !is_entity_pivot(def) && !derived) {
     fprintf(stderr, "[dispatch] \"%s\" is registered but is not an entity "
                     "pivot (collector=%s, interval=%d); refused\n", canon,
             def->collector ? def->collector : "(none)", def->update_interval_sec);
@@ -1131,7 +1146,12 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   evidence_scope_begin(db, def->id, entity);
   content_change_scope_begin(db, def->id);
 
+  if (derived) {
+    hp_run_derived_set(drv_url, drv.array_path, drv.id_keys, drv.title_keys);
+    fprintf(stderr, "[dispatch] %s: derived pivot (%s) %s\n", def->id, drv.family, drv_url);
+  }
   int rc = def->run(&ctx, run_sink);
+  if (derived) hp_run_derived_set(NULL, NULL, NULL, NULL);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
 

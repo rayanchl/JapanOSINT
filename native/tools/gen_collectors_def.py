@@ -320,6 +320,21 @@ CATEGORY_GROUP = {
     "surveillance": "grp_surveillance", "webcam": "grp_surveillance", "cameras": "grp_surveillance",
     "investigation": "grp_osint", "reference": "grp_osint", "osint": "grp_osint", "intelligence": "grp_osint",
     "maintenance": "grp_internal", "enrichment": "grp_internal", "test": "grp_internal",
+    # 2026-12-09: the 38 categories (818 sources) still unmapped once every SOURCE
+    # got a topic of its own (CATEGORY_TOPIC below), not only every collector.
+    "organization": "grp_government", "repository": "grp_science", "preprint": "grp_science",
+    "materials": "grp_science", "funding": "grp_science", "transient": "grp_space",
+    "flood": "grp_environment", "airquality": "grp_environment", "geology": "grp_environment",
+    "radiation": "grp_environment", "volcano": "grp_environment", "land": "grp_geo",
+    "humanitarian": "grp_procurement", "charity": "grp_procurement", "civil-society": "grp_social",
+    "society": "grp_social", "migration": "grp_government", "care": "grp_health",
+    "childcare": "grp_health", "animal-health": "grp_health", "recall": "grp_health",
+    "armscontrol": "grp_safety", "emergency": "grp_safety", "watchlist": "grp_sanctions",
+    "dns": "grp_telecom", "network": "grp_telecom", "censorship": "grp_telecom",
+    "exploitation": "grp_cyber", "phishing": "grp_cyber", "piracy": "grp_cyber",
+    "road": "grp_transport", "construction": "grp_infrastructure", "accessibility": "grp_government",
+    "events": "grp_culture", "ordinance": "grp_legal", "legacy-gov": "grp_government",
+    "analysis": "grp_osint",
     # 2026-11-14: categories that real sources carry and no rule mapped (they were
     # reaching a group only through the next category in a collector's histogram).
     "international": "grp_government", "regional": "grp_government", "organizations": "grp_government",
@@ -919,6 +934,14 @@ def main():
             comment = f"  /* {n} src; {top} */" if top else f"  /* {n} src */"
             out.append(f"COLLECTOR({cstr(key)}, {cstr(lab)}, {cstr(lj)}, {cstr(desc)}, {cstr(grp)}){comment}")
         out.append("")
+    # Every category a SOURCE may carry -> its topic (a grp_* group). A collector's
+    # group is its majority category; a source's topic is its OWN category, so a
+    # university repository filed in a mixed table still reads as Science.
+    out.append("/* ── category -> topic (per source; collectortab.c source_topic_of) ── */")
+    out.append("#ifdef CATEGORY_TOPIC")
+    for c in sorted(CATEGORY_GROUP):
+        out.append(f"CATEGORY_TOPIC({cstr(c)}, {cstr(CATEGORY_GROUP[c])})")
+    out.append("#endif")
     sys.stdout.write("\n".join(out).rstrip("\n") + "\n")
     print(f"# {len(rows)} collectors, {len(GROUPS)} groups, {len(unassigned)} unassigned", file=sys.stderr)
     if unassigned:

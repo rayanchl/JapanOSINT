@@ -96,6 +96,17 @@ int main(void) {
       if (!d || !upper_id(d->id) || is_entity_pivot(d) || d->update_interval_sec <= 0)
         continue;
       if (strlen(d->id) >= 64) continue;          /* osint_canon's buffer */
+      /* A scheduled row on a MEASURED search platform is a derived pivot
+       * (lib/derive_pivot.h, 2026-12-09) and is meant to run: this case is
+       * about the feeds that cannot answer an entity. */
+      {
+        const hp_source *h = hp_source_get(d->id);
+        char tmp[4096]; derive_info di;
+        if (h && h->url &&
+            derive_pivot_url(h->url, h->post_body != NULL, tmp, sizeof tmp, &di) &&
+            di.enabled)
+          continue;
+      }
       osint_result r4;
       osint_dispatch(&db4, NULL, d->id, "john smith", "person", &ps, &r4);
       assert(r4.error && !strcmp(r4.error, "not_a_pivot"));

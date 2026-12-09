@@ -27,6 +27,8 @@
 #include "core/httpd.h"
 #include "core/scheduler.h"
 #include "core/source_aggs.h"
+#include "core/collectortab.h"
+#include "lib/derive_pivot.h"
 #include "core/osint_dispatch.h"
 #include "core/intel.h"
 #include "core/keysapi.h"
@@ -108,6 +110,8 @@ static void usage(FILE *out) {
     "  --dispatch <id> <entity>   run one source through the OSINT dispatcher and\n"
     "                             print the captured {record_count,records} JSON\n"
     "  --list-sources             list the registered sources and exit\n"
+    "  --list-urls                TSV: id, kind, engine, category, collector,\n"
+    "                             interval, method, url for every source\n"
     "  --schedule                 TSV: how each source is actually scheduled (interval\n"
     "                             that runs, what decided it, health, next due)\n"
     "  --collector-census         TSV of collector key, source count, top categories (for tools/gen_collectors_def.py)\n"
@@ -188,7 +192,7 @@ int main(int argc, char **argv) {
    * into a hard failure of the CI step that runs it, so the flag is now real:
    * an explicit request for the run that used to happen by accident. */
   static const char *KNOWN[] = {
-    "--serve", "--sched", "--list-sources", "--schedule", "--collector-census", "--dump-source-cards",
+    "--serve", "--sched", "--list-sources", "--list-urls", "--schedule", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
     "--run", "--dispatch", "--list-pivots", "--rejudge",
     "--ingest", "--type", "--materialize", "--dry-run",
@@ -428,6 +432,49 @@ int main(int argc, char **argv) {
    * measured 2026-12-05) before the launcher could even start the server.
    * `interval` is the compiled-in default, as it always was here; --schedule
    * is the command that reports the interval that actually runs. */
+  /* --list-urls: no database, no network. Every registered source with the
+   * URL it is read from — the hp row's own template when it has one, else the
+   * source_def's url (for a hand-written collector that is the human-facing
+   * portal, not the request, and the `engine` column says which it is). The
+   * input of tools/audit_pivot_capability.py, which asks of every scheduled
+   * row whether its upstream could answer an entity, and of every pivot
+   * whether its collection could be read whole. */
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--list-urls")) continue;
+    const source_def **a = registry_all();
+    printf("id\tkind\tengine\tcategory\ttopic\tcollector\tinterval\tmethod\turl"
+           "\tderive_family\tderive_enabled\tderived\n");
+    for (int k = 0; k < registry_count(); k++) {
+      const source_def *d = a[k];
+      const hp_source *h = hp_spec_get(d->id);
+      const char *kind = d->collector && d->collector[0] == '_' ? "pod"
+                       : registry_is_entity_pivot(d) ? "pivot"
+                       : d->update_interval_sec > 0 ? "scheduled" : "never";
+      const char *url = h && h->url ? h->url : d->url ? d->url : "-";
+      printf("%s\t%s\t%s\t%s\t%s\t%s\t%d\t%s\t", d->id, kind,
+             d->engine ? d->engine : "native", d->category ? d->category : "-",
+             source_topic_of(d->category),
+             d->collector ? d->collector : "-", d->update_interval_sec,
+             h ? (h->post_body ? "POST" : "GET") : "-");
+      for (const char *p = url; *p; p++)
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      /* The derived-pivot template is the ENGINE's (lib/derive_pivot.c), so
+       * the audit tool measures exactly what a derived run would send. Only an
+       * hp row can RUN a derived URL (hp_run_derived_set); another engine's
+       * row gets its family and template for the audit, never `enabled`. */
+      char dv[4096];
+      derive_info di;
+      memset(&di, 0, sizeof di);
+      size_t dn = strcmp(url, "-") ? derive_pivot_url(url, h && h->post_body, dv, sizeof dv, &di) : 0;
+      if (!h) di.enabled = 0;
+      printf("\t%s\t%d\t", di.family ? di.family : "-", di.enabled);
+      for (const char *p = dn ? dv : "-"; *p; p++)
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      putchar('\n');
+    }
+    return 0;
+  }
+
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--list-sources")) continue;
     const source_def **a = registry_all();

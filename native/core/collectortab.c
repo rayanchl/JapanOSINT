@@ -22,6 +22,23 @@ const collector_meta *collector_meta_at(int i) {
 int collector_meta_is_group(const collector_meta *m) {
   return m && m->parent == NULL && strncmp(m->key, "grp_", 4) == 0;
 }
+typedef struct { const char *cat, *grp; } cat_topic;
+static const cat_topic CTAB[] = {
+#define COLLECTOR(k, l, lj, d, p)
+#define CATEGORY_TOPIC(c, g) { c, g },
+#include "collectors.def"
+#undef CATEGORY_TOPIC
+#undef COLLECTOR
+  { NULL, NULL }
+};
+
+const char *source_topic_of(const char *category) {
+  if (category)
+    for (int i = 0; CTAB[i].cat; i++)
+      if (!strcmp(CTAB[i].cat, category)) return CTAB[i].grp;
+  return COLLECTOR_GROUP_UNASSIGNED;
+}
+
 const char *collector_group_of(const char *collector_key) {
   const collector_meta *m = collector_meta_get(collector_key);
   if (m && m->parent && m->parent[0]) return m->parent;
