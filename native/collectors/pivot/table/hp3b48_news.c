@@ -47776,46 +47776,6 @@ static const hp_source HP3B48_NEWS[] = {
       "declares or links on its site root. Wikidata classes it as "
       "news-website, country RO." },
 
-  { .id = "JO48_NEWS_Q124394701_2", .name = "Veridica (RO) - Veridica :: Feed",
-    .name_ja = "Veridica (RO) - Veridica :: Feed",
-    .category = "news", .collector = "news_europe_east", .portal = "https://www.veridica.ro/",
-    .record_type = "news-article",
-    .tags = "\"news\",\"press\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.veridica.ro/feeds/en",
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 3600,
-    .adaptive_interval = 1,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-10-18: 50 items, RSS2 feed, newest "
-      "2026-10-18T18:55:27+03:00. A feed the organisation itself "
-      "declares or links on its site root. Wikidata classes it as "
-      "news-website, country RO." },
-
-  { .id = "JO48_NEWS_Q124394701_3", .name = "Veridica (RO) - Veridica :: Feed",
-    .name_ja = "Veridica (RO) - Veridica :: Feed",
-    .category = "news", .collector = "news_europe_east", .portal = "https://www.veridica.ro/",
-    .record_type = "news-article",
-    .tags = "\"news\",\"press\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.veridica.ro/feeds/ru",
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 3600,
-    .adaptive_interval = 1,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-10-18: 50 items, RSS2 feed, newest "
-      "2026-10-18T18:55:27+03:00. A feed the organisation itself "
-      "declares or links on its site root. Wikidata classes it as "
-      "news-website, country RO." },
-
   { .id = "JO48_NEWS_Q124394701_4", .name = "Veridica (RO) - Veridica Podcasts :: Feed",
     .name_ja = "Veridica (RO) - Veridica Podcasts :: Feed",
     .category = "news", .collector = "news_europe_east", .portal = "https://www.veridica.ro/",

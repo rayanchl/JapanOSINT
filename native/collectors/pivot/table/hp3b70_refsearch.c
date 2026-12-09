@@ -30,6 +30,11 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
     .url = "https://ghostarchive.org/search?term={q}",
     .href_must = "/archive/",
+    /* Paged, batch 74 (2026-12-06): the result page links `&page=1` for the
+     * SECOND page, so the parameter is 0-based — page=0 answered the same 20
+     * captures as the bare URL, page=1 and page=2 twenty new ones each
+     * (twitter.com). An impossible term answers 0 bytes on page 1. */
+    .page_param = "page", .page_zero_based = 1,
     .description = "OSINTsaas handler wayback_machine.c. Captures held by "
       "Ghostarchive whose URL matches the term, each a link to the "
       "archived copy. Measured 2026-12-06 with the engine client: the "
@@ -47,6 +52,11 @@ static const hp_source HP3B70_REFSEARCH[] = {
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
     .url = "https://onion.live/?search={q}",
     .href_must = "/site/",
+    /* Paged, batch 74 (2026-12-06): `page` is 1-based (page=1 is the bare
+     * page; 2 and 3 twelve new entries each for "market"). Past the last page
+     * the site answers the LAST page again (page=40 == page=9), so a walk
+     * beyond the end re-reads records it holds: the sink collapses them. */
+    .page_param = "page",
     .description = "OSINTsaas handler dark_web_monitor.c. Entries of a clearnet "
       "directory of Tor onion services matching a word, each a link to "
       "the directory page for one service with its name. The directory "
@@ -140,14 +150,20 @@ static const hp_source HP3B70_REFSEARCH[] = {
       "navigation around them. The record is the link and its text, and "
       "the detail is on the page it points to." },
 
-  { .id = "VIRTUALBOX_TRAC_SEARCH", .name = "VirtualBox — changesets and tickets matching a word",
+  { .id = "VIRTUALBOX_TRAC_SEARCH", .name = "VirtualBox — changesets matching a word",
     .name_ja = "VirtualBox 変更履歴検索",
     .category = "cyber", .portal = "https://www.virtualbox.org",
     .record_type = "project-news",
     .tags = "\"virtualbox\",\"changeset\",\"software\"",
     .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.virtualbox.org/search?q={q}",
+    .url = "https://www.virtualbox.org/search?changeset=on&q={q}&noquickjump=1",
     .href_must = "/changeset/",
+    /* Paged, batch 74 (2026-12-06): Trac's own pager links `page=N`, 1-based
+     * (page=1 is the bare page; 2 and 3 ten new changesets each for "usb").
+     * `changeset=on` restricts the search to changesets: with tickets and wiki
+     * pages mixed in, page 14 of "usb" held no changeset link and the walk
+     * stopped there while pages 15 and 16 held ten more. */
+    .page_param = "page",
     .description = "OSINTsaas catalogue reference row 2084. Changesets of the "
       "VirtualBox source tree matching a word, each a link to the "
       "change. Measured 2026-12-06 with the engine client: the page for "
