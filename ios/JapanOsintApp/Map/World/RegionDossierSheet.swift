@@ -120,6 +120,12 @@ struct RegionDossierSheet: View {
     private func sectionView(_ s: DossierSection) -> some View {
         let items = s.items ?? []
         PopupSectionHeader(s.title ?? s.id, icon: "list.bullet")
+        if let total = s.total, let returned = s.returned, returned < total {
+            // The engine returns the nearest rows only: say so in-band.
+            Text("Nearest \(returned) of \(total) within the radius")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
         if s.available == false {
             WorldUnavailableNote(text: "Source unavailable for this section.")
         } else if items.isEmpty {

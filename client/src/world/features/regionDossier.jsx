@@ -41,11 +41,15 @@ function Section({ title, children, note }) {
 }
 
 function ItemRow({ item }) {
-  const detail = rowDetail(item.props);
+  // Engine rows (core/worldapi.c) are { uid, source_id, title, record_type,
+  // lat, lon, distance_km, published_at, link }; the OSIRIS shape is
+  // { name, props, ... }. Read either.
+  const name = item.name ?? item.title ?? item.uid ?? 'Unnamed';
+  const detail = rowDetail(item.props ?? { ...item, time: item.published_at, type: item.record_type });
   return (
     <div className="flex items-center gap-2 py-[3px]">
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[11px] text-gray-200" title={item.name}>{item.name}</div>
+        <div className="truncate text-[11px] text-gray-200" title={name}>{name}</div>
         {detail && <div className="truncate text-[9px] font-mono text-gray-500">{detail}</div>}
       </div>
       <span className="flex-shrink-0 text-[10px] font-mono tabular-nums text-neon-cyan/80">{formatDistance(item.distance_km)}</span>
@@ -53,7 +57,7 @@ function ItemRow({ item }) {
         onClick={() => flyTo(item.lat, item.lon, 15)}
         className="flex-shrink-0 rounded border border-white/10 px-1 text-[10px] text-gray-400 hover:border-neon-cyan/40 hover:text-neon-cyan"
         title="Fly to"
-        aria-label={`Fly to ${item.name}`}
+        aria-label={`Fly to ${name}`}
       >
         ⌖
       </button>
@@ -91,7 +95,17 @@ function DossierPanel({ point, onClose }) {
     jp?.prefecture?.en ? `${jp.prefecture.en}${jp.prefecture.ja ? ` (${jp.prefecture.ja})` : ''}` : place?.admin1,
     place?.country || (jp ? 'Japan' : null),
   ].filter(Boolean);
-  const sections = (d?.sections || []).filter((s) => s.available || s.scope === 'japan');
+  // Engine sections: { layer, name, total, returned, items } (present only
+  // where the layer has rows). OSIRIS sections: { id, title, available, maxKm, items }.
+  const sections = (d?.sections || [])
+    .map((s) => ({
+      ...s,
+      id: s.id ?? s.layer,
+      title: s.title ?? s.name ?? s.layer ?? 'Section',
+      available: s.available ?? true,
+      items: Array.isArray(s.items) ? s.items : [],
+    }))
+    .filter((s) => s.available || s.scope === 'japan');
 
   return (
     <CardShell
@@ -148,15 +162,20 @@ function DossierPanel({ point, onClose }) {
             <Section
               key={s.id}
               title={s.title}
-              note={s.available
-                ? <Pill tone="success" title={s.fetchedAt ? `cached ${s.fetchedAt}` : undefined}>≤ {formatDistance(s.maxKm)}</Pill>
-                : <Pill tone="neutral">not cached yet</Pill>}
+              note={!s.available ? <Pill tone="neutral">not cached yet</Pill>
+                : Number.isFinite(s.total) && Number.isFinite(s.returned)
+                  ? <Pill tone={s.returned < s.total ? 'warning' : 'success'} title="nearest shown of all within the radius">{s.returned} of {s.total}</Pill>
+                  : <Pill tone="success" title={s.fetchedAt ? `cached ${s.fetchedAt}` : undefined}>≤ {formatDistance(s.maxKm)}</Pill>}
             >
               {s.items.length
                 ? s.items.map((it, i) => <ItemRow key={`${s.id}-${i}`} item={it} />)
                 : <div className="text-[10px] text-gray-600">{s.available ? 'None within range.' : 'Turn the layer on to load it.'}</div>}
             </Section>
           ))}
+
+          {(d.scan_truncated || d.note) && (
+            <div className="border-t border-osint-border px-2.5 py-1.5 text-[10px] text-accent">{d.note || 'The scan was bounded; farther rows were not read.'}</div>
+          )}
 
           <div className="border-t border-osint-border px-2.5 py-1.5">
             <Button size="sm" variant="ghost" onClick={() => setRaw((v) => !v)} aria-expanded={raw}>

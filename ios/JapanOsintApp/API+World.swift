@@ -224,20 +224,57 @@ nonisolated struct DossierPlace: Decodable, Sendable {
     let distance_km: Double?
 }
 
+/// Decodes both the engine's section shape (core/worldapi.c:
+/// { layer, name, total, returned, items }) and the OSIRIS one
+/// ({ id, title, available, maxKm, items }).
 nonisolated struct DossierSection: Decodable, Sendable, Identifiable {
     let id: String
     let title: String?
     let available: Bool?
     let maxKm: Double?
+    let total: Int?
+    let returned: Int?
     let items: [DossierItem]?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, layer, title, name, available, maxKm, total, returned, items
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let layer = try c.decodeIfPresent(String.self, forKey: .layer)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? layer ?? UUID().uuidString
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? c.decodeIfPresent(String.self, forKey: .name)
+        available = try c.decodeIfPresent(Bool.self, forKey: .available)
+        maxKm = try c.decodeIfPresent(Double.self, forKey: .maxKm)
+        total = try c.decodeIfPresent(Int.self, forKey: .total)
+        returned = try c.decodeIfPresent(Int.self, forKey: .returned)
+        items = try c.decodeIfPresent([DossierItem].self, forKey: .items)
+    }
 }
 
+/// Engine rows carry `title`/`uid`; OSIRIS rows carry `name`/`props`.
 nonisolated struct DossierItem: Decodable, Sendable {
     let name: String?
     let lat: Double?
     let lon: Double?
     let distance_km: Double?
     let props: [String: AnyCodable]?
+
+    private enum CodingKeys: String, CodingKey {
+        case name, title, uid, lat, lon, distance_km, props
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = try c.decodeIfPresent(String.self, forKey: .name)
+            ?? c.decodeIfPresent(String.self, forKey: .title)
+            ?? c.decodeIfPresent(String.self, forKey: .uid)
+        lat = try c.decodeIfPresent(Double.self, forKey: .lat)
+        lon = try c.decodeIfPresent(Double.self, forKey: .lon)
+        distance_km = try c.decodeIfPresent(Double.self, forKey: .distance_km)
+        props = try c.decodeIfPresent([String: AnyCodable].self, forKey: .props)
+    }
 }
 
 nonisolated struct JmaQuakeResponse: Decodable, Sendable {
