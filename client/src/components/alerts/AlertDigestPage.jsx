@@ -106,7 +106,8 @@ export default function AlertDigestPage() {
   const scope = params.get('scope') === 'neighbours' ? 'neighbours' : 'country';
   const windowKey = params.get('window') === '7d' ? '7d' : '24h';
   const [countries, setCountries] = useState([]);
-  const [state, setState] = useState({ loading: false, data: null, error: null });
+  const [tick, setTick] = useState(0);
+  const [result, setResult] = useState({ key: null, data: null, error: null });
 
   const setParam = useCallback((k, v) => {
     const next = new URLSearchParams(params);
@@ -122,16 +123,23 @@ export default function AlertDigestPage() {
     return () => { alive = false; };
   }, []);
 
-  const load = useCallback(() => {
-    if (!country) return undefined;
+  // The request is keyed by its inputs plus a refresh counter. State is only
+  // set from the response callbacks, and `loading` is derived from whether
+  // the stored result answers the current key.
+  const reqKey = country ? `${digestUrl(country, scope, windowKey)}#${tick}` : null;
+  useEffect(() => {
+    if (!reqKey) return undefined;
     let alive = true;
-    setState((s) => ({ ...s, loading: true, error: null }));
     api.get(digestUrl(country, scope, windowKey))
-      .then((d) => { if (alive) setState({ loading: false, data: d, error: null }); })
-      .catch((e) => { if (alive) setState({ loading: false, data: null, error: e }); });
+      .then((d) => { if (alive) setResult({ key: reqKey, data: d, error: null }); })
+      .catch((e) => { if (alive) setResult({ key: reqKey, data: null, error: e }); });
     return () => { alive = false; };
-  }, [country, scope, windowKey]);
-  useEffect(() => load(), [load]);
+  }, [reqKey, country, scope, windowKey]);
+  const load = () => setTick((t) => t + 1);
+  const loading = !!reqKey && result.key !== reqKey;
+  // Keep the last answer on screen while a refresh for the same inputs runs.
+  const sameInputs = !!result.key && !!reqKey && result.key.split("#")[0] === reqKey.split("#")[0];
+  const state = { loading, data: sameInputs ? result.data : null, error: sameInputs && !loading ? result.error : null };
 
   const d = state.data;
   const sections = Array.isArray(d?.sections) ? d.sections : [];
