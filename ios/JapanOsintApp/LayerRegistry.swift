@@ -192,6 +192,10 @@ final class LayerRegistry: ObservableObject {
         "cyber":                semanticRed,
         "emergency":            semanticRed,
         "shipping":             semanticBlue,
+        "world-places":         "#78909c",
+        "malware-c2":           semanticRed,
+        "news-geotagged":       semanticOrange,
+        "telegram-geotagged":   "#29b6f6",
         "unassigned-geocoded":  "#78909c",
     ]
 
@@ -414,6 +418,10 @@ final class LayerRegistry: ObservableObject {
         "strava-heatmap-bases": "figure.run",
         "greynoise-jp":         "network.badge.shield.half.filled",
         "cyber":                "network",
+        "malware-c2":           "server.rack",
+        "world-places":         "mappin.circle",
+        "news-geotagged":       "newspaper.fill",
+        "telegram-geotagged":   "paperplane.fill",
         "camera-discovery":     "video.fill",
 
         // Social / news
