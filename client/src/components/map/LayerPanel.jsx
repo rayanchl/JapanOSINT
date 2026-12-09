@@ -9,7 +9,7 @@ import {
   loadProgress,
 } from '../../hooks/layerCatalog.js';
 import { partitionByScope, scopeSetFrom, activeCountryLabel } from '../../hooks/layerCountryScope.js';
-import { SectionLabel, Pill, Toggle } from '../ui/kit.jsx';
+import { SectionLabel, Pill, Toggle, Toolbar, StatusDot } from '../ui/kit.jsx';
 
 // Modality badge: the server's declaration, verbatim. `null` is shown as
 // "geom" (rendered by each feature's own geometry) — never as a guess.
@@ -342,14 +342,22 @@ export default function LayerPanel({
 
               {/* Active country under the map centre + the scope toggle. */}
               <div className="mt-2 flex flex-col gap-1" data-testid="country-scope">
-                <SectionLabel
+                <SectionLabel>
+                  <span className="inline-flex items-center gap-1.5">
+                    <StatusDot
+                      status={activeCountry?.status === 'ready' ? 'online' : activeCountry?.status === 'error' ? 'error' : 'pending'}
+                      title={activeCountry?.error || undefined}
+                    />
+                    <span data-testid="active-country">{activeCountryLabel(activeCountry)}</span>
+                  </span>
+                </SectionLabel>
+                <Toolbar
                   right={!showAllCountries && outOfScope > 0
                     ? <Pill title="Layers outside this country and its neighbours (not global)">{outOfScope} hidden</Pill>
                     : null}
                 >
-                  <span data-testid="active-country">{activeCountryLabel(activeCountry)}</span>
-                </SectionLabel>
-                <Toggle on={showAllCountries} onChange={setShowAllCountries} label="Show all countries" />
+                  <Toggle on={showAllCountries} onChange={setShowAllCountries} label="Show all countries" />
+                </Toolbar>
               </div>
 
               <div className="flex gap-2 mt-2">
