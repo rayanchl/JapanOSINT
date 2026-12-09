@@ -20,6 +20,9 @@ import { MAP_RECENT_SEARCHES_KEY } from '../../../auth/localData.js';
 const RECENT_KEY = MAP_RECENT_SEARCHES_KEY;
 const LOCAL_HIT_CAP = 8;
 const NAME_KEYS = ['name', 'title', 'station_name', 'place', 'name_ja', 'name_en', 'display_name', 'label'];
+// /api/geocode's local hits carry `precision` (what the point stands for);
+// online hits do not and keep the old zoom 13.
+const PRECISION_ZOOM = { country: 5, admin: 8, postcode: 13, city: 12, town: 15, block: 17, address: 18 };
 
 function readRecent() { try { const v = JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
 function writeRecent(list) { try { window.localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8))); } catch { /* ignore */ } }
@@ -192,10 +195,12 @@ export default function MapTopBar({
               <Header>Places</Header>
               {hits.map((r) => {
                 const lat = parseFloat(r.lat), lon = parseFloat(r.lon);
+                // The local geocoder states what its point stands for; zoom to that.
+                const zoom = PRECISION_ZOOM[r.precision] ?? 13;
                 return (
-                  <button key={`${r.lat},${r.lon}|${r.display_name}`} type="button" onClick={() => { setQuery(String(r.display_name || '').split(',')[0]); fly(lat, lon, 13); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-accent/10 border-b border-osint-border/40 last:border-0">
+                  <button key={`${r.lat},${r.lon}|${r.display_name}`} type="button" onClick={() => { setQuery(String(r.display_name || '').split(',')[0]); fly(lat, lon, zoom); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-accent/10 border-b border-osint-border/40 last:border-0">
                     <div className="text-osint-text truncate">{r.display_name || '—'}{r.via_translation && <span className="ml-1 text-[9px] font-mono text-accent uppercase">via translation</span>}</div>
-                    <div className="text-[10px] font-mono text-osint-muted">{Number.isFinite(lat) ? `${lat.toFixed(4)}, ${lon.toFixed(4)}` : ''}{r.type ? ` · ${r.type}` : ''}{r.source ? ` · ${r.source}` : ''}</div>
+                    <div className="text-[10px] font-mono text-osint-muted">{Number.isFinite(lat) ? `${lat.toFixed(4)}, ${lon.toFixed(4)}` : ''}{r.type ? ` · ${r.type}` : ''}{r.precision ? ` · ${r.precision}` : ''}{r.source ? ` · ${r.source}` : ''}</div>
                   </button>
                 );
               })}

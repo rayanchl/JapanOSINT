@@ -1102,6 +1102,24 @@ CREATE TABLE IF NOT EXISTS geo_country_tally (
     PRIMARY KEY (source_id, record_type, cc)
   );
 
+-- Local geocoder backfill state (collectors/pod/localgeo_pod.c). One row per
+-- source that had rows without a coordinate when the current index
+-- (core/localgeo.h; built_at in its own file) was built: where the walk is
+-- (last_rowid), what it read and placed, and in `detail` WHY the rest was not
+-- placed (no_match / ambiguous / conflict / no_country / no_fields) and at
+-- what precision the placed rows landed. A new index restarts every row.
+CREATE TABLE IF NOT EXISTS localgeo_backfill (
+    source_id        TEXT PRIMARY KEY,
+    last_rowid       INTEGER NOT NULL DEFAULT 0,
+    scanned          INTEGER NOT NULL DEFAULT 0,
+    placed_crs       INTEGER NOT NULL DEFAULT 0,
+    placed_geocoded  INTEGER NOT NULL DEFAULT 0,
+    detail           TEXT NOT NULL DEFAULT '{}',
+    index_built_at   TEXT,
+    done_at          TEXT,
+    updated_at       TEXT
+  );
+
 -- IP geolocation cache for the C2 map points (collectors/pod/c2_ipgeo_pod.c).
 -- One row per address ip-api.com was asked about, success or not: a failed
 -- lookup (private/reserved range, "invalid query") is kept with its message so

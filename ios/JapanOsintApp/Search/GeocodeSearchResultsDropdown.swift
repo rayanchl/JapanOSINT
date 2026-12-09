@@ -105,6 +105,11 @@ struct GeocodeSearchResultsDropdown: View {
                     if hit.via_translation == true {
                         BilingualBadge(style: .compact)
                     }
+                    if let p = hit.precision {
+                        Text(p)
+                            .font(.caption2)
+                            .foregroundStyle(theme.textMuted)
+                    }
                     Text(String(format: "%.4f, %.4f", hit.lat, hit.lon))
                         .font(.system(.caption2, design: .monospaced))
                         .foregroundStyle(theme.textMuted)
