@@ -15,6 +15,47 @@ final class LayerRegistry: ObservableObject {
     @Published private(set) var isLoading = false
     @Published private(set) var lastError: String?
 
+    /// The country under the Map tab's centre (GET /api/countries/at), which
+    /// scopes the Layers tab. nil until first answered; `activeCountryError`
+    /// is set when the request failed (the tab then hides nothing).
+    @Published private(set) var activeCountry: ActiveCountry?
+    @Published private(set) var activeCountryError: String?
+    /// Answers memoised per 0.1° cell, so small pans cost nothing.
+    private var countryMemo: [String: ActiveCountry] = [:]
+    private var countryRequestSeq = 0
+
+    /// Called by the Map tab when the camera settles.
+    func updateActiveCountry(lat: Double, lon: Double, baseURL: String) async {
+        guard lat.isFinite, lon.isFinite else { return }
+        var l = lon
+        while l > 180 { l -= 360 }
+        while l < -180 { l += 360 }
+        let key = "\(Int((lat * 10).rounded())):\(Int((l * 10).rounded()))"
+        if let hit = countryMemo[key] {
+            activeCountry = hit
+            activeCountryError = nil
+            return
+        }
+        countryRequestSeq += 1
+        let mine = countryRequestSeq
+        do {
+            let ans = try await API(baseURL: baseURL).countryAt(lat: lat, lon: l)
+            guard mine == countryRequestSeq else { return }
+            countryMemo[key] = ans
+            activeCountry = ans
+            activeCountryError = nil
+        } catch {
+            guard mine == countryRequestSeq else { return }
+            activeCountryError = error.localizedDescription
+        }
+    }
+
+    /// The scope the Layers tab filters on; nil = unknown (hide nothing).
+    var activeScope: Set<String>? {
+        if activeCountryError != nil { return nil }
+        return activeCountry?.scopeSet
+    }
+
     private let cacheKey = "layerRegistryCache.v1"
     private let categoryOrderKey = "layerRegistryCategoryOrder.v1"
 

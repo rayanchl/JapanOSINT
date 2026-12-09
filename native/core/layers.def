@@ -53,6 +53,25 @@
  * Columns: LAYER(id, name, category, data_type, modality, match)
  *   modality ∈ "point" | "heatmap" | "line" | "polygon" | "raster" | NULL
  *   (NULL = mixed/undecided, serialized as JSON null).
+ *
+ * COUNTRIES (owner decision 2026-12-09). No row here names a country — the
+ * grouping rule forbids it. Every layer's countries are DERIVED, for rows
+ * written before or after this note alike, and served on /api/layers as
+ * `countries` (ISO 3166-1 alpha-2, largest share first), `global` and
+ * `countries_basis`:
+ *   - "records": the `layer-country-tally` pod resolves each geocoded row's
+ *     0.01° cell to a country (inside a Natural Earth 1:50m polygon, else the
+ *     nearest coast within 200 nmi, else high seas — core/countrygeo.h) and
+ *     stores counts per (source, record_type, country). A country is listed
+ *     when it holds >= 1% of the layer's geocoded rows; the layer is `global`
+ *     when >= 8 countries reach 1% or >= 20% of its rows lie on the high
+ *     seas (core/layer_country.h).
+ *   - "id-prefix": a layer with no geocoded row falls back to the
+ *     jurisdiction token EVERY member id declares (JO58_AGS_US_…, jp-…).
+ *   - "none": neither — countries [] and global false, never guessed.
+ * The site and the app list a layer when its countries meet the active
+ * country (under the map centre) and its land + maritime neighbours
+ * (data/geo/country_neighbours.tsv), or when it is global.
  */
 
 /* ── Crime & policing — the modality split this table exists to enforce ── */
@@ -687,3 +706,58 @@ LAYER("jp-google-trends", "Google Trends (Japan)", "media",
 LAYER("jp-wikimedia-photos", "Wikimedia Commons (Japan)", "media",
       "geotagged-photo", "point",
       "id:wikimedia-commons-jp")
+
+/* ── Layer-coverage audit 2026-12-09: the catch-all's largest populations ──
+ * Measured on the live DB (docs/layer-coverage-audit-2026-12-09.md): these
+ * were the geocoded rows served only by generated rt-* layers. Each row is a
+ * DATA TYPE + MODALITY, named for the kind of thing, so a later source of the
+ * same kind joins it by id; publisher and country do not appear. Sources
+ * already matched by an earlier row are unaffected (first match wins). */
+
+/* Business licence / registration locations (rt-business-licence: SF
+ * Treasurer registrations, 72,437 geocoded rows). */
+LAYER("business-registrations", "Business Registrations", "economy",
+      "business-registration", "point",
+      "id:socrata-sf-business-registrations")
+
+/* Bike-share docking stations (GBFS station_information; rt-transit). */
+LAYER("bike-share-stations", "Bike-share Stations", "transport",
+      "bike-share-station", "point",
+      "id:jpx-odpt-hello-station")
+
+/* Real-time road traffic incidents (discrete events, not flow lines). */
+LAYER("traffic-incidents", "Traffic Incidents", "transport",
+      "traffic-incident", "point",
+      "id:eco-austin-traffic")
+
+/* Satellite ground stations (SatNOGS network; infrastructure, not orbits). */
+LAYER("satellite-ground-stations", "Satellite Ground Stations", "satellite",
+      "ground-station", "point",
+      "id:satnogs-network-stations")
+
+/* Small-area health prevalence estimates (CDC PLACES): model estimates per
+ * area, rendered at the area's point — statistics, not incident reports.
+ * Modality left undeclared (NULL) until a human picks point vs heatmap. */
+LAYER("health-estimates", "Health Prevalence Estimates", "health",
+      "health-prevalence-estimate", NULL,
+      "id:socrata-cdc-places")
+
+/* Offshore installations (oil/gas/wind platforms). */
+LAYER("offshore-platforms", "Offshore Platforms", "infrastructure",
+      "offshore-platform", "point",
+      "id:emodnet-offshore-platforms")
+
+/* Public safety equipment locations (street fire extinguishers, …). */
+LAYER("safety-equipment", "Public Safety Equipment", "safety",
+      "safety-equipment-location", "point",
+      "id:JO30_GOV_SETAGAYA_EXTINGUISHER_SETAGAYA")
+
+/* Geomagnetic observatories (station locations). */
+LAYER("geomagnetic-observatories", "Geomagnetic Observatories", "space",
+      "geomagnetic-observatory", "point",
+      "id:geo-bgs-geomag-observatories")
+
+/* Bright fireball / bolide detections (JPL CNEOS). */
+LAYER("fireball-events", "Fireballs & Bolides", "space",
+      "fireball-detection", "point",
+      "id:jpl-fireballs")

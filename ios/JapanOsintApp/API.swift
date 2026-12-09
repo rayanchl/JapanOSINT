@@ -231,6 +231,13 @@ struct API: Sendable {
     func layers() async throws -> [LayerDef] {
         try await get("/api/layers")
     }
+    /// The country under a point + its neighbours (core/countrygeo.h).
+    func countryAt(lat: Double, lon: Double) async throws -> ActiveCountry {
+        try await get("/api/countries/at", query: [
+            URLQueryItem(name: "lat", value: String(format: "%.4f", lat)),
+            URLQueryItem(name: "lon", value: String(format: "%.4f", lon)),
+        ])
+    }
     /// Set whether a source is cron-scheduled for the map (`map_cron`) or
     /// only grabbed live from the search tab (`search_only`). Both modes
     /// still write intel_items shown everywhere. Returns the updated row.

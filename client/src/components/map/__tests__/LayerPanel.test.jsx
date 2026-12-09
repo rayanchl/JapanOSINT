@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LayerPanel from '../LayerPanel.jsx';
 import { buildCatalog } from '../../../hooks/layerCatalog.js';
 
@@ -92,5 +92,34 @@ describe('LayerPanel', () => {
     });
     expect(screen.getByTestId('render-notice-no_raster_url').textContent).toBe('no imagery URL');
     expect(screen.getByTestId('catalog-status').textContent).toMatch(/not obtained \(HTTP 500\)/);
+  });
+});
+
+describe('LayerPanel country scope', () => {
+  const SCOPED = [
+    { id: 'jp-cams', name: 'JP Cams', category: 'cameras', countries: ['JP'], global: false, countries_basis: 'records', sources: [] },
+    { id: 'fr-crime', name: 'FR Crime', category: 'crime', countries: ['FR'], global: false, countries_basis: 'records', sources: [] },
+    { id: 'de-air', name: 'DE Air', category: 'environment', countries: ['DE'], global: false, countries_basis: 'records', sources: [] },
+    { id: 'quakes', name: 'Quakes', category: 'seismic', countries: ['JP', 'CL'], global: true, countries_basis: 'records', sources: [] },
+  ];
+  const JP = { status: 'ready', data: { country: 'JP', name: 'Japan', method: 'inside', neighbours: ['KR', 'CN'], scope: ['JP', 'KR', 'CN'] } };
+
+  it('lists in-scope + global layers, keeps an enabled out-of-scope one under "Active elsewhere"', () => {
+    const catalog = buildCatalog(SCOPED, {});
+    const layers = {
+      'jp-cams': state(false), 'fr-crime': state(true), 'de-air': state(false), quakes: state(false),
+    };
+    render(
+      <LayerPanel layers={layers} layerData={{}} catalog={catalog} activeCountry={JP}
+        onToggleLayer={() => {}} onSetOpacity={() => {}} onSetTemporalWindow={() => {}} onSetAll={() => {}} />,
+    );
+    expect(screen.getByTestId('active-country').textContent).toBe('Japan (JP) · 2 neighbours');
+    expect(screen.getByText('JP Cams')).toBeTruthy();
+    expect(screen.getByText('Quakes')).toBeTruthy();
+    expect(screen.queryByText('DE Air')).toBeNull();
+    const elsewhere = screen.getByTestId('active-elsewhere');
+    expect(elsewhere.textContent).toContain('FR Crime');
+    fireEvent.click(screen.getByRole('switch'));
+    expect(screen.getByText('DE Air')).toBeTruthy();
   });
 });

@@ -10,6 +10,7 @@
 #include "sourceapi.h"
 #include "source_settings.h"
 #include "miscapi.h"
+#include "countrygeo.h"
 #include "entityapi.h"
 #include "tenantapi.h"
 #include "alertsapi.h"
@@ -3203,6 +3204,32 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
      * contract fixture tests/contract/_api_layers_v2.json. */
     if (eq(u, "/api/layers")) {
       sem_spawn(c, hm, layers_list_route, "", "", 0);
+      return;
+    }
+
+    /* GET /api/countries/at?lat=&lon= — the ACTIVE country for a map centre
+     * (core/countrygeo.h's point rule: inside a polygon, else the nearest
+     * coast within 200 nmi, else none) + its neighbours and the layer-panel
+     * scope. GET /api/countries — the whole neighbour table
+     * (data/geo/country_neighbours.tsv). Offline, compiled-in data; cheap. */
+    if (eq(u, "/api/countries/at")) {
+      char la[32] = {0}, lo[32] = {0};
+      if (hs_get_var(&hm->query, "lat", la, sizeof la) <= 0 ||
+          hs_get_var(&hm->query, "lon", lo, sizeof lo) <= 0) {
+        reply_json(c, 400, "{\"error\":\"lat and lon are required\"}");
+        return;
+      }
+      char *e1 = NULL, *e2 = NULL;
+      double dla = strtod(la, &e1), dlo = strtod(lo, &e2);
+      char *b = (e1 && !*e1 && e2 && !*e2) ? countrygeo_at_json(dla, dlo) : NULL;
+      if (!b) { reply_json(c, 400, "{\"error\":\"lat/lon out of range\"}"); return; }
+      reply_json(c, 200, b); free(b);
+      return;
+    }
+    if (eq(u, "/api/countries")) {
+      char *b = countrygeo_table_json();
+      if (!b) { reply_json(c, 500, "{\"error\":\"country table unavailable\"}"); return; }
+      reply_json(c, 200, b); free(b);
       return;
     }
 
