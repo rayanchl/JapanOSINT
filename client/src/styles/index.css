@@ -69,8 +69,51 @@
   color-scheme: light;
 }
 
+/* Layout tokens shared by every page (see components/ui/kit.jsx). One control
+ * height for inputs, selects, buttons and segmented controls on a toolbar, so
+ * a row of mixed controls lines up; the dense size is for table rows / chips. */
+:root {
+  --control-h: 2rem;      /* 32px */
+  --control-h-sm: 1.625rem; /* 26px */
+}
+
 * {
   box-sizing: border-box;
+}
+
+/* Visible keyboard focus on every interactive element (the browser default is
+ * suppressed by `outline-none` on inputs; buttons, links and tabs had none). */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role='tab']:focus-visible,
+[role='switch']:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--accent) / 0.75);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: rgb(var(--accent) / 0.6);
+  box-shadow: 0 0 0 2px rgb(var(--accent) / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* A frozen spinner reads as a hung page: progress keeps turning. */
+  .animate-spin {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 body {

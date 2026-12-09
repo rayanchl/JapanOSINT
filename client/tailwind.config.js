@@ -33,6 +33,34 @@ export default {
           pending: '#9ca3af',
         },
       },
+      // One control height for every input, select, button and segmented
+      // control on a toolbar (`h-control`); `h-control-sm` for dense rows.
+      // Values live in index.css (--control-h) so CSS-only surfaces share them.
+      height: {
+        control: 'var(--control-h)',
+        'control-sm': 'var(--control-h-sm)',
+      },
+      minHeight: {
+        control: 'var(--control-h)',
+        'control-sm': 'var(--control-h-sm)',
+      },
+      // Radius scale = iOS `Radius` (Theme.swift): control 6, card 10, sheet 14.
+      borderRadius: {
+        control: '6px',
+        card: '10px',
+        sheet: '14px',
+      },
+      // Type ramp = iOS `Typography` (h1 / h2, 11px caption floor).
+      fontSize: {
+        'page-title': ['1.375rem', { lineHeight: '1.75rem', fontWeight: '700', letterSpacing: '-0.01em' }],
+        'section-title': ['0.875rem', { lineHeight: '1.25rem', fontWeight: '600' }],
+        caption: ['0.6875rem', { lineHeight: '1rem' }],
+      },
+      // Every page body shares one measure, so the title never jumps sideways
+      // when moving between pages.
+      maxWidth: {
+        page: '72rem',
+      },
       fontFamily: {
         mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
@@ -54,5 +82,9 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `light:` variant: the theme is a data attribute on <html>, not a class,
+    // so raw palette colours (entity-type chips) can still darken on white.
+    ({ addVariant }) => { addVariant('light', ':root[data-theme="light"] &'); },
+  ],
 };
