@@ -1324,3 +1324,5 @@ things came of that:
 Not registered: portscanner.online (a call starts an active scan of a host we
 name, and the flow is start, poll, fetch) and BuiltWith's x402 endpoints (paid
 per request in a cryptocurrency micropayment, which no row can express).
+
+**Renumbered 2026-12-09:** the parties, unions, airports, ports and exchanges beat called batch 75 above is batch 84 now (`JO84_*`, `hp3b84_*.c`, `docs/*-batch84.*`), because main merged its own batches 75 to 83 (CKAN datastore tables) first.
