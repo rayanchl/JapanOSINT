@@ -422,6 +422,7 @@ static void test_eval_set_ids(void) {
   int rows = 0, ids = 0, bare = 0, sent = 0;
   char *save = NULL;
   for (char *line = strtok_r(all, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+    line[strcspn(line, "\r")] = 0;   /* a Windows checkout (autocrlf) */
     if (!line[0] || line[0] == '#') continue;
     char *q = strchr(line, '\t');
     char *e = q ? strchr(q + 1, '\t') : NULL;

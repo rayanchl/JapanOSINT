@@ -739,7 +739,7 @@ private struct ServiceQueueSection: View {
     /// aren't truncated. In-progress states keep their label.
     @ViewBuilder
     private func statusPill(_ status: String) -> some View {
-        let iconOnly = status == "completed" || status == "failed" || status == "error"
+        let iconOnly = status == "completed" || status == "failed" || status == "error" || status == "empty"
         Pill(text: iconOnly ? "" : status,
              tone: tone(status),
              icon: statusIcon(status))
@@ -752,6 +752,8 @@ private struct ServiceQueueSection: View {
         case "completed":       return "checkmark"
         case "failed", "error": return "xmark"
         case "skipped":         return "arrow.right.to.line"
+        case "empty":           return "minus"          // answered, nothing for this entity
+        case "gated":           return "lock"           // needs a credential, no request made
         default:                return "ellipsis"
         }
     }

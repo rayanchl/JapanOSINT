@@ -775,6 +775,12 @@ void hp_run_key_set(const char *name, const char *value);
  * around one call; NULL url clears. Strings are not copied. */
 void hp_run_derived_set(const char *url, const char *array_path,
                         const char *id_keys, const char *title_keys);
+/* What hp_run_key_set() last set on THIS thread (both NULL when nothing is).
+ * For a collector that fans a pivot out to other rows on worker threads
+ * (collectors/sources/platform_families.c): the worker re-sets the same pair,
+ * so a workspace's key reaches the member row exactly as it would have
+ * reached a direct dispatch. */
+void hp_run_key_get(const char **name, const char **value);
 /* 1 when `id` is an hpengine row whose URL or POST body carries an entity
  * token, or that declares filter_query (a bulk fetch filtered by the entity
  * locally), i.e. it is dispatchable as an entity pivot. 0 for a fixed-endpoint

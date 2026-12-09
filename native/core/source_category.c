@@ -71,6 +71,157 @@ static void meta_set(db_handle *db, const char *k, const char *v) {
   sqlite3_finalize(s);
 }
 
+/* ---- synonyms ------------------------------------------------------------
+ *
+ * The DETERMINISTIC half of category_canonical, between 'declared' and
+ * 'derived'. Measured 2026-12-06 over 114,517 registered sources: half
+ * declare one of the 31, and most of the other half declare a plain synonym
+ * of one — "open-data" 25,993, "local-gov" 8,725, "corporate" 2,619,
+ * "opendata" 1,938, "legal" 1,694, "business" 1,495. Those used to be
+ * labelled by the embedding vote, which is a guess with a confidence, about
+ * words whose meaning is not in doubt. A word in this table is labelled
+ * 'synonym' with confidence 1.0, and never by the vote.
+ *
+ * WHAT IS NOT HERE, deliberately: words with no single home among the 31 —
+ * research, education, science, preprint, registry, reference, repository,
+ * organization, technology, international, humanitarian, aid, webcam,
+ * cameras, surveillance, … They stay for the vote, which says how sure it
+ * is. A word is added only when one of the 31 is plainly what it means.
+ * Nothing is renamed: `sources.category` stays what the source declared. */
+static const struct { const char *word, *canon; } CAT_SYNONYMS[] = {
+  { "airquality", "environment" },
+  { "airspace", "transport" },
+  { "animal-health", "health" },
+  { "archive", "culture" },
+  { "armscontrol", "defense" },
+  { "aviation", "transport" },
+  { "aviation-safety", "safety" },
+  { "biodiversity", "wildlife" },
+  { "business", "commercial" },
+  { "clinical", "health" },
+  { "commerce", "commercial" },
+  { "commodities", "economy" },
+  { "company-registry", "commercial" },
+  { "conflict", "defense" },
+  { "construction", "infrastructure" },
+  { "consumer-safety", "safety" },
+  { "corporate", "commercial" },
+  { "courts", "government" },
+  { "customs", "government" },
+  { "defence", "defense" },
+  { "demographics", "statistics" },
+  { "disaster", "safety" },
+  { "disclosure", "government" },
+  { "dispute-resolution", "government" },
+  { "dns", "cyber" },
+  { "earthobs", "satellite" },
+  { "elections", "government" },
+  { "emergency", "safety" },
+  { "energy", "infrastructure" },
+  { "energy-grid", "infrastructure" },
+  { "exploitation", "cyber" },
+  { "finance", "economy" },
+  { "flood", "safety" },
+  { "foreign-affairs", "government" },
+  { "fraud-alert", "investigation" },
+  { "funding", "government" },
+  { "gazette", "government" },
+  { "geo", "geospatial" },
+  { "geodata", "geospatial" },
+  { "geography", "geospatial" },
+  { "gov", "government" },
+  { "gov-publications", "government" },
+  { "hazard", "safety" },
+  { "health-regulator", "government" },
+  { "heritage", "culture" },
+  { "hydrology", "environment" },
+  { "insolvency", "commercial" },
+  { "internet", "cyber" },
+  { "ip", "cyber" },
+  { "ip-registry", "cyber" },
+  { "labor", "statistics" },
+  { "labour", "statistics" },
+  { "land", "geospatial" },
+  { "law-enforcement", "crime" },
+  { "legacy-gov", "government" },
+  { "legal", "government" },
+  { "legal-record", "government" },
+  { "legislative", "government" },
+  { "library", "culture" },
+  { "licensing", "government" },
+  { "literature", "culture" },
+  { "local-gov", "government" },
+  { "local-history", "culture" },
+  { "logistics", "transport" },
+  { "malware", "cyber" },
+  { "maritime", "transport" },
+  { "maritime-safety", "safety" },
+  { "markets", "economy" },
+  { "microdata", "statistics" },
+  { "navwarning", "safety" },
+  { "network", "cyber" },
+  { "open-data", "government" },
+  { "opendata", "government" },
+  { "ordinance", "government" },
+  { "outage", "infrastructure" },
+  { "outbreak", "health" },
+  { "parliament", "government" },
+  { "payments", "economy" },
+  { "payroll", "government" },
+  { "permits", "government" },
+  { "phishing", "cyber" },
+  { "police", "crime" },
+  { "policy", "government" },
+  { "politics", "government" },
+  { "procurement", "government" },
+  { "projects", "government" },
+  { "public-finance", "government" },
+  { "public-safety", "safety" },
+  { "public-works", "government" },
+  { "ransomware", "cyber" },
+  { "recall", "safety" },
+  { "regional", "government" },
+  { "regulator", "government" },
+  { "regulatory", "government" },
+  { "road", "infrastructure" },
+  { "routing", "cyber" },
+  { "sanctions", "investigation" },
+  { "security", "cyber" },
+  { "shipping", "transport" },
+  { "space", "satellite" },
+  { "spaceflight", "satellite" },
+  { "spending", "government" },
+  { "tax", "government" },
+  { "threat", "cyber" },
+  { "trade", "economy" },
+  { "transit", "transport" },
+  { "transparency", "government" },
+  { "travel-expenses", "government" },
+  { "utility", "infrastructure" },
+  { "volcano", "seismic" },
+  { "vulnerability", "cyber" },
+  { "watchlist", "investigation" },
+  { "weather", "environment" },
+  { "wildfire", "safety" },
+  { "wire", "news" },
+};
+
+const char *source_category_synonym(const char *c) {
+  if (!c) return NULL;
+  for (size_t i = 0; i < sizeof CAT_SYNONYMS / sizeof *CAT_SYNONYMS; i++)
+    if (!strcmp(CAT_SYNONYMS[i].word, c)) return CAT_SYNONYMS[i].canon;
+  return NULL;
+}
+
+int source_category_synonym_count(void) {
+  return (int)(sizeof CAT_SYNONYMS / sizeof *CAT_SYNONYMS);
+}
+const char *source_category_synonym_at(int i, const char **canon) {
+  if (i < 0 || i >= source_category_synonym_count()) return NULL;
+  if (canon) *canon = CAT_SYNONYMS[i].canon;
+  return CAT_SYNONYMS[i].word;
+}
+
 /* ---- declared ------------------------------------------------------------ */
 
 int source_category_declare(db_handle *db) {
@@ -83,12 +234,13 @@ int source_category_declare(db_handle *db) {
    * derived one, if any, comes from the next derivation). */
   sqlite3_stmt *set = NULL, *clr = NULL;
   if (sqlite3_prepare_v2(db->h,
-        "UPDATE sources SET category_canonical=?2, category_provenance='declared', "
+        "UPDATE sources SET category_canonical=?2, category_provenance=?3, "
         "category_confidence=1.0 WHERE id=?1 AND (category_canonical IS NOT ?2 "
-        "OR category_provenance IS NOT 'declared')", -1, &set, NULL) != SQLITE_OK ||
+        "OR category_provenance IS NOT ?3)", -1, &set, NULL) != SQLITE_OK ||
       sqlite3_prepare_v2(db->h,
         "UPDATE sources SET category_canonical=NULL, category_provenance=NULL, "
-        "category_confidence=NULL WHERE id=?1 AND category_provenance='declared'",
+        "category_confidence=NULL WHERE id=?1 AND category_provenance IN "
+        "('declared','synonym')",
         -1, &clr, NULL) != SQLITE_OK) {
     sqlite3_finalize(set);
     return -1;                       /* the columns are not there (old DB) */
@@ -99,11 +251,21 @@ int source_category_declare(db_handle *db) {
   }
   for (int i = 0; ok && i < n; i++) {
     if (!c[i].text) continue;
-    int canon = c[i].kind != SC_KIND_POD && source_category_is_canonical(c[i].category);
+    int pod = c[i].kind == SC_KIND_POD;
+    const char *label = NULL, *prov = NULL;
+    if (!pod && source_category_is_canonical(c[i].category)) {
+      label = c[i].category; prov = "declared";
+    } else if (!pod && (label = source_category_synonym(c[i].category))) {
+      prov = "synonym";
+    }
+    int canon = label != NULL;
     sqlite3_stmt *s = canon ? set : clr;
     sqlite3_reset(s);
     sqlite3_bind_text(s, 1, c[i].def->id, -1, SQLITE_STATIC);
-    if (canon) sqlite3_bind_text(s, 2, c[i].category, -1, SQLITE_STATIC);
+    if (canon) {
+      sqlite3_bind_text(s, 2, label, -1, SQLITE_STATIC);
+      sqlite3_bind_text(s, 3, prov, -1, SQLITE_STATIC);
+    }
     if (sqlite3_step(s) != SQLITE_DONE) ok = 0;
     else changed += sqlite3_changes(db->h);
   }
@@ -256,6 +418,7 @@ int source_category_derive(db_handle *db) {
     const char *id = (const char *)sqlite3_column_text(s, 0);
     const source_card *c = id ? source_card_get(id) : NULL;
     if (!c || c->kind == SC_KIND_POD || cat_index(c->category) >= 0) continue;
+    if (source_category_synonym(c->category)) continue;   /* not a guess */
     if (sqlite3_column_bytes(s, 1) != dim * (int)sizeof(float)) continue;
     memcpy(q, sqlite3_column_blob(s, 1), (size_t)dim * sizeof *q);
     normalise(q, dim);

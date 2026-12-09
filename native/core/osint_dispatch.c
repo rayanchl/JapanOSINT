@@ -15,6 +15,7 @@
 #include "service_vec.h"    /* the resolver's embedding fallback asks the router */
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
+#include "source_family.h"
 #include "../lib/hpengine.h" /* hp_source_get, hp_run_key_set */
 #include "../lib/derive_pivot.h" /* a scheduled row answering an entity */
 #include <openssl/crypto.h>  /* OPENSSL_cleanse */
@@ -471,12 +472,19 @@ static int catalogue_budget_chars(void) {
  * and the schema enum, because "the first N" must be the same N in both. When
  * nothing is cut the order is immaterial. Returns the pivot count; `idx` must
  * hold registry_count() ints. */
+/* An entity pivot the MENU may offer: every pivot except a platform member,
+ * which is offered as its family (core/source_family.h). Members stay
+ * dispatchable by id — this governs what the model is shown, not what runs. */
+static int is_offered_pivot(const source_def *d) {
+  return is_entity_pivot(d) && !source_family_of(d->id);
+}
+
 static int pivot_order(int *idx) {
   const source_def **all = registry_all();
   int n = registry_count(), k = 0;
   for (int pass = 0; pass < 2; pass++)
     for (int i = 0; i < n; i++) {
-      if (!is_entity_pivot(all[i])) continue;
+      if (!is_offered_pivot(all[i])) continue;
       int hand = all[i]->collector && !strncmp(all[i]->collector, "osint_", 6);
       if ((pass == 0) == hand) idx[k++] = i;
     }
@@ -491,7 +499,7 @@ char *osint_services_list_bounded(osint_catalogue_note *note) {
   int total = 0;
   size_t full_len = 0;
   for (int i = 0; i < n; i++) {
-    if (!is_entity_pivot(all[i])) continue;
+    if (!is_offered_pivot(all[i])) continue;
     total++;
     const char *desc = (all[i]->description && *all[i]->description)
                          ? all[i]->description : "(no description)";

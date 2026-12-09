@@ -45,7 +45,8 @@ static int url_log_len(const char *u) {
 typedef struct { char *host; int requests; int ok; long status; } host_log;
 
 struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
-                     unsigned long long bytes_in; int requests; };
+                     unsigned long long bytes_in; int requests;
+                     http_memo *memo;   /* borrowed; see http_memo_new() */ };
 
 /* Record one request's host (parsed from the effective URL) + outcome. */
 static void log_host(http_client *c, const char *url, long status, int hard) {
@@ -1167,6 +1168,113 @@ static int do_follow(http_client *c, const char *method, const char *url,
   return hard;
 }
 
+
+/* ── the response memo ─────────────────────────────────────────────────
+ * See http_memo_new() in httpclient.h. One mutex, a list, a byte budget. */
+typedef struct memo_ent {
+  char *key; size_t key_len;
+  long status; char *body; size_t body_len;
+  struct memo_ent *next;
+} memo_ent;
+struct http_memo {
+  pthread_mutex_t mu;
+  memo_ent *head;
+  size_t bytes;
+  int hits, stores;
+};
+#define MEMO_MAX_BYTES (64u * 1024u * 1024u)
+
+http_memo *http_memo_new(void) {
+  http_memo *m = calloc(1, sizeof *m);
+  if (m) pthread_mutex_init(&m->mu, NULL);
+  return m;
+}
+
+void http_memo_free(http_memo *m) {
+  if (!m) return;
+  for (memo_ent *e = m->head, *n; e; e = n) {
+    n = e->next; free(e->key); free(e->body); free(e);
+  }
+  pthread_mutex_destroy(&m->mu);
+  free(m);
+}
+
+int http_memo_hits(const http_memo *m) { return m ? m->hits : 0; }
+
+void http_client_set_memo(http_client *c, http_memo *m) { if (c) c->memo = m; }
+
+/* method \n url \n header \n header … \0 body — every byte that makes two
+ * requests the same request. */
+static char *memo_key(const char *method, const char *url,
+                      const char *const *headers, const char *body,
+                      size_t body_len, size_t *len_out) {
+  size_t n = strlen(method) + strlen(url) + 3 + body_len;
+  for (const char *const *h = headers; h && *h; h++) n += strlen(*h) + 1;
+  char *k = malloc(n + 1);
+  if (!k) return NULL;
+  size_t o = 0;
+  o += (size_t)sprintf(k + o, "%s\n%s\n", method, url);
+  for (const char *const *h = headers; h && *h; h++)
+    o += (size_t)sprintf(k + o, "%s\n", *h);
+  k[o++] = 0;
+  if (body_len) { memcpy(k + o, body, body_len); o += body_len; }
+  *len_out = o;
+  return k;
+}
+
+static int memo_get(http_memo *m, const char *method, const char *url,
+                    const char *const *headers, const char *body,
+                    size_t body_len, http_response *out) {
+  size_t kl = 0;
+  char *k = memo_key(method, url, headers, body, body_len, &kl);
+  if (!k) return 0;
+  int hit = 0;
+  pthread_mutex_lock(&m->mu);
+  for (memo_ent *e = m->head; e; e = e->next) {
+    if (e->key_len != kl || memcmp(e->key, k, kl) != 0) continue;
+    char *b = malloc(e->body_len + 1);
+    if (b) {
+      if (e->body_len) memcpy(b, e->body, e->body_len);
+      b[e->body_len] = 0;
+      out->status = e->status; out->body = b; out->body_len = e->body_len;
+      m->hits++;
+      hit = 1;
+    }
+    break;
+  }
+  pthread_mutex_unlock(&m->mu);
+  free(k);
+  return hit;
+}
+
+static void memo_put(http_memo *m, const char *method, const char *url,
+                     const char *const *headers, const char *body,
+                     size_t body_len, const http_response *r) {
+  if (r->status < 200 || r->status > 299) return;        /* answers only */
+  size_t kl = 0;
+  char *k = memo_key(method, url, headers, body, body_len, &kl);
+  if (!k) return;
+  pthread_mutex_lock(&m->mu);
+  if (m->bytes + r->body_len + kl > MEMO_MAX_BYTES) {
+    pthread_mutex_unlock(&m->mu); free(k); return;
+  }
+  for (memo_ent *e = m->head; e; e = e->next)
+    if (e->key_len == kl && !memcmp(e->key, k, kl)) {
+      pthread_mutex_unlock(&m->mu); free(k); return;
+    }
+  memo_ent *e = calloc(1, sizeof *e);
+  char *b = malloc(r->body_len + 1);
+  if (!e || !b) { free(e); free(b); free(k); pthread_mutex_unlock(&m->mu); return; }
+  if (r->body_len) memcpy(b, r->body, r->body_len);
+  b[r->body_len] = 0;
+  e->key = k; e->key_len = kl; e->status = r->status;
+  e->body = b; e->body_len = r->body_len;
+  e->next = m->head; m->head = e;
+  m->bytes += r->body_len + kl;
+  m->stores++;
+  pthread_mutex_unlock(&m->mu);
+}
+
 int http_request(http_client *c, const char *method, const char *url,
                   const char *const *headers, const char *body, size_t body_len,
                   int timeout_ms, int retries, http_response *out) {
@@ -1238,6 +1346,13 @@ int http_request(http_client *c, const char *method, const char *url,
     url = eff;
   }
   headers = eff_headers;
+  /* A request this run has already had answered is answered again from the
+   * memo — no transfer, no request counted, no host logged: nothing was
+   * sent. Keyed AFTER the override, on what would really have gone out. */
+  if (c && c->memo && memo_get(c->memo, method, url, headers, body, body_len, out)) {
+    free(stripped);
+    return 0;
+  }
   int attempt = 0;
   for (;;) {
     http_response r = {0};
@@ -1271,6 +1386,8 @@ int http_request(http_client *c, const char *method, const char *url,
     }
     if (!retryable || attempt >= retries) {
       *out = r;
+      if (c && c->memo && !hard)
+        memo_put(c->memo, method, url, headers, body, body_len, &r);
       log_host(c, url, r.status, hard);   /* attribute to the real upstream host */
       /* Chain of custody (roadmap 17). No-op unless the calling thread has an
        * evidence scope bound AND the source opted in — this file has no
