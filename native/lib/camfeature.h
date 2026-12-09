@@ -42,4 +42,14 @@ cJSON *cam_make_feature(double lat, double lon, const char *name,
                         const char *camera_type, const char *discovery_channel,
                         const cam_kv *extra, int nextra);
 
+/* The same Feature with an explicit country (ISO 3166-1 alpha-2 as the
+ * operator publishes it, e.g. "US", "GB"; NULL emits JSON null — never a
+ * guess). The world camera channels (OSIRIS regions) use this; the uid and
+ * the fixed property order are identical to cam_make_feature, which is this
+ * call with "JP". */
+cJSON *cam_make_feature_cc(double lat, double lon, const char *name,
+                           const char *camera_type,
+                           const char *discovery_channel, const char *country,
+                           const cam_kv *extra, int nextra);
+
 #endif
