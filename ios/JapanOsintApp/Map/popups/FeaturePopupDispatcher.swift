@@ -11,7 +11,10 @@ import SwiftUI
 func featurePopup(for feat: GeoFeature, showsMiniMap: Bool = false,
                   mapActions: MapActions? = nil) -> some View {
     let id = feat.layerId.lowercased()
-    if id == "cameras" || id == "camera-discovery" || id.contains("camera") || id.contains("webcam") {
+    // live-tv: an iptv-org channel carries a playable stream (stream_url /
+    // stream_type hls), so it gets the camera surface: player + wall button.
+    if id == "cameras" || id == "camera-discovery" || id.contains("camera") || id.contains("webcam")
+        || id == "live-tv" {
         CameraPopup(feature: feat, showsMiniMap: showsMiniMap)
     } else if id.contains("station") || id.contains("subway") || id.contains("train") {
         StationPopup(feature: feat, showsMiniMap: showsMiniMap)
