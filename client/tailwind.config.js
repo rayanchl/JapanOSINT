@@ -39,14 +39,17 @@ export default {
       height: {
         control: 'var(--control-h)',
         'control-sm': 'var(--control-h-sm)',
+        'control-lg': 'var(--control-h-lg)',
       },
       width: {
         control: 'var(--control-h)',
         'control-sm': 'var(--control-h-sm)',
+        'control-lg': 'var(--control-h-lg)',
       },
       minHeight: {
         control: 'var(--control-h)',
         'control-sm': 'var(--control-h-sm)',
+        'control-lg': 'var(--control-h-lg)',
       },
       // Radius scale = iOS `Radius` (Theme.swift): control 6, card 10, sheet 14.
       borderRadius: {

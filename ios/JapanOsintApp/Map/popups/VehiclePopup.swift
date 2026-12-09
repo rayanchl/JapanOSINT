@@ -4,6 +4,7 @@ import CoreLocation
 struct VehiclePopup: View {
     let feature: GeoFeature
     var showsMiniMap: Bool = false
+    var mapActions: MapActions? = nil
     @EnvironmentObject var saved: SavedStore
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
@@ -18,6 +19,10 @@ struct VehiclePopup: View {
                         .foregroundStyle(theme.textMuted)
                         .lineLimit(1)
                 }
+
+                // Aircraft follow card (live fix every 10 s, registry, route);
+                // renders nothing for ships and other vehicles.
+                WorldFeatureSections(feature: feature, mapActions: mapActions)
 
                 PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
                 grid([

@@ -252,15 +252,21 @@ const BTN = {
   cyan: 'bg-neon-cyan/10 text-neon-cyan border-neon-cyan/40 hover:bg-neon-cyan/20',
 };
 
-/** Sizes: `md` = the toolbar control height shared with Input/Select/
- *  Segmented; `sm` = dense rows; `lg` = a page's single primary call.
- *  `icon` makes a square button (pass an aria-label). */
+/**
+ * Control heights, one system for the whole site (tokens in index.css,
+ * exposed as h-control-sm / h-control / h-control-lg). `md` is the toolbar
+ * height shared by Input, Select, Segmented and Button; `lg` is a page's
+ * single primary row (the Search query: field, Investigate and Save alert
+ * are all `lg`, so they are exactly the same height). `icon` makes a square
+ * button (pass an aria-label).
+ */
+export const CONTROL_HEIGHT = { sm: 'h-control-sm', md: 'h-control', lg: 'h-control-lg' };
 const BTN_SIZE = {
   sm: 'h-control-sm px-2 text-[11px]',
   md: 'h-control px-3 text-xs',
-  lg: 'h-10 px-4 text-sm',
+  lg: 'h-control-lg px-4 text-sm',
 };
-const BTN_ICON = { sm: 'h-control-sm w-control-sm', md: 'h-control w-control', lg: 'h-10 w-10' };
+const BTN_ICON = { sm: 'h-control-sm w-control-sm', md: 'h-control w-control', lg: 'h-control-lg w-control-lg' };
 
 export function Button({ variant = 'secondary', size = 'md', icon = false, busy = false, disabled, className, children, type = 'button', ...rest }) {
   const sz = icon ? cx(BTN_ICON[size] || BTN_ICON.md, 'p-0') : (BTN_SIZE[size] || BTN_SIZE.md);
@@ -308,11 +314,12 @@ export function Spinner({ size = 16, className }) {
   );
 }
 
-export function Input({ className, mono, ...rest }) {
+/** `size="lg"` pins the field to CONTROL_HEIGHT.lg, the same as Button lg. */
+export function Input({ className, mono, size, ...rest }) {
   return (
     <input
-      className={cx('w-full h-control px-3 rounded-control bg-osint-bg border border-osint-border text-sm text-osint-text placeholder:text-osint-muted/70 focus:border-accent/60 outline-none',
-        mono && 'font-mono', className)}
+      className={cx('w-full px-3 rounded-control bg-osint-bg border border-osint-border text-sm text-osint-text placeholder:text-osint-muted/70 focus:border-accent/60 outline-none',
+        CONTROL_HEIGHT[size] || CONTROL_HEIGHT.md, mono && 'font-mono', className)}
       {...rest}
     />
   );

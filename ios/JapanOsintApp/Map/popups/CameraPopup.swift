@@ -36,6 +36,8 @@ struct CameraPopup: View {
                     }
                     .buttonStyle(.borderedProminent)
                 }
+                // Camera wall (max 9, persisted) — see Map/World/CameraWall.swift.
+                CameraWallButton(feature: feature)
                 if let stillsId {
                     CameraStillsSection(cameraId: stillsId)
                 }

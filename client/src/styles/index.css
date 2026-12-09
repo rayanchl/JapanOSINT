@@ -75,6 +75,7 @@
 :root {
   --control-h: 2rem;      /* 32px */
   --control-h-sm: 1.625rem; /* 26px */
+  --control-h-lg: 2.5rem;   /* 40px: a page's primary query row */
 }
 
 * {

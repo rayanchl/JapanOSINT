@@ -16,11 +16,12 @@ import SwiftUI
 
 // MARK: - Entity type style
 
-/// Label, SF Symbol and colour for one entity type. The table is the iOS half
-/// of `entityVisual()` in `client/src/utils/entityVisuals.js`: same keys, same
-/// labels, same Tailwind-400 dot colours, and the SF Symbol the web file names
-/// in its `symbol` field. Lookup is case-insensitive; an unknown type keeps its
-/// raw name as the label and gets the neutral fallback glyph and colour.
+/// Label, SF Symbol and colour for one entity type. Label and glyph come from
+/// `Search/EntityTypeIcons.swift` (`entityTypeLabel`, `entityIcon(for:)`) —
+/// the one iOS table, which a web test checks against
+/// `client/src/utils/entityVisuals.js`. The colour is the web chip's exact
+/// Tailwind-400 dot colour (palette `dot` in entityVisuals.js), so a type is
+/// the same hue on both platforms; types without one use `entityTint(for:)`.
 struct EntityStyle: Equatable {
     let label: String
     let symbol: String
@@ -32,43 +33,35 @@ struct EntityStyle: Equatable {
         self.color = color
     }
 
-    /// Style for a raw entity type string, e.g. `"email"`, `"IP"`.
+    /// Style for a raw entity type string, e.g. `"email"`, `"IP"`, `"org"`.
     init(_ type: String) {
-        let key = type.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if let known = EntityStyle.table[key] {
-            self = known
-        } else {
-            self = EntityStyle(label: type.isEmpty ? "Entity" : type,
-                               symbol: EntityStyle.fallback.symbol,
-                               color: EntityStyle.fallback.color)
-        }
+        let key = canonicalEntityType(type)
+        self.init(label: entityTypeLabel(type),
+                  symbol: entityIcon(for: type),
+                  color: EntityStyle.dot[key].map { Color(hex: $0) } ?? entityTint(for: type))
     }
 
-    static let fallback = EntityStyle(label: "Entity",
-                                      symbol: "circle.dashed",
-                                      color: Color(hex: "9ca3af"))
+    static let fallback = EntityStyle(label: "Entity", symbol: "tag", color: Color(hex: "9ca3af"))
 
-    private static let table: [String: EntityStyle] = [
-        "email":       EntityStyle(label: "Email",     symbol: "envelope",            color: Color(hex: "60a5fa")),
-        "ip":          EntityStyle(label: "IP",        symbol: "server.rack",         color: Color(hex: "4ade80")),
-        "domain":      EntityStyle(label: "Domain",    symbol: "globe",               color: Color(hex: "c084fc")),
-        "url":         EntityStyle(label: "URL",       symbol: "link",                color: Color(hex: "c084fc")),
-        "dns":         EntityStyle(label: "DNS",       symbol: "network",             color: Color(hex: "c084fc")),
-        "phone":       EntityStyle(label: "Phone",     symbol: "phone",               color: Color(hex: "facc15")),
-        "username":    EntityStyle(label: "Username",  symbol: "at",                  color: Color(hex: "f472b6")),
-        "person":      EntityStyle(label: "Person",    symbol: "person",              color: Color(hex: "818cf8")),
-        "company":     EntityStyle(label: "Company",   symbol: "building.2",          color: Color(hex: "fb923c")),
-        "address":     EntityStyle(label: "Address",   symbol: "mappin.and.ellipse",  color: Color(hex: "fb7185")),
-        "coordinates": EntityStyle(label: "Coords",    symbol: "scope",               color: Color(hex: "fb7185")),
-        "vehicle":     EntityStyle(label: "Vehicle",   symbol: "car",                 color: Color(hex: "fbbf24")),
-        "flight":      EntityStyle(label: "Flight",    symbol: "airplane",            color: Color(hex: "38bdf8")),
-        "vessel":      EntityStyle(label: "Vessel",    symbol: "ferry",               color: Color(hex: "22d3ee")),
-        "container":   EntityStyle(label: "Container", symbol: "shippingbox",         color: Color(hex: "22d3ee")),
-        "crypto":      EntityStyle(label: "Crypto",    symbol: "bitcoinsign.circle",  color: Color(hex: "34d399")),
-        "asn":         EntityStyle(label: "ASN",       symbol: "point.3.connected.trianglepath.dotted", color: Color(hex: "2dd4bf")),
-        "hash":        EntityStyle(label: "Hash",      symbol: "number",              color: Color(hex: "94a3b8")),
-        "cve":         EntityStyle(label: "CVE",       symbol: "exclamationmark.shield", color: Color(hex: "f87171")),
-        "keyword":     EntityStyle(label: "Keyword",   symbol: "tag",                 color: Color(hex: "9ca3af")),
+    /// Web palette `dot` colours (entityVisuals.js `C.*.dot`) per canonical type.
+    private static let dot: [String: String] = [
+        "email": "60a5fa",
+        "ip": "4ade80", "security": "4ade80",
+        "domain": "c084fc", "url": "c084fc", "dns": "c084fc",
+        "phone": "facc15",
+        "username": "f472b6", "image": "f472b6",
+        "person": "818cf8",
+        "company": "fb923c", "package": "fb923c", "cik": "fb923c",
+        "address": "fb7185", "coordinates": "fb7185", "country": "fb7185",
+        "vehicle": "fbbf24", "document": "fbbf24",
+        "flight": "38bdf8", "imei": "38bdf8", "imsi": "38bdf8", "serial": "38bdf8", "barcode": "38bdf8", "qr": "38bdf8",
+        "vessel": "22d3ee", "container": "22d3ee",
+        "crypto": "34d399", "iban": "34d399", "swift": "34d399", "credit_card": "34d399", "bank_account": "34d399",
+        "asn": "2dd4bf", "mac": "2dd4bf", "subnet": "2dd4bf", "port": "2dd4bf",
+        "timezone": "94a3b8", "hash": "94a3b8", "uuid": "94a3b8", "file_path": "94a3b8", "registry": "94a3b8", "date": "94a3b8", "identifier": "94a3b8",
+        "cve": "f87171", "api_key": "f87171", "jwt": "f87171",
+        "ssn": "a78bfa", "passport": "a78bfa", "license": "a78bfa", "national_id": "a78bfa", "tax_id": "a78bfa",
+        "keyword": "9ca3af", "unknown": "9ca3af",
     ]
 }
 

@@ -48,6 +48,16 @@ struct LayersTab: View {
                     }
                 }
 
+                // Client-side map overlays (not server layers): rain radar,
+                // GFS wind, Himawari clouds, camera previews.
+                Section {
+                    WorldOverlayToggles()
+                } header: {
+                    Text("Map overlays")
+                } footer: {
+                    Text("Drawn by the app from public weather tiles and the engine's wind grid. Long-press the map for a region dossier.")
+                }
+
                 if registry.isLoading && registry.layers.isEmpty {
                     Section { ProgressView("Loading layers…") }
                 } else if let err = registry.lastError, registry.layers.isEmpty {

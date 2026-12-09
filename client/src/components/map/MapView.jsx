@@ -19,6 +19,7 @@ import { api, ApiError, errorMessage } from '../../api/client.js';
 import { rasterizeIcon } from '../../utils/iconRaster';
 import { useSatelliteTracks } from '../../hooks/useSatelliteTracks.js';
 import { satelliteColor } from '../../utils/satelliteColor.js';
+import FeatureHost from '../../world/features/FeatureHost.jsx';
 
 /* Set once /api/transit/station-boundaries refuses with 501/404 (see the
  * station-footprint effect); module scope = this page session. */
@@ -4103,6 +4104,9 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
   const [mapReady, setMapReady] = useState(false);
+  // The live map for the world/features overlays (rendered children may not
+  // read mapRef during render).
+  const [mapInstance, setMapInstance] = useState(null);
   const [cursorCoords, setCursorCoords] = useState(null);
   const [zoom, setZoom] = useState(5);
   const [currentStyle, setCurrentStyle] = useState('carto_dark_matter');
@@ -4199,6 +4203,7 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
 
     map.on('load', () => {
       registerLayerIcons(map, catalogRef.current).then(() => setIconEpoch((n) => n + 1));
+      setMapInstance(map);
       setMapReady(true);
       publishViewport();
     });
@@ -4245,6 +4250,14 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
             .replace(/-(heat|extrude|line|fallback|dropline|ring[1-4])$/, '')
             .replace(/(-mil)?-b-?\d+$/, '');
         }
+        // Map features (world/features: quake FX, aircraft card, satellite
+        // card) may claim a click by calling preventDefault() on this event;
+        // MapPopup then stays shut.
+        const claim = new CustomEvent('japanosint:featureclick', {
+          cancelable: true,
+          detail: { feature, layerType, lngLat: [e.lngLat.lng, e.lngLat.lat] },
+        });
+        if (!window.dispatchEvent(claim)) return;
         if (onFeatureClick) {
           const coords = feature.geometry?.coordinates;
           const lngLat = Array.isArray(coords) && Number.isFinite(coords[0]) && Number.isFinite(coords[1])
@@ -4884,6 +4897,10 @@ export default function MapView({ layers, layerData, catalog, onFeatureClick, on
           </button>
         ))}
       </div>
+
+      {/* Rain / wind / clouds boxes, camera previews and wall, quake FX,
+        * region dossier, aircraft and satellite cards (world/features). */}
+      <FeatureHost map={mapInstance} mapReady={mapReady} layers={layers} layerData={layerData} />
 
       {/* Cursor coordinates */}
       {cursorCoords && (
