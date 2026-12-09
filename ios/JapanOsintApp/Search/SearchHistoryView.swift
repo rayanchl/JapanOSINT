@@ -48,7 +48,7 @@ struct SearchHistoryView: View {
     var body: some View {
         Group {
             if loading && entries.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if entries.isEmpty, let error {
                 OfflineStateView(kind: .error,
                                  title: "Couldn't load history",
@@ -119,10 +119,7 @@ struct SearchHistoryView: View {
                                 loadMore: { await loadMore() })
                     .listRowBackground(theme.surface)
             } header: {
-                Text("RECENT")
-                    .font(Typography.display(10, weight: .semibold))
-                    .tracking(1.2)
-                    .foregroundStyle(theme.textMuted)
+                SectionHeader("Recent")
             } footer: {
                 Text(onRerun == nil
                      ? "The server keeps each member's most recent entries and drops older ones automatically."

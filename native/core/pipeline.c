@@ -5,6 +5,7 @@
 #include "osint_dispatch.h"
 #include "service_vec.h"
 #include "route_types.h"
+#include "source_card.h"
 #include "prompt_rank.h"
 #include "fewshot.h"
 #include "llmcache.h"
@@ -300,6 +301,21 @@ typedef struct {
 
 /* Builds one task's result object. Runs on a worker; touches only `job`,
  * `rp` (thread-safe) and the resources passed in, all worker-owned. */
+/* The run view's status for one finished dispatch. A service that ANSWERED
+ * with nothing for this entity ("no_data") is "empty", not "failed": the
+ * screen used to draw "Konan University's repository holds no thesis by this
+ * name" in the same red as "the host is down", so a person search with no
+ * academic footprint read as a wall of broken collectors. "gated" is a
+ * service that needs a credential and made no request. "failed" is kept for
+ * what really failed: service_error, fetch_failed and anything else the
+ * dispatcher names. */
+static const char *pipeline_service_status(const osint_result *r) {
+  if (r->success) return "completed";
+  if (r->error && !strcmp(r->error, "no_data")) return "empty";
+  if (r->error && !strcmp(r->error, "needs_credential")) return "gated";
+  return "failed";
+}
+
 static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
                          llm_client *llm, intel_sink *sink) {
   task_t *t = job->t;
@@ -368,9 +384,9 @@ static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
     progress_service_status(p->rp, t->service, "skipped", "not_implemented",
                             0, t->entity);
   else
-    progress_service_status(p->rp, t->service, r.success ? "completed" : "failed",
+    progress_service_status(p->rp, t->service, pipeline_service_status(&r),
                             r.error ? r.error : "done",
-                            r.success ? 1 : 0, t->entity);
+                            r.success ? r.records : 0, t->entity);
   osint_result_free(&r);
 }
 
@@ -569,6 +585,43 @@ static char *round_drive_text(const char *query, cJSON *qents,
   return b;
 }
 
+/* The SC_ET_* types a round's menu must stay compatible with: one bit per
+ * known entity, from the analysis schema's type words. Returns 0 — no
+ * constraint — as soon as ANY entity's type maps to no bit (username, hash,
+ * crypto, iban, …): a pivot for that entity may carry a label this function
+ * cannot predict, and dropping it would be a guess. Only a fully mapped set
+ * narrows the menu, and then only by svec_compatible's rule (labelled, no
+ * free text, none of these types). */
+static unsigned round_compat_mask(cJSON *qents, cJSON *discovered) {
+  static const struct { const char *w; unsigned bit; } MAP[] = {
+    { "person", SC_ET_PERSON }, { "company", SC_ET_COMPANY },
+    { "email", SC_ET_EMAIL }, { "phone", SC_ET_PHONE },
+    { "ip", SC_ET_DOMAIN_IP }, { "domain", SC_ET_DOMAIN_IP },
+    { "url", SC_ET_DOMAIN_IP }, { "dns", SC_ET_DOMAIN_IP },
+    { "asn", SC_ET_DOMAIN_IP }, { "subnet", SC_ET_DOMAIN_IP },
+    { "address", SC_ET_PLACE }, { "coordinates", SC_ET_PLACE },
+    { "vessel", SC_ET_VESSEL }, { "flight", SC_ET_AIRCRAFT },
+  };
+  unsigned m = 0;
+  int any = 0;
+  cJSON *lists[2] = { qents, discovered };
+  for (int l = 0; l < 2; l++) {
+    cJSON *e;
+    if (!lists[l] || !cJSON_IsArray(lists[l])) continue;
+    cJSON_ArrayForEach(e, lists[l]) {
+      cJSON *t = cJSON_GetObjectItem(e, "type");
+      if (!cJSON_IsString(t)) return 0;
+      unsigned bit = 0;
+      for (size_t i = 0; i < sizeof MAP / sizeof *MAP && !bit; i++)
+        if (!strcmp(MAP[i].w, t->valuestring)) bit = MAP[i].bit;
+      if (!bit) return 0;
+      m |= bit;
+      any = 1;
+    }
+  }
+  return any ? m : 0;
+}
+
 static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
                              const char *request_id, int round,
                              const char *query, const char *rj,
@@ -591,8 +644,10 @@ static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
   }
 
   char **ids = NULL; int nids = 0;
-  char *svcs = drive ? service_vec_catalogue_bounded(db, drive, 0, (size_t)allow,
-                                                     &m->cat, &ids, &nids)
+  service_vec_filter vf = { .kind = "pivot",
+                            .compatible_with = round_compat_mask(qents, discovered) };
+  char *svcs = drive ? service_vec_catalogue_filtered(db, drive, 0, (size_t)allow,
+                                                      &vf, &m->cat, &ids, &nids)
                      : NULL;
   if (svcs && nids > 0) {
     m->semantic = 1;

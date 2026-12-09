@@ -53,7 +53,7 @@ export default function EntityBreaches({ type, entityId }) {
           {rows.length === 0 && <div className="text-xs text-osint-muted">This identifier appears in no breach of the loaded corpus.</div>}
           <ul className="space-y-1.5">
             {rows.map((b) => (
-              <li key={b.breach_id} className="rounded-md border border-osint-border bg-osint-bg/60 px-2 py-1.5">
+              <li key={b.breach_id} className="rounded-control border border-osint-border bg-osint-bg/60 px-2 py-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-sm text-osint-text">{b.title || b.name || b.breach_id}</span>
                   {b.domain && <span className="font-mono text-[11px] text-osint-muted">{b.domain}</span>}

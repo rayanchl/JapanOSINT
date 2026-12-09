@@ -1,0 +1,34 @@
+/* core/country_risk.h — one record per country carrying PUBLISHED risk
+ * indicators, as their publishers published them, on the country's Natural
+ * Earth outline (core/countrygeo), for the country-risk choropleth.
+ *
+ * Inputs (stored rows, never a hand-entered number):
+ *   inform-risk-latest          INFORM Risk (EC JRC), latest published edition:
+ *                               INFORM (overall risk), HA (hazard & exposure),
+ *                               VU (vulnerability), CC (lack of coping
+ *                               capacity), each 0-10;
+ *   wb-wgi-governance           World Bank WGI estimates, latest year with a
+ *                               value: VA, PV, GE, RQ, RL, CC (approx. -2.5..2.5);
+ *   us-state-travel-advisories  U.S. State Department advisory level 1-4.
+ * Each indicator in the output keeps its value, its year or edition, its
+ * publication date, the source id and the uid of the stored row it was read
+ * from. There is NO composite score: the indicators measure different things
+ * on different scales and no published formula combines them, so the record
+ * says so (`composite: null`) instead of inventing one. The map colours by
+ * one indicator at a time (default: INFORM risk).
+ * A country none of the inputs covers gets no record. */
+#ifndef JO_COUNTRY_RISK_H
+#define JO_COUNTRY_RISK_H
+#include "db.h"
+#include "../third_party/cJSON.h"
+
+typedef struct {
+  long inform_rows, wgi_rows, advisory_rows;   /* stored rows read           */
+  int  countries;                              /* records built              */
+  int  unmatched;                              /* rows with no alpha-2       */
+} cr_stats;
+
+/* GeoJSON Feature array (caller deletes). NULL only on a database error. */
+cJSON *cr_build(db_handle *db, cr_stats *st);
+
+#endif

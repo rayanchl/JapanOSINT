@@ -156,7 +156,7 @@ struct BilingualBadge: View {
     var body: some View {
         switch style {
         case .full:
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 Image(systemName: "globe")
                     .font(.caption2.weight(.semibold))
                 Text("Apple Translated")

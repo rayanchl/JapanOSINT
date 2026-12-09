@@ -152,7 +152,7 @@ struct ApiKeyDetailView: View {
 
                 if canManage {
                     Section {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.sm) {
                             SecureField("New value", text: $newValue)
                                 .font(.system(.body, design: .monospaced))
                                 .compatNoAutocap()
@@ -297,12 +297,7 @@ struct ApiKeyDetailView: View {
     }
 
     private func statusColor(_ s: String?) -> Color {
-        switch s {
-        case "online":   return theme.success
-        case "degraded": return theme.warning
-        case "offline":  return theme.danger
-        default:         return theme.textMuted
-        }
+        StatusTone.from(s).color(theme)
     }
 
     // MARK: - Actions
@@ -417,7 +412,7 @@ private struct UsedByRow: View {
     var body: some View {
         VStack(spacing: 6) {
             Button(action: open) {
-                HStack(spacing: 8) {
+                HStack(spacing: Space.sm) {
                     Circle().fill(dotColor)
                         .frame(width: 8, height: 8)
                     VStack(alignment: .leading, spacing: 1) {
@@ -437,7 +432,7 @@ private struct UsedByRow: View {
                         .foregroundStyle(theme.textMuted)
                         .accessibilityHidden(true)   // navigation affordance
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, Space.xs)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

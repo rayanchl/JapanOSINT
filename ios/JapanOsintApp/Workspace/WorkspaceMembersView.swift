@@ -27,7 +27,7 @@ struct WorkspaceMembersView: View {
     var body: some View {
         Group {
             if loading && members.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else {
                 form
             }

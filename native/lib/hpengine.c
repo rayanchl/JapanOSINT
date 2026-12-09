@@ -21,6 +21,7 @@
 #include "../third_party/cJSON.h"
 #include "jsonbig.h"      /* exact integers beyond 2^53: ids must not collide */
 #include <ctype.h>
+#include <math.h>
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
@@ -2209,6 +2210,69 @@ static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
   return hp_cmap_finish(st, &cm);
 }
 
+/* The coordinates a record carries in a sibling latitude/longitude pair,
+ * for rows that declared no coordinate key (layer-coverage audit
+ * 2026-12-09: 103 of the 600 largest ungeocoded sources hold WGS84 pairs —
+ * Opendatasoft `geo_point_2d.lat/.lon`, ArcGIS `attributes.Latitude/
+ * .Longitude`, `coordonnees.lat/.lon` … — that no row had named, so ~5 M
+ * rows never reached a map).
+ *
+ * Strict on purpose; a false positive puts a pin somewhere wrong:
+ *   - the last segment of the latitude key is lat|latitude|y_latitude and a
+ *     key with the SAME prefix ends lon|lng|long|longitude|x_longitude;
+ *   - both values are numbers, or strings that parse WHOLLY as one number;
+ *   - |lat| <= 90, |lon| <= 180, and not (0,0) — a projected easting/northing
+ *     or a null-island placeholder is refused, never reprojected or guessed.
+ * First matching pair in record order wins. `keys` gets "latkey,lonkey". */
+static int hp_geo_num(const cJSON *v, double *out) {
+  if (!v) return 0;
+  if (cJSON_IsNumber(v)) { *out = v->valuedouble; return isfinite(*out); }
+  if (!cJSON_IsString(v) || !v->valuestring) return 0;
+  const char *p = v->valuestring;
+  while (*p == ' ') p++;
+  if (!*p) return 0;
+  char *end = NULL;
+  double d = strtod(p, &end);
+  if (!end || end == p) return 0;
+  while (*end == ' ') end++;
+  if (*end) return 0;
+  *out = d;
+  return isfinite(d);
+}
+static int hp_auto_geo(const cJSON *flat, double *lat, double *lon,
+                       char *keys, size_t kcap) {
+  static const char *LATN[] = { "lat", "latitude", "y_latitude", NULL };
+  static const char *LONN[] = { "lon", "lng", "long", "longitude", "x_longitude", NULL };
+  const cJSON *a;
+  cJSON_ArrayForEach(a, flat) {
+    if (!a->string) continue;
+    const char *dot = strrchr(a->string, '.');
+    const char *last = dot ? dot + 1 : a->string;
+    int isl = 0;
+    for (int i = 0; LATN[i]; i++) if (!strcasecmp(last, LATN[i])) isl = 1;
+    if (!isl) continue;
+    size_t plen = (size_t)(last - a->string);
+    double la;
+    if (!hp_geo_num(a, &la)) continue;
+    const cJSON *b;
+    cJSON_ArrayForEach(b, flat) {
+      if (!b->string || strlen(b->string) <= plen ||
+          strncmp(b->string, a->string, plen) != 0) continue;
+      const char *bl = b->string + plen;
+      if (strchr(bl, '.')) continue;
+      int isn = 0;
+      for (int i = 0; LONN[i]; i++) if (!strcasecmp(bl, LONN[i])) isn = 1;
+      double lo;
+      if (!isn || !hp_geo_num(b, &lo)) continue;
+      if (fabs(la) > 90 || fabs(lo) > 180 || (la == 0 && lo == 0)) continue;
+      *lat = la; *lon = lo;
+      snprintf(keys, kcap, "%s,%s", a->string, b->string);
+      return 1;
+    }
+  }
+  return 0;
+}
+
 static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   const hp_source *s = st->s;
   /* Nothing survived flattening — an array slot that held no value at all. The
@@ -2403,6 +2467,21 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
   cJSON_AddBoolToObject(flat, "real_fetch", 1);
   if (st->page > 1) cJSON_AddNumberToObject(flat, "_page", st->page);
 
+  /* A row that declares no coordinate key at all still gets the coordinates
+   * its record CARRIES (hp_auto_geo: a sibling latitude/longitude pair, WGS84
+   * range-checked). Read before `props` is printed so the record says which
+   * fields placed it (`geo_from_fields`) — provenance in-band, never a
+   * coordinate made up (rule 1). */
+  double alat = 0, alon = 0;
+  int auto_geo = 0;
+  if (!s->lat_key && !s->lon_key && !s->latlon_key && !s->lonlat_key) {
+    char gk[300];
+    if (hp_auto_geo(flat, &alat, &alon, gk, sizeof gk)) {
+      cJSON_AddStringToObject(flat, "geo_from_fields", gk);
+      auto_geo = 1;
+    }
+  }
+
   char *props = cJSON_PrintUnformatted(flat);
   char tags[256];
   snprintf(tags, sizeof tags, "[\"osint-search\",\"high-penetrancy\"%s%s]",
@@ -2410,6 +2489,7 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
 
   double lat = hp_num(flat, s->lat_key), lon = hp_num(flat, s->lon_key);
   int geo_named = s->lat_key && s->lon_key;
+  if (auto_geo) { lat = alat; lon = alon; geo_named = 1; }
   /* A single "a,b" field: split it here rather than asking every row to
    * pre-process upstream data it cannot touch. Either order, declared. */
   if (!geo_named && (s->latlon_key || s->lonlat_key)) {
@@ -5521,6 +5601,10 @@ void hp_run_key_set(const char *name, const char *value) {
   g_run_key_name = (name && *name && value && *value) ? name : NULL;
   g_run_key_val  = g_run_key_name ? value : NULL;
 }
+void hp_run_key_get(const char **name, const char **value) {
+  if (name)  *name  = g_run_key_name;
+  if (value) *value = g_run_key_val;
+}
 static const char *hp_run_key_for(const char *name) {
   return (g_run_key_name && name && !strcmp(g_run_key_name, name))
          ? g_run_key_val : NULL;
@@ -7527,6 +7611,7 @@ void hp_register(const hp_source *specs, int n, source_def *defs,
       .free_tier           = s->free_tier,
       .engine              = "hpengine",
       .adaptive_interval   = s->adaptive_interval,
+      .accepts             = s->accepts,
     };
     registry_add(&defs[i]);
   }

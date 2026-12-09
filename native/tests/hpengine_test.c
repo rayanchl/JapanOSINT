@@ -315,6 +315,9 @@ static const hp_source T[] = {
   { .id = "T_GEO_PAIR", .name = "paired coords", .url = "https://x.test/geo?q={q}",
     .array_path = "libs", .title_keys = "formal", .id_keys = "libid",
     .lonlat_key = "geocode", .record_type = "t-lib", .free_tier = 1, .description = "d" },
+  { .id = "T_GEO_AUTO", .name = "undeclared coords", .url = "https://x.test/geoauto?q={q}",
+    .array_path = "r", .title_keys = "name", .id_keys = "id",
+    .record_type = "t-auto", .free_tier = 1, .description = "d" },
   { .id = "T_GEO_PAIR2", .name = "paired coords lat first", .url = "https://x.test/geo2?q={q}",
     .array_path = "libs", .title_keys = "formal", .id_keys = "libid",
     .latlon_key = "pos", .record_type = "t-lib", .free_tier = 1, .description = "d" },
@@ -3209,6 +3212,24 @@ int main(void) {
   rc = run_source("T_GEO_PAIR2", "x");
   ok(rc == 0 && g_ncap == 1 && g_cap[0].has_geo && fabs(g_cap[0].lat - 35.0) < 1e-6 &&
      fabs(g_cap[0].lon - 139.0) < 1e-6, "26d: latlon_key reads lat then lon");
+  /* 26e. A row that names NO coordinate key still places a record by the
+   *      sibling lat/lon pair it carries (hp_auto_geo, layer-coverage audit
+   *      2026-12-09); a projected easting/northing, (0,0) or text is refused. */
+  fx_reset();
+  fx_add("/geoauto?q=", 200,
+    "{\"r\":[{\"id\":\"1\",\"name\":\"ODS\",\"geo_point_2d\":{\"lat\":48.85,\"lon\":2.35}},"
+    "{\"id\":\"2\",\"name\":\"AGS\",\"attributes\":{\"Latitude\":\"45.09\",\"Longitude\":\"-93.2\"}},"
+    "{\"id\":\"3\",\"name\":\"Projected\",\"lat\":584527.5,\"lon\":938567.5},"
+    "{\"id\":\"4\",\"name\":\"Null island\",\"lat\":0,\"lon\":0},"
+    "{\"id\":\"5\",\"name\":\"Text\",\"lat\":\"35 N\",\"lon\":\"139 E\"}]}");
+  rc = run_source("T_GEO_AUTO", "x");
+  ok(rc == 0 && g_ncap == 5, "26e: every record emits");
+  ok(g_ncap >= 2 && g_cap[0].has_geo && fabs(g_cap[0].lat - 48.85) < 1e-6 &&
+     fabs(g_cap[0].lon - 2.35) < 1e-6 && g_cap[1].has_geo && fabs(g_cap[1].lon + 93.2) < 1e-6,
+     "26e: an undeclared sibling lat/lon pair places the record");
+  ok(g_ncap >= 5 && !g_cap[2].has_geo && !g_cap[3].has_geo && !g_cap[4].has_geo,
+     "26f: out-of-range, (0,0) and non-numeric pairs are refused");
+
 
   /* composite id_keys: two records sharing `code` must NOT collapse — the
    * tuple (code, date) is the identity, which is what most registers are. */

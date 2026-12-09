@@ -1,24 +1,15 @@
 import React from 'react';
+import { Spinner } from './kit.jsx';
 
-export default function LoadingSpinner({ size = 'md', color = 'cyan' }) {
-  const sizes = {
-    sm: 'w-4 h-4 border-[2px]',
-    md: 'w-6 h-6 border-[2px]',
-    lg: 'w-10 h-10 border-[3px]',
-  };
+/** Kept for existing importers (LayerPanel, SourcesPanel): the one spinner
+ *  is kit.jsx `Spinner`; this only maps the old size names onto it. The old
+ *  `color` prop (cyan/green/orange) is ignored: progress is always accent. */
+const SIZES = { sm: 14, md: 20, lg: 32 };
 
-  const colors = {
-    cyan: 'border-neon-cyan/30 border-t-neon-cyan',
-    green: 'border-neon-green/30 border-t-neon-green',
-    orange: 'border-neon-orange/30 border-t-neon-orange',
-    white: 'border-osint-border border-t-gray-200',
-  };
-
+export default function LoadingSpinner({ size = 'md' }) {
   return (
-    <div
-      className={`rounded-full animate-spin ${sizes[size] || sizes.md} ${colors[color] || colors.cyan}`}
-      role="status"
-      aria-label="Loading"
-    />
+    <span role="status" aria-label="Loading" className="inline-flex">
+      <Spinner size={SIZES[size] || SIZES.md} />
+    </span>
   );
 }

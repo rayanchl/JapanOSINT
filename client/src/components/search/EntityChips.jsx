@@ -1,57 +1,86 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { LuSparkles } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
+import { cx } from '../ui/kit.jsx';
+import EntityTypeChip from '../ui/EntityTypeChip.jsx';
+import { useLink, linkClass } from './LinkHover.jsx';
+import { entityKey } from './links.js';
+
+export function entityProfilePath(e) {
+  return `/entities/${encodeURIComponent(String(e.type).toLowerCase())}/lookup?q=${encodeURIComponent(e.value)}`;
+}
 
 /**
- * Entity chips (port of OSINTsaas EntityReviewPanel UX): type-coloured chips
- * for query + discovered entities. Click → open the entity profile; the
- * "pivot" action starts a fresh search on that entity (the multi-round
- * investigation flow). `discovered` chips get a subtle ring.
+ * One entity pill (OSINTsaas entity chip): type icon, "Type: value", and the
+ * pivot arrow. Type-tinted; a discovered entity carries a dashed ring and a
+ * spark. Inside a run card, hovering it lights the services linked to it.
+ */
+export function EntityPill({ entity, onPivot, discovered = false, compact = false, className }) {
+  const navigate = useNavigate();
+  const v = entityVisual(entity.type);
+  const { state, bind } = useLink({ kind: 'entity', value: entity.value });
+  return (
+    <EntityTypeChip
+      type={entity.type}
+      shape="pill"
+      {...bind}
+      className={cx('group font-normal transition-all', discovered && 'border-dashed', linkClass(state), className)}
+      title={discovered && entity.discovered_by ? `discovered by ${entity.discovered_by}` : undefined}
+    >
+      <button
+        type="button"
+        title={`Open ${v.label} profile`}
+        onClick={() => navigate(entityProfilePath(entity))}
+        className={cx('font-medium hover:underline truncate text-left', compact ? 'max-w-[160px]' : 'max-w-[240px]')}
+      >
+        <span className="opacity-70">{v.label}:</span> {entity.value}
+      </button>
+      {discovered && <LuSparkles size={10} className="flex-shrink-0 opacity-70" aria-label="discovered during the run" />}
+      {onPivot && (
+        <button
+          type="button"
+          title="Pivot — run a new investigation on this entity"
+          aria-label={`Pivot on ${entity.value}`}
+          onClick={() => onPivot(entity.value)}
+          className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity px-1 rounded-full hover:bg-osint-text/10"
+        >
+          ⤳
+        </button>
+      )}
+    </EntityTypeChip>
+  );
+}
+
+/**
+ * Entity chips for query + discovered entities. Click -> entity profile;
+ * the pivot arrow starts a fresh search on that entity (the multi-round
+ * investigation flow).
  */
 export default function EntityChips({ entities = [], discovered = [], onPivot, title }) {
-  const navigate = useNavigate();
   const all = [
     ...(entities || []).map((e) => ({ ...e, _disc: false })),
     ...(discovered || []).map((e) => ({ ...e, _disc: true })),
   ];
   if (all.length === 0) return null;
   const seen = new Set();
+  const uniq = all.filter((e) => {
+    const k = `${String(e.type).toLowerCase()}|${entityKey(e.value)}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
   return (
     <div className="space-y-1.5">
-      {title && <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">{title}</div>}
+      {title && (
+        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">
+          {title}<span className="font-normal tabular-nums">{uniq.length}</span>
+        </div>
+      )}
       <div className="flex flex-wrap gap-1.5">
-        {all.map((e, i) => {
-          const key = `${e.type}|${e.value}`;
-          if (seen.has(key)) return null;
-          seen.add(key);
-          const v = entityVisual(e.type);
-          return (
-            <span
-              key={`${key}-${i}`}
-              className={`group inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-full border text-xs ${v.color} ${e._disc ? 'ring-1 ring-accent/30' : ''}`}
-              title={e._disc && e.discovered_by ? `discovered by ${e.discovered_by}` : undefined}
-            >
-              <button
-                type="button"
-                title={`Open ${v.label} profile`}
-                onClick={() => navigate(`/entities/${encodeURIComponent(String(e.type).toLowerCase())}/lookup?q=${encodeURIComponent(e.value)}`)}
-                className="font-medium hover:underline max-w-[220px] truncate"
-              >
-                <span className="opacity-60">{v.label}:</span> {e.value}
-              </button>
-              {onPivot && (
-                <button
-                  type="button"
-                  title="Pivot — run a new investigation on this entity"
-                  onClick={() => onPivot(e.value)}
-                  className="opacity-40 group-hover:opacity-100 transition-opacity px-1 rounded hover:bg-white/10"
-                >
-                  ⤳
-                </button>
-              )}
-            </span>
-          );
-        })}
+        {uniq.map((e) => (
+          <EntityPill key={`${e.type}|${e.value}`} entity={e} discovered={e._disc} onPivot={onPivot} compact />
+        ))}
       </div>
     </div>
   );

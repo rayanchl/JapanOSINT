@@ -5,7 +5,7 @@ import { cx } from '../../ui/kit.jsx';
 import { MAP_RECENT_SEARCHES_KEY } from '../../../auth/localData.js';
 
 /**
- * Floating map chrome — the web port of the iOS `MapTab` top bar:
+ * Floating map chrome (bottom-centre dock) — the web port of the iOS `MapTab` bar:
  * layers pill · geocode search (server hits + local feature hits + recent
  * searches, `via_translation` flagged when the server ran bilingual) ·
  * reverse-geocode-the-centre · a More menu (share, travel time, draw AOI,
@@ -20,6 +20,9 @@ import { MAP_RECENT_SEARCHES_KEY } from '../../../auth/localData.js';
 const RECENT_KEY = MAP_RECENT_SEARCHES_KEY;
 const LOCAL_HIT_CAP = 8;
 const NAME_KEYS = ['name', 'title', 'station_name', 'place', 'name_ja', 'name_en', 'display_name', 'label'];
+// /api/geocode's local hits carry `precision` (what the point stands for);
+// online hits do not and keep the old zoom 13.
+const PRECISION_ZOOM = { country: 5, admin: 8, postcode: 13, city: 12, town: 15, block: 17, address: 18 };
 
 function readRecent() { try { const v = JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
 function writeRecent(list) { try { window.localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8))); } catch { /* ignore */ } }
@@ -125,9 +128,10 @@ export default function MapTopBar({
   ], [onOpenShare, onOpenIsochrone, onStartAoi, onToggleAoiLayer, aoiLayerOn, onToggleStats, statsOpen, onToggleTime, timeOpen]);
 
   return (
-    // Sits to the right of the layer panel (16rem + its toggle) and clear of
-    // the basemap switcher + zoom stack on the right, at every width.
-    <div ref={wrap} className="absolute top-3 left-12 right-3 md:left-[18.5rem] md:right-[15.5rem] lg:right-auto lg:w-[min(560px,calc(100%-34rem))] z-30">
+    // Positioned by MapPage's bottom-centre dock (it used to sit at the top
+    // and covered the basemap switcher). The bar is at the bottom of this
+    // column; results and the More menu open UPWARD, over the map.
+    <div ref={wrap} className="relative w-full flex flex-col-reverse">
       <div className="flex items-center gap-2 glass-panel rounded-[18px] px-2 py-1.5 shadow-lg">
         <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-mono text-accent" title="Active layers (panel on the left)">
           <LuLayers size={11} /> {activeCount}
@@ -151,7 +155,7 @@ export default function MapTopBar({
         <div className="relative">
           <button type="button" onClick={() => setMenu((v) => !v)} className={cx('p-1.5 rounded-full hover:text-accent', menu ? 'text-accent' : 'text-osint-muted')} aria-label="More map options" aria-expanded={menu}><LuEllipsis size={16} /></button>
           {menu && (
-            <div className="absolute right-0 mt-1 w-56 glass-panel py-1 shadow-xl z-50">
+            <div className="absolute right-0 bottom-full mb-2 w-56 glass-panel py-1 shadow-xl z-50">
               {menuItems.map((m) => (
                 <button key={m.label} type="button" onClick={() => { setMenu(false); m.onClick?.(); }} className={cx('w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs hover:bg-white/5', m.active ? 'text-accent' : 'text-osint-text')}>
                   <m.icon size={13} className="text-osint-muted" /> {m.label}
@@ -163,7 +167,7 @@ export default function MapTopBar({
       </div>
 
       {showDropdown && (
-        <div className="mt-1 glass-panel overflow-hidden max-h-[60vh] overflow-y-auto shadow-xl">
+        <div className="mb-1 glass-panel overflow-hidden max-h-[50vh] overflow-y-auto shadow-xl">
           {error && (
             <div className="px-3 py-2 text-xs text-neon-red">Location search failed ({error.message}) — no results were obtained.</div>
           )}
@@ -191,10 +195,12 @@ export default function MapTopBar({
               <Header>Places</Header>
               {hits.map((r) => {
                 const lat = parseFloat(r.lat), lon = parseFloat(r.lon);
+                // The local geocoder states what its point stands for; zoom to that.
+                const zoom = PRECISION_ZOOM[r.precision] ?? 13;
                 return (
-                  <button key={`${r.lat},${r.lon}|${r.display_name}`} type="button" onClick={() => { setQuery(String(r.display_name || '').split(',')[0]); fly(lat, lon, 13); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-accent/10 border-b border-osint-border/40 last:border-0">
+                  <button key={`${r.lat},${r.lon}|${r.display_name}`} type="button" onClick={() => { setQuery(String(r.display_name || '').split(',')[0]); fly(lat, lon, zoom); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-accent/10 border-b border-osint-border/40 last:border-0">
                     <div className="text-osint-text truncate">{r.display_name || '—'}{r.via_translation && <span className="ml-1 text-[9px] font-mono text-accent uppercase">via translation</span>}</div>
-                    <div className="text-[10px] font-mono text-osint-muted">{Number.isFinite(lat) ? `${lat.toFixed(4)}, ${lon.toFixed(4)}` : ''}{r.type ? ` · ${r.type}` : ''}{r.source ? ` · ${r.source}` : ''}</div>
+                    <div className="text-[10px] font-mono text-osint-muted">{Number.isFinite(lat) ? `${lat.toFixed(4)}, ${lon.toFixed(4)}` : ''}{r.type ? ` · ${r.type}` : ''}{r.precision ? ` · ${r.precision}` : ''}{r.source ? ` · ${r.source}` : ''}</div>
                   </button>
                 );
               })}

@@ -2,6 +2,7 @@
 #include "../lib/jocore.h"
 #include "source_registry.h"
 #include "layertab.h"           /* curated taxonomy + source→layer resolver */
+#include "layer_country.h"      /* per-layer countries / global (3b)        */
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
@@ -309,6 +310,100 @@ static void add_bare_source_ref(cJSON *sources, const char *id) {
   cJSON_AddItemToArray(sources, o);
 }
 
+/* The listing's layer for one (source, record_type) bucket: the source's
+ * resolved layer, else the generated catch-all id step 3 builds. Lookup only. */
+static cJSON *layer_for_bucket(cJSON *layers, const char *sid, const char *rt) {
+  const char *lid = layertab_layer_for_source(sid);
+  if (lid) return find_layer(layers, lid);
+  char gid[160], slug[128];
+  slug[0] = 0;
+  if (rt && rt[0]) layertab_rt_slug(rt, slug, sizeof slug);
+  if (slug[0]) snprintf(gid, sizeof gid, "rt-%s", slug);
+  else snprintf(gid, sizeof gid, "unassigned-geocoded");
+  return find_layer(layers, gid);
+}
+
+static void scope_to_json(cJSON *layer, const lc_scope *sc, const char *basis) {
+  cJSON *arr = cJSON_CreateArray();
+  for (int i = 0; i < sc->ncountries; i++)
+    cJSON_AddItemToArray(arr, cJSON_CreateString(sc->countries[i]));
+  cJSON_AddItemToObject(layer, "countries", arr);
+  cJSON_AddBoolToObject(layer, "global", sc->global);
+  cJSON_AddStringToObject(layer, "countries_basis", basis);
+}
+
+/* Data first: the countries the layer's geocoded records fall in. A layer with
+ * none falls back to the country prefix its member ids declare — only when
+ * EVERY member declares one (a single "jp-" member must not label a layer of
+ * fifty unprefixed sources). Otherwise basis "none": unknown, not guessed. */
+static void apply_country_scope(db_handle *db, cJSON *layers) {
+  int nl = cJSON_GetArraySize(layers);
+  if (nl <= 0) return;
+  lc_count **per = calloc((size_t)nl, sizeof *per);
+  int *pn = calloc((size_t)nl, sizeof *pn), *pc = calloc((size_t)nl, sizeof *pc);
+  if (!per || !pn || !pc) { free(per); free(pn); free(pc); return; }
+  /* index of each layer object, so a bucket lands in O(layers) not worse */
+  if (db) {
+    sqlite3_stmt *s = NULL;
+    if (sqlite3_prepare_v2(db->h,
+          "SELECT source_id, record_type, cc, n FROM geo_country_tally",
+          -1, &s, NULL) == SQLITE_OK) {
+      while (sqlite3_step(s) == SQLITE_ROW) {
+        const char *sid = (const char *)sqlite3_column_text(s, 0);
+        const char *rt  = (const char *)sqlite3_column_text(s, 1);
+        const char *cc  = (const char *)sqlite3_column_text(s, 2);
+        if (!sid) continue;
+        cJSON *layer = layer_for_bucket(layers, sid, rt);
+        if (!layer) continue;
+        int li = 0; cJSON *it;
+        cJSON_ArrayForEach(it, layers) { if (it == layer) break; li++; }
+        if (li >= nl) continue;
+        if (pn[li] == pc[li]) {
+          int nc = pc[li] ? pc[li] * 2 : 16;
+          lc_count *g = realloc(per[li], (size_t)nc * sizeof *g);
+          if (!g) continue;
+          per[li] = g; pc[li] = nc;
+        }
+        lc_count *c = &per[li][pn[li]++];
+        snprintf(c->cc, sizeof c->cc, "%s", cc ? cc : "");
+        c->n = sqlite3_column_int64(s, 3);
+      }
+    }
+    sqlite3_finalize(s);   /* no table yet (old DB) = no data: basis none */
+  }
+  int li = 0;
+  cJSON *layer;
+  cJSON_ArrayForEach(layer, layers) {
+    lc_scope sc;
+    layer_country_decide(per[li], pn[li], &sc);
+    if (sc.total > 0) {
+      scope_to_json(layer, &sc, "records");
+    } else {
+      /* id-prefix fallback */
+      cJSON *srcs = cJSON_GetObjectItem(layer, "sources"), *it;
+      int nsrc = cJSON_GetArraySize(srcs), all = nsrc > 0;
+      lc_count *pref = nsrc > 0 ? calloc((size_t)nsrc, sizeof *pref) : NULL;
+      int np = 0;
+      cJSON_ArrayForEach(it, srcs) {
+        cJSON *sid = cJSON_GetObjectItem(it, "id");
+        const char *cc = (sid && cJSON_IsString(sid))
+                           ? layer_country_id_prefix(sid->valuestring) : NULL;
+        if (!cc || !pref) { all = 0; break; }
+        snprintf(pref[np].cc, sizeof pref[np].cc, "%s", cc);
+        pref[np].n = 1; np++;
+      }
+      lc_scope ps;
+      memset(&ps, 0, sizeof ps);
+      if (all && np > 0) layer_country_decide(pref, np, &ps);
+      scope_to_json(layer, &ps, (all && np > 0) ? "id-prefix" : "none");
+      free(pref);
+    }
+    free(per[li]);
+    li++;
+  }
+  free(per); free(pn); free(pc);
+}
+
 char *miscapi_list_layers(db_handle *db) {
   cJSON *layers = cJSON_CreateArray();
 
@@ -403,6 +498,10 @@ char *miscapi_list_layers(db_handle *db) {
       cJSON_ReplaceItemInObject(layer, "records_geocoded", cJSON_CreateNull());
     }
   }
+
+  /* 3b. Country scope — `countries` / `global` / `countries_basis`, by the
+   * rule in core/layer_country.h, from the precomputed geo_country_tally. */
+  apply_country_scope(db, layers);
 
   /* 4. Temporal disposition rides on every layer, as in v1. */
   cJSON *layer;

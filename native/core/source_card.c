@@ -2,6 +2,7 @@
  * source's card. */
 #include "source_card.h"
 #include "service_aliases.h"
+#include "source_accepts.h"
 #include "source_registry.h"
 #include "../lib/vecindex.h"
 #include "../lib/hpengine.h"
@@ -292,7 +293,7 @@ char *source_card_clean(const char *desc) {
 
 static const char *const ET_NAMES[SC_ET_COUNT] = {
   "person", "company", "domain_ip", "email", "phone", "vessel", "aircraft",
-  "place", "document" };
+  "place", "document", "text" };
 
 const char *source_entity_type_name(int bit) {
   return (bit >= 0 && bit < SC_ET_COUNT) ? ET_NAMES[bit] : NULL;
@@ -376,6 +377,39 @@ static const struct { const char *name; unsigned bit; } ET_PARAMS[] = {
   { "patentnumber", SC_ET_DOCUMENT }, { "docket", SC_ET_DOCUMENT },
   { "casenumber", SC_ET_DOCUMENT }, { "document", SC_ET_DOCUMENT },
   { "documentnumber", SC_ET_DOCUMENT },
+  /* FREE-TEXT parameters (SC_ET_TEXT). The comment above says why `q`,
+   * `query`, `search`, `term` and `name` name no TYPE; they do name what the
+   * row does with the value — search for it — and that is what TEXT says.
+   * `id`, `number`, `registration`, `callsign` and `entity` stay absent: they
+   * look a value UP rather than search for it. */
+  { "q", SC_ET_TEXT }, { "query", SC_ET_TEXT }, { "search", SC_ET_TEXT },
+  { "searchterm", SC_ET_TEXT }, { "searchtext", SC_ET_TEXT },
+  { "searchword", SC_ET_TEXT }, { "searchwords", SC_ET_TEXT },
+  { "keyword", SC_ET_TEXT }, { "keywords", SC_ET_TEXT }, { "kw", SC_ET_TEXT },
+  { "kywd", SC_ET_TEXT }, { "term", SC_ET_TEXT }, { "terms", SC_ET_TEXT },
+  { "text", SC_ET_TEXT }, { "fulltext", SC_ET_TEXT }, { "freetext", SC_ET_TEXT },
+  { "srsearch", SC_ET_TEXT }, { "suchworte", SC_ET_TEXT },
+  { "querystring", SC_ET_TEXT }, { "word", SC_ET_TEXT }, { "words", SC_ET_TEXT },
+  { "title", SC_ET_TEXT }, { "name", SC_ET_TEXT }, { "titel", SC_ET_TEXT },
+  { "searchquery", SC_ET_TEXT }, { "qs", SC_ET_TEXT }, { "s", SC_ET_TEXT },
+  /* The same two words in the registry's other languages, read off the
+   * parameters the unlabelled rows bind (2026-12-06): name — nome (pt/it),
+   * nom (fr), nombre (es), navn (no/da), naam (nl), namn (sv), nimi (fi),
+   * nm; search — buscar/busqueda (es), texto (pt/es), suche (de), recherche
+   * (fr), zoeken (nl), sok (sv); and the compound spellings of both. */
+  { "nome", SC_ET_TEXT }, { "nom", SC_ET_TEXT }, { "nombre", SC_ET_TEXT },
+  { "navn", SC_ET_TEXT }, { "naam", SC_ET_TEXT }, { "namn", SC_ET_TEXT },
+  { "nimi", SC_ET_TEXT }, { "nm", SC_ET_TEXT }, { "buscar", SC_ET_TEXT },
+  { "busqueda", SC_ET_TEXT }, { "texto", SC_ET_TEXT }, { "suche", SC_ET_TEXT },
+  { "recherche", SC_ET_TEXT }, { "zoeken", SC_ET_TEXT }, { "sok", SC_ET_TEXT },
+  { "any", SC_ET_TEXT }, { "qterm", SC_ET_TEXT }, { "searchvalue", SC_ET_TEXT },
+  { "searchphrase", SC_ET_TEXT }, { "searchapifulltext", SC_ET_TEXT },
+  { "namecontains", SC_ET_TEXT }, { "entityname", SC_ET_TEXT },
+  { "querytext", SC_ET_TEXT }, { "searchstring", SC_ET_TEXT },
+  { "queryparameterssearchterm", SC_ET_TEXT }, { "filtertitle", SC_ET_TEXT },
+  { "k", SC_ET_TEXT },
+  /* razón social: the registered legal name of a company. */
+  { "razonsocial", SC_ET_COMPANY },
 };
 
 static int is_entity_token(const char *t, size_t n) {
@@ -577,6 +611,23 @@ static void build_cards(void) {
     if (cards[i].kind == SC_KIND_PIVOT) {
       char prov[512];
       cards[i].entity_types = derive_entity_types(d, prov, sizeof prov);
+      /* What the source DECLARES (source_def.accepts) adds to what its row
+       * says. A name this file does not define is reported and ignored —
+       * never mapped to a guess. */
+      /* The definition's own `accepts`, else the evidence table for
+       * hand-written pivots (core/source_accepts.c). */
+      const char *acc = (d->accepts && *d->accepts) ? d->accepts
+                                                    : source_accepts_for(d->id);
+      if (acc && *acc) {
+        long dm = source_entity_types_parse(acc);
+        if (dm < 0) {
+          fprintf(stderr, "[card] %s: accepts \"%s\" names an unknown entity "
+                          "type — ignored\n", d->id, acc);
+        } else if (dm) {
+          cards[i].entity_types |= (unsigned)dm;
+          prov_add(prov, sizeof prov, "declared", acc);
+        }
+      }
       if (cards[i].entity_types) cards[i].entity_provenance = strdup(prov);
     }
   }

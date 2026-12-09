@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import useLoadOnChange from '../../hooks/useLoadOnChange.js';
 import { Link } from 'react-router-dom';
-import { LuRefreshCw, LuMailOpen, LuCheckCheck, LuBellOff, LuBell, LuExternalLink } from 'react-icons/lu';
+import { LuMailOpen, LuCheckCheck, LuBellOff, LuBell, LuExternalLink } from 'react-icons/lu';
 import { api, errorMessage } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import {
-  Page, Card, Pill, Button, Segmented, Select, ErrorNotice, EmptyState, LoadingState, BoundNote, CopyButton, toast, cx,
-} from '../ui/kit.jsx';
+  Page, Card, Pill, Button, Segmented, Select, ErrorNotice, EmptyState, LoadingState, BoundNote, CopyButton, toast, cx, RefreshButton } from '../ui/kit.jsx';
 import { MUTE_OPTIONS } from './alertShared.jsx';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { canWriteWorkspace } from '../../auth/roles.js';
@@ -151,7 +150,7 @@ export default function AlertInboxPage() {
       actions={(
         <>
           <Segmented value={filter} onChange={setFilter} options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread', count: unreadShown || undefined }]} />
-          <Button onClick={() => load()} title="Refresh inbox"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={() => load()} label="Refresh inbox" />
           <Button onClick={markAll} busy={busy === 'all'} disabled={rows.length === 0} title="Mark every event read, for the whole workspace"><LuCheckCheck size={13} /> Mark all read</Button>
         </>
       )}
