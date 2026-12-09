@@ -15,6 +15,7 @@ import CameraStills from './CameraStills.jsx';
 import { cameraIdForProperties } from '../../utils/cameraStills.js';
 import ErrorBoundary from '../ui/ErrorBoundary.jsx';
 import AddToWallButton from '../../world/cameras/AddToWallButton.jsx';
+import FusedSources, { isFused } from './popups/FusedSources.jsx';
 
 /**
  * Fetch a reverse-geocoded address label for a feature, using the server's
@@ -72,6 +73,15 @@ function ReverseGeocodeLabel({ feature }) {
 const SKIP_KEYS = new Set([
   'id', 'layerType', 'geometry', 'coordinates', '_index', '_idx',
 ]);
+
+// Entity fusion (server core/entity_fusion.h): on a MERGED feature these are
+// shown by <FusedSources>, source by source, never as one JSON blob in the
+// property table. On an ordinary record they are the record's own fields (some
+// upstreams send a `sources` list of their own) and stay in the table.
+const FUSION_KEYS = [
+  'members', 'sources', 'fused_count', 'fusion_basis', 'fusion_keys',
+  'position_from', 'conflicts',
+];
 
 // Keys that are aliases for a canonical key (left = canonical, right = alias).
 // When both are present with the same value, drop the alias so the popup
@@ -159,7 +169,7 @@ function isUrl(v) {
  * fields). Formats timestamps, booleans, URLs; shows all rows, scrollable.
  */
 function PropertyTable({ properties, exclude = [] }) {
-  const hide = new Set([...SKIP_KEYS, ...exclude]);
+  const hide = new Set([...SKIP_KEYS, ...exclude, ...(isFused(properties) ? FUSION_KEYS : [])]);
   const deduped = dedupeAliases(properties);
   const entries = Object.entries(deduped).filter(([k, v]) => {
     if (hide.has(k)) return false;
@@ -1083,6 +1093,7 @@ export default function MapPopup({ feature, layerType, layerDef: catalogDef, onC
           properties={properties}
           layerType={layerType}
         />
+        <FusedSources properties={properties} />
         <ReverseGeocodeLabel feature={feature} />
       </ErrorBoundary>
     </div>

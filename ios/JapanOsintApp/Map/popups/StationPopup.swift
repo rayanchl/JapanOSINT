@@ -18,6 +18,10 @@ struct StationPopup: View {
                         .lineLimit(1)
                 }
 
+                // "Reported by N sources" when the server merged this station
+                // from several sources (renders nothing otherwise).
+                FusedSourcesSection(feature: feature)
+
                 if hasProperties {
                     PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
                     if let line = feature.properties["line"]?.value as? String {

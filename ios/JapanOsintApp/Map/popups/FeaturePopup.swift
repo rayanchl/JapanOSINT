@@ -18,6 +18,9 @@ struct FeaturePopup: View {
                 // Earthquake card / satellite orbit + "View below" (renders
                 // nothing for other features).
                 WorldFeatureSections(feature: feature, mapActions: mapActions)
+                // "Reported by N sources" when the server merged this entity
+                // from several sources (renders nothing otherwise).
+                FusedSourcesSection(feature: feature)
 
                 if let urlStr = feature.imageURL, let url = URL(string: urlStr) {
                     AsyncImage(url: url) { phase in
@@ -203,7 +206,12 @@ struct FeaturePopup: View {
     }
 
     private var sortedKeys: [String] {
-        feature.properties.keys.sorted()
+        // A merged feature's members/conflicts are shown by
+        // FusedSourcesSection; an ordinary record keeps every key it has.
+        let fused = FusedSourcesSection.isFused(feature)
+        return feature.properties.keys
+            .filter { !fused || !FusedSourcesSection.fusionKeys.contains($0) }
+            .sorted()
     }
 
     private func stringify(_ value: Any?) -> String {

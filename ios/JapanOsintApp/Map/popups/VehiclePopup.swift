@@ -23,6 +23,9 @@ struct VehiclePopup: View {
                 // Aircraft follow card (live fix every 10 s, registry, route);
                 // renders nothing for ships and other vehicles.
                 WorldFeatureSections(feature: feature, mapActions: mapActions)
+                // "Reported by N sources" when the server merged this aircraft
+                // or ship from several sources (renders nothing otherwise).
+                FusedSourcesSection(feature: feature)
 
                 PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
                 grid([

@@ -41,6 +41,9 @@ struct CameraPopup: View {
                 if let stillsId {
                     CameraStillsSection(cameraId: stillsId)
                 }
+                // "Reported by N sources" when several sources list this
+                // camera (renders nothing otherwise).
+                FusedSourcesSection(feature: feature)
                 if !metadataKeys.isEmpty {
                     PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
                     metadataGrid
@@ -139,6 +142,7 @@ struct CameraPopup: View {
         // or that are internal identifiers users don't care about.
         let consumed = CameraFeedFields.consumedKeys
             .union(["icon", "name", "name_ja", "title"])
+            .union(FusedSourcesSection.isFused(feature) ? FusedSourcesSection.fusionKeys : [])
         return feature.properties.keys.filter { !consumed.contains($0) }.sorted()
     }
 
