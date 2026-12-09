@@ -197,3 +197,109 @@ const char *countrygeo_from_a3(const char *a3) {
 const char *countrygeo_canon(const char *cc) {
   const cg_country_row *r = row_for(cc); return r ? r->cc : NULL;
 }
+
+/* ── iteration, bbox and the country's own geometry ───────────────────── */
+
+int countrygeo_count(void) { return CG_NCOUNTRIES; }
+const char *countrygeo_cc_at(int i) {
+  return (i >= 0 && i < CG_NCOUNTRIES) ? CG_COUNTRIES[i].cc : NULL;
+}
+
+int countrygeo_bbox(const char *cc, double *minlat, double *minlon,
+                    double *maxlat, double *maxlon) {
+  const cg_country_row *r = row_for(cc);
+  if (!r || !r->nrings) return 0;
+  if (minlat) *minlat = r->miny / MD;
+  if (minlon) *minlon = r->minx / MD;
+  if (maxlat) *maxlat = r->maxy / MD;
+  if (maxlon) *maxlon = r->maxx / MD;
+  return 1;
+}
+
+/* Is vertex (x,y) of one ring inside ring `r` (even-odd on that ring alone)? */
+static int in_ring(int r, double x, double y) {
+  const int32_t *p = CG_PTS + 2 * CG_RINGS[r].pt0;
+  int n = CG_RINGS[r].npts, in = 0;
+  for (int i = 0, j = n - 1; i < n; j = i++) {
+    double xi = p[2 * i], yi = p[2 * i + 1], xj = p[2 * j], yj = p[2 * j + 1];
+    if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) in = !in;
+  }
+  return in;
+}
+
+static double ring_bbox_area(int r) {
+  const int32_t *p = CG_PTS + 2 * CG_RINGS[r].pt0;
+  int n = CG_RINGS[r].npts;
+  double mnx = 1e18, mny = 1e18, mxx = -1e18, mxy = -1e18;
+  for (int i = 0; i < n; i++) {
+    if (p[2 * i] < mnx) mnx = p[2 * i];
+    if (p[2 * i] > mxx) mxx = p[2 * i];
+    if (p[2 * i + 1] < mny) mny = p[2 * i + 1];
+    if (p[2 * i + 1] > mxy) mxy = p[2 * i + 1];
+  }
+  return (mxx - mnx) * (mxy - mny);
+}
+
+static cJSON *ring_coords(int r) {
+  const int32_t *p = CG_PTS + 2 * CG_RINGS[r].pt0;
+  int n = CG_RINGS[r].npts;
+  cJSON *a = cJSON_CreateArray();
+  for (int i = 0; i <= n; i++) {               /* close the ring: GeoJSON wants it */
+    int k = i % n;
+    cJSON *pt = cJSON_CreateArray();
+    cJSON_AddItemToArray(pt, cJSON_CreateNumber(p[2 * k] / MD));
+    cJSON_AddItemToArray(pt, cJSON_CreateNumber(p[2 * k + 1] / MD));
+    cJSON_AddItemToArray(a, pt);
+  }
+  return a;
+}
+
+/* The generator stores a country's rings flat (outer rings and holes alike,
+ * which is all the even-odd test needs). GeoJSON needs them grouped, so the
+ * nesting is recovered from the rings themselves: a ring's depth is how many
+ * of the country's other rings contain its first vertex; even depth = an
+ * outer ring (a Polygon of the MultiPolygon), odd = a hole, attached to the
+ * smallest containing ring one level up. No vertex is moved or added except
+ * the closing one. */
+char *countrygeo_geometry_json(const char *cc) {
+  const cg_country_row *c = row_for(cc);
+  if (!c || !c->nrings) return NULL;
+  int nr = c->nrings, r0 = c->ring0;
+  int *depth = calloc((size_t)nr, sizeof *depth);
+  int *parent = malloc((size_t)nr * sizeof *parent);
+  cJSON **poly = calloc((size_t)nr, sizeof *poly);
+  if (!depth || !parent || !poly) { free(depth); free(parent); free(poly); return NULL; }
+  for (int i = 0; i < nr; i++) {
+    const int32_t *p = CG_PTS + 2 * CG_RINGS[r0 + i].pt0;
+    double x = p[0], y = p[1];
+    for (int j = 0; j < nr; j++)
+      if (j != i && in_ring(r0 + j, x, y)) depth[i]++;
+  }
+  for (int i = 0; i < nr; i++) {
+    parent[i] = -1;
+    if (depth[i] % 2 == 0) continue;
+    const int32_t *p = CG_PTS + 2 * CG_RINGS[r0 + i].pt0;
+    double best = HUGE_VAL;
+    for (int j = 0; j < nr; j++) {
+      if (j == i || depth[j] != depth[i] - 1 || !in_ring(r0 + j, p[0], p[1])) continue;
+      double a = ring_bbox_area(r0 + j);
+      if (a < best) { best = a; parent[i] = j; }
+    }
+  }
+  cJSON *g = cJSON_CreateObject();
+  cJSON_AddStringToObject(g, "type", "MultiPolygon");
+  cJSON *mp = cJSON_AddArrayToObject(g, "coordinates");
+  for (int i = 0; i < nr; i++) {
+    if (depth[i] % 2 != 0 && parent[i] >= 0) continue;   /* a hole, placed below */
+    poly[i] = cJSON_CreateArray();
+    cJSON_AddItemToArray(poly[i], ring_coords(r0 + i));
+    cJSON_AddItemToArray(mp, poly[i]);
+  }
+  for (int i = 0; i < nr; i++)
+    if (depth[i] % 2 != 0 && parent[i] >= 0 && poly[parent[i]])
+      cJSON_AddItemToArray(poly[parent[i]], ring_coords(r0 + i));
+  free(depth); free(parent); free(poly);
+  char *js = cJSON_PrintUnformatted(g);
+  cJSON_Delete(g);
+  return js;
+}

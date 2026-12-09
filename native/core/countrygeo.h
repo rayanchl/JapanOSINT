@@ -50,4 +50,15 @@ char *countrygeo_at_json(double lat, double lon);
 /* GET /api/countries — the whole neighbour table (malloc'd JSON array). */
 char *countrygeo_table_json(void);
 
+/* Every country of the table, in table order (alpha-2; NULL past the end). */
+int countrygeo_count(void);
+const char *countrygeo_cc_at(int i);
+/* The country's polygon bbox in degrees; 0 when it has no polygon. */
+int countrygeo_bbox(const char *cc, double *minlat, double *minlon,
+                    double *maxlat, double *maxlon);
+/* The country's Natural Earth 1:50m outline as a GeoJSON MultiPolygon
+ * (malloc'd), holes nested under their outer ring; NULL when the table has no
+ * polygon for it. The same vertices countrygeo_at() tests against. */
+char *countrygeo_geometry_json(const char *cc);
+
 #endif
