@@ -70,7 +70,7 @@ static double strnum(const cJSON *v) {
 static int emit_cam(const source_ctx *ctx, intel_sink *sink, const cJSON *cam,
                     const char *bureau, const char *page, long *nogeo) {
   const cJSON *gp = cJSON_GetObjectItem(cam, "gis_point");
-  double lon = cJSON_IsArray(gp) ? strnum(cJSON_GetArrayItem(gp, 0)) : NAN;
+  double lon = cJSON_IsArray(gp) ? strnum(cJSON_GetArrayItem(gp, 0)) : NAN; /* exhaustive-ok: [lon, lat] pair */
   double lat = cJSON_IsArray(gp) ? strnum(cJSON_GetArrayItem(gp, 1)) : NAN;
   if (!camw_geo_ok(lat, lon)) { (*nogeo)++; return -1; }
   const char *id = jo_sv(cam, "doro_gazo_joho_kanri_id");
@@ -87,7 +87,12 @@ static int emit_cam(const source_ctx *ctx, intel_sink *sink, const cJSON *cam,
   char frame[256] = "", state[16] = "";
   const char *frame_at = NULL;
   const cJSON *fl = cJSON_GetObjectItem(cam, "fileList");
+  /* exhaustive-ok: fileList is the camera's frame history, newest first; the
+   * newest is the camera's frame and the history's length is published as
+   * frame_count (older frames are older pictures of the same camera). */
   const cJSON *f0 = cJSON_IsArray(fl) ? cJSON_GetArrayItem(fl, 0) : NULL;
+  char nframes[16] = "";
+  if (cJSON_IsArray(fl)) snprintf(nframes, sizeof nframes, "%d", cJSON_GetArraySize(fl));
   if (f0) {
     frame_at = jo_sv(f0, "get_datetime");
     const cJSON *ks = cJSON_GetObjectItem(f0, "kiki_jotai_cd");
@@ -103,9 +108,10 @@ static int emit_cam(const source_ctx *ctx, intel_sink *sink, const cJSON *cam,
   /* Cameras sharing a point (two directions on one pole: 6 of 1926 on
    * 2026-12-09) would share a uid if the bureau page alone were the link, so
    * the link names the camera in a fragment the page ignores. */
-  char link[256];
+  char link[512];
   snprintf(link, sizeof link, "%s#%s", page, id ? id : name);
-  cam_kv more[14] = {
+  cam_kv more[15] = {
+    { .k = "frame_count", .sv = nframes[0] ? nframes : NULL },
     { .k = "bureau_code", .sv = bureau },
     { .k = "office_code", .sv = jo_sv(cam, "jimusho_cd") },
     { .k = "prefecture_code", .sv = jo_sv(cam, "todofuken_cd") },
@@ -127,7 +133,7 @@ static int emit_cam(const source_ctx *ctx, intel_sink *sink, const cJSON *cam,
     .operator_ = "MLIT road information service (道路情報提供システム)",
     .region = "japan-roads", .camera_id = id,
     .geo_provenance = "operator-published", .geo_precision = "exact",
-    .more = more, .nmore = 14,
+    .more = more, .nmore = 15,
   };
   return camw_upsert(ctx, sink, "mlit_roadinfo", &c);
 }

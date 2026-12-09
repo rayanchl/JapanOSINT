@@ -83,7 +83,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       snprintf(body, sizeof body, "camId=%s&cctvSourceCd=HP", id);
       det = feed_post_json(ctx->http, TOPIS_DETAIL, body, FORM_HDRS, 15000);
       const cJSON *drows = det ? cJSON_GetObjectItem(det, "rows") : NULL;
-      d = cJSON_IsArray(drows) ? cJSON_GetArrayItem(drows, 0) : NULL;
+      d = cJSON_IsArray(drows) ? cJSON_GetArrayItem(drows, 0) : NULL; /* exhaustive-ok: detail for ONE camId answers one row */
     }
     if (!d) nodetail++;
     const char *hls = d ? jo_sv(d, "hlsUrl") : NULL;
