@@ -29,7 +29,10 @@
  *              sharing a class value are one entity. Patterns are strict on
  *              purpose (an aircraft ICAO hex is 6 hex digits, an airport ICAO
  *              code 4 letters, so `icao` on an airport cannot meet `icao24` on
- *              an aircraft):
+ *              an aircraft). A listed property may COMPOSE with '+'
+ *              (`platform_host+upstream_id`: every part must be present —
+ *              the id_keys rule, `+` composes and `,` chooses) and may be
+ *              `@host:<prop>`, the host of the URL in <prop>:
  *                hex6 mmsi imo digits icao4 iata3 locode qid nsid reg ip any
  *              scope `g` — the value is globally unique (ICAO hex, MMSI,
  *              NORAD id, UN/LOCODE, Wikidata QID, IP);
@@ -99,8 +102,14 @@ FUSE("port-facility", "static",
      "wikidata:qid:g=wikidata,wikidata_id",
      "", 1000, "name,name_en,port_name,portname", "")
 
+/* `ibi511`: a camera's id on its IBI 511 deployment. cam-world-ibi511 says
+ * platform_host + upstream_id; the hpengine map-icon rows of the same
+ * deployments (JO29A_CAM_511*_MAPICONS, bridged onto this layer) say it as
+ * their endpoint's host + itemId. Measured 2026-12-09: Idaho, 457 of 457
+ * hpengine rows carry the id of an ibi511 camera at the same point. */
 FUSE("camera-feed", "static",
-     "camera:any:s=camera_uid,camera_id",
+     "camera:any:s=camera_uid,camera_id|"
+     "ibi511:any:g=platform_host+upstream_id,@host:endpoint+itemId",
      "url,image_url,snapshot_url,still_url,stream_url,@feed", 30,
      "name,title", "")
 

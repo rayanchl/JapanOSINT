@@ -370,10 +370,54 @@ typedef struct {
   cJSON *out;                       /* display mode: array of "class=value"  */
 } idctx;
 
+/* One part of a key spec: a property's scalar, or `@host:<prop>` — the
+ * lower-cased host of the URL in <prop>. */
+static int part_text(const cJSON *props, const char *part, char *out, size_t cap) {
+  if (!strncmp(part, "@host:", 6)) {
+    const cJSON *u = cJSON_GetObjectItemCaseSensitive(props, part + 6);
+    if (!cJSON_IsString(u) || !u->valuestring) return 0;
+    const char *p = strstr(u->valuestring, "://");
+    if (!p) return 0;
+    p += 3;
+    size_t n = strcspn(p, "/?#:");
+    if (!n || n >= cap) return 0;
+    for (size_t i = 0; i < n; i++) out[i] = (char)tolower((unsigned char)p[i]);
+    out[n] = 0;
+    return 1;
+  }
+  return scalar_text(cJSON_GetObjectItemCaseSensitive(props, part), out, cap);
+}
+
+/* A key spec: one part, or parts joined by '+' which COMPOSE (all must be
+ * present; the same `+` composes / `,` chooses rule as id_keys, house rule
+ * 4b). "platform_host+upstream_id" is a camera's id on ITS platform. */
+static int spec_text(const cJSON *props, const char *spec, char *out, size_t cap) {
+  if (!strchr(spec, '+')) return part_text(props, spec, out, cap);
+  size_t w = 0;
+  const char *p = spec;
+  while (*p) {
+    const char *e = strchr(p, '+');
+    size_t n = e ? (size_t)(e - p) : strlen(p);
+    char part[128], val[256];
+    if (!n || n >= sizeof part) return 0;
+    memcpy(part, p, n); part[n] = 0;
+    if (!part_text(props, part, val, sizeof val)) return 0;
+    trim(val);
+    size_t vl = strlen(val);
+    if (!vl || w + vl + 2 >= cap) return 0;
+    if (w) out[w++] = '|';
+    memcpy(out + w, val, vl); w += vl;
+    out[w] = 0;
+    if (!e) break;
+    p = e + 1;
+  }
+  return w > 0;
+}
+
 static void id_one(const char *k, void *vp) {
   idctx *x = vp;
   char v[256];
-  if (!scalar_text(cJSON_GetObjectItemCaseSensitive(x->props, k), v, sizeof v))
+  if (!spec_text(x->props, k, v, sizeof v))
     return;
   if (!pattern_norm(x->c->pat, v, sizeof v)) return;
   if (x->r) {

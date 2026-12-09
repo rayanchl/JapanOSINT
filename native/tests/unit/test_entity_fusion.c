@@ -279,6 +279,29 @@ int main(void) {
     free_all(f, 4);
   }
 
+  printf("-- composite id (cameras): an IBI 511 camera id on its own platform\n");
+  {
+    cJSON *f[3] = {
+      feat("camera-discovery|x", "cam-world-ibi511", 43.599537, -116.51544, "2026-12-09T00:00:00Z",
+           "{\"name\":\"D3 I-84 37.9 Garrity 538\",\"platform_host\":\"511.idaho.gov\",\"upstream_id\":\"16\"}"),
+      feat("JO29A|16", "JO29A_CAM_511IDAHO_MAPICONS", 43.5995, -116.5154, "2026-12-09T00:00:00Z",
+           "{\"itemId\":\"16\",\"endpoint\":\"https://511.IDAHO.gov/map/mapIcons/Cameras\"}"),
+      /* camera 16 of ANOTHER deployment is another camera */
+      feat("JO29A|ga16", "JO29A_CAM_511GA_MAPICONS", 33.7, -84.4, "2026-12-09T00:00:00Z",
+           "{\"itemId\":\"16\",\"endpoint\":\"https://511ga.org/map/mapIcons/Cameras\"}"),
+    };
+    int gof[3]; unsigned char bof[3];
+    int g = group_feats(cam, f, 3, gof, bof);
+    ok(g == 2 && gof[1] == 0 && gof[2] == 2 && bof[0] == FUSION_BASIS_ID,
+       "host+id composes: Idaho camera 16 from ibi511 and from the map icons is one; Georgia 16 is not");
+    cJSON *m = fusion_merge(cam, f, 2, bof[0]);
+    cJSON *fk = cJSON_GetObjectItem(cJSON_GetObjectItem(m, "properties"), "fusion_keys");
+    ok(cJSON_GetArraySize(fk) == 1 && !strcmp(cJSON_GetArrayItem(fk, 0)->valuestring, "ibi511=511.idaho.gov|16"),
+       "the composite key is named in fusion_keys");
+    cJSON_Delete(m);
+    free_all(f, 3);
+  }
+
   printf("-- chain guard: src1:A ~ src2:B ~ src1:C does not make A and C one\n");
   {
     cJSON *f[3] = {
