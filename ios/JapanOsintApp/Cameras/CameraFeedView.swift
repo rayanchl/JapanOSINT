@@ -79,7 +79,7 @@ struct CameraFeedView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             if showsHeader && isImageBased {
                 header
             }
@@ -195,7 +195,7 @@ struct CameraFeedView: View {
                     .padding(.top, 2)
                 }
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Space.sm)
         )
     }
 
@@ -229,7 +229,7 @@ struct CameraFeedView: View {
                 .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
                 .overlay(alignment: .topTrailing) {
                     if !showsHeader {
-                        liveDot.padding(8)
+                        liveDot.padding(Space.sm)
                     }
                 }
             case .failure:
@@ -266,7 +266,7 @@ struct CameraFeedView: View {
     }
 
     private func statusStack(icon: String, text: String) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Space.xs) {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(theme.textMuted)

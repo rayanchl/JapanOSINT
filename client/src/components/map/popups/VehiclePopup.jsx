@@ -33,22 +33,22 @@ export default function VehiclePopup({ properties }) {
     return (
       <div className="space-y-1">
         <div className="text-xs font-medium text-amber-300">Estimated position</div>
-        <div className="text-xs text-gray-400">
+        <div className="text-xs text-osint-muted">
           No live or scheduled position is available for this route, so this
           marker is drawn by moving along the route geometry at a constant speed.
-          <span className="text-gray-500"> Nothing observed a vehicle here.</span>
+          <span className="text-osint-muted"> Nothing observed a vehicle here.</span>
         </div>
         {properties?.estimate_basis && (
-          <div className="text-[11px] font-mono text-gray-500">{properties.estimate_basis}</div>
+          <div className="text-[11px] font-mono text-osint-muted">{properties.estimate_basis}</div>
         )}
       </div>
     );
   }
   if (!tripId) {
-    return <div className="text-xs text-gray-500">No trip id on this vehicle.</div>;
+    return <div className="text-xs text-osint-muted">No trip id on this vehicle.</div>;
   }
   if (error) return <div className="text-xs text-red-400">{error}</div>;
-  if (!data) return <div className="text-xs text-gray-500">Loading…</div>;
+  if (!data) return <div className="text-xs text-osint-muted">Loading…</div>;
 
   const delayMin = data.next_stop?.delay_s != null
     ? Math.round(data.next_stop.delay_s / 60)
@@ -63,12 +63,12 @@ export default function VehiclePopup({ properties }) {
           name={data.trip.route_long}
         />
         {data.trip.headsign && (
-          <span className="text-sm text-gray-200 truncate">→ {data.trip.headsign}</span>
+          <span className="text-sm text-osint-text truncate">→ {data.trip.headsign}</span>
         )}
       </div>
       {data.next_stop && (
-        <div className="text-xs text-gray-400">
-          Next: <span className="text-gray-200">{data.next_stop.stop_id}</span>
+        <div className="text-xs text-osint-muted">
+          Next: <span className="text-osint-text">{data.next_stop.stop_id}</span>
           {delayMin != null && Math.abs(delayMin) > 0 && (
             <span className={`ml-2 font-mono ${delayMin > 0 ? 'text-red-300' : 'text-green-300'}`}>
               {delayMin > 0 ? '+' : ''}{delayMin}m

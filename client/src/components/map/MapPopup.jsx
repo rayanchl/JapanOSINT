@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MdClose } from 'react-icons/md';
+import { LuX } from 'react-icons/lu';
 import SaveStarButton from '../saved/SaveStarButton.jsx';
 import PinToCaseButton from '../cases/CasePickerSheet.jsx';
 import { LayerIcon } from '../../utils/layerIcons';
@@ -12,6 +12,7 @@ import fetchImageObjectUrl from '../../utils/authedImage.js';
 import CameraStills from './CameraStills.jsx';
 import { cameraIdForProperties } from '../../utils/cameraStills.js';
 import ErrorBoundary from '../ui/ErrorBoundary.jsx';
+import AddToWallButton from '../../world/cameras/AddToWallButton.jsx';
 
 /**
  * Fetch a reverse-geocoded address label for a feature, using the server's
@@ -49,10 +50,10 @@ function ReverseGeocodeLabel({ feature }) {
   if (!label) return null;
   return (
     <div className="mt-2 pt-2 border-t border-osint-border/50">
-      <div className="text-[10px] uppercase tracking-wider text-gray-500 mb-0.5">
-        Address <span className="text-gray-600">({label.source})</span>
+      <div className="text-[10px] uppercase tracking-wider text-osint-muted mb-0.5">
+        Address <span className="text-osint-muted">({label.source})</span>
       </div>
-      <p className="text-xs text-gray-300 leading-snug">{label.text}</p>
+      <p className="text-xs text-osint-text leading-snug">{label.text}</p>
     </div>
   );
 }
@@ -169,8 +170,8 @@ function PropertyTable({ properties, exclude = [] }) {
     <div className="mt-2 pt-2 border-t border-osint-border/50 max-h-[220px] overflow-y-auto pr-1 space-y-0.5">
       {entries.map(([key, value]) => (
         <div key={key} className="flex justify-between items-baseline text-xs gap-3">
-          <span className="text-gray-500 shrink-0">{labelize(key)}</span>
-          <span className="text-gray-200 font-mono text-right break-all">
+          <span className="text-osint-muted shrink-0">{labelize(key)}</span>
+          <span className="text-osint-text font-mono text-right break-all">
             {isUrl(value) ? (
               <a
                 href={value}
@@ -205,7 +206,7 @@ function EarthquakeDetail({ properties }) {
           M{mag ?? '?'}
         </span>
         {depth != null && (
-          <span className="text-xs text-gray-400">Depth: {depth} km</span>
+          <span className="text-xs text-osint-muted">Depth: {depth} km</span>
         )}
         {intensity != null && (
           <span className="text-xs px-1.5 py-0.5 rounded bg-neon-orange/20 text-neon-orange font-mono">
@@ -213,9 +214,9 @@ function EarthquakeDetail({ properties }) {
           </span>
         )}
       </div>
-      {properties.place && <p className="text-sm text-gray-300">{properties.place}</p>}
+      {properties.place && <p className="text-sm text-osint-text">{properties.place}</p>}
       {time && (
-        <p className="text-xs text-gray-500 font-mono">
+        <p className="text-xs text-osint-muted font-mono">
           {formatTimestamp(time)}
         </p>
       )}
@@ -328,12 +329,12 @@ function CameraSnapshot({ cameraUid, name }) {
         <img src={img.src} alt={name} className="w-full h-full object-cover" />
       )}
       {img.status === 'loading' && (
-        <div className="absolute inset-0 flex items-center justify-center text-[11px] text-gray-400">
+        <div className="absolute inset-0 flex items-center justify-center text-[11px] text-osint-muted">
           Fetching image…
         </div>
       )}
       {img.status === 'failed' && (
-        <div className="absolute inset-0 flex items-center justify-center text-[11px] text-gray-500 px-2 text-center">
+        <div className="absolute inset-0 flex items-center justify-center text-[11px] text-osint-muted px-2 text-center">
           Image unavailable ({img.why})
         </div>
       )}
@@ -372,7 +373,7 @@ function CameraDetail({ properties }) {
 
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-gray-200">{name}</p>
+      <p className="text-sm font-medium text-osint-text">{name}</p>
       <div className="flex items-center gap-2">
         {channel && (
           <span
@@ -383,7 +384,7 @@ function CameraDetail({ properties }) {
           </span>
         )}
         {operator && (
-          <span className="text-xs text-gray-400">{operator}</span>
+          <span className="text-xs text-osint-muted">{operator}</span>
         )}
       </div>
 
@@ -417,7 +418,7 @@ function CameraDetail({ properties }) {
       ) : null}
 
       {properties.location && (
-        <p className="text-xs text-gray-400">{properties.location}</p>
+        <p className="text-xs text-osint-muted">{properties.location}</p>
       )}
       {/* Captured stills (operator opt-in, core/camera_stills.c). */}
       {cameraIdForProperties(properties) && (
@@ -439,7 +440,7 @@ function CameraDetail({ properties }) {
         </a>
       )}
       {status && (
-        <p className="text-xs text-gray-500">Status: {status}</p>
+        <p className="text-xs text-osint-muted">Status: {status}</p>
       )}
       <PropertyTable properties={properties} exclude={highlighted} />
     </div>
@@ -469,31 +470,31 @@ function WeatherDetail({ properties }) {
   return (
     <div className="space-y-1">
       <p className="text-sm font-medium">{name}</p>
-      {condition && <p className="text-sm text-gray-300">{condition}</p>}
+      {condition && <p className="text-sm text-osint-text">{condition}</p>}
       {temp != null && (
         <p className="font-mono text-neon-cyan text-lg">{temp}°C</p>
       )}
       {(tempHigh != null || tempLow != null) && (
         <p className="font-mono text-sm">
           {tempHigh != null && <span className="text-neon-red">↑ {tempHigh}°C</span>}
-          {tempHigh != null && tempLow != null && <span className="text-gray-500"> / </span>}
+          {tempHigh != null && tempLow != null && <span className="text-osint-muted"> / </span>}
           {tempLow != null && <span className="text-neon-cyan">↓ {tempLow}°C</span>}
         </p>
       )}
       {precip != null && (
-        <p className="text-xs text-gray-400">Precipitation: {precip}%</p>
+        <p className="text-xs text-osint-muted">Precipitation: {precip}%</p>
       )}
       {humidity != null && (
-        <p className="text-xs text-gray-400">Humidity: {humidity}%</p>
+        <p className="text-xs text-osint-muted">Humidity: {humidity}%</p>
       )}
       {wind != null && (
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-osint-muted">
           Wind: {wind} m/s{windDir ? ` ${windDir}` : ''}
         </p>
       )}
       {overview && (
         <div className="mt-2 pt-2 border-t border-osint-border/50">
-          <p className="text-xs text-gray-300 leading-snug whitespace-pre-wrap">{overview}</p>
+          <p className="text-xs text-osint-text leading-snug whitespace-pre-wrap">{overview}</p>
         </div>
       )}
       <PropertyTable properties={properties} exclude={highlighted} />
@@ -548,7 +549,7 @@ function RadiationDetail({ properties }) {
       <p className="text-sm font-medium">{properties.station || properties.name || 'Station'}</p>
       <p className="font-mono text-xl font-bold" style={{ color }}>
         {measured
-          ? <>{value} <span className="text-xs text-gray-400">nGy/h</span></>
+          ? <>{value} <span className="text-xs text-osint-muted">nGy/h</span></>
           : <span className="text-base">No reading</span>}
       </p>
       <PropertyTable properties={properties} exclude={highlighted} />
@@ -577,15 +578,15 @@ function RiverDetail({ properties }) {
 
   return (
     <div className="space-y-1">
-      <p className="text-sm font-medium text-gray-200">
+      <p className="text-sm font-medium text-osint-text">
         {properties.station_name || 'River gauge'}
         {properties.river_name && (
-          <span className="text-xs text-gray-400 ml-2">{properties.river_name}</span>
+          <span className="text-xs text-osint-muted ml-2">{properties.river_name}</span>
         )}
       </p>
       {level != null && (
         <p className="font-mono text-xl font-bold" style={{ color }}>
-          {level} <span className="text-xs text-gray-400">m</span>
+          {level} <span className="text-xs text-osint-muted">m</span>
         </p>
       )}
       {status && (
@@ -597,7 +598,7 @@ function RiverDetail({ properties }) {
         </span>
       )}
       {(warn != null || danger != null) && (
-        <div className="text-xs text-gray-400 space-x-3">
+        <div className="text-xs text-osint-muted space-x-3">
           {warn != null && <span>Warning: {warn} m</span>}
           {danger != null && <span>Danger: {danger} m</span>}
         </div>
@@ -656,7 +657,7 @@ function FlightDetail({ properties }) {
           {callsign || icao24 || '?'}
         </span>
         {callsign && icao24 && (
-          <span className="text-xs text-gray-500 font-mono">{icao24}</span>
+          <span className="text-xs text-osint-muted font-mono">{icao24}</span>
         )}
         {onGround && (
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-900/40 text-green-400 uppercase">
@@ -667,63 +668,63 @@ function FlightDetail({ properties }) {
 
       {/* Aircraft info line */}
       {(airline || aircraftType || category) && (
-        <div className="text-xs text-gray-400 space-x-2">
+        <div className="text-xs text-osint-muted space-x-2">
           {airline && <span>{airline}</span>}
           {aircraftType && <span className="font-mono">{aircraftType}</span>}
           {category && category !== 'No info' && category !== 'No ADS-B category' && (
-            <span className="text-gray-500">({category})</span>
+            <span className="text-osint-muted">({category})</span>
           )}
         </div>
       )}
 
       {/* Route */}
       {(origin || destination) && (
-        <p className="text-sm text-gray-300 font-mono">
+        <p className="text-sm text-osint-text font-mono">
           {origin || '???'} &rarr; {destination || '???'}
         </p>
       )}
       {originCountry && !origin && (
-        <p className="text-xs text-gray-400">Origin: {originCountry}</p>
+        <p className="text-xs text-osint-muted">Origin: {originCountry}</p>
       )}
 
       {/* Key metrics grid */}
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
         {altFt != null && (
           <>
-            <span className="text-gray-500">Baro Alt</span>
-            <span className="text-gray-200 font-mono text-right">{altFt.toLocaleString()} ft</span>
+            <span className="text-osint-muted">Baro Alt</span>
+            <span className="text-osint-text font-mono text-right">{altFt.toLocaleString()} ft</span>
           </>
         )}
         {geoAltFt != null && (
           <>
-            <span className="text-gray-500">WGS-84 Alt</span>
-            <span className="text-gray-200 font-mono text-right">{geoAltFt.toLocaleString()} ft</span>
+            <span className="text-osint-muted">WGS-84 Alt</span>
+            <span className="text-osint-text font-mono text-right">{geoAltFt.toLocaleString()} ft</span>
           </>
         )}
         {speed != null && (
           <>
-            <span className="text-gray-500">Ground Speed</span>
-            <span className="text-gray-200 font-mono text-right">{speed} kts</span>
+            <span className="text-osint-muted">Ground Speed</span>
+            <span className="text-osint-text font-mono text-right">{speed} kts</span>
           </>
         )}
         {heading != null && (
           <>
-            <span className="text-gray-500">Track</span>
-            <span className="text-gray-200 font-mono text-right">{heading}&deg;</span>
+            <span className="text-osint-muted">Track</span>
+            <span className="text-osint-text font-mono text-right">{heading}&deg;</span>
           </>
         )}
         {vertRate != null && vertRate !== 0 && (
           <>
-            <span className="text-gray-500">Vert Rate</span>
-            <span className="text-gray-200 font-mono text-right">
+            <span className="text-osint-muted">Vert Rate</span>
+            <span className="text-osint-text font-mono text-right">
               {vertRate > 0 ? '+' : ''}{vertRate} fpm{vertArrow}
             </span>
           </>
         )}
         {squawk && (
           <>
-            <span className="text-gray-500">Squawk</span>
-            <span className={`font-mono text-right ${squawk === '7700' ? 'text-neon-red font-bold' : squawk === '7600' ? 'text-neon-orange font-bold' : squawk === '7500' ? 'text-neon-red font-bold' : 'text-gray-200'}`}>
+            <span className="text-osint-muted">Squawk</span>
+            <span className={`font-mono text-right ${squawk === '7700' ? 'text-neon-red font-bold' : squawk === '7600' ? 'text-neon-orange font-bold' : squawk === '7500' ? 'text-neon-red font-bold' : 'text-osint-text'}`}>
               {squawk}
               {squawk === '7700' && ' EMERGENCY'}
               {squawk === '7600' && ' RADIO FAIL'}
@@ -733,8 +734,8 @@ function FlightDetail({ properties }) {
         )}
         {posSrc && (
           <>
-            <span className="text-gray-500">Source</span>
-            <span className="text-gray-200 font-mono text-right">{posSrc}</span>
+            <span className="text-osint-muted">Source</span>
+            <span className="text-osint-text font-mono text-right">{posSrc}</span>
           </>
         )}
       </div>
@@ -779,9 +780,9 @@ function TwitterGeoDetail({ properties }) {
           {platformLabel}
         </span>
         {handle && (
-          <span className="text-sm font-medium text-gray-200 break-all">
+          <span className="text-sm font-medium text-osint-text break-all">
             {displayName ? `${displayName} ` : ''}
-            <span className="text-gray-400 font-mono text-xs">{handle}</span>
+            <span className="text-osint-muted font-mono text-xs">{handle}</span>
           </span>
         )}
         {verified && (
@@ -792,13 +793,13 @@ function TwitterGeoDetail({ properties }) {
       </div>
 
       {text && (
-        <p className="text-sm text-gray-200 leading-snug whitespace-pre-wrap break-words">
+        <p className="text-sm text-osint-text leading-snug whitespace-pre-wrap break-words">
           {text}
         </p>
       )}
 
       {timestamp && (
-        <p className="text-xs text-gray-500 font-mono">
+        <p className="text-xs text-osint-muted font-mono">
           {formatTimestamp(timestamp)}
         </p>
       )}
@@ -816,7 +817,7 @@ function TwitterGeoDetail({ properties }) {
           Open original post &rarr;
         </a>
       ) : isSeed ? (
-        <p className="text-[10px] text-gray-600 italic">Seed sample (no live link)</p>
+        <p className="text-[10px] text-osint-muted italic">Seed sample (no live link)</p>
       ) : null}
 
       <PropertyTable properties={properties} exclude={highlighted} />
@@ -840,7 +841,7 @@ function GenericDetail({ properties }) {
 
   return (
     <div className="space-y-1">
-      {title && <p className="text-sm font-medium text-gray-200">{title}</p>}
+      {title && <p className="text-sm font-medium text-osint-text">{title}</p>}
       {/* Camera records from the hp tables / trn_* station indexes render
         * here, not in CameraDetail; their stills are under their own uid. */}
       {/camera/i.test(String(properties.record_type || '')) && cameraIdForProperties(properties) && (
@@ -889,7 +890,7 @@ function SatelliteImageryDetail({ properties }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-200">
+        <span className="text-sm font-medium text-osint-text">
           {properties.platform}
         </span>
         {properties.sensor && (
@@ -904,7 +905,7 @@ function SatelliteImageryDetail({ properties }) {
         )}
       </div>
       {properties.datetime && (
-        <p className="text-xs text-gray-500 font-mono">
+        <p className="text-xs text-osint-muted font-mono">
           {formatTimestamp(properties.datetime)}
           {properties.cloud_cover != null && (
             <span className="ml-2">cloud {properties.cloud_cover}%</span>
@@ -928,12 +929,12 @@ function SatelliteImageryDetail({ properties }) {
             onChange={(e) => setBaked(e.target.checked)}
             className="accent-neon-cyan"
           />
-          <span className="text-xs text-gray-300">Bake feed on map</span>
+          <span className="text-xs text-osint-text">Bake feed on map</span>
         </label>
       )}
       {baked && (
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500">Opacity</span>
+          <span className="text-xs text-osint-muted">Opacity</span>
           <input
             type="range"
             min={0}
@@ -943,12 +944,12 @@ function SatelliteImageryDetail({ properties }) {
             onChange={(e) => setOpacity(Number(e.target.value))}
             className="flex-1 accent-neon-cyan"
           />
-          <span className="text-xs text-gray-400 font-mono w-8 text-right">
+          <span className="text-xs text-osint-muted font-mono w-8 text-right">
             {Math.round(opacity * 100)}%
           </span>
         </div>
       )}
-      <p className="text-[10px] text-gray-600 font-mono">src: {properties.source}</p>
+      <p className="text-[10px] text-osint-muted font-mono">src: {properties.source}</p>
       <PropertyTable properties={properties} exclude={highlighted} />
     </div>
   );
@@ -962,12 +963,12 @@ function SatelliteTrackingDetail({ properties }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-200">{properties.name}</span>
+        <span className="text-sm font-medium text-osint-text">{properties.name}</span>
         <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">
           {properties.category}
         </span>
       </div>
-      <div className="text-xs text-gray-400 space-y-0.5 font-mono">
+      <div className="text-xs text-osint-muted space-y-0.5 font-mono">
         <div>NORAD: {properties.norad_id}</div>
         {properties.altitude_km != null && <div>Altitude: {properties.altitude_km} km</div>}
         {properties.velocity_kms != null && <div>Velocity: {properties.velocity_kms} km/s</div>}
@@ -1051,12 +1052,13 @@ export default function MapPopup({ feature, layerType, layerDef: catalogDef, onC
             * (casesapi.c build_snapshot), so the label is what a case shows. */}
           <SaveStarButton size="sm" item={{ kind: refKind, refId, layerId: layerType, displayName: refTitle, lat: refLat, lon: refLon, properties }} />
           <PinToCaseButton refType={refKind} refId={refId} label={refTitle}>Pin</PinToCaseButton>
+          <AddToWallButton feature={feature} layerType={layerType} />
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-200 p-0.5 rounded hover:bg-osint-border/40"
+            className="text-osint-muted hover:text-osint-text p-0.5 rounded hover:bg-osint-border/40"
             aria-label="Close popup"
           >
-            <MdClose size={14} aria-hidden="true" />
+            <LuX size={14} aria-hidden="true" />
           </button>
         </span>
       </div>

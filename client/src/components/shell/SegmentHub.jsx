@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
-import { Segmented, LoadingState } from '../ui/kit.jsx';
+import { LoadingState, Page, SegmentContext, Tabs } from '../ui/kit.jsx';
 
 /**
  * One destination, several segments — the web counterpart of an iOS screen
@@ -28,15 +28,38 @@ export default function SegmentHub({ segments, infer, label }) {
   const tab = activeSegment(segments, params, infer);
   const setTab = (v) => setParams(v === segments[0].value ? {} : { tab: v });
   const current = segments.find((s) => s.value === tab);
+  // The segment control is drawn by the segment page's own header (Page →
+  // PageHeader reads SegmentContext), directly under its title and subtitle —
+  // the same place every other page shows its tabs. It used to be a separate
+  // bar ABOVE the page, which pushed the title of Cases and Alerts 48px lower
+  // than on every other page.
+  //
+  // A segment body that does not render a page header (none today, but a
+  // segment must never become unreachable) gets the control in a bar of its
+  // own: headers claim the control while mounted (layout effect, so the
+  // fallback never paints when a header is present).
+  const [claims, setClaims] = React.useState(0);
+  const claim = React.useCallback(() => {
+    setClaims((n) => n + 1);
+    return () => setClaims((n) => n - 1);
+  }, []);
+  const options = React.useMemo(() => segments.map(({ value, label: l }) => ({ value, label: l })), [segments]);
+  const ctx = React.useMemo(() => ({ label, value: tab, onChange: setTab, options, claim }),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+    [label, tab, options, claim]);
   return (
-    <div className="h-full flex flex-col">
-      <div className="flex-shrink-0 border-b border-osint-border bg-osint-surface px-4 md:px-6 py-2" role="navigation" aria-label={label}>
-        <Segmented size="md" value={tab} onChange={setTab} options={segments.map(({ value, label: l }) => ({ value, label: l }))} />
+    <SegmentContext.Provider value={ctx}>
+      <div className="h-full flex flex-col" data-testid={`segment-${tab}`}>
+        {claims === 0 && (
+          <div className="flex-shrink-0 px-4 md:px-6 pt-4">
+            <Tabs label={label} value={tab} onChange={setTab} options={options} />
+          </div>
+        )}
+        <div className="flex-1 min-h-0">
+          <Suspense fallback={<Page><LoadingState /></Page>}>{current.element}</Suspense>
+        </div>
       </div>
-      <div className="flex-1 min-h-0" data-testid={`segment-${tab}`}>
-        <Suspense fallback={<LoadingState />}>{current.element}</Suspense>
-      </div>
-    </div>
+    </SegmentContext.Provider>
   );
 }
 

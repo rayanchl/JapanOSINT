@@ -6,7 +6,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import RunControl from './RunControl.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
-import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, cx, toast } from '../ui/kit.jsx';
+import { Page, Card, Section, Pill, Button, KV, ErrorNotice, LoadingState, BoundNote, PagedFooter, Mono, Toggle, Input, Field, Segmented, LinkButton, cx, toast } from '../ui/kit.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
 import {
@@ -378,10 +378,10 @@ export default function SourceDetailPage() {
   const isHp = eng?.engine === 'hpengine';
   const sampleItems = useMemo(() => (Array.isArray(samples.data?.data) ? samples.data.data : Array.isArray(samples.data?.items) ? samples.data.items : []), [samples.data]);
 
-  if (detail.loading && !d) return <Page wide title={id}><LoadingState label="Loading source…" /></Page>;
+  if (detail.loading && !d) return <Page back={{ to: '/console/sources', label: 'All sources' }} title={id}><LoadingState label="Loading source…" /></Page>;
   if (detail.error) {
     return (
-      <Page wide title={id} subtitle={<Link to="/console/sources" className="hover:text-accent">← all sources</Link>}>
+      <Page back={{ to: '/console/sources', label: 'All sources' }} title={id}>
         <ErrorNotice error={detail.error} title={detail.error.status === 404 ? 'No registered source has this id' : 'Could not load the source'} onRetry={detail.reload} />
       </Page>
     );
@@ -391,33 +391,33 @@ export default function SourceDetailPage() {
   // instead of rendering fields of a row nobody sent.
   if (!reg) {
     return (
-      <Page wide title={id} subtitle={<Link to="/console/sources" className="hover:text-accent">← all sources</Link>}>
+      <Page back={{ to: '/console/sources', label: 'All sources' }} title={id}>
         <ErrorNotice error={new Error('The server answered without the source\u2019s registry row.')} title="Could not read the source" onRetry={detail.reload} />
       </Page>
     );
   }
 
   return (
-    <Page wide
+    <Page
       title={<span className="flex items-center gap-2 flex-wrap">{reg.name || reg.id}{reg.name_ja && reg.name_ja !== reg.name && <span className="text-sm text-osint-muted font-normal">{reg.name_ja}</span>}
         <Pill tone={statusTone(st.status)}>{st.status || 'never run'}</Pill>
         {st.trust?.rated && <Pill tone={gradeTone(st.trust.grade)} title={`reliability ${fmtPct(st.trust.reliability)}`}>grade {st.trust.grade}</Pill>}
       </span>}
-      subtitle={<span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <Link to="/console/sources" className="hover:text-accent">← all sources</Link>
-        <span>·</span><Mono>{reg.id}</Mono>
+      back={{ to: '/console/sources', label: 'All sources' }}
+      subtitle={reg.description || null}
+      meta={<span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <Mono>{reg.id}</Mono>
         <span>·</span>{reg.collector_meta?.parent && <><Link to={`/console/collectors/${encodeURIComponent(reg.collector_meta.parent)}`} className="hover:text-accent" title="group">{reg.collector_meta.parent}</Link><span>›</span></>}<Link to={`/console/collectors/${encodeURIComponent(reg.collector)}`} className="hover:text-accent" title="collector">{reg.collector_meta?.label || reg.collector}</Link>
         {reg.category && <Pill>{reg.category}</Pill>}
         {reg.type && <Pill>{reg.type}</Pill>}
         <Pill tone="cyan" mono={false}>{engineLabel(reg.engine)}</Pill>
       </span>}
-      actions={<div className="flex gap-2">
-        {reg.url && isSafeUrl(reg.url) && <a href={reg.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><LuExternalLink size={12} /> upstream</a>}
-        <Link to={`/intel/sources/${encodeURIComponent(reg.id)}`} className="inline-flex items-center text-xs text-osint-muted hover:text-accent">stored items →</Link>
+      actions={<div className="flex flex-wrap items-center gap-2">
+        {reg.url && isSafeUrl(reg.url) && <LinkButton href={reg.url}><LuExternalLink size={12} aria-hidden="true" /> Upstream</LinkButton>}
+        <LinkButton to={`/intel/sources/${encodeURIComponent(reg.id)}`}>Stored items</LinkButton>
         <RunControl source={{ id: reg.id, kind: reg.kind, is_entity_pivot: reg.is_entity_pivot }} onDone={() => { detail.reload({ silent: true }); samples.reload({ silent: true }); }} />
       </div>}
     >
-      {reg.description && <p className="text-xs text-osint-muted -mt-2">{reg.description}</p>}
       {Array.isArray(d.also_listed_under) && d.also_listed_under.length > 0 && (
         <p className="text-xs text-osint-muted -mt-1" data-testid="also-listed-under">
           Also listed under:{' '}

@@ -10,9 +10,7 @@ import AuthCallback from './components/auth/AuthCallback.jsx';
 import SearchPage from './components/search/SearchPage';
 import EntitiesPage from './components/entities/EntitiesPage';
 import EntityProfile from './components/entities/EntityProfile';
-import CameraDiscoveryThread from './components/panels/CameraDiscoveryThread.jsx';
-import DatabasePanel from './components/panels/DatabasePanel.jsx';
-import FollowPanel from './components/panels/FollowPanel.jsx';
+import { CameraDiscoveryPage, DatabasePage, FollowPage } from './components/console/ToolPages.jsx';
 import useDataSources from './hooks/useDataSources';
 import { Button, LoadingState, Page, EmptyState } from './components/ui/kit.jsx';
 import { ServerSettings } from './components/auth/OnboardingFlow.jsx';
@@ -141,7 +139,7 @@ function Shell() {
           <Route path="/console/sources/:id" element={<SourceDetailPage />} />
           <Route path="/console/collectors" element={<CollectorsPage />} />
           <Route path="/console/collectors/:key" element={<CollectorDetailPage />} />
-          <Route path="/console/cameras" element={<div className="h-full overflow-hidden"><CameraDiscoveryThread /></div>} />
+          <Route path="/console/cameras" element={<CameraDiscoveryPage />} />
           {/* Inbox · Rules · Timeline (?tab=) */}
           <Route path="/console/alerts" element={<AlertsHubPage />} />
           <Route path="/console/aoi" element={<AOIPage />} />
@@ -154,9 +152,9 @@ function Shell() {
           <Route path="/console/workspace" element={<WorkspacePage />} />
           <Route path="/console/settings" element={<SettingsPage />} />
           <Route path="/console/admin" element={<OperatorOnly><AdminPage /></OperatorOnly>} />
-          <Route path="/console/database" element={<OperatorOnly><div className="h-full overflow-auto p-4 flex justify-center"><DatabasePanel /></div></OperatorOnly>} />
-          <Route path="/console/scheduler" element={<OperatorOnly><div className="h-full overflow-auto p-4 flex justify-center"><DatabasePanel initialTab="scheduler" /></div></OperatorOnly>} />
-          <Route path="/console/follow" element={<OperatorOnly><div className="h-full overflow-hidden"><FollowPanel embedded /></div></OperatorOnly>} />
+          <Route path="/console/database" element={<OperatorOnly><DatabasePage /></OperatorOnly>} />
+          <Route path="/console/scheduler" element={<OperatorOnly><DatabasePage initialTab="scheduler" /></OperatorOnly>} />
+          <Route path="/console/follow" element={<OperatorOnly><FollowPage /></OperatorOnly>} />
 
           {/* Old paths. The four below became segments of Cases and Alerts;
             * the query string is carried over (a case-scoped timeline link). */}

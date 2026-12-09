@@ -79,7 +79,6 @@ export default function SavedPage() {
 
   return (
     <Page
-      wide
       title="Saved"
       subtitle="Bookmarked map features, intel items and entities — kept in this browser. Pin any of them into a case to share it with the workspace."
       actions={(

@@ -67,6 +67,49 @@ struct MapTab: View {
     /// otherwise so the border collapses to its base width.
     @State private var replayPulseOn: Bool = false
 
+    // MARK: World map features (Map/World/*)
+
+    /// Live camera (continuous). Written here, read only by the overlay
+    /// views, so per-frame updates don't re-render this whole tab.
+    @State private var viewport = MapViewport()
+    @State private var rainModel = RainRadarModel()
+    @State private var cloudsModel = CloudsModel()
+    @State private var windModel = WindModel()
+    @State private var rainTiles = TileLoadStatus()
+    @State private var cloudTiles = TileLoadStatus()
+    @AppStorage(WorldOverlayKeys.rainRadar)      private var rainOn = false
+    @AppStorage(WorldOverlayKeys.wind)           private var windOn = false
+    @AppStorage(WorldOverlayKeys.clouds)         private var cloudsOn = false
+    @AppStorage(WorldOverlayKeys.cameraPreviews) private var previewsOn = false
+    /// Seismic rings at a tapped earthquake's epicentre.
+    @State private var quakeRipple: QuakeRipple?
+    /// Long-press point for the region dossier sheet.
+    @State private var dossierPoint: DossierPoint?
+    @State private var showCameraWall = false
+    /// Last live fix of the aircraft whose follow card is open.
+    @State private var followedAircraft: FollowedAircraft?
+
+    struct FollowedAircraft: Equatable {
+        let coordinate: CLLocationCoordinate2D
+        let heading: Double?
+        static func == (a: FollowedAircraft, b: FollowedAircraft) -> Bool {
+            a.coordinate.latitude == b.coordinate.latitude
+                && a.coordinate.longitude == b.coordinate.longitude
+                && a.heading == b.heading
+        }
+    }
+
+    struct CameraPreviewTarget: Identifiable {
+        let feature: GeoFeature
+        let coordinate: CLLocationCoordinate2D
+        var id: String { feature.id }
+    }
+
+    /// Camera previews start below this many degrees of longitude across
+    /// the view (≈ city-district zoom).
+    private static let cameraPreviewMaxLonSpan = 0.5
+    private static let cameraPreviewMax = 6
+
     /// Live window/canvas height, used to size the search dropdown on macOS
     /// (it scrolls past a window-proportional cap). Updated from the root
     /// `GeometryReader`.
@@ -105,7 +148,7 @@ struct MapTab: View {
                 .safeAreaInset(edge: .top, spacing: 0) {
                     topBar
                         .padding(.horizontal)
-                        .padding(.top, 8)
+                        .padding(.top, Space.sm)
                 }
                 .themedScreenBackground(theme)
                 .task {
@@ -145,9 +188,29 @@ struct MapTab: View {
                     nav.pendingPresent = nil
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    TimeSliderView()
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
+                    VStack(spacing: 6) {
+                        if rainOn || windOn || cloudsOn {
+                            WorldWeatherPanel(
+                                rain: rainOn ? rainModel : nil,
+                                clouds: cloudsOn ? cloudsModel : nil,
+                                wind: windOn ? windModel : nil,
+                                rainTiles: rainTiles,
+                                cloudTiles: cloudTiles,
+                                viewport: viewport
+                            )
+                        }
+                        if previewsOn && !cameraPreviewZoomReached {
+                            Text("Camera previews appear when you zoom in to street level.")
+                                .font(.caption2)
+                                .foregroundStyle(theme.textMuted)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, Space.xs)
+                                .mapBarSurface(in: Capsule())
+                        }
+                        TimeSliderView()
+                    }
+                    .padding(.horizontal, Space.md)
+                    .padding(.vertical, 6)
                 }
                 .onChange(of: playback.isReplaying) { _, replaying in
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.78)) {
@@ -222,6 +285,16 @@ struct MapTab: View {
                         MKCoordinateRegion($0)
                     })
                 }
+                .sheet(item: $dossierPoint) { point in
+                    RegionDossierSheet(point: point, onLocate: { flyTo($0) })
+                }
+                .sheet(isPresented: $showCameraWall) {
+                    CameraWallSheet(onLocate: { flyTo($0) })
+                }
+                .onChange(of: selectedFeature) { _, feat in
+                    // The aircraft follow marker belongs to its open card.
+                    if feat == nil { followedAircraft = nil }
+                }
                 .alert("Street view not available here",
                        isPresented: $lookAroundUnavailable) {
                     Button("OK", role: .cancel) {}
@@ -268,10 +341,17 @@ struct MapTab: View {
     // MARK: - Map canvas
 
     private var mapView: some View {
+        MapReader { proxy in
+            mapCanvas(proxy)
+        }
+    }
+
+    private func mapCanvas(_ proxy: MapProxy) -> some View {
         Map(position: $cameraPosition) {
             ForEach(visibleFeatures, id: \.id) { feat in
                 content(for: feat)
             }
+            worldContent
             // Heatmap-modality layers (server-declared, core/layers.def)
             // render as density cells, never as one pin per record. Each
             // cell is the count of REAL records binned into it; nothing is
@@ -334,6 +414,134 @@ struct MapTab: View {
                 }
             }
         }
+        // Live camera for the raster / wind overlays (they must track the
+        // gesture, not wait for it to end).
+        .onMapCameraChange(frequency: .continuous) { ctx in
+            viewport.rect = ctx.rect
+            viewport.camera = ctx.camera
+        }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+            viewport.size = size
+        }
+        .overlay {
+            WorldMapOverlays(
+                proxy: proxy,
+                viewport: viewport,
+                rain: rainModel,
+                clouds: cloudsModel,
+                wind: windModel,
+                rainTiles: rainTiles,
+                cloudTiles: cloudTiles,
+                rainOn: rainOn,
+                cloudsOn: cloudsOn,
+                windOn: windOn
+            )
+        }
+        // Region dossier: a long-press is deliberate (a tap selects pins,
+        // a drag pans), so one opens it — as the web client does on touch.
+        .simultaneousGesture(
+            LongPressGesture(minimumDuration: 0.6)
+                .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .local))
+                .onEnded { value in
+                    guard case .second(true, let drag?) = value,
+                          hypot(drag.translation.width, drag.translation.height) < 12,
+                          let coord = proxy.convert(drag.location, from: .local) else { return }
+                    Haptics.selection()
+                    selectedFeature = nil
+                    dossierPoint = DossierPoint(coordinate: coord)
+                }
+        )
+    }
+
+    // MARK: - World map content (camera previews, quake rings, followed aircraft)
+
+    @MapContentBuilder
+    private var worldContent: some MapContent {
+        ForEach(cameraPreviewTargets) { target in
+            MapKit.Annotation("Camera preview", coordinate: target.coordinate, anchor: .bottom) {
+                CameraPreviewThumb(feature: target.feature)
+                    // Sit above the camera's own 22 pt pin, not on it.
+                    .padding(.bottom, 24)
+                    .onTapGesture { selectFeature(target.feature) }
+            }
+            .annotationTitles(.hidden)
+        }
+        if let ripple = quakeRipple {
+            MapKit.Annotation("Earthquake", coordinate: ripple.coordinate, anchor: .center) {
+                QuakeRippleView(diameter: ripple.diameter)
+            }
+            .annotationTitles(.hidden)
+        }
+        if let plane = followedAircraft {
+            MapKit.Annotation("Followed aircraft", coordinate: plane.coordinate, anchor: .center) {
+                ZStack {
+                    Circle()
+                        .stroke(theme.accentAlt, lineWidth: 2)
+                        .frame(width: 38, height: 38)
+                    Image(systemName: "airplane")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(theme.accentAlt)
+                        .rotationEffect(.degrees((plane.heading ?? 90) - 90))
+                }
+                .animation(.easeInOut(duration: 1), value: plane)
+                .allowsHitTesting(false)
+            }
+            .annotationTitles(.hidden)
+        }
+    }
+
+    private var cameraPreviewZoomReached: Bool {
+        guard let rect = visibleRect else { return false }
+        return rect.size.width / MKMapSize.world.width * 360 < Self.cameraPreviewMaxLonSpan
+    }
+
+    /// The nearest (to the view centre) visible cameras whose feed is a still
+    /// image, when zoomed in far enough. Cameras whose feed is video/embed
+    /// get no thumbnail rather than a fake one.
+    private var cameraPreviewTargets: [CameraPreviewTarget] {
+        guard previewsOn, cameraPreviewZoomReached, let rect = visibleRect else { return [] }
+        let centre = MKMapPoint(x: rect.midX, y: rect.midY)
+        var candidates: [(CameraPreviewTarget, Double)] = []
+        for f in visibleFeatures {
+            guard case .point(let c) = f.geometry,
+                  CameraPreviewSupport.isCamera(f) else { continue }
+            let p = MKMapPoint(c)
+            guard rect.contains(p), CameraPreviewSupport.hasStill(f) else { continue }
+            candidates.append((CameraPreviewTarget(feature: f, coordinate: c), p.distance(to: centre)))
+        }
+        return candidates
+            .sorted { $0.1 < $1.1 }
+            .prefix(Self.cameraPreviewMax)
+            .map { $0.0 }
+    }
+
+    /// What popups opened from this map may ask of it.
+    private var mapActions: MapActions {
+        MapActions(
+            recentre: { coord, span in recentre(coord, spanDegrees: span) },
+            viewBelow: { coord, span in
+                mapMode = .satellite
+                recentre(coord, spanDegrees: span)
+            },
+            markAircraft: { coord, heading in
+                followedAircraft = coord.map { FollowedAircraft(coordinate: $0, heading: heading) }
+            }
+        )
+    }
+
+    /// Centre on a coordinate; `spanDegrees` nil keeps the current zoom.
+    private func recentre(_ coord: CLLocationCoordinate2D, spanDegrees: Double?) {
+        let span: MKCoordinateSpan
+        if let d = spanDegrees {
+            span = MKCoordinateSpan(latitudeDelta: d, longitudeDelta: d)
+        } else if let rect = visibleRect {
+            span = MKCoordinateRegion(rect).span
+        } else {
+            span = MKCoordinateSpan(latitudeDelta: 0.5, longitudeDelta: 0.5)
+        }
+        withAnimation(.easeInOut(duration: 0.6)) {
+            cameraPosition = .region(MKCoordinateRegion(center: coord, span: span))
+        }
     }
 
     /// Select a tapped map annotation with a light selection haptic, so a pin
@@ -341,6 +549,16 @@ struct MapTab: View {
     private func selectFeature(_ feature: GeoFeature) {
         Haptics.selection()
         selectedFeature = feature
+        // Earthquake tap FX: rings leave the epicentre for a few seconds,
+        // sized by magnitude; the popup carries the quake card.
+        if let quake = QuakeInfo(feature) {
+            let ripple = QuakeRipple(coordinate: quake.coordinate, diameter: quake.rippleDiameter)
+            quakeRipple = ripple
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(8))
+                if quakeRipple == ripple { quakeRipple = nil }
+            }
+        }
     }
 
     private func clearIfAllOff() {
@@ -482,7 +700,7 @@ struct MapTab: View {
     // MARK: - Top card (Apple-native)
 
     private var topBar: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Space.sm) {
             searchRow
             statusRow
 
@@ -540,10 +758,10 @@ struct MapTab: View {
             let allIds = layerLoadState.keys.sorted()
             let visibleIds = Array(allIds.prefix(Self.loadingRowsVisibleLimit))
             let overflow = allIds.count - visibleIds.count
-            VStack(spacing: 4) {
+            VStack(spacing: Space.xs) {
                 ForEach(visibleIds, id: \.self) { id in
                     let state = layerLoadState[id] ?? .loading
-                    HStack(spacing: 8) {
+                    HStack(spacing: Space.sm) {
                         Image(systemName: registry.symbol(for: id))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(registry.color(for: id))
@@ -566,8 +784,8 @@ struct MapTab: View {
                                 .accessibilityLabel("Cancelled")
                         }
                     }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, Space.sm)
+                    .padding(.vertical, Space.xs)
                     .background(theme.surfaceElevated, in: Capsule())
                     .transition(.asymmetric(
                         insertion: .opacity.combined(with: .scale(scale: 0.9, anchor: .top)),
@@ -589,7 +807,7 @@ struct MapTab: View {
 
     /// Search field + inline trailing actions, all on a single row.
     private var searchRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             GeocodeSearchBar(
                 model: searchModel,
                 onSubmit: { runGeocodeSearch() },
@@ -696,7 +914,7 @@ struct MapTab: View {
         // macOS inspector (feature selection otherwise out-ranks it). No-op on
         // iOS, where the Layers button is only reachable with no feature sheet.
         Button { selectedFeature = nil; lookAroundScene = nil; showLayers = true } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 Image(systemName: "square.3.stack.3d")
                     .accessibilityHidden(true)   // named by the button below
                 Text("\(settings.activeLayerIds.count)")
@@ -705,7 +923,7 @@ struct MapTab: View {
             }
             .foregroundStyle(.tint)
             .frame(height: 36)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Space.md)
             .mapBarSurface(in: Capsule())
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -735,6 +953,26 @@ struct MapTab: View {
             } label: {
                 Label("Travel time from…", systemImage: "figure.walk.circle")
             }
+            Divider()
+            Section("Overlays") {
+                WorldOverlayToggles()
+            }
+            Button {
+                selectedFeature = nil
+                lookAroundScene = nil
+                showCameraWall = true
+            } label: {
+                Label("Camera wall (\(CameraWallStore.shared.cameras.count))",
+                      systemImage: "rectangle.grid.3x2")
+            }
+            if let center = visibleRect?.midCoordinate {
+                Button {
+                    selectedFeature = nil
+                    dossierPoint = DossierPoint(coordinate: center)
+                } label: {
+                    Label("Region dossier (map centre)", systemImage: "doc.text.magnifyingglass")
+                }
+            }
         } label: {
             Image(systemName: "ellipsis")
                 .font(.body.weight(.semibold))
@@ -755,7 +993,7 @@ struct MapTab: View {
             // app-connectivity indicator: every layer on this map is fetched
             // over REST and keeps working with the socket down, so the
             // non-live state is muted, not red, and never says "OFFLINE".
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 Circle()
                     .fill(ws.isConnected ? theme.success : theme.textMuted)
                     .frame(width: 6, height: 6)
@@ -790,7 +1028,7 @@ struct MapTab: View {
                 .lineLimit(2)
                 .multilineTextAlignment(.trailing)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Space.xs)
     }
 
     /// "N shown" with, when they differ, how many are loaded and how many the
@@ -830,8 +1068,8 @@ struct MapTab: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(8)
-        .mapBarSurface(in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(Space.sm)
+        .mapBarSurface(in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
     }
 
     private func jstFormatted(_ date: Date) -> String {
@@ -845,7 +1083,7 @@ struct MapTab: View {
 
     @ViewBuilder
     private func popup(for feat: GeoFeature) -> some View {
-        featurePopup(for: feat)
+        featurePopup(for: feat, mapActions: mapActions)
     }
 
     // MARK: - Data flow

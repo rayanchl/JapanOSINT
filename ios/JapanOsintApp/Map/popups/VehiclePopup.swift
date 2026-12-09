@@ -4,13 +4,14 @@ import CoreLocation
 struct VehiclePopup: View {
     let feature: GeoFeature
     var showsMiniMap: Bool = false
+    var mapActions: MapActions? = nil
     @EnvironmentObject var saved: SavedStore
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.md) {
                 BilingualHeader(feature: feature) {
                     Text("·").font(.title3).foregroundStyle(theme.textMuted)
                     Text(LayerRegistry.displayName(forId: feature.layerId))
@@ -18,6 +19,10 @@ struct VehiclePopup: View {
                         .foregroundStyle(theme.textMuted)
                         .lineLimit(1)
                 }
+
+                // Aircraft follow card (live fix every 10 s, registry, route);
+                // renders nothing for ships and other vehicles.
+                WorldFeatureSections(feature: feature, mapActions: mapActions)
 
                 PopupSectionHeader("Properties", icon: "list.bullet.rectangle")
                 grid([
@@ -85,10 +90,10 @@ struct VehiclePopup: View {
                         alignment: .trailing
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 }

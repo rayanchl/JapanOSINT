@@ -204,6 +204,36 @@ const LAYER_DEFINITIONS = {
     clientRendered: true,
     category: 'Infrastructure',
   },
+
+  // ── Weather overlays (client-rendered, world/features) ──────────
+  // Toggles only: the map feature owns its sources and its dock box. Rain and
+  // clouds read the providers' public, CORS-open frame lists and tiles in the
+  // browser (world/weather/frames.js); wind reads the engine's GFS grid at
+  // /api/world/weather/wind and says "unavailable" when that route is absent.
+  worldRainRadar: {
+    name: 'Rain Radar (RainViewer / JMA Nowcast)',
+    icon: '\u{1F327}',
+    color: '#00a3e0',
+    endpoint: null,
+    clientRendered: true,
+    category: 'Weather',
+  },
+  worldWind: {
+    name: 'Wind (NOAA GFS)',
+    icon: '\u{1F4A8}',
+    color: '#7fd3e6',
+    endpoint: null,
+    clientRendered: true,
+    category: 'Weather',
+  },
+  worldClouds: {
+    name: 'Live Clouds (GMGSI / Himawari)',
+    icon: '\u{2601}',
+    color: '#cfd8dc',
+    endpoint: null,
+    clientRendered: true,
+    category: 'Weather',
+  },
   electricalGrid: {
     name: 'Electrical Grid',
     icon: '\u{26A1}',

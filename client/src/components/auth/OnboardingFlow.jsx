@@ -218,7 +218,7 @@ function WorkspaceStep({ onDone }) {
               type="button"
               disabled={busy != null}
               onClick={async () => { setBusy(m.id); await auth.switchTenant(m.id); setBusy(null); }}
-              className={cx('w-full flex items-center justify-between px-3 py-2 text-left', active ? 'text-accent' : 'text-osint-text hover:bg-white/5')}
+              className={cx('w-full flex items-center justify-between px-3 py-2 text-left', active ? 'text-accent' : 'text-osint-text hover:bg-osint-panel')}
             >
               <div>
                 <div className="text-sm font-medium">{m.name}</div>
