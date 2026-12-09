@@ -53,10 +53,32 @@ def unq(v):
     return re.sub(r"\s+", " ", v)
 
 
+def strip_comments(text):
+    """Comments out, string literals untouched (a `//` inside a URL stays)."""
+    out, i = [], 0
+    for m in re.finditer(STR + r"|/\*.*?\*/|//[^\n]*", text, re.S):
+        out.append(text[i:m.start()])
+        out.append(m.group(0) if m.group(0).startswith('"') else " ")
+        i = m.end()
+    out.append(text[i:])
+    return "".join(out)
+
+
 def fields(text):
+    text = strip_comments(text)
     out = {}
+    # `.headers = { "A: b", "C: d" }` is an array: compare its strings, not
+    # the spacing around the braces.
+    hm = re.search(r"\.headers\s*=\s*\{((?:\s*(?:" + STR + r"|NULL)\s*,?)*)\s*\}", text)
+    if hm:
+        out["headers"] = "\n".join(p[1:-1] for p in re.findall(STR, hm.group(1)))
+        text = text[:hm.start()] + text[hm.end():]
     for m in FIELD.finditer(text):
         out.setdefault(m.group(1), unq(m.group(2)))
+    # An omitted enum is its zero value (lib/hpengine.h: HP_JSON = 0,
+    # HP_ANY = 0); a row that leaves it out behaves as one that spells it.
+    out.setdefault("mode", "HP_JSON")
+    out.setdefault("want", "HP_ANY")
     return out
 
 
@@ -65,6 +87,8 @@ def c_rows():
     for path in glob.glob(os.path.join(NATIVE, "collectors", "**", "*.c"),
                           recursive=True):
         src = open(path, encoding="utf-8", errors="replace").read()
+        if ".id" in src:
+            src = strip_comments(src) if "strip_comments" in globals() else drift.strip_comments(src)
         if ".id" not in src:
             continue
         for m in ROW.finditer(src):
