@@ -631,6 +631,126 @@ static void round_menu_build(round_menu *m, db_handle *db, llm_client *llm,
           m->schema ? "enum-constrained" : "UNCONSTRAINED (no schema)");
 }
 
+/* ── derived pivots (lib/derive_pivot.h) ────────────────────────────────
+ *
+ * A scheduled row on a search platform whose filter was MEASURED to be
+ * honoured (CKAN, OpenDataSoft, Socrata, WordPress, MediaWiki, Japan Search)
+ * can answer an entity live: the dispatcher runs its own URL with the search
+ * parameter set to the entity. Its STORED records already reach the entity
+ * through JP_CORPUS_LOOKUP; this adds the live question, for the sources
+ * closest in meaning to the entity and the query.
+ *
+ * It is not offered to the model: 58,869 rows would not fit any menu, and a
+ * vocabulary the model was never briefed on is the mistake the schema enums
+ * exist to prevent. The choice is the service index's, top K by similarity
+ * per entity among the enabled derivable rows (JO_DERIVED_ROUTE_K, default 3,
+ * 0 disables), and the run record says how many were chosen and how. A
+ * similarity floor is deliberately not applied: route_min_cos was measured
+ * on 2026-10-23 to admit every unrelated pair on the production model, so a
+ * floor here would be a cut-off that rejects nothing. */
+/* Over-fetch: most scheduled cards are not derivable (feeds, files, keyed
+ * APIs), so the K derivable ones are read out of a wider candidate list, and
+ * that bound is part of what the run note discloses. */
+#define DERIVED_ROUTE_SCAN(k) ((k) * 20 < 200 ? (k) * 20 : 200)
+
+static int derived_route_k(void) {
+  const char *e = getenv("JO_DERIVED_ROUTE_K");
+  if (!e || !*e) return 3;
+  int v = atoi(e);
+  if (v < 0) v = 0;
+  if (v > 20) {
+    fprintf(stderr, "[pipeline] JO_DERIVED_ROUTE_K=%d clamped to 20\n", v);
+    v = 20;
+  }
+  return v;
+}
+
+int pipeline_route_derived(db_handle *db, const char *entity,
+                           const char *type, const char *query, int k,
+                           char ***out_ids, char *why, size_t why_cap) {
+  if (out_ids) *out_ids = NULL;
+  if (why && why_cap) why[0] = 0;
+  if (!db || !entity || !*entity || !out_ids || k <= 0) return -1;
+  const char *ety = (type && *type) ? type : "unknown";
+  const int scan = DERIVED_ROUTE_SCAN(k);
+  size_t dl = strlen(entity) + strlen(ety) + (query ? strlen(query) : 0) + 8;
+  char *drive = malloc(dl);
+  if (!drive) return -1;
+  snprintf(drive, dl, "%s: %s\n%s", ety, entity, query ? query : "");
+  service_vec_filter f = { .kind = "scheduled" };
+  service_vec_hit *hits = NULL;
+  service_vec_info info;
+  memset(&info, 0, sizeof info);
+  int nh = service_vec_search(db, drive, &f, scan, &hits, &info);
+  free(drive);
+  if (nh < 0) {
+    if (why && why_cap)
+      snprintf(why, why_cap, "%s", info.reason[0] ? info.reason : "unavailable");
+    return -1;
+  }
+  char **ids = calloc((size_t)k, sizeof *ids);
+  if (!ids) { service_vec_hits_free(hits, nh); return -1; }
+  int got = 0;
+  for (int h = 0; h < nh && got < k; h++) {
+    const source_def *d = registry_get(hits[h].id);
+    char url[4096];
+    if (!d || !osint_derived_pivot(d, url, sizeof url, NULL)) continue;
+    ids[got++] = strdup(d->id);
+  }
+  service_vec_hits_free(hits, nh);
+  *out_ids = ids;
+  return got;
+}
+
+static void add_derived_tasks(osint_request *rp, db_handle *db, tasklist *tl,
+                              strset *exec, cJSON *qents, const char *query) {
+  int k = derived_route_k();
+  int ne = qents ? cJSON_GetArraySize(qents) : 0;
+  if (k == 0 || ne == 0) return;
+  const int scan = DERIVED_ROUTE_SCAN(k);
+  int added = 0, ents_routed = 0, failed = 0;
+  char why[160] = "";
+  for (int i = 0; i < ne; i++) {
+    cJSON *e = cJSON_GetArrayItem(qents, i);
+    cJSON *v = cJSON_GetObjectItem(e, "value");
+    cJSON *t = cJSON_GetObjectItem(e, "type");
+    if (!cJSON_IsString(v) || !v->valuestring[0]) continue;
+    const char *ety = cJSON_IsString(t) ? t->valuestring : "unknown";
+    char **ids = NULL;
+    int n = pipeline_route_derived(db, v->valuestring, ety, query, k, &ids,
+                                   why, sizeof why);
+    if (n < 0) { failed++; continue; }
+    int got = 0;
+    for (int j = 0; j < n; j++) {
+      int before = tl->n;
+      add_task(tl, exec, ids[j], v->valuestring, ety);
+      if (tl->n > before) { got++; added++; }
+    }
+    service_vec_free_ids(ids, n);
+    if (got) ents_routed++;
+  }
+  char d[400];
+  if (added > 0)
+    snprintf(d, sizeof d,
+      "%d scheduled source%s answered live as derived pivots for %d entit%s: "
+      "the %d closest per entity by embedding similarity among the scheduled "
+      "rows whose search filter is measured (from the %d nearest scheduled "
+      "sources each); their stored records are read by JP_CORPUS_LOOKUP",
+      added, added == 1 ? "" : "s", ents_routed, ents_routed == 1 ? "y" : "ies",
+      k, scan);
+  else if (failed)
+    snprintf(d, sizeof d,
+      "no scheduled source was asked live as a derived pivot: the service "
+      "index could not route scheduled sources (%s)", why);
+  else
+    snprintf(d, sizeof d,
+      "no scheduled source was asked live as a derived pivot: none of the %d "
+      "scheduled sources nearest each entity is on a measured search platform",
+      scan);
+  progress_stage_note(rp, "services_assigned", "derived_pivots", d);
+  fprintf(stderr, "[pipeline] %s\n", d);
+}
+
 static void round_menu_free(round_menu *m) {
   free(m->menu); free(m->schema);
   m->menu = m->schema = NULL;
@@ -860,6 +980,7 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     }
     add_task(&tasks, &executed, "JP_CORPUS_LOOKUP", ev, ety);
   }
+  add_derived_tasks(rp, db, &tasks, &executed, qents, query);
   /* The fallback that made "services are not attributed" look like a routing
    * bug. With no entities there is nothing to route, so the investigation
    * collapses to ONE keyword lookup on the raw query string — and that is a

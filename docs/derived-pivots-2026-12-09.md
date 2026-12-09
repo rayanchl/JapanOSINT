@@ -80,9 +80,29 @@ with `JO_PAGE_MAX=2` set as a brake:
   scheduler later fetches updates the same row. On `mediawiki` and
   `ckan-package-list` the envelope changes and the uid uses the search
   answer's own id (`pageid`, `id`).
-* **Not wired into the pipeline yet.** The LLM's menu still lists real pivots
-  only. Routing a question to derived pivots through `service_vec` (stored
-  records of the source first, the live query second) is the next step.
+* **Wired into the search phase, beside the model's menu rather than in it.**
+  For each entity the analysis extracts, `pipeline_route_derived()`
+  (`core/pipeline.c`) asks the service index for the scheduled cards nearest
+  "type: entity + the query", reads the 20·k nearest (at most 200), and keeps
+  the first k that `osint_derived_pivot()` accepts — the same function the
+  dispatcher uses, so routing and running cannot disagree. Those are added as
+  tasks next to the model's pivots and `JP_CORPUS_LOOKUP`, which already reads
+  the stored records of the same sources. `JO_DERIVED_ROUTE_K` (default 3,
+  0 disables, clamped to 20) sets k. The run record gets a
+  `services_assigned / derived_pivots` note saying how many ran and how they
+  were chosen, or why none did (no embedding server, index not built).
+* **Why not the model's menu:** 58,869 rows fit no prompt, and the schema enum
+  exists so the model names only what it was briefed on. And why no similarity
+  floor: `route_min_cos` was measured on 2026-10-23 to admit every unrelated
+  pair on the production model, so a floor would reject nothing.
+* **Follow-up rounds do not route derived pivots**: only phase-1 entities do.
+  Entities discovered later reach scheduled sources' stored records through
+  the corpus lookup, not live.
+* **Not measured end to end here.** The routing is pinned against the stub
+  embedding server in `test_sourceindexapi` (every id returned is scheduled and
+  derivable, at most k; -1 with a reason when inert). No embedding server runs
+  on this machine (`JO_EMBED_URL` unset), so which sources a real model picks
+  for a real entity is unmeasured.
 * The inverse question, whether a pivot's collection could be read whole,
   is answered by the same tool: 78 candidates, plus 156 pivots on hosts that
   are already scheduled. Nothing was changed on that reading.

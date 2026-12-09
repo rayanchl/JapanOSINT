@@ -970,6 +970,21 @@ static int ws_route_emit(intel_sink *self, const intel_item *it) {
   return dst->emit(dst, it);
 }
 
+int osint_derived_pivot(const source_def *def, char *url, size_t cap,
+                        derive_info *di) {
+  derive_info tmp;
+  if (!di) di = &tmp;
+  memset(di, 0, sizeof *di);
+  if (url && cap) url[0] = 0;
+  if (!def || !url || cap == 0 || is_entity_pivot(def) ||
+      def->update_interval_sec <= 0)
+    return 0;
+  const hp_source *h = hp_source_get(def->id);
+  if (!h || !h->url) return 0;
+  return derive_pivot_url(h->url, h->post_body != NULL, url, cap, di) &&
+         di->enabled;
+}
+
 static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
                          const char *entity, const char *entity_type,
                          intel_sink *persist, osint_result *out,
@@ -996,14 +1011,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * exact id reaches this — the near-name resolver stays pivot-only. */
   char drv_url[4096];
   derive_info drv = {0};
-  int derived = 0;
-  if (def && !is_entity_pivot(def) && def->update_interval_sec > 0) {
-    const hp_source *h0 = hp_source_get(def->id);
-    if (h0 && h0->url &&
-        derive_pivot_url(h0->url, h0->post_body != NULL, drv_url, sizeof drv_url, &drv) &&
-        drv.enabled)
-      derived = 1;
-  }
+  int derived = osint_derived_pivot(def, drv_url, sizeof drv_url, &drv);
   if (def && !operator_call && !is_entity_pivot(def) && !derived) {
     fprintf(stderr, "[dispatch] \"%s\" is registered but is not an entity "
                     "pivot (collector=%s, interval=%d); refused\n", canon,

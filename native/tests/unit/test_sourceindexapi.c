@@ -19,6 +19,8 @@
 
 #include "../../core/sourceindexapi.c"
 #include "../../core/llm.h"
+#include "../../core/pipeline.h"
+#include "../../core/osint_dispatch.h"
 
 #include <assert.h>
 #include <signal.h>
@@ -202,6 +204,40 @@ static void test_route_sources(db_handle *db) {
   service_vec_free_ids(ids, n);
 }
 
+/* Derived-pivot routing (core/pipeline.h): every id it returns is a
+ * SCHEDULED row that the dispatcher would run as a derived pivot, at most k
+ * of them; and a run with no embedding server says so instead of returning
+ * an empty list that reads as "nothing relevant". */
+static void test_route_derived(db_handle *db) {
+  char **ids = NULL; char why[160];
+  int n = pipeline_route_derived(db, "ransomware", "keyword",
+                                 "ransomware attacks on hospitals", 3, &ids,
+                                 why, sizeof why);
+  assert(n > 0 && n <= 3 && ids);
+  for (int i = 0; i < n; i++) {
+    const source_def *d = registry_get(ids[i]);
+    char url[4096];
+    assert(d && source_kind_of(d) == SC_KIND_SCHEDULED);
+    assert(osint_derived_pivot(d, url, sizeof url, NULL));
+    assert(strstr(url, "{q}"));          /* the entity goes in at dispatch */
+  }
+  printf("  route_derived: %d derivable scheduled sources for an entity "
+         "(first %s): ok\n", n, ids[0]);
+  service_vec_free_ids(ids, n);
+  /* k bounds the answer */
+  n = pipeline_route_derived(db, "Tokyo", "place", "Tokyo", 1, &ids, why, sizeof why);
+  assert(n >= 0 && n <= 1);
+  service_vec_free_ids(ids, n);
+}
+
+static void test_route_derived_inert(db_handle *db) {
+  char **ids = NULL; char why[160];
+  assert(pipeline_route_derived(db, "ransomware", "keyword", "x", 3, &ids,
+                                why, sizeof why) == -1);
+  assert(ids == NULL && why[0]);
+  printf("  route_derived inert: -1, reason \"%s\": ok\n", why);
+}
+
 static void add_geo_row(db_handle *db, const char *uid, const char *sid) {
   sqlite3_stmt *s = NULL;
   assert(sqlite3_prepare_v2(db->h, "INSERT INTO intel_items(uid,source_id,title,"
@@ -274,6 +310,7 @@ int main(void) {
   unsetenv("JO_EMBED_MODEL");
 
   test_inert(&db);
+  test_route_derived_inert(&db);
   test_bad_input(&db);
   if (stub_start(18240) != 0) {
     printf("test_sourceindexapi: stub unavailable, active-path tests skipped\n");
@@ -284,6 +321,7 @@ int main(void) {
   assert(service_vec_build(&db) > 0);
   test_search(&db);
   test_route_sources(&db);
+  test_route_derived(&db);
   test_entity_filter(&db);
   test_layers_review(&db);
   stub_stop();
