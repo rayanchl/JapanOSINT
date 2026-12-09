@@ -59,8 +59,9 @@ static void summary(long long now) {
 }
 
 static int on_profile(unsigned t, void *c, void *p, void *x) {
-  if (t != SQLITE_TRACE_PROFILE) return 0;
   locktr *L = c;
+  if (t == SQLITE_TRACE_CLOSE) { free(L); return 0; }   /* the connection is closing: its context goes with it */
+  if (t != SQLITE_TRACE_PROFILE) return 0;
   sqlite3_stmt *st = p;
   long long dur = (long long)(*(sqlite3_int64 *)x / 1000000);
   int writing = sqlite3_txn_state(sqlite3_db_handle(st), NULL) == SQLITE_TXN_WRITE;
@@ -119,13 +120,13 @@ static int on_profile(unsigned t, void *c, void *p, void *x) {
 void dblocktrace_install(sqlite3 *h) {
   const char *e = jo_env_str("JO_DB_LOCK_TRACE_MS", NULL);
   if (!h || !e || !*e) return;
-  /* One small block per connection for the process's life: connections here
-   * are long-lived, and SQLite gives a trace callback no destructor. */
+  /* One small block per connection, freed by the SQLITE_TRACE_CLOSE event
+   * sqlite3_close sends (SQLite gives a trace callback no other destructor). */
   locktr *L = calloc(1, sizeof *L);
   if (!L) return;
   int ms = atoi(e);
   L->ms = ms < 0 ? 0 : ms;
-  sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE, on_profile, L);
+  sqlite3_trace_v2(h, SQLITE_TRACE_PROFILE | SQLITE_TRACE_CLOSE, on_profile, L);
 }
 
 void dblocktrace_totals(long long *txn, long long *hold_ms) {
