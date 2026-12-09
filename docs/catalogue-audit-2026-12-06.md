@@ -169,6 +169,35 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
    request instead of two, records unchanged (15 and 2). Unit-tested in
    `test_http_memo.c`.
 
+7. **Rebuilt on main** (2026-12-09). The branch was replayed onto
+   `origin/main` (batches to 80, 232,171 sources) instead of its old base:
+   - Main had split `CLAUDE.md` into `docs/rules/` and `docs/history/` in
+     parallel; its split is kept, this branch's copy dropped, and rule 5
+     added to it.
+   - Main's typed phase-1 router (`core/route_types.c`) replaces this
+     branch's own query-shape filter, which did the same thing more coarsely.
+     It listed platform-family MEMBERS by label, which put single WEKO
+     repositories back on the menu; members are now skipped there too.
+   - The manifest mirror was re-run against main's C: 42,613 lines in 205
+     manifests (main had re-grouped 24,359 rows into themed collectors and
+     repaired others in the C). After: **0 DRIFTED, 0 ANNOTATED**; 96,356
+     SAME, 525 differ only in prose, 2,779 not in the C, 4 the generator
+     refuses. All 276 manifests parse.
+   - Registry: 232,189 = main's 232,171 + the 18 platform services.
+
+8. **A search's prompts fit the model's context** (2026-12-09). A live run
+   was degraded at follow-up round 2 and at the synthesis, both HTTP 400
+   from llama-server: the results view was bounded per service (8 records)
+   but never in total, so every round's new services grew it past the
+   context; round 2's menu was squeezed to its 2,048-byte floor (4
+   services) and the prompt still did not fit, and the synthesis had no
+   budget at all. `results_view_for_prompt()` now takes the measured budget
+   (60% of the room for a round, leaving the rest for its menu; 90% for the
+   synthesis) and gives up records per service first (8, 4, 2, 1, 0), then
+   the latest services, each step stated in the view and as a
+   `results_view_bounded` stage note. Stored results are untouched. Tested
+   in `test_prompt_rank.c`.
+
 ## Open
 
 1. More families as they appear: the pattern table is in
