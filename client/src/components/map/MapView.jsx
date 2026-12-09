@@ -11,7 +11,7 @@ import { TextLayer } from '@deck.gl/layers';
 import { Tiles3DLoader } from '@loaders.gl/3d-tiles';
 import { Matrix4 } from '@math.gl/core';
 import { LAYER_DEFINITIONS } from '../../hooks/useMapLayers';
-import { renderByModality, GEO_SUFFIXES } from './renderers/modalityRenderers.js';
+import { renderByModality, GEO_SUFFIXES, ARC_DATA_TYPES, arcifyLines } from './renderers/modalityRenderers.js';
 import useLiveVehicles from '../../hooks/useLiveVehicles';
 import { getLayerIcon } from '../../utils/layerIcons';
 import apiUrl from '../../utils/apiUrl.js';
@@ -698,6 +698,9 @@ function addLayerToMap(map, layerId, geojson, layerDef, opacity, onNotice) {
   // zoom 10–13 strips out 40 cm–1.6 m of our server-side Chaikin arc points
   // and makes rail polylines render as raw OSM angles. Our server has
   // already run RDP at ~10 cm so the client has nothing useful left to prune.
+  // Observed-link layers (server data_type) draw each two-point link as a
+  // great-circle arc; the record's end points are unchanged.
+  if (ARC_DATA_TYPES.has(layerDef?.data_type)) geojson = arcifyLines(geojson);
   map.addSource(sourceId, { type: 'geojson', data: geojson, tolerance: 0 });
 
   // Intercept `map.addLayer` so that every `type: 'circle'` layer produced

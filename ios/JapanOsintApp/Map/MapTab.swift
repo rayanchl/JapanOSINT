@@ -668,8 +668,16 @@ struct MapTab: View {
             }
 
         case .lineString(let coords):
-            MapPolyline(coordinates: coords)
-                .stroke(color.opacity(opacity), lineWidth: 2)
+            // An observed link (malware-links: payload host -> C2) is two
+            // located end points; draw the geodesic between them, as the
+            // site draws a great-circle arc. Other lines are drawn as stored.
+            if feat.layerId == "malware-links" {
+                MapPolyline(coordinates: coords, contourStyle: .geodesic)
+                    .stroke(color.opacity(opacity), lineWidth: 1.5)
+            } else {
+                MapPolyline(coordinates: coords)
+                    .stroke(color.opacity(opacity), lineWidth: 2)
+            }
 
         case .multiLineString(let lines):
             ForEach(Array(lines.enumerated()), id: \.offset) { _, coords in

@@ -21,6 +21,10 @@
  *      'ipgeo' point across the feed's next refresh, like 'llm'/'exif'), and
  *      properties.ip_geo = {provider, basis, country, city, isp, as, …}.
  *
+ * The two addresses of an observed malware link (c2-observed-links,
+ * collectors/sources/world_c2_links.c) are located the same way; such a row
+ * gets a LineString only once BOTH ends are placed (step 4b), never a point.
+ *
  * A feed refresh rewrites `properties`, so step 4 also runs for rows whose
  * point is kept but whose ip_geo block the refresh dropped (from the cache,
  * no request).
@@ -60,6 +64,13 @@ static const c2_src C2[] = {
   { "world-c2intel-feeds",  "$.ip" },
 };
 #define NC2 (sizeof C2 / sizeof C2[0])
+
+/* Observed malware links (collectors/sources/world_c2_links.c): two addresses
+ * per row. They are located like the C2 rows, but the row is a LINE: it gets
+ * its geometry only when BOTH ends are placed (link_apply), never a point. */
+#define LINK_SRC "c2-observed-links"
+static const char *const LINK_ENDS[] = { "$.from_ip", "$.to_ip" };
+#define NLINK_ENDS (sizeof LINK_ENDS / sizeof LINK_ENDS[0])
 
 static int is_ipv4(const char *s) {
   int parts = 0, v = -1;
@@ -190,6 +201,87 @@ static int apply_ip(db_handle *db, size_t k, const char *ip) {
   return done;
 }
 
+/* Draw every observed-link row that has no geometry yet and whose two
+ * addresses ip-api has placed: LineString [from, to], lat/lon = the C2 end,
+ * geom_source 'ipgeo' (kept across the source's next refresh by core/intel.c)
+ * and properties.ip_geo_from / ip_geo_to. Returns rows drawn. */
+static int link_apply(db_handle *db) {
+  static const char *Q =
+    "SELECT i.uid, i.properties, a.ip, a.lat, a.lon, b.ip, b.lat, b.lon"
+    "  FROM intel_items i"
+    "  JOIN ipgeo_cache a ON a.ip=json_extract(i.properties,'$.from_ip')"
+    "   AND a.status='success' AND a.lat IS NOT NULL"
+    "  JOIN ipgeo_cache b ON b.ip=json_extract(i.properties,'$.to_ip')"
+    "   AND b.status='success' AND b.lat IS NOT NULL"
+    " WHERE i.source_id='" LINK_SRC "' AND i.lat IS NULL";
+  sqlite3_stmt *s;
+  if (sqlite3_prepare_v2(db->h, Q, -1, &s, NULL) != SQLITE_OK) return 0;
+  typedef struct { char *uid, *props, *ipa, *ipb; double la, loa, lb, lob; } row;
+  int cap = 64, n = 0;
+  row *rows = malloc(sizeof *rows * (size_t)cap);
+  while (rows && sqlite3_step(s) == SQLITE_ROW) {     /* collect, then update */
+    if (n == cap) {
+      row *r2 = realloc(rows, sizeof *rows * (size_t)(cap * 2));
+      if (!r2) break;
+      rows = r2; cap *= 2;
+    }
+    const char *u = col(s, 0), *p = col(s, 1), *a = col(s, 2), *b = col(s, 5);
+    if (!u || !a || !b) continue;
+    rows[n] = (row){ strdup(u), strdup(p ? p : "{}"), strdup(a), strdup(b),
+                     sqlite3_column_double(s, 3), sqlite3_column_double(s, 4),
+                     sqlite3_column_double(s, 6), sqlite3_column_double(s, 7) };
+    n++;
+  }
+  sqlite3_finalize(s);
+  char now[40];
+  if (!jo_now_iso(now, sizeof now)) now[0] = 0;
+  int done = 0;
+  for (int i = 0; i < n; i++) {
+    cJSON *p = cJSON_Parse(rows[i].props);
+    if (!cJSON_IsObject(p)) { cJSON_Delete(p); p = cJSON_CreateObject(); }
+    const char *ends[2] = { rows[i].ipa, rows[i].ipb };
+    const char *keys[2] = { "ip_geo_from", "ip_geo_to" };
+    for (int e = 0; e < 2; e++) {
+      sqlite3_stmt *c;
+      if (sqlite3_prepare_v2(db->h,
+            "SELECT ip,lat,lon,country_code,country,region,city,isp,org,asn,fetched_at"
+            " FROM ipgeo_cache WHERE ip=?1", -1, &c, NULL) != SQLITE_OK) continue;
+      sqlite3_bind_text(c, 1, ends[e], -1, SQLITE_TRANSIENT);
+      if (sqlite3_step(c) == SQLITE_ROW) {
+        cJSON_DeleteItemFromObject(p, keys[e]);
+        cJSON_AddItemToObject(p, keys[e], geo_block(c));
+      }
+      sqlite3_finalize(c);
+    }
+    cJSON_DeleteItemFromObject(p, "geo_status");
+    cJSON_AddStringToObject(p, "geo_status", "both ends located");
+    char *pj = cJSON_PrintUnformatted(p);
+    cJSON_Delete(p);
+    char geom[256];
+    snprintf(geom, sizeof geom,
+             "{\"type\":\"LineString\",\"coordinates\":[[%.6f,%.6f],[%.6f,%.6f]]}",
+             rows[i].loa, rows[i].la, rows[i].lob, rows[i].lb);
+    sqlite3_stmt *u;
+    if (pj && sqlite3_prepare_v2(db->h,
+          "UPDATE intel_items SET lat=?1, lon=?2, geometry=?3, geom_source='ipgeo',"
+          " geom_at=?4, properties=?5 WHERE uid=?6", -1, &u, NULL) == SQLITE_OK) {
+      sqlite3_bind_double(u, 1, rows[i].lb);
+      sqlite3_bind_double(u, 2, rows[i].lob);
+      sqlite3_bind_text(u, 3, geom, -1, SQLITE_TRANSIENT);
+      if (*now) sqlite3_bind_text(u, 4, now, -1, SQLITE_TRANSIENT);
+      else sqlite3_bind_null(u, 4);
+      sqlite3_bind_text(u, 5, pj, -1, SQLITE_TRANSIENT);
+      sqlite3_bind_text(u, 6, rows[i].uid, -1, SQLITE_TRANSIENT);
+      if (sqlite3_step(u) == SQLITE_DONE) { done++; intel_fts_remirror(db, rows[i].uid); }
+      sqlite3_finalize(u);
+    }
+    free(pj);
+    free(rows[i].uid); free(rows[i].props); free(rows[i].ipa); free(rows[i].ipb);
+  }
+  free(rows);
+  return done;
+}
+
 static void cache_put(db_handle *db, const cJSON *r, const char *now) {
   const char *ip = cJSON_GetStringValue(cJSON_GetObjectItem(r, "query"));
   const char *st = cJSON_GetStringValue(cJSON_GetObjectItem(r, "status"));
@@ -237,6 +329,17 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
       " WHERE source_id='%s' AND lat IS NULL"
       " AND json_extract(properties,'%s') IS NOT NULL",
       k ? " UNION " : "", C2[k].ip_path, C2[k].source_id, C2[k].ip_path);
+    if (n < 0 || n >= (int)(sizeof sql - (size_t)o)) break;
+    o += n;
+  }
+  /* The two ends of an observed link (collectors/sources/world_c2_links.c):
+   * located here so ip-api has ONE client and one pace. */
+  for (size_t k = 0; k < NLINK_ENDS && o < (int)sizeof sql - 512; k++) {
+    int n = snprintf(sql + o, sizeof sql - (size_t)o,
+      " UNION SELECT json_extract(properties,'%s') AS ip FROM intel_items"
+      " WHERE source_id='%s' AND lat IS NULL"
+      " AND json_extract(properties,'%s') IS NOT NULL",
+      LINK_ENDS[k], LINK_SRC, LINK_ENDS[k]);
     if (n < 0 || n >= (int)(sizeof sql - (size_t)o)) break;
     o += n;
   }
@@ -342,10 +445,14 @@ static int pod_run(const source_ctx *ctx, intel_sink *sink) {
     sqlite3_exec(db->h, "COMMIT", NULL, NULL, NULL);
     free(todo);
   }
+  /* 4b. observed links whose two ends are now both placed. */
+  sqlite3_exec(db->h, "BEGIN", NULL, NULL, NULL);
+  int links_drawn = link_apply(db);
+  sqlite3_exec(db->h, "COMMIT", NULL, NULL, NULL);
 
   fprintf(stderr, "[c2-ipgeo] candidates=%d asked=%d located=%d unlocatable=%d "
-                  "non_ipv4_skipped=%d rows_placed=%d%s\n",
-          nip, asked, ok, failed, skipped_non_ipv4, placed,
+                  "non_ipv4_skipped=%d rows_placed=%d links_drawn=%d%s\n",
+          nip, asked, ok, failed, skipped_non_ipv4, placed, links_drawn,
           stop_status ? " (stopped on a refusal; no retry)" : "");
   return 0;                     /* a pod with nothing to do is not an error */
 }
@@ -357,7 +464,8 @@ static const source_def c2_ipgeo_def = {
   .update_interval_sec = 300, .run = pod_run,
   .category = "enrichment", .type = "api", .url = "http://ip-api.com/batch",
   .description = "Places stored malware C2 rows (Feodo, ThreatFox ip:port, ViriBack, "
-                 "C2IntelFeeds) at ip-api.com's geolocation of their IP address; "
+                 "C2IntelFeeds) at ip-api.com's geolocation of their IP address, and "
+                 "draws an observed malware link once both its ends are placed; "
                  "<=100 addresses per request, <=15 requests/min, no retry on 429.",
   .free_tier = 1 };
 REGISTER_SOURCE(c2_ipgeo_def)

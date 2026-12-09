@@ -36,6 +36,12 @@ import { cameraIdForProperties } from '../../utils/cameraStills.js';
 // as a layer of its own.
 export const CAMERA_LAYERS = ['cameras', 'jp-cam-discovery'];
 
+// Layers that are not cameras but carry a playable stream in the same shape
+// (stream_url / stream_type / external_url): 'live-tv' (core/layers.def, the
+// iptv-org channels at their broadcaster's HQ; 'liveTv' is its client key). They open in the camera wall
+// and its player; the map's camera-preview tiles stay cameras only.
+export const STREAM_LAYERS = ['live-tv', 'liveTv'];
+
 const STREAM_TYPES = new Set(['jpg', 'still', 'mjpeg', 'hls', 'mp4', 'iframe']);
 
 /** Hosts whose live-cam pages can actually be iframed (mirrors MapPopup). */
@@ -159,7 +165,15 @@ function fromJapan(p, lng, lat) {
  * not a camera layer or has no position.
  */
 export function normalizeCamera(feature, layerType) {
-  if (!feature || !CAMERA_LAYERS.includes(layerType)) return null;
+  if (!feature) return null;
+  if (STREAM_LAYERS.includes(layerType)) {
+    const p = feature.properties || {};
+    if (p.cluster || p.point_count) return null;
+    const [lng, lat] = coordsOf(feature);
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) return null;
+    return { ...fromWorld(p, lng, lat), lng, lat, layerType, needsDetails: false };
+  }
+  if (!CAMERA_LAYERS.includes(layerType)) return null;
   let p = feature.properties || {};
   if (p.cluster || p.point_count) return null;
   // The 'cameras' layer is slim (id + camera_type): use cached details when

@@ -24,6 +24,65 @@ const POINT_TYPES = new Set(['Point', 'MultiPoint']);
 const LINE_TYPES = new Set(['LineString', 'MultiLineString']);
 const POLY_TYPES = new Set(['Polygon', 'MultiPolygon']);
 
+// ── Observed-link arcs ─────────────────────────────────────────────────
+// Layers whose records are LINKS between two located endpoints (the server's
+// data_type says so): the stored geometry is the two observed points, and the
+// client draws the great circle between them so a long link reads as an arc
+// instead of a Mercator chord. Only the drawing is densified; the record's
+// own end points are kept exactly (the last one shifted by whole turns of
+// 360° when the path crosses the antimeridian, so the line stays continuous).
+export const ARC_DATA_TYPES = new Set(['malware-observed-link']);
+
+const RAD = Math.PI / 180;
+
+/** Great-circle path a→b ([lng, lat]), longitudes unwrapped across the antimeridian. */
+export function greatCirclePath(a, b, segments = 32) {
+  const [l1, p1] = [a[0] * RAD, a[1] * RAD];
+  const [l2, p2] = [b[0] * RAD, b[1] * RAD];
+  const d = 2 * Math.asin(Math.sqrt(
+    Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2,
+  ));
+  if (!(d > 1e-9)) return [a, b];
+  const out = [];
+  let prev = null;
+  for (let i = 0; i <= segments; i += 1) {
+    const f = i / segments;
+    const A = Math.sin((1 - f) * d) / Math.sin(d);
+    const B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(p1) * Math.cos(l1) + B * Math.cos(p2) * Math.cos(l2);
+    const y = A * Math.cos(p1) * Math.sin(l1) + B * Math.cos(p2) * Math.sin(l2);
+    const z = A * Math.sin(p1) + B * Math.sin(p2);
+    const lat = Math.atan2(z, Math.sqrt(x * x + y * y)) / RAD;
+    let lng = Math.atan2(y, x) / RAD;
+    if (prev === null) lng = a[0];
+    else {
+      while (lng - prev > 180) lng -= 360;
+      while (lng - prev < -180) lng += 360;
+    }
+    prev = lng;
+    out.push([lng, lat]);
+  }
+  out[0] = [a[0], a[1]];
+  const lastLng = out[out.length - 1][0];
+  out[out.length - 1] = [b[0] + 360 * Math.round((lastLng - b[0]) / 360), b[1]];
+  return out;
+}
+
+/** Copy of `geojson` with every 2-point LineString drawn as a great circle. */
+export function arcifyLines(geojson) {
+  if (!geojson || !Array.isArray(geojson.features)) return geojson;
+  return {
+    ...geojson,
+    features: geojson.features.map((f) => {
+      const g = f?.geometry;
+      if (!g || g.type !== 'LineString' || !Array.isArray(g.coordinates) || g.coordinates.length !== 2) return f;
+      const [a, b] = g.coordinates;
+      if (![a?.[0], a?.[1], b?.[0], b?.[1]].every(Number.isFinite)) return f;
+      return { ...f, geometry: { type: 'LineString', coordinates: greatCirclePath(a, b) } };
+    }),
+  };
+}
+
 /** Which geometry families a collection actually contains. */
 export function geometryFamilies(geojson) {
   const out = { point: false, line: false, polygon: false };

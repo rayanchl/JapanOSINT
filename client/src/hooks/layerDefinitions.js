@@ -1126,6 +1126,34 @@ const LAYER_DEFINITIONS = {
     category: 'Safety',
   },
 
+  // ── Supply chain, observed malware links, live TV (core/layers.def) ──
+  // Presentation only. supply-chain-facilities: registry sites (Wikidata,
+  // Open Supply Hub), never a scored list. malware-links: payload host -> C2
+  // links two abuse.ch records state, drawn as great-circle arcs (data_type
+  // malware-observed-link, renderers/modalityRenderers.js). live-tv: iptv-org
+  // channels at their broadcaster's HQ; playable on the camera wall.
+  supplyChainFacilities: {
+    name: 'Supply-Chain Facilities',
+    icon: '\u{1F3ED}',
+    color: '#8d6e63',
+    endpoint: '/api/data/supply-chain-facilities',
+    category: 'Infrastructure',
+  },
+  malwareLinks: {
+    name: 'Malware Links (observed)',
+    icon: '\u{1F517}',
+    color: '#ff1744',
+    endpoint: '/api/data/malware-links',
+    category: 'Cyber',
+  },
+  liveTv: {
+    name: 'Live TV (broadcaster HQ)',
+    icon: '\u{1F4FA}',
+    color: '#7e57c2',
+    endpoint: '/api/data/live-tv',
+    category: 'Social',
+  },
+
   // ── Wave 15: vuln-intel ───────────────────────────────────────────
   myJvn: {
     name: 'JVN iPedia',
