@@ -11,6 +11,7 @@
 #include "localgeo.h"
 #include "localgeo_db.h"
 #include "crs.h"
+#include "../lib/joclock.h"
 #include "../lib/zipread.h"
 #include "../third_party/sqlite3.h"
 #include <ctype.h>
@@ -463,11 +464,7 @@ static int load_isj(bctx *b, const char *path, int kind, char *err, size_t ecap)
   return 0;
 }
 
-static double now_s(void) {
-  struct timespec t;
-  clock_gettime(CLOCK_MONOTONIC, &t);
-  return t.tv_sec + t.tv_nsec / 1e9;
-}
+static double now_s(void) { return jo_mono_ms() / 1000.0; }
 
 static int exec(sqlite3 *h, const char *sql, char *err, size_t ecap) {
   char *e = NULL;
@@ -605,10 +602,7 @@ int localgeo_build(const char *out_path, const lg_build_in *in,
     sqlite3_stmt *m = NULL;
     sqlite3_prepare_v2(b.h, "INSERT OR REPLACE INTO meta VALUES(?1,?2)", -1, &m, NULL);
     char v[64], when[40];
-    time_t now = time(NULL);
-    struct tm tmv;
-    gmtime_r(&now, &tmv);
-    strftime(when, sizeof when, "%Y-%m-%dT%H:%M:%SZ", &tmv);
+    jo_iso_now_sec(when, sizeof when);
     const char *kv[][2] = { { "schema", NULL }, { "built_at", when } };
     SNPF(v, sizeof v, "%d", LOCALGEO_SCHEMA_VERSION);
     kv[0][1] = v;

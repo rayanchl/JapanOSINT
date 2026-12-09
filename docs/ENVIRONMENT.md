@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-559 variables. A first-boot subset, with example values, is in `.env.example`.
+567 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -198,7 +198,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_COOPS_MAX_STATIONS` |  | `1..INT_MAX` | `collectors/sources/geoeo_coops_water.c` |
 | `JO_CORS_ORIGINS` |  |  | `core/cors.c` |
 | `JO_CUZK_API_KEY` |  |  | `collectors/pivot/table/hp3b31_assetreg.c` |
-| `JO_DB` |  |  | `core/db.c` |
+| `JO_DB` |  |  | `core/db.c`, `core/localgeo.c` |
 | `JO_DB_BUSY_MS` | `20000` | `1000..600000` | `core/db.c` |
 | `JO_DB_RESEED` |  |  | `core/db.c` |
 | `JO_DB_SLOW_MS` | `0` | `0..3600000` | `core/db.c` |
@@ -232,6 +232,10 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_FFPROBE` |  |  | `core/ffmpeg.c` |
 | `JO_FLEET_CACHE_SEC` | `10` | `0..INT_MAX` | `core/httpd.c` |
 | `JO_FTS_REBUILD` |  |  | `core/fts_schema.c` |
+| `JO_FUSION` | `1` |  | `core/dataapi.c` |
+| `JO_FUSION_GRACE_SEC` | `60` | `0..86400` | `core/dataapi.c` |
+| `JO_FUSION_TTL_SEC` | `300` | `0..86400` | `core/dataapi.c` |
+| `JO_GEOCODE_LOCAL` | `1` | `0..1` | `core/geoproxyapi.c` |
 | `JO_GEOJSON_PAGE_MAX` |  | `1..INT_MAX` | `lib/geojson.c` |
 | `JO_GIOS_STATIONS` |  | `1..INT_MAX` | `collectors/sources/eni_gios_poland_air.c` |
 | `JO_HOST_MAX_CONC` | `2` | `0..INT_MAX` | `core/hostgate.c` |
@@ -256,6 +260,10 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_LLM_QUEUE_MAX` | `64` | `1..LONG_MAX` | `core/llm_worker.c` |
 | `JO_LLM_QUEUE_WAIT_FACTOR` | `4` | `1..LONG_MAX` | `core/llm_worker.c` |
 | `JO_LLM_TIMEOUT_MS` | `60000` | `1..INT_MAX` | `core/pipeline.c` |
+| `JO_LOCALGEO_BACKFILL_BATCH` | `50000` | `1..100000000` | `collectors/pod/localgeo_pod.c` |
+| `JO_LOCALGEO_BACKFILL_SOURCES` |  |  | `collectors/pod/localgeo_pod.c` |
+| `JO_LOCALGEO_DB` |  |  | `core/localgeo.c` |
+| `JO_LOCALGEO_INGEST` | `1` | `0..1` | `core/localgeo.c` |
 | `JO_LOOP_QUERY_MS` |  | `0..3600000` | `core/loopdl.c` |
 | `JO_LUCHTMEETNET_STATIONS` |  | `1..MAXST` | `collectors/sources/eni_luchtmeetnet_nl.c` |
 | `JO_LUCHTMEETNET_WINDOW_SEC` |  | `1..LONG_MAX` | `collectors/sources/eni_luchtmeetnet_nl.c` |
