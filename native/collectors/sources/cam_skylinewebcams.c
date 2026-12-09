@@ -169,7 +169,9 @@ static const char *next_skyline(const char *from, char *path, size_t pn,
 static const char *SKY_BASE =
   "https://www.skylinewebcams.com/fr/webcam/japan.html";
 
-static int run(const source_ctx *ctx, intel_sink *sink) {
+/* The Japan pass. Returns the cameras upserted, or -1 when the index page
+ * did not answer. */
+static int run_japan(const source_ctx *ctx, intel_sink *sink) {
   /* renderHtml(base) in JS → headless Chromium with consent-click + scroll.
    * feed_get_text only returns the consent-walled pre-lazy-load HTML; with
    * no JS engine the lazy grid is usually absent ⇒ 0 cameras (faithful,
@@ -179,7 +181,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     free(html);
     fprintf(stderr,
             "[cam-skylinewebcams] 0 (no html — consent wall / WAF likely)\n");
-    return 0;
+    return -1;
   }
 
   char **seen = NULL;                    /* dedupe by resolved path */
@@ -288,6 +290,127 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   free(seen);
   free(html);
   fprintf(stderr, "[cam-skylinewebcams] emitted %d\n", count);
+  return count;
+}
+
+/* ── The world pass (OSIRIS regions italy, switzerland, the Skyline rows of
+ * spain and france, asia-live, africa-live, europe-live; latam-live too —
+ * one platform, one source, rule 5).
+ *
+ * The camera list is Skyline's own: sitemap_en.xml (measured 2026-12-09:
+ * 1.4 MB, 13,108 <loc>, of which 6,169 are camera pages
+ * /en/webcam/<country>/<region>/<city>/<camera>.html — the rest are country,
+ * region and city indexes and /timelapse.html twins). Nothing is read from a
+ * shipped list except the POSITION, which Skyline does not publish: see
+ * cam_skyline_world.inc. A listed camera with no known position is counted
+ * and disclosed in-band, never placed at a guessed point. */
+#include "cam_world.inc"
+#include "cam_skyline_world.inc"
+
+#define SKY_SITEMAP "https://www.skylinewebcams.com/sitemap_en.xml"
+#define SKY_PREFIX  "https://www.skylinewebcams.com/en/webcam/"
+
+static int sky_pos_cmp(const void *k, const void *e) {
+  return strcmp((const char *)k, ((const sky_pos *)e)->path);
+}
+static int sky_cc_cmp(const void *k, const void *e) {
+  return strcmp((const char *)k, ((const sky_cc *)e)->slug);
+}
+
+/* "piazza-di-spagna" -> "piazza di spagna" into out. */
+static void sky_words(const char *s, size_t n, char *out, size_t cap) {
+  size_t o = 0;
+  for (size_t i = 0; i < n && o + 1 < cap; i++)
+    out[o++] = (s[i] == '-') ? ' ' : s[i];
+  out[o] = 0;
+}
+
+/* Returns cameras upserted, or -1 when the sitemap did not answer. */
+static int run_world(const source_ctx *ctx, intel_sink *sink) {
+  char *xml = feed_get_text(ctx->http, SKY_SITEMAP, 60000);
+  if (!xml || !strstr(xml, "<loc>")) {
+    char st[96]; camw_last_status(st, sizeof st);
+    camw_tenant_failed(sink, "cam-skylinewebcams", "world (sitemap_en.xml)",
+                       SKY_SITEMAP, xml ? "a body with no <loc>" : st);
+    free(xml);
+    return -1;
+  }
+  const size_t plen = strlen(SKY_PREFIX);
+  long listed = 0, placed = 0, unplaced = 0;
+  int n = 0;
+  for (const char *p = xml; (p = strstr(p, "<loc>")) != NULL; ) {
+    p += 5;
+    const char *e = strstr(p, "</loc>");
+    if (!e) break;
+    size_t L = (size_t)(e - p);
+    const char *u = p;
+    p = e + 6;
+    if (L <= plen + 5 || strncmp(u, SKY_PREFIX, plen) != 0) continue;
+    if (strncmp(u + L - 5, ".html", 5) != 0) continue;
+    char path[512];
+    size_t pl = L - plen - 5;
+    if (pl == 0 || pl >= sizeof path) continue;
+    memcpy(path, u + plen, pl);
+    path[pl] = 0;
+    /* a camera page is exactly country/region/city/camera */
+    const char *seg[4]; size_t segl[4]; int ns = 0;
+    const char *s = path;
+    for (;;) {
+      const char *sl = strchr(s, '/');
+      if (ns < 4) { seg[ns] = s; segl[ns] = sl ? (size_t)(sl - s) : strlen(s); }
+      ns++;
+      if (!sl) break;
+      s = sl + 1;
+    }
+    if (ns != 4) continue;
+    if (segl[3] == 9 && strncmp(seg[3], "timelapse", 9) == 0) continue;
+    if (segl[0] == 5 && strncmp(seg[0], "japan", 5) == 0) continue; /* JP pass */
+    listed++;
+    const sky_pos *pos = bsearch(path, SKY_POS, SKY_NPOS, sizeof *SKY_POS,
+                                 sky_pos_cmp);
+    if (!pos) { unplaced++; continue; }
+    char country[64];
+    snprintf(country, sizeof country, "%.*s", (int)segl[0], seg[0]);
+    const sky_cc *cc = bsearch(country, SKY_CC, SKY_NCC, sizeof *SKY_CC,
+                               sky_cc_cmp);
+    char url[700], city[128], cam[192], name[340];
+    snprintf(url, sizeof url, "%.*s", (int)L, u);
+    sky_words(seg[2], segl[2], city, sizeof city);
+    sky_words(seg[3], segl[3], cam, sizeof cam);
+    snprintf(name, sizeof name, "%s — %s", city, cam);
+    cam_kv more[2] = {
+      { .k = "city", .sv = city },
+      { .k = "skyline_path", .sv = path },
+    };
+    camw_cam c = {
+      .lat = pos->lat, .lon = pos->lon, .name = name,
+      .camera_type = "aggregator_skyline", .country = cc ? cc->iso2 : NULL,
+      .url = url, .image_url = (pos->still && pos->still[0]) ? pos->still : NULL,
+      .operator_ = "SkylineWebcams", .region = pos->region,
+      .camera_id = path,
+      .geo_provenance = pos->nominatim ? "osiris-nominatim-geocode"
+                                       : "osiris-curated",
+      .geo_precision = "place", .geo_uncertain = 1,
+      .more = more, .nmore = 2,
+    };
+    placed++;
+    if (camw_upsert(ctx, sink, "skylinewebcams", &c) >= 0) n++;
+  }
+  free(xml);
+  camw_skipped(sink, "cam-skylinewebcams", SKY_SITEMAP, placed, unplaced,
+               "Skyline cameras outside Japan with no known position: "
+               "Skyline publishes none, and only the cameras OSIRIS geocoded "
+               "carry one (cam_skyline_world.inc)");
+  fprintf(stderr, "[cam-skylinewebcams] world: %ld camera pages listed, %ld "
+          "placed, %ld without a position, upserted %d\n", listed, placed,
+          unplaced, n);
+  return n;
+}
+
+static int run(const source_ctx *ctx, intel_sink *sink) {
+  int jp = run_japan(ctx, sink);
+  int world = run_world(ctx, sink);
+  if (jp < 0 && world < 0) return -1;
   return 0;
 }
 
@@ -297,5 +420,11 @@ static const source_def cam_skylinewebcams_def = {
   .name_ja = "カメラ探索: SkylineWebcams",
    .layer = "cameras",
    .update_interval_sec = 3600, .run = run,
-  .category = "infrastructure" };
+  .category = "infrastructure",
+  .url = SKY_SITEMAP,
+  .description = "SkylineWebcams live cameras: the Japan index (placed at "
+                 "the named prefecture/city centroid) and every camera page "
+                 "in Skyline's sitemap worldwide that has a known position "
+                 "(OSIRIS's geocoded lists; flagged geo_uncertain). Cameras "
+                 "with no known position are counted in-band." };
 REGISTER_SOURCE(cam_skylinewebcams_def)

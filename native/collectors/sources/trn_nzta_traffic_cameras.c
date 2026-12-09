@@ -20,6 +20,7 @@
  */
 #include "lib/jocore.h"
 #include "trn_common.inc"
+#include "cam_world.inc"
 
 #define NZTA_URL "https://trafficnz.info/service/traffic/rest/4/cameras/all"
 
@@ -110,6 +111,27 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     it.tags_json       = "[\"transport\",\"camera\",\"new-zealand\",\"road\"]";
     if (geo) { it.has_geo = 1; it.lat = la; it.lon = lo; }
     if (sink->emit(sink, &it) >= 0) n++;
+
+    /* The cameras layer (OSIRIS region 'newzealand'): the same camera is also
+     * upserted into the camera keyspace camera_fc_json serves, at its own
+     * coordinates, offline ones included (the flag travels with it). */
+    if (geo) {
+      cam_kv more[5] = {
+        { .k = "description", .sv = descr },
+        { .k = "highway", .sv = hwy },
+        { .k = "direction", .sv = dir },
+        { .k = "nz_region", .sv = region },
+        { .k = "offline", .sv = offl },
+      };
+      camw_cam c = {
+        .lat = la, .lon = lo, .name = title, .camera_type = "traffic",
+        .country = "NZ", .image_url = imgurl[0] ? imgurl : NULL,
+        .operator_ = "NZ Transport Agency Waka Kotahi", .region = "newzealand",
+        .camera_id = cid, .geo_provenance = "operator-published",
+        .geo_precision = "exact", .more = more, .nmore = 5,
+      };
+      camw_upsert(ctx, sink, "nzta", &c);
+    }
 
     free(pj); cJSON_Delete(pr);
     free(cid); free(nm); free(descr); free(hwy); free(dir);

@@ -43,6 +43,7 @@ static const cred_def CREDS[] = {
   {"misskey-timeline",    {"MISSKEY_TOKEN"},{0},{0}},
   {"cam-windy_api",       {"WINDY_API_KEY"},{0},{0}},
   {"cam-youtube_live",    {"YOUTUBE_API_KEY"},{0},{0}},
+  {"cam-asfinag",         {"ASFINAG_ODO_USER","ASFINAG_ODO_PASSWORD"},{0},{0}},
   /* ── OSINTsaas-ported entity-pivot services (Batches 1–5) ── */
   {"PHONE_LOOKUP",        {0},{0},{"NUMVERIFY_API_KEY"}},
   {"CARRIER_LOOKUP",      {0},{0},{"NUMVERIFY_API_KEY"}},
