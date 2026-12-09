@@ -101,7 +101,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ESTAT_EMPLOYMENT_STATS_DATA_ID` |  |  | `collectors/sources/estat_employment.c` |
 | `ESTAT_HOUSEHOLD_STATS_DATA_ID` |  |  | `collectors/sources/estat_household.c` |
 | `ESTAT_INDUSTRY_STATS_DATA_ID` |  |  | `collectors/sources/estat_industry.c` |
-| `ETHERSCAN_API_KEY` |  |  | `collectors/sources/crypto_onchain.c` |
+| `ETHERSCAN_API_KEY` |  |  | `collectors/sources/crypto_onchain.c`, `collectors/sources/crypto_world4.c` |
 | `FACEBOOK_ACCESS_TOKEN` |  |  | `collectors/sources/facebook_geo.c`, `collectors/sources/social_platforms.c` |
 | `FCA_API_KEY` |  |  | `collectors/pivot/table/hp3b31_ukie.c` |
 | `FCC_API_KEY` |  |  | `collectors/pivot/table/hp3b19_northam.c`, `collectors/pivot/table/hp3b31_usfed.c` |
