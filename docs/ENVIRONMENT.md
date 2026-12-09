@@ -4,15 +4,15 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-558 variables. A first-boot subset, with example values, is in `.env.example`.
+559 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
 | `ABR_GUID` |  |  | `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_au_abr.c` |
-| `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c` |
+| `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c`, `collectors/sources/world_c2_links.c` |
 | `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ip_reputation.c`, `collectors/sources/ipthreat_world2.c`, `collectors/sources/threat_intel.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
-| `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c`, `lib/threatintel.c` |
+| `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c`, `collectors/sources/world_c2_links.c`, `lib/threatintel.c` |
 | `ACLED_EMAIL` |  |  | `collectors/sources/conflict_acled.c` |
 | `ACLED_PASSWORD` |  |  | `collectors/sources/conflict_acled.c` |
 | `ACLED_WINDOW_DAYS` | `30` | `1..3650` | `collectors/sources/conflict_acled.c` |
@@ -183,6 +183,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_BREACH_SEED` |  |  | `core/breach_meta.c` |
 | `JO_BREAKGLASS_GLOBAL_PER_MIN` | `60` | `0..1000000` | `core/ratelimit.c` |
 | `JO_C2_IPGEO_BATCHES` | `12` | `1..15` | `collectors/pod/c2_ipgeo_pod.c` |
+| `JO_C2_LINKS_IOCS` | `100` | `1..5000` | `collectors/sources/world_c2_links.c` |
 | `JO_CAMERA_INDEX_CHANNELS` |  |  | `core/camera_privacy.c` |
 | `JO_CAM_GEOCODE_BUDGET` | `25` | `1..INT_MAX` | `collectors/pod/camera_geocode_pod.c` |
 | `JO_CAM_GEOCODE_MAX_KM` | `150` | `1..INT_MAX` | `collectors/pod/camera_geocode_pod.c` |
