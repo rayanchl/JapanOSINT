@@ -56,6 +56,18 @@ extension API {
         if let lon { q.append(URLQueryItem(name: "lon", value: String(lon))) }
         return try await get("/api/world/dossier/jma-quake", query: q)
     }
+
+    // ── Digest (core/world_digest.h) ───────────────────────────────────────
+
+    /// `scope` "country" | "neighbours"; `window` "24h" | "7d".
+    func worldDigest(country: String, scope: String, window: String) async throws -> WorldDigest {
+        try await get("/api/world/digest", query: [
+            URLQueryItem(name: "country", value: country),
+            URLQueryItem(name: "scope", value: scope),
+            URLQueryItem(name: "window", value: window),
+            URLQueryItem(name: "per_section", value: "8"),
+        ])
+    }
 }
 
 // MARK: - Public upstreams (no key, no app credentials)

@@ -163,6 +163,35 @@ LAYER("conflict-frontlines", "Conflict Frontlines", "defense",
       "frontline-area", NULL,
       "id:deepstate-frontlines")
 
+/* ── Conflict zones, conflict events, country risk (branch
+ * world/conflict-risk-digest, 2026-12-09) ──────────────────────────────
+ * Conflict ZONES are a density product, not events: grid cells (0.5°) where
+ * stored conflict events concentrate over a trailing window, merged where
+ * they touch, drawn as the cells themselves (core/conflict_zones.h). One
+ * source, computed from stored rows; every feature states its event count,
+ * window, sources and method. Polygon. */
+LAYER("conflict-zones", "Conflict Zones (event density)", "defense",
+      "conflict-event-density", "polygon",
+      "id:conflict-zones-derived")
+
+/* Coded organised-violence EVENTS, one point per event at the coder's own
+ * coordinates: UCDP GED Candidate (UCDP_ACCESS_TOKEN) and ACLED
+ * (ACLED_EMAIL/ACLED_PASSWORD). Fuses across the two coders — same data
+ * type, same modality. GDELT stays in its own layer below: machine-coded
+ * news events are a different data type from researcher-coded ones. */
+LAYER("conflict-events", "Conflict Events (UCDP, ACLED)", "defense",
+      "conflict-event", "point",
+      "id:ucdp-ged-candidate|id:acled-events")
+
+/* Country risk: one country outline per country carrying the published
+ * indicators (INFORM Risk, World Bank WGI, U.S. advisory level) as
+ * published — a choropleth, so polygon (core/country_risk.h). The indicator
+ * sources themselves (inform-risk-latest, wb-wgi-governance,
+ * us-state-travel-advisories) carry no geometry and join no layer. */
+LAYER("country-risk", "Country Risk Indicators", "safety",
+      "country-risk-indicator", "polygon",
+      "id:country-risk-indicators")
+
 /* Geocoded GDELT 2.0 event records (CAMEO-coded, worldwide). The id is the
  * one the clients already request (/api/data/gdelt). */
 LAYER("gdelt", "GDELT Events", "intelligence",

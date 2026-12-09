@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-551 variables. A first-boot subset, with example values, is in `.env.example`.
+558 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -13,6 +13,9 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ip_reputation.c`, `collectors/sources/ipthreat_world2.c`, `collectors/sources/threat_intel.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
 | `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c`, `lib/threatintel.c` |
+| `ACLED_EMAIL` |  |  | `collectors/sources/conflict_acled.c` |
+| `ACLED_PASSWORD` |  |  | `collectors/sources/conflict_acled.c` |
+| `ACLED_WINDOW_DAYS` | `30` | `1..3650` | `collectors/sources/conflict_acled.c` |
 | `ADMIN_TOTP_SECRET` |  |  | `core/keysapi.c` |
 | `AERODATABOX_KEY` |  |  | `collectors/sources/flight_adsb.c` |
 | `AGOOP_API_KEY` |  |  | `collectors/sources/agoop_flow.c` |
@@ -66,6 +69,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `COMPANIES_HOUSE_API_KEY` |  |  | `collectors/sources/people_finder.c`, `collectors/sources/reg_uk_companies.c` |
 | `COMTRADE_API_KEY` |  |  | `collectors/pivot/table/hp3b31_intlbody.c` |
 | `COMTRADE_KEY` |  |  | `collectors/sources/econ_world.c` |
+| `CONFLICT_ZONE_MIN_EVENTS` | `5` | `1..10000` | `collectors/sources/derived_conflict_zones.c` |
+| `CONFLICT_ZONE_WINDOW_DAYS` | `7` | `1..90` | `collectors/sources/derived_conflict_zones.c` |
 | `CONGRESS_GOV_API_KEY` |  |  | `collectors/pivot/table/hp3b38_usa.c` |
 | `CORE_API_KEY` |  |  | `collectors/sources/research_world2.c` |
 | `COTRIP_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
@@ -528,6 +533,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `TRIAGE_REFETCH_TIMEOUT_MS` | `10000` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `TRICKEST_CVE_LIMIT` |  | `1..LONG_MAX` | `collectors/sources/trickest_cve.c` |
 | `TWITTER_BEARER_TOKEN` |  |  | `collectors/sources/social_platforms.c` |
+| `UCDP_ACCESS_TOKEN` |  |  | `collectors/sources/conflict_ucdp_ged.c` |
+| `UCDP_GED_VERSION` |  |  | `collectors/sources/conflict_ucdp_ged.c` |
 | `UK_BODS_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `UK_CHARITY_KEY` |  |  | `collectors/pivot/table/hp_uk_deep.c`, `collectors/sources/nonprofit_world.c` |
 | `UMISHIRU_API_KEY` |  |  | `collectors/sources/msil_umishiru.c` |

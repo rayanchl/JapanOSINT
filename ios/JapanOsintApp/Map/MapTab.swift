@@ -626,7 +626,9 @@ struct MapTab: View {
     @MapContentBuilder
     private func content(for feat: GeoFeature) -> some MapContent {
         let opacity = settings.opacity(for: feat.layerId)
-        let color = registry.color(for: feat.layerId)
+        // per-feature for the measured-value layers (conflict zones, country
+        // risk); the layer colour for everything else
+        let color = registry.color(for: feat)
         let symbol = registry.symbol(for: feat.layerId)
 
         switch feat.geometry {
