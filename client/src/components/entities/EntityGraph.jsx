@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { entityVisual } from '../../utils/entityVisuals.js';
+import { EmptyState } from '../ui/kit.jsx';
 
 /**
  * Dependency-free relationship graph: a small fixed-step force-directed
@@ -73,7 +74,7 @@ export default function EntityGraph({ graph, rootId }) {
   }, [graph, rootId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (nodes.length === 0) {
-    return <div className="text-sm text-gray-600 py-8 text-center">No relationships yet.</div>;
+    return <EmptyState title="No relationships yet.">Nothing links this entity to another one in the stored graph.</EmptyState>;
   }
   if (nodes.length > 120) {
     // The force layout is skipped above 120 nodes and this list stands in for
@@ -82,7 +83,7 @@ export default function EntityGraph({ graph, rootId }) {
     const shownEdges = edges.slice(0, EDGE_LIST_CAP);
     return (
       <ul className="text-sm space-y-1">
-        <li className="text-xs text-amber-400/80 pb-1">
+        <li className="text-xs text-accent pb-1">
           {nodes.length.toLocaleString()} nodes — too many to lay out, so the edges are listed instead.
           {' '}
           {edges.length > shownEdges.length
@@ -90,8 +91,8 @@ export default function EntityGraph({ graph, rootId }) {
             : `Showing all ${edges.length.toLocaleString()} edges.`}
         </li>
         {shownEdges.map((e, i) => (
-          <li key={i} className="text-gray-400">
-            {e.source} —<span className="text-gray-600"> {e.relationship} </span>→ {e.target}
+          <li key={i} className="text-osint-text">
+            {e.source} —<span className="text-osint-muted"> {e.relationship} </span>→ {e.target}
           </li>
         ))}
       </ul>
