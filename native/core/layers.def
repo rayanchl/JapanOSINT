@@ -237,6 +237,18 @@ LAYER("world-places", "World Places (GeoNames)", "geospatial",
       "gazetteer-place", "point",
       "id:world-geonames-places")
 
+/* malware-c2: malware and botnet command-and-control servers, one point per
+ * C2 address. The point is ip-api.com's geolocation of the IP, written by the
+ * c2-ipgeo pod (collectors/pod/c2_ipgeo_pod.c) with properties.ip_geo saying
+ * so: where the address is HOSTED, not where its operator is. An address
+ * ip-api cannot place has no point — never a country centroid. Members:
+ * abuse.ch Feodo Tracker (botnet-c2), ThreatFox ip:port IOCs (threat-ioc;
+ * needs ABUSECH_AUTH_KEY), ViriBack C2 Tracker, C2IntelFeeds (malware-c2). */
+LAYER("malware-c2", "Malware & Botnet C2 Servers", "cyber",
+      "c2-server", "point",
+      "id:FEODO_GLOBAL|id:THREATFOX_GLOBAL|id:cyb-viriback-tracker|"
+      "id:world-c2intel-feeds")
+
 /* ── Cyber / network ─────────────────────────────────────────────────── */
 
 LAYER("cyber", "Cyber Threats", "cyber",
