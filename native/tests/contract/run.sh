@@ -140,10 +140,24 @@ TOK=$(mk_token)
 #                (c7e4390). NOTHING reads them — grep the tree. Kept only
 #                because they are the pre-`.node.json` capture of the same
 #                routes; do not "fix" them and do not compare against them.
+# The two big baselines (/api/status, /api/sources: 2.7 and 6.0 MB) are stored
+# gzip-compressed (*.node.json.gz, byte-identical once decompressed, checked
+# with cmp when they were packed). Every baseline is staged uncompressed in a
+# temp dir ($FX) and read from there; $HERE is never written.
+FX="$(mktemp -d)"
+trap 'rm -rf "$FX"' EXIT
+for z in "$HERE"/*.node.json.gz; do
+  [ -e "$z" ] || continue
+  gunzip -c "$z" > "$FX/$(basename "${z%.gz}")" || { echo "cannot decompress $z" >&2; exit 2; }
+done
+for p in "$HERE"/*.node.json; do
+  [ -e "$p" ] || continue
+  cp "$p" "$FX/"
+done
 missing=0
 for r in "${ROUTES[@]}"; do
   f=$(echo "$r" | sed 's/[/?=&]/_/g')
-  [ -s "$HERE/$f.node.json" ] || { echo "MISSING/EMPTY fixture $f.node.json"; missing=1; }
+  [ -s "$FX/$f.node.json" ] || { echo "MISSING/EMPTY fixture $f.node.json"; missing=1; }
 done
 if [ "$missing" = 1 ]; then
   echo "fixtures are unrecoverable (server/ is gone) — restore them with:" >&2
@@ -205,7 +219,7 @@ PY
 }
 
 CPID=$(start_c)
-trap 'kill "$CPID" 2>/dev/null || true' EXIT
+trap 'kill "$CPID" 2>/dev/null || true; rm -rf "$FX"' EXIT
 pass=0; tot=0
 for r in "${ROUTES[@]}"; do
   f=$(echo "$r" | sed 's/[/?=&]/_/g'); tot=$((tot+1))
@@ -213,11 +227,11 @@ for r in "${ROUTES[@]}"; do
     echo "FETCH   $r — C server returned nothing (see /tmp/jo_parity_c.log)"
     continue
   fi
-  if diff -q <(norm "$HERE/$f.node.json") <(norm "$HERE/$f.c.json") >/dev/null 2>&1; then
+  if diff -q <(norm "$FX/$f.node.json") <(norm "$HERE/$f.c.json") >/dev/null 2>&1; then
     echo "PARITY  $r"; pass=$((pass+1))
   else
-    echo "DIFF    $r (node $(wc -c <"$HERE/$f.node.json")B vs c $(wc -c <"$HERE/$f.c.json")B)"
-    id_delta "$HERE/$f.node.json" "$HERE/$f.c.json"
+    echo "DIFF    $r (node $(wc -c <"$FX/$f.node.json")B vs c $(wc -c <"$HERE/$f.c.json")B)"
+    id_delta "$FX/$f.node.json" "$HERE/$f.c.json"
   fi
 done
 echo "CONTRACT PARITY: $pass/$tot"

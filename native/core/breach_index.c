@@ -605,7 +605,7 @@ int breach_index_lookup(breach_type type, const char *value, int reveal, cJSON *
            * ingest dedups on the hash alone), so there is nothing further to
            * find. Without this the scan always ran to EOF — and after a bulk
            * ingest a shard is hundreds of MB, read line-by-line, on the single
-           * mongoose event-loop thread. */
+           * event-loop thread. */
           break;
         } else {
           char *p = ln + wl + 1;

@@ -133,7 +133,7 @@ and for the one failure mode it still has.
 
 ## 3. Where it surfaces
 
-`core/httpd.c` (mongoose) serves the REST API on `PORT` (default 4000). The
+`core/httpd.c` (on `core/httpsrv.c`) serves the REST API on `PORT` (default 4000). The
 live client is the SwiftUI iOS app in `ios/`. There is no static-file handler:
 every non-`/api` path 404s. The React app that used to live in `client/` was
 never served by this binary and has since been removed from the tree — see the

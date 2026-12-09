@@ -357,13 +357,13 @@
  *          size_t rl = u.len - 9; if (rl >= sizeof rest) rl = sizeof rest - 1;
  *          memcpy(rest, u.buf + 9, rl);
  *          char *sl = strchr(rest, '/'); if (sl) *sl = 0;
- *          mg_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
+ *          hs_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
  *        }
  *        …meth / bdy / qsb exactly as annotations…
  *        int status = 200;
  *        char *body = aoiapi(g_db, &tc, meth, aid, qsb, bdy, &status);
  *        free(bdy);
- *        if (!body && status == 204) { mg_http_reply(c, 204, "", ""); return; }
+ *        if (!body && status == 204) { hs_reply(c, 204, "", ""); return; }
  *        if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
  *        reply_json(c, status, body); free(body); return;
  *      }

@@ -8,7 +8,7 @@
 #include "media.h"                    /* media_sniff_type */
 #include "../lib/vecindex.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include <math.h>
 #include <stdio.h>
@@ -178,9 +178,9 @@ typedef struct {
 
 static int arg_get(const char *primary, const char *fallback, const char *k,
                    char *out, size_t cap) {
-  int r = jo_qs_get_mg(primary, k, out, cap, NULL);
+  int r = jo_qs_get_hs(primary, k, out, cap, NULL);
   if (r != 0) return r;
-  return jo_qs_get_mg(fallback, k, out, cap, NULL);
+  return jo_qs_get_hs(fallback, k, out, cap, NULL);
 }
 
 static char *parse_params(db_handle *db, const char *primary, const char *fallback,
@@ -375,7 +375,7 @@ char *visualsearchapi_route(db_handle *db, const char *tenant, const char *id,
   (void)tenant; (void)id; (void)is_operator;
   const vecindex_spec *s = &image_vec_spec;
   char q[1024];
-  if (jo_qs_get_mg(qs, "q", q, sizeof q, NULL) < 0)
+  if (jo_qs_get_hs(qs, "q", q, sizeof q, NULL) < 0)
     return err_json(status, 414, "query_parameter_too_long", NULL);
   vs_params p;
   char *e = parse_params(db, NULL, qs, &p, status);
@@ -408,7 +408,7 @@ static int role_analyst(const char *r) {
 static int put_arg(char *out, size_t cap, const char *k, const char *v) {
   size_t used = strlen(out);
   char enc[VS_BYIMAGE_ARGS_MAX];
-  size_t n = mg_url_encode(v, strlen(v), enc, sizeof enc);
+  size_t n = hs_url_encode(v, strlen(v), enc, sizeof enc);
   if (n == 0 && *v) return -1;
   int w = snprintf(out + used, cap - used, "%s%s=%s", used ? "&" : "", k, enc);
   return (w < 0 || (size_t)w >= cap - used) ? -1 : 0;
@@ -585,8 +585,8 @@ char *visualsearchapi_by_image_route(db_handle *db, const char *tenant,
                                      int is_operator, int *status) {
   (void)is_operator;
   char still_id[256], upload_id[64];
-  if (jo_qs_get_mg(id, "still_id", still_id, sizeof still_id, NULL) < 0 ||
-      jo_qs_get_mg(id, "upload_id", upload_id, sizeof upload_id, NULL) < 0)
+  if (jo_qs_get_hs(id, "still_id", still_id, sizeof still_id, NULL) < 0 ||
+      jo_qs_get_hs(id, "upload_id", upload_id, sizeof upload_id, NULL) < 0)
     return err_json(status, 400, "bad_request", "id too long");
   vs_params p;
   char *e = parse_params(db, id, qs, &p, status);

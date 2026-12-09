@@ -38,7 +38,10 @@ import subprocess
 import sys
 import time
 
-UA = 'Mozilla/5.0 (compatible; JapanOSINT/1.0)'
+# THE request conditions and TLS context (rule 4c): jo_http / jo_tls.
+import jo_http as _jo_http
+import jo_tls as _jo_tls
+JO_CURL_TLS = _jo_tls.curl_args()
 
 # (label, resource base, a business-field order that is stable across a
 # refresh). One row this tree DELIBERATELY did not key on `:id`, one it already
@@ -67,7 +70,8 @@ def content_hash(row):
 def fetch(base, order, limit):
     url = '%s?$select=*,:id,:created_at&$order=%s&$limit=%d' % (base, order, limit)
     time.sleep(1.0)
-    r = subprocess.run(['curl', '-sSg', '--max-time', '90', '-A', UA, url],
+    r = subprocess.run(['curl', *JO_CURL_TLS, '-sSg', '--compressed', '--max-time', '90',
+                        *_jo_http.curl_header_args(url), url],
                        capture_output=True)
     if r.returncode != 0:
         return None

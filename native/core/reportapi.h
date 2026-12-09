@@ -8,7 +8,7 @@
  * different place. It is deliberately a separate module and it deliberately
  * reuses exportapi's streaming writer contract rather than inventing a second
  * one (`report_write_fn` is a typedef of `export_write_fn`, so httpd.c's
- * `export_mg_write` bridge serves both surfaces unchanged).
+ * `export_hs_write` bridge serves both surfaces unchanged).
  *
  * THE ONE RULE THAT MATTERS: FINDINGS COME FROM THE SNAPSHOT
  * Every finding is rendered from `case_items.snapshot_json` — the display copy
@@ -129,16 +129,16 @@
  * Payload: {format, sections, findings, entities, citations, audit_rows,
  *           bytes, evidence, truncated_audit, aborted}.
  *
- *   >>> MONGOOSE CONSTRAINT — same caveat exportapi.h documents <<<
- *   mg_http_write_chunk() appends to c->send, which the event loop drains only
- *   after the synchronous MG_EV_HTTP_MSG dispatch returns. So this module's
+ *   >>> SEND-BUFFER CONSTRAINT — same caveat exportapi.h documents <<<
+ *   hs_write_chunk() appends to c->send, which the event loop drains only
+ *   after the synchronous HS_EV_HTTP_MSG dispatch returns. So this module's
  *   memory is bounded (one 64 KB batch), but the HTTP layer accumulates the
  *   WHOLE response before a byte hits the socket. For a report that ceiling is
  *   the document size, which the per-section caps below keep in the low
  *   megabytes even for a large case — materially safer than exportapi's
  *   quarter-million-row worst case, but the same mechanism. True socket-paced
  *   backpressure needs the same two options exportapi.h lists (detached thread
- *   + mg_wakeup, or a high-water refusal resumed from MG_EV_WRITE), and it is
+ *   + hs_wakeup, or a high-water refusal resumed from HS_EV_WRITE), and it is
  *   the same httpd.c concern, deliberately outside this file.
  */
 #ifndef JO_REPORTAPI_H
@@ -212,9 +212,9 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *    otherwise swallow this path and answer 404 for act="report". Ordering is
  *    the whole wiring risk here; there is nothing else subtle.
  *
- * 3. It reuses `export_mg_write` — the file-scope helper exportapi.h asks for.
+ * 3. It reuses `export_hs_write` — the file-scope helper exportapi.h asks for.
  *    If the item-7 wiring has not landed yet, add that identical helper now
- *    (it is not export-specific: it is the mongoose bridge for the shared
+ *    (it is not export-specific: it is the chunked-transfer bridge for the shared
  *    writer contract).
  *
  *    // ---- Roadmap 16: POST /api/cases/:id/report — streaming report ----
@@ -225,7 +225,7 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *      if (hm->method.len != 4 || memcmp(hm->method.buf, "POST", 4) != 0) {
  *        reply_json(c, 405, "{\"error\":\"method_not_allowed\"}"); return;
  *      }
- *      struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *      hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *      char xtid[128] = {0};
  *      if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *      tenant_ctx tc;
@@ -238,7 +238,7 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *        size_t rl = u.len - 11 - 7;        // between "/api/cases/" and "/report"
  *        if (rl >= sizeof raw) rl = sizeof raw - 1;
  *        memcpy(raw, u.buf + 11, rl);
- *        mg_url_decode(raw, strlen(raw), cid, sizeof cid, 0); }
+ *        hs_url_decode(raw, strlen(raw), cid, sizeof cid, 0); }
  *
  *      char *bdy = NULL;
  *      if (hm->body.len) { bdy = malloc(hm->body.len + 1);
@@ -251,7 +251,7 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *        free(bdy); reply_json(c, status, eb); return;
  *      }
  *      // Headers first: after the first chunk there is no error status left.
- *      mg_printf(c,
+ *      hs_printf(c,
  *        "HTTP/1.1 200 OK\r\n"
  *        "Content-Type: %s\r\n"
  *        "Content-Disposition: attachment; filename=\"%s\"\r\n"
@@ -263,17 +263,17 @@ int report_run(db_handle *db, const tenant_ctx *t, const char *case_id,
  *        plan.content_type, plan.filename);
  *      c->is_resp = 0;              // we own the framing (== the export/SSE path)
  *      long bytes = 0;
- *      report_run(g_db, &tc, cid, bdy, export_mg_write, c, &bytes, &status);
+ *      report_run(g_db, &tc, cid, bdy, export_hs_write, c, &bytes, &status);
  *      free(bdy);
- *      mg_http_write_chunk(c, "", 0);   // terminating 0-length chunk
+ *      hs_write_chunk(c, "", 0);   // terminating 0-length chunk
  *      return;
  *    }
  *
  *  Notes the orchestrator should not "simplify" away:
- *    · `Transfer-Encoding: chunked` MUST be sent explicitly; mg_http_write_chunk
- *      writes raw chunk framing and adds no header. mg_http_reply is not used.
+ *    · `Transfer-Encoding: chunked` MUST be sent explicitly; hs_write_chunk
+ *      writes raw chunk framing and adds no header. hs_reply is not used.
  *    · The terminating zero-length chunk is required (it is also what clears
- *      c->is_resp inside mongoose).
+ *      c->is_resp inside hs_write_chunk).
  *    · plan.filename is generated from [a-z0-9-] plus a timestamp only — the
  *      case id is sanitized to that alphabet — so it never carries user input
  *      into the header and needs no injection escaping. The case NAME is

@@ -31,6 +31,6 @@ static const source_def wifi_networks_mls_def = {
   .id = "wifi-networks-mls", .collector = "cyber",
   .name = "Mozilla Location Services WiFi",
   .name_ja = "Mozilla \xe3\x83\xad\xe3\x82\xb1\xe3\x83\xbc\xe3\x82\xb7\xe3\x83\xa7\xe3\x83\xb3\xe3\x82\xb5\xe3\x83\xbc\xe3\x83\x93\xe3\x82\xb9 WiFi",
-  .description = "Retired upstream (Mozilla Location Service shut down); emits no rows.",
+  .description = "Wi-Fi access point (BSSID) location observations of the Mozilla Location Service.",
    .update_interval_sec = 86400, .run = run };
 REGISTER_SOURCE(wifi_networks_mls_def)

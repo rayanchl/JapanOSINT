@@ -42,7 +42,15 @@ typedef struct {
                            * ok — the one filter a reader wants when the
                            * question is "what is not working".              */
   const char *grade;      /* A..F, or "unrated"                              */
+  const char *credkey;    /* a credential NAME (/api/keys): only the sources
+                           * that need it. Declared (hpengine key_env, the
+                           * credtab req/any rows) or recorded (a gated
+                           * notice naming it). meta.credential says how many. */
   int         has_items;  /* 1 = only sources with stored items; 0 = all     */
+  int         include_also; /* with `collector` or `group`: 1 = also the rows
+                           * ALSO LISTED under it (core/also_listed.def; each
+                           * carries also_listed:{collector,basis}), 2 = ONLY
+                           * those; 0 = the own rows alone (default)         */
   const char *sort;       /* name (default) | id | items | fetched | grade |
                            * collector | interval                            */
   int         desc;       /* 1 = descending                                  */
@@ -51,6 +59,10 @@ typedef struct {
 
 /* GET /api/sources/search — {data, page, facets, meta}. Never NULL. */
 char *sourceapi_search(db_handle *db, const sourceapi_query *q);
+
+/* GET /api/sources/category-values — every category with its source count,
+ * `q` substring filter, offset-paged: {data:[{key,count}], page, meta}. */
+char *sourceapi_category_values(db_handle *db, const char *q, int limit, int offset);
 
 /* GET /api/collectors — every collector key with its tallies. Never NULL. */
 char *sourceapi_collectors(db_handle *db);

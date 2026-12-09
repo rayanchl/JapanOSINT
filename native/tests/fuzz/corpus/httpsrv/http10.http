@@ -1,0 +1,4 @@
+GET /x HTTP/1.0
+Connection: keep-alive
+X-Forwarded-For: 1.2.3.4, 5.6.7.8
+

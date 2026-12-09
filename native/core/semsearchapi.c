@@ -8,12 +8,13 @@
 #include "fts.h"
 #include "llm.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 #define RRF_K VECINDEX_RRF_K
 
@@ -43,7 +44,7 @@ static char *fail(int *status, int code, const char *err, const char *detail,
   return s;
 }
 
-static long ms_since(const struct timespec *t0) {
+static long ms_since(const struct timespec *t0) { /* clock-ok: elapsed against a caller-held timespec */
   struct timespec t1; clock_gettime(CLOCK_MONOTONIC, &t1);
   return (t1.tv_sec - t0->tv_sec) * 1000L + (t1.tv_nsec - t0->tv_nsec) / 1000000L;
 }
@@ -629,16 +630,16 @@ typedef struct {
 static int parse_params(const char *qs, sem_params *p, semsearch_filters *f) {
   int tl = 0;
   memset(p, 0, sizeof *p);
-  jo_qs_get_mg(qs, "q", p->q, sizeof p->q, &tl);
-  jo_qs_get_mg(qs, "mode", p->mode, sizeof p->mode, &tl);
-  jo_qs_get_mg(qs, "limit", p->limit, sizeof p->limit, &tl);
-  jo_qs_get_mg(qs, "k", p->k, sizeof p->k, &tl);
-  jo_qs_get_mg(qs, "source", p->source, sizeof p->source, &tl);
-  jo_qs_get_mg(qs, "record_type", p->rtype, sizeof p->rtype, &tl);
-  jo_qs_get_mg(qs, "since", p->since, sizeof p->since, &tl);
-  jo_qs_get_mg(qs, "until", p->until, sizeof p->until, &tl);
-  jo_qs_get_mg(qs, "lang", p->lang, sizeof p->lang, &tl);
-  jo_qs_get_mg(qs, "bbox", p->bbox, sizeof p->bbox, &tl);
+  jo_qs_get_hs(qs, "q", p->q, sizeof p->q, &tl);
+  jo_qs_get_hs(qs, "mode", p->mode, sizeof p->mode, &tl);
+  jo_qs_get_hs(qs, "limit", p->limit, sizeof p->limit, &tl);
+  jo_qs_get_hs(qs, "k", p->k, sizeof p->k, &tl);
+  jo_qs_get_hs(qs, "source", p->source, sizeof p->source, &tl);
+  jo_qs_get_hs(qs, "record_type", p->rtype, sizeof p->rtype, &tl);
+  jo_qs_get_hs(qs, "since", p->since, sizeof p->since, &tl);
+  jo_qs_get_hs(qs, "until", p->until, sizeof p->until, &tl);
+  jo_qs_get_hs(qs, "lang", p->lang, sizeof p->lang, &tl);
+  jo_qs_get_hs(qs, "bbox", p->bbox, sizeof p->bbox, &tl);
   *f = (semsearch_filters){ p->source, p->rtype, p->since, p->until, p->lang,
                             p->bbox };
   return tl ? -1 : 0;
@@ -665,7 +666,7 @@ char *semsearchapi_http(db_handle *db, const char *tenant, const char *id,
 static char *lang_view(db_handle *db, const char *qs, char *body) {
   char lv[16];
   int tl = 0;
-  if (!body || !(jo_qs_get_mg(qs, "lang_view", lv, sizeof lv, &tl) > 0)) return body;
+  if (!body || !(jo_qs_get_hs(qs, "lang_view", lv, sizeof lv, &tl) > 0)) return body;
   char *sh = translate_shape_items(db, body, translate_view_parse(lv));
   if (!sh) return body;
   free(body);
@@ -680,7 +681,7 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
        ssid[120], hg[8], tag[120], cur[2048], lim[16], kk[16];
   int tl = 0, ctl = 0;
   intel_items_query Q = {0};
-#define QV(name, buf, field) if ((jo_qs_get_mg(qs, name, buf, sizeof buf, &tl) > 0)) Q.field = buf
+#define QV(name, buf, field) if ((jo_qs_get_hs(qs, name, buf, sizeof buf, &tl) > 0)) Q.field = buf
   QV("source", src, source); QV("q", q, q); QV("qAlt", qalt, q_alt);
   QV("lang", lang, lang); QV("since", since, since); QV("until", until, until);
   QV("record_type", rt, record_type); QV("sub_source_id", ssid, sub_source_id);
@@ -688,10 +689,10 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
 #undef QV
   /* A cursor too long even for this buffer is not one of this sort's
    * ("hybrid:<offset>"): ignored and disclosed below, as the feed does. */
-  int cur_given = (jo_qs_get_mg(qs, "cursor", cur, sizeof cur, &ctl) > 0);
+  int cur_given = (jo_qs_get_hs(qs, "cursor", cur, sizeof cur, &ctl) > 0);
   if (ctl) { cur[0] = 0; cur_given = 1; }
-  jo_qs_get_mg(qs, "limit", lim, sizeof lim, &tl);
-  jo_qs_get_mg(qs, "k", kk, sizeof kk, &tl);
+  jo_qs_get_hs(qs, "limit", lim, sizeof lim, &tl);
+  jo_qs_get_hs(qs, "k", kk, sizeof kk, &tl);
   if (tl) return too_long(status);
   Q.tenant = tenant;
   if (!Q.q || !*Q.q)
@@ -815,8 +816,7 @@ char *semsearchapi_items_hybrid(db_handle *db, const char *tenant,
   FS("has_geom", Q.has_geom);
 #undef FS
   cJSON *meta = cJSON_CreateObject();
-  { char ts[40]; time_t now = time(NULL); struct tm tmv; gmtime_r(&now, &tmv);
-    strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%SZ", &tmv);
+  { char ts[40]; jo_iso_now_s(ts, sizeof ts);
     cJSON_AddStringToObject(meta, "fetched_at", ts); }
   cJSON_AddItemToObject(meta, "filters", filters);
   cJSON_AddStringToObject(meta, "sort", "hybrid");

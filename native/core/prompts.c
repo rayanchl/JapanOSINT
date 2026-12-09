@@ -731,7 +731,7 @@ static const char *const GRAMMAR_NAMES[] = {
 
 /* Guards both caches below. grammar_load()/schema_load() run on every
  * dispatch/scheduler worker thread that builds a prompt — not just the
- * mongoose event loop — so the unguarded check-then-fill-then-store on
+ * event loop — so the unguarded check-then-fill-then-store on
  * `cached[]` was a real data race (the same class TSan already caught in
  * httpclient.c's curl_global_init flag and hostgate.c's cfg_init): two
  * workers racing the first call for the same grammar could both fopen/malloc,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LuRefreshCw, LuShieldPlus, LuTrash2, LuShieldCheck, LuShieldAlert, LuLock } from 'react-icons/lu';
 import { api, errorMessage, ApiError } from '../../api/client.js';
@@ -10,7 +10,7 @@ import { canWriteWorkspace, isWorkspaceAdmin, readOnlyNote } from '../../auth/ro
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import {
   Page, Section, Card, Pill, Button, Input, Field, Select, Sheet, ConfirmDialog, ErrorNotice, EmptyState,
-  LoadingState, BoundNote, CopyButton, KV, toast, cx,
+  LoadingState, BoundNote, CopyButton, KV, toast, 
 } from '../ui/kit.jsx';
 
 /**
@@ -268,7 +268,8 @@ function AddMonitorSheet({ open, adminRole, onClose, onCreated }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [remedy, setRemedy] = useState(null);
-  useEffect(() => { if (open) { setError(null); setRemedy(null); } }, [open]);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) { setWasOpen(open); if (open) { setError(null); setRemedy(null); } }
 
   const save = async () => {
     setError(null); setRemedy(null);

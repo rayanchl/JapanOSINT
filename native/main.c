@@ -20,6 +20,7 @@
  *
  * An unrecognised flag or a missing operand is an error (exit 2), never a
  * silent fall-through to the self-test — see the validation block in main(). */
+#include "lib/joenv.h"
 #include "core/db.h"
 #include "core/cadence.h"
 #include "core/source_interval.h"
@@ -571,8 +572,9 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[i], "--list-sources")) {
       const source_def **a = registry_all();
       for (int k = 0; k < registry_count(); k++)
-        printf("%-22s collector=%-12s interval=%d\n",
-               a[k]->id, a[k]->collector, a[k]->update_interval_sec);
+        printf("%-22s collector=%-12s interval=%d kind=%s\n",
+               a[k]->id, a[k]->collector, a[k]->update_interval_sec,
+               source_def_kind_name(source_def_kind_of(a[k])));
       db_close(&db);
       return 0;
     }
@@ -585,8 +587,8 @@ int main(int argc, char **argv) {
       const source_def **a = registry_all();
       sched_policy pol; sched_policy_load(&pol);
       time_t now = time(NULL);
-      printf("id\tcollector\tkind\tdeclared\tadaptive\tmeasured\toverride\t"
-             "runs_every\tbasis\tfailures\tlast_run\tnext_due_in\n");
+      printf("id\tcollector\tsource_kind\tkind\tdeclared\tadaptive\tmeasured\toverride\t"
+             "runs_every\tbasis\tfailures\tlast_run\tnext_due_in\texempt\n");
       for (int k = 0; k < registry_count(); k++) {
         const source_def *d = a[k];
         sched_state st; sched_state_load_one(&db, d->id, &st);
@@ -599,17 +601,21 @@ int main(int argc, char **argv) {
         const char *basis = !sched ? "on-demand" : ov > 0 ? "override"
                           : st.quarantined ? "quarantine-probe"
                           : st.consecutive_failures > 0 ? "backoff"
-                          : exempt ? exempt : strcmp(cadence_mode_for(base), "declared")
-                          ? cadence_mode_for(base)
+                          : exempt ? exempt   /* pod / realtime: runs as declared, outside the global interval */
+                          : strcmp(cadence_mode_for_row(d->update_interval_sec, base), "declared")
+                          ? cadence_mode_for_row(d->update_interval_sec, base)
                           : base != d->update_interval_sec ? "measured" : "declared";
         time_t due = sched_next_due(&st, &pol, d, st.last_run);
-        printf("%s\t%s\t%s\t%d\t%d\t%ld\t%ld\t%ld\t%s\t%d\t%ld\t",
-               d->id, d->collector, !sched ? "pivot" : pod ? "pod" : "scheduled",
+        printf("%s\t%s\t%s\t%s\t%d\t%d\t%ld\t%ld\t%ld\t%s\t%d\t%ld\t",
+               d->id, d->collector, source_def_kind_name(source_def_kind_of(d)), pod ? "pod" : !sched ? "pivot" : "scheduled",
                d->update_interval_sec, d->adaptive_interval, st.freshness_interval,
                ov, sched_next_delay(&st, &pol, d), basis,
                st.consecutive_failures, (long)st.last_run);
-        if (!sched) printf("\n");
-        else printf("%ld\n", due > now ? (long)(due - now) : 0L);
+        /* `exempt` is cadence_exempt_reason: why the policy does not move this
+         * row ("pod" | "realtime"), shown even when a per-source override, a
+         * quarantine or a backoff is what decides `basis` ("-" = governed). */
+        if (!sched) printf("\t%s\n", "-");
+        else printf("%ld\t%s\n", due > now ? (long)(due - now) : 0L, exempt ? exempt : "-");
       }
       db_close(&db);
       return 0;
@@ -660,8 +666,7 @@ int main(int argc, char **argv) {
   if (!selftest) {
     /* P3 serve path: no heavy preamble (integrity scan + 5s llm probe would
      * delay the listener). PORT env overrides; default 4000. */
-    const char *pe = getenv("PORT");
-    int port = pe && *pe ? atoi(pe) : 4000;
+    int port = jo_env_int("PORT", 4000, 0, 65535);
     /* Best-effort: load the breach catalog so breaches surface as intel sources.
      * Idempotent upsert; a missing file just logs and continues. The committed
      * seed TSV is the source of truth and needs no Node preprocessing step, so

@@ -23,6 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include "lib/joenv.h"
 
 void osint_result_free(osint_result *r) {
   if (!r) return;
@@ -409,8 +410,7 @@ void osint_set_catalogue_budget(int chars) {
 }
 
 static int catalogue_budget_chars(void) {
-  const char *e = getenv("JO_PROMPT_SERVICE_CATALOGUE_CHARS");
-  int v = (e && *e) ? atoi(e) : 0;
+  int v = jo_env_int_strict("JO_PROMPT_SERVICE_CATALOGUE_CHARS", 0, 1, INT_MAX);
   if (v > 0) {
     /* AN OPERATOR'S NUMBER IS RESPECTED UP TO WHAT THE SERVER CAN ACTUALLY
      * ACCEPT, AND THE CLAMP IS ANNOUNCED.
@@ -1269,7 +1269,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
    * we have on X" could not tell a refusal from an honest no. Same triggers,
    * same record, written to the real sink only — it is not an answer, so it
    * must not enter the response's records (see dual_emit). */
-  if (db && def->collector && def->collector[0] != '_')
+  if (db && !source_def_is_internal(def))   /* a pod or probe: the declared kind */
     sched_disclose_if_silent(real_sink, def, entity, rc, ds.n_emit,
                              ds.n_notices, http);
   if (tkey) { OPENSSL_cleanse(tkey, strlen(tkey)); free(tkey); tkey = NULL; }
@@ -1424,9 +1424,9 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   /* Stage 0+1, exactly as scheduler_run_source() does it: log the run and let
    * the breaker see it. Without this a pivot source could fail every time and
    * never be benched, because the only code path that writes fetch_log was the
-   * scheduler's. Same '_' guard — internal pods emit nothing and would trip
+   * scheduler's. Same internal-kind guard — internal pods emit nothing and would trip
    * duration_outlier on their own LLM calls. */
-  if (db && def->collector && def->collector[0] != '_') {
+  if (db && def->collector && !source_def_is_internal(def)) {
     const char *why = NULL;
     const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
     long flid = fetch_log_write(db, def->id, status, ds.n_emit, duration_ms, why);

@@ -43,7 +43,7 @@ int            gen_meta_count(void);
  * for the program's lifetime) — no copying, so a per-thread row is sufficient
  * and costs nothing.
  *
- * This used to be a single process-wide static, justified by "mongoose is
+ * This used to be a single process-wide static, justified by "the event loop is
  * single-threaded". That premise is false: anomaly-triage (60 s) and
  * collector-repair (120 s) both call src_meta_get from the SCHEDULER thread, so
  * a collector tick could overwrite the row mid-request and /api/status would

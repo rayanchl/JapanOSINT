@@ -13,7 +13,13 @@ export default function EntitiesPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [q, setQ] = React.useState(() => params.get('q') || '');
-  React.useEffect(() => { const pq = params.get('q'); if (pq != null && pq !== '') setQ(pq); }, [params]);
+  // A new ?q= (deep link, history re-run) pre-fills the box: derived while rendering.
+  const [seenParams, setSeenParams] = React.useState(params);
+  if (seenParams !== params) {
+    setSeenParams(params);
+    const pq = params.get('q');
+    if (pq != null && pq !== '') setQ(pq);
+  }
   // Hybrid = FTS + the entity vector index fused by RRF (?mode=hybrid,
   // entityapi.c). Off by default: it embeds the query on every settled
   // keystroke, and the plain FTS answer is what this box always gave.

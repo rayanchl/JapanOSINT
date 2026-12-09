@@ -1,6 +1,7 @@
 #include "llm.h"
 #include "llm_worker.h"
 #include "httpclient.h"
+#include "../lib/joenv.h"
 #include "../third_party/cJSON.h"
 #include <math.h>
 #include <pthread.h>
@@ -8,6 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "lib/joenv.h"
+#include "../lib/joclock.h"
 
 /* Pessimistic on purpose — see llm_ctx_chars() in llm.h. Ids, JSON and
  * Japanese all tokenize worse than the ~4 bytes/token English average, and
@@ -164,19 +167,12 @@ static char *post_json(llm_client *c, const char *path, cJSON *body,
  * {"value":"i","type":"image"} junk-entity bug. A modest repeat penalty plus a
  * top-k / nucleus / min-p floor stops the loop without hurting normal output.
  * Overridable via env so the floor can be tuned without a rebuild. */
-static double env_double(const char *k, double dflt) {
-  const char *v = getenv(k);
-  if (!v || !*v) return dflt;
-  char *end = NULL;
-  double d = strtod(v, &end);
-  return (end && end != v) ? d : dflt;
-}
 static void add_sampler_defaults(cJSON *b) {
-  cJSON_AddNumberToObject(b, "repeat_penalty", env_double("LLM_REPEAT_PENALTY", 1.15));
-  cJSON_AddNumberToObject(b, "repeat_last_n", env_double("LLM_REPEAT_LAST_N", 256));
-  cJSON_AddNumberToObject(b, "top_k", env_double("LLM_TOP_K", 40));
-  cJSON_AddNumberToObject(b, "top_p", env_double("LLM_TOP_P", 0.95));
-  cJSON_AddNumberToObject(b, "min_p", env_double("LLM_MIN_P", 0.05));
+  cJSON_AddNumberToObject(b, "repeat_penalty", jo_env_double("LLM_REPEAT_PENALTY", 1.15, -DBL_MAX, DBL_MAX));
+  cJSON_AddNumberToObject(b, "repeat_last_n", jo_env_double("LLM_REPEAT_LAST_N", 256, -DBL_MAX, DBL_MAX));
+  cJSON_AddNumberToObject(b, "top_k", jo_env_double("LLM_TOP_K", 40, -DBL_MAX, DBL_MAX));
+  cJSON_AddNumberToObject(b, "top_p", jo_env_double("LLM_TOP_P", 0.95, -DBL_MAX, DBL_MAX));
+  cJSON_AddNumberToObject(b, "min_p", jo_env_double("LLM_MIN_P", 0.05, -DBL_MAX, DBL_MAX));
 }
 
 /* See llm.h. Cached PER SERVER (base_url): the interactive/suggest client and
@@ -193,11 +189,7 @@ typedef struct { char url[256]; int ctx; int nslots; long asked; int used; } ctx
 static ctx_slot g_ctx_slots[LLM_CTX_SLOTS];
 static pthread_mutex_t g_ctx_mu = PTHREAD_MUTEX_INITIALIZER;
 
-static long mono_sec(void) {
-  struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
-  return (long)ts.tv_sec;
-}
+static long mono_sec(void) { return (long)(jo_mono_ms() / 1000); }
 
 /* The arithmetic llm_ctx_chars() applies to the n_ctx it read, for a caller
  * that already HAS a context size — `japanosint --route-eval` scores the menu
@@ -288,14 +280,11 @@ int llm_total_slots(llm_client *c) {
 }
 
 int llm_analysis_slot(llm_client *c) {
-  const char *e = getenv("JO_LLM_ANALYSIS_SLOT");
-  if (e && *e) {
-    int v = atoi(e);
-    if (v < 0) return -1;                     /* operator: never pin */
-    int n = llm_total_slots(c);
-    return (n >= 2 && v < n) ? v : -1;
-  }
-  return llm_total_slots(c) >= 2 ? 0 : -1;
+  /* Unset means slot 0; a negative value is the operator saying never pin. */
+  int v = jo_env_int("JO_LLM_ANALYSIS_SLOT", 0, -1, INT_MAX);
+  if (v < 0) return -1;
+  int n = llm_total_slots(c);
+  return (n >= 2 && v < n) ? v : -1;
 }
 
 /* `cache_prompt` on the chat endpoint too. llama-server reuses the KV cache
