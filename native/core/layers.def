@@ -105,9 +105,51 @@ LAYER("police-crime-points", "Police Crime Reports", "crime",
 
 /* ── Cameras ─────────────────────────────────────────────────────────── */
 
+/* The camera-discovery collectors (cam-*) write the camera keyspace through
+ * camera_upsert(); core/dataapi.c serves that keyspace on this layer whatever
+ * source wrote it. The id: terms after them are the CAMERA BRIDGE (owner
+ * request 2026-12-09): the OSIRIS world-CCTV regions whose upstream was
+ * already read by an existing row (hpengine camera tables hp3b29a_webcams,
+ * hp3b31_survcam, hp3b68_webcams, hp3b73_cameras, and the bespoke 511 Alberta
+ * / Ontario collectors) were stored but served on infrastructure, transport,
+ * webcams… — never here. They are cameras, so they are members of this layer;
+ * their records stay as stored (upstream field names; core/camera_feed.c
+ * resolves the image) and the fusion view (core/fusion_keys.def camera-feed)
+ * merges one that a cam-world-* source also reports. The list is the hosts of
+ * the OSIRIS region table (regionTable.js + regions/<region>.js) matched against
+ * these tables' URLs; it is evidence-bound, not a pattern, so a new camera
+ * table row is not pulled in silently. NSW Live Traffic "all feeds" matched a
+ * host but is incidents + cameras mixed, and stays where it is. */
 LAYER("cameras", "Live Cameras", "cameras",
       "camera-feed", "point",
-      "layer:cameras|cat:cameras|layer:camera-discovery|id:camera-discovery")
+      "layer:cameras|cat:cameras|layer:camera-discovery|id:camera-discovery|"
+      "id:511-alberta-cameras|id:511-ontario-cameras|"
+      "id:CAM_511NY_STATEWIDE|id:CAM_COTRIP_COLORADO|id:CAM_DRIVEBC_BC|"
+      "id:CAM_IS_VEGAGERDIN|id:CAM_NZ_NZTA_CAMERAS|id:CAM_OHGO_OHIO|"
+      "id:JO29A_CAM_511AB_MAPICONS|id:JO29A_CAM_511ALASKA_MAPICONS|"
+      "id:JO29A_CAM_511GA_MAPICONS|id:JO29A_CAM_511IDAHO_MAPICONS|"
+      "id:JO29A_CAM_511LA_MAPICONS|id:JO29A_CAM_511NB_LIST|"
+      "id:JO29A_CAM_511NL_LIST|id:JO29A_CAM_511NS_LIST|"
+      "id:JO29A_CAM_511ON_MAPICONS|id:JO29A_CAM_511PA_MAPICONS|"
+      "id:JO29A_CAM_511YUKON_LIST|id:JO29A_CAM_CA_AB_CALGARY|"
+      "id:JO29A_CAM_CA_ON_OTTAWA|id:JO29A_CAM_CA_QC_QUEBEC511|"
+      "id:JO29A_CAM_CTROADS_MAPICONS|id:JO29A_CAM_DELDOT_VIDEO_CAMERAS|"
+      "id:JO29A_CAM_FL511_MAPICONS|id:JO29A_CAM_HK_TD_TRAFFIC_SNAPSHOTS|"
+      "id:JO29A_CAM_ICELAND_VEGAGERDIN_WEBCAMS|id:JO29A_CAM_LT_EISMOINFO_CAMERAS|"
+      "id:JO29A_CAM_MADRID_INFORMO_CCTV|id:JO29A_CAM_NEWENGLAND511_MAPICONS|"
+      "id:JO29A_CAM_SK_HIGHWAY_HOTLINE_LIST|id:JO29A_CAM_US_CA_ALERTCALIFORNIA|"
+      "id:JO29A_CAM_US_MI_MIDRIVE|id:JO29A_CAM_US_ND_NDDOT|"
+      "id:JO29A_CAM_US_NY_511NY_CAMERAS|id:JO29A_CAM_US_OR_TRIPCHECK|"
+      "id:JO29A_CAM_US_TX_AUSTIN|id:JO29A_CAM_US_VA_VDOT_CAMS|"
+      "id:JO29A_CAM_YORK_REGION_REDLIGHT_CAMERAS|"
+      "id:JO29A_CAM_YORK_REGION_TRAFFIC_CAMERAS|"
+      "id:JO68_CAM_CA_OTTAWA_TRAFFIC_CAMERAS|id:JO68_CAM_CA_QC_MTQ_CAMERAS|"
+      "id:JO68_CAM_CA_TORONTO_TRAFFIC_CAMERA_LIST|id:JO68_CAM_CH_GENEVA_SITG_AGS|"
+      "id:JO68_CAM_ES_EUSKADI_TRAFFIC_CAMERAS|id:JO68_CAM_FR_GRANDLYON_CAMERAS_CRITER|"
+      "id:JO68_CAM_TW_THB_CCTV|id:JO68_CAM_US_MD_CHART_CAMERAS|"
+      "id:JO68_CAM_US_MO_MODOT_STREAMING_CAMS|id:JO68_CAM_US_NM_NMROADS_CAMERAS|"
+      "id:JO68_CAM_US_TX_HOUSTON_TRANSTAR_CCTV|id:JO68_CAM_US_WI_511_MAPICONS|"
+      "id:JO73_CAM_US_NC_DRIVENC_MAPICONS|idp:JO68_CAM_JP_KAWABOU_")
 
 /* ── Satellite / earth observation ───────────────────────────────────── */
 

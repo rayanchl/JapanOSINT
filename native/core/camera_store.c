@@ -170,8 +170,9 @@ int camera_upsert(db_handle *db, intel_sink *sink, cJSON *feature,
   if (!m_type) m_type = "unknown";
   const char *m_url   = str_or_null(pp, "url");
   if (!m_url) m_url = str_or_null(p, "url");
-  const char *m_thumb = str_or_null(pp, "thumbnail_url");
-  if (!m_thumb) m_thumb = str_or_null(p, "thumbnail_url");
+  /* thumbnail_url is a FRAME, not an identity: fresh wins (see FRESH_KEYS). */
+  const char *m_thumb = str_or_null(p, "thumbnail_url");
+  if (!m_thumb) m_thumb = str_or_null(pp, "thumbnail_url");
   const char *m_oper  = str_or_null(pp, "operator");
   if (!m_oper) m_oper = str_or_null(p, "operator");
   const char *m_ctry  = str_or_null(pp, "country");
@@ -233,6 +234,26 @@ int camera_upsert(db_handle *db, intel_sink *sink, cJSON *feature,
   set_str_or_null(m, "first_seen_at", m_first);
   set_str_or_null(m, "last_seen_at", now_iso);
   set_key(m, "seen_count", cJSON_CreateNumber(seen));
+
+  /* Frame URLs are VOLATILE, like geo_precision above and for a sharper
+   * reason: many operators publish the current frame at a time-stamped URL
+   * (…/image.jpg?t=1765…, …/2026/12/09/0815.jpg). Under existing-non-null-
+   * wins the first sighting's URL was kept for ever, so the camera's image
+   * froze at the frame it had the day it was discovered while the upstream
+   * moved on. Each key here is what the upstream says NOW when this sighting
+   * carries it, and the stored value only when it does not. The camera's
+   * identity (name, url, operator, country, first_seen_at) keeps the stored
+   * value as before. */
+  {
+    static const char *FRESH_KEYS[] = { "image_url", "snapshot_url",
+      "still_url", "stream_url", "frame_url", "image_updated_at",
+      "frame_count", "views", NULL };
+    for (int i = 0; FRESH_KEYS[i]; i++) {
+      cJSON *fv = p ? cJSON_GetObjectItemCaseSensitive(p, FRESH_KEYS[i]) : NULL;
+      if (!fv || cJSON_IsNull(fv)) continue;
+      set_key(m, FRESH_KEYS[i], cJSON_Duplicate(fv, 1));
+    }
+  }
 
   /* Build the master Point geometry exactly as the JS upsertItemSync arg
    * ({ type:'Point', coordinates:[lon,lat] }). */
