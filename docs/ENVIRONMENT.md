@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-539 variables. A first-boot subset, with example values, is in `.env.example`.
+541 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -239,6 +239,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_JSONLIST_PAGE_MAX` |  | `1..INT_MAX` | `collectors/feed/generated/vsrc_economy_1.c`, `collectors/feed/generated/vsrc_government_3.c`, `collectors/feed/generated/vsrc_infrastructure_1.c` and 2 more |
 | `JO_JSONSTREAM_MAX_RECORDS` | `0` | `1..LONG_MAX` | `lib/jsonstream.c` |
 | `JO_JWT_ISS` |  |  | `core/auth.c` |
+| `JO_LLM_ANALYSIS_SLOT` | `0` | `-1..INT_MAX` | `core/llm.c` |
+| `JO_LLM_CACHE_PROMPT` |  |  | `core/llm.c` |
 | `JO_LLM_CACHE_TTL_SEC` | `0` | `1..LONG_MAX` | `core/llmcache.c` |
 | `JO_LLM_QUEUE_MAX` | `64` | `1..LONG_MAX` | `core/llm_worker.c` |
 | `JO_LLM_QUEUE_WAIT_FACTOR` | `4` | `1..LONG_MAX` | `core/llm_worker.c` |

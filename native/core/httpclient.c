@@ -39,7 +39,10 @@ static int url_log_len(const char *u) {
 }
 #define LOGURL(u) url_log_len(u), (u) ? (u) : "", ((u) && strpbrk((u), "?#")) ? "?[query not logged]" : ""
 
-typedef struct { char *host; int requests; int ok; } host_log;
+/* `status`: the LAST HTTP status this host answered (0 = no exchange
+ * completed). Kept for the per-finding provenance block (osint_dispatch.h),
+ * which names the status the answer came with rather than "it worked". */
+typedef struct { char *host; int requests; int ok; long status; } host_log;
 
 struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
                      unsigned long long bytes_in; int requests; };
@@ -60,6 +63,7 @@ static void log_host(http_client *c, const char *url, long status, int hard) {
     if (strcmp(c->hosts[i].host, host) == 0) {
       c->hosts[i].requests++;
       if (ok) c->hosts[i].ok = 1;
+      c->hosts[i].status = hard ? 0 : status;
       return;
     }
   }
@@ -72,6 +76,7 @@ static void log_host(http_client *c, const char *url, long status, int hard) {
   c->hosts[c->n_hosts].host = strdup(host);
   c->hosts[c->n_hosts].requests = 1;
   c->hosts[c->n_hosts].ok = ok;
+  c->hosts[c->n_hosts].status = hard ? 0 : status;
   c->n_hosts++;
 }
 
@@ -87,6 +92,11 @@ const char *http_client_host_at(http_client *c, int i,
   if (out_requests) *out_requests = c->hosts[i].requests;
   if (out_ok)       *out_ok       = c->hosts[i].ok;
   return c->hosts[i].host;
+}
+
+long http_client_host_status(http_client *c, int i) {
+  if (!c || i < 0 || i >= c->n_hosts) return 0;
+  return c->hosts[i].status;
 }
 
 /* THERE IS NO RESPONSE-SIZE CEILING (the owner's decision of 2026-12-02,
@@ -1331,6 +1341,7 @@ void http_client_absorb(http_client *dst, const http_client *src) {
     if (j < dst->n_hosts) {
       dst->hosts[j].requests += h->requests;
       if (h->ok) dst->hosts[j].ok = 1;
+      if (h->status) dst->hosts[j].status = h->status;
       continue;
     }
     if (dst->n_hosts >= dst->cap_hosts) {
@@ -1344,6 +1355,7 @@ void http_client_absorb(http_client *dst, const http_client *src) {
     dst->hosts[dst->n_hosts].host = dup;
     dst->hosts[dst->n_hosts].requests = h->requests;
     dst->hosts[dst->n_hosts].ok = h->ok;
+    dst->hosts[dst->n_hosts].status = h->status;
     dst->n_hosts++;
   }
 }

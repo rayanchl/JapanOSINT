@@ -1615,6 +1615,10 @@ static const hp_source HP3B19_CYBER[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://ihr.iijlab.net/ihr/api/hegemony/prefixes/?originasn={qd}&af=4&country=JP",
     .next_path = "next",
+    /* an origin AS with no JP prefixes answers {"count":0,"results":[]}, which
+     * was stored as one record and judged data (pivot sweeps 2026-12-04 and
+     * 12-06, asked 320193): it is the upstream saying nothing */
+    .outcome_when = "count=0:empty",
     .description = "Per-prefix AS hegemony scores for the prefixes an origin AS "
       "announces, showing which transit networks the paths to each "
       "prefix actually depend on, with the timestamp, the dependency AS "

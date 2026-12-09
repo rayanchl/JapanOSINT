@@ -80,7 +80,42 @@ typedef struct {
    * osint_rejudge(). Nothing decides on them here; `--dispatch` prints them.
    * All 0 when the source never ran (not_implemented, quarantined). */
   int   run_rc, emitted, refused, hosts, hosts_ok;
+  /* THE OUTCOME (2026-12-07, core/result_judge.h): "data", "empty" or
+   * "not_obtained" — a static string, never NULL once dispatched — and the
+   * short reason beside it ("link_only", "says_not_found", "refused", …; ""
+   * for data). `success` is now `outcome == data`: a pivot whose only record
+   * echoed the entity back, linked to a search page, or said {"found":false}
+   * used to be success=1 at confidence 70. */
+  const char *outcome;
+  char  outcome_why[48];
+  /* PROVENANCE OF THE ANSWER (2026-12-07) — what osint_provenance_json()
+   * builds the per-finding block from: the upstream host that answered (the
+   * first host that answered 2xx/3xx, else the first contacted; "" when the
+   * run made no request), the last HTTP status that host gave (0: no
+   * exchange), when the run finished (ISO-8601 UTC), and how many GENERATION
+   * calls the LLM received while the collector ran (llm_generation_count) —
+   * any at all makes the answer model_inferred, which is never evidence. */
+  char  host[128];
+  long  http_status;
+  char  observed_at[24];
+  int   llm_calls;
 } osint_result;
+
+/* The `provenance` object for one dispatch result (caller owns it):
+ *   {"obtained": "live_query" | "from_cache" | "model_inferred" |
+ *                "link_only" | "refused" | "not_configured" | "unknown",
+ *    "host": S|null, "http_status": N|null, "observed_at": S|null,
+ *    "is_evidence": B}
+ * Decided by osint_obtained(). `from_cache` is in the vocabulary because the
+ * sibling project's cache needs it; no cache sits between a pivot and its
+ * upstream in this tree (core/respcache.c caches OUR responses, not theirs),
+ * so a pivot answer is never labelled from it today. `is_evidence` is true
+ * only for an outcome of data obtained by a live query. */
+cJSON *osint_provenance_json(const osint_result *r);
+
+/* "live_query" | "model_inferred" | "link_only" | "refused" |
+ * "not_configured" | "unknown" — see osint_provenance_json(). */
+const char *osint_obtained(const osint_result *r);
 
 void osint_result_free(osint_result *r);
 

@@ -543,11 +543,32 @@ void es_add_mention_scoped(db_handle *db, const char *eid, const char *item_uid,
   }
 }
 
-void es_add_relationship(db_handle *db, const char *src, const char *dst,
-                         const char *rel_type, double weight,
-                         const char *evidence_uid) {
-  if (!src || !dst || !strcmp(src, dst)) return;
+/* Edges refused for want of a source, process-wide (es_edges_refused). */
+static long g_edges_unsourced;
+
+long es_edges_refused(void) {
+  return __atomic_load_n(&g_edges_unsourced, __ATOMIC_RELAXED);
+}
+
+int es_add_relationship(db_handle *db, const char *src, const char *dst,
+                        const char *rel_type, double weight,
+                        const char *evidence_uid) {
+  if (!src || !dst || !strcmp(src, dst)) return 0;
+  /* AN EDGE WITH NO SOURCE IS REFUSED (2026-12-07). evidence_uid is what an
+   * edge can be checked against — the item it was read from, or the run row
+   * that recorded the finding. A NULL one was accepted and stored as a fact
+   * with nothing behind it: "A relates to B", source unknown, which is a
+   * confident claim nobody can audit (rule 1). Counted and logged, never
+   * silent; the caller sees -1. */
+  if (!evidence_uid || !*evidence_uid) {
+    __atomic_add_fetch(&g_edges_unsourced, 1, __ATOMIC_RELAXED);
+    fprintf(stderr, "[entity] relationship %s -[%s]-> %s refused: no "
+                    "evidence_uid (an edge must name its source)\n", src,
+            (rel_type && *rel_type) ? rel_type : "co_mention", dst);
+    return -1;
+  }
   sqlite3 *h = db->h; sqlite3_stmt *s;
+  int ok = -1;
   if (sqlite3_prepare_v2(h,
       "INSERT INTO entity_relationships (src_entity_id,dst_entity_id,rel_type,"
       "weight,evidence_uid,first_seen_at,last_seen_at) VALUES"
@@ -561,10 +582,11 @@ void es_add_relationship(db_handle *db, const char *src, const char *dst,
     sqlite3_bind_text(s, 2, dst, -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(s, 3, (rel_type && *rel_type) ? rel_type : "co_mention", -1, SQLITE_TRANSIENT);
     sqlite3_bind_double(s, 4, (weight == weight) ? weight : 1.0);
-    if (evidence_uid) sqlite3_bind_text(s, 5, evidence_uid, -1, SQLITE_TRANSIENT);
-    else sqlite3_bind_null(s, 5);
-    sqlite3_step(s); sqlite3_finalize(s);
+    sqlite3_bind_text(s, 5, evidence_uid, -1, SQLITE_TRANSIENT);
+    ok = sqlite3_step(s) == SQLITE_DONE ? 1 : -1;
+    sqlite3_finalize(s);
   }
+  return ok;
 }
 
 int es_merge_pair_exists(db_handle *db, const char *a, const char *b) {

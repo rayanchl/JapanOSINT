@@ -123,7 +123,7 @@ WANT = {"any": "HP_ANY", "domain": "HP_DOMAIN", "ip": "HP_IP",
 # --auto-collector state (set in main): derive a row's collector from its layer name.
 AUTO = {"mode": None, "region": "world"}
 
-STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", "link_tmpl",
+STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when", "link_keys", "link_tmpl",
             "charset", "next_tmpl", "next_body",
             # A JSON "table": records that are ARRAYS, with the column names in
             # a sibling array this names. Without it such rows key on POSITIONS.

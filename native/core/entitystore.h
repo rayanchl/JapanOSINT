@@ -136,10 +136,19 @@ void  es_add_mention_scoped(db_handle *db, const char *entity_id,
                             const char *scope);
 
 /* addRelationship: skip self-edge; INSERT ON CONFLICT(src,dst,rel_type)
- * accumulating weight; evidence_uid COALESCEd. */
-void  es_add_relationship(db_handle *db, const char *src_id,
+ * accumulating weight; evidence_uid COALESCEd. Returns 1 when the edge was
+ * written, 0 for a self-edge (skipped), -1 when it was REFUSED or failed.
+ *
+ * An edge with no evidence_uid (NULL or "") is refused (2026-12-07): it is
+ * counted (es_edges_refused) and logged, and nothing is written. Rows stored
+ * before that with a NULL evidence_uid stay readable as they were. */
+int   es_add_relationship(db_handle *db, const char *src_id,
                           const char *dst_id, const char *rel_type,
                           double weight, const char *evidence_uid);
+
+/* How many edges es_add_relationship() has refused for want of a source
+ * since the process started. */
+long  es_edges_refused(void);
 
 /* tier-2 resolver helpers (entity_merges + union). */
 int   es_merge_pair_exists(db_handle *db, const char *a, const char *b);

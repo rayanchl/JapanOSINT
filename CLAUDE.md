@@ -113,6 +113,14 @@ docs/                              plans, evidence TSVs, docs/history/ (dated hi
 
 The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling table (probe, exclusions, pagination, reachability, emit audits, feed discovery, WordPress sweep, `cleanup_stale_uids.py`) is in `docs/history/batches-and-tooling.md`.
 
+## Search results: outcome, provenance, sourced edges, cache-friendly prompts
+
+- Every pivot result is judged `data`, `empty` or `not_obtained` (`core/result_judge.{c,h}`); `success` means data, confidence 0 otherwise. A collector record may declare `"jo_outcome"`; an hpengine row may declare `outcome_when = "path=value:outcome"`. A row whose payload is mostly static text, links or the echoed entity must say so rather than rely on the fallback.
+- Every finding carries a `provenance` block (how obtained, host, HTTP status, time, `is_evidence`); what is not known is `unknown`, never `live_query`.
+- A graph edge without evidence is refused and counted. Search records one `reported_by` edge per finding that actually obtained the value, weighted by its provenance — never seed × discovered fan-out.
+- Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples. `test_prompt_prefix` pins it.
+
+History and measurements: `docs/history/osintsaas-mechanics.md`.
 ## Code ported from OSINTsaas
 
 The 68 hand-written files and 7 tables taken from OSINTsaas were audited on 2026-12-07 against what OSINTsaas itself later found (`docs/osintsaas-port-audit-2026-12-07.tsv`). What it established, for any collector:
