@@ -1,0 +1,175 @@
+/* core/fusion_keys.def — which records are THE SAME ENTITY, declared per layer
+ * data_type (the sibling table of core/layers.def; see core/entity_fusion.h).
+ *
+ * WHY. Several sources report the same aircraft, ship, port or camera: the
+ * `unified-flights` layer serves flight-adsb AND its unified-flights re-emit,
+ * so every Japanese flight drew twice; camera platforms that list their
+ * neighbours' cameras put Idaho, WSDOT and Durham on the map twice. Owner's
+ * rule (2026-12-09): for an ENTITY layer, a record several sources return is
+ * merged into ONE feature when it is served. Storage is untouched — fusion is
+ * a view — and nothing a source said is lost: the merged feature carries every
+ * member (rule 2).
+ *
+ * NEVER GUESSED FROM A NAME. A layer is fused only when its data_type has a
+ * row here, and two records fuse only on a key this row declares. A data_type
+ * of EVENTS (earthquakes, alerts, news, crime reports, measurements) has no
+ * row and is served exactly as stored: two reports of one quake are two
+ * reports.
+ *
+ * Columns: FUSE(data_type, motion, id_classes, url_keys, prox_m, name_keys,
+ *               time_keys)
+ *
+ *   motion     "moving" — the position shown is the FRESHEST fix among the
+ *              members (time_keys, else published_at, else fetched_at), and
+ *              the merged feature names the member it came from;
+ *              "static" — the position is the first-stored member's.
+ *   id_classes '|'-separated `class:pattern:scope=prop,prop,...`. A record
+ *              carries a class value when one of the listed top-level
+ *              properties holds a value matching `pattern`; two records
+ *              sharing a class value are one entity. Patterns are strict on
+ *              purpose (an aircraft ICAO hex is 6 hex digits, an airport ICAO
+ *              code 4 letters, so `icao` on an airport cannot meet `icao24` on
+ *              an aircraft):
+ *                hex6 mmsi imo digits icao4 iata3 locode qid nsid reg ip any
+ *              scope `g` — the value is globally unique (ICAO hex, MMSI,
+ *              NORAD id, UN/LOCODE, Wikidata QID, IP);
+ *              scope `s` — the value is only unique inside ONE source (a
+ *              station number "17", a FR24 flight id): it fuses that source's
+ *              repeated rows and never two sources.
+ *   url_keys   ','-separated properties holding the entity's own URL (a
+ *              camera's still/stream/page). `@feed` adds the camera's own
+ *              image as core/camera_feed.c resolves it (the hpengine camera
+ *              tables keep upstream key names). A URL matches across SOURCES
+ *              only, and a URL that two rows of one source share is not an
+ *              identity (ibi511 rows that share a still keep their own uid).
+ *              Cache-buster query parameters are ignored (entity_fusion.c).
+ *   prox_m     proximity+name: two records of DIFFERENT sources whose
+ *              normalised names (name_keys, else the title) are equal and
+ *              whose points lie within prox_m metres. 0 = never. Conservative
+ *              by design: equal names only, never "similar", and a name that
+ *              one source uses twice within prox_m is ambiguous and matches
+ *              nothing. Only static entity layers declare it.
+ *   name_keys  ','-separated properties tried in order for the name.
+ *   time_keys  ','-separated properties holding the fix time of a moving
+ *              entity (epoch s/ms or ISO-8601).
+ *
+ * A record with no declared key is served on its own, unchanged. */
+
+/* ── moving things ─────────────────────────────────────────────────────── */
+
+/* unified-flights: flight-adsb + its unified-flights re-emit + world-aircraft
+ * (adsb.fi/OpenSky) all carry the Mode-S hex as icao24/hex; flightradar-jp
+ * carries a FR24 flight id and the registration. The layer also holds airport
+ * registers (IMF PortWatch FR24 airports: iata_code), fused on their codes. */
+FUSE("aircraft-position", "moving",
+     "icao24:hex6:g=icao24,hex,icao_hex,icao24_hex,mode_s,modes_hex|"
+     "registration:reg:g=registration,reg,tail_number|"
+     "fr24:any:s=flight_id|"
+     "airport_icao:icao4:g=icao_code,airport_icao,attributes.icao_code,gps_code|"
+     "airport_iata:iata3:g=iata_code,airport_iata,attributes.iata_code",
+     "", 0, "", "last_contact,time_position,seen_pos,position_time,timestamp,ts")
+
+FUSE("vessel-position", "moving",
+     "mmsi:mmsi:g=mmsi,MMSI,mmsi_number,userid,UserID|"
+     "imo:imo:g=imo,IMO,imo_number,imo_no|"
+     "osm:nsid:g=osm_id",
+     "", 0, "", "timestamp,time_utc,last_position_time,position_time,ts")
+
+FUSE("transit-vehicle-position", "moving",
+     "vehicle:any:s=vehicle_id,vehicle_label",
+     "", 0, "", "position_time,timestamp")
+
+FUSE("satellite-orbit", "moving",
+     "norad:digits:g=norad_id,norad_cat_id,NORAD_CAT_ID,satnum,catalog_number|"
+     "cospar:any:g=intldes,cospar_id,international_designator",
+     "", 0, "", "epoch,timestamp")
+
+/* ── fixed things ──────────────────────────────────────────────────────── */
+
+FUSE("airport-facility", "static",
+     "airport_icao:icao4:g=icao,icao_code,gps_code,ident,attributes.icao_code|"
+     "airport_iata:iata3:g=iata,iata_code,attributes.iata_code|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 2000, "name,name_en,attributes.name", "")
+
+FUSE("port-facility", "static",
+     "locode:locode:g=locode,unlocode,un_locode,LOCODE,portid_locode|"
+     "wpi:digits:g=wpi_number,world_port_index,index_no|"
+     "osm:nsid:g=port_id,osm_id|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 1000, "name,name_en,port_name,portname", "")
+
+FUSE("camera-feed", "static",
+     "camera:any:s=camera_uid,camera_id",
+     "url,image_url,snapshot_url,still_url,stream_url,@feed", 30,
+     "name,title", "")
+
+FUSE("webcam-feed", "static",
+     "camera:any:s=camera_uid,camera_id",
+     "url,image_url,snapshot_url,still_url,stream_url,@feed", 30,
+     "name,title", "")
+
+FUSE("jp-camera", "static",
+     "camera:any:s=camera_uid,camera_id",
+     "url,image_url,snapshot_url,still_url,stream_url,@feed", 30,
+     "name,title", "")
+
+FUSE("rail-transit", "static",
+     "station:nsid:g=station_id,osm_id|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 150, "name,name_ja,station_name", "")
+
+FUSE("bus-transit", "static",
+     "stop:nsid:g=stop_id,station_id,osm_id|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 50, "name,name_ja,stop_name", "")
+
+FUSE("ground-station", "static",
+     "gs:any:s=gs_id,station_id|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 1000, "name", "")
+
+FUSE("nuclear-facility", "static",
+     "facility:nsid:g=facility_id|"
+     "pris:digits:g=pris_id,iaea_id|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 2000, "name,name_en", "")
+
+FUSE("power-generation", "static",
+     "gppd:nsid:g=gppd_idnr|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 1000, "name,name_en,plant_name", "")
+
+FUSE("power-utility", "static",
+     "gppd:nsid:g=gppd_idnr|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 1000, "name,name_en,plant_name", "")
+
+FUSE("gazetteer-place", "static",
+     "geonames:digits:g=geonameid,geoname_id,geonames_id|"
+     "wikidata:qid:g=wikidata,wikidata_id",
+     "", 0, "", "")
+
+FUSE("c2-server", "static",
+     "ip:ip:g=ip,ip_address,ipaddr,dst_ip",
+     "", 0, "", "")
+
+FUSE("facility-location", "static",
+     "facility:nsid:g=facility_id,osm_id",
+     "", 50, "name", "")
+
+FUSE("bike-share-station", "static",
+     "station:any:s=station_id",
+     "", 0, "", "")
+
+FUSE("offshore-platform", "static",
+     "platform:any:s=platform_id,id",
+     "", 0, "", "")
+
+FUSE("geomagnetic-observatory", "static",
+     "iaga:any:g=iaga_code,iaga",
+     "", 1000, "name", "")
+
+FUSE("chokepoint", "static",
+     "portwatch:any:s=portid,attributes.portid",
+     "", 0, "", "")

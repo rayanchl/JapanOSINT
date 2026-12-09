@@ -1944,7 +1944,12 @@ static char *layer_geojson_route(db_handle *db, const char *tenant, const char *
   if (hs_get_var(&q, "limit", v, sizeof v) > 0) lim = atoi(v);
   v[0] = 0;
   if (hs_get_var(&q, "offset", v, sizeof v) > 0) off = atoi(v);
-  char *body = dataapi_layer_fc(db, id, lim, off);
+  /* ?fuse=0: the stored rows one by one (an entity layer is otherwise served
+   * one feature per entity — core/entity_fusion.h). */
+  int fuse = 1;
+  v[0] = 0;
+  if (hs_get_var(&q, "fuse", v, sizeof v) > 0 && (v[0] == '0' || v[0] == 'f')) fuse = 0;
+  char *body = dataapi_layer_fc_ex(db, id, lim, off, fuse);
   if (!body) {
     *status = 404;
     return strdup("{\"error\":\"Layer not found\"}");
@@ -2308,7 +2313,14 @@ static void *datarun_thread(void *vp) {
   datarun_arg *a = vp;
   db_handle own;
   db_handle *db = db_worker_open(&own, a->db);
-  char *body = sweepapi_data(db, a->id);
+  /* An entity layer (core/fusion_keys.def) is served by the fused layer
+   * builder on BOTH routes, so /api/data/<id> (the app's first page) and
+   * /api/layers/<id>/geojson (the site, and the app's next pages) are one
+   * collection with one cursor. Before this, /api/data/cameras served the
+   * camera keyspace and /api/data/unified-flights only the re-emit source. */
+  char *body = dataapi_layer_is_fused(a->id) ? dataapi_layer_fc(db, a->id, 0, 0)
+                                             : NULL;
+  if (!body) body = sweepapi_data(db, a->id);
   int refused = 0;
   a->wdb = db;
   if (!body) body = dataapi_layer_admit(db, a->id, data_allow_run, a, &refused);
@@ -6003,7 +6015,9 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
         /* Thread spawn failed (rare): run inline rather than drop the request.
          * This is the old behaviour, freeze included, and it is the right
          * trade for an allocation failure that should not happen. */
-        char *body = sweepapi_data(g_db, did);
+        char *body = dataapi_layer_is_fused(did) ? dataapi_layer_fc(g_db, did, 0, 0)
+                                                 : NULL;
+        if (!body) body = sweepapi_data(g_db, did);
         datarun_arg ia = {0};
         snprintf(ia.uid, sizeof ia.uid, "%s", usr.id);
         snprintf(ia.id, sizeof ia.id, "%s", did);
