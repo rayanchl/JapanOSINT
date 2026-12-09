@@ -252,6 +252,8 @@ static const route_row ROUTES[] = {
   R(RM_GET,  "/api/world/places/*",      RG_AUTH,   RR_WORKER, 0, "world-places"),
   R(RM_GET,  "/api/world/sanctions*",    RG_AUTH,   RR_WORKER, 0, "world-sanctions"),
   R(RM_GET,  "/api/world/dossier*",      RG_TENANT, RR_WORKER, 0, "world-dossier"),
+  /* The digest counts the caller's workspace rows (core/world_digest.h). */
+  R(RM_GET,  "/api/world/digest*",       RG_TENANT, RR_WORKER, 0, "world-digest"),
 };
 
 #define NROUTES (sizeof ROUTES / sizeof ROUTES[0])

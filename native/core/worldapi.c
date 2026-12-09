@@ -2,6 +2,7 @@
  * Node port: server/src/world/places/ and dossier/ modules. */
 #include "worldapi.h"
 #include "worldplaces.h"
+#include "world_digest.h"
 #include "sanctions.h"
 #include "layertab.h"
 #include "jo_codec.h"
@@ -1038,5 +1039,6 @@ char *worldapi_route(db_handle *db, const char *tenant, const char *id,
   if (!strcmp(id, "/sanctions") || !strcmp(id, "/sanctions/")) return sanctions_q(qs, status);
   if (!strcmp(id, "/sanctions/crosscheck")) return sanctions_xc(db, qs, status);
   if (!strcmp(id, "/dossier") || !strcmp(id, "/dossier/")) return dossier(db, tenant, qs, status);
+  if (!strcmp(id, "/digest") || !strcmp(id, "/digest/")) return world_digest(db, tenant, qs, 0, status);
   return errj(status, 404, "not_found");
 }
