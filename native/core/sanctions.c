@@ -11,6 +11,7 @@
 #include "httpclient.h"
 #include "layertab.h"
 #include "../third_party/sqlite3.h"
+#include "../lib/joclock.h"
 #include <ctype.h>
 #include <math.h>
 #include <pthread.h>
@@ -582,9 +583,8 @@ static int hit_cmp(const void *a, const void *b) {
 static cJSON *list_meta(const sdn_list *L) {
   cJSON *m = cJSON_CreateObject();
   cJSON_AddNumberToObject(m, "entries", L->n);
-  char ts[32]; struct tm tm;
-  gmtime_r(&L->fetched, &tm);
-  strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  char ts[32];
+  jo_iso_epoch_s(L->fetched, ts, sizeof ts);
   cJSON_AddStringToObject(m, "loaded_at", ts);
   cJSON_AddStringToObject(m, "url", SANCTIONS_SDN_URL);
   return m;
@@ -792,8 +792,8 @@ cJSON *sanctions_crosscheck(db_handle *db, const char *names_csv,
   cJSON *truncated = NULL;
   char since[32];
   {
-    time_t t = time(NULL) - (time_t)days * 86400; struct tm tm; gmtime_r(&t, &tm);
-    strftime(since, sizeof since, "%Y-%m-%dT%H:%M:%SZ", &tm);
+    time_t t = time(NULL) - (time_t)days * 86400;
+    jo_iso_epoch_s(t, since, sizeof since);
   }
 
   if (want(sources_csv, "vessels")) {
@@ -911,8 +911,8 @@ cJSON *sanctions_crosscheck(db_handle *db, const char *names_csv,
   cJSON_AddStringToObject(out, "note", SANCTIONS_NOTE);
   cJSON_AddStringToObject(out, "attribution", SANCTIONS_ATTRIBUTION);
   cJSON_AddItemToObject(out, "list", list_meta(L));
-  char ts[32]; time_t now = time(NULL); struct tm tm; gmtime_r(&now, &tm);
-  strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  char ts[32];
+  jo_iso_now_s(ts, sizeof ts);
   cJSON_AddStringToObject(out, "generated", ts);
   list_give(L);
   return out;

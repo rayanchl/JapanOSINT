@@ -9,6 +9,7 @@
 #include "../lib/joenv.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
+#include "../lib/joclock.h"
 #include <ctype.h>
 #include <math.h>
 #include <pthread.h>
@@ -69,10 +70,7 @@ static int parse_latlon(const char *s, double *lat, double *lon) {
   return parse_num(pa, lat) && parse_num(pb, lon) && fabs(*lat) <= 90 && fabs(*lon) <= 180;
 }
 
-static void iso_now(char *ts, size_t n) {
-  time_t t = time(NULL); struct tm tm; gmtime_r(&t, &tm);
-  strftime(ts, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
-}
+static void iso_now(char *ts, size_t n) { jo_iso_now_s(ts, n); }
 
 static cJSON *hit_json(const worldplaces_hit *h, int with_distance) {
   cJSON *o = cJSON_CreateObject();
@@ -165,6 +163,8 @@ static char *places_search(db_handle *db, const char *qs, int *st) {
 
 typedef struct { char cc[3]; char *json; time_t at; } wd_cache_ent;
 static wd_cache_ent g_wd[300];
+/* Set by tests/unit/test_worldapi.c so the offline suite never asks Wikidata. */
+static int g_world_offline;
 static pthread_mutex_t g_wd_mu = PTHREAD_MUTEX_INITIALIZER;
 
 static void urlenc(const char *s, char *out, size_t cap) {
@@ -184,6 +184,7 @@ static const char *bval(const cJSON *row, const char *k) {
 
 /* Returns a malloc'd JSON object of facts, or NULL with *why set. */
 static char *wikidata_country(const char *cc, const char **why) {
+  if (g_world_offline) { *why = "offline"; return NULL; }
   time_t now = time(NULL);
   pthread_mutex_lock(&g_wd_mu);
   for (size_t i = 0; i < sizeof g_wd / sizeof *g_wd; i++)
