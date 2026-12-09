@@ -83,6 +83,8 @@ final class LayerRegistry: ObservableObject {
         "unified-station-footprints": "Station Footprints",
         "unified-airports": "Airports",
         "unified-flights": "Flights",
+        "transit-vehicles": "Transit (World)",
+        "maritime-chokepoints": "Chokepoints",
         "unified-highway": "Expressways",
         "mlit-n05-rail-history": "Abandoned Rail",
     ]
@@ -142,6 +144,8 @@ final class LayerRegistry: ObservableObject {
         "nowphas-wave":         semanticBlue,
         "tsunami":              semanticBlue,
         "submarine-cables":     semanticBlue,
+        "maritime-chokepoints": semanticOrange,
+        "transit-vehicles":     semanticGreen,
 
         "volcano":              semanticRed,
         "fire-station-map":     semanticRed,
@@ -287,6 +291,8 @@ final class LayerRegistry: ObservableObject {
         "unified-station-footprints": "square.dashed",
         "unified-airports":           "airplane",
         "unified-flights":            "airplane",
+        "transit-vehicles":           "bus.fill",
+        "maritime-chokepoints":       "scope",
         "unified-highway":            "car.2.fill",
         "highway-traffic":            "car.2.fill",
         "jartic-traffic":             "car.2.fill",

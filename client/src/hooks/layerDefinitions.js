@@ -187,11 +187,15 @@ const LAYER_DEFINITIONS = {
     category: 'Transport',
     hidden: true,
   },
+  // The server's unified-flights layer (core/layers.def): Japan's flight-adsb,
+  // the worldwide world-aircraft feed (OpenSky / adsb.fi) and the adsb.fi /
+  // adsb.lol military feeds, drawn with the aircraft renderer. Before
+  // 2026-12-09 this read the Japan-only /api/data/flight-adsb.
   flightAdsb: {
     name: 'Planes',
     icon: '\u{2708}',
     color: '#7c4dff',
-    endpoint: '/api/data/flight-adsb',
+    endpoint: '/api/data/unified-flights',
     category: 'Transport',
   },
 
