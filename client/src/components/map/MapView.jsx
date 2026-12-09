@@ -890,6 +890,63 @@ function addLayerToMapInner(map, layerId, layerDef, opacity, sourceId, mainLayer
       });
       break;
 
+    // Conflict zones: each zone is the grid cells its stored events fell in
+    // (core/conflict_zones.h). Colour by the zone's own event_count.
+    case 'conflictZones': {
+      const n = ['to-number', ['coalesce', ['get', 'event_count'], UNMEASURED]];
+      const color = unmeasuredAwareColor(n, [5, '#ffcc80', 20, '#ff7043', 100, '#e53935', 500, '#8e0000']);
+      map.addLayer({
+        id: mainLayerId, type: 'fill', source: sourceId,
+        paint: { 'fill-color': color, 'fill-opacity': opacity * 0.45 },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        paint: { 'line-color': color, 'line-width': 1, 'line-opacity': opacity * 0.9 },
+      });
+      break;
+    }
+
+    // Coded conflict events (UCDP GED, ACLED): colour by the coder's own
+    // violence type, size by its fatality estimate (UCDP `best`, ACLED
+    // `fatalities`); no estimate → the small unmeasured dot.
+    case 'conflictEvents': {
+      const deaths = ['to-number', ['coalesce', ['get', 'best'], ['get', 'fatalities'], UNMEASURED]];
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        paint: {
+          'circle-radius': unmeasuredAwareRadius(deaths, [0, 3, 1, 4, 10, 7, 100, 12, 1000, 18]),
+          'circle-color': [
+            'match', ['to-number', ['coalesce', ['get', 'type_of_violence'], 0]],
+            1, '#e53935', 2, '#fb8c00', 3, '#8e24aa',
+            layerDef.color,
+          ],
+          'circle-opacity': opacity * 0.8,
+          'circle-stroke-width': 0.5,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.4,
+        },
+      });
+      break;
+    }
+
+    // Country risk choropleth: INFORM Risk (0-10) as INFORM published it.
+    // A country without an INFORM score is drawn grey, not shaded.
+    case 'countryRisk': {
+      const v = ['to-number', ['coalesce', ['get', 'inform_risk'], UNMEASURED]];
+      map.addLayer({
+        id: mainLayerId, type: 'fill', source: sourceId,
+        paint: {
+          'fill-color': unmeasuredAwareColor(v, [0, '#e8f5e9', 2, '#a5d6a7', 4, '#fff176', 6, '#ff8a65', 8, '#c62828']),
+          'fill-opacity': opacity * 0.55,
+        },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        paint: { 'line-color': '#ffffff', 'line-width': 0.5, 'line-opacity': opacity * 0.6 },
+      });
+      break;
+    }
+
     // GDELT 2.0 QuadClass: 1 verbal cooperation, 2 material cooperation,
     // 3 verbal conflict, 4 material conflict (GDELT's own classification).
     case 'gdeltEvents':

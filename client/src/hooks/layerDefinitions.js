@@ -1100,6 +1100,31 @@ const LAYER_DEFINITIONS = {
     endpoint: '/api/data/conflict-frontlines',
     category: 'Intelligence',
   },
+  // Derived/measured world products (core/conflict_zones.h,
+  // core/country_risk.h): zones are grid cells of stored conflict events,
+  // coloured by their own event count; country risk colours each outline by
+  // INFORM Risk as published (no value → grey, never a guess).
+  conflictZones: {
+    name: 'Conflict Zones (event density)',
+    icon: '\u{1F525}',
+    color: '#c62828',
+    endpoint: '/api/data/conflict-zones',
+    category: 'Intelligence',
+  },
+  conflictEvents: {
+    name: 'Conflict Events (UCDP, ACLED)',
+    icon: '\u{1F4A5}',
+    color: '#ad1457',
+    endpoint: '/api/data/conflict-events',
+    category: 'Intelligence',
+  },
+  countryRisk: {
+    name: 'Country Risk Indicators',
+    icon: '\u{1F6E1}',
+    color: '#8e24aa',
+    endpoint: '/api/data/country-risk',
+    category: 'Safety',
+  },
 
   // ── Wave 15: vuln-intel ───────────────────────────────────────────
   myJvn: {

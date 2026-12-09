@@ -342,7 +342,18 @@ export default function LayerPanel({
 
               {/* Active country under the map centre + the scope toggle. */}
               <div className="mt-2 flex flex-col gap-1" data-testid="country-scope">
-                <SectionLabel>
+                <SectionLabel
+                  right={activeCountry?.data?.country ? (
+                    <a
+                      href={`/console/alerts?tab=digest&country=${encodeURIComponent(activeCountry.data.country)}`}
+                      className="text-[10px] text-accent hover:underline"
+                      title="Counts of stored alert, hazard, conflict and news records for this country"
+                      data-testid="country-digest-link"
+                    >
+                      Digest
+                    </a>
+                  ) : null}
+                >
                   <span className="inline-flex items-center gap-1.5">
                     <StatusDot
                       status={activeCountry?.status === 'ready' ? 'online' : activeCountry?.status === 'error' ? 'error' : 'pending'}
