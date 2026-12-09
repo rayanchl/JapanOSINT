@@ -730,11 +730,6 @@ LAYER("traffic-incidents", "Traffic Incidents", "transport",
       "traffic-incident", "point",
       "id:eco-austin-traffic")
 
-/* Satellite ground stations (SatNOGS network; infrastructure, not orbits). */
-LAYER("satellite-ground-stations", "Satellite Ground Stations", "satellite",
-      "ground-station", "point",
-      "id:satnogs-network-stations")
-
 /* Small-area health prevalence estimates (CDC PLACES): model estimates per
  * area, rendered at the area's point — statistics, not incident reports.
  * Modality left undeclared (NULL) until a human picks point vs heatmap. */
