@@ -102,7 +102,7 @@ static int emit_feature(const source_ctx *ctx, intel_sink *sink,
       nv++;
     }
     if (!first_img[0] && nv) {
-      const char *img = cw_js(cJSON_GetArrayItem(cams, 0), "image");
+      const char *img = cw_js(cJSON_GetArrayItem(cams, 0), "image");  /* exhaustive-ok: fallback still for the pin; every view is kept in `views` */
       if (img) snprintf(first_img, sizeof first_img, "%s", img);
     }
     const char *sn = cw_js(p, "name"), *sd = cw_js(p, "description");

@@ -106,7 +106,7 @@ static int run_tenant(const source_ctx *ctx, intel_sink *sink,
     const char *cid = (uri && strncmp(uri, "camera/", 7) == 0) ? uri + 7 : uri;
     const cJSON *fs = cJSON_GetObjectItemCaseSensitive(f, "features");
     const cJSON *g = cJSON_GetObjectItemCaseSensitive(
-        cJSON_GetArrayItem(fs, 0), "geometry");
+        cJSON_GetArrayItem(fs, 0), "geometry");  /* exhaustive-ok: the camera's position; the whole features[] is kept in `upstream` */
     const cJSON *co = cJSON_GetObjectItemCaseSensitive(g, "coordinates");
     const cJSON *jx = cJSON_GetArrayItem(co, 0), *jy = cJSON_GetArrayItem(co, 1);
     if (!cid || !cJSON_IsNumber(jx) || !cJSON_IsNumber(jy) ||

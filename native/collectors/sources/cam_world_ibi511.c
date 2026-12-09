@@ -72,7 +72,7 @@ static const ibi_tenant TENANTS[] = {
 #define N_TENANTS ((int)(sizeof TENANTS / sizeof TENANTS[0]))
 
 #define IBI_PAGE 100        /* the platform's own per-response ceiling       */
-#define IBI_MAX_PAGES 400   /* 40,000 rows: ~8x the largest tenant (FL 5,028) */
+#define IBI_MAX_PAGES 400   /* exhaustive-ok: 40,000 rows, ~8x the largest tenant (FL 5,028); a walk that stops short of recordsTotal files a collector-truncation-notice */
 
 /* The DataTables query OSIRIS measured (ibi511.js buildQuery), percent-encoded:
  * {"columns":[{"data":null,"name":""},{"name":"sortOrder","s":true},
@@ -362,7 +362,7 @@ static int run_icon_tenant(const source_ctx *ctx, intel_sink *sink,
     returned++;
     const char *iid = cw_js(rec, "itemId");
     const cJSON *loc = cJSON_GetObjectItemCaseSensitive(rec, "location");
-    const cJSON *la = cJSON_GetArrayItem(loc, 0);
+    const cJSON *la = cJSON_GetArrayItem(loc, 0);  /* exhaustive-ok: fixed [lat, lon] tuple */
     const cJSON *lo = cJSON_GetArrayItem(loc, 1);
     if (!iid || !*iid || !cJSON_IsNumber(la) || !cJSON_IsNumber(lo) ||
         !cw_ll_ok(la->valuedouble, lo->valuedouble)) { unplaced++; continue; }
