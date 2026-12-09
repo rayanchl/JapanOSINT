@@ -22,9 +22,9 @@ mkdir -p obj-asan
 # ASan goes in CC, not CFLAGS — the SAME construction the `asan` Makefile target
 # uses, and for the reason that target's own comment gives: a single TU compiled
 # without the flag makes the report meaningless. The third_party rules for
-# sqlite3.o and mongoose.o hardcode `$(CC) -O2 -g …` and IGNORE $(CFLAGS), so
+# sqlite3.o and picohttpparser.o hardcode `$(CC) -O2 -g …` and IGNORE $(CFLAGS), so
 # passing the flag there left this harness blind inside SQLite and inside the
-# mongoose HTTP request parser — the first code to touch attacker-controlled
+# picohttpparser request parser — the first code to touch attacker-controlled
 # bytes, and precisely where an ASan report would matter most. Putting it in CC
 # reaches every rule. Overriding CFLAGS also silently dropped -Wextra, so the
 # warning summary this script prints was narrower than a normal build's.

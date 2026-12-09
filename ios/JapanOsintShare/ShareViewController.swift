@@ -5,10 +5,8 @@ import Social
 // ─────────────────────────────────────────────────────────────────────────────
 // Share extension (roadmap 36).
 //
-// NOT part of the main app target — see the note in
-// JapanOsintWidgetsBundle.swift and docs/ios-extensions-plan.md.
-// Give ios/JapanOsintApp/Widgets/SharedSnapshot.swift membership in this
-// target too; ShareQueue lives there.
+// Member of the JapanOsintShare target only — see ios/EXTENSIONS.md.
+// ShareQueue comes from ios/Shared/SharedSnapshot.swift.
 //
 // This does NO networking. It writes the shared payload into the App Group
 // queue and hands off to the app. An extension gets roughly 15 seconds and

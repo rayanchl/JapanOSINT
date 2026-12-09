@@ -1,7 +1,7 @@
-/* core/httpd.h — mongoose-based HTTP/1.1 + SSE server. Route table mirrors
+/* core/httpd.h — HTTP/1.1 + SSE server on core/httpsrv. Route table mirrors
  * index.js mounts: /api/health is pre-auth; all other /api/… pass the
  * auth_check gate (byte-parity with the Node 401/503 bodies); SSE is never
- * compressed (mongoose doesn't gzip), so it streams incrementally by
+ * compressed (httpsrv doesn't gzip), so it streams incrementally by
  * construction. */
 #ifndef JO_HTTPD_H
 #define JO_HTTPD_H

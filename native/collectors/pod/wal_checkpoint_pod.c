@@ -31,9 +31,9 @@
  * WHY THE TRUNCATE MUST BE SHORT. A RESTART/TRUNCATE checkpoint takes the
  * database's WRITER lock first and then waits — holding it — for readers whose
  * snapshots still need the log. This pod used to wait up to 20 s in one go.
- * db.c gives every connection busy_timeout=5000 (the scheduler workers and the
- * search pipeline raise theirs to 30 s; the event loop and the off-loop API
- * workers keep 5 s), so any reader holding a snapshot past 5 s (an export walk, an
+ * db.c gives every connection a gate-aware busy limit (db_set_busy_ms; the
+ * scheduler workers and the search pipeline raise theirs to 30 s; the event
+ * loop and the off-loop API workers keep the default), so any reader holding a snapshot past 5 s (an export walk, an
  * /api/status build) made those writers fail with "database is locked" while
  * the pod sat on the lock: intel.c's emit() rolled back and returned -1, the scheduler's counting
  * sink skipped the error so the run line still looked whole, event-loop writes
@@ -48,10 +48,12 @@
  * leaked statement is still a log line instead of a full disk.
  *
  * THE CONNECTION IS BORROWED. ctx->db is the scheduler worker's own handle
- * (busy_timeout=30000, set in scheduler.c's worker_thread). The pod used to
+ * (db_set_busy_ms 30000, set in scheduler.c's worker_thread). The pod used to
  * leave its 20 s timeout behind on it, silently changing how every later
- * collector run on that worker waited for the lock. The previous value is read
- * back with PRAGMA busy_timeout and restored on every path out.
+ * collector run on that worker waited for the lock. The previous limit is read
+ * back with db_busy_ms_get and restored with db_set_busy_ms on every path out.
+ * Never PRAGMA busy_timeout / sqlite3_busy_timeout here: they replace the
+ * gate-aware handler and read 0 under it.
  *
  * `_maint`: emits no intel_items, so it is exempt from records_drop. */
 #include <stdio.h>
@@ -64,8 +66,8 @@
 #include "third_party/sqlite3.h"
 
 /* Per-attempt ceiling on how long the TRUNCATE may hold the writer lock while
- * it waits for readers. Must stay well below the busy_timeout of every other
- * connection (5000 ms from db.c) or this pod becomes the thing that makes
+ * it waits for readers. Must stay well below the busy limit of every other
+ * connection (db.c) or this pod becomes the thing that makes
  * their writes fail. */
 #define WAL_TRUNC_WAIT_MS 1000
 #define WAL_TRUNC_TRIES   3
@@ -79,17 +81,6 @@ static long long wal_bytes(sqlite3 *h) {
   snprintf(p, sizeof p, "%s-wal", f);
   struct stat st;
   return stat(p, &st) == 0 ? (long long)st.st_size : 0;
-}
-
-/* The connection's current busy timeout in ms, or -1 if it cannot be read. */
-static int busy_timeout_of(sqlite3 *h) {
-  sqlite3_stmt *s;
-  int v = -1;
-  if (sqlite3_prepare_v2(h, "PRAGMA busy_timeout", -1, &s, NULL) == SQLITE_OK) {
-    if (sqlite3_step(s) == SQLITE_ROW) v = sqlite3_column_int(s, 0);
-    sqlite3_finalize(s);
-  }
-  return v;
 }
 
 static void sleep_ms(int ms) {
@@ -116,8 +107,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   /* 2. TRUNCATE in short, separated attempts; the caller's timeout is put
    *    back after each one, so no exit path can leave ours behind. */
-  int saved = busy_timeout_of(h);
-  if (saved < 0) saved = 5000;               /* db.c's default */
+  long saved = db_busy_ms_get(h);            /* db.c remembers it; PRAGMA reads 0 */
+  if (saved < 0) saved = 5000;
   int rc = SQLITE_BUSY, nlog = -1, nckpt = -1, tries = 0;
   while (tries < WAL_TRUNC_TRIES) {
     if (tries > 0) {
@@ -125,10 +116,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
       sleep_ms(WAL_TRUNC_GAP_MS);
     }
     tries++;
-    sqlite3_busy_timeout(h, WAL_TRUNC_WAIT_MS);
+    db_set_busy_ms(h, WAL_TRUNC_WAIT_MS);
     rc = sqlite3_wal_checkpoint_v2(h, "main", SQLITE_CHECKPOINT_TRUNCATE,
                                    &nlog, &nckpt);
-    sqlite3_busy_timeout(h, saved);
+    db_set_busy_ms(h, saved);
     if (rc != SQLITE_BUSY) break;
   }
   long long after = wal_bytes(h);
@@ -174,7 +165,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 }
 
 static const source_def wal_checkpoint_def = {
-  .id = "wal-checkpoint", .collector = "_maint",
+  .id = "wal-checkpoint", .collector = "_maint", .kind = SOURCE_KIND_POD,
   .name = "WAL Checkpoint (PASSIVE, then bounded TRUNCATE)",
   .name_ja = "WAL チェックポイント（受動＋短時間の切り詰め）",
   .update_interval_sec = 300, .run = run,

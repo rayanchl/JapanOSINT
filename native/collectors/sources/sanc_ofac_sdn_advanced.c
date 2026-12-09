@@ -94,7 +94,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * and 5,000 parties, so every designation before that window was never
    * fetched). With the variable set the two ranged requests of the SIZE
    * STRATEGY note above are made instead. */
-  int tail_mb = sanc_env_int("JO_SANC_SDN_TAIL_MB", 0);
+  int tail_mb = jo_env_int_strict("JO_SANC_SDN_TAIL_MB", 0, 0, INT_MAX);
   char *whole = NULL;
   size_t wlen = 0;
   long wstatus = 0;

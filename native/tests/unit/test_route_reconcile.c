@@ -159,6 +159,20 @@ static void test_shape_sets_type(void) {
     "{\"entities\":[{\"value\":\"john.smith\",\"type\":\"username\",\"services\":[\"SOCIAL_USERNAME\"]}]}");
   CHECK(!strcmp(ev(e, 0, "type"), "username") && g_nnotes == 0 && nsvc(e, 0) == 1,
         "john.smith is a valid hostname and a perfectly good username");
+  /* 4a (2026-12-07, measured with a 1.5B model): a VIN typed ip. The value
+   * has no shape, and ip is decided by shape, so it is not an ip: unknown,
+   * and the ip-labelled pivots are not called; a free-text one stays. */
+  e = recon("1HGCM82633A004352",
+    "{\"entities\":[{\"value\":\"1HGCM82633A004352\",\"type\":\"ip\",\"services\":"
+    "[\"IP_GEOLOCATION\",\"REVERSE_DNS\",\"ASN_LOOKUP\",\"NEWS_ARCHIVE\"]}]}");
+  CHECK(!strcmp(ev(e, 0, "type"), "unknown") && noted("entity_type_contradicted_by_shape") &&
+        nsvc(e, 0) == 1 && strstr(g_notes, "IP_GEOLOCATION"),
+        "a VIN typed ip is not an ip: %s", g_notes);
+  /* control: a shapeless type the model may judge is left alone */
+  e = recon("Toyota Motor",
+    "{\"entities\":[{\"value\":\"Toyota Motor\",\"type\":\"company\",\"services\":[\"GBIZINFO\"]}]}");
+  CHECK(!strcmp(ev(e, 0, "type"), "company") && g_nnotes == 0 && nsvc(e, 0) == 1,
+        "company has no shape to contradict it");
   /* control: a hash shape is not authoritative either */
   e = recon("user d41d8cd98f00b204e9800998ecf8427e",
     "{\"entities\":[{\"value\":\"d41d8cd98f00b204e9800998ecf8427e\",\"type\":\"api_key\",\"services\":[\"PASTE_SITE_SEARCH\"]}]}");

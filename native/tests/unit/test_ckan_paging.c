@@ -20,6 +20,7 @@
 
 #include "../../collectors/sources/opendata_ckan.c"
 
+#include "free_port.h"
 #include <assert.h>
 #include <signal.h>
 #include <sys/wait.h>
@@ -126,11 +127,12 @@ int main(void) {
    * stub servers are on 127.0.0.1, so it opts out before any request. */
   setenv("JO_HTTP_BLOCK_PRIVATE", "0", 1);
   http_client_global_init();
-  int port = 18731;
-  if (stub_start(port) != 0) {
-    printf("  SKIP: no python3 http.server for the stub portal\n");
+  int port = jo_free_port();
+  if (port <= 0 || stub_start(port) != 0) {
+    /* A stub that cannot start is a FAILED test, never a pass with no assertions. */
+    printf("FAIL  test_ckan_paging: python3 stub portal did not start on port %d\n", port);
     stub_stop();
-    return 0;
+    return 1;
   }
   source_ctx ctx;
   memset(&ctx, 0, sizeof ctx);

@@ -14,12 +14,14 @@
 #include "source_trust.h"
 #include "statusapi.h"
 #include "collectortab.h"
+#include "also_listed.h"
 #include "hostgate.h"
 #include "cadence.h"
 #include "source_interval.h"
 #include "scheduler.h"
 #include "../lib/hpengine.h"
 #include "layertab.h"
+#include "credtab.h"
 #include "../lib/jocore.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
@@ -31,14 +33,13 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <time.h>
+#include "lib/joenv.h"
 #include "../lib/joclock.h"
 
 /* ── small helpers ──────────────────────────────────────────────────────── */
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 static void iso_epoch(long long t, char *buf, size_t n) {
-  time_t tt = (time_t)t; struct tm tm; gmtime_r(&tt, &tm);
-  strftime(buf, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_epoch_s((time_t)t, buf, n);
 }
 /* "YYYY-MM-DD HH:MM:SS" (sqlite) or ISO "YYYY-MM-DDTHH:MM:SS[.mmm][Z]" → epoch */
 static long long parse_ts(const char *s) {
@@ -86,7 +87,7 @@ static int reg_key_cmp(const void *k, const void *e) {
   return strcmp((const char *)k, ((const reg_ent *)e)->d->id);
 }
 static const char *derive_kind(const source_def *d) {
-  if (d->collector && d->collector[0] == '_') return "internal";
+  if (source_def_is_internal(d)) return "internal";
   int hp = d->engine && !strcmp(d->engine, "hpengine");
   int uses = hp ? hp_source_uses_entity(d->id) : (d->update_interval_sec == 0);
   if (d->update_interval_sec > 0) return uses ? "scheduled-pivot" : "scheduled";
@@ -384,7 +385,7 @@ static void snap_load(db_handle *db, snapshot *s) {
   s->trust = source_trust_load(db, &s->ntrust);
   if (s->trust) qsort(s->trust, (size_t)s->ntrust, sizeof *s->trust, id_cmp_trust);
   s->built_ms = jo_wall_ms();
-  jo_iso_now_ms(s->built_at, sizeof s->built_at);
+  jo_iso_now(s->built_at, sizeof s->built_at);
 }
 
 /* Hands back a private COPY-BY-REFERENCE of the current snapshot under the
@@ -392,9 +393,8 @@ static void snap_load(db_handle *db, snapshot *s) {
  * Callers hold the lock for the duration of their read: the arrays are
  * replaced wholesale on refresh, so a reader must not outlive the lock. */
 static int snap_ttl_ms(void) {
-  const char *e = getenv("JO_SOURCEAPI_SNAP_SEC");
-  int v = (e && *e) ? atoi(e) : 10;
-  return (v < 0 ? 0 : v) * 1000;
+  /* upper bound keeps the *1000 inside int (about 24 days) */
+  return jo_env_int("JO_SOURCEAPI_SNAP_SEC", 10, 0, INT_MAX / 1000) * 1000;
 }
 static snapshot *snap_lock(db_handle *db) {
   pthread_mutex_lock(&g_snap_mu);
@@ -516,8 +516,7 @@ static cJSON *sched_json(const sched_t *r, const source_def *d, long long now) {
   if (ov > 0) cJSON_AddNumberToObject(o, "overrideInterval", (double)ov);
   else cJSON_AddNullToObject(o, "overrideInterval");
   cJSON_AddStringToObject(o, "cadenceBasis", declared <= 0 ? "on demand" : ov > 0 ? "override"
-                          : exempt ? exempt
-                          : strcmp(mode, "declared") ? "policy"
+                          : (strcmp(mode, "declared") && strcmp(mode, "realtime")) ? "policy"
                           : (adaptive && r && r->freshness > 0) ? "measured" : "declared");
   long run = sched_next_delay(&sst, &pol, d);
   if (run > 0) cJSON_AddNumberToObject(o, "runInterval", (double)run);
@@ -568,6 +567,8 @@ static cJSON *row_json(const reg_ent *e, const snapshot *s, long long now) {
   add_str_or_null(o, "type", (m && m->type) ? m->type : d->type);
   cJSON_AddStringToObject(o, "engine", engine_of(d));
   cJSON_AddStringToObject(o, "kind", e->kind);
+  /* the ONE rule httpd.c's run gate applies (an entity is accepted only here) */
+  cJSON_AddBoolToObject(o, "is_entity_pivot", registry_is_entity_pivot(d));
   cJSON_AddNumberToObject(o, "interval", d->update_interval_sec);
   add_str_or_null(o, "url", (m && m->url) ? m->url : d->url);
   add_str_or_null(o, "host", e->host);
@@ -644,7 +645,52 @@ static cJSON *facet_json(facets *f, int max, int with_labels) {
 static int streq(const char *a, const char *b) { return a && b && !strcmp(a, b); }
 static int nonempty(const char *s) { return s && *s; }
 
-typedef struct { const reg_ent *e; const agg_t *a; const srow_t *r; const source_trust *t; } hit_t;
+/* ── also-listed (core/also_listed.def) ─────────────────────────────────────
+ * The SECONDARY listings: an open-data source whose publisher's labels name more than one subject
+ * is also listed under the other subjects' collectors. The home collector (source_def.collector)
+ * is unchanged: runs, counts and stats never double, and the home never appears here. */
+static int al_is_home(const source_def *d, const also_listing *l) { return streq(d->collector, l->key); }
+
+/* The first listing of `d` under the collector key `collector` and/or a collector of group
+ * `group` (an empty filter matches anything), or NULL. */
+static const also_listing *al_match(const source_def *d, const char *collector, const char *group) {
+  int n = 0;
+  const also_listing *l = also_listed_for(d->id, &n);
+  for (int i = 0; i < n; i++) {
+    if (al_is_home(d, &l[i])) continue;
+    if (nonempty(collector) && strcmp(l[i].key, collector)) continue;
+    if (nonempty(group) && strcmp(collector_group_of(l[i].key), group)) continue;
+    return &l[i];
+  }
+  return NULL;
+}
+/* Every basis of `id` under `key`, joined with "; " (a source can be listed under one subject by
+ * several of its labels). */
+static void al_basis(const char *id, const char *key, char *out, size_t cap) {
+  int n = 0;
+  const also_listing *l = also_listed_for(id, &n);
+  size_t u = 0;
+  out[0] = 0;
+  for (int i = 0; i < n; i++) {
+    if (strcmp(l[i].key, key)) continue;
+    int w = snprintf(out + u, cap - u, "%s%s", u ? "; " : "", l[i].basis);
+    if (w < 0 || (size_t)w >= cap - u) { out[u] = 0; break; }
+    u += (size_t)w;
+  }
+}
+/* {collector, label, basis} of one listing key of a source. */
+static cJSON *al_json(const char *id, const char *key) {
+  char basis[1024];
+  al_basis(id, key, basis, sizeof basis);
+  const collector_meta *cm = collector_meta_get(key);
+  cJSON *j = cJSON_CreateObject();
+  cJSON_AddStringToObject(j, "collector", key);
+  add_str_or_null(j, "label", cm ? cm->label : NULL);
+  cJSON_AddStringToObject(j, "basis", basis);
+  return j;
+}
+
+typedef struct { const reg_ent *e; const agg_t *a; const srow_t *r; const source_trust *t; const also_listing *al; } hit_t;
 static const char *g_sort = "name"; static int g_desc = 0;   /* qsort has no context arg */
 static const char *hit_name(const hit_t *h) {
   const src_meta *m = src_meta_get(h->e->d->id);
@@ -677,16 +723,62 @@ static int hit_cmp(const void *pa, const void *pb) {
   return g_desc ? -c : c;
 }
 
+/* 1 when `d` needs the credential `key`. The registry's own declarations, not a
+ * mapping of ours: an hpengine row's key_env, and the credtab req/any rows
+ * (statusapi's getCredentialStatus reads the same table; optional vars are NOT
+ * "needs"). Plus what the run recorded: a gated notice's env_vars_required
+ * (health.env), which is how a hand-written collector that gates in code says
+ * so. Exact, case-sensitive: env var names are. */
+static int csv_has(const char *list, const char *key) {
+  size_t kl = strlen(key);
+  for (const char *p = list; p && *p; ) {
+    const char *e = strchr(p, ',');
+    size_t n = e ? (size_t)(e - p) : strlen(p);
+    if (n == kl && !strncmp(p, key, kl)) return 1;
+    if (!e) break;
+    p = e + 1;
+  }
+  return 0;
+}
+static int source_needs_key(const source_def *d, const health_t *h, const char *key) {
+  if (d->engine && !strcmp(d->engine, "hpengine")) {
+    const hp_source *hs = hp_source_get(d->id);
+    if (hs && hs->key_env && !strcmp(hs->key_env, key)) return 1;
+  }
+  const cred_def *c = cred_get(d->id);
+  if (c) {
+    for (int i = 0; c->req[i]; i++) if (!strcmp(c->req[i], key)) return 1;
+    for (int i = 0; c->any[i]; i++) if (!strcmp(c->any[i], key)) return 1;
+  }
+  return h && h->env[0] && csv_has(h->env, key);
+}
+
 static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_query *q,
                        hit_t *out) {
   const source_def *d = e->d;
-  if (nonempty(q->collector) && !streq(d->collector, q->collector)) return 0;
-  if (nonempty(q->group) && strcmp(collector_group_of(d->collector), q->group)) return 0;
+  const also_listing *al = NULL;
+  int own = !(nonempty(q->collector) && !streq(d->collector, q->collector))
+         && !(nonempty(q->group) && strcmp(collector_group_of(d->collector), q->group));
+  /* include_also (1 = own + also, 2 = also only) widens a collector/group filter by the
+   * secondary listings; without such a filter it means nothing and is ignored. */
+  int widen = q->include_also && (nonempty(q->collector) || nonempty(q->group));
+  if (own) {
+    if (widen && q->include_also == 2) return 0;     /* also-only: the home rows are not wanted */
+  } else {
+    if (!widen) return 0;
+    al = al_match(d, q->collector, q->group);
+    if (!al) return 0;
+  }
   if (nonempty(q->engine) && strcmp(engine_of(d), q->engine)) return 0;
   if (nonempty(q->kind) && strcmp(e->kind, q->kind)) return 0;
   const src_meta *m = src_meta_get(d->id);
   const char *cat = (m && m->category) ? m->category : d->category;
-  if (nonempty(q->category) && !streq(cat, q->category)) return 0;
+  if (nonempty(q->category)) {
+    /* the facet reports a source with no category as "(none)"; choosing that
+     * facet value must find those sources, not nothing */
+    if (!strcmp(q->category, "(none)")) { if (nonempty(cat)) return 0; }
+    else if (!streq(cat, q->category)) return 0;
+  }
   const agg_t *a = snap_agg(s, d->id);
   if (q->has_items && !(a && a->items > 0)) return 0;
   const srow_t *r = snap_srow(s, d->id);
@@ -703,6 +795,7 @@ static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_quer
     if (!strcmp(q->health, "broken")) { if (!strcmp(hs, "ok")) return 0; }
     else if (strcmp(hs, q->health)) return 0;
   }
+  if (nonempty(q->credkey) && !source_needs_key(d, snap_health(s, d->id), q->credkey)) return 0;
   const source_trust *t = snap_trust(s, d->id);
   if (nonempty(q->grade)) {
     if (!strcmp(q->grade, "unrated")) { if (t && t->rated) return 0; }
@@ -720,7 +813,7 @@ static int hit_matches(const reg_ent *e, const snapshot *s, const sourceapi_quer
           || (e->host[0] && jo_strcasestr(e->host, q->q));
     if (!ok) return 0;
   }
-  out->e = e; out->a = a; out->r = r; out->t = t;
+  out->e = e; out->a = a; out->r = r; out->t = t; out->al = al;
   return 1;
 }
 
@@ -734,7 +827,7 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   int off = qq.offset > 0 ? qq.offset : 0;
 
   hit_t *hits = malloc((size_t)(g_nreg > 0 ? g_nreg : 1) * sizeof *hits);
-  int nh = 0;
+  int nh = 0, n_also = 0;
   facets f_coll = {0}, f_cat = {0}, f_eng = {0}, f_kind = {0}, f_status = {0}, f_grp = {0};
   facets f_health = {0};
   if (hits) {
@@ -742,6 +835,7 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
       hit_t h;
       if (!hit_matches(&g_reg[i], s, &qq, &h)) continue;
       hits[nh++] = h;
+      if (h.al) { n_also++; continue; }     /* an also-listed row is not one of this collector's own: the facets describe own rows */
       const src_meta *m = src_meta_get(h.e->d->id);
       facet_add(&f_coll, h.e->d->collector ? h.e->d->collector : "(none)");
       facet_add(&f_grp, collector_group_of(h.e->d->collector));
@@ -757,8 +851,15 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   cJSON *o = cJSON_CreateObject();
   cJSON *data = cJSON_CreateArray();
   int shown = 0;
-  for (int i = off; hits && i < nh && shown < lim; i++, shown++)
-    cJSON_AddItemToArray(data, row_json(hits[i].e, s, now));
+  for (int i = off; hits && i < nh && shown < lim; i++, shown++) {
+    cJSON *rj = row_json(hits[i].e, s, now);
+    if (hits[i].al) {       /* WHY this row is on a page that is not its home: the publisher's own label */
+      cJSON *aj = al_json(hits[i].e->d->id, hits[i].al->key);
+      cJSON_DeleteItemFromObject(aj, "label");
+      cJSON_AddItemToObject(rj, "also_listed", aj);
+    }
+    cJSON_AddItemToArray(data, rj);
+  }
   cJSON_AddItemToObject(o, "data", data);
   /* A search that failed (no hit list) has no total: null, not 0 — a 0 here
    * read as "nothing matched", which nothing measured (2026-11-07). */
@@ -777,10 +878,18 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   cJSON_AddItemToObject(fa, "healths", facet_json(&f_health, 8, 0));
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddItemToObject(meta, "facets", fa);   /* inside meta: the {data,page,meta} envelope every list shares */
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
   cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
+  if (qq.include_also && (nonempty(qq.collector) || nonempty(qq.group))) {
+    /* in-band: how many of the matched rows are secondary listings (the facets count own rows only) */
+    cJSON *ai = cJSON_CreateObject();
+    cJSON_AddNumberToObject(ai, "also_listed", n_also);
+    cJSON_AddNumberToObject(ai, "own", hits ? nh - n_also : 0);
+    cJSON_AddStringToObject(ai, "mode", qq.include_also == 2 ? "only" : "own+also");
+    cJSON_AddItemToObject(meta, "include_also", ai);
+  }
   cJSON *fl = cJSON_CreateObject();
   add_str_or_null(fl, "q", qq.q);
   add_str_or_null(fl, "collector", qq.collector);
@@ -791,10 +900,22 @@ static cJSON *search_obj(db_handle *db, const sourceapi_query *q, const char *fo
   add_str_or_null(fl, "status", qq.status);
   add_str_or_null(fl, "health", qq.health);
   add_str_or_null(fl, "grade", qq.grade);
+  add_str_or_null(fl, "key", qq.credkey);
   cJSON_AddBoolToObject(fl, "has_items", qq.has_items);
   cJSON_AddStringToObject(fl, "sort", g_sort);
   cJSON_AddBoolToObject(fl, "desc", qq.desc);
   cJSON_AddItemToObject(meta, "filters", fl);
+  if (nonempty(qq.credkey)) {
+    /* In-band, rule 2: how many sources need this credential, whatever the page
+     * shows. The same figure as page.total, named for what it counts so a
+     * client does not have to know that. */
+    cJSON *ck = cJSON_CreateObject();
+    cJSON_AddStringToObject(ck, "name", qq.credkey);
+    cJSON_AddNumberToObject(ck, "sources", hits ? nh : 0);
+    cJSON_AddNumberToObject(ck, "shown", shown);
+    cJSON_AddStringToObject(ck, "basis", "hpengine key_env + credential table (required/any-of) + recorded gated notices");
+    cJSON_AddItemToObject(meta, "credential", ck);
+  }
   cJSON_AddItemToObject(o, "meta", meta);
   snap_unlock();
   free(hits);
@@ -809,12 +930,68 @@ char *sourceapi_search(db_handle *db, const sourceapi_query *q) {
   return js ? js : strdup("{\"error\":\"out_of_memory\"}");
 }
 
+/* GET /api/sources/category-values?q=&limit=&offset= — EVERY category the
+ * registry carries, with its source count, filtered by a case-insensitive
+ * substring and paged. The search route's `facets.categories` is the top 60
+ * only (a summary beside a result page); a picker built on it could not reach
+ * the rest. This is the route a typeahead pages through, so no category is
+ * unreachable. Counts are over the whole registry, not over a filter set. */
+char *sourceapi_category_values(db_handle *db, const char *fq, int limit, int offset) {
+  (void)db;
+  if (fq && !*fq) fq = NULL;
+  reg_build();
+  int lim = limit > 0 ? limit : 50; if (lim > 500) lim = 500;
+  int off = offset > 0 ? offset : 0;
+  facets f = {0};
+  for (int i = 0; i < g_nreg; i++) {
+    const source_def *d = g_reg[i].d;
+    const src_meta *m = src_meta_get(d->id);
+    const char *cat = (m && m->category && m->category[0]) ? m->category
+                    : (d->category && d->category[0]) ? d->category : "(none)";
+    facet_add(&f, cat);
+  }
+  long all = f.n;
+  qsort(f.v, (size_t)f.n, sizeof *f.v, facet_cmp);
+  cJSON *o = cJSON_CreateObject();
+  cJSON *arr = cJSON_CreateArray();
+  long match = 0; int served = 0;
+  for (int i = 0; i < f.n; i++) {
+    if (fq && !jo_strcasestr(f.v[i].key, fq)) continue;
+    if (match >= off && served < lim) {
+      cJSON *e = cJSON_CreateObject();
+      cJSON_AddStringToObject(e, "key", f.v[i].key);
+      cJSON_AddNumberToObject(e, "count", (double)f.v[i].n);
+      cJSON_AddItemToArray(arr, e);
+      served++;
+    }
+    match++;
+  }
+  cJSON_AddItemToObject(o, "data", arr);
+  cJSON *page = cJSON_CreateObject();
+  cJSON_AddNumberToObject(page, "limit", lim);
+  cJSON_AddNumberToObject(page, "offset", off);
+  cJSON_AddNumberToObject(page, "count", served);
+  cJSON_AddNumberToObject(page, "total", (double)match);
+  cJSON_AddBoolToObject(page, "has_more", (long)off + served < match);
+  cJSON_AddItemToObject(o, "page", page);
+  cJSON *meta = cJSON_CreateObject();
+  cJSON_AddNumberToObject(meta, "categories_total", (double)all);
+  cJSON_AddNumberToObject(meta, "registry_total", g_nreg);
+  if (fq) cJSON_AddStringToObject(meta, "q", fq);
+  cJSON_AddItemToObject(o, "meta", meta);
+  free(f.v);
+  char *js = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return js ? js : strdup("{\"error\":\"out_of_memory\"}");
+}
+
 /* ── collectors ─────────────────────────────────────────────────────────── */
 
 typedef struct {
   const char *key;
   long sources, scheduled, pivots, internal, unreachable;
   long items, notices;
+  long also_sources, also_items;   /* ALSO listed here (secondary); never added to the own totals above */
   long online, degraded, offline, pending;
   char last_fetched[32];
   facets cats, engines;
@@ -852,6 +1029,12 @@ static cJSON *coll_json(coll_t *c) {
   cJSON_AddNumberToObject(o, "unreachable", (double)c->unreachable);
   cJSON_AddNumberToObject(o, "items", (double)c->items);
   cJSON_AddNumberToObject(o, "notices", (double)c->notices);
+  {
+    cJSON *al = cJSON_CreateObject();    /* separate from the own totals above, which never include these */
+    cJSON_AddNumberToObject(al, "sources", (double)c->also_sources);
+    cJSON_AddNumberToObject(al, "items", (double)c->also_items);
+    cJSON_AddItemToObject(o, "also_listed", al);
+  }
   add_str_or_null(o, "last_fetched", c->last_fetched);
   cJSON *st = cJSON_CreateObject();
   cJSON_AddNumberToObject(st, "online", (double)c->online);
@@ -906,6 +1089,20 @@ static coll_t *coll_build(const snapshot *s, const char *only, int *out_n) {
     facet_add(&x->cats, (m && m->category) ? m->category : (d->category ? d->category : "(none)"));
     facet_add(&x->engines, engine_of(d));
   }
+  /* the secondary listings, counted beside the own totals: distinct sources per key; the
+   * listings are sorted by (id, key), so one (id,key) pair is a run of equal neighbours */
+  for (int i = 0; i < also_listed_count(); i++) {
+    const also_listing *l = also_listed_at(i), *p = i ? also_listed_at(i - 1) : NULL;
+    if (p && !strcmp(p->id, l->id) && !strcmp(p->key, l->key)) continue;
+    if (only && strcmp(l->key, only)) continue;
+    const reg_ent *e = reg_find(l->id);
+    if (!e || al_is_home(e->d, l)) continue;
+    coll_t *x = coll_find(c, n, l->key);
+    if (!x) continue;
+    x->also_sources++;
+    const agg_t *a = snap_agg(s, l->id);
+    if (a) x->also_items += a->items;
+  }
   *out_n = n;
   return c;
 }
@@ -913,7 +1110,7 @@ static coll_t *coll_build(const snapshot *s, const char *only, int *out_n) {
 /* Fold the collectors of one group into a group-level coll_t. `members`
  * receives the member keys (a JSON array). The group's facets are rebuilt
  * from the members' facets, which coll_json() has NOT yet consumed. */
-static void coll_fold_group(const coll_t *c, int n, const char *gkey, coll_t *g, cJSON *members) {
+static void coll_fold_group(const snapshot *s, const coll_t *c, int n, const char *gkey, coll_t *g, cJSON *members) {
   memset(g, 0, sizeof *g);
   g->key = gkey;
   for (int i = 0; i < n; i++) {
@@ -930,11 +1127,28 @@ static void coll_fold_group(const coll_t *c, int n, const char *gkey, coll_t *g,
     for (int k = 0; k < c[i].engines.n; k++)
       for (long r = 0; r < c[i].engines.v[k].n; r++) facet_add(&g->engines, c[i].engines.v[k].key);
   }
+  /* also-listed under any collector of the group: DISTINCT sources (one listed under two member
+   * collectors counts once), so it is recounted from the listings, not summed from the members */
+  const char *last = NULL;
+  for (int i = 0; i < also_listed_count(); i++) {
+    const also_listing *l = also_listed_at(i);
+    if (last && !strcmp(last, l->id)) continue;
+    if (strcmp(collector_group_of(l->key), gkey)) continue;
+    const reg_ent *e = reg_find(l->id);
+    if (!e || al_is_home(e->d, l)) continue;
+    /* a source whose home is in this group is already one of its own rows (the search with
+     * group=gkey returns it as own), so it is not also-listed here */
+    if (!strcmp(collector_group_of(e->d->collector), gkey)) continue;
+    last = l->id;
+    g->also_sources++;
+    const agg_t *a = snap_agg(s, l->id);
+    if (a) g->also_items += a->items;
+  }
 }
 
 /* Every group that has members (plus grp_unassigned when anything lands
  * there), as a JSON array of group objects carrying `collectors` (keys). */
-static cJSON *groups_json(const coll_t *c, int n) {
+static cJSON *groups_json(const snapshot *s, const coll_t *c, int n) {
   cJSON *arr = cJSON_CreateArray();
   int ng = collector_meta_count();
   for (int gi = 0; gi <= ng; gi++) {
@@ -946,7 +1160,7 @@ static cJSON *groups_json(const coll_t *c, int n) {
     } else gkey = COLLECTOR_GROUP_UNASSIGNED;
     cJSON *members = cJSON_CreateArray();
     coll_t g;
-    coll_fold_group(c, n, gkey, &g, members);
+    coll_fold_group(s, c, n, gkey, &g, members);
     if (g.sources == 0) { cJSON_Delete(members); continue; }
     cJSON *gj = coll_json(&g);           /* consumes g's facets */
     cJSON_AddItemToObject(gj, "collectors", members);
@@ -966,7 +1180,7 @@ char *sourceapi_collectors_q(db_handle *db, const char *fq) {
   coll_t *c = coll_build(s, NULL, &n);
   qsort(c, (size_t)n, sizeof *c, coll_cmp);
   cJSON *o = cJSON_CreateObject();
-  cJSON *groups = groups_json(c, n);     /* before coll_json() eats the facets */
+  cJSON *groups = groups_json(s, c, n);     /* before coll_json() eats the facets */
   cJSON *data = cJSON_CreateArray();
   long srcs = 0;
   int shown = 0;
@@ -985,7 +1199,7 @@ char *sourceapi_collectors_q(db_handle *db, const char *fq) {
   cJSON_AddItemToObject(o, "data", data);
   cJSON_AddItemToObject(o, "groups", groups);
   cJSON *meta = cJSON_CreateObject();
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "snapshot_at", s->built_at);
   cJSON_AddNumberToObject(meta, "total", shown);
@@ -1070,7 +1284,7 @@ char *sourceapi_collector(db_handle *db, const char *key, const sourceapi_query 
     int n = 0;
     coll_t *all = coll_build(s, NULL, &n);
     coll_t g;
-    coll_fold_group(all, n, key, &g, members);
+    coll_fold_group(s, all, n, key, &g, members);
     for (int i = 0; i < n; i++) { free(all[i].cats.v); free(all[i].engines.v); }
     free(all);
     if (g.sources == 0) { cJSON_Delete(members); cJSON_Delete(o); snap_unlock(); return NULL; }
@@ -1472,6 +1686,10 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   add_str_or_null(reg, "type", (m && m->type) ? m->type : d->type);
   cJSON_AddStringToObject(reg, "engine", engine_of(d));
   cJSON_AddStringToObject(reg, "kind", e ? e->kind : derive_kind(d));
+  /* the ONE rule httpd.c's run gate applies (an entity is accepted only here) */
+  cJSON_AddBoolToObject(reg, "is_entity_pivot", registry_is_entity_pivot(d));
+  /* the DECLARED source kind (feed|pivot|pod|probe, source.h); additive */
+  cJSON_AddStringToObject(reg, "sourceKind", source_def_kind_name(source_def_kind_of(d)));
   cJSON_AddNumberToObject(reg, "interval", d->update_interval_sec);
   add_str_or_null(reg, "url", (m && m->url) ? m->url : d->url);
   add_str_or_null(reg, "host", e ? e->host : NULL);
@@ -1503,6 +1721,18 @@ char *sourceapi_detail(db_handle *db, const char *id) {
     cJSON_AddNumberToObject(o, "records_geocoded", (double)geo);
   }
   cJSON_AddItemToObject(o, "registry", reg);
+  {
+    /* the publisher's own labels that also name another subject: one entry per collector key, with
+     * every label under it. The home collector (registry.collector) never appears here. */
+    cJSON *alu = cJSON_CreateArray();
+    int nl = 0;
+    const also_listing *ls = also_listed_for(d->id, &nl);
+    for (int i = 0; i < nl; i++) {
+      if (al_is_home(d, &ls[i]) || (i && !strcmp(ls[i - 1].key, ls[i].key))) continue;
+      cJSON_AddItemToArray(alu, al_json(d->id, ls[i].key));
+    }
+    cJSON_AddItemToObject(o, "also_listed_under", alu);
+  }
 
   /* engine — the row as declared (hpengine), or what the def alone can say */
   {
@@ -1658,7 +1888,7 @@ char *sourceapi_detail(db_handle *db, const char *id) {
   cJSON_AddItemToObject(o, "provenance", prov_json(id));
 
   cJSON *meta = cJSON_CreateObject();
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddStringToObject(meta, "run", "/api/intel/sources/{id}/run");
   cJSON_AddStringToObject(meta, "items", "/api/intel/items?source={id}");

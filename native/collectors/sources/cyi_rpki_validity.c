@@ -160,6 +160,37 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     n += emit_validity(ctx, sink, asn, pf);
   }
 
+  /* Prefixes beyond MAX_PREFIXES were announced but never validated: say how
+   * many, in the data. */
+  int announced = cJSON_IsArray(pfxs) ? cJSON_GetArraySize(pfxs) : 0;
+  if (announced > tried) {
+    cJSON *np = cJSON_CreateObject();
+    cJSON_AddStringToObject(np, "service", "RPKI_VALIDITY");
+    cJSON_AddNumberToObject(np, "origin_asn", (double)asn);
+    cJSON_AddNumberToObject(np, "prefixes_announced", announced);
+    cJSON_AddNumberToObject(np, "prefixes_validated", tried);
+    cJSON_AddNumberToObject(np, "prefixes_not_validated", announced - tried);
+    cJSON_AddStringToObject(np, "reason",
+      "a bare ASN validates only its first prefixes (one validator request "
+      "each); pass \"AS<n> <prefix>\" to validate a specific one");
+    char *npj = cJSON_PrintUnformatted(np);
+    cJSON_Delete(np);
+    char ntitle[160], nkey[64];
+    snprintf(ntitle, sizeof ntitle,
+             "RPKI_VALIDITY validated %d of %d announced prefixes for AS%lu",
+             tried, announced, asn);
+    snprintf(nkey, sizeof nkey, "truncation|%lu", asn);
+    intel_item note = {0};
+    note.remote_key      = nkey;
+    note.title           = ntitle;
+    note.lang            = "en";
+    note.record_type     = "collector-truncation-notice";
+    note.properties_json = npj ? npj : "{}";
+    note.tags_json       = "[\"cyber\",\"truncation-notice\"]";
+    sink->emit(sink, &note);
+    free(npj);
+  }
+
   cJSON_Delete(root);
   fprintf(stderr, "[RPKI_VALIDITY] emitted %d of %d prefixes for AS%lu\n", n, tried, asn);
   return 0;                       /* an AS announcing nothing is not an error */

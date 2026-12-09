@@ -264,12 +264,12 @@ static void test_row_interval_composition(db_handle *db) {
   d.adaptive_interval = 0;
   assert(sched_row_interval(&st, &d) == 604800);            /* not adaptive: declared */
   d.adaptive_interval = 1;
-  cadence_policy floor6h = {0, 21600, 0};
+  cadence_policy floor6h = {0, 21600, 0, CAD_DEFAULT_REALTIME_SEC};
   assert(cadence_set(db, &floor6h, "test", &err) == 0);
   assert(sched_row_interval(&st, &d) == 21600);             /* a person's floor outranks hourly */
   st.freshness_interval = 86400;
   assert(sched_row_interval(&st, &d) == 86400);             /* ...and lets a slower measurement stand */
-  cadence_policy global = {900, 0, 0};
+  cadence_policy global = {900, 0, 0, CAD_DEFAULT_REALTIME_SEC};
   assert(cadence_set(db, &global, "test", &err) == 0);
   assert(sched_row_interval(&st, &d) == 900);               /* a global outranks both */
   source_def pivot = { .id = "UNIT_PIVOT", .update_interval_sec = 0, .adaptive_interval = 1 };
@@ -277,7 +277,7 @@ static void test_row_interval_composition(db_handle *db) {
   /* A maintenance pod asks no upstream, so the collection cadence policy must
    * not reach it: under the default global 6 h, embedding-backfill ran every
    * 6 h instead of every 120 s (audit 2026-11-07). */
-  source_def pod = { .id = "UNIT_POD", .collector = "_maint", .update_interval_sec = 120 };
+  source_def pod = { .id = "UNIT_POD", .collector = "_maint", .kind = SOURCE_KIND_POD, .update_interval_sec = 120 };
   sched_state pst = {0};
   assert(sched_row_interval(&pst, &pod) == 120);            /* a pod keeps its own cadence */
   source_def coll = { .id = "UNIT_COLL", .collector = "feeds", .update_interval_sec = 7200 };
@@ -379,7 +379,7 @@ static void test_static_rows(db_handle *db) {
   source_def d = { .id = sid, .collector = "c", .update_interval_sec = 86400 };
   sched_state st = {0};
   assert(sched_row_interval(&st, &d) == 30L * 86400);       /* the class, above a 6 h global */
-  assert(!strcmp(cadence_mode_for_row(&d, sched_row_base(&st, &d)), "static"));
+  assert(!strcmp(cadence_mode_for_def(&d, sched_row_base(&st, &d)), "static"));
   st.cycling = 1;
   assert(sched_row_interval(&st, &d) == 21600);             /* mid-cycle: the policy cadence */
   st.cycling = 0;
@@ -398,7 +398,7 @@ static void test_static_rows(db_handle *db) {
   cadence_policy ceil = {0, 0, 7L * 86400};
   assert(cadence_set(db, &ceil, "test", &err) == 0);
   assert(sched_row_interval(&st, &d) == 7L * 86400);
-  assert(!strcmp(cadence_mode_for_row(&d, sched_row_base(&st, &d)), "clamped"));
+  assert(!strcmp(cadence_mode_for_def(&d, sched_row_base(&st, &d)), "clamped"));
   assert(cadence_set(db, &global, "test", &err) == 0);
   /* the control: weekly declared, not classified, not adaptive -> the policy */
   source_def wk = { .id = "UNIT_NOT_IN_TABLE", .collector = "c", .update_interval_sec = 604800 };

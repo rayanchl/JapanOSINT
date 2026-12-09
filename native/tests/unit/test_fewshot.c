@@ -34,7 +34,7 @@ int main(void) {
 
   /* 1. lossless */
   int n = fewshot_count();
-  assert(n == 76);
+  assert(n == 90);                       /* 76 until 2026-12-07: wrong routes fixed, the reference types taught */
   const char *blk = fewshot_static_block();
   size_t off = 0;
   for (int i = 0; i < g_n; i++) {
@@ -48,7 +48,7 @@ int main(void) {
     off += 2;
   }
   assert(off == strlen(blk));
-  assert(strlen(blk) == 27163);          /* the bytes prompts.c held, measured */
+  assert(strlen(blk) == 30238);          /* measured; 27163 while the file held what prompts.c had */
   char *a = prompt_analysis("who owns example.com", "X: y");
   char *b = prompt_analysis_with("who owns example.com", "X: y", NULL);
   assert(strlen(a) == strlen(b) && strstr(a, blk));
@@ -77,7 +77,7 @@ int main(void) {
   /* 3. retrieval */
   char *sel = fewshot_select(&db, Q_VIN, &note);
   assert(sel);
-  assert(note.total == 76 && note.by_similarity == FEWSHOT_TOP_K);
+  assert(note.total == 90 && note.by_similarity == FEWSHOT_TOP_K);
   assert(note.spine == 2 && note.chosen == FEWSHOT_TOP_K + 2);
   assert(strstr(sel, "Query: decode vin 1HGBH41JXMN109186\n"));
   assert(strstr(sel, "Query: recalls for vin JH4KA8260MC000000\n"));
@@ -98,7 +98,7 @@ int main(void) {
   assert(sel && strstr(sel, "Query: track flight NH205\n"));
   assert(estub_posts() == posts + 1);        /* the query only */
   free(sel);
-  assert(vecindex_count(&db, "fewshot_vec") == 76);
+  assert(vecindex_count(&db, "fewshot_vec") == 90);
   printf("  retrieval: nearest + spine in file order, second search embeds "
          "only the query: ok\n");
 

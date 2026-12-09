@@ -38,8 +38,7 @@ export default function DatabaseSchedulerTab() {
   const [sortDir, setSortDir] = useState('DESC');
 
   useEffect(() => {
-    let alive = true;
-    setLoading(true);
+    let alive = true;   // `loading` starts true: this runs once, on mount
     // Shared client: a refusal shows the server's own reason, not "HTTP 403".
     api.get('/api/db/scheduler')
       .then((j) => { rejectBodyError(j); if (alive) { setState(j); setError(null); } })

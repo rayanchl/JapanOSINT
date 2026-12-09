@@ -50,7 +50,8 @@ static int pdf_run(const source_ctx *ctx, intel_sink *sink) {
   const char *url = ctx->entity;
   if (!url || strncmp(url, "http", 4) != 0) return 0;
   http_response hr = {0};
-  if (http_request(ctx->http, "GET", url, NULL, NULL, 0, 20000, 1, &hr) != 0 ||
+  /* The query's own URL: strict ruleset, every hop re-judged (audit 2026-12-07). */
+  if (http_request_strict(ctx->http, "GET", url, NULL, NULL, 0, 20000, 1, 1, &hr) != 0 ||
       hr.status != 200 || !hr.body || hr.body_len < 5) { http_response_free(&hr); return 0; }
   if (memcmp(hr.body, "%PDF-", 5) != 0) { http_response_free(&hr); return 0; }  /* not a PDF */
 

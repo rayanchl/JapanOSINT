@@ -109,6 +109,26 @@ def opt(row, key, default=None):
     return o.get(key, default)
 
 
+def set_opt(opts, key, value):
+    """The opts field with `key` set to `value`: replaced where the key is
+    already present once, appended where absent. A row whose opts repeat any key is NOT
+    resolved here (-> None): the caller leaves that row alone and says so."""
+    _o, dups, _j = parse_opts(opts)
+    if dups:
+        return None
+    toks = split_opts(opts)
+    for i, kv in enumerate(toks):
+        if kv.partition("=")[0].strip() == key and "=" in kv:
+            toks[i] = "%s=%s" % (key, value)
+            return ";".join(t for t in toks if t)
+    return ";".join([t for t in toks if t] + ["%s=%s" % (key, value)])
+
+
+def join_row(row):
+    """A row dict from iter_lines() -> its manifest line (no newline)."""
+    return "|".join(row[c] for c in COLS)
+
+
 # ── line-level reading ───────────────────────────────────────────────────────
 # Kinds: "row" (a parsed dict), "skip" (blank or comment), "bad" (a line that
 # looks like a row and is not). Nothing is dropped on the floor.
@@ -124,6 +144,29 @@ def iter_lines(path):
             yield lno, s, "bad", None
             continue
         yield lno, s, "row", dict(zip(COLS, s.split("|")))
+
+
+
+def iter_rows(paths):
+    """-> (rows, malformed) for auditors that report per file:line.
+
+    Each row dict carries `_at` = "basename:lno"; `malformed` is
+    [(at, field_count)]. A line that looks like a row and is not comes back
+    here instead of being skipped, so a tool cannot report "0 findings" about a
+    file it only partly read. The two batch auditors (audit_batch_pagination,
+    audit_batch_reachable) each used to re-implement this loop."""
+    out, bad = [], []
+    for p in paths:
+        for lno, raw, kind, r in iter_lines(p):
+            if kind == "skip":
+                continue
+            at = "%s:%d" % (os.path.basename(p), lno)
+            if kind == "bad":
+                bad.append((at, raw.count("|") + 1))
+                continue
+            r["_at"] = at
+            out.append(r)
+    return out, bad
 
 
 def load(paths, strict=True):

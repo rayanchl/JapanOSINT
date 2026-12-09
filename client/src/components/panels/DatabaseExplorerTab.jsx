@@ -49,6 +49,10 @@ export default function DatabaseExplorerTab() {
 
   // Reload rows whenever the query changes. An in-flight request is dropped
   // on cleanup so a slow response can't overwrite a newer table's rows.
+  // A changed query marks the rows as loading while rendering (not in the effect).
+  const queryKey = selected ? `${selected}|${q}|${limit}|${offset}|${orderBy}|${orderDir}` : null;
+  const [prevQueryKey, setPrevQueryKey] = useState(null);
+  if (prevQueryKey !== queryKey) { setPrevQueryKey(queryKey); if (queryKey) setLoading(true); }
   useEffect(() => {
     if (!selected) return undefined;
     let ignore = false;
@@ -60,7 +64,6 @@ export default function DatabaseExplorerTab() {
       params.set('orderBy', orderBy);
       params.set('orderDir', orderDir);
     }
-    setLoading(true);
     // dbexplorerapi.c answers some refusals (an unknown column, a bad
     // filter) with HTTP 200, `error` and an empty `rows` — read as "No rows."
     // that was a claim about the table made out of a refused query. A body

@@ -130,7 +130,6 @@ static cJSON *safe_json(const char *s, int as_array) {
  * never a lost row. */
 
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 
 /* Decode a keyset cursor. On success *holder owns the parsed cJSON (free it
@@ -181,7 +180,7 @@ static char *events_envelope(cJSON *arr, long total, int lim,
   if (total < 0) cJSON_AddNullToObject(page, "total");
   else           cJSON_AddNumberToObject(page, "total", (double)total);
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters);

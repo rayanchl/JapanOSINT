@@ -76,6 +76,24 @@ DEFAULT_UA = engine_user_agent() or \
     "JapanOSINT/1.0 (+https://github.com/RCorp/OSINTsaas; feed collector; contact via repo issues)"
 
 
+class NeedsCredential(RuntimeError):
+    """A request the engine would refuse to send: the host's agent needs a
+    credential (SEC_CONTACT) this environment does not have."""
+
+
+def sec_contact_ua(template):
+    """-> the SEC User-Agent, or None when no valid contact is configured."""
+    full = os.environ.get("SEC_CONTACT_UA", "").strip()
+    val = full or os.environ.get("SEC_CONTACT", "").strip()
+    if not val or len(val) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in val):
+        return None
+    if not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z0-9-]+", val):
+        return None
+    if not full and not re.search(r"[ \t()/]", val):
+        return template.replace("%CONTACT%", val)
+    return val
+
+
 def load_host_agents():
     """core/host_agents.def as {host: (agent, extra_headers)}."""
     src = re.sub(r"/\*.*?\*/", "", _read("core/host_agents.def"), flags=re.S)
@@ -88,11 +106,15 @@ def load_host_agents():
     for h in re.findall(r'"([^"]+)"', m.group(1) if m else ""):
         k, _, v = h.partition(":")
         extra[k.strip()] = v.strip()
-    # HA_SEC's agent may be replaced by the operator's own mailbox; the engine's
-    # host_agent_ua() reads the same variable.
-    sec_env = os.environ.get("SEC_CONTACT_UA")
-    if sec_env and "HA_SEC" in kinds:
-        kinds["HA_SEC"] = sec_env
+    # HA_SEC's agent is built from the deployment's contact, a CREDENTIAL
+    # (SEC_CONTACT; $SEC_CONTACT_UA replaces the whole string), exactly as
+    # host_agent_ua()/http_contact_ua() in core/httpclient.c resolve it. Unset
+    # or invalid -> None: the engine sends NO request to these hosts
+    # (http_credential_refusal), and neither does a tool - engine_headers()
+    # raises NeedsCredential, which the probe reports as GATED. No address is
+    # built in: none belongs in the tree.
+    if "HA_SEC" in kinds:
+        kinds["HA_SEC"] = sec_contact_ua(kinds["HA_SEC"])
     out = {}
     for host, kind in re.findall(r'HOST_AGENT\(\s*"([^"]+)"\s*,\s*(\w+)\s*\)', src):
         if kind in kinds:
@@ -174,6 +196,9 @@ def engine_headers(url, row_headers=None, mode=None, content_type=None):
         hdrs[n.strip()] = v.strip()
     ha = host_agent(url)
     if ha:
+        if ha[0] is None:
+            raise NeedsCredential("needs SEC_CONTACT: no request is sent to SEC "
+                                  "without a configured contact address")
         for k in [k for k in hdrs if k.lower() == "user-agent"]:
             del hdrs[k]
         hdrs["User-Agent"] = ha[0]
@@ -407,8 +432,37 @@ def self_test():
     check("unlisted host: engine agent", engine_headers("https://x.example/")["User-Agent"], DEFAULT_UA)
     check("unlisted host keeps the row's agent",
           engine_headers("https://x.example/", {"User-Agent": "Row/1"})["User-Agent"], "Row/1")
-    if HOST_AGENTS:
-        h, (agent, extra) = sorted(HOST_AGENTS.items())[0]
+    # SEC contact is a credential: unset -> no request, set -> the template
+    # filled; the full-string override wins; control characters are refused.
+    tpl = "JapanOSINT/1.0 research (%CONTACT%)"
+    saved = {k: os.environ.pop(k, None) for k in ("SEC_CONTACT", "SEC_CONTACT_UA")}
+    try:
+        check("SEC: no contact -> no agent", sec_contact_ua(tpl), None)
+        os.environ["SEC_CONTACT"] = "ops@example.test"
+        check("SEC: contact fills the template", sec_contact_ua(tpl),
+              "JapanOSINT/1.0 research (ops@example.test)")
+        os.environ["SEC_CONTACT"] = "no-at-sign"
+        check("SEC: a value without an address is refused", sec_contact_ua(tpl), None)
+        os.environ["SEC_CONTACT"] = "ops@example.test\r\nX: y"
+        check("SEC: CR/LF is refused", sec_contact_ua(tpl), None)
+        os.environ["SEC_CONTACT_UA"] = "Full/1 (ops@example.test)"
+        check("SEC: the full string wins", sec_contact_ua(tpl), "Full/1 (ops@example.test)")
+    finally:
+        for k in ("SEC_CONTACT", "SEC_CONTACT_UA"):
+            os.environ.pop(k, None)
+            if saved[k] is not None:
+                os.environ[k] = saved[k]
+    HOST_AGENTS["gated.example"] = (None, {})
+    try:
+        engine_headers("https://gated.example/x")
+        check("SEC: a gated host raises, never sends", "no raise", "NeedsCredential")
+    except NeedsCredential:
+        pass
+    finally:
+        del HOST_AGENTS["gated.example"]
+    live = [(h, v) for h, v in sorted(HOST_AGENTS.items()) if v[0] is not None]
+    if live:
+        h, (agent, extra) = live[0]
         got = engine_headers("https://%s:8443/p" % h, {"user-agent": "Row/1"})
         check("listed host: table agent replaces the row's", got.get("User-Agent"), agent)
         check("listed host: row agent dropped", "user-agent" in got, False)

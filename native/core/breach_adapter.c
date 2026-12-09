@@ -8,13 +8,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/jocore.h"
 
 static void add_sn(cJSON *o, const char *k, const char *v) {
   if (v) cJSON_AddStringToObject(o, k, v);
   else   cJSON_AddNullToObject(o, k);
 }
-
-/* ISO-8601 UTC, whole seconds: jo_iso_now_sec() (lib/jocore.h). */
 
 /* Wrap a user term as a single quoted FTS5 phrase (doubles embedded quotes) so
  * it is never parsed as query syntax. Mirrors breach_store.c's fts_phrase. */
@@ -200,7 +199,7 @@ char *breach_adapter_list(db_handle *db, const char *source_id,
   cJSON_AddNullToObject(filters, "sub_source_id");
   cJSON_AddNullToObject(filters, "has_geom");
 
-  char ts[40]; jo_iso_now_sec(ts, sizeof ts);
+  char ts[40]; jo_iso_now_s(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters);

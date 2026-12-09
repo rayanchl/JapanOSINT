@@ -24,6 +24,7 @@
 #include "core/httpclient.h"
 #include "lib/feedlib.h"   /* feed_hash_key, for guid_reused feeds */
 #include "lib/jocore.h"    /* jo_trunc_notice, for the item-cap disclosure */
+#include "lib/joenv.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -43,12 +44,6 @@
 
 /* ------------------------------------------------------------------ env --- */
 
-static inline int sanc_env_int(const char *name, int dflt) {
-  const char *v = getenv(name);
-  if (!v || !*v) return dflt;
-  int n = atoi(v);
-  return n > 0 ? n : dflt;
-}
 
 /* NO DEFAULT BOUND SINCE 2026-12-02 (the owner's decision: no cap on what a
  * source answers). Every sanctions collector used to stop at 5,000 rows and
@@ -60,12 +55,12 @@ static inline int sanc_env_int(const char *name, int dflt) {
  * they mean "all of it". */
 #define SANC_ROWS_UNBOUNDED 2147483647
 static inline int sanc_max_rows(void) {
-  return sanc_env_int("JO_SANC_MAX_ROWS", SANC_ROWS_UNBOUNDED);
+  return jo_env_int_strict("JO_SANC_MAX_ROWS", SANC_ROWS_UNBOUNDED, 1, INT_MAX);
 }
 /* A "Range: bytes=0-N" header for the first `env` megabytes, or NULL (no
  * Range: the whole file) when the variable is unset. */
 static inline const char *sanc_prefix_range(const char *env, char *buf, size_t n) {
-  int mb = sanc_env_int(env, 0);
+  int mb = jo_env_int_strict(env, 0, 0, INT_MAX);
   if (mb <= 0) return NULL;
   snprintf(buf, n, "Range: bytes=0-%lld", (long long)mb * 1048576LL - 1LL);
   return buf;
@@ -642,7 +637,7 @@ static inline int sanc_feed_run(const source_ctx *ctx, intel_sink *sink,
    * per fetch and the old default silently discarded 1,311 real docket
    * entries every run. When the cap still bites, the shortfall is disclosed
    * below as a collector-truncation-notice rather than a log line (rule 2). */
-  int max_items = sanc_env_int("JO_SANC_MAX_ITEMS", SANC_ROWS_UNBOUNDED);
+  int max_items = jo_env_int_strict("JO_SANC_MAX_ITEMS", SANC_ROWS_UNBOUNDED, 1, INT_MAX);
   int n = 0, uncounted = 0;
   for (int pass = 0; pass < 2 && n == 0; pass++) {
     const char *item_tag = pass == 0 ? "item" : "entry";

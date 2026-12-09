@@ -1,0 +1,586 @@
+id	group	host	verdict	reading	action
+JO63_EUODS_9A96A34E05	A	data.strasbourg.eu	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO63_EUODS_BFC475A19E	A	data.toulouse-metropole.fr	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_CKANDS_026E4E71B9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=59 stored=59 (listing omits it)	none
+JO64_CKANDS_0270BCC1FC	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=242 stored=242	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_03075C4312	A	data.city.fukuyama.hiroshima.jp	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_049E62AABB	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_062BB5EB14	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=2415 of 2415, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_063CE9EC55	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_07DD65E46E	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_07F4D93C76	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_0B26210FE5	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_0C2C3BBD29	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=7 stored=7	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_1136F56F7E	B	www.offenesdatenportal.de	WORKS	engine run 2026-12-07: records=37 stored=37; note for re-classification	none; row can now be tagged
+JO64_CKANDS_118D1343A0	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_15FC926A03	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_17087BBC8D	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_1882575E1A	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_1B104A9F7E	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_1CECAB9CF6	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=34 stored=34	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_22C45BD1B5	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=1147 stored=1147	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_231BDB7499	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_2353B8853F	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_27A21FA64F	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=852 stored=852	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_2C435521C7	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_2C52FD07EB	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=556 stored=556	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_2CDEE0EE8E	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=500 stored=500 (listing omits it)	none
+JO64_CKANDS_2F01AA2124	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_30562BAA9A	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_30F2A37D06	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_337C905971	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=20000 of 24031, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_34550A4D8E	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_353D0DC677	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_3893116E07	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_3A6B68EF29	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=5042 of 5042, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_3CABBA3A50	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_3E1192EA9C	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_40ECB7E07B	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_412932367B	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_419DC33AA2	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=1904 of 1904, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_476F162694	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=733 stored=733	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_488AF65AEA	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_48A728FB01	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_4E27402477	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_4F627354CF	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_5396870459	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_5537984D6C	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_5668734D9C	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_56FB001E0B	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=9176 of 9176, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_5AF813793B	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_5CF78ACA65	B	dadosabertos.go.gov.br	WORKS	engine run 2026-12-07: records=326 stored=326; note for re-classification	none; row can now be tagged
+JO64_CKANDS_5E5F997D49	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_601702C745	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_6284BBA5FF	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_66D5297257	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=31 stored=31	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_69344E059A	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_71D63F6702	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_72917A826D	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_73F8613F93	B	ckan.publishing.service.gov.uk	REFUSED	2026-12-07: HTTP 403 nginx "403 Forbidden" HTML page (datastore_search path; both the engine-style agent and a Chrome agent refused by curl, package_list answers 200 to every agent tried)	none (undecided)
+JO64_CKANDS_745A289906	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_7B0E049FC5	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_7C5F710380	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_7C6D25D352	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_8004623B1D	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_80CA9D9D47	B	www.offenesdatenportal.de	WORKS	engine run 2026-12-07: records=38 stored=38; note for re-classification	none; row can now be tagged
+JO64_CKANDS_82C0C8B6F1	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_858721DB15	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_89D2884B0A	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=882 stored=882	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_8A0BCDE435	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_8E7A1625F7	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_934279387E	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=20000 of 674987, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_95DBFA396F	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_98EAA5851E	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=20000 of 2398240, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_9A2400B2FA	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_9B6016C2FB	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_A485293C19	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_A54EE94DF0	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=31 stored=31	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_A62B89E42A	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_A7F11EEC75	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=11653 of 11653, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_A8665B8D38	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_A944094E6D	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_AB1F776456	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_AD4F057A7D	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=427 stored=427	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_AE3E54209A	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_AE5E632B1E	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_AEF8AA7D5A	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_B03F6EA993	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_B21B05869D	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=438 stored=438	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_B22FF80351	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_B69D4A1493	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_B706A52CE3	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_BF46228365	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_BFD9E883DE	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_C26148DA49	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_C5002C3230	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=21 stored=21	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_C751CAAC88	B	ckan.publishing.service.gov.uk	REFUSED	2026-12-07: HTTP 403 nginx "403 Forbidden" HTML page (datastore_search path; both the engine-style agent and a Chrome agent refused by curl, package_list answers 200 to every agent tried)	none (undecided)
+JO64_CKANDS_C768FF25A3	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_CA57BF5C14	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_CC69FF92C0	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_CCE3A21527	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_CD76EA414A	A	data.city.fukuyama.hiroshima.jp	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_CDB41F442A	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_CDE0EF17C9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_CF5659D41D	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_CFE52B3CE8	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_D032B58A41	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_D5FDD47A19	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_D670F4E3AD	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=21 stored=21	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_D8D59233B6	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_D9F950360C	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_DAC9270A23	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=339 stored=339	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_DAF2BF21A9	B	ckan.publishing.service.gov.uk	REFUSED	2026-12-07: HTTP 403 nginx "403 Forbidden" HTML page (datastore_search path; both the engine-style agent and a Chrome agent refused by curl, package_list answers 200 to every agent tried)	none (undecided)
+JO64_CKANDS_DB97CA288D	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=29 stored=29	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_E17F329FBE	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_E1DAA05697	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_E497B39398	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_E4EC0195D1	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=4663 of 4663, read in full	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_E7C65269A4	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO64_CKANDS_E9EE0E5D37	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_EF55DA0D82	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO64_CKANDS_F236F9BBE9	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_F5F3CA6EE5	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=7 stored=7	none: answers; line removed from docs/down-sources.tsv
+JO64_CKANDS_F6DA9FF22B	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO64_CKANDS_F7B43FA189	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO64_CKANDS_F91BC28866	A	datos.ose.com.uy	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_005F14DB01	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_0161219FA0	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_043BE1AC94	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_04D52C97ED	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_04ECC05999	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=83 stored=83	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_05DCC3EF72	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_0713C91521	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=96 stored=96	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_0870B53984	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_0964C07530	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_09FB3CCE5F	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_0E26B48B72	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_10A613E42E	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_122F55AB5B	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_1452CC8795	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_15832B13A5	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_17D31413B5	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_1BBECDD558	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_21A3ED0F86	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_21A8F4F530	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_224CB7EFD5	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=199 stored=199	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_28A27C25F4	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_314EC315C0	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_331136CFF4	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_34666288C8	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1000 stored=1000 (listing omits it)	none
+JO65_CKANDS_386738CEB9	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=10 stored=10	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_3A511BCDCB	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=96 stored=96	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_410316B26C	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_44621E8249	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=164 stored=164	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_46674C91C3	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=20000 of 303868, read in full	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_494DAADBDA	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_4A2CDBF359	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_4A5488D120	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_4B3CE69D6D	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_5128B84825	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_53E1783C7F	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_542765A2A0	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=3413 of 3413, read in full	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_597B46C54D	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_5C3460F678	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_60220B8BB6	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=96 stored=96	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_68DB53F53E	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1250 stored=1250 (listing omits it)	none
+JO65_CKANDS_696EDBB390	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_6FACB732DE	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_715A347706	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=8 stored=8	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_755CD057F5	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_75B8206EEA	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_7D89BE7B7F	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=169 stored=169	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_7DF87BAAF2	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_7E46C8A129	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_7E4F47B67D	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_80227C5E2A	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=20000 of 33067, read in full	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_805244FDAC	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=164 stored=164	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_81EF06ACBD	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_85447CEF03	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=51 stored=51	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_8833188013	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=10 stored=10	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_88DEE82D74	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_88F5F1E373	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=96 stored=96	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_8B2222D871	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_8BEFA75DB4	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_8C0F2E62EF	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=25 stored=25	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_8C2E8398AB	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_8D3DF6FA0C	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_8F9489E86C	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_924D381DEA	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_92892F856C	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_979EACCDA3	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=72 stored=72	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_97CD462656	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_99BC836193	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_9BF378514C	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_9D22579363	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_9F3B732612	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_9F72E6E92B	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=62 stored=62	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_A3F6598F21	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_A6C602A2A6	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_AA0261FF16	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_AC2FEAB119	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=385 stored=385	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_B4D38B80AE	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_B73DDED3EE	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_B8D3C462F0	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=8551 of 8551, read in full	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_B9CE482E28	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=348 stored=348	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_BB20EC298C	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_C464252000	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=110 stored=110	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_C83929D0C7	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_C8957EBC73	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_CA4616988B	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_CB27A2C3E4	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_CDAFD819E5	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_CFC0A35D54	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_D1E4E73EF7	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_D774AB4497	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_DA4F137BA3	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=164 stored=164	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_DAE0E92C7C	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_DDF73E9474	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_E5C8B93D2A	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_E686EDCF65	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_E9088E379B	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_ED8202A5E1	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_EFE496BEC9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_F107BE5FE3	A	ckan.opendata.swiss	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	already in down-sources.tsv
+JO65_CKANDS_F23832850D	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO65_CKANDS_F48A8E6E3E	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=164 stored=164	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_F5337A3792	A	dados.recife.pe.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO65_CKANDS_F8EB6B9D35	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_FA6B1064EA	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=130 stored=130	none: answers; line removed from docs/down-sources.tsv
+JO65_CKANDS_FB827D5E67	B	data.virginia.gov	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_FCC4045B26	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=143 stored=143; note for re-classification	none; row can now be tagged
+JO65_CKANDS_FDF51622CF	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO65_CKANDS_FEB686118D	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_003A5C3E2D	B	dadosabertos.go.gov.br	BLOCKED	2026-12-07: HTTP 200 "Acesso Negado" HTML page instead of JSON	none (undecided)
+JO66_CKANDS_014E539DD6	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_03A112C0A1	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1190 stored=1190 (listing omits it)	none
+JO66_CKANDS_05EAAC06E0	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_06B5E44922	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=32 stored=32	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_088C20722C	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=60 stored=60 (listing omits it)	none
+JO66_CKANDS_097F390BFF	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_0C0A4ABD28	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_1083B0F614	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_138D8A8356	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=32 stored=32	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_16C1A68353	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=273 stored=273	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_1974CAD697	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_19B967E8C0	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_1C839EE5A1	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_218C4CD86D	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=1332 stored=1332; note for re-classification	none; row can now be tagged
+JO66_CKANDS_26B440EC49	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_28FB42B34D	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=840 stored=840; note for re-classification	none; row can now be tagged
+JO66_CKANDS_2AE85A7AE4	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_2DA7478587	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1215 stored=1215 (listing omits it)	none
+JO66_CKANDS_2EC894B2A5	B	dadosabertos.go.gov.br	BLOCKED	2026-12-07: HTTP 200 "Acesso Negado" HTML page instead of JSON	none (undecided)
+JO66_CKANDS_303CFC3FC9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1220 stored=1220 (listing omits it)	none
+JO66_CKANDS_3660FA1CAE	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_385B013B92	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1191 stored=1191 (listing omits it)	none
+JO66_CKANDS_3D6BCF5B11	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1200 stored=1200 (listing omits it)	none
+JO66_CKANDS_3DDD74129E	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_41B9B0E725	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_43B5087EB1	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_447C1E3FE9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1203 stored=1203 (listing omits it)	none
+JO66_CKANDS_45D748FA87	B	dadosabertos.go.gov.br	BLOCKED	2026-12-07: HTTP 200 "Acesso Negado" HTML page instead of JSON	none (undecided)
+JO66_CKANDS_468421404A	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_48C08A5F50	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_49085C2C89	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_4BA2E932DD	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_4DCF712521	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_4FAADACA89	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_5087FA95FC	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_550F488409	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1220 stored=1220 (listing omits it)	none
+JO66_CKANDS_57D1E1492B	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1214 stored=1214 (listing omits it)	none
+JO66_CKANDS_5820E03C55	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=420 stored=420; note for re-classification	none; row can now be tagged
+JO66_CKANDS_59CC18B2E9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1233 stored=1233 (listing omits it)	none
+JO66_CKANDS_5A893C451F	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_5AE0CEEB13	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_5C8B9CB545	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_5C8C1171E6	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_6235EC7FC3	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_63BCE6CD13	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_65105018E9	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1153 stored=1153 (listing omits it)	none
+JO66_CKANDS_667AF172ED	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_696685F27D	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_77961076F3	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_7974DFCB18	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_7B0A2C17B8	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_81CB2EABCA	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_828BDC8028	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=188 stored=188	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_859FEDBD8D	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_8A263CFC33	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_8AEE1FB52C	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1039 stored=1039 (listing omits it)	none
+JO66_CKANDS_8D9F4578C7	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_90379B0763	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=62 stored=62	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_91DDC01D50	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_9C9F878821	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=588 stored=588; note for re-classification	none; row can now be tagged
+JO66_CKANDS_9CB0CB7F2E	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_9ED9DBBE69	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_A1D2537CE3	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_AC8E9D28D9	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_ADD0C48791	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1233 stored=1233 (listing omits it)	none
+JO66_CKANDS_BA2D30E5AD	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1217 stored=1217 (listing omits it)	none
+JO66_CKANDS_BD904EE153	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_BD916C7243	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1211 stored=1211 (listing omits it)	none
+JO66_CKANDS_BE78C719D3	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_BFB5195A27	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_C17F37F580	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_C2B7169615	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_C4208C01A5	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1229 stored=1229 (listing omits it)	none
+JO66_CKANDS_C5E6707C3A	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_C6F2EE20C6	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=32 stored=32	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_C89454BD75	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_C98C56ECCD	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_CD0CDD5AC0	B	dadosabertos.go.gov.br	BLOCKED	2026-12-07: HTTP 200 "Acesso Negado" HTML page instead of JSON	none (undecided)
+JO66_CKANDS_D04AD5EDEC	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=375 stored=375	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_D23ED7B46F	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=62 stored=62	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_D257B92455	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=188 stored=188	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_D343AC7B26	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_D41D38360A	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=898 stored=898 (listing omits it)	none
+JO66_CKANDS_D959DB1526	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=348 stored=348	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_D9BDE23808	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_DB8C8717ED	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_DDBF991161	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_DE49CD568E	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; at 100 a page the run stopped at the 20-page ceiling; now 1000 a page: rc=0 records=20000 of 3836397, read in full	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_DF17F65D6F	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_DFCA2CDB4B	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_E0389F1341	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1077 stored=1077 (listing omits it)	none
+JO66_CKANDS_E0F870F061	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1212 stored=1212 (listing omits it)	none
+JO66_CKANDS_E5FF999825	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1200 stored=1200 (listing omits it)	none
+JO66_CKANDS_ECBD51520F	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=958 stored=958 (listing omits it)	none
+JO66_CKANDS_F0E58C3EFA	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=1308 stored=1308; note for re-classification	none; row can now be tagged
+JO66_CKANDS_F1642EF537	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1199 stored=1199 (listing omits it)	none
+JO66_CKANDS_F2087B2E49	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_F269045757	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=1212 stored=1212 (listing omits it)	none
+JO66_CKANDS_F6DE73805C	A	podatki.gov.si	WORKS	engine run 2026-12-07: records=2000 stored=2001 (listing omits it)	none
+JO66_CKANDS_FA0455EB71	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_FA79D47CA2	B	dadosabertos.bndes.gov.br	WORKS	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run) | 2026-12-08: the host answers; engine run rc=0 records=24 stored=24	none: answers; line removed from docs/down-sources.tsv
+JO66_CKANDS_FAC920C59B	B	www.offenesdatenportal.de	PRIVATE	2026-12-07: HTTP 403 Authorization Error "not authorized to read resource"	marked down
+JO66_CKANDS_FD9BECCE26	A	dados.es.gov.br	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; datastore_search answers HTTP 404 "Not found: Resource ... was not found" (CKAN not-found body)	marked down
+JO66_CKANDS_FEC9CCF569	B	data.virginia.gov	WORKS	engine run 2026-12-07: records=252 stored=252; note for re-classification	none; row can now be tagged
+JO67_CKANDS_0145BD9E0D	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_05455307EF	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_05D37C456E	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_0D8C0CADB1	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_0E4E750CC5	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_0F5CFFE799	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_13CD14AB30	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_14A365775B	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_15D9ED0613	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_18B593C427	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_18BB30017E	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_195CB14BD2	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_1B72F376A6	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_1EE868CA91	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_1FDDFBE07F	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_2249DAF0ED	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_24D475AB3E	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_2C202B2B9A	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_2DE19DED8A	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_4058E8586F	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_409D21C2A0	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_42030E3651	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_42C88717A3	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_43A74A0D6E	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_446970C20D	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_4D346F8564	A	data.chhs.ca.gov	MOVED	2026-12-07: old URL HTTP 404; data.chhs.ca.gov same package (facility-profile-attributes) now has datastore resource f2e9a1b2-0663-4c9c-9f89-c9af59ac44fa; re-pointed, run: stored=2001	URL re-pointed
+JO67_CKANDS_4F4DF37EE1	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_5026CC13B1	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_52719E9D37	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_534C5AC0DA	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_5E1BA58B06	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_5FA710FDD5	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_61B6EF91E2	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_64B39F3659	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_679072D595	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_68062C7507	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_68ED4E7140	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_6DDEEB76C6	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_72E94F3DB0	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_7429223082	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_7B1E85A858	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_7E3910C1F7	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_83093B8450	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_83C026CEC0	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_840C0A48D7	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_874CA88158	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_8A2C8610F4	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_8AE907EFED	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_8B5272CD5D	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_8F168C4AB1	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_8F1E362AE4	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_90708DFE6F	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_916B01123E	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_92FE6DF120	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_97C4CE2B86	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_A0E129AB39	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_A896DDD98C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_AA51794060	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_AB1EA64A57	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_ABEFA8249B	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_ACF3965D8E	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_B7FB2E25E5	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_BDD770A985	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_BEBF1A418A	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_BEBF22654D	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_C090626D0D	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_C0B421548C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_C2D691F38B	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_C69A7D80BB	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_CB03BAD8EC	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_CC314FA11C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_CDB6D5B20C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_D92EEE827C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_DEE177C692	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_E0561B2C0C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_E4315D3522	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_E4ED7F0190	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_E5CBEF71C0	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_E8B6C166C2	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_E913F90BCE	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_EED66D6FC7	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_F3FF7D6AD2	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_F44CDB2DD0	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_F6A2321993	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_F93B838C07	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_FF23835389	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO67_CKANDS_FFBB9C906C	B	opendata.gov.je	UNREACHABLE	2026-12-07: TLS connect: Recv failure: Connection reset by peer (twice per run)	marked down
+JO64_EUODS_07D238702A	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=5776 stored=5776	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_08EE94DF25	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=733 stored=733	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_0961B51DE3	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=2420 stored=2421	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_0CB0218B8D	A	odisse.santepubliquefrance.fr	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_0D7FE1A22F	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=405405 stored=405405	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_0E08A3DB9D	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_0ED709D18A	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_11598D42D4	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=19616 stored=19616	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_1340EE3364	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=12 stored=13	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_18F006CCF5	A	opendata.wuerzburg.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_1CD9A3B531	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_2567D0ADB0	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_28029E11E0	A	den-haag-opendata.opendatasoft.com	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_29213C84A1	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_3005631BB2	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=127400 stored=127401	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_3A577CE422	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_3AB235D599	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=478 stored=479	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_42008CA09F	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=2000 stored=2000; the records API stopped at 2,000 of 1,233,000, re-pointed to /exports/json with timeout 300 s: 1,233,000 of 1,233,000 stored in 378 s	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_44F306E86C	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=2000 stored=2002; the records API stopped at 2,000 of 70,028, re-pointed to /exports/json: 70,028 of 70,028	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_45CF6D4BDD	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=456 stored=457	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_46EA21F573	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=4422 stored=4423	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_4829BBE97A	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_51E05383FF	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_5296B72D83	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_53112639A1	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=4990 stored=4991	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_603B97766B	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=299 stored=300	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_6546294910	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=48 stored=48	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_66A4D68CB2	A	spenergynetworks.opendatasoft.com	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_6722A23378	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_701183C483	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_732B3D2CCB	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_7423FAD42D	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_7513D675B3	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=1283 stored=1284	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_771840A45D	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_80464E221F	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_8266AA4E3A	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_84366EFF89	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_89944FE10D	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_8F21C6F9B1	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_915F7C3CAD	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_9213870851	A	analisis.datosabiertos.jcyl.es	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_925FDE8A5C	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_941350D1AA	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_9538531A04	A	openenergyhub.ornl.gov	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_95BA03B196	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_976F63A0B8	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=26385 stored=26386	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_9AB64F9E7D	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_A692D161FF	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_A831CB85B9	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=1235 stored=1236	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_A92CEED72E	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=71 stored=71	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_AD92A94102	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_ADBDD59D59	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_AEA8DC79CE	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_AECC9EAA4D	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=53525 stored=53526	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_AF0D3C8B08	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_B135EDF323	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=181826 stored=181826	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_B14103EE69	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_B69E8D6F74	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=1015 stored=1016	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_B830F304D5	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_B880F6EBD2	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_BA0C1146AB	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=1235 stored=1236	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_BD391004ED	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=45 stored=45	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_C116229229	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=71 stored=72	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_C2593208D7	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=7 stored=8	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_C678E28FCC	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_C8ADCB63E0	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_CC4BF7EB77	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=973 stored=974	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_CE115423E8	A	spenergynetworks.opendatasoft.com	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	already in down-sources.tsv
+JO64_EUODS_CE1E47E7D5	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=1156 stored=1156	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_DBAE1CFFDF	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_E59DF2BAFB	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=5868 stored=5869	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_E7AB3FB694	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_EF089F55F5	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=2136 stored=2137	none: answers; re-tag with the pass 3 retry-hosts run
+JO64_EUODS_EFF0E751CF	A	opendata.rhein-kreis-neuss.de	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO64_EUODS_F1646931C6	B	anglet-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO64_EUODS_FC43CDEA98	B	data.teo-paysdelaloire.fr	WORKS	2026-12-07: HTTP 429 "Too many requests on the domain" daily call_limit 4000, reset_time 2026-12-08T00:00:00Z | 2026-12-08 after the daily 429 reset: engine run rc=0 records=837 stored=838	none: answers; re-tag with the pass 3 retry-hosts run
+JO65_EUODS_027E28BC2B	A	boulognebillancourt-seineouest.opendatasoft.com	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO65_EUODS_0F4F909D13	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_1043EA1E65	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_13A45F304C	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_13B2EF5184	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_1662154184	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_197FEF79D3	A	data.ameli.fr	MOVED	2026-12-07: old URL HTTP 404; data.ameli.fr dataset renamed risques-professionnels-sinistralite-par-region-carsat-maj; re-pointed, run: stored=1848	URL re-pointed
+JO65_EUODS_1A613E2469	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_1F6BFB8286	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_1FAB9CDE5E	B	bayonne-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_22B78626BE	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_23F70F3BEF	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_2827074555	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_283CB1F036	A	data.ameli.fr	MOVED	2026-12-07: old URL HTTP 404; data.ameli.fr dataset renamed risques-professionnels-arrets-de-travail-par-secteur-dactivite-naf-1-et-naf-5-maj; re-pointed, run: stored=33264	URL re-pointed
+JO65_EUODS_2E0C010902	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_2E71B9BF86	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_2EB52F14F9	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_3108F80AFA	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_3474C04CED	B	bayonne-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_3636705A40	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_3A8DA374DB	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_3B291ADB30	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_43781DD50E	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_44901EADD4	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_4AC3805203	A	data.ameli.fr	MOVED	2026-12-07: old URL HTTP 404; data.ameli.fr dataset renamed risques-professionnels-incapacites-permanentes-par-secteur-dactivite-naf-1-et-naf-5-maj; re-pointed, run: stored=33264	URL re-pointed
+JO65_EUODS_4C7B0C9337	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_4EC4ABFF35	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_534253E77C	B	ccharland.opendatasoft.com	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_53ECD55996	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_55CC36EEE5	B	urrugne-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_583CBF3556	A	dati.arpae.it	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO65_EUODS_5E01A1965F	B	bayonne-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_5E9C3E8007	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_62556D5C8C	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_62C8F8193C	B	begi-tourisme-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_652A9BB35F	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_68D2CBE7D1	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_6A6E5AEC0C	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_6BE52F50D6	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_6DA86C846E	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_7364E7BD74	A	data.sports.gouv.fr	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO65_EUODS_7B1D26E421	A	data.assuranceretraite.fr	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO65_EUODS_7E846AFB27	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_8037D1344F	B	begi-tourisme-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_804DBC1951	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_8414F7FD2A	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_8825B3314F	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_8BFF488E87	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_8F988D847E	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_97CE70D2AF	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_97F291C1E2	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_A3149C716C	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_A63EBE227C	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_A6EA189F65	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_AE956F886E	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_B366F37478	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_B76BC1617E	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_B7C92A01B9	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_B99EE8E60A	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_BCBC7B5B45	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_BECBC587F7	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_C07C5364F7	A	data.cnav.fr	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO65_EUODS_CD9C185CDF	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_CE1DAA96D6	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_D0867D5246	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_D55CFD9A83	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_D9EC87F1FA	B	saint-jean-de-luz-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_DC2767CECE	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_DC335CCA83	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_DDDD6A10DD	A	gpseo.opendatasoft.com	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	already in down-sources.tsv
+JO65_EUODS_DE2FDF2908	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_E2E0E7781C	B	data.biarritz.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_ECBBFBAF82	B	opendata.rcrc.gov.sa	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_EDCB5073C2	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_F1414B0264	B	www.opendata-paysbasque.fr	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_F23C299A7C	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO65_EUODS_F3454F7CD1	B	data.corangamite.vic.gov.au	AUTH401	2026-12-07: HTTP 401 empty body (the portal wants a login)	none (undecided)
+JO65_EUODS_F583393950	B	dataeko-opendatapaysbasque.opendatasoft.com	DOMAIN_GONE	2026-12-07: HTTP 404 page "This domain could not be found - Huwise" (the ODS platform has no portal of this name)	marked down
+JO65_EUODS_FD023B9741	B	zabal-agriculture.opendata-paysbasque.fr	NONJSON	2026-12-07: HTTP 200 HTML single-page app ("Pays Basque"), not the ODS API	marked down
+JO66_EUODS_7EF1D8CE23	A	opendata.cangt.fr	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; records endpoint answers HTTP 404 (dataset id no longer exists on the portal)	marked down
+JO66_SOCRATA_1C91DC140D	A	data.marincounty.gov	DEAD	2026-12-07: engine run twice (403, 403) and a direct read, HTTP 403; resource endpoint answers HTTP 403 "You must be logged in to access this resource" (dataset no longer public)	marked down
+JO67_SOCRATA_4799D3A836	A	data.honolulu.gov	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; resource endpoint answers HTTP 404 code dataset.missing	marked down
+JO67_SOCRATA_83DE88C85E	A	data.michigan.gov	DEAD	2026-12-07: engine run twice (non-JSON, non-JSON) and a direct read, HTTP non-JSON; resource endpoint answers a 302 to hub.arcgis.com/legacy (portal migrated off Socrata), body not JSON	marked down
+JO67_SOCRATA_9A2869EDE5	A	data.montgomerycountymd.gov	DEAD	2026-12-07: engine run twice (403, 403) and a direct read, HTTP 403; resource endpoint answers HTTP 403 "You must be logged in to access this resource" (dataset no longer public)	marked down
+JO67_SOCRATA_C4F960DFD0	A	data.honolulu.gov	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; resource endpoint answers HTTP 404 code dataset.missing	marked down
+JO67_SOCRATA_CD015DC398	A	datainsights.encinitasca.gov	DEAD	2026-12-07: engine run twice (404, 404) and a direct read, HTTP 404; resource endpoint answers HTTP 404 code dataset.missing	marked down

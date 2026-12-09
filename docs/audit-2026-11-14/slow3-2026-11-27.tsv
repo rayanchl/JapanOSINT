@@ -1,0 +1,4 @@
+id	verdict	shell_rc	sched_rc	emitted	stored	db_rows	available	secs	note
+socrata-sf-business-registrations	SINK_MISMATCH	0	0	311623	311423	311423	-1	753.5	run line says stored=311423 (1 of them notices), the database holds 311423 records for this source_id — a collector emitting under another id, or a bug
+hk-legco-hansard-speeches	OK	0	0	20000	20001	20000	20000	897.8	
+JO40_CNMKT_CSRC_LICENSING_RESULTS	SLOW	-1	0	-1	-1	31042	-1	1800.0	hit --timeout 1800.0s; 31042 rows already stored

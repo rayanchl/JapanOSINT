@@ -32,83 +32,16 @@
  * "ValueId": "..." }, ... ] } — one row per decodable attribute. We collect
  * the non-empty rows into a single intel_item keyed by the VIN. Only genuine
  * decoded values are emitted; if the API returns no usable values, empty. */
+/* NHTSA_VIN runs VEHICLE_LOOKUP's decode (vehicle_lookup.c) since 2026-12-07:
+ * the two rows asked vPIC the same question through two copies — this one
+ * decodevin (one row per variable), that one decodevinvalues (one flat
+ * object) — and the flat copy is the one kept, now storing every field
+ * (docs/osintsaas-port-audit-2026-12-07.tsv). Partial VINs (5..16) are still
+ * decoded; recalls and complaints stay VEHICLE_LOOKUP's. */
+int jo_vin_decode_run(const source_ctx *ctx, intel_sink *sink, const char *svc, int chain);
 static int nhtsa_vin(const source_ctx *ctx, intel_sink *sink, const char *vin) {
-  /* basic VIN shape guard (11–17 alnum, excluding I/O/Q by spec but be lax) */
-  size_t n = strlen(vin);
-  if (n < 5 || n > 17) { fprintf(stderr, "[NHTSA_VIN] entity not VIN-shaped\n"); return 0; }
-  for (const char *p = vin; *p; p++)
-    if (!isalnum((unsigned char)*p)) { fprintf(stderr, "[NHTSA_VIN] entity not VIN-shaped\n"); return 0; }
-
-  char *enc = jo_urlencode(vin);
-  if (!enc) return 0;
-  char url[512];
-  snprintf(url, sizeof url,
-    "https://vpic.nhtsa.dot.gov/api/vehicles/decodevin/%s?format=json", enc);
-  free(enc);
-
-  const char *hdrs[] = { "Accept: application/json",
-                         NULL };
-  char *body = jo_get(ctx, url, hdrs, "NHTSA_VIN");
-  if (!body) return jo_fail_rc(jo_last_status(), 1);
-  cJSON *root = cJSON_Parse(body);
-  free(body);
-  if (!root) return -1;
-
-  cJSON *results = cJSON_GetObjectItem(root, "Results");
-  if (!cJSON_IsArray(results)) { cJSON_Delete(root); return 0; }
-
-  cJSON *data = cJSON_CreateObject();
-  cJSON_AddStringToObject(data, "vin", vin);
-  int nfields = 0;
-  const char *make = NULL, *model = NULL, *year = NULL;
-  cJSON *r;
-  cJSON_ArrayForEach(r, results) {
-    const char *var = jo_sv(r, "Variable");
-    const char *val = jo_sv(r, "Value");
-    if (!var || !val) continue;
-    if (!strcmp(val, "Not Applicable") || !strcmp(val, "0")) continue;
-    cJSON_AddStringToObject(data, var, val);
-    if (!make  && !strcmp(var, "Make"))       make  = jo_sv(r, "Value");
-    if (!model && !strcmp(var, "Model"))      model = jo_sv(r, "Value");
-    if (!year  && !strcmp(var, "Model Year")) year  = jo_sv(r, "Value");
-    nfields++;
-  }
-  cJSON_AddStringToObject(data, "source", "NHTSA vPIC");
-  if (nfields == 0) { cJSON_Delete(data); cJSON_Delete(root); return 0; }
-  char *bj = cJSON_PrintUnformatted(data);
-
-  char title[256];
-  if (year || make || model)
-    snprintf(title, sizeof title, "%s %s %s (VIN %s)",
-             year ? year : "", make ? make : "", model ? model : "", vin);
-  else
-    snprintf(title, sizeof title, "VIN %s", vin);
-
-  cJSON *props = cJSON_CreateObject();
-  cJSON_AddStringToObject(props, "service", "NHTSA_VIN");
-  cJSON_AddStringToObject(props, "vin", vin);
-  if (make)  cJSON_AddStringToObject(props, "make", make);
-  if (model) cJSON_AddStringToObject(props, "model", model);
-  if (year)  cJSON_AddStringToObject(props, "year", year);
-  cJSON_AddBoolToObject(props, "success", 1);
-  jo_props_absorb(props, bj); char *pj = cJSON_PrintUnformatted(props);
-
-  intel_item it = {0};
-  it.remote_key      = vin;
-  it.title           = title;
-  it.summary         = make ? make : NULL;
-  it.body = bj;
-  it.lang            = "en";
-  it.link            = "https://vpic.nhtsa.dot.gov/decoder/";
-  it.record_type     = "nhtsa-vin";
-  it.properties_json = pj;
-  it.tags_json       = "[\"osint-search\",\"vehicle\",\"NHTSA_VIN\"]";
-  int emitted = (sink->emit(sink, &it) >= 0) ? 1 : 0;
-
-  cJSON_Delete(data); cJSON_Delete(props); cJSON_Delete(root);
-  free(bj); free(pj);
-  fprintf(stderr, "[NHTSA_VIN] emitted %d\n", emitted);
-  return emitted;
+  (void)vin;
+  return jo_vin_decode_run(ctx, sink, "NHTSA_VIN", 0);
 }
 
 /* ---- generic scrape helper: fetch a result page and emit its anchors ---- *

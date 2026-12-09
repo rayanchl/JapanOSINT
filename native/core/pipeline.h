@@ -11,8 +11,9 @@
  * run-summary row is written through the intel_sink (osint-search|run:<id>);
  * per-service rows already persisted live during dispatch (improvement over
  * the JS ingest-at-done). Entities flow into the graph via the sink's
- * standard NER hooks; the explicit seed→discovered pivot_discovered edge
- * (searchIngest.js) IS written — see pipeline.c's es_add_relationship() call.
+ * standard NER hooks; the per-finding reported_by edge (record_findings_graph; it
+ * replaced searchIngest.js's seed→discovered pivot_discovered edge on
+ * 2026-12-07) is written there.
  * (An older note here claimed this was a follow-up blocked on a missing
  * entity-write API. That was wrong twice over: entitystore.h has always been
  * the write surface, and only entityapi.h — the HTTP READ api — lacked one.

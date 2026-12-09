@@ -712,6 +712,24 @@ typedef struct hp_source {
    * from the start for one refused page is the wrong trade. Appended last. */
   const char *index_capture;
   int         snapshot;
+  /* `path=value:outcome[,path=value:outcome…]` (2026-12-07) — the record
+   * DECLARES its outcome (core/result_judge.h) when the field at `path` (the
+   * flattened record's own dotted name, matched exactly) renders exactly as
+   * `value` — a JSON number, bool or null as written: `0`, `false`, `null`.
+   * `outcome` is `data`, `empty` or `not_obtained`. The record is still
+   * stored, whole (rule 2); it carries `"jo_outcome"`, which the judge takes
+   * at its word. First matching entry wins; a value cannot contain `,`.
+   *
+   * For an upstream that answers "nothing" or "error" AS a record, which the
+   * judge's structural fallback reads as data: IIJ IHR answers an origin AS
+   * that announces nothing with `{"count":0,"results":[]}`, stored as one
+   * record (`count=0:empty`); mastersindia answers a value that is not a
+   * GSTIN with `{"error":true,"message":"paramter missing"}`
+   * (`error=true:not_obtained`). Both are in the recorded pivot sweeps of
+   * 2026-12-04 and 12-06. A malformed spec stamps nothing and fails hptest's
+   * walk over every registered row (hp_outcome_when_check). Off when NULL.
+   * Appended last. */
+  const char *outcome_when;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
@@ -768,6 +786,10 @@ const hp_source *hp_spec_get(const char *id);
 int hp_want_matches(hp_want w, const char *entity);
 const char *hp_want_label(hp_want w);
 
+/* 1 when `spec` is a well-formed `outcome_when` (see hp_source), else 0 with
+ * the first problem in `why` (may be NULL). NULL and "" are well-formed (off). */
+int hp_outcome_when_check(const char *spec, char *why, size_t cap);
+
 /* XML text → the characters it denotes, in place: unwraps every CDATA section
  * (payload verbatim), decodes the five predefined entities and numeric
  * character references to UTF-8, leaves anything undecodable literal, never
@@ -775,6 +797,11 @@ const char *hp_want_label(hp_want w);
  * hand-written feed parser can call the same decoder the XML record path
  * uses. Text with no '&' and no '<' is untouched. */
 void hp_xml_decode(char *s);
+
+/* How many JSON pages hp_run_json read as a stream of records instead of one
+ * tree (see hp_run_json_stream in hpengine.c). Tests read it to prove which
+ * path ran; nothing else should. */
+long hp_json_streamed_pages(void);
 
 /* Declare + register a table in one line at the bottom of a collector file. */
 #define HP_REGISTER_TABLE(TBL)                                                \

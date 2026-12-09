@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LuRefreshCw, LuSearch } from 'react-icons/lu';
 import { api } from '../../api/client.js';
@@ -7,7 +7,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { Page, Card, Pill, Button, Input, Select, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, cx } from '../ui/kit.jsx';
 import SourcesPanel from '../panels/SourcesPanel.jsx';
 import Typeahead from '../ui/Typeahead.jsx';
-import RunControl, { isPivotKind } from './RunControl.jsx';
+import RunControl, { isEntityPivot } from './RunControl.jsx';
 import { relativeTime } from '../../utils/time.js';
 import CadenceCard from './CadenceCard.jsx';
 import { useAuthOptional } from '../../auth/AuthContext.jsx';
@@ -36,6 +36,17 @@ export function writeFilters(f) {
     sp.set(k, v === true ? '1' : String(v));
   }
   return sp;
+}
+
+/* How many choices a typeahead lists at once; the footer says how many more
+ * the server holds, so a bounded list never reads as the whole set. */
+export const CHOICE_LIMIT = 40;
+export function categoryOptions(j) {
+  return (Array.isArray(j?.data) ? j.data : []).map((c) => ({ value: c.key, label: c.key, sub: `${fmtCount(c.count)} sources` }));
+}
+export function categoryFooter(j) {
+  const total = j?.page?.total, n = Array.isArray(j?.data) ? j.data.length : 0;
+  return Number.isFinite(total) && total > n ? `${fmtCount(n)} of ${fmtCount(total)} categories shown — type to narrow` : null;
 }
 
 function Tile({ label, value, sub, tone }) {
@@ -145,7 +156,7 @@ function PivotFinder() {
                   <Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-sm text-osint-text hover:text-accent">{r.name || r.id}</Link>
                   <div className="font-mono text-[10px] text-osint-muted truncate">{r.id} · {r.kind}{r.category ? ` · ${r.category}` : ''}{(r.entity_types || []).length ? ` · for ${r.entity_types.join(', ')}` : ''}</div>
                 </div>
-                {isPivotKind(r.kind) && <RunControl source={{ id: r.id, kind: r.kind }} compact />}
+                {isEntityPivot(r) && <RunControl source={{ id: r.id, kind: r.kind, is_entity_pivot: r.is_entity_pivot }} compact />}
               </li>
             ))}
           </ul>
@@ -159,7 +170,9 @@ export default function SourcesListPage() {
   const [sp, setSp] = useSearchParams();
   const filters = useMemo(() => readFilters(sp), [sp]);
   const [draft, setDraft] = useState(filters.q || '');
-  useEffect(() => { setDraft(filters.q || ''); }, [filters.q]);
+  // The URL's q drives the box: re-seed the draft when it changes (derived while rendering).
+  const [draftQ, setDraftQ] = useState(filters.q || '');
+  if (draftQ !== (filters.q || '')) { setDraftQ(filters.q || ''); setDraft(filters.q || ''); }
   const [showProbe, setShowProbe] = useState(false);
   const [semantic, setSemantic] = useState(false);
 
@@ -174,6 +187,8 @@ export default function SourcesListPage() {
   // AuthContext exports that fact as `isPlatformAdmin` (never `isPlatformOperator`).
   const canEditCadence = auth?.isPlatformAdmin === true;
   const facets = list.meta?.facets;
+  // the registry's own count (search/collectors meta), not the status table's, which also carries the breach catalog
+  const registryTotal = list.meta?.registry_total ?? collectors.data?.meta?.registry_total ?? null;
 
   return (
     <Page wide title="Sources"
@@ -188,7 +203,7 @@ export default function SourcesListPage() {
 
       {summary.error && <ErrorNotice error={summary.error} title="Could not load the fleet summary" onRetry={summary.reload} />}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
-        <Tile label="Registered" value={sum ? fmtCount(sum.total) : NOT_MEASURED} sub={collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : undefined} />
+        <Tile label="Registered" value={registryTotal != null ? fmtCount(registryTotal) : NOT_MEASURED} sub={[collectors.data?.meta ? `${fmtCount(collectors.data.meta.total)} collectors` : null, sum && registryTotal != null && sum.total !== registryTotal ? `status tallies cover ${fmtCount(sum.total)} rows (incl. breach catalog)` : null].filter(Boolean).join(' · ') || undefined} />
         <Tile label="Online" value={sum ? fmtCount(sum.online) : NOT_MEASURED} tone="text-neon-green" sub="last run stored records" />
         <Tile label="Degraded" value={sum ? fmtCount(sum.degraded) : NOT_MEASURED} tone="text-accent" sub="last run stored nothing" />
         <Tile label="Offline" value={sum ? fmtCount(sum.offline) : NOT_MEASURED} tone="text-neon-red" sub="last run failed" />
@@ -210,13 +225,21 @@ export default function SourcesListPage() {
         <Typeahead label="Collector" value={filters.collector} clearLabel="all collectors" placeholder="all collectors — type to search" className="w-[220px]"
           onChange={(v) => set({ collector: v })}
           pathFor={(t) => `/api/collectors${t ? `?q=${encodeURIComponent(t)}` : ''}`}
+          note={(j) => { const n = Array.isArray(j?.data) ? j.data.length : 0; const t = j?.meta?.total ?? n; return n > 30 ? `showing 30 of ${fmtCount(t)} collectors — type to narrow` : null; }}
           pick={(j) => (Array.isArray(j?.data) ? j.data : []).slice(0, 30).map((c) => ({ value: c.key, label: c.label || c.key, sub: `${c.key}${c.sources != null ? ` · ${fmtCount(c.sources)} sources` : ''}` }))} />
-        <FacetSelect label="all categories" value={filters.category} onChange={(v) => set({ category: v })} facet={facets?.categories} />
+        {/* The search facet carries only the top 60 categories; this pages the
+            server's full list (GET /api/sources/category-values). */}
+        <Typeahead label="Category" value={filters.category} clearLabel="all categories" placeholder="all categories — type to search" className="w-[200px]"
+          onChange={(v) => set({ category: v })}
+          pathFor={(t) => `/api/sources/category-values?limit=${CHOICE_LIMIT}${t ? `&q=${encodeURIComponent(t)}` : ''}`}
+          pick={(j) => categoryOptions(j)}
+          note={(j) => categoryFooter(j)} />
         <FacetSelect label="all engines" value={filters.engine} onChange={(v) => set({ engine: v })} facet={facets?.engines} />
         <FacetSelect label="all kinds" value={filters.kind} onChange={(v) => set({ kind: v })} facet={facets?.kinds} />
         <FacetSelect label="all statuses" value={filters.status} onChange={(v) => set({ status: v })} facet={facets?.statuses} />
         {/* "broken" is every state that is not ok — one query, so a state added
             later cannot be missed by adding four counts together. */}
+        {filters.key && <Button size="sm" type="button" className="border-accent/40 text-accent font-mono" title="Only sources that need this credential (click to clear)" onClick={() => set({ key: '' })}>needs {filters.key} ✕</Button>}
         <FacetSelect label="all health" value={filters.health} onChange={(v) => set({ health: v })} facet={facets?.healths} />
         <Button size="sm" type="button" aria-pressed={filters.kind === 'pivot'} className={cx(filters.kind === 'pivot' && 'border-accent/40 text-accent')} title="Entity pivots: sources you run with an entity" onClick={() => set({ kind: filters.kind === 'pivot' ? '' : 'pivot' })}>pivots only</Button>
         <Toggle on={Boolean(filters.has_items)} onChange={(v) => set({ has_items: v })} label="with items only" />

@@ -40,6 +40,7 @@ VJSON(cyb_bgpkit_broker, "cyb-bgpkit-broker", "BGPKIT Broker Latest MRT Files", 
  * at the shared page ceiling and discloses the remainder. Keyed on asn. */
 #include "_vjson_shapes.inc"
 #include "lib/jocore.h"
+#include "lib/joenv.h"
 static int run_cyb_caida_asrank(const source_ctx *c, intel_sink *s) {
   static const char *const ID = "cyb-caida-asrank";
   const int first = 1000;

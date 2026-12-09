@@ -1,4 +1,5 @@
 #include "geojson.h"
+#include "pagewalk.h"
 #include "../core/url_override.h"
 #include "jsonlist.h"
 #include "feedlib.h"
@@ -337,308 +338,38 @@ int geojson_emit_doc(intel_sink *sink, const char *sid, cJSON *doc) {
   return f ? geojson_emit_features(sink, sid, f) : 0;
 }
 
-/* ── paged walk (see geojson.h) ──────────────────────────────────────────── */
+/* ── paged walk (see geojson.h) ───────────────────────────────────────────
+ * The decisions — ArcGIS's `exceededTransferLimit`, the server's own next link,
+ * a declared total with a cursor the URL already names, Socrata's
+ * `$limit`/`$offset`, the repeat guard, the ceiling, the failed-page ruling and
+ * the disclosure — live in lib/pagewalk.c (pw_next_page_geo, pw_walk_list),
+ * shared with the jsonlist and hpengine walks. What is peculiar to GeoJSON is
+ * here: where the features are, and how a page becomes rows. */
+typedef struct { intel_sink *sink; const char *id; http_client *http; int timeout_ms; } gj_paged;
 
-/* Truthy `exceededTransferLimit`, wherever ArcGIS chose to put it this time:
- * FeatureServer sets it at the top level, some MapServer builds nest it under
- * `properties`, and a few emit the string "true" rather than a JSON boolean. */
-static int gj_exceeded(cJSON *doc) {
-  const char *K = "exceededTransferLimit";
-  cJSON *v = cJSON_GetObjectItem(doc, K);
-  if (!v) {
-    cJSON *p = cJSON_GetObjectItem(doc, "properties");
-    if (p) v = cJSON_GetObjectItem(p, K);
-  }
-  if (!v) return 0;
-  if (cJSON_IsBool(v)) return cJSON_IsTrue(v);
-  if (cJSON_IsNumber(v)) return v->valueint != 0;
-  if (cJSON_IsString(v) && v->valuestring) return !strcasecmp(v->valuestring, "true");
-  return 0;
+static cJSON *gj_paged_fetch(void *ud, const char *url) {
+  gj_paged *x = ud;
+  return feed_get_json(x->http, url, x->timeout_ms);
 }
-
-/* The server's next link and its declared total: lib/pagewalk.c's
- * jo_next_link() and jo_declared_total(), shared with the other two walkers
- * since 2026-11-07. This file's own copies were the narrowest of the three:
- * gj_next_link read only `links[rel=next]` and handed a RELATIVE href to the
- * fetch unresolved, and gj_declared_total knew four spellings
- * (numberMatched, totalFeatures, matchedCount, count) — the last read
- * unconditionally, so a `count` that was only this page's size passed for
- * the upstream's total. Found by an audit that read every copy. */
-
-/* Cheap fingerprint of a page, to notice a cursor the server ignored. */
-static unsigned long long gj_page_fp(cJSON *features) {
-  unsigned long long h = 1469598103934665603ULL;
-  int n = features ? cJSON_GetArraySize(features) : 0;
-  h ^= (unsigned long long)n; h *= 1099511628211ULL;
-  for (int i = 0; i < n && i < 8; i++) {
-    char *s = cJSON_PrintUnformatted(cJSON_GetArrayItem(features, i));
-    if (!s) continue;
-    for (const char *p = s; *p; p++) { h ^= (unsigned char)*p; h *= 1099511628211ULL; }
-    free(s);
-  }
-  return h;
+static cJSON *gj_paged_records(void *ud, cJSON *doc) {
+  (void)ud;
+  cJSON *features = cJSON_IsArray(doc) ? doc : cJSON_GetObjectItem(doc, "features");
+  return cJSON_IsArray(features) ? features : NULL;
 }
-
-/* The page size this URL declares, or -1. Socrata `$limit` and ArcGIS
- * `resultRecordCount` are the common ones; the rest cover WFS and the generic
- * REST spellings. Only used to recognise a FULL page — never to invent a
- * cursor. */
-static long gj_declared_size(const char *url) {
-  static const char *const SIZE[] = { "$limit", "resultRecordCount", "limit",
-                                      "maxFeatures", "count", "per_page",
-                                      "page_size", "rows", NULL };
-  for (int i = 0; SIZE[i]; i++) {
-    long v = jsonlist_query_int(url, SIZE[i]);
-    if (v > 0) return v;
-  }
-  return -1;
+static int gj_paged_emit(void *ud, cJSON *doc, const unsigned long long *skip, int nskip) {
+  gj_paged *x = ud;
+  (void)skip; (void)nskip;
+  return geojson_emit_doc(x->sink, x->id, doc);
 }
 
 int geojson_emit_paged(intel_sink *sink, const char *source_id,
                        http_client *http, const char *url, int timeout_ms) {
-  /* The tree's ONE ceiling (jo_page_max, lib/pagewalk.c). This walk was the
-   * last one off it: a private 20 under $JO_GEOJSON_PAGE_MAX alone, so an
-   * operator's $JO_PAGE_MAX — the brake that bounds every other walk, in both
-   * directions — did not reach the ~300 VGEO rows (2026-11-07 audit). The old
-   * name is honoured as a legacy spelling, the way $JO_JSONLIST_PAGE_MAX is,
-   * and $JO_PAGE_MAX wins when both are set. */
-  int page_max = jo_page_max("JO_GEOJSON_PAGE_MAX");   /* exhaustive-ok: page-walk ceiling; an early stop is disclosed as a collector-truncation-notice */
-
-  /* Plan against the URL that will ACTUALLY be fetched — see the same note in
-   * jsonlist_emit_paged(). An operator-approved offset parameter lives only in
-   * the overridden url, so planning off the compile-time one would leave the
-   * walk reading a single page of an endpoint we just made paginable. */
-  char *page_url = strdup(url_override_apply(url));
-  if (!page_url) return -1;
-
-  int total = 0, pages = 0, truncated = 0;
-  long fetched = 0;   /* features handed over on pages that were not repeats */
-  int full_unadvanced = 0;   /* last page full, and nothing lets us ask for more */
-  long available = -1;
-  unsigned long long prev_fp = 0;
-  int repeated = 0;
-
-  /* A later page that failed — see the same block in jsonlist_emit_paged():
-   * its page, status and URL are disclosed, rather than filing it as a page
-   * ceiling that was never reached. */
-  int failed = 0, failed_page = 0;
-  long failed_status = FEED_ST_UNKNOWN;
-  char *failed_url = NULL;
-
-  for (; pages < page_max && page_url; pages++) {
-    feed_last_json_status_reset();
-    cJSON *doc = feed_get_json(http, page_url, timeout_ms);
-    if (!doc) {
-      /* Page 1 answered the upstream's own "nothing matched" (a 204, or a 404
-       * whose body says so — FDSN's `nodata`): rule 1's honest empty, rc 0,
-       * no notice (feed_status_body_is_declared_empty, 2026-11-07). */
-      if (pages == 0 && feed_status_declared_empty(feed_last_json_status())) {
-        fprintf(stderr, "[%s] the upstream answered with its own no-data "
-                        "status: an EMPTY result, not a refusal\n", source_id);
-        free(page_url);
-        return 0;
-      }
-      /* A failed FIRST fetch is a dead endpoint and is the caller's to report.
-       * A failure mid-walk means we already hold real features: keep them, stop,
-       * and disclose the shortfall. */
-      if (pages == 0) { free(page_url); return -1; }
-      truncated = 1;
-      failed = 1;
-      failed_page = pages + 1;
-      failed_status = feed_last_json_status();
-      failed_url = strdup(page_url);
-      break;
-    }
-    cJSON *features = cJSON_IsArray(doc) ? doc : cJSON_GetObjectItem(doc, "features");
-    int got = cJSON_IsArray(features) ? cJSON_GetArraySize(features) : 0;
-    if (available < 0) available = jo_declared_total(doc, got, NULL, 0);
-
-    unsigned long long fp = gj_page_fp(features);
-    if (pages > 0 && got > 0 && fp == prev_fp) repeated = 1;
-    prev_fp = fp;
-
-    /* A page the walk has recognised as a re-serve is not emitted — the same
-     * rule jsonlist_emit_paged() adopted on 2026-09-05, when 129 flagged
-     * sources sat at an exact 1/2, 1/3 or 2/3 stored/emitted ratio because
-     * the repeat was emitted first and recognised after. This walk kept the
-     * old order, so a re-served page was re-emitted onto uids written one
-     * page earlier and counted into records_used (2026-11-07 audit). */
-    if (!repeated) {
-      total += geojson_emit_doc(sink, source_id, doc);
-      fetched += got;
-    }
-
-    char *next = NULL;
-    if (!repeated && got > 0) {
-      /* 1. the server said outright that it held features back */
-      if (gj_exceeded(doc)) {
-        long size = jsonlist_query_int(page_url, "resultRecordCount");
-        if (size <= 0) size = got;              /* it truncated at whatever it gave */
-        long cur = jsonlist_query_int(page_url, "resultOffset");
-        next = jsonlist_query_set(page_url, "resultOffset", (cur >= 0 ? cur : 0) + size);
-      }
-      /* 2. a next link, resolved against this page (jo_next_link) */
-      if (!next) next = jo_next_link(doc, page_url);
-      /* 3. the upstream's own total exceeds what we hold, and the URL already
-       *    names a cursor. No page size is required here: the remainder is the
-       *    server's arithmetic, not ours. */
-      if (!next && available > (long)total) {
-        static const char *const CURSORS[] = { "startIndex", "startindex",
-                                               "resultOffset", "offset", NULL };
-        for (int i = 0; CURSORS[i] && !next; i++) {
-          long cur = jsonlist_query_int(page_url, CURSORS[i]);
-          if (cur < 0) continue;               /* must already be declared */
-          next = jsonlist_query_set(page_url, CURSORS[i], cur + got);
-        }
-      }
-      /* 4. Socrata SODA: `$limit` declares the page size and `$offset` is the
-       *    cursor that goes with it. This is the case the disclosure below has
-       *    been NAMING since 2026-09-15 without being able to act on it — the
-       *    comment there cites Calgary air quality reading 400 of 3,725,365
-       *    rows. `$select=count(*)` on that dataset answered 3,752,809 when
-       *    this branch was written, so the shortfall is real and current.
-       *
-       *    Same reasoning as the `$limit`/`$offset` PAGERS entry in
-       *    lib/jsonlist.c, and it is here as well because this is the THIRD
-       *    record path: jsonlist, pagewalk and geojson each carry their own
-       *    copy of the paging rules, and fixing one has twice left the others
-       *    losing data. Gated on a FULL page, like every other advance here —
-       *    a short page is the upstream saying it is finished. */
-      if (!next) {
-        long size = jsonlist_query_int(page_url, "$limit");
-        if (size > 0 && got >= size) {
-          long cur = jsonlist_query_int(page_url, "$offset");
-          next = jsonlist_query_set(page_url, "$offset",
-                                    (cur >= 0 ? cur : 0) + size);
-        }
-      }
-    }
-    cJSON_Delete(doc);
-
-    /* A FULL page with no way to ask for the next one is not the end of the
-     * data. The walk above advances only ArcGIS `exceededTransferLimit`, a
-     * server link, or a cursor the URL already names, so a Socrata
-     * `.geojson?$limit=400` read one page and said nothing — Calgary air
-     * quality: 400 of 3,725,365 rows, no notice (measured 2026-09-15). The
-     * same disclosure jsonlist and pagewalk make; no cursor is guessed. */
-    {
-      long ds = gj_declared_size(page_url);
-      full_unadvanced = (!next && !repeated && got > 0 &&
-                         ((ds > 0 && got >= ds) || available > (long)total));
-    }
-
-    if (got <= 0 || repeated) { free(next); break; }
-    free(page_url);
-    page_url = next;
-    if (pages + 1 >= page_max && page_url) truncated = 1;
-  }
-  free(page_url);
-
-  /* THE DECLARED-SHORT TRIGGER, which jsonlist_emit_paged() gained on
-   * 2026-10-24 and this walk did not: the upstream's own total exceeds what
-   * the walk fetched, and nothing above noticed — because the walk ended on
-   * the repeat guard or an EMPTY page, both of which `break` before
-   * `truncated` or `full_unadvanced` can be set. A FeatureCollection that says
-   * `numberMatched: 9079` and re-serves its first page to every offset read
-   * one page and filed nothing. It cannot cry wolf: a walk that read
-   * everything has available <= total. (2026-11-07 audit, "look for the
-   * other copies".) */
-  /* Compared on what was FETCHED, as jsonlist does: a feature the emitter
-   * skipped (not an object) was still handed over, and `total` also counts a
-   * repeated page's re-emit, which is not progress. */
-  int declared_short = !failed && !truncated && !full_unadvanced &&
-                       available >= 0 && available > fetched;
-
-  if (truncated || full_unadvanced || declared_short) {
-    cJSON *p = cJSON_CreateObject();
-    cJSON_AddStringToObject(p, "source_id", source_id);
-    cJSON_AddStringToObject(p, "endpoint", url);
-    cJSON_AddNumberToObject(p, "records_used", total);
-    if (available >= 0) {
-      cJSON_AddNumberToObject(p, "records_available", available);
-      cJSON_AddStringToObject(p, "records_available_basis",
-                              "upstream declared this total");
-    }
-    else cJSON_AddStringToObject(p, "records_available",
-                                 "unknown — upstream declared no total");
-    cJSON_AddNumberToObject(p, "pages_read", pages);
-    cJSON_AddNumberToObject(p, "page_ceiling", page_max);
-    /* FALSE on the declared-short path: the walk held no next page when it
-     * stopped, so the authoritative signal is records_available against
-     * records_used — jsonlist's rule. */
-    cJSON_AddBoolToObject(p, "more_pages_pending", declared_short ? 0 : 1);
-    /* The failing page and the ceiling, in lib/pagewalk.c's words (shared
-     * with pw_walk and jsonlist_emit_paged since 2026-11-07): a failed page
-     * used to read "needs a per-host minimum gap" whatever it answered, and a
-     * ceiling stop "raise $JO_GEOJSON_PAGE_MAX" although $JO_PAGE_MAX wins. */
-    char fdesc[96] = "", freason[400] = "", ffix[400] = "";
-    char cwhy[200] = "", cfix[400] = "";
-    jo_page_ceiling_describe(page_max, 0, "JO_GEOJSON_PAGE_MAX",
-                             cwhy, sizeof cwhy, cfix, sizeof cfix);
-    if (failed) {
-      feed_status_describe(failed_status, fdesc, sizeof fdesc);
-      cJSON_AddNumberToObject(p, "failed_page", failed_page);
-      cJSON_AddNumberToObject(p, "failed_page_status", (double)failed_status);
-      cJSON_AddStringToObject(p, "failed_page_url", failed_url ? failed_url : "");
-      pw_cut_describe(failed_page, failed_status, freason, sizeof freason,
-                      ffix, sizeof ffix);
-    }
-    cJSON_AddStringToObject(p, "reason", failed ? freason : truncated
-      ? cwhy
-      : declared_short
-      ? "the walk ended without reaching the upstream's own declared total — "
-        "either it re-served a page it had already given (the repeat guard) or "
-        "it answered an empty page, so the remainder was never requested"
-      : "the last page came back full (or the upstream declared more than was "
-        "read) and neither the response nor this URL offers a way to ask for "
-        "the next page, so features may remain unread");
-    cJSON_AddStringToObject(p, "remedy", failed
-      ? ffix
-      : truncated
-      ? cfix
-      : declared_short
-      ? "check whether the cursor this URL carries is honoured (send it twice "
-        "with different values and compare feature ids) and whether the layer "
-        "needs a stable order (orderByFields / sortBy on its own id) — see "
-        "docs/SOURCE_EXHAUSTIVENESS.md"
-      : "give this source a cursor the walk can advance (for Socrata: $offset "
-        "with a stable $order=:id) — see docs/SOURCE_EXHAUSTIVENESS.md");
-    char *pj = cJSON_PrintUnformatted(p);
-    cJSON_Delete(p);
-    char title[256];
-    if (failed && available >= 0)
-      snprintf(title, sizeof title, "%s used %d of %ld available features — "
-               "page %d answered %s", source_id, total, available, failed_page, fdesc);
-    else if (failed)
-      snprintf(title, sizeof title, "%s used %d features — page %d answered %s",
-               source_id, total, failed_page, fdesc);
-    else if (available >= 0)
-      snprintf(title, sizeof title, "%s used %d of %ld available features",
-               source_id, total, available);
-    else if (truncated)
-      snprintf(title, sizeof title,
-               "%s used %d features and stopped at the page ceiling", source_id, total);
-    else
-      snprintf(title, sizeof title, "%s used %d features; the last page was full "
-               "and this URL has no cursor to ask for more", source_id, total);
-    intel_item note = {0};
-    note.remote_key      = "truncation";
-    note.title           = title;
-    note.lang            = "en";
-    note.record_type     = "collector-truncation-notice";
-    note.properties_json = pj ? pj : "{}";
-    note.tags_json       = "[\"truncation-notice\"]";
-    sink->emit(sink, &note);
-    free(pj);
-  }
-
-  if (pages > 1 || truncated || full_unadvanced || declared_short)
-    fprintf(stderr, "[%s] emitted %d across %d page(s)%s\n",
-            source_id, total, pages,
-            failed ? " (TRUNCATED: a later page failed)"
-            : truncated ? " (TRUNCATED)"
-            : full_unadvanced ? " (TRUNCATED: full last page, no cursor)"
-            : declared_short ? " (SHORT of the upstream's declared total)" : "");
-  free(failed_url);
-  return total;
+  /* Plan against the URL that will ACTUALLY be fetched — an operator-approved
+   * offset parameter lives only in the overridden url, so planning off the
+   * compile-time one would leave the walk reading a single page of an endpoint
+   * we just made paginable. */
+  gj_paged x = { sink, source_id, http, timeout_ms };
+  pw_list_ops ops = { &x, gj_paged_fetch, gj_paged_records, gj_paged_emit };
+  return pw_walk_list(PW_FLAVOR_GEO, sink, source_id, url_override_apply(url), url,
+                      "JO_GEOJSON_PAGE_MAX", &ops);
 }

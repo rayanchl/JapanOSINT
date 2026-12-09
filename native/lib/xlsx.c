@@ -23,6 +23,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "joenv.h"
 
 /* ── growable byte buffer ─────────────────────────────────────────────────── */
 typedef struct { char *p; size_t n, cap; } xb;
@@ -347,9 +348,8 @@ static void parse_ref(const char *r, unsigned *col, unsigned *row) {
  * either, so the machine's memory is the bound. Set the variable to have one.
  * The upload path does not come here (core/docmeta.c reads its own). */
 static size_t max_bytes(void) {
-  const char *e = getenv("JO_XLSX_MAX_BYTES");
-  if (e && *e) { long long v = atoll(e); if (v > 0) return (size_t)v; }
-  return SIZE_MAX;
+  long long v = jo_env_ll_strict("JO_XLSX_MAX_BYTES", 0, 1, LLONG_MAX);
+  return v > 0 ? (size_t)v : SIZE_MAX;
 }
 
 /* Bytes `s` occupies as one CSV cell (quote doubling and the wrapping quotes
@@ -363,9 +363,8 @@ static size_t csv_cell_cost(const char *s) {
 }
 
 static size_t max_cells(void) {                      /* unset: no ceiling, as above */
-  const char *e = getenv("JO_XLSX_MAX_CELLS");
-  if (e && *e) { long long v = atoll(e); if (v > 0) return (size_t)v; }
-  return SIZE_MAX;
+  long long v = jo_env_ll_strict("JO_XLSX_MAX_CELLS", 0, 1, LLONG_MAX);
+  return v > 0 ? (size_t)v : SIZE_MAX;
 }
 
 /* RFC 4180: quote when the cell holds the delimiter, a quote, CR or LF. */

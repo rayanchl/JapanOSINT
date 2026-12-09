@@ -9,7 +9,7 @@
 #include "media.h"                    /* media_phash_distance */
 #include "../lib/vecindex.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include <math.h>
 #include <stdint.h>
@@ -237,14 +237,14 @@ char *camera_dupes_route(db_handle *db, const char *tenant, const char *id,
   if (!is_operator) return err_json(status, 403, "Platform operator role required");
   int limit = DUP_LIMIT_DEFAULT, offset = 0;
   {
-    struct mg_str s = mg_str(qs ? qs : "");
+    hs_str s = hs_cstr(qs ? qs : "");
     char b[24];
-    if (mg_http_get_var(&s, "limit", b, sizeof b) > 0) {
+    if (hs_get_var(&s, "limit", b, sizeof b) > 0) {
       char *end = NULL; long v = strtol(b, &end, 10);
       if (!end || *end || v < 1) return err_json(status, 400, "limit must be a positive integer");
       limit = v > DUP_LIMIT_MAX ? DUP_LIMIT_MAX : (int)v;
     }
-    if (mg_http_get_var(&s, "offset", b, sizeof b) > 0) {
+    if (hs_get_var(&s, "offset", b, sizeof b) > 0) {
       char *end = NULL; long v = strtol(b, &end, 10);
       if (!end || *end || v < 0) return err_json(status, 400, "offset must be a non-negative integer");
       offset = (int)v;

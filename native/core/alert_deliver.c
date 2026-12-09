@@ -37,6 +37,7 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#include "lib/joenv.h"
 
 #define MAX_ATTEMPTS   5
 #define DRAIN_BATCH    50
@@ -179,8 +180,14 @@ static void deliver_webhook(const char *url, const char *secret,
   http_response res = {0};
   /* retries=0: the alert_deliveries ladder owns retry, so one wire attempt
    * per ledger attempt — otherwise "attempt 3" would mean 9 real POSTs. */
+  /* Only the status is read; the body is thrown away. 1 MiB keeps a hostile
+   * endpoint from streaming into memory while a chatty 2xx page still lands
+   * (an over-cap body aborts the transfer, which would read as a failed
+   * delivery and be retried). */
+  size_t prev_ceil = http_download_cap_set(1024u * 1024u);
   int hard = http_request_strict(c, "POST", url, hdrs, body, strlen(body),
                                  WEBHOOK_TIMEOUT_MS, 0, 0, &res);
+  http_download_cap_set(prev_ceil);
   o->http_code = res.status;
   if (hard || res.status == 0) {
     o->status = "failed";
@@ -499,9 +506,7 @@ typedef struct {
 } pending_event;
 
 static void enqueue_pending(db_handle *db) {
-  long lookback = 3600;
-  const char *lb = getenv("JO_ALERT_DELIVER_LOOKBACK_SEC");
-  if (lb && *lb) { long v = strtol(lb, NULL, 10); if (v >= 60) lookback = v; }
+  long lookback = jo_env_long_strict("JO_ALERT_DELIVER_LOOKBACK_SEC", 3600, 60, LONG_MAX);
   char horizon[48];
   snprintf(horizon, sizeof horizon, "-%ld seconds", lookback);
 
@@ -695,12 +700,7 @@ static void *deliver_thread(void *arg) {
     fprintf(stderr, "[alert-deliver] cannot open its own DB connection; delivery off\n");
     return NULL;
   }
-  int interval = 5;
-  const char *iv = getenv("JO_ALERT_DELIVER_INTERVAL_SEC");
-  if (iv && *iv) {
-    long v = strtol(iv, NULL, 10);
-    if (v >= 1 && v <= 300) interval = (int)v;
-  }
+  int interval = jo_env_int_strict("JO_ALERT_DELIVER_INTERVAL_SEC", 5, 1, 300);
   while (!g_stop) {
     enqueue_pending(&own);
     drain_once(&own);

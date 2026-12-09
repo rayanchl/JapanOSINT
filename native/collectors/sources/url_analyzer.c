@@ -21,6 +21,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* The verdict fields, present ONLY when a reputation source (URLScan.io)
+ * answered — see the audit note in run(). Pinned by
+ * tests/unit/test_url_analyzer.c. */
+static void url_add_verdict(cJSON *data, int urlscan_ok, int is_mal, int score,
+                            const char *verdict) {
+  if (urlscan_ok) {
+    cJSON_AddBoolToObject(data, "is_malicious", is_mal);
+    cJSON_AddNumberToObject(data, "score", score);
+    cJSON_AddStringToObject(data, "score_basis",
+      "in-tree weights over URLScan's verdict, HTTP status, scheme and Server header");
+    cJSON_AddStringToObject(data, "verdict", verdict);
+  } else {
+    cJSON_AddStringToObject(data, "reputation",
+      "not checked: URLScan.io did not answer; this record is the direct fetch only");
+  }
+}
+
 /* "^(?:https?://)?(?:www\.)?([^:/\s]+)" — extract host. */
 static void extract_domain(const char *url, char *out, size_t cap) {
   const char *p = url;
@@ -113,7 +130,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int direct_ok = 0;
   if (!urlscan_ok) {
     http_response hr = {0};
-    int hc = http_request(ctx->http, "GET", url, NULL, NULL, 0, 15000, 1, &hr);
+    /* The query's own URL: the strict ruleset, every hop re-judged (audit
+     * 2026-12-07 — a URL typed into a search is a destination we did not choose). */
+    int hc = http_request_strict(ctx->http, "GET", url, NULL, NULL, 0, 15000, 1, 1, &hr);
     if (hc == 0) {
       direct_ok = 1;
       http_status = (int)hr.status;
@@ -167,31 +186,40 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (title) cJSON_AddStringToObject(data, "title", title);
   if (!urlscan_ok)
     cJSON_AddNumberToObject(data, "content_length", (double)content_length);
-  cJSON_AddBoolToObject(data, "is_malicious", is_mal);
-  cJSON_AddBoolToObject(data, "is_phishing", is_phish);
-  cJSON_AddBoolToObject(data, "is_suspicious", is_susp);
-  cJSON_AddNumberToObject(data, "score", score);
-  cJSON_AddStringToObject(data, "verdict", verdict);
+  /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). When
+   * URLScan did not answer, the port still wrote is_malicious:false,
+   * is_phishing:false, a score and a verdict ("LOW_RISK" for
+   * https://example.com, "SAFE" for any https 200 with a Server header) —
+   * a clean bill from no reputation source, the OSINTsaas CLEAR-without-a-
+   * list defect. And is_phishing was never computed by anything: it was
+   * false on every row. Now a verdict exists only when URLScan answered;
+   * otherwise the record is what the direct fetch observed and says the
+   * reputation was not checked. is_phishing is gone. */
+  url_add_verdict(data, urlscan_ok, is_mal, score, verdict);
+  if (is_susp) cJSON_AddBoolToObject(data, "suspicious_phrases_on_page", 1);
   char *bj = cJSON_PrintUnformatted(data);
 
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", "URL_ANALYZER");
   cJSON_AddStringToObject(props, "domain", info_domain);
-  cJSON_AddBoolToObject(props, "is_malicious", is_mal);
-  cJSON_AddStringToObject(props, "verdict", verdict);
+  if (urlscan_ok) {
+    cJSON_AddBoolToObject(props, "is_malicious", is_mal);
+    cJSON_AddStringToObject(props, "verdict", verdict);
+  }
   char *pj = cJSON_PrintUnformatted(props);
 
   char rk[300]; snprintf(rk, sizeof rk, "url:%s", url);
-  /* Title: domain + verdict from the real fetch. */
   char title2[400];
   snprintf(title2, sizeof title2, "%s — %s",
-           info_domain[0] ? info_domain : url, is_mal ? "malicious" : verdict);
+           info_domain[0] ? info_domain : url,
+           !urlscan_ok ? "fetched, reputation not checked"
+                       : is_mal ? "malicious" : verdict);
 
   intel_item it = {0};
   it.remote_key      = rk;
   it.title           = title2;
   it.body            = bj;
-  it.summary         = is_mal ? "URL malicious" : "URL analyzed";
+  it.summary         = !urlscan_ok ? "URL fetched" : is_mal ? "URL malicious" : "URL analyzed";
   it.record_type     = "osint_service_result";
   it.properties_json = pj;
   it.tags_json       = "[\"osint-search\",\"URL_ANALYZER\"]";
