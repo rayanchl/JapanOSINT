@@ -1,4 +1,5 @@
 /* core/osint_dispatch.c — see header. Registry-filtered OSINT dispatcher. */
+#include "lib/joclock.h"
 #include "osint_dispatch.h"
 #include "thresholds.h"         /* operator-tunable similarity cut-offs */
 #include "httpclient.h"
@@ -1299,8 +1300,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
       snprintf(out->host, sizeof out->host, "%s", h ? h : "");
       out->http_status = http_client_host_status(http, pick);
     }
-    time_t now = time(NULL); struct tm g; gmtime_r(&now, &g);
-    strftime(out->observed_at, sizeof out->observed_at, "%Y-%m-%dT%H:%M:%SZ", &g); }
+    jo_iso_now_s(out->observed_at, sizeof out->observed_at); }
   out->run_rc = rc; out->emitted = ds.n_emit; out->refused = ds.n_refused;
   out->hosts = hosts; out->hosts_ok = hosts_ok;
   /* House rule 4d at run time: did the upstream answer THE QUESTION, or hand
