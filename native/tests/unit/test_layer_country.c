@@ -14,6 +14,7 @@
 #include "../../core/countrygeo.h"
 #include "../../core/layer_country.h"
 #include "../../core/miscapi.h"
+#include "../../core/layertab.h"
 #include "../../core/db.h"
 #include "../../third_party/cJSON.h"
 #include "../../third_party/sqlite3.h"
@@ -152,7 +153,10 @@ int main(void) {
   assert(js);
   cJSON *arr = cJSON_Parse(js);
   assert(cJSON_IsArray(arr));
-  cJSON *cam = layer_by_id(arr, "jp-cam-discovery");
+  /* whichever layer the resolver files cam-curated-jp under (first match) */
+  const char *cam_lid = layertab_layer_for_source("cam-curated-jp");
+  assert(cam_lid);
+  cJSON *cam = layer_by_id(arr, cam_lid);
   assert(cam);
   cJSON *cc = cJSON_GetObjectItem(cam, "countries");
   assert(cJSON_GetArraySize(cc) == 1 && !strcmp(cJSON_GetArrayItem(cc, 0)->valuestring, "JP"));
@@ -172,7 +176,7 @@ int main(void) {
   sqlite3_exec(db.h, "DELETE FROM intel_items WHERE source_id IN ('cam-curated-jp','lc-test-src');"
                      "DELETE FROM geo_country_tally;", NULL, NULL, NULL);
   db_close(&db);
-  printf("  /api/layers: curated JP layer, unseen global rt-* layer, keys on every layer: ok\n");
+  printf("  /api/layers: resolved JP layer, unseen global rt-* layer, keys on every layer: ok\n");
   printf("test_layer_country: ok\n");
   return 0;
 }
