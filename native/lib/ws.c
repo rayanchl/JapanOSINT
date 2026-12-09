@@ -86,6 +86,31 @@ static int ws_http_form(const char *url, char *out, size_t cap) {
 
 int ws_collect(const char *url, const char *const *headers,
                 int window_ms, int max_msgs, ws_on_msg cb, void *ud) {
+  return ws_collect_send(url, headers, NULL, window_ms, max_msgs, cb, ud);
+}
+
+/* Send one whole text frame, looping over partial sends. 0 ok, -1 failed. */
+static int ws_send_text(CURL *c, curl_socket_t sock, const char *msg, long deadline) {
+  size_t len = strlen(msg), off = 0;
+  while (off < len) {
+    size_t sent = 0;
+    CURLcode r = curl_ws_send(c, msg + off, len - off, &sent, 0, CURLWS_TEXT);
+    if (r == CURLE_AGAIN) {
+      long remain = deadline - jo_wall_ms();
+      if (remain <= 0 || sock == CURL_SOCKET_BAD) return -1;
+      struct pollfd p = { sock, POLLOUT, 0 };
+      poll(&p, 1, (int)(remain > 1000 ? 1000 : remain));
+      continue;
+    }
+    if (r != CURLE_OK) return -1;
+    off += sent;
+  }
+  return 0;
+}
+
+int ws_collect_send(const char *url, const char *const *headers,
+                    const char *first_msg, int window_ms, int max_msgs,
+                    ws_on_msg cb, void *ud) {
   if (!url || !cb) return -1;
   if (window_ms <= 0) window_ms = 8000;
   g_oversize_dropped = 0;
@@ -139,6 +164,14 @@ int ws_collect(const char *url, const char *const *headers,
   curl_easy_getinfo(c, CURLINFO_ACTIVESOCKET, &sock);
 
   long deadline = jo_wall_ms() + window_ms;
+  /* A subscribe-on-open protocol (aisstream.io wants its APIKey + filters as
+   * the first frame within 3 s, or it closes) — a send that fails is a failed
+   * connection, not an empty stream. */
+  if (first_msg && ws_send_text(c, sock, first_msg, deadline) != 0) {
+    if (hl) curl_slist_free_all(hl);
+    curl_easy_cleanup(c);
+    return -1;
+  }
   int delivered = 0;
   ws_asm as;
   ws_asm_init(&as, ws_max_msg());
