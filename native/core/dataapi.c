@@ -530,10 +530,7 @@ static void src_tab_free(src_tab *t) {
   free(t->ids); free(t->slot);
 }
 
-static long long now_ms(void) {
-  struct timeval tv; gettimeofday(&tv, NULL);
-  return (long long)tv.tv_sec * 1000 + tv.tv_usec / 1000;
-}
+static long long now_ms(void) { return jo_mono_ms(); }   /* durations only */
 
 /* Build the grouping of `where` into `e` (fields other than layer/count/maxrow
  * filled here). 0 on success. */
@@ -947,8 +944,7 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
       }
       cJSON_AddNumberToObject(fz, "build_ms", (double)pg.build_ms);
       cJSON_AddNumberToObject(fz, "page_ms", (double)page_ms);
-      char bt[40]; struct tm tm; gmtime_r(&pg.built, &tm);
-      strftime(bt, sizeof bt, "%Y-%m-%dT%H:%M:%SZ", &tm);
+      char bt[40]; jo_iso_epoch_s(pg.built, bt, sizeof bt);
       cJSON_AddStringToObject(fz, "built_at", bt);
     } else {
       cJSON_AddStringToObject(fz, "note",

@@ -4,6 +4,7 @@
 #include "entity_fusion.h"
 #include "layertab.h"
 #include "camera_feed.h"
+#include "../lib/joclock.h"
 #include <arpa/inet.h>
 #include <ctype.h>
 #include <math.h>
@@ -886,9 +887,8 @@ cJSON *fusion_merge(const fusion_rule *rule, cJSON *const *members, int n,
     if (uid) cJSON_AddStringToObject(pf, "uid", uid); else cJSON_AddNullToObject(pf, "uid");
     if (sid) cJSON_AddStringToObject(pf, "source_id", sid); else cJSON_AddNullToObject(pf, "source_id");
     if (moving && t[primary] >= 0) {
-      char iso[40]; time_t tt = (time_t)t[primary]; struct tm tm;
-      gmtime_r(&tt, &tm);
-      strftime(iso, sizeof iso, "%Y-%m-%dT%H:%M:%SZ", &tm);
+      char iso[40];
+      jo_iso_epoch_s((time_t)t[primary], iso, sizeof iso);
       cJSON_AddStringToObject(pf, "at", iso);
     } else {
       cJSON_AddNullToObject(pf, "at");
