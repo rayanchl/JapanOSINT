@@ -1,0 +1,368 @@
+# CKAN paging check, 2026-12-09, batches 75-80 (seed 20261209). mid: a random 300 of the
+# tables declaring 3,000-20,000 rows, one engine run each with the default page ceiling (20
+# pages of 1,000): FULL = stored == distinct == declared. big: 30 tables of 20,001-70,000
+# rows and 30 over 70,000, four runs on one database: RESUMES = each run stored 20,000 more
+# distinct rows (capped at the table's size), resuming at the stored offset. Result: 60/60
+# RESUMES, 291/300 FULL; the 9 others are explained in follow_up (7 upstream changes or a
+# refused parallel run, all read in full on a rerun; 1 table grown; 1 deleted upstream).
+kind	id	portal	declared	verdict	rc	stored	distinct	expected	log	follow_up
+mid	JO77_CKAN_88072B74A5	https://data.gov.lv	5001	FULL	0	5001	5001			
+mid	JO78_CKAN_5F712B5839	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO78_CKAN_D217AB873D	https://data.gov.lv	4024	FULL	0	4024	4024			
+mid	JO80_CKAN_7DA9BE3273	https://data.qld.gov.au	17520	FULL	0	17520	17520			
+mid	JO77_CKAN_6AE94CF65D	https://data.wprdc.org	5246	FULL	0	5246	5246			
+mid	JO77_CKAN_ECEADC8842	https://datosabiertos.navarra.es	12784	FULL	0	12784	12784			
+mid	JO75_CKAN_341ED2FDFD	https://data.milwaukee.gov	12230	FULL	0	12230	12230			
+mid	JO77_CKAN_1D0E20DF62	https://data.gov.lv	12240	FULL	0	12240	12240			
+mid	JO76_CKAN_B41D025DCB	https://opendata.hawaii.gov	8032	FULL	0	8032	8032			
+mid	JO76_CKAN_B1A1D4F33D	https://data.qld.gov.au	3373	FULL	0	3373	3373			
+mid	JO77_CKAN_0564D7CAE3	https://data.gov.il	5721	FULL	0	5721	5721			
+mid	JO77_CKAN_2E0A71E27A	https://datos.madrid.es	3009	FULL	0	3009	3009			
+mid	JO76_CKAN_69E358268C	https://data.ca.gov	10500	FULL	0	10500	10500			
+mid	JO77_CKAN_4FE6E52E53	https://data.ontario.ca	4231	FULL	0	4231	4231			
+mid	JO76_CKAN_9C20B40F76	https://data.gov.ie	7566	FULL	0	7566	7566			
+mid	JO78_CKAN_EF63D885E9	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO75_CKAN_5F8CDFCC16	https://opendata.muenchen.de	17856	FULL	0	17856	17856			
+mid	JO77_CKAN_6AC2A2E507	https://datos.madrid.es	6215	FULL	0	6215	6215			
+mid	JO80_CKAN_C52E4372E5	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO78_CKAN_9688D26BA4	https://datos.madrid.es	16245	FULL	0	16245	16245			
+mid	JO79_CKAN_02BA20332B	https://data.gov.lv	8500	FULL	0	8500	8500			
+mid	JO77_CKAN_353CEC483F	https://api.neso.energy	17525	FULL	0	17525	17525			
+mid	JO78_CKAN_C17A325AE2	https://catalog.data.metro.tokyo.lg.jp	12500	FULL	0	12500	12500			
+mid	JO77_CKAN_5FFB5958DB	https://data.gov.il	9314	FULL	0	9314	9314			
+mid	JO77_CKAN_19AFA3BB75	https://discover.data.vic.gov.au	4071	FULL	0	4071	4071			
+mid	JO78_CKAN_DC92AB6D0F	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO76_CKAN_55C4AE2D4B	https://admin.opendata.dk	9939	FULL	0	9939	9939			
+mid	JO79_CKAN_236D413081	https://data.virginia.gov	4838	FULL	0	4838	4838			
+mid	JO80_CKAN_E69EC86924	https://data.qld.gov.au	5246	FULL	0	5246	5246			
+mid	JO80_CKAN_C4B98218E8	https://catalogodatos.gub.uy	14296	FULL	0	14296	14296			
+mid	JO76_CKAN_00620E0732	https://datosabiertos.navarra.es	12784	FULL	0	12784	12784			
+mid	JO75_CKAN_E4447B0576	https://africaopendata.org	14301	FULL	0	14301	14301			
+mid	JO76_CKAN_DCE54FDDC9	https://data.opendevelopmentcambodia.net	12702	FULL	0	12702	12702			
+mid	JO78_CKAN_68D70D1D58	https://data.virginia.gov	3114	FULL	0	3114	3114			
+mid	JO77_CKAN_B4695B8DEE	https://ckan.pf-sapporo.jp	3751	FULL	0	3751	3751			
+mid	JO75_CKAN_4DE26BD2FD	https://data.gov.il	8832	FULL	0	8832	8832			
+mid	JO75_CKAN_828AD17ADF	https://data.zagreb.hr	8999	FULL	0	8999	8999			
+mid	JO80_CKAN_EA0B1A898F	https://data.qld.gov.au	7042	FULL	0	7042	7042			
+mid	JO76_CKAN_8B107A8AC7	https://data.gov.ie	9870	FULL	0	9870	9870			
+mid	JO75_CKAN_119FB34161	http://dados.recife.pe.gov.br	10096	SHORT	0	5096	5096			5096/5096 rerun: upstream table shrank from 10096 to 5096 since the probe; read in full
+mid	JO79_CKAN_F90D6D22FA	https://data.virginia.gov	14773	FULL	0	14773	14773			
+mid	JO75_CKAN_F4809FFDCE	https://data.boston.gov	10199	FULL	0	10199	10199			
+mid	JO76_CKAN_AA0E8CAC75	https://dados.prefeitura.sp.gov.br	5750	FULL	0	5750	5750			
+mid	JO80_CKAN_7A12305F7E	https://catalog.data.metro.tokyo.lg.jp	11324	FULL	0	11324	11324			
+mid	JO78_CKAN_04FA40F578	https://ckan.pf-sapporo.jp	3751	FULL	0	3751	3751			
+mid	JO80_CKAN_09D1B5E698	https://catalogodatos.gub.uy	7148	FULL	0	7148	7148			
+mid	JO76_CKAN_ADB0942C80	https://data.milwaukee.gov	7054	FULL	0	7054	7054			
+mid	JO78_CKAN_531833E348	https://ckan.pf-sapporo.jp	9548	FULL	0	9548	9548			
+mid	JO80_CKAN_F8B655C4E6	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO75_CKAN_B78F514092	https://datos.madrid.es	4527	FULL	0	4527	4527			
+mid	JO77_CKAN_857890DE2F	https://datos.madrid.es	6282	FULL	0	6282	6282			
+mid	JO80_CKAN_7A4BFE59FD	https://data.qld.gov.au	8784	FULL	0	8784	8784			
+mid	JO78_CKAN_8DC8E751C1	https://data.gov.lv	6432	FULL	0	6432	6432			
+mid	JO76_CKAN_28FB0EFAEB	https://data.ontario.ca	15523	FULL	0	15523	15523			
+mid	JO76_CKAN_7E3DCCFF45	https://datos.madrid.es	6461	FULL	0	6461	6461			
+mid	JO79_CKAN_E22C8491E0	https://data.qld.gov.au	8110	FULL	0	8110	8110			
+mid	JO77_CKAN_7405D0BC44	https://data.qld.gov.au	10673	FULL	0	10673	10673			
+mid	JO75_CKAN_F99CF5A66E	https://data.gov.ie	12942	FULL	0	12942	12942			
+mid	JO76_CKAN_B751515B09	https://datosabiertos.navarra.es	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_53AAAA744A	https://dati.comune.milano.it	6813	FULL	0	6813	6813			
+mid	JO78_CKAN_7CF2D1B9F6	https://data.virginia.gov	6556	FULL	0	6556	6556			
+mid	JO76_CKAN_73144CA289	https://data.wprdc.org	4570	FULL	0	4570	4570			
+mid	JO75_CKAN_53A1D69D57	https://dados.es.gov.br	11965	FULL	0	11965	11965			
+mid	JO76_CKAN_4139EAA491	https://admin.opendata.dk	8736	FULL	0	8736	8736			
+mid	JO78_CKAN_31DDD826E7	https://dati.comune.milano.it	12500	FULL	0	12500	12500			
+mid	JO80_CKAN_C69A9D149F	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO78_CKAN_188E27AA8C	https://datos.madrid.es	10207	FULL	0	10207	10207			
+mid	JO80_CKAN_046BFFE427	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO79_CKAN_78AFA6F32A	https://datos.madrid.es	7642	FULL	0	7642	7642			
+mid	JO76_CKAN_24CD73C83B	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_9D855496C7	https://discover.data.vic.gov.au	3882	FULL	0	3882	3882			
+mid	JO80_CKAN_AEDE97D7F3	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO80_CKAN_EE8FEF21BA	https://data.qld.gov.au	8784	FULL	0	8784	8784			
+mid	JO76_CKAN_C54AAFF5C0	https://admin.opendatani.gov.uk	7115	FULL	0	7115	7115			
+mid	JO77_CKAN_72B1055E34	https://data.chhs.ca.gov	4773	FULL	0	4773	4773			
+mid	JO80_CKAN_4042A4C495	https://data.qld.gov.au	8784	FULL	0	8784	8784			
+mid	JO79_CKAN_5C1AE23D67	https://datos.madrid.es	7189	FULL	0	7189	7189			
+mid	JO80_CKAN_9CEC674798	https://data.qld.gov.au	7273	FULL	0	7273	7273			
+mid	JO77_CKAN_CCD46BE958	https://datos.madrid.es	6859	FULL	0	6859	6859			
+mid	JO77_CKAN_E6B0E28B06	https://data.virginia.gov	3114	FULL	0	3114	3114			
+mid	JO75_CKAN_7911FCA29A	https://datosabiertos.navarra.es	8784	FULL	0	8784	8784			
+mid	JO77_CKAN_5812438B8E	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO75_CKAN_96252B8177	https://opendata.ugr.es	4608	FULL	0	4608	4608			
+mid	JO77_CKAN_39728B965E	https://data.gov.lv	4488	FULL	0	4488	4488			
+mid	JO76_CKAN_158E316FD6	https://data.milwaukee.gov	13924	FULL	0	13924	13924			
+mid	JO76_CKAN_7144DF3C51	https://www.offenesdatenportal.de	15924	FULL	0	15924	15924			
+mid	JO77_CKAN_1B0EFB0B78	https://data.ontario.ca	18766	FULL	0	18766	18766			
+mid	JO76_CKAN_F19C871A5C	https://data.gov.il	5269	FULL	0	5269	5269			
+mid	JO76_CKAN_D0269529CA	https://datosabiertos.navarra.es	5708	FULL	0	5708	5708			
+mid	JO79_CKAN_5C9B7A187A	https://datos.madrid.es	7551	FULL	0	7551	7551			
+mid	JO75_CKAN_F0E6E216A7	https://data.ontario.ca	3750	FULL	0	3750	3750			
+mid	JO76_CKAN_C97FB859B7	https://opendata.muenchen.de	17856	FULL	0	17856	17856			
+mid	JO78_CKAN_DFFB1211AD	https://data.virginia.gov	4996	FULL	0	4996	4996			
+mid	JO75_CKAN_99A02B5A73	https://ckan.pf-sapporo.jp	3733	FULL	0	3733	3733			
+mid	JO78_CKAN_78C7BC1698	https://data.virginia.gov	7228	FULL	0	7228	7228			
+mid	JO78_CKAN_890344B11F	https://opendata.city.minato.tokyo.jp	8761	FULL	0	8761	8761			
+mid	JO76_CKAN_D95FC2300D	https://data.gov.ie	12211	FULL	0	12211	12211			
+mid	JO75_CKAN_B391421154	https://dados.es.gov.br	4649	FULL	0	4649	4649			
+mid	JO77_CKAN_6136387ACD	https://data.qld.gov.au	10381	FULL	0	10381	10381			
+mid	JO76_CKAN_EED54AF4DE	https://dati.comune.milano.it	3423	FULL	0	3423	3423			
+mid	JO77_CKAN_FD7B4B9530	https://data.wprdc.org	11284	FULL	0	11284	11284			
+mid	JO78_CKAN_6F85CB1083	https://data.virginia.gov	3114	FULL	0	3114	3114			
+mid	JO75_CKAN_4279DD5D0E	https://data.gov.il	8426	FULL	0	8426	8426			
+mid	JO80_CKAN_1D1E3E316A	https://data.qld.gov.au	6546	FULL	0	6546	6546			
+mid	JO78_CKAN_5DE4B587F8	https://ckan.pf-sapporo.jp	9548	FULL	0	9548	9548			
+mid	JO77_CKAN_4968DEC714	https://ckan.pf-sapporo.jp	5543	FULL	0	5543	5543			
+mid	JO78_CKAN_B8D6DB20EC	https://data.qld.gov.au	3213	FULL	0	3213	3213			
+mid	JO79_CKAN_563691588D	https://data.qld.gov.au	12492	FULL	0	12492	12492			
+mid	JO79_CKAN_BAD4AB2891	https://datos.madrid.es	7017	FULL	0	7017	7017			
+mid	JO80_CKAN_4BE0BEEF2F	https://data.qld.gov.au	4732	FULL	0	4732	4732			
+mid	JO77_CKAN_1782FFCD67	https://data.virginia.gov	3484	FULL	0	3484	3484			
+mid	JO75_CKAN_689288EE6A	https://datos.madrid.es	5024	FULL	0	5024	5024			
+mid	JO78_CKAN_CD88969B4B	https://opendata.city.minato.tokyo.jp	7345	FULL	0	7345	7345			
+mid	JO76_CKAN_0C48D89B41	https://admin.opendatani.gov.uk	7390	FULL	0	7390	7390			
+mid	JO77_CKAN_F6A923D28B	https://ckan.pf-sapporo.jp	5564	FULL	0	5564	5564			
+mid	JO75_CKAN_EDE8BE7220	https://ckan.opendata.swiss	3825	SHORT	0	0	0			resource deleted upstream (datastore_search and resource_show 404); marked down in docs/down-sources.tsv
+mid	JO79_CKAN_287CD11028	https://data.gov.lv	6091	FULL	0	6091	6091			
+mid	JO78_CKAN_67D554A165	https://datos.madrid.es	11737	FULL	0	11737	11737			
+mid	JO80_CKAN_5BFB127DEE	https://data.qld.gov.au	5264	FULL	0	5264	5264			
+mid	JO80_CKAN_4932A86200	https://data.qld.gov.au	17159	FULL	0	17159	17159			
+mid	JO80_CKAN_234497B6E1	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO78_CKAN_A5C68D6E4A	https://data.virginia.gov	8910	FULL	0	8910	8910			
+mid	JO77_CKAN_62DFE7D905	https://discover.data.vic.gov.au	8564	FULL	0	8564	8564			
+mid	JO75_CKAN_88B2DD37B3	https://transparenz.karlsruhe.de	7644	FULL	0	7644	7644			
+mid	JO80_CKAN_A1F14FEAE6	https://data.qld.gov.au	10344	FULL	0	10344	10344			
+mid	JO75_CKAN_FE535CCC93	https://donnees.ville.montreal.qc.ca	4130	SHORT	1	0	0			4130/4130 rerun serially: the parallel run was refused (rc=1); read in full
+mid	JO76_CKAN_FAE8D49650	https://datosabiertos.navarra.es	6231	FULL	0	6231	6231			
+mid	JO75_CKAN_FACD9414EC	https://discover.data.vic.gov.au	3721	FULL	0	3721	3721			
+mid	JO75_CKAN_F632F2C465	https://catalog.city.kobe.lg.jp	4788	FULL	0	4788	4788			
+mid	JO76_CKAN_27307117EC	https://data.virginia.gov	9279	FULL	0	9279	9279			
+mid	JO76_CKAN_75C8ACB202	http://dados.recife.pe.gov.br	5633	SHORT	0	3000	3000			3000/3000 rerun: upstream table shrank since the probe; read in full
+mid	JO80_CKAN_98A2F729CD	https://data.qld.gov.au	10011	FULL	0	10011	10011			
+mid	JO80_CKAN_1E3534373C	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_4C29E1344F	https://data.virginia.gov	4165	FULL	0	4165	4165			
+mid	JO77_CKAN_FCDD1FA0C5	https://datos.madrid.es	12691	FULL	0	12691	12691			
+mid	JO76_CKAN_84D4BCE006	https://data.gov.ie	13398	FULL	0	13398	13398			
+mid	JO80_CKAN_0FE71285D2	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO76_CKAN_D93AD16247	https://donnees.ville.montreal.qc.ca	3163	SHORT	1	0	0			3163/3163 rerun serially: the parallel run was refused (rc=1); read in full
+mid	JO75_CKAN_1D6ACFBA36	https://data.ca.gov	4856	FULL	0	4856	4856			
+mid	JO80_CKAN_A113AD5C33	https://data.qld.gov.au	5924	FULL	0	5924	5924			
+mid	JO78_CKAN_FD1C12CCC2	https://www.datosabiertos.gob.pa	3294	FULL	0	3294	3294			
+mid	JO80_CKAN_C62665BABA	https://data.qld.gov.au	15767	FULL	0	15767	15767			
+mid	JO76_CKAN_0150CFFF97	https://datos.madrid.es	13415	FULL	0	13415	13415			
+mid	JO79_CKAN_5A0B4F1732	https://data.virginia.gov	3640	FULL	0	3640	3640			
+mid	JO75_CKAN_05F5C0B224	https://data.wprdc.org	5097	FULL	0	5097	5097			
+mid	JO80_CKAN_9CCD4A6D3D	https://catalogodatos.gub.uy	10586	FULL	0	10586	10586			
+mid	JO75_CKAN_880CE61356	https://acikveri.bizizmir.com	10296	FULL	0	10296	10296			
+mid	JO75_CKAN_530511285C	https://data.ca.gov	3853	FULL	0	3853	3853			
+mid	JO75_CKAN_FE560B197B	https://www.offenesdatenportal.de	13750	FULL	0	13750	13750			
+mid	JO79_CKAN_C347E8C261	https://data.virginia.gov	3235	FULL	0	3235	3235			
+mid	JO79_CKAN_E90D9074F3	https://data.gov.lv	8500	FULL	0	8500	8500			
+mid	JO77_CKAN_453CA957A7	https://data.chhs.ca.gov	8455	FULL	0	8455	8455			
+mid	JO78_CKAN_3FDA35F04E	https://datos.madrid.es	18024	FULL	0	18024	18024			
+mid	JO80_CKAN_C9F747CBA0	https://data.qld.gov.au	4702	FULL	0	4702	4702			
+mid	JO77_CKAN_4410E7BB37	https://data.virginia.gov	9105	FULL	0	9105	9105			
+mid	JO76_CKAN_A9D205CD2E	https://admin.opendatani.gov.uk	4499	FULL	0	4499	4499			
+mid	JO80_CKAN_513712CB10	https://data.qld.gov.au	6810	FULL	0	6810	6810			
+mid	JO78_CKAN_53AA9CA59F	https://dati.comune.milano.it	8231	FULL	0	8231	8231			
+mid	JO77_CKAN_F7A4594287	https://datos.madrid.es	5296	FULL	0	5296	5296			
+mid	JO75_CKAN_47107AAA8A	https://data.data4citizen.jp	5272	FULL	0	5272	5272			
+mid	JO78_CKAN_7BD15F5566	https://datos.madrid.es	8515	FULL	0	8515	8515			
+mid	JO76_CKAN_6A34938C94	http://dados.recife.pe.gov.br	13753	SHORT	0	7000	7000			7000/7000 rerun: upstream table shrank since the probe; read in full
+mid	JO77_CKAN_037D0DF868	https://www.opendata.nhs.scot	3394	FULL	0	3394	3394			
+mid	JO76_CKAN_61F120D9AA	https://dados.prefeitura.sp.gov.br	5355	FULL	0	5355	5355			
+mid	JO76_CKAN_0EC818394B	https://datos.madrid.es	6474	FULL	0	6474	6474			
+mid	JO77_CKAN_7C7A1ABA10	https://data.ok.gov	10750	FULL	0	10750	10750			
+mid	JO76_CKAN_C89A0640C2	https://data.gov.il	6304	FULL	0	6304	6304			
+mid	JO79_CKAN_517C8CD7B3	https://data.virginia.gov	6143	FULL	0	6143	6143			
+mid	JO75_CKAN_C6959E6E3D	https://api.neso.energy	7828	FULL	0	7828	7828			
+mid	JO78_CKAN_B9B8E1D400	https://data.virginia.gov	11107	FULL	0	11107	11107			
+mid	JO78_CKAN_477005B37F	https://catalogodatos.gub.uy	3687	FULL	0	3687	3687			
+mid	JO79_CKAN_FB4C2CD970	https://data.qld.gov.au	7430	FULL	0	7430	7430			
+mid	JO80_CKAN_E046E567D6	https://data.qld.gov.au	8784	FULL	0	8784	8784			
+mid	JO78_CKAN_597FDF4E23	https://data.gov.gr	8278	FULL	0	8278	8278			
+mid	JO80_CKAN_224E3BF795	https://data.qld.gov.au	5169	FULL	0	5169	5169			
+mid	JO80_CKAN_952A22D43E	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO79_CKAN_041E0C5D87	https://datos.madrid.es	5925	FULL	0	5925	5925			
+mid	JO75_CKAN_05641C6676	https://data.boston.gov	3544	FULL	0	3544	3544			
+mid	JO75_CKAN_933EEC8E21	https://data.ca.gov	14263	FULL	0	14263	14263			
+mid	JO80_CKAN_781ED79108	https://data.qld.gov.au	17520	FULL	0	17520	17520			
+mid	JO76_CKAN_229A37E3ED	https://dados.prefeitura.sp.gov.br	9288	FULL	0	9288	9288			
+mid	JO80_CKAN_97A9D0BF6B	https://data.qld.gov.au	17520	FULL	0	17520	17520			
+mid	JO75_CKAN_10A8A420D4	https://dati.comune.milano.it	4472	FULL	0	4472	4472			
+mid	JO78_CKAN_529B719638	https://datos.madrid.es	13092	FULL	0	13092	13092			
+mid	JO78_CKAN_CC0EB81C3F	https://data.virginia.gov	3640	FULL	0	3640	3640			
+mid	JO77_CKAN_BCE1F267F8	https://datos.madrid.es	10250	FULL	0	10250	10250			
+mid	JO76_CKAN_01E7B5168C	https://data.chhs.ca.gov	8352	FULL	0	8352	8352			
+mid	JO78_CKAN_8B29BA1E00	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_3012597955	https://data.ontario.ca	16038	FULL	0	16038	16038			
+mid	JO78_CKAN_96973D3610	https://datos.madrid.es	7316	FULL	0	7316	7316			
+mid	JO77_CKAN_1AF4BCF0B2	https://data.gov.il	5659	FULL	0	5659	5659			
+mid	JO79_CKAN_4C797BAFB0	https://catalogodatos.gub.uy	9014	FULL	0	9014	9014			
+mid	JO75_CKAN_7C96DD80D6	https://discover.data.vic.gov.au	19162	FULL	0	19162	19162		[hp:JO75_CKAN_7C96DD80D6] emitted 19162 of 19162 available across 20 page(s) (TRUNCATED)	
+mid	JO75_CKAN_F7D6D64420	https://data.milwaukee.gov	10739	FULL	0	10739	10739			
+mid	JO78_CKAN_79C333226F	https://ckan.pf-sapporo.jp	3751	FULL	0	3751	3751			
+mid	JO77_CKAN_3C1C16A472	https://ckan.pf-sapporo.jp	14322	FULL	0	14322	14322			
+mid	JO79_CKAN_A17C9C47FF	https://data.gov.lv	10875	GREW	0	10909	10909			upstream table grew from 10875 to 10909 since the probe; read in full
+mid	JO79_CKAN_13E49E4510	https://data.virginia.gov	5084	FULL	0	5084	5084			
+mid	JO79_CKAN_60C7D03CA1	https://data.qld.gov.au	5856	FULL	0	5856	5856			
+mid	JO77_CKAN_6C0E8F6890	https://datosabiertos.navarra.es	10592	FULL	0	10592	10592			
+mid	JO75_CKAN_C5D84D881E	https://www.opendata.nhs.scot	6808	FULL	0	6808	6808			
+mid	JO76_CKAN_7490F2C949	https://data.opendevelopmentcambodia.net	6250	FULL	0	6250	6250			
+mid	JO78_CKAN_81F63C62FA	https://datos.madrid.es	17396	FULL	0	17396	17396			
+mid	JO75_CKAN_51FA9E4C96	https://discover.data.vic.gov.au	13587	FULL	0	13587	13587			
+mid	JO80_CKAN_0C7922541D	https://data.qld.gov.au	11130	FULL	0	11130	11130			
+mid	JO77_CKAN_E8EE5619A0	https://datos.madrid.es	4250	FULL	0	4250	4250			
+mid	JO78_CKAN_5D19D127F1	https://datos.madrid.es	7316	FULL	0	7316	7316			
+mid	JO77_CKAN_4B7B822939	https://dados.es.gov.br	9950	FULL	0	9950	9950			
+mid	JO76_CKAN_6AB0DF4560	https://dados.prefeitura.sp.gov.br	3934	FULL	0	3934	3934			
+mid	JO75_CKAN_7EDEE6D1F4	https://datosretc.mma.gob.cl	3846	FULL	0	3846	3846			
+mid	JO75_CKAN_E6B7FBD318	http://dados.recife.pe.gov.br	13390	SHORT	0	6890	6890			6890/6890 rerun: upstream table shrank since the probe; read in full
+mid	JO75_CKAN_FAC04D7F09	https://donnees.ville.montreal.qc.ca	4000	SHORT	1	0	0			4000/4000 rerun serially: the parallel run was refused (rc=1); read in full
+mid	JO77_CKAN_045CEB029F	https://ckan.pf-sapporo.jp	13860	FULL	0	13860	13860			
+mid	JO78_CKAN_12829E7836	https://datos.madrid.es	9476	FULL	0	9476	9476			
+mid	JO79_CKAN_C7C5E5D06B	https://data.gov.lv	15033	FULL	0	15033	15033			
+mid	JO78_CKAN_1F2D64F2A9	https://datos.madrid.es	10369	FULL	0	10369	10369			
+mid	JO77_CKAN_3CC9E2A6F5	https://data.virginia.gov	3710	FULL	0	3710	3710			
+mid	JO79_CKAN_BC5BFD107F	https://data.virginia.gov	6595	FULL	0	6595	6595			
+mid	JO77_CKAN_8383C09CCB	https://data.qld.gov.au	11611	FULL	0	11611	11611			
+mid	JO75_CKAN_014F2512C1	https://data.smartdublin.ie	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_FC6AE2436F	https://dati.comune.milano.it	5724	FULL	0	5724	5724			
+mid	JO77_CKAN_33FB6DAAB0	https://data.virginia.gov	10816	FULL	0	10816	10816			
+mid	JO80_CKAN_51672ECEBD	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_D8425C9C34	https://dados.prefeitura.sp.gov.br	4212	FULL	0	4212	4212			
+mid	JO80_CKAN_190EC312C7	https://data.qld.gov.au	3600	FULL	0	3600	3600			
+mid	JO77_CKAN_D46416FDA8	https://gifu-opendata.pref.gifu.lg.jp	5653	FULL	0	5653	5653			
+mid	JO80_CKAN_018903B43B	https://data.qld.gov.au	6855	FULL	0	6855	6855			
+mid	JO80_CKAN_D3E9D6FE29	https://data.qld.gov.au	6230	FULL	0	6230	6230			
+mid	JO77_CKAN_A2E2ACAE0B	https://data.gov.gr	9086	FULL	0	9086	9086			
+mid	JO76_CKAN_F722C36725	https://data.gov.il	18704	FULL	0	18704	18704			
+mid	JO77_CKAN_B393228993	https://ckan.pf-sapporo.jp	3691	FULL	0	3691	3691			
+mid	JO76_CKAN_A7C4198478	https://data.opendevelopmentcambodia.net	10099	FULL	0	10099	10099			
+mid	JO78_CKAN_8A9D51C78E	https://data.virginia.gov	12840	FULL	0	12840	12840			
+mid	JO75_CKAN_EE6ED25852	https://data.houstontx.gov	3524	FULL	0	3524	3524			
+mid	JO80_CKAN_946FE1C3D1	https://data.qld.gov.au	7982	FULL	0	7982	7982			
+mid	JO77_CKAN_588CCAE6E6	https://datosabiertos.navarra.es	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_F7E94622D7	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO76_CKAN_BA45B5E474	https://data.ok.gov	7815	FULL	0	7815	7815			
+mid	JO80_CKAN_187E6131EB	https://data.qld.gov.au	7982	FULL	0	7982	7982			
+mid	JO77_CKAN_3B907927FF	https://dados.es.gov.br	9500	FULL	0	9500	9500			
+mid	JO75_CKAN_929F10716F	https://opendata.comune.bari.it	8970	FULL	0	8970	8970			
+mid	JO76_CKAN_BCB35E604E	https://admin.opendatani.gov.uk	19278	FULL	0	19278	19278		[hp:JO76_CKAN_BCB35E604E] emitted 19278 of 19278 available across 20 page(s) (TRUNCATED)	
+mid	JO78_CKAN_7FB70A5A07	https://opendata.city.minato.tokyo.jp	8761	FULL	0	8761	8761			
+mid	JO79_CKAN_C04FB046BB	https://data.virginia.gov	7482	FULL	0	7482	7482			
+mid	JO78_CKAN_6A8B0B3794	https://datos.madrid.es	7910	FULL	0	7910	7910			
+mid	JO75_CKAN_2112C3DD89	https://catalog.city.kobe.lg.jp	3200	FULL	0	3200	3200			
+mid	JO77_CKAN_4B83B8CAC0	https://data.virginia.gov	6072	FULL	0	6072	6072			
+mid	JO75_CKAN_ADCF1E5231	https://geoscience.data.qld.gov.au	6608	FULL	0	6608	6608			
+mid	JO80_CKAN_D486E9DC13	https://data.qld.gov.au	8784	FULL	0	8784	8784			
+mid	JO79_CKAN_EBACAAF558	https://data.gov.lv	12682	FULL	0	12682	12682			
+mid	JO77_CKAN_EC4EEBB30F	https://data.gov.ie	5237	FULL	0	5237	5237			
+mid	JO79_CKAN_0FD00A1AC0	https://catalogodatos.gub.uy	13792	FULL	0	13792	13792			
+mid	JO76_CKAN_3170A45529	https://data.gov.il	3152	FULL	0	3152	3152			
+mid	JO78_CKAN_19D5F084C8	https://data.virginia.gov	13142	FULL	0	13142	13142			
+mid	JO76_CKAN_3E96EE0B66	https://data.gov.ie	16723	FULL	0	16723	16723			
+mid	JO78_CKAN_F011ED7233	https://data.chhs.ca.gov	3608	FULL	0	3608	3608			
+mid	JO76_CKAN_73158DCCDA	https://datos.madrid.es	6671	FULL	0	6671	6671			
+mid	JO80_CKAN_DE5558EBD0	https://data.qld.gov.au	3277	FULL	0	3277	3277			
+mid	JO76_CKAN_DD49AC1FE2	https://datosabiertos.navarra.es	12784	FULL	0	12784	12784			
+mid	JO75_CKAN_05B7F22F77	https://datos.madrid.es	4799	FULL	0	4799	4799			
+mid	JO79_CKAN_22D864D470	https://data.virginia.gov	3114	FULL	0	3114	3114			
+mid	JO77_CKAN_D6419710BD	https://datos.madrid.es	5410	FULL	0	5410	5410			
+mid	JO75_CKAN_C86021C7F3	https://ckan.pf-sapporo.jp	3741	FULL	0	3741	3741			
+mid	JO78_CKAN_79A4C82133	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO78_CKAN_8762C2827C	https://data.gov.lv	6996	FULL	0	6996	6996			
+mid	JO76_CKAN_8C61131E5D	https://www.opendata.nhs.scot	7392	FULL	0	7392	7392			
+mid	JO78_CKAN_A41E4CB7CF	https://datos.madrid.es	8947	FULL	0	8947	8947			
+mid	JO80_CKAN_EE9AB7AC93	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO80_CKAN_D6EB567921	https://data.qld.gov.au	4997	FULL	0	4997	4997			
+mid	JO79_CKAN_8B55CB3CA8	https://www.datosabiertos.gob.pa	3621	FULL	0	3621	3621			
+mid	JO80_CKAN_81B776F266	https://data.qld.gov.au	16934	FULL	0	16934	16934			
+mid	JO78_CKAN_325E1BFD17	https://ckan.pf-sapporo.jp	3751	FULL	0	3751	3751			
+mid	JO78_CKAN_F08129B22D	https://opendata.city.minato.tokyo.jp	8761	FULL	0	8761	8761			
+mid	JO75_CKAN_523CBD0ECF	https://catalog.city.utsunomiya.tochigi.jp	11506	FULL	0	11506	11506			
+mid	JO78_CKAN_D7D0C1595C	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO75_CKAN_42434CEA84	https://opendata.aragon.es	10000	FULL	0	10000	10000			
+mid	JO78_CKAN_F2DE3DC09B	https://www.datosabiertos.gob.pa	3354	FULL	0	3354	3354			
+mid	JO75_CKAN_CB8A4D5711	https://geoscience.data.qld.gov.au	3206	FULL	0	3206	3206			
+mid	JO75_CKAN_C2416E1304	https://datosabiertos.navarra.es	4625	FULL	0	4625	4625			
+mid	JO75_CKAN_46A779E924	https://data.ontario.ca	3686	FULL	0	3686	3686			
+mid	JO77_CKAN_5BBDC54616	https://data.virginia.gov	15300	FULL	0	15300	15300			
+mid	JO80_CKAN_281844319B	https://data.qld.gov.au	8784	FULL	0	8784	8784			
+mid	JO78_CKAN_A2B549F757	https://datos.madrid.es	8305	FULL	0	8305	8305			
+mid	JO75_CKAN_FB0089E45C	https://datosretc.mma.gob.cl	17004	FULL	0	17004	17004			
+mid	JO80_CKAN_3F45AE30A7	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO76_CKAN_C9A8217A2F	https://data.gov.ie	3564	FULL	0	3564	3564			
+mid	JO79_CKAN_51F5B84927	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO78_CKAN_5D7C18F672	https://datos.madrid.es	7316	FULL	0	7316	7316			
+mid	JO76_CKAN_F9293CF2D2	https://data.ontario.ca	7138	FULL	0	7138	7138			
+mid	JO80_CKAN_388474436F	https://data.qld.gov.au	4999	FULL	0	4999	4999			
+mid	JO77_CKAN_7997CDC346	https://ckan.pf-sapporo.jp	5587	FULL	0	5587	5587			
+mid	JO77_CKAN_8A7E7FE460	https://data.gov.il	10669	FULL	0	10669	10669			
+mid	JO75_CKAN_11E9A3AE7C	https://discover.data.vic.gov.au	14898	FULL	0	14898	14898			
+mid	JO76_CKAN_CD35FB6205	https://data.virginia.gov	8232	FULL	0	8232	8232			
+mid	JO76_CKAN_4B06EED45E	https://www.opendata.nhs.scot	6525	FULL	0	6525	6525			
+mid	JO80_CKAN_D4ED0C5BA0	https://data.qld.gov.au	4465	FULL	0	4465	4465			
+mid	JO77_CKAN_90AD79B009	https://datos.madrid.es	5097	FULL	0	5097	5097			
+mid	JO76_CKAN_E9C28FE19D	https://data.wprdc.org	7242	FULL	0	7242	7242			
+mid	JO80_CKAN_1EA3D3EE67	https://data.qld.gov.au	8760	FULL	0	8760	8760			
+mid	JO77_CKAN_5EAE6CC2AD	https://datosabiertos.navarra.es	8760	FULL	0	8760	8760			
+big	JO77_CKAN_0D64471308	https://data.ontario.ca	21162	RESUMES	0	20000/21162/21162/21162	20000/21162/21162/21162	20000/21162/21162/21162	[hp:JO77_CKAN_0D64471308] resuming the walk at https://data.ontario.ca/api/3/action/datastore_search?resource_id=6448a0c0-b693-4407-84db-aea8da9be91f&limit=1000&offset=20000&sort=_id%20asc	
+big	JO76_CKAN_072F1FA137	https://opendata.aragon.es	53409	RESUMES	0	20000/40000/53409/53409	20000/40000/53409/53409	20000/40000/53409/53409	[hp:JO76_CKAN_072F1FA137] the next run resumes at https://opendata.aragon.es/api/3/action/datastore_search?resource_id=5a8bf73a-f392-415e-bb83-e6bf1064cc65&limit=1000&offset=20000&sort=_id%20asc [hp:JO76_CKAN_072F1FA137] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO77_CKAN_2E1CC2AF39	https://dados.es.gov.br	59170	RESUMES	0	20000/40000/59170/59170	20000/40000/59170/59170	20000/40000/59170/59170	[hp:JO77_CKAN_2E1CC2AF39] resuming the walk at https://dados.es.gov.br/api/3/action/datastore_search?resource_id=a58857f3-f733-414c-8533-88ef78f60916&limit=1000&offset=60000&sort=_id%20asc	
+big	JO76_CKAN_19007F8677	https://data.gov.il	43384	RESUMES	0	20000/40000/43384/43384	20000/40000/43384/43384	20000/40000/43384/43384	[hp:JO76_CKAN_19007F8677] the next run resumes at https://data.gov.il/api/3/action/datastore_search?resource_id=167ce992-4813-49a3-a6b0-fb895fdec001&limit=1000&offset=20000&sort=_id%20asc [hp:JO76_CKAN_19007F8677] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO80_CKAN_2783B95068	https://data.qld.gov.au	60246	RESUMES	0	20000/40000/60000/60246	20000/40000/60000/60246	20000/40000/60000/60246	[hp:JO80_CKAN_2783B95068] resuming the walk at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=193ab941-c872-4575-aa08-92a48936a7b5&limit=1000&offset=60000&sort=_id%20asc	
+big	JO75_CKAN_BF5A8F5B7C	https://acikveri.bizizmir.com	30334	RESUMES	0	20000/30334/30334/30334	20000/30334/30334/30334	20000/30334/30334/30334	[hp:JO75_CKAN_BF5A8F5B7C] resuming the walk at https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=d8830ad5-8e33-4fa1-b14f-596b17ac33ed&limit=1000&offset=20000&sort=_id%20asc	
+big	JO75_CKAN_8EA93AE697	https://opendata.aragon.es	25750	RESUMES	0	20000/25750/25750/25750	20000/25750/25750/25750	20000/25750/25750/25750	[hp:JO75_CKAN_8EA93AE697] resuming the walk at https://opendata.aragon.es/api/3/action/datastore_search?resource_id=7d7a54a9-ae81-4f1c-ab8e-3f1a819616ba&limit=1000&offset=20000&sort=_id%20asc	
+big	JO76_CKAN_E9078E59A8	https://ckan.pf-sapporo.jp	52560	RESUMES	0	20000/40000/52560/52560	20000/40000/52560/52560	20000/40000/52560/52560	[hp:JO76_CKAN_E9078E59A8] the next run resumes at https://ckan.pf-sapporo.jp/api/3/action/datastore_search?resource_id=d7157363-c34e-4e04-8a5f-2efea7822416&limit=1000&offset=20000&sort=_id%20asc [hp:JO76_CKAN_E9078E59A8] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO79_CKAN_17147DD85A	https://data.qld.gov.au	52560	RESUMES	0	20000/40000/52560/52560	20000/40000/52560/52560	20000/40000/52560/52560	[hp:JO79_CKAN_17147DD85A] the next run resumes at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=941f4673-112a-40db-99e3-02759ad4cc16&limit=1000&offset=20000&sort=_id%20asc [hp:JO79_CKAN_17147DD85A] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO75_CKAN_760A3A0F7F	https://data.ontario.ca	65361	RESUMES	0	20000/40000/60000/65361	20000/40000/60000/65361	20000/40000/60000/65361	[hp:JO75_CKAN_760A3A0F7F] resuming the walk at https://data.ontario.ca/api/3/action/datastore_search?resource_id=69a5e9ef-a9dd-4c0c-a520-0f17e0fe76d5&limit=1000&offset=60000&sort=_id%20asc	
+big	JO79_CKAN_2A7F5DA852	https://catalogodatos.gub.uy	26589	RESUMES	0	20000/26589/26589/26589	20000/26589/26589/26589	20000/26589/26589/26589	[hp:JO79_CKAN_2A7F5DA852] resuming the walk at https://catalogodatos.gub.uy/api/3/action/datastore_search?resource_id=f0c30bc3-55ec-4d80-a6df-ba894656d8b7&limit=1000&offset=20000&sort=_id%20asc	
+big	JO76_CKAN_0AC0EA8867	https://ckan.pf-sapporo.jp	52560	RESUMES	0	20000/40000/52560/52560	20000/40000/52560/52560	20000/40000/52560/52560	[hp:JO76_CKAN_0AC0EA8867] the next run resumes at https://ckan.pf-sapporo.jp/api/3/action/datastore_search?resource_id=4735e7d1-66f1-4129-b852-6ab3e29b2e12&limit=1000&offset=20000&sort=_id%20asc [hp:JO76_CKAN_0AC0EA8867] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO79_CKAN_E6AEF0D005	https://data.qld.gov.au	51874	RESUMES	0	20000/40000/51874/51874	20000/40000/51874/51874	20000/40000/51874/51874	[hp:JO79_CKAN_E6AEF0D005] the next run resumes at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=fdddb3f3-981f-4f81-9977-9ca905624f47&limit=1000&offset=20000&sort=_id%20asc [hp:JO79_CKAN_E6AEF0D005] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO78_CKAN_0895ACB28D	https://datos.madrid.es	27343	RESUMES	0	20000/27343/27343/27343	20000/27343/27343/27343	20000/27343/27343/27343	[hp:JO78_CKAN_0895ACB28D] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=300357-15-mercamadrid-volumen-precio&limit=1000&offset=20000&sort=_id%20asc	
+big	JO80_CKAN_A4768DF56A	https://data.qld.gov.au	24856	RESUMES	0	20000/24856/24856/24856	20000/24856/24856/24856	20000/24856/24856/24856	[hp:JO80_CKAN_A4768DF56A] resuming the walk at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=2de0a702-3c5b-499c-8027-1ed0abfc2f32&limit=1000&offset=20000&sort=_id%20asc	
+big	JO77_CKAN_E1994B822F	https://www.opendata.nhs.scot	26452	RESUMES	0	20000/26452/26452/26452	20000/26452/26452/26452	20000/26452/26452/26452	[hp:JO77_CKAN_E1994B822F] resuming the walk at https://www.opendata.nhs.scot/api/3/action/datastore_search?resource_id=492f9e04-b2ff-4c20-a235-a32dbab17ab4&limit=1000&offset=20000&sort=_id%20asc	
+big	JO79_CKAN_6848336C74	https://catalogodatos.gub.uy	60279	RESUMES	0	20000/40000/60000/60279	20000/40000/60000/60279	20000/40000/60000/60279	[hp:JO79_CKAN_6848336C74] resuming the walk at https://catalogodatos.gub.uy/api/3/action/datastore_search?resource_id=90df3c51-2c33-4305-b5f0-52878699074b&limit=1000&offset=60000&sort=_id%20asc	
+big	JO78_CKAN_21A8CA2F06	https://dati.comune.milano.it	27803	RESUMES	0	20000/27803/27803/27803	20000/27803/27803/27803	20000/27803/27803/27803	[hp:JO78_CKAN_21A8CA2F06] resuming the walk at https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=ede57f81-5ecb-455b-9bc1-8995ce159614&limit=1000&offset=20000&sort=_id%20asc	
+big	JO80_CKAN_D65FB56B61	https://data.qld.gov.au	57113	RESUMES	0	20000/40000/57113/57113	20000/40000/57113/57113	20000/40000/57113/57113	[hp:JO80_CKAN_D65FB56B61] the next run resumes at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=ab99a2a2-aaf4-4243-ad44-0d94c2044eb6&limit=1000&offset=20000&sort=_id%20asc [hp:JO80_CKAN_D65FB56B61] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO77_CKAN_B6B4EA670F	https://www.opendata.nhs.scot	46862	RESUMES	0	20000/40000/46862/46862	20000/40000/46862/46862	20000/40000/46862/46862	[hp:JO77_CKAN_B6B4EA670F] the next run resumes at https://www.opendata.nhs.scot/api/3/action/datastore_search?resource_id=e87a7673-0397-43ca-91a5-166184319728&limit=1000&offset=20000&sort=_id%20asc [hp:JO77_CKAN_B6B4EA670F] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO78_CKAN_151DB453CD	https://data.gov.il	33729	RESUMES	0	20000/33729/33729/33729	20000/33729/33729/33729	20000/33729/33729/33729	[hp:JO78_CKAN_151DB453CD] resuming the walk at https://data.gov.il/api/3/action/datastore_search?resource_id=86eceab6-44ac-4301-a6a7-9a4a92dae48b&limit=1000&offset=20000&sort=_id%20asc	
+big	JO77_CKAN_F3694F17EA	https://data.ok.gov	33161	RESUMES	0	20000/33161/33161/33161	20000/33161/33161/33161	20000/33161/33161/33161	[hp:JO77_CKAN_F3694F17EA] resuming the walk at https://data.ok.gov/api/3/action/datastore_search?resource_id=54360107-badc-4562-b423-17daf27f294f&limit=1000&offset=20000&sort=_id%20asc	
+big	JO78_CKAN_1AB65FABCD	https://datos.madrid.es	37428	RESUMES	0	20000/37428/37428/37428	20000/37428/37428/37428	20000/37428/37428/37428	[hp:JO78_CKAN_1AB65FABCD] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=300357-0-mercamadrid-volumen-precio-csv&limit=1000&offset=20000&sort=_id%20asc	
+big	JO77_CKAN_1475B58E64	https://data.wprdc.org	21520	RESUMES	0	20000/21520/21520/21520	20000/21520/21520/21520	20000/21520/21520/21520	[hp:JO77_CKAN_1475B58E64] resuming the walk at https://data.wprdc.org/api/3/action/datastore_search?resource_id=a3b5a8f3-13d9-4507-a7a3-dc1fa0f28d58&limit=1000&offset=20000&sort=_id%20asc	
+big	JO76_CKAN_D3862D48C4	https://www.opendata.nhs.scot	40136	RESUMES	0	20000/40000/40136/40136	20000/40000/40136/40136	20000/40000/40136/40136	[hp:JO76_CKAN_D3862D48C4] the next run resumes at https://www.opendata.nhs.scot/api/3/action/datastore_search?resource_id=f98ca631-fffb-4633-a831-ab9e37b5a45f&limit=1000&offset=20000&sort=_id%20asc [hp:JO76_CKAN_D3862D48C4] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO80_CKAN_5060F00511	https://data.qld.gov.au	52560	RESUMES	0	20000/40000/52560/52560	20000/40000/52560/52560	20000/40000/52560/52560	[hp:JO80_CKAN_5060F00511] the next run resumes at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=8a95644b-ac31-4d98-96f4-47a42eb8ca40&limit=1000&offset=20000&sort=_id%20asc [hp:JO80_CKAN_5060F00511] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO79_CKAN_6E17B4E8E6	https://data.qld.gov.au	49897	RESUMES	0	20000/40000/49897/49897	20000/40000/49897/49897	20000/40000/49897/49897	[hp:JO79_CKAN_6E17B4E8E6] the next run resumes at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=fada6b51-844a-47ba-a60a-0533ba01939d&limit=1000&offset=20000&sort=_id%20asc [hp:JO79_CKAN_6E17B4E8E6] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO80_CKAN_E3C18683AB	https://www.datosabiertos.gob.pa	44697	RESUMES	0	20000/40000/44697/44697	20000/40000/44697/44697	20000/40000/44697/44697	[hp:JO80_CKAN_E3C18683AB] the next run resumes at https://www.datosabiertos.gob.pa/api/3/action/datastore_search?resource_id=b2141134-666d-4701-9991-65b95ce03bf3&limit=1000&offset=20000&sort=_id%20asc [hp:JO80_CKAN_E3C18683AB] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO75_CKAN_2B7F72FE0D	https://data.milwaukee.gov	24697	RESUMES	0	20000/24697/24697/24697	20000/24697/24697/24697	20000/24697/24697/24697	[hp:JO75_CKAN_2B7F72FE0D] resuming the walk at https://data.milwaukee.gov/api/3/action/datastore_search?resource_id=f4634efa-6848-4c1f-b5b6-0f3a5ac8918d&limit=1000&offset=20000&sort=_id%20asc	
+big	JO78_CKAN_2CF954C25E	https://data.virginia.gov	45483	RESUMES	0	20000/40000/45483/45483	20000/40000/45483/45483	20000/40000/45483/45483	[hp:JO78_CKAN_2CF954C25E] the next run resumes at https://data.virginia.gov/api/3/action/datastore_search?resource_id=113beba6-c58f-4d1b-8122-aeddb2bbc7a7&limit=1000&offset=20000&sort=_id%20asc [hp:JO78_CKAN_2CF954C25E] emitted 20000 of 20000 available across 20 page(s) (TRUNCATED)	
+big	JO75_CKAN_667BDF8FEF	https://datosabiertos.malaga.eu	178000	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_667BDF8FEF] resuming the walk at https://datosabiertos.malaga.eu/api/3/action/datastore_search?resource_id=420d3af0-7e1b-400f-9111-26416286492d&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_667BDF8FEF] the next run resumes at https://datosabiertos.malaga.eu/api/3/action/datastor	
+big	JO78_CKAN_F959B47C94	https://data.virginia.gov	572030	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO78_CKAN_F959B47C94] resuming the walk at https://data.virginia.gov/api/3/action/datastore_search?resource_id=901dafbe-b76c-4332-b332-c4c2bd0b1e98&limit=1000&offset=60000&sort=_id%20asc [hp:JO78_CKAN_F959B47C94] the next run resumes at https://data.virginia.gov/api/3/action/datastore_search?res	
+big	JO78_CKAN_2DAC8B7B55	https://dati.comune.milano.it	82756	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO78_CKAN_2DAC8B7B55] resuming the walk at https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=837e146f-779c-4b52-ace0-4aac4ac8e64a&limit=1000&offset=60000&sort=_id%20asc [hp:JO78_CKAN_2DAC8B7B55] the next run resumes at https://dati.comune.milano.it/api/3/action/datastore_se	
+big	JO76_CKAN_02548044C1	https://dados.es.gov.br	455075	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_02548044C1] resuming the walk at https://dados.es.gov.br/api/3/action/datastore_search?resource_id=a1d0c925-49db-46f7-8539-543ff332ed8f&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_02548044C1] the next run resumes at https://dados.es.gov.br/api/3/action/datastore_search?resourc	
+big	JO76_CKAN_F7C5267556	https://dados.es.gov.br	419302	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_F7C5267556] resuming the walk at https://dados.es.gov.br/api/3/action/datastore_search?resource_id=46d0ee1d-849c-402c-b434-426ab0d57377&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_F7C5267556] the next run resumes at https://dados.es.gov.br/api/3/action/datastore_search?resourc	
+big	JO75_CKAN_C5D4989C19	https://data.smartdublin.ie	2205456	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_C5D4989C19] resuming the walk at https://data.smartdublin.ie/api/3/action/datastore_search?resource_id=3bf0cbbb-1540-464d-bfc7-c997ccc9499f&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_C5D4989C19] the next run resumes at https://data.smartdublin.ie/api/3/action/datastore_search	
+big	JO79_CKAN_A1B5776102	https://data.gov.lv	111702	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO79_CKAN_A1B5776102] resuming the walk at https://data.gov.lv/api/3/action/datastore_search?resource_id=3121c500-b73b-42de-988a-ef50e5e3c779&limit=1000&offset=60000&sort=_id%20asc [hp:JO79_CKAN_A1B5776102] the next run resumes at https://data.gov.lv/api/3/action/datastore_search?resource_id=312	
+big	JO75_CKAN_1D1C60428D	https://data.virginia.gov	751509	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_1D1C60428D] resuming the walk at https://data.virginia.gov/api/3/action/datastore_search?resource_id=0b83ad48-f429-48e8-9d90-e9d88066fd61&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_1D1C60428D] the next run resumes at https://data.virginia.gov/api/3/action/datastore_search?res	
+big	JO76_CKAN_C851CC1D22	https://datos.madrid.es	237344	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_C851CC1D22] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=209163-88-padron-municipal-historico-csv&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_C851CC1D22] the next run resumes at https://datos.madrid.es/api/3/action/datastore_search?res	
+big	JO75_CKAN_4DA0829283	https://dati.comune.milano.it	74119	RESUMES	0	20000/40000/60000/74119	20000/40000/60000/74119	20000/40000/60000/74119	[hp:JO75_CKAN_4DA0829283] resuming the walk at https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=111ab4cd-fc3d-40b1-a909-48d8e5374333&limit=1000&offset=60000&sort=_id%20asc	
+big	JO77_CKAN_F06419FFB7	https://api.neso.energy	1088500	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO77_CKAN_F06419FFB7] resuming the walk at https://api.neso.energy/api/3/action/datastore_search?resource_id=9ffafdfb-cf42-46b3-802f-a6d9a45794aa&limit=1000&offset=60000&sort=_id%20asc [hp:JO77_CKAN_F06419FFB7] the next run resumes at https://api.neso.energy/api/3/action/datastore_search?resourc	
+big	JO76_CKAN_B0F82B6174	https://dados.es.gov.br	472799	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_B0F82B6174] resuming the walk at https://dados.es.gov.br/api/3/action/datastore_search?resource_id=16890dd8-c932-4031-9002-daffd41ff542&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_B0F82B6174] the next run resumes at https://dados.es.gov.br/api/3/action/datastore_search?resourc	
+big	JO76_CKAN_8A6AEDD4E0	https://datos.madrid.es	221378	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_8A6AEDD4E0] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=209548-422-censo-locales-historico-csv&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_8A6AEDD4E0] the next run resumes at https://datos.madrid.es/api/3/action/datastore_search?resou	
+big	JO78_CKAN_ECD97C8696	https://data.virginia.gov	550410	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO78_CKAN_ECD97C8696] resuming the walk at https://data.virginia.gov/api/3/action/datastore_search?resource_id=12d9c188-6d66-4ef4-9cf8-864392835d40&limit=1000&offset=60000&sort=_id%20asc [hp:JO78_CKAN_ECD97C8696] the next run resumes at https://data.virginia.gov/api/3/action/datastore_search?res	
+big	JO76_CKAN_3C8167BFA3	https://datos.madrid.es	159772	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_3C8167BFA3] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=209548-493-censo-locales-historico-csv&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_3C8167BFA3] the next run resumes at https://datos.madrid.es/api/3/action/datastore_search?resou	
+big	JO75_CKAN_EA5445F9BD	https://data.smartdublin.ie	83302	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_EA5445F9BD] resuming the walk at https://data.smartdublin.ie/api/3/action/datastore_search?resource_id=872443fc-a968-41ac-ba9a-344b74d053ff&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_EA5445F9BD] the next run resumes at https://data.smartdublin.ie/api/3/action/datastore_search	
+big	JO76_CKAN_56C93951AA	https://ckan0.cf.opendata.inter.prod-toronto.ca	373297	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_56C93951AA] resuming the walk at https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=66d9f084-06b9-4c0e-be3a-04434f53af9e&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_56C93951AA] the next run resumes at https://ckan0.cf.opendata.inter.prod-	
+big	JO78_CKAN_91CBFE49FE	https://data.virginia.gov	124050	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO78_CKAN_91CBFE49FE] resuming the walk at https://data.virginia.gov/api/3/action/datastore_search?resource_id=e248d14d-312b-45a2-9abf-89cb0b1cd2ad&limit=1000&offset=60000&sort=_id%20asc [hp:JO78_CKAN_91CBFE49FE] the next run resumes at https://data.virginia.gov/api/3/action/datastore_search?res	
+big	JO75_CKAN_1D9230657B	https://data.boston.gov	177091	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_1D9230657B] resuming the walk at https://data.boston.gov/api/3/action/datastore_search?resource_id=c4b7331e-e213-45a5-adda-052e4dd31d41&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_1D9230657B] the next run resumes at https://data.boston.gov/api/3/action/datastore_search?resourc	
+big	JO77_CKAN_A693D7D901	https://data.ontario.ca	205855	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO77_CKAN_A693D7D901] resuming the walk at https://data.ontario.ca/api/3/action/datastore_search?resource_id=23172a73-7b85-49bd-9064-d600d2b21d37&limit=1000&offset=60000&sort=_id%20asc [hp:JO77_CKAN_A693D7D901] the next run resumes at https://data.ontario.ca/api/3/action/datastore_search?resourc	
+big	JO76_CKAN_D17C45D861	https://datos.madrid.es	143199	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_D17C45D861] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=209548-544-censo-locales-historico-csv&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_D17C45D861] the next run resumes at https://datos.madrid.es/api/3/action/datastore_search?resou	
+big	JO78_CKAN_084D105DBF	https://dati.comune.milano.it	80586	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO78_CKAN_084D105DBF] resuming the walk at https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=69d4d447-cef4-4eff-b080-ae7fceab048b&limit=1000&offset=60000&sort=_id%20asc [hp:JO78_CKAN_084D105DBF] the next run resumes at https://dati.comune.milano.it/api/3/action/datastore_se	
+big	JO78_CKAN_B053B6428B	https://data.gov.il	829000	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO78_CKAN_B053B6428B] resuming the walk at https://data.gov.il/api/3/action/datastore_search?resource_id=19db45dc-e803-4e4f-8f6f-8a5a8c24aa00&limit=1000&offset=60000&sort=_id%20asc [hp:JO78_CKAN_B053B6428B] the next run resumes at https://data.gov.il/api/3/action/datastore_search?resource_id=19d	
+big	JO80_CKAN_7363CD9364	https://data.qld.gov.au	262522	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO80_CKAN_7363CD9364] resuming the walk at https://data.qld.gov.au/api/3/action/datastore_search?resource_id=f83565d0-cfa1-4612-9254-2b78bf2afa82&limit=1000&offset=60000&sort=_id%20asc [hp:JO80_CKAN_7363CD9364] the next run resumes at https://data.qld.gov.au/api/3/action/datastore_search?resourc	
+big	JO79_CKAN_723D263FA9	https://datos.madrid.es	464483	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO79_CKAN_723D263FA9] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=300747-40-tiques-carga-descarga&limit=1000&offset=60000&sort=_id%20asc [hp:JO79_CKAN_723D263FA9] the next run resumes at https://datos.madrid.es/api/3/action/datastore_search?resource_id=	
+big	JO75_CKAN_D5A67C3660	https://data.opendevelopmentcambodia.net	115273	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_D5A67C3660] resuming the walk at https://data.opendevelopmentcambodia.net/api/3/action/datastore_search?resource_id=59afd898-1740-4783-8187-f804d70b9336&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_D5A67C3660] the next run resumes at https://data.opendevelopmentcambodia.net/api	
+big	JO76_CKAN_F40D5AFB24	https://data.virginia.gov	77302	RESUMES	0	20000/40000/60000/77302	20000/40000/60000/77302	20000/40000/60000/77302	[hp:JO76_CKAN_F40D5AFB24] resuming the walk at https://data.virginia.gov/api/3/action/datastore_search?resource_id=f954a71e-19c7-4c3e-9e32-38a5d102290c&limit=1000&offset=60000&sort=_id%20asc	
+big	JO77_CKAN_2ECDFBF12B	https://discover.data.vic.gov.au	1193426	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO77_CKAN_2ECDFBF12B] resuming the walk at https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=8d551375-3f99-41c6-b3fa-148e158eddf3&limit=1000&offset=60000&sort=_id%20asc [hp:JO77_CKAN_2ECDFBF12B] the next run resumes at https://discover.data.vic.gov.au/api/3/action/datast	
+big	JO75_CKAN_10D4A40F0D	https://www.opendata.nhs.scot	136309	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO75_CKAN_10D4A40F0D] resuming the walk at https://www.opendata.nhs.scot/api/3/action/datastore_search?resource_id=64d24cf5-c33b-4035-8e1f-58902dac624a&limit=1000&offset=60000&sort=_id%20asc [hp:JO75_CKAN_10D4A40F0D] the next run resumes at https://www.opendata.nhs.scot/api/3/action/datastore_se	
+big	JO76_CKAN_D0A18C668E	https://datos.madrid.es	148601	RESUMES	0	20000/40000/60000/80000	20000/40000/60000/80000	20000/40000/60000/80000	[hp:JO76_CKAN_D0A18C668E] resuming the walk at https://datos.madrid.es/api/3/action/datastore_search?resource_id=209548-745-censo-locales-historico-csv&limit=1000&offset=60000&sort=_id%20asc [hp:JO76_CKAN_D0A18C668E] the next run resumes at https://datos.madrid.es/api/3/action/datastore_search?resou	
