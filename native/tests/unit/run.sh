@@ -181,6 +181,7 @@ fail=0
 # developer convenience and nothing reads it in CI, so `make unit` with the
 # variable unset is still every test — and a run that skipped some says so on
 # the last line rather than printing the same "all passed" as a full one.
+selected=()
 for src in tests/unit/test_*.c; do
   name=$(basename "$src" .c)
   if [ -n "${JO_UNIT_MATCH:-}" ]; then
@@ -193,15 +194,47 @@ for src in tests/unit/test_*.c; do
   # one regex — the TSan job runs test_source_category in a job of its own,
   # because that one test is half the suite's time under the sanitiser.
   if [ -n "${JO_UNIT_SKIP:-}" ] && [[ $name =~ $JO_UNIT_SKIP ]]; then continue; fi
+  selected+=("$src")
+done
+
+# LINK EVERY TEST FIRST, IN PARALLEL; RUN THEM ONE AT A TIME AFTER.
+#
+# Each test is a final link of common.o (the whole registry) plus its own
+# object. Measured on CI 2026-12-07 at 147,141 registered sources: 17 s of
+# link and 0-3 s of run per test, serially, which put build-and-test over its
+# 60-minute ceiling (locally the same link is 4 s, so the runner's disk and
+# CPU are the difference, not the code). The links are independent of each
+# other, so they run JO_UNIT_LINK_JOBS at a time (default: nproc). The tests
+# are NOT parallelised: they share ports, the clock and the scratch dir, and
+# the order and output stay exactly what they were.
+link_one() {                            # compile + link one test, record rc and seconds
+  local src="$1" name under objs t0
+  name=$(basename "$src" .c)
   # Which object does this test include? (duplicate symbols if also linked.)
   under=$(under_of "$src")
   objs=$(objs_for "$under")
-
-  echo "--- $name ($OBJDIR, excludes ${under:-<none>}) ---"
+  t0=$SECONDS
   # shellcheck disable=SC2086
-  if ! $CC $CFLAGS "$src" $objs -o "$SCRATCH/$name" $LDLIBS 2>"$SCRATCH/$name.cc"; then
+  $CC $CFLAGS "$src" $objs -o "$SCRATCH/$name" $LDLIBS 2>"$SCRATCH/$name.cc"
+  echo "$? $((SECONDS - t0)) ${under:-<none>}" > "$SCRATCH/$name.link"
+}
+link_jobs="${JO_UNIT_LINK_JOBS:-$(nproc 2>/dev/null || echo 2)}"
+t_links=$SECONDS
+for src in "${selected[@]}"; do
+  while [ "$(jobs -rp | wc -l)" -ge "$link_jobs" ]; do wait -n; done
+  link_one "$src" &
+done
+wait
+echo "--- linked ${#selected[@]} tests in $((SECONDS - t_links)) s, $link_jobs at a time ---"
+
+for src in "${selected[@]}"; do
+  name=$(basename "$src" .c)
+  read -r link_rc link_s under < "$SCRATCH/$name.link"
+  echo "--- $name ($OBJDIR, excludes $under) ---"
+  if [ "$link_rc" != 0 ]; then
     echo "BUILD FAILED"; sed -n '1,20p' "$SCRATCH/$name.cc"; fail=1; continue
   fi
+  t_run=$SECONDS
   # A copy of the seeded template, or nothing — in which case the test's own
   # db_open() creates and seeds the file itself, as it always did. The -wal and
   # -shm are NOT copied: the template was closed cleanly, so its WAL is already
@@ -228,8 +261,11 @@ for src in tests/unit/test_*.c; do
     JO_DB="$SCRATCH/$name.db" $RUNNER "$SCRATCH/$name"
   fi
   rc=$?
+  # Link and run are printed on one line per test, so a slower suite says
+  # which half grew; the link seconds are that link's own, taken in parallel.
+  echo "    (link $link_s s, run $((SECONDS - t_run)) s)"
   [ $rc -eq 0 ] || { echo "FAILED (exit $rc)"; fail=1; }
-  rm -f "$SCRATCH/$name" "$SCRATCH/$name.db"*   # the -wal/-shm sidecars too
+  rm -f "$SCRATCH/$name" "$SCRATCH/$name.db"* "$SCRATCH/$name.link"   # the -wal/-shm sidecars too
 done
 
 # tools/cleanup_stale_uids.py deletes rows from a live database. Its self-test

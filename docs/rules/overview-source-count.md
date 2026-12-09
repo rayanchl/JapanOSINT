@@ -7,7 +7,7 @@ Rules and pointers only. Dated measurement history lives in `docs/history/`
 contradicts this file, this file is current. Both core rules are one idea: what
 we display is exactly what we actually obtained.
 
-**Registered source count: 129,169** (measured 2026-12-07, `make source-count` on the merge of main at ea2d5d1e with this branch: main's 129,149 less 20 duplicate rows the frozen-filter pass removed, plus batch 75's 40 reference-coverage rows).
+**Registered source count: 232,191** (measured 2026-12-09, `make source-count` on the merge of main at 4ca09a89 with PR #112: main's 232,171 less 20 duplicate rows the frozen-filter pass removed, plus batch 81's 40 reference-coverage rows). Before registration, 240 tables were left out as duplicates of another table on the same portal (same title, total, fields, first and last 100 records); with batches 78-79's 1,244 they are in `docs/removed-sources-2026-12-08-duplicate.tsv`. Batches 75-77 had 721 duplicates removed the same way, `docs/removed-sources-2026-12-07-duplicate.tsv`).
 That number is dated; `make source-count` and `native/tools/registry-floor.txt`
 (plus `source-floor.txt`) are authoritative. A count is a reading of one tree:
 measure after every merge and re-record both floors (`make source-floor-record

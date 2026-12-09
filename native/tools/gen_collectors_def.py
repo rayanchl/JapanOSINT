@@ -714,6 +714,12 @@ LABELS_AUDIT = {
     "hp3b72_nhsbsa_epd": "England — NHS prescribing: English Prescribing Data, newest month and monthly totals (batch 72)",
     "hp3b73_cameras": "World — traffic cameras found re-measuring the camera fleet (batch 73)",
     "hp3b74_socrata": "World — Socrata datasets of every portal not yet read (batch 74)",
+    "hp3b75_ckan": "World — CKAN datastore tables of every portal already read (batch 75)",
+    "hp3b76_ckan": "World — CKAN datastore tables of every portal already read (batch 76)",
+    "hp3b77_ckan": "World — CKAN datastore tables of every portal already read (batch 77)",
+    "hp3b78_ckan": "World — CKAN datastore tables of every portal already read (batch 78)",
+    "hp3b79_ckan": "World — CKAN datastore tables of every portal already read (batch 79)",
+    "hp3b80_ckan": "World — CKAN datastore tables of every portal already read (batch 80)",
     "hp3b21_austrialaw": "Austria — RIS legislation (batch 21)",
     "hp3b21_delaw": "Germany — Rechtsinformationsportal legislation (batch 21)",
     "hp3b22_breachcat": "Data-protection decisions (GDPRhub) & breach databases (batch 22)",
@@ -922,7 +928,7 @@ for _k, (_l, _j, _d, _g) in BODY_COLLECTORS.items():
 # the SUBJECT decides the group, the portal only the label. The subject set and its
 # groups come from the splitter so the two cannot drift.
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-from split_beats_by_theme import OD_SUBJECTS as _OD_SUBJECTS, OD_TABLES as _OD_TABLES
+from split_beats_by_theme import OD_SUBJECTS as _OD_SUBJECTS, OD_BASES as _OD_TABLES
 OD_SUBJECT_LABELS = {
     "transport": ("transport", "交通"),
     "health": ("health, food & agriculture", "保健・食品・農業"),
