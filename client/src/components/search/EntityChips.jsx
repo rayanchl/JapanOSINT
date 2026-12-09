@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { LuSparkles } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { cx } from '../ui/kit.jsx';
+import EntityTypeChip from '../ui/EntityTypeChip.jsx';
 import { useLink, linkClass } from './LinkHover.jsx';
 import { entityKey } from './links.js';
 
@@ -18,21 +19,15 @@ export function entityProfilePath(e) {
 export function EntityPill({ entity, onPivot, discovered = false, compact = false, className }) {
   const navigate = useNavigate();
   const v = entityVisual(entity.type);
-  const Icon = v.icon;
   const { state, bind } = useLink({ kind: 'entity', value: entity.value });
   return (
-    <span
+    <EntityTypeChip
+      type={entity.type}
+      shape="pill"
       {...bind}
-      className={cx(
-        'group inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-full border text-xs transition-all min-w-0 max-w-full',
-        v.color,
-        discovered && 'border-dashed',
-        linkClass(state),
-        className,
-      )}
+      className={cx('group font-normal transition-all', discovered && 'border-dashed', linkClass(state), className)}
       title={discovered && entity.discovered_by ? `discovered by ${entity.discovered_by}` : undefined}
     >
-      <Icon size={12} className="flex-shrink-0" aria-hidden="true" />
       <button
         type="button"
         title={`Open ${v.label} profile`}
@@ -48,12 +43,12 @@ export function EntityPill({ entity, onPivot, discovered = false, compact = fals
           title="Pivot — run a new investigation on this entity"
           aria-label={`Pivot on ${entity.value}`}
           onClick={() => onPivot(entity.value)}
-          className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity px-1 rounded-full hover:bg-white/10"
+          className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity px-1 rounded-full hover:bg-osint-text/10"
         >
           ⤳
         </button>
       )}
-    </span>
+    </EntityTypeChip>
   );
 }
 

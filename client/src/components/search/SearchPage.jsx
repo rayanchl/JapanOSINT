@@ -12,7 +12,7 @@ import SearchAura from './SearchAura.jsx';
 import SearchHistoryDropdown from './SearchHistoryDropdown.jsx';
 import WorkspaceRuns from './WorkspaceRuns.jsx';
 import { isJapanese } from './pipeline.js';
-import { Button, Input, Pill, SectionLabel, ErrorNotice, EmptyState, cx } from '../ui/kit.jsx';
+import { Page, Button, Input, Pill, SectionLabel, ErrorNotice, EmptyState, cx } from '../ui/kit.jsx';
 
 /**
  * Search tab — the ported entity-pivot search (iOS `SearchTab`). Query box +
@@ -102,15 +102,15 @@ export default function SearchPage() {
   const jp = isJapanese(query);
 
   return (
-    <div className="h-full overflow-auto relative">
-      <SearchAura intensity={aura} />
-      <div className="relative max-w-3xl mx-auto p-4 md:p-6 space-y-4">
-        <header>
-          <h1 className="font-mono text-xl font-bold tracking-tight text-osint-text">OSINT Search</h1>
-          <p className="text-xs text-osint-text">
-            Pivot on any entity — person, org, domain, IP, vessel, location — across external sources and the JapanOSINT corpus.
-          </p>
-        </header>
+    <Page
+      className="relative isolate"
+      title="OSINT Search"
+      subtitle="Pivot on any entity — person, org, domain, IP, vessel, location — across external sources and the JapanOSINT corpus."
+    >
+      {/* The aura is run feedback, not decoration: it lights only while an
+        * investigation is in flight, so an idle Search page looks like every
+        * other page (shared header, measure and background). */}
+      {aura > 0 && <div className="absolute inset-0 -z-10"><SearchAura intensity={aura} /></div>}
 
         <div className="relative">
           <form onSubmit={(e) => { e.preventDefault(); run(); }} className="flex gap-2">
@@ -239,7 +239,6 @@ export default function SearchPage() {
         {/* Every member's runs, not just this tab's: a run is the workspace's,
           * and opening one attaches it above through /api/search/results. */}
         <WorkspaceRuns onOpen={attachRun} />
-      </div>
-    </div>
+    </Page>
   );
 }
