@@ -372,27 +372,8 @@ private extension AnyTransition {
 
 // MARK: - Entity ↔ service cross-linking
 
-/// SF Symbol for an entity type (mirrors the web `getEntityIcon`).
-func entityIcon(for type: String) -> String {
-    switch type.lowercased() {
-    case "ip":                                   return "server.rack"
-    case "email":                                return "envelope"
-    case "domain", "url":                        return "globe"
-    case "phone":                                return "phone"
-    case "person", "name":                       return "person"
-    case "company", "organization":              return "building.2"
-    case "address", "location", "coordinates", "coords":
-                                                 return "mappin.and.ellipse"
-    case "username":                             return "at"
-    case "asn":                                  return "network"
-    case "timezone":                             return "clock"
-    case "hash":                                 return "number"
-    case "crypto", "cryptocurrency":             return "bitcoinsign.circle"
-    case "cik":                                  return "number.square"
-    case "keyword":                              return "magnifyingglass"
-    default:                                     return "tag"
-    }
-}
+// entityIcon(for:) / entityTint(for:) / entityTypeLabel(_:) live in
+// EntityTypeIcons.swift, shared with the web icon table.
 
 /// Read-only cross-link queries over a single snapshot. All matching is
 /// case-insensitive; service `data` is the JSON string the backend sent.

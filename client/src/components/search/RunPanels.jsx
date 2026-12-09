@@ -1,0 +1,456 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
+  LuExternalLink, LuArrowRight, LuCheck, LuDatabase, LuUserRound,
+} from 'react-icons/lu';
+import { useNavigate } from 'react-router-dom';
+import { cx, Pill } from '../ui/kit.jsx';
+import { EntityPill, entityProfilePath } from './EntityChips.jsx';
+import CodeBlock from '../ui/CodeBlock.jsx';
+import { ClaudeSpinner, LiveStatusBadge, StatusMark } from '../ui/LiveStatus.jsx';
+import { useLink, useLinkContext, linkClass } from './LinkHover.jsx';
+import {
+  runEntities, servicesForEntity, entitiesForService, entityKey, entityFacts, parseCoordinates, REL_LABEL,
+} from './links.js';
+import { serviceStatusView, callStatus, statusCounts, STATUS_VIEW } from './serviceStatus.js';
+import { formatPayload } from '../ui/jsonTokens.js';
+import { SearchLinks, serviceDisplayName } from './pipeline.js';
+import { entityVisual } from '../../utils/entityVisuals.js';
+
+/* ------------------------------------------------------------------------
+ * The expanded run sections, transposed from OSINTsaas SearchCard:
+ * collapsible ENTITIES / SERVICES / RESULTS panels with a count in the
+ * header, entity rows and service cards that reveal their cross-links on
+ * hover, live per-service status, and the raw results as code blocks.
+ * ---------------------------------------------------------------------- */
+
+export function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+
+/** Header + body that folds with a grid-rows transition. The body stays
+ *  mounted while folded (find-in-page and tests still see it). */
+export function Collapsible({ icon: Icon, title, count, right, open, onToggle, children, className }) {
+  return (
+    <section className={cx('rounded-[10px] border border-osint-border bg-osint-bg/30', className)}>
+      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full flex items-center gap-2 px-3 py-2 text-left">
+        {Icon && <Icon size={13} className="text-osint-muted" />}
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">{title}</span>
+        {count !== undefined && <span className="font-mono text-[10px] tabular-nums text-osint-muted/80">({count})</span>}
+        <span className="ml-auto flex items-center gap-2">{right}</span>
+        <LuChevronDown size={13} className={cx('text-osint-muted transition-transform duration-200', !open && '-rotate-90')} />
+      </button>
+      <div className={cx('grid transition-[grid-template-rows] duration-300 ease-in-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+        <div className={cx('overflow-hidden transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')} aria-hidden={!open}>
+          <div className="px-3 pb-3">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Hover-reveal body (OSINTsaas `group-hover:grid-rows-[1fr]`), also opened
+ *  by keyboard focus and pinned open by `pinned`. */
+function HoverReveal({ group, pinned, children }) {
+  const hoverCls = group === 'svc'
+    ? 'group-hover/svc:grid-rows-[1fr] group-focus-within/svc:grid-rows-[1fr]'
+    : 'group-hover/ent:grid-rows-[1fr] group-focus-within/ent:grid-rows-[1fr]';
+  return (
+    <div className={cx('grid transition-[grid-template-rows] duration-200', pinned ? 'grid-rows-[1fr]' : cx('grid-rows-[0fr]', hoverCls))}>
+      <div className="overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
+function LinkLine({ icon: Icon, label, children }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide text-osint-muted"><Icon size={10} />{label}</span>
+      {children}
+    </div>
+  );
+}
+
+/** A service name as a small chip, with its live status mark. */
+function ServiceTag({ name, svc, rels }) {
+  const { state, bind } = useLink({ kind: 'service', name });
+  return (
+    <span {...bind} className={cx('inline-flex items-center gap-1 rounded border border-osint-border bg-osint-panel px-1.5 py-0.5 font-mono text-[10px] text-osint-text transition-all', linkClass(state))}
+      title={rels?.length ? rels.map((r) => REL_LABEL[r] || r).join(', ') : undefined}>
+      {svc && <StatusMark status={svc.status} size={9} />}
+      {name}
+    </span>
+  );
+}
+
+/** Small entity tag (icon + type + value) used inside service cards. */
+function MiniEntity({ entity, discovered }) {
+  const v = entityVisual(entity.type || 'keyword');
+  const Icon = v.icon;
+  const { state, bind } = useLink({ kind: 'entity', value: entity.value });
+  return (
+    <span {...bind} className={cx('inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] max-w-[220px] transition-all', v.color, discovered && 'border-dashed', linkClass(state))}>
+      <Icon size={10} className="flex-shrink-0" />
+      <span className="font-mono uppercase opacity-70">{entity.type ? v.label : 'query'}</span>
+      <span className="truncate">{entity.value}</span>
+    </span>
+  );
+}
+
+/* ============================== stats ================================ */
+
+/** OSINTsaas "stats summary" pills, from the real counters. */
+export function StatsPills({ snap }) {
+  const ents = runEntities(snap).length;
+  const st = snap?.stats || {};
+  const c = statusCounts(snap?.services);
+  const total = st.total_services ?? (snap?.services || []).length;
+  const pills = [];
+  if (ents) pills.push(<Pill key="e" tone="purple"><LuTag size={10} />{ents} entit{ents === 1 ? 'y' : 'ies'}</Pill>);
+  if (total) pills.push(<Pill key="s" tone="accent"><LuArrowRight size={10} />{total} service{total === 1 ? '' : 's'} launched</Pill>);
+  if (c.running) pills.push(<Pill key="r" tone="cyan"><ClaudeSpinner className="text-[11px] text-neon-cyan" />{c.running} running</Pill>);
+  const withData = st.completed_services ?? c.completed;
+  if (total) pills.push(<Pill key="c" tone="success"><LuCheck size={10} />{withData} with data</Pill>);
+  const empty = st.empty_services ?? c.empty;
+  if (empty) pills.push(<Pill key="m" tone="neutral">{empty} empty</Pill>);
+  const gated = st.gated_services ?? c.gated;
+  if (gated) pills.push(<Pill key="g" tone="warning">{gated} need a key</Pill>);
+  const failed = st.failed_services ?? c.failed;
+  if (failed) pills.push(<Pill key="f" tone="danger">{failed} failed</Pill>);
+  if (c.skipped) pills.push(<Pill key="k" tone="neutral">{c.skipped} skipped</Pill>);
+  const results = Number(snap?.total_results) || 0;
+  if (results) pills.push(<Pill key="t" tone="cyan"><LuChartNoAxesColumn size={10} />{results.toLocaleString()} result{results === 1 ? '' : 's'}</Pill>);
+  if (!pills.length) return null;
+  return <div className="flex flex-wrap gap-1.5">{pills}</div>;
+}
+
+/* ============================= entities ============================== */
+
+function EntityRow({ entity, snap, onPivot, searched }) {
+  const navigate = useNavigate();
+  const ctx = useLinkContext();
+  const [pinned, setPinned] = useState(false);
+  const svcByName = useMemo(() => new Map((snap?.services || []).map((s) => [serviceDisplayName(s.name), s])), [snap]);
+  const links = servicesForEntity(ctx?.index, entity.value);
+  const called = links.filter((l) => l.rels.includes('called'));
+  const mentioned = links.filter((l) => l.rels.includes('mentioned') && !l.rels.includes('called'));
+  const discoveredBy = SearchLinks.discoveredBy(entity, snap);
+  const facts = entityFacts(snap, entity.value);
+  const coords = canonical(entity.type) === 'coordinates' ? parseCoordinates(entity.value) : null;
+  const isUrl = ['url', 'domain'].includes(canonical(entity.type));
+  const anyLive = called.some((l) => serviceStatusView(svcByName.get(l.service)).live);
+  const { state, bind } = useLink({ kind: 'entity', value: entity.value });
+  const hasMore = Boolean(discoveredBy || called.length || mentioned.length || facts.length || coords || isUrl);
+
+  return (
+    <li {...bind} className={cx('group/ent rounded-md border border-osint-border bg-osint-surface/60 transition-all hover:border-osint-border-bright', linkClass(state === 'self' ? null : state))}>
+      <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
+        <EntityPill entity={entity} discovered={entity._disc} onPivot={onPivot} />
+        {searched && <span className="w-1.5 h-1.5 rounded-full bg-neon-green flex-shrink-0" title="Services were called for this entity" />}
+        {anyLive && <ClaudeSpinner className="text-[12px]" label="a service is running for this entity" />}
+        <span className="ml-auto flex items-center gap-1 flex-shrink-0">
+          {called.length > 0 && <span className="font-mono text-[10px] text-osint-muted tabular-nums" title="services called for this entity">{called.length} svc</span>}
+          {hasMore && (
+            <button type="button" onClick={() => setPinned((v) => !v)} aria-expanded={pinned} aria-label="Cross-links" className="p-0.5 text-osint-muted hover:text-osint-text">
+              <LuChevronDown size={13} className={cx('transition-transform', pinned ? '' : '-rotate-90')} />
+            </button>
+          )}
+        </span>
+      </div>
+      {hasMore && (
+        <HoverReveal group="ent" pinned={pinned}>
+          <div className="px-2 pb-2 pt-0.5 space-y-1.5 text-[11px]">
+            {discoveredBy && (
+              <LinkLine icon={LuSparkles} label="Discovered by"><ServiceTag name={serviceDisplayName(discoveredBy)} svc={svcByName.get(serviceDisplayName(discoveredBy))} /></LinkLine>
+            )}
+            {called.length > 0 && (
+              <LinkLine icon={LuCog} label="Services called for">
+                {called.map((l) => <ServiceTag key={l.service} name={l.service} svc={svcByName.get(l.service)} rels={l.rels} />)}
+              </LinkLine>
+            )}
+            {mentioned.length > 0 && (
+              <LinkLine icon={LuSearch} label="Encountered again by">
+                {mentioned.map((l) => <ServiceTag key={l.service} name={l.service} svc={svcByName.get(l.service)} rels={l.rels} />)}
+              </LinkLine>
+            )}
+            {facts.length > 0 && (
+              <dl className="grid grid-cols-[auto,1fr] gap-x-2 gap-y-0.5 rounded bg-osint-bg/70 border border-osint-border/60 p-1.5 font-mono text-[10px]">
+                {facts.map((f, i) => (
+                  <React.Fragment key={i}>
+                    <dt className="text-osint-muted whitespace-nowrap" title={`from ${f.service}`}>{f.key}</dt>
+                    <dd className="text-osint-text break-all min-w-0">{f.value}</dd>
+                  </React.Fragment>
+                ))}
+              </dl>
+            )}
+            <div className="flex flex-wrap gap-1.5">
+              <button type="button" onClick={() => navigate(entityProfilePath(entity))} className="inline-flex items-center gap-1 rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent"><LuUserRound size={10} /> Profile</button>
+              {coords && (
+                <a href={`https://www.openstreetmap.org/?mlat=${coords.lat}&mlon=${coords.lon}#map=14/${coords.lat}/${coords.lon}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent"><LuExternalLink size={10} /> Open in OpenStreetMap</a>
+              )}
+              {isUrl && (
+                <a href={/^https?:\/\//i.test(entity.value) ? entity.value : `https://${entity.value}`} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent" title="Opens the target itself in a new tab — that is a direct visit, not a passive lookup"><LuGlobe size={10} /> Open URL</a>
+              )}
+            </div>
+          </div>
+        </HoverReveal>
+      )}
+    </li>
+  );
+}
+
+function canonical(t) { return String(t || '').toLowerCase().replace(/^coords$/, 'coordinates'); }
+
+export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const ctx = useLinkContext();
+  const ents = runEntities(snap);
+  if (!ents.length) return null;
+  const searched = (e) => servicesForEntity(ctx?.index, e.value).some((l) => l.rels.includes('called'));
+  return (
+    <Collapsible icon={LuTag} title="Entities" count={ents.length} open={open} onToggle={() => setOpen((v) => !v)}
+      right={<span className="hidden sm:inline text-[10px] text-osint-muted">hover to see the services behind each</span>}>
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 items-start">
+        {ents.map((e) => <EntityRow key={`${e.type}|${entityKey(e.value)}`} entity={e} snap={snap} onPivot={onPivot} searched={searched(e)} />)}
+      </ul>
+    </Collapsible>
+  );
+}
+
+/* ============================= services ============================== */
+
+function SourceLine({ src }) {
+  const ok = (src.status || 'ok') === 'ok';
+  return (
+    <span className="inline-flex items-center gap-1 rounded border border-osint-border bg-osint-bg/70 px-1.5 py-0.5 font-mono text-[10px]" title={src.detail || src.status}>
+      <span className={ok ? 'text-neon-green' : 'text-accent'}>{src.name}</span>
+      <span className="text-osint-muted">
+        {/* `records` is null when the server could only attribute by HTTP
+            host; printing 0 there would state a measurement nobody made. */}
+        {typeof src.records === 'number' ? `${src.records} rec` : typeof src.requests === 'number' ? `${src.requests} req` : 'rec n/a'}
+        {' · '}{src.status || 'ok'}
+      </span>
+    </span>
+  );
+}
+
+const SOURCES_SHOWN = 5;
+
+function SourcesList({ sources }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? sources : sources.slice(0, SOURCES_SHOWN);
+  const hidden = sources.length - SOURCES_SHOWN;
+  return (
+    <LinkLine icon={LuDatabase} label={`Sources (${sources.length})`}>
+      {shown.map((s) => <SourceLine key={s.name} src={s} />)}
+      {hidden > 0 && (
+        <button type="button" onClick={(e) => { e.stopPropagation(); setAll((v) => !v); }} className="rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent">
+          {all ? 'show less' : `${hidden} more`}
+        </button>
+      )}
+    </LinkLine>
+  );
+}
+
+function ServiceCard({ svc, snap }) {
+  const ctx = useLinkContext();
+  const name = serviceDisplayName(svc.name);
+  const view = serviceStatusView(svc);
+  const linked = entitiesForService(ctx?.index, name);
+  const ents = runEntities(snap);
+  const byKey = new Map(ents.map((e) => [entityKey(e.value), e]));
+  const calledFor = linked.filter((l) => l.rels.includes('called')).map((l) => byKey.get(l.key) || { type: null, value: l.key });
+  const found = SearchLinks.entitiesDiscoveredBy(name, snap);
+  const sources = SearchLinks.sourcesOf(name, snap);
+  const hasCall = SearchLinks.callsOf(name, snap).length > 0;
+  const { state, bind } = useLink({ kind: 'service', name });
+  const hasReveal = calledFor.length > 0 || found.length > 0 || sources.length > 0;
+  return (
+    <div
+      {...bind}
+      role={hasCall ? 'button' : undefined}
+      tabIndex={0}
+      onClick={hasCall ? () => ctx?.revealResult(name) : undefined}
+      onKeyDown={hasCall ? (e) => { if (e.key === 'Enter') ctx?.revealResult(name); } : undefined}
+      title={hasCall ? 'Show this service’s raw result' : undefined}
+      className={cx('group/svc rounded-md border bg-osint-surface/60 transition-all outline-none focus-visible:ring-1 focus-visible:ring-accent/60',
+        view.live ? 'border-neon-cyan/40' : 'border-osint-border hover:border-osint-border-bright',
+        hasCall && 'cursor-pointer', linkClass(state === 'self' ? null : state))}
+    >
+      <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
+        <span className="text-xs font-mono text-osint-text truncate">{name}</span>
+        {view.live && <ClaudeSpinner className="text-[13px]" />}
+        {svc.is_followup && <Pill tone="purple">follow-up</Pill>}
+        <span className="ml-auto flex items-center gap-1.5 flex-shrink-0">
+          {view.note && <span className={cx('text-[10px] font-mono truncate max-w-[140px]', view.live ? 'text-neon-cyan/80' : 'text-osint-muted')}>{view.note}</span>}
+          <LiveStatusBadge status={svc.status} title={view.note || undefined} />
+        </span>
+      </div>
+      {hasReveal && (
+        <HoverReveal group="svc">
+          <div className="px-2 pb-2 pt-0.5 space-y-1.5">
+            {calledFor.length > 0 && (
+              <LinkLine icon={LuCog} label="Called for">{calledFor.map((e) => <MiniEntity key={e.value} entity={e} discovered={e._disc} />)}</LinkLine>
+            )}
+            {found.length > 0 && (
+              <LinkLine icon={LuSparkles} label={found.length === 1 ? 'Entity discovered' : 'Entities discovered'}>{found.map((e) => <MiniEntity key={`${e.type}|${e.value}`} entity={e} discovered />)}</LinkLine>
+            )}
+            {sources.length > 0 && <SourcesList sources={sources} />}
+          </div>
+        </HoverReveal>
+      )}
+    </div>
+  );
+}
+
+export function ServicesPanel({ snap, defaultOpen = true }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const svcs = snap?.services || [];
+  if (!svcs.length) return null;
+  const c = statusCounts(svcs);
+  const live = c.running > 0;
+  return (
+    <Collapsible icon={LuWrench} title="Services" count={svcs.length} open={open} onToggle={() => setOpen((v) => !v)}
+      right={(
+        <span className="flex items-center gap-1.5 font-mono text-[10px] text-osint-muted">
+          {live && <><ClaudeSpinner className="text-[11px]" />{c.running} running ·</>}
+          {['completed', 'empty', 'gated', 'failed', 'skipped', 'pending'].filter((k) => c[k]).map((k) => (
+            <span key={k} className="inline-flex items-center gap-0.5"><StatusMark status={k} size={9} />{c[k]}</span>
+          ))}
+        </span>
+      )}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 items-start">
+        {svcs.map((s) => <ServiceCard key={s.name + (s.entities || '')} svc={s} snap={snap} />)}
+      </div>
+    </Collapsible>
+  );
+}
+
+/** Compact live strip for the folded card: every service with its own mark. */
+export function ServiceStrip({ snap }) {
+  const svcs = snap?.services || [];
+  if (!svcs.length) return null;
+  return (
+    <div className="space-y-1">
+      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">Services <span className="font-normal">{svcs.length}</span></div>
+      <div className="flex flex-wrap gap-1.5">
+        {svcs.map((s) => <StripItem key={s.name + (s.entities || '')} svc={s} />)}
+      </div>
+    </div>
+  );
+}
+
+function StripItem({ svc }) {
+  const name = serviceDisplayName(svc.name);
+  const view = serviceStatusView(svc);
+  const { state, bind } = useLink({ kind: 'service', name });
+  return (
+    <span {...bind} tabIndex={0} title={view.note || view.label}
+      className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] transition-all outline-none',
+        view.live ? 'border-neon-cyan/40 text-osint-text' : 'border-osint-border text-osint-muted', linkClass(state === 'self' ? null : state))}>
+      <StatusMark status={svc.status} size={10} />
+      <span className="text-osint-text">{name}</span>
+      {/* `entities` is which entity this service was dispatched ON — the
+          other half of the attribution. */}
+      {svc.entities && <span className="opacity-60 truncate max-w-[140px]">({svc.entities})</span>}
+      <span className="opacity-60">· {view.label}</span>
+      {svc.results_count > 0 && <span className="opacity-60">· {svc.results_count}</span>}
+    </span>
+  );
+}
+
+/* ============================== results ============================== */
+
+const CALL_TONE = { completed: 'success', empty: 'neutral', gated: 'warning', failed: 'danger' };
+
+function ResultBlock({ call, snap, anchorId, flash }) {
+  const name = serviceDisplayName(call.name);
+  const st = callStatus(call);
+  const payload = formatPayload(call.data);
+  const highlights = useMemo(() => runEntities(snap).map((e) => { const v = entityVisual(e.type); return { value: String(e.value), className: v.color, title: `${v.label}: ${e.value}` }; }), [snap]);
+  const { state, bind } = useLink({ kind: 'service', name });
+  const ev = call.entity ? { value: call.entity } : null;
+  const meta = (
+    <>
+      <Pill tone={CALL_TONE[st] || 'neutral'}><StatusMark status={st} size={9} />{st === 'completed' ? 'ok' : (STATUS_VIEW[st]?.label || st)}</Pill>
+      {typeof call.confidence === 'number' && call.confidence > 0 && <Pill tone="success">{Math.round(call.confidence)}% confidence</Pill>}
+    </>
+  );
+  return (
+    <div id={anchorId} {...bind} className={cx('scroll-mt-4 rounded-[10px] transition-all', flash && 'ring-2 ring-accent ring-offset-2 ring-offset-osint-bg', linkClass(state === 'self' ? null : state))}>
+      <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono">
+        <span className="text-osint-text">{name}</span>
+        {ev && <span className="text-osint-muted">→ {call.entity}</span>}
+        {call.resolved_from && <span className="text-accent" title={call.resolver ? `matched by ${call.resolver}` : undefined}>asked as {call.resolved_from}</span>}
+        <span className={st === 'completed' ? 'text-neon-green' : st === 'failed' ? 'text-neon-red' : 'text-osint-muted'}>· {call.success ? 'ok' : (call.error || 'no data')}</span>
+        {typeof call.record_count === 'number' && (
+          <span className="text-osint-muted">· {call.record_count.toLocaleString()} record{call.record_count === 1 ? '' : 's'} stored</span>
+        )}
+      </div>
+      {/* Which upstream providers this call actually hit, and how many
+          records each returned (results.services[i].sources). */}
+      {Array.isArray(call.sources) && call.sources.length > 0 && (
+        <div className="mb-1 flex flex-wrap gap-1">{call.sources.map((s, i) => <SourceLine key={`${s.name}-${i}`} src={s} />)}</div>
+      )}
+      {payload ? (
+        <CodeBlock code={payload.text} language={payload.language} title={`${slug(name)}${call.entity ? ` · ${call.entity}` : ''}.${payload.language === 'json' ? 'json' : 'txt'}`} meta={meta} highlights={highlights} />
+      ) : (
+        <div className="rounded-md border border-dashed border-osint-border px-2 py-1.5 text-[11px] text-osint-muted">
+          No payload was returned for this call{st === 'gated' ? ' — the service needs an API key and made no request' : st === 'empty' ? ' — the service answered with nothing' : ''}.
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
+  const calls = snap?.results?.services || [];
+  const ctx = useLinkContext();
+  const [open, setOpen] = useState(defaultOpen);
+  const [flash, setFlash] = useState(null);
+  const base = `result-${slug(requestId || snap?.request_id || 'run')}`;
+  const firstIdx = useMemo(() => {
+    const m = new Map();
+    calls.forEach((c, i) => { const n = serviceDisplayName(c.name); if (!m.has(n)) m.set(n, i); });
+    return m;
+  }, [calls]);
+  const lastReveal = useRef(null);
+  useEffect(() => {
+    const r = ctx?.reveal;
+    if (!r || r === lastReveal.current) return undefined;
+    lastReveal.current = r;
+    const i = firstIdx.get(r.name);
+    if (i === undefined) return undefined;
+    setOpen(true);
+    setFlash(i);
+    const t1 = setTimeout(() => document.getElementById(`${base}-${i}`)?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), 320);
+    const t2 = setTimeout(() => setFlash(null), 2000);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [ctx?.reveal, firstIdx, base]);
+  if (!calls.length) return null;
+  const withPayload = calls.filter((c) => formatPayload(c.data)).length;
+  return (
+    <Collapsible icon={LuChartNoAxesColumn} title="Raw results" count={calls.length} open={open} onToggle={() => setOpen((v) => !v)}
+      right={<span className="font-mono text-[10px] text-osint-muted">{withPayload} with a payload</span>}>
+      <div className="space-y-3 max-h-[36rem] overflow-y-auto pr-1">
+        {calls.map((c, i) => <ResultBlock key={`${c.name}|${c.entity}|${i}`} call={c} snap={snap} anchorId={`${base}-${i}`} flash={flash === i} />)}
+      </div>
+    </Collapsible>
+  );
+}
+
+/* ============================ synthesis ============================== */
+
+/** Loading state while the run is aggregating and no synthesis exists yet. */
+export function SynthesisSkeleton() {
+  return (
+    <div className="rounded-[10px] border border-osint-border bg-osint-bg/40 p-3 space-y-2" aria-busy="true">
+      <div className="flex items-center gap-2 text-[11px] text-osint-muted">
+        <ClaudeSpinner className="text-[13px]" /> Writing the synthesis from what the services returned…
+      </div>
+      <div className="space-y-1.5 animate-pulse">
+        <div className="h-2.5 rounded bg-osint-border/70 w-full" />
+        <div className="h-2.5 rounded bg-osint-border/70 w-5/6" />
+        <div className="h-2.5 rounded bg-osint-border/70 w-2/3" />
+      </div>
+    </div>
+  );
+}
