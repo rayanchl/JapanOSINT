@@ -209,6 +209,9 @@ static int emit_vehicle(intel_sink *sink, const wt_feed *fd, const gtfsrt_entity
   }
   add_s(p, "license", fd->license);
   cJSON_AddStringToObject(p, "feed_url", fd->url);
+  /* the vehicle's own reported position, as the operator published it */
+  cJSON_AddStringToObject(p, "geo_precision", "exact");
+  cJSON_AddStringToObject(p, "geo_provenance", "gtfs-rt-vehicle-position");
   char *pj = cJSON_PrintUnformatted(p);
   cJSON_Delete(p);
 
@@ -326,7 +329,7 @@ static const source_def world_transit_def = {
   .name = "World Live Transit Vehicles (GTFS-Realtime)",
   .name_ja = "世界の公共交通 走行位置（GTFS-RT）",
   .category = "transport", .type = "api",
-  .url = "https://mobilitydatabase.org/",
+  .url = "https://mobilitydatabase.org/feeds",  /* the catalogue the tenant table was built from */
   .description = "Live vehicle positions from every keyless GTFS-Realtime feed in the OSIRIS "
     "catalogue (197 operators in 20+ countries, Mobility Database) plus keyed operators "
     "whose TRANSIT_*_KEY is set; one row per vehicle, stale positions flagged not dropped.",

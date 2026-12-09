@@ -39,6 +39,7 @@
 #include "lib/jocore.h"
 #include "third_party/cJSON.h"
 #include "_credential_notice.inc"
+#include "_opensky_auth.inc"
 #include <ctype.h>
 #include <math.h>
 #include <stdio.h>
@@ -47,9 +48,6 @@
 
 #define WA_ID "world-aircraft"
 #define OPENSKY_URL "https://opensky-network.org/api/states/all?extended=1"
-#define OPENSKY_TOKEN_URL \
-  "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
-#define ADSBFI_BASE "https://opendata.adsb.fi/api/v2"
 
 /* 30 regions covering every major aviation corridor at 250 NM (OSIRIS REGIONS). */
 static const struct { double lat, lon; } WA_REGIONS[] = {
@@ -178,29 +176,9 @@ static cJSON *from_opensky(const cJSON *s, double now_s) {
   return a;
 }
 
-static char *opensky_token(const source_ctx *ctx, const char *cid, const char *csec) {
-  char *ecid = jo_urlencode(cid), *esec = jo_urlencode(csec);
-  if (!ecid || !esec) { free(ecid); free(esec); return NULL; }
-  size_t n = strlen(ecid) + strlen(esec) + 80;
-  char *body = malloc(n);
-  if (!body) { free(ecid); free(esec); return NULL; }
-  snprintf(body, n, "grant_type=client_credentials&client_id=%s&client_secret=%s", ecid, esec);
-  free(ecid); free(esec);
-  const char *hdrs[] = { "Content-Type: application/x-www-form-urlencoded", NULL };
-  cJSON *j = feed_post_json(ctx->http, OPENSKY_TOKEN_URL, body, hdrs, 15000);
-  free(body);
-  if (!j) return NULL;
-  const char *at = sv(j, "access_token");
-  char *tok = at ? strdup(at) : NULL;
-  cJSON_Delete(j);
-  return tok;
-}
-
 /* -1 = refused/failed, else number of aircraft appended to `out`. */
 static int read_opensky(const source_ctx *ctx, cJSON *out, char *why, size_t whycap) {
-  const char *cid = jo_env("OPENSKY_CLIENT_ID");
-  const char *csec = jo_env("OPENSKY_CLIENT_SECRET");
-  char *tok = opensky_token(ctx, cid, csec);
+  char *tok = opensky_oauth_token(ctx);
   if (!tok) {
     char st[96]; feed_status_describe(feed_last_json_status(), st, sizeof st);
     snprintf(why, whycap, "OpenSky OAuth token refused (%s)", st);
@@ -244,7 +222,7 @@ static int read_adsbfi_sweep(const source_ctx *ctx, cJSON *out, int *failed, int
   *failed = 0; *empty = 0;
   for (int i = 0; i < WA_NREG; i++) {
     char url[160];
-    snprintf(url, sizeof url, ADSBFI_BASE "/lat/%.1f/lon/%.1f/dist/250",
+    snprintf(url, sizeof url, "https://opendata.adsb.fi/api/v2/lat/%.1f/lon/%.1f/dist/250",
              WA_REGIONS[i].lat, WA_REGIONS[i].lon);
     const char *hdrs[] = { "Accept: application/json", NULL };
     cJSON *d = feed_get_json_h(ctx->http, url, hdrs, 20000);
@@ -330,9 +308,9 @@ static cJSON *merge_by_hex(cJSON *all) {
   return by;
 }
 
-/* ---- classify one merged record into a Feature ---------------------------- */
+/* ---- classify one merged record: its properties, and its position ---------- */
 
-static cJSON *classify(const char *hex, const cJSON *f) {
+static cJSON *classify(const char *hex, const cJSON *f, double *olat, double *olon) {
   char type[16], flight[16];
   up_trim(sv(f, "t"), type, sizeof type);
   if (!strcmp(type, "TWR") || !strcmp(type, "GND")) return NULL;  /* ground stations / vehicles */
@@ -401,7 +379,8 @@ static cJSON *classify(const char *hex, const cJSON *f) {
   else if (os_light) { cls = "private"; basis = "emitter_category"; }
   else if (airline[0]) basis = "airline_designator";
 
-  cJSON *feat = gj_point_feature(round(lon * 1e5) / 1e5, round(lat * 1e5) / 1e5);
+  *olat = round(lat * 1e5) / 1e5;
+  *olon = round(lon * 1e5) / 1e5;
   cJSON *p = cJSON_CreateObject();
   char idb[48];
   snprintf(idb, sizeof idb, "WORLD_ADSB_%s", hex);
@@ -455,8 +434,7 @@ static cJSON *classify(const char *hex, const cJSON *f) {
   char link[96];
   snprintf(link, sizeof link, "https://globe.adsb.fi/?icao=%s", hex);
   cJSON_AddStringToObject(p, "link", link);
-  cJSON_AddItemToObject(feat, "properties", p);
-  return feat;
+  return p;
 }
 
 /* ---- entrypoint ------------------------------------------------------------ */
@@ -495,9 +473,15 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *feats = cJSON_CreateArray();
   int counts[4] = {0};
   for (cJSON *a = by->child; a; a = a->next) {
-    cJSON *ft = classify(a->string, a);
-    if (!ft) continue;
-    const char *c = sv(cJSON_GetObjectItem(ft, "properties"), "aircraft_class");
+    double lat, lon;
+    cJSON *p = classify(a->string, a, &lat, &lon);
+    if (!p) continue;
+    /* the aircraft's own broadcast ADS-B/MLAT fix (or OpenSky's state vector) */
+    cJSON_AddStringToObject(p, "geo_precision", "exact");
+    cJSON_AddStringToObject(p, "geo_provenance", "adsb-state-vector");
+    cJSON *ft = gj_point_feature(lon, lat);
+    cJSON_AddItemToObject(ft, "properties", p);
+    const char *c = sv(p, "aircraft_class");
     counts[!strcmp(c, "commercial") ? 0 : !strcmp(c, "private") ? 1 : !strcmp(c, "jet") ? 2 : 3]++;
     cJSON_AddItemToArray(feats, ft);
   }

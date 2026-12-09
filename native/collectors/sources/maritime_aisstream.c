@@ -223,18 +223,19 @@ static int emit_ship(intel_sink *sink, const char *mmsi, const cJSON *s, int win
   if (!cJSON_GetObjectItem(p, "heading") && jnum(s, "cog", &v)) cJSON_AddNumberToObject(p, "heading", v);
   cJSON_AddNumberToObject(p, "stream_window_ms", window_ms);
   cJSON_AddStringToObject(p, "source", "aisstream.io");
+  if (geo) {   /* the transponder's own GNSS fix, as broadcast */
+    cJSON_AddStringToObject(p, "geo_precision", "exact");
+    cJSON_AddStringToObject(p, "geo_provenance", "ais-position-report");
+  }
   char *pj = cJSON_PrintUnformatted(p);
   cJSON_Delete(p);
   const char *name = cJSON_GetStringValue(cJSON_GetObjectItem(s, "name"));
   char title[160];
   if (name && *name) snprintf(title, sizeof title, "%s (MMSI %s)", name, mmsi);
   else snprintf(title, sizeof title, "MMSI %s", mmsi);
-  char link[96];
-  snprintf(link, sizeof link, "https://www.marinetraffic.com/en/ais/details/ships/mmsi:%s", mmsi);
   intel_item it = {0};
   it.remote_key = mmsi;
   it.title = title;
-  it.link = link;
   it.lang = "en";
   it.published_at = cJSON_GetStringValue(cJSON_GetObjectItem(s, "last_seen"));
   it.record_type = "vessel-position";
