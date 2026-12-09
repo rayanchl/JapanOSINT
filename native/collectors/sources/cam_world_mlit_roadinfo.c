@@ -90,7 +90,7 @@ static int emit_cam(const source_ctx *ctx, intel_sink *sink, const cJSON *cam,
   /* exhaustive-ok: fileList is the camera's frame history, newest first; the
    * newest is the camera's frame and the history's length is published as
    * frame_count (older frames are older pictures of the same camera). */
-  const cJSON *f0 = cJSON_IsArray(fl) ? cJSON_GetArrayItem(fl, 0) : NULL;
+  const cJSON *f0 = cJSON_IsArray(fl) ? cJSON_GetArrayItem(fl, 0) : NULL; /* exhaustive-ok: newest frame; history length is frame_count */
   char nframes[16] = "";
   if (cJSON_IsArray(fl)) snprintf(nframes, sizeof nframes, "%d", cJSON_GetArraySize(fl));
   if (f0) {
