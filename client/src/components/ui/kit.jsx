@@ -118,8 +118,15 @@ const BTN = {
   cyan: 'bg-neon-cyan/10 text-neon-cyan border-neon-cyan/40 hover:bg-neon-cyan/20',
 };
 
+/**
+ * Control height tokens shared by Button and Input, so a button set beside a
+ * field is exactly the field's height (no per-page magic numbers). Only `lg`
+ * is a fixed height today; sm/md keep their padding-driven sizes.
+ */
+export const CONTROL_HEIGHT = { lg: 'h-10' };
+
 export function Button({ variant = 'secondary', size = 'md', busy = false, disabled, className, children, type = 'button', ...rest }) {
-  const sz = size === 'sm' ? 'px-2 py-1 text-[11px]' : size === 'lg' ? 'px-4 py-2.5 text-sm' : 'px-3 py-1.5 text-xs';
+  const sz = size === 'sm' ? 'px-2 py-1 text-[11px]' : size === 'lg' ? cx(CONTROL_HEIGHT.lg, 'px-4 text-sm') : 'px-3 py-1.5 text-xs';
   return (
     <button
       type={type}
@@ -144,11 +151,12 @@ export function Spinner({ size = 16, className }) {
   );
 }
 
-export function Input({ className, mono, ...rest }) {
+/** `size="lg"` pins the field to CONTROL_HEIGHT.lg, the same as Button lg. */
+export function Input({ className, mono, size, ...rest }) {
   return (
     <input
-      className={cx('w-full px-3 py-2 rounded-md bg-osint-bg border border-osint-border text-sm text-osint-text placeholder:text-osint-muted/70 focus:border-accent/60 outline-none',
-        mono && 'font-mono', className)}
+      className={cx('w-full px-3 rounded-md bg-osint-bg border border-osint-border text-sm text-osint-text placeholder:text-osint-muted/70 focus:border-accent/60 outline-none',
+        CONTROL_HEIGHT[size] || 'py-2', mono && 'font-mono', className)}
       {...rest}
     />
   );

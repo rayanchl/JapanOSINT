@@ -107,7 +107,7 @@ export default function SearchPage() {
       <div className="relative max-w-3xl mx-auto p-4 md:p-6 space-y-4">
         <header>
           <h1 className="font-mono text-xl font-bold tracking-tight text-osint-text">OSINT Search</h1>
-          <p className="text-xs text-osint-muted">
+          <p className="text-xs text-osint-text">
             Pivot on any entity — person, org, domain, IP, vessel, location — across external sources and the JapanOSINT corpus.
           </p>
         </header>
@@ -122,6 +122,7 @@ export default function SearchPage() {
                 onFocus={() => setHistoryOpen(false)}
                 onKeyDown={onKeyDown}
                 placeholder="email, IP, domain, name, company, vessel IMO…"
+                size="lg"
                 className="pl-8 pr-8"
                 autoComplete="off"
                 spellCheck={false}

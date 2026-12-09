@@ -50,8 +50,9 @@ export default function TimeSlider({ tw, report, view, layers, catalog, collapse
   const excluded = [...(report?.liveOnly || []), ...(report?.noTimestamps || [])];
 
   return (
-    <div className={cx('absolute left-1/2 -translate-x-1/2 z-30 w-[min(96vw,620px)] glass-panel shadow-lg transition-all',
-      'bottom-8 md:bottom-9', tw.isReplaying && 'ring-1 ring-accent/50')}>
+    // Positioned by its parent: MapPage stacks it in the bottom-centre dock,
+    // above the location search, so the two never overlap.
+    <div className={cx('w-full glass-panel shadow-lg transition-all', tw.isReplaying && 'ring-1 ring-accent/50')}>
       <div className="flex items-center gap-2 px-3 py-1.5">
         <button
           type="button"

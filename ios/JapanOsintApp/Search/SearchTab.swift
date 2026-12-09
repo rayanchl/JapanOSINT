@@ -310,6 +310,8 @@ struct SearchTab: View {
 private struct SearchRunCard: View {
     let run: SearchStore.Run
     @Environment(\.theme) private var theme
+    private let cardEntityLimit = 4
+    private let cardServiceLimit = 8
 
     var body: some View {
         let s = run.snapshot
@@ -323,7 +325,8 @@ private struct SearchRunCard: View {
                 Text(s?.query ?? run.query).font(.subheadline).lineLimit(1)
                 Spacer()
                 if isWorking {
-                    ProgressView().controlSize(.small)
+                    // Claude-style live indicator (SearchLiveViews.swift).
+                    ClaudeSpinner()
                 }
                 Text("\(Int(s?.progress_percent ?? 0))%")
                     .font(.caption).foregroundColor(isError ? theme.danger : theme.accent)
@@ -340,6 +343,31 @@ private struct SearchRunCard: View {
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.caption2).foregroundColor(theme.textMuted)
+            }
+            // Entities with their type icon, then every service with its own
+            // live status mark (queued / running / done / empty / needs key /
+            // failed / skipped) — the OSINTsaas card at a glance.
+            let ents = Array(((s?.entities ?? []) + (s?.discovered_entities ?? [])).prefix(cardEntityLimit))
+            if !ents.isEmpty {
+                FlowLayout(spacing: 6) {
+                    ForEach(ents) { e in EntityTypePill(entity: e, discovered: e.discovered_by != nil) }
+                }
+            }
+            let svcs = s?.services ?? []
+            if !svcs.isEmpty {
+                FlowLayout(spacing: 8) {
+                    ForEach(Array(svcs.prefix(cardServiceLimit))) { sv in
+                        HStack(spacing: 3) {
+                            ServiceStatusMark(status: sv.status)
+                            Text(sv.displayName).font(.caption2.monospaced()).lineLimit(1)
+                                .foregroundColor(theme.textMuted)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    if svcs.count > cardServiceLimit {
+                        Text("+\(svcs.count - cardServiceLimit)").font(.caption2).foregroundColor(theme.textMuted)
+                    }
+                }
             }
         }
         .padding(12)
