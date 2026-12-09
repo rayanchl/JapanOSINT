@@ -32,10 +32,13 @@ static const hp_source HP_WORLD_MARKETS[] = {
     .tags = "\"crypto\",\"markets\",\"prices\",\"osiris\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"
-           "&order=market_cap_desc&per_page=250&price_change_percentage=1h%2C24h%2C7d",
+           "&order=id_asc&per_page=250&price_change_percentage=1h%2C24h%2C7d",
     .array_path = ".", .id_keys = "id", .title_keys = "name",
     .date_keys = "last_updated",
     .page_param = "page", .page_start = 1,
+    /* keyless CoinGecko answered page 6 with 429 when walked unpaced
+     * (measured 2026-12-09); pace the walk instead of losing the tail. */
+    .page_delay_ms = 4000,
     .interval = 600,
     .description = "Price, market cap, fully diluted valuation, 24 h volume, "
       "1 h / 24 h / 7 d change, supply and all-time high/low for every coin "

@@ -8,7 +8,7 @@
  * the whole `meta` object and the whole bar series (timestamps, open, high,
  * low, close, volume) — nothing picked out, nothing dropped. The record's
  * uid is the symbol, so each run refreshes it; the price history lives in
- * the series. Which instruments: OSIRIS's 32, as OSIRIS grouped them
+ * the series. Which instruments: OSIRIS's 33, as OSIRIS grouped them
  * (indices, stocks, oil, commodities, crypto, fx).
  *
  * A symbol Yahoo answers with an error object (`chart.error`) or no result is
@@ -132,7 +132,7 @@ static const source_def world_markets_yahoo_def = {
   .update_interval_sec = 300, .run = run,
   .category = "economy", .type = "api",
   .url = "https://query1.finance.yahoo.com/v8/finance/chart/",
-  .description = "OSIRIS's 32 instruments from Yahoo's v8 chart API: quote "
+  .description = "OSIRIS's 33 instruments from Yahoo's v8 chart API: quote "
     "metadata (price, previous close, day range, 52-week range, exchange, "
     "session) and a month of daily OHLCV bars each.",
   .license = "Yahoo Finance data, for personal use per Yahoo's terms",
