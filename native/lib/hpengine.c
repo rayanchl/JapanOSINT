@@ -7540,6 +7540,7 @@ void hp_register(const hp_source *specs, int n, source_def *defs,
       .free_tier           = s->free_tier,
       .engine              = "hpengine",
       .adaptive_interval   = s->adaptive_interval,
+      .accepts             = s->accepts,
     };
     registry_add(&defs[i]);
   }

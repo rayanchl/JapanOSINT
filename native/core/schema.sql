@@ -1101,3 +1101,26 @@ CREATE TABLE IF NOT EXISTS geo_country_tally (
     computed_at  TEXT NOT NULL,
     PRIMARY KEY (source_id, record_type, cc)
   );
+
+-- IP geolocation cache for the C2 map points (collectors/pod/c2_ipgeo_pod.c).
+-- One row per address ip-api.com was asked about, success or not: a failed
+-- lookup (private/reserved range, "invalid query") is kept with its message so
+-- it is not asked again every cycle. The point is ip-api.com's estimate of
+-- where the ADDRESS is registered/hosted, never where an operator sits; rows
+-- that take it say so (geom_source='ipgeo', properties.ip_geo.basis).
+CREATE TABLE IF NOT EXISTS ipgeo_cache (
+    ip           TEXT PRIMARY KEY,
+    status       TEXT NOT NULL,          -- 'success' | 'fail' (ip-api's own word)
+    message      TEXT,
+    lat          REAL,
+    lon          REAL,
+    country_code TEXT,
+    country      TEXT,
+    region       TEXT,
+    city         TEXT,
+    isp          TEXT,
+    org          TEXT,
+    asn          TEXT,
+    provider     TEXT NOT NULL,
+    fetched_at   TEXT NOT NULL
+  );

@@ -246,6 +246,12 @@ static const route_row ROUTES[] = {
   R(RM_GET,  "/api/world/aviation/route",    RG_AUTH, RR_WORKER, 0, "world-aviation-route"),
   R(RM_GET,  "/api/world/cameras/details",   RG_AUTH, RR_LOOP,   0, "world-cameras-details"),
   R(RM_GET,  "/api/world/cameras/resolve",   RG_AUTH, RR_WORKER, 0, "world-cameras-resolve"),
+  /* ---- world: places / sanctions / dossier (core/worldapi.h) ---------- */
+  /* Places and the SDN screen read no workspace rows; the dossier reads
+   * intel_items scoped to the caller's workspace, like ?near=. */
+  R(RM_GET,  "/api/world/places/*",      RG_AUTH,   RR_WORKER, 0, "world-places"),
+  R(RM_GET,  "/api/world/sanctions*",    RG_AUTH,   RR_WORKER, 0, "world-sanctions"),
+  R(RM_GET,  "/api/world/dossier*",      RG_TENANT, RR_WORKER, 0, "world-dossier"),
 };
 
 #define NROUTES (sizeof ROUTES / sizeof ROUTES[0])

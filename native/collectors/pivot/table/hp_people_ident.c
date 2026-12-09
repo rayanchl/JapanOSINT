@@ -229,6 +229,10 @@ static const hp_source HP_PEOPLE[] = {
     .portal = "https://t.me", .record_type = "telegram-post",
     .tags = "\"telegram\",\"channels\"", .free_tier = 1,
     .url = "https://t.me/s/{qn}", .base = "https://t.me",
+    /* {qn} is a channel HANDLE in a path segment, which the card cannot read.
+     * core/source_card.h has no username/handle type; "text" (a word the
+     * upstream takes as given) is the nearest it defines (owner, 2026-12-09). */
+    .accepts = "text",
     .description = "The server-rendered preview of a public Telegram channel — recent "
       "post links and text without an API key or phone number. Channel previews are "
       "the only keyless window into Telegram" },

@@ -329,6 +329,53 @@ LAYER("transport", "Transport (Other)", "transport",
       "transport-data", NULL,
       "layer:transport|cat:transport")
 
+/* ── World intel (OSIRIS port: places, cyber C2, geotagged news) ────────
+ * ONE contiguous block, owned by the world/engine-intel branch. It sits above
+ * the cyber, geodata and media-news rows on purpose: first match wins, and
+ * each row here is a narrower data type than the broad cat: rows below
+ * (geodata is cat:geospatial, cyber is cat:cyber, media-news is cat:news),
+ * so the members would otherwise fall into those mixed layers.
+ *
+ * world-places: GeoNames towns of 5,000+ people (world-geonames-places,
+ * record_type geonames-place) — a gazetteer, one point per town, worldwide.
+ * The countries/regions the same feed stores carry no point and so never
+ * appear on a map. */
+LAYER("world-places", "World Places (GeoNames)", "geospatial",
+      "gazetteer-place", "point",
+      "id:world-geonames-places")
+
+/* malware-c2: malware and botnet command-and-control servers, one point per
+ * C2 address. The point is ip-api.com's geolocation of the IP, written by the
+ * c2-ipgeo pod (collectors/pod/c2_ipgeo_pod.c) with properties.ip_geo saying
+ * so: where the address is HOSTED, not where its operator is. An address
+ * ip-api cannot place has no point — never a country centroid. Members:
+ * abuse.ch Feodo Tracker (botnet-c2), ThreatFox ip:port IOCs (threat-ioc;
+ * needs ABUSECH_AUTH_KEY), ViriBack C2 Tracker, C2IntelFeeds (malware-c2). */
+LAYER("malware-c2", "Malware & Botnet C2 Servers", "cyber",
+      "c2-server", "point",
+      "id:FEODO_GLOBAL|id:THREATFOX_GLOBAL|id:cyb-viriback-tracker|"
+      "id:world-c2intel-feeds")
+
+/* news-geotagged: wire and newsroom articles (OSIRIS WIRE_FEEDS + newsroom
+ * desks) placed at the town or country their headline NAMES — a point derived
+ * from a place name via the GeoNames index (collectors/sources/world_geotag.c),
+ * stated in properties.geo_basis / geo_place. An article naming no listed
+ * place has no point. */
+LAYER("news-geotagged", "World News (placed by named place)", "media",
+      "news-article", "point",
+      "id:bbc-world|id:guardian-world|id:aljazeera|id:nyt-world|"
+      "id:scmp-topnews|id:africanews|id:tass|id:times-israel-2|id:eco-sg-cna|"
+      "id:anadolu-world|id:bbc-sport|id:marketwatch-topstories|"
+      "id:yahoo-finance-gspc-headlines|id:npr-news|id:politico-politics|"
+      "id:thehill-news|id:economist-finance|id:espn-news|id:guardian-climate|"
+      "id:guardian-energy|id:guardian-sport")
+
+/* telegram-geotagged: public Telegram channel posts (t.me/s/ previews,
+ * world-telegram) placed the same way, by the place a post names. */
+LAYER("telegram-geotagged", "Telegram Posts (placed by named place)", "social",
+      "social-post", "point",
+      "id:world-telegram")
+
 /* ── Cyber / network ─────────────────────────────────────────────────── */
 
 LAYER("cyber", "Cyber Threats", "cyber",

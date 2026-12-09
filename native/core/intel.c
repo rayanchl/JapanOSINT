@@ -165,7 +165,10 @@ static int seen_note(sink_state *st, const char *uid) {
  * next scheduled refresh would fall through to `ELSE excluded.lat` and erase
  * the coordinate, and the item would silently drop off the map again. A
  * collector that DOES supply geometry still wins: excluded.lat is checked
- * first, because a real upstream coordinate outranks an inferred one. */
+ * first, because a real upstream coordinate outranks an inferred one.
+ * 'ipgeo' (2026-12-09) is the third: collectors/pod/c2_ipgeo_pod.c places a
+ * malware C2 row at ip-api.com's geolocation of its IP address; the C2 feeds
+ * themselves carry no coordinate, so the same erase-on-refresh applied. */
 /* A re-fetched record whose TRANSLATED text changed must not keep the English
  * rendering of the old text, nor stay marked translated (translate.c selects
  * only rows with translated_at IS NULL, so the stale translation would be
@@ -203,16 +206,16 @@ static const char *SQL_UPSERT =
  "  tags=excluded.tags, properties=excluded.properties,"
  TR_STALE_SET
  "  lat=CASE WHEN excluded.lat IS NOT NULL THEN excluded.lat"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.lat"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.lat"
  "          ELSE excluded.lat END,"
  "  lon=CASE WHEN excluded.lon IS NOT NULL THEN excluded.lon"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.lon"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.lon"
  "          ELSE excluded.lon END,"
  "  geom_source=CASE WHEN excluded.geom_source IS NOT NULL THEN excluded.geom_source"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.geom_source"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.geom_source"
  "          ELSE excluded.geom_source END,"
  "  geom_at=CASE WHEN excluded.geom_source IS NOT NULL THEN excluded.geom_at"
- "          WHEN intel_items.geom_source IN ('llm','exif') THEN intel_items.geom_at"
+ "          WHEN intel_items.geom_source IN ('llm','exif','ipgeo') THEN intel_items.geom_at"
  "          ELSE excluded.geom_at END,"
  "  geometry=COALESCE(excluded.geometry,intel_items.geometry),"
  "  record_type=COALESCE(excluded.record_type,intel_items.record_type),"

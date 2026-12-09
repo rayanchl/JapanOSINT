@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-541 variables. A first-boot subset, with example values, is in `.env.example`.
+551 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -12,15 +12,18 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c` |
 | `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ip_reputation.c`, `collectors/sources/ipthreat_world2.c`, `collectors/sources/threat_intel.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
-| `ABUSE_CH_AUTH_KEY` |  |  | `lib/threatintel.c` |
+| `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c`, `lib/threatintel.c` |
 | `ADMIN_TOTP_SECRET` |  |  | `core/keysapi.c` |
 | `AERODATABOX_KEY` |  |  | `collectors/sources/flight_adsb.c` |
 | `AGOOP_API_KEY` |  |  | `collectors/sources/agoop_flow.c` |
-| `AISSTREAM_KEY` |  |  | `collectors/sources/maritime_world.c` |
+| `AISSTREAM_KEY` |  |  | `collectors/sources/maritime_aisstream.c` |
+| `AIS_API_KEY` |  |  | `collectors/sources/maritime_aisstream.c` |
 | `ALEPH_API_KEY` |  |  | `collectors/sources/global_aleph.c` |
 | `ALPHAVANTAGE_KEY` |  |  | `collectors/sources/finance_world2.c` |
 | `APRS_FI_KEY` |  |  | `collectors/sources/wireless_world2.c` |
 | `AQICN_TOKEN` |  |  | `collectors/sources/airquality_world.c` |
+| `ASFINAG_ODO_PASSWORD` |  |  | `collectors/sources/cam_world_asfinag.c` |
+| `ASFINAG_ODO_USER` |  |  | `collectors/sources/cam_world_asfinag.c` |
 | `AVIATIONSTACK_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c` |
 | `BARENTSWATCH_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `BEAR_ENCOUNTERS_GEOJSON_URL` |  |  | `collectors/sources/bear_encounters.c` |
@@ -161,6 +164,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `IPQS_API_KEY` |  |  | `collectors/sources/ip_reputation.c` |
 | `IPQUALITYSCORE_KEY` |  |  | `collectors/sources/ipthreat_world2.c` |
 | `JAXA_GPORTAL_TOKEN` |  |  | `collectors/sources/alos_palsar.c`, `collectors/sources/gcom_w.c` |
+| `JO_AISSTREAM_PIVOT_WINDOW_MS` | `60000` | `1000..INT_MAX` | `collectors/sources/maritime_aisstream.c` |
+| `JO_AISSTREAM_WINDOW_MS` | `30000` | `1000..INT_MAX` | `collectors/sources/maritime_aisstream.c` |
 | `JO_ALERT_DELIVER_INTERVAL_SEC` | `5` | `1..300` | `core/alert_deliver.c` |
 | `JO_ALERT_DELIVER_LOOKBACK_SEC` | `3600` | `60..LONG_MAX` | `core/alert_deliver.c` |
 | `JO_ALERT_SWEEP_SEC` |  | `1..INT_MAX` | `core/alert_eval.c` |
@@ -172,6 +177,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_BREACH_MONITOR_MAX_HITS` |  | `1..100000` | `core/breach_monitor.c` |
 | `JO_BREACH_SEED` |  |  | `core/breach_meta.c` |
 | `JO_BREAKGLASS_GLOBAL_PER_MIN` | `60` | `0..1000000` | `core/ratelimit.c` |
+| `JO_C2_IPGEO_BATCHES` | `12` | `1..15` | `collectors/pod/c2_ipgeo_pod.c` |
 | `JO_CAMERA_INDEX_CHANNELS` |  |  | `core/camera_privacy.c` |
 | `JO_CAM_GEOCODE_BUDGET` | `25` | `1..INT_MAX` | `collectors/pod/camera_geocode_pod.c` |
 | `JO_CAM_GEOCODE_MAX_KM` | `150` | `1..INT_MAX` | `collectors/pod/camera_geocode_pod.c` |
@@ -440,8 +446,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENCORPORATES_API_KEY` |  |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/corporate_world2.c`, `collectors/sources/people_finder.c` |
 | `OPENSANCTIONS_API_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c`, `collectors/sources/pep_watchlist.c`, `collectors/sources/sanctions_world2.c` |
 | `OPENSECRETS_KEY` |  |  | `collectors/sources/transparency_world.c` |
-| `OPENSKY_CLIENT_ID` |  |  | `collectors/sources/flight_adsb.c` |
-| `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/flight_adsb.c` |
+| `OPENSKY_CLIENT_ID` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
+| `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/_opensky_auth.inc`, `collectors/sources/world_aircraft.c` |
 | `OPENSKY_CREDENTIALS` |  |  | `collectors/pivot/table/hp3b31_survtransport.c` |
 | `OPENWEATHERMAP_API_KEY` |  |  | `collectors/pivot/table/hp3b70_coords.c`, `collectors/sources/weather_service.c` |
 | `OPEN_SUPPLY_HUB_TOKEN` |  |  | `collectors/pivot/table/hp2_world_critical.c` |
@@ -543,6 +549,10 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `WIKIMAPIA_KEY` |  |  | `collectors/sources/geodata_world.c` |
 | `WINDY_API_KEY` |  |  | `collectors/sources/cam_windy_api.c`, `collectors/sources/windy_japan.c` |
 | `WORLDBANK_SANCTIONS_APIKEY` |  |  | `collectors/pivot/table/hp3_worldbank_sanctions.c` |
+| `WORLD_OSRM_URL` |  |  | `core/worldapi.c` |
+| `WORLD_TELEGRAM_CHANNELS` |  |  | `collectors/sources/world_telegram.c` |
+| `WORLD_TELEGRAM_WINDOW_H` | `72` | `1..24L * 365` | `collectors/sources/world_telegram.c` |
+| `WORLD_VALHALLA_URL` |  |  | `core/worldapi.c` |
 | `WSDOT_ACCESS_CODE` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `XBOX_API_KEY` |  |  | `collectors/sources/psn_xbox_jp.c` |
 | `YAHOO_APP_ID` |  |  | `collectors/sources/yahoo_map_api.c` |
