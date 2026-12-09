@@ -233,7 +233,11 @@ int main(void) {
       /* the ONE exemption rule (cadence_exempt_reason): a pod, a transport
        * source, or a row declaring at or below realtime_max_sec (300 here) */
       int exempt = cadence_exempt_reason(all[i]) != NULL;
-      want += exempt ? 86400.0 / (double)d : 86400.0 / 21600.0;
+      /* a STATIC row runs at its classified base, which a global does not
+       * speed up (cadence_row_is_static; this policy sets no ceiling) */
+      long sc = static_cadence_for(all[i]->id, NULL), b = sc > d ? sc : d;
+      int st = !exempt && cadence_row_is_static(all[i], b);
+      want += exempt ? 86400.0 / (double)d : st ? 86400.0 / (double)b : 86400.0 / 21600.0;
       if (exempt) want_ex++;
       if (!sched_is_pod(all[i]) && d <= 300) want_rt++;
     }
@@ -248,7 +252,7 @@ int main(void) {
     assert(db_exec(&db, "DELETE FROM app_settings WHERE key LIKE 'sched.%'", NULL) == 0);
     setenv("JO_SCHED_REALTIME_MAX_SEC", "0", 1);
     cadence_init(&db);
-    assert(!strcmp(cadence_source(), "default") && cadence_get().realtime_max_sec == 0 && cadence_apply(10) == 21600);
+    assert(!strcmp(cadence_source(), "default") && cadence_get().realtime_max_sec == 0 && cadence_apply(10) == 86400);
     setenv("JO_SCHED_REALTIME_MAX_SEC", "abc", 1);
     cadence_init(&db);
     assert(cadence_get().realtime_max_sec == CAD_DEFAULT_REALTIME_SEC && "an unparsable value is the default");
