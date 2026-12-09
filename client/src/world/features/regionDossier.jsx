@@ -49,13 +49,13 @@ function ItemRow({ item }) {
   return (
     <div className="flex items-center gap-2 py-[3px]">
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[11px] text-gray-200" title={name}>{name}</div>
-        {detail && <div className="truncate text-[9px] font-mono text-gray-500">{detail}</div>}
+        <div className="truncate text-[11px] text-osint-text" title={name}>{name}</div>
+        {detail && <div className="truncate text-[9px] font-mono text-osint-muted">{detail}</div>}
       </div>
       <span className="flex-shrink-0 text-[10px] font-mono tabular-nums text-neon-cyan/80">{formatDistance(item.distance_km)}</span>
       <button
         onClick={() => flyTo(item.lat, item.lon, 15)}
-        className="flex-shrink-0 rounded border border-white/10 px-1 text-[10px] text-gray-400 hover:border-neon-cyan/40 hover:text-neon-cyan"
+        className="flex-shrink-0 rounded border border-osint-border px-1 text-[10px] text-osint-muted hover:border-accent/40 hover:text-accent"
         title="Fly to"
         aria-label={`Fly to ${name}`}
       >
@@ -123,23 +123,23 @@ function DossierPanel({ point, onClose }) {
       {d && (
         <>
           <Section title="Location">
-            {title.length > 1 && <div className="text-[11px] text-gray-300">{title.slice(1).join(', ')}</div>}
-            {jp?.locality && <div className="text-[10px] text-gray-400">{jp.locality}</div>}
-            {jp?.municipality?.code && <div className="text-[9px] font-mono text-gray-600">JIS {jp.municipality.code}{jp.geocoder ? ' · GSI' : ''}</div>}
+            {title.length > 1 && <div className="text-[11px] text-osint-text">{title.slice(1).join(', ')}</div>}
+            {jp?.locality && <div className="text-[10px] text-osint-muted">{jp.locality}</div>}
+            {jp?.municipality?.code && <div className="text-[9px] font-mono text-osint-muted">JIS {jp.municipality.code}{jp.geocoder ? ' · GSI' : ''}</div>}
             {place && (
-              <div className="mt-1 flex items-center gap-2 text-[10px] text-gray-400">
+              <div className="mt-1 flex items-center gap-2 text-[10px] text-osint-muted">
                 <span className="min-w-0 flex-1 truncate">
-                  Nearest place: <span className="text-gray-200">{place.name}</span>
+                  Nearest place: <span className="text-osint-text">{place.name}</span>
                   {formatPopulation(place.population) ? ` · pop ${formatPopulation(place.population)}` : ''}
                 </span>
                 {Number.isFinite(place.distance_km) && <span className="font-mono text-neon-cyan/80">{formatDistance(place.distance_km)}</span>}
                 {Number.isFinite(place.lat) && (
-                  <button onClick={() => flyTo(place.lat, place.lon, 11)} className="rounded border border-white/10 px-1 text-gray-400 hover:text-neon-cyan" aria-label="Fly to place">⌖</button>
+                  <button onClick={() => flyTo(place.lat, place.lon, 11)} className="rounded border border-osint-border px-1 text-osint-muted hover:text-accent" aria-label="Fly to place">⌖</button>
                 )}
               </div>
             )}
-            {!place && !jp && <div className="text-[10px] text-gray-500">No named place nearby.</div>}
-            {jp?.geocoderError && <div className="text-[9px] text-gray-600">GSI reverse geocoder unavailable.</div>}
+            {!place && !jp && <div className="text-[10px] text-osint-muted">No named place nearby.</div>}
+            {jp?.geocoderError && <div className="text-[9px] text-osint-muted">GSI reverse geocoder unavailable.</div>}
           </Section>
 
           {facts.length > 0 && (
@@ -150,8 +150,8 @@ function DossierPanel({ point, onClose }) {
               <div className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-[2px] text-[10px]">
                 {facts.map(([k, v]) => (
                   <div key={k} className="contents">
-                    <span className="text-gray-500">{k}</span>
-                    <span className="truncate text-gray-200" title={v}>{v}</span>
+                    <span className="text-osint-muted">{k}</span>
+                    <span className="truncate text-osint-text" title={v}>{v}</span>
                   </div>
                 ))}
               </div>
@@ -169,7 +169,7 @@ function DossierPanel({ point, onClose }) {
             >
               {s.items.length
                 ? s.items.map((it, i) => <ItemRow key={`${s.id}-${i}`} item={it} />)
-                : <div className="text-[10px] text-gray-600">{s.available ? 'None within range.' : 'Turn the layer on to load it.'}</div>}
+                : <div className="text-[10px] text-osint-muted">{s.available ? 'None within range.' : 'Turn the layer on to load it.'}</div>}
             </Section>
           ))}
 
@@ -189,7 +189,7 @@ function DossierPanel({ point, onClose }) {
           </div>
 
           {d.attribution?.length > 0 && (
-            <div className="border-t border-white/5 px-2.5 py-1.5 text-[8px] leading-snug text-gray-600">{d.attribution.join(' · ')}</div>
+            <div className="border-t border-white/5 px-2.5 py-1.5 text-[8px] leading-snug text-osint-muted">{d.attribution.join(' · ')}</div>
           )}
         </>
       )}

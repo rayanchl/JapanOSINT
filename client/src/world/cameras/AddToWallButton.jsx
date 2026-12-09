@@ -26,7 +26,7 @@ export default function AddToWallButton({ feature, layerType }) {
       onClick={add}
       disabled={busy}
       title="Add this camera to the camera wall"
-      className="px-1.5 py-0.5 text-[10px] rounded border border-osint-border text-gray-400 hover:text-neon-cyan hover:border-neon-cyan/50 disabled:opacity-50"
+      className="px-1.5 py-0.5 text-[10px] rounded border border-osint-border text-osint-muted hover:text-accent hover:border-accent/40 disabled:opacity-50"
     >
       {busy ? '…' : 'Wall'}
     </button>

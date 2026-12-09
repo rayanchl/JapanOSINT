@@ -65,7 +65,7 @@ export default function SatelliteCard({ sat, onClose, onLive }) {
           href={`https://www.n2yo.com/satellite/?s=${encodeURIComponent(sat.norad)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="block border-t border-white/5 px-2.5 py-2 text-center text-[9px] font-mono tracking-[0.15em] hover:bg-white/5"
+          className="block border-t border-white/5 px-2.5 py-2 text-center text-[9px] font-mono tracking-[0.15em] hover:bg-osint-panel"
           style={{ color: accent }}
         >
           TRACK ON N2YO ↗

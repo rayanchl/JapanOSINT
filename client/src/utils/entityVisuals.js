@@ -9,7 +9,9 @@
 // `sf` is the SF Symbol the iOS app draws for the same type
 // (ios/JapanOsintApp/Search/EntityTypeIcons.swift `entityIcon(for:)`), and
 // `icon` is its Lucide counterpart here. A test reads the Swift file and
-// fails when the two drift apart.
+// fails when the two drift apart. iOS ScreenKit `EntityStyle` reads that same
+// Swift table. Chip colours carry a `light:` variant: the 300-weight text that
+// reads on carbon is illegible on white.
 import {
   LuUser, LuMail, LuGlobe, LuPhone, LuAtSign, LuBuilding2, LuMapPin, LuCar, LuPlane, LuShip,
   LuContainer, LuBitcoin, LuLandmark, LuArrowLeftRight, LuCreditCard, LuBanknote, LuNetwork,
@@ -20,23 +22,23 @@ import {
 } from 'react-icons/lu';
 
 const C = {
-  blue: { color: 'bg-blue-500/15 text-blue-300 border-blue-500/30', dot: '#60a5fa' },
-  green: { color: 'bg-green-500/15 text-green-300 border-green-500/30', dot: '#4ade80' },
-  purple: { color: 'bg-purple-500/15 text-purple-300 border-purple-500/30', dot: '#c084fc' },
-  yellow: { color: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30', dot: '#facc15' },
-  pink: { color: 'bg-pink-500/15 text-pink-300 border-pink-500/30', dot: '#f472b6' },
-  indigo: { color: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30', dot: '#818cf8' },
-  orange: { color: 'bg-orange-500/15 text-orange-300 border-orange-500/30', dot: '#fb923c' },
-  rose: { color: 'bg-rose-500/15 text-rose-300 border-rose-500/30', dot: '#fb7185' },
-  amber: { color: 'bg-amber-500/15 text-amber-300 border-amber-500/30', dot: '#fbbf24' },
-  sky: { color: 'bg-sky-500/15 text-sky-300 border-sky-500/30', dot: '#38bdf8' },
-  cyan: { color: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', dot: '#22d3ee' },
-  emerald: { color: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', dot: '#34d399' },
-  teal: { color: 'bg-teal-500/15 text-teal-300 border-teal-500/30', dot: '#2dd4bf' },
-  slate: { color: 'bg-slate-500/15 text-slate-300 border-slate-500/30', dot: '#94a3b8' },
-  red: { color: 'bg-red-500/15 text-red-300 border-red-500/30', dot: '#f87171' },
-  violet: { color: 'bg-violet-500/15 text-violet-300 border-violet-500/30', dot: '#a78bfa' },
-  gray: { color: 'bg-gray-500/15 text-gray-300 border-gray-500/30', dot: '#9ca3af' },
+  blue: { color: 'bg-blue-500/15 text-blue-300 border-blue-500/30 light:text-blue-700 light:bg-blue-500/10', dot: '#60a5fa' },
+  green: { color: 'bg-green-500/15 text-green-300 border-green-500/30 light:text-green-700 light:bg-green-500/10', dot: '#4ade80' },
+  purple: { color: 'bg-purple-500/15 text-purple-300 border-purple-500/30 light:text-purple-700 light:bg-purple-500/10', dot: '#c084fc' },
+  yellow: { color: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30 light:text-yellow-700 light:bg-yellow-500/10', dot: '#facc15' },
+  pink: { color: 'bg-pink-500/15 text-pink-300 border-pink-500/30 light:text-pink-700 light:bg-pink-500/10', dot: '#f472b6' },
+  indigo: { color: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30 light:text-indigo-700 light:bg-indigo-500/10', dot: '#818cf8' },
+  orange: { color: 'bg-orange-500/15 text-orange-300 border-orange-500/30 light:text-orange-700 light:bg-orange-500/10', dot: '#fb923c' },
+  rose: { color: 'bg-rose-500/15 text-rose-300 border-rose-500/30 light:text-rose-700 light:bg-rose-500/10', dot: '#fb7185' },
+  amber: { color: 'bg-amber-500/15 text-amber-300 border-amber-500/30 light:text-amber-700 light:bg-amber-500/10', dot: '#fbbf24' },
+  sky: { color: 'bg-sky-500/15 text-sky-300 border-sky-500/30 light:text-sky-700 light:bg-sky-500/10', dot: '#38bdf8' },
+  cyan: { color: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30 light:text-cyan-700 light:bg-cyan-500/10', dot: '#22d3ee' },
+  emerald: { color: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 light:text-emerald-700 light:bg-emerald-500/10', dot: '#34d399' },
+  teal: { color: 'bg-teal-500/15 text-teal-300 border-teal-500/30 light:text-teal-700 light:bg-teal-500/10', dot: '#2dd4bf' },
+  slate: { color: 'bg-slate-500/15 text-slate-300 border-slate-500/30 light:text-slate-700 light:bg-slate-500/10', dot: '#94a3b8' },
+  red: { color: 'bg-red-500/15 text-red-300 border-red-500/30 light:text-red-700 light:bg-red-500/10', dot: '#f87171' },
+  violet: { color: 'bg-violet-500/15 text-violet-300 border-violet-500/30 light:text-violet-700 light:bg-violet-500/10', dot: '#a78bfa' },
+  gray: { color: 'bg-gray-500/15 text-gray-300 border-gray-500/30 light:text-gray-700 light:bg-gray-500/10', dot: '#9ca3af' },
 };
 
 // type -> [label, palette, Lucide icon, SF Symbol]
@@ -138,9 +140,10 @@ export function canonicalEntityType(type) {
 /** { label, color, dot, icon, sf, known } for any type string. */
 export function entityVisual(type) {
   const d = DEFS[canonicalEntityType(type)];
-  if (!d) return { ...FALLBACK, label: type || 'Entity', known: false };
+  if (!d) return { ...FALLBACK, symbol: FALLBACK.sf, label: type || 'Entity', known: false };
   const [label, pal, icon, sf] = d;
-  return { label, color: pal.color, dot: pal.dot, icon, sf, known: true };
+  // `symbol` = `sf` (the name iOS ScreenKit and EntityTypeChip docs use).
+  return { label, color: pal.color, dot: pal.dot, icon, sf, symbol: sf, known: true };
 }
 
 /** Canonical types that have their own entry (tests and pickers). */

@@ -12,7 +12,7 @@
  * key worldWind (client-only def in world/layers/weather.js).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MdAir, MdNavigation, MdPause, MdPlayArrow, MdSkipNext, MdSkipPrevious } from 'react-icons/md';
+import { LuWind, LuNavigation2, LuPause, LuPlay, LuSkipForward, LuSkipBack } from 'react-icons/lu';
 import {
   AtCentre, BoxShell, Choice, DockPortal, IconButton, Legend, ResetButton, TextButton, TimeReadout, TimeTrack, Tune,
 } from '../weather/TimeBox.jsx';
@@ -225,14 +225,14 @@ function WindBox({ map }) {
   const date = new Date(at);
   const rel = relative(at, now);
   const kind = rel === 'NOW' ? 'NOW' : at > now ? 'FORECAST' : 'PAST';
-  const tone = kind === 'FORECAST' ? 'text-amber-300' : kind === 'NOW' ? 'text-neon-cyan' : 'text-gray-400';
+  const tone = kind === 'FORECAST' ? 'text-amber-300' : kind === 'NOW' ? 'text-neon-cyan' : 'text-osint-muted';
   const waiting = !!timeline && !(loaded.has(timeline.times[i0]) && loaded.has(timeline.times[i1]));
   const days = timeline ? dayMarks(first, last) : [];
   const centreBand = centre ? WIND_BANDS.findLast((b) => centre.speed >= b.from) ?? WIND_BANDS[0] : null;
 
   return (
     <BoxShell
-      icon={MdAir} title="Wind" source="NOAA GFS 10 M"
+      icon={LuWind} title="Wind" source="NOAA GFS 10 M"
       open={settings.open} playing={playing} tuning={tuning}
       onOpen={() => update({ open: true })}
       onFold={() => { setTuning(false); update({ open: false }); }}
@@ -246,7 +246,7 @@ function WindBox({ map }) {
       tune={(
         <>
           <div className="flex items-center gap-2">
-            <span className="text-[8.5px] tracking-[0.16em] text-gray-500">LOOK</span>
+            <span className="text-[8.5px] tracking-[0.16em] text-osint-muted">LOOK</span>
             <Choice label="How the wind is drawn" value={particles ? 'particles' : 'streamlines'} onChange={(look) => update({ look })}
               options={[{ value: 'streamlines', label: 'STREAMLINES' }, { value: 'particles', label: 'PARTICLES' }]} />
           </div>
@@ -275,28 +275,28 @@ function WindBox({ map }) {
       {timeline ? (
         <TimeReadout at={date} rel={rel} note={rel !== 'NOW' ? kind : undefined} tone={tone} waiting={waiting} />
       ) : (
-        <div className="min-h-[30px] pt-1 text-[10px] tracking-[0.16em] text-gray-500">{unavailable ? `WIND DATA UNAVAILABLE (${unavailable}) — RETRYING` : 'LOADING NOAA GFS…'}</div>
+        <div className="min-h-[30px] pt-1 text-[10px] tracking-[0.16em] text-osint-muted">{unavailable ? `WIND DATA UNAVAILABLE (${unavailable}) — RETRYING` : 'LOADING NOAA GFS…'}</div>
       )}
 
       {timeline && (
         <AtCentre title={centreBand?.name}>
           {centre && centreBand ? (
             <>
-              <MdNavigation className="w-3 h-3 shrink-0 text-neon-cyan"
+              <LuNavigation2 className="w-3 h-3 shrink-0 text-neon-cyan"
                 style={{ transform: `rotate(${centre.from + 180}deg)`, ...(particles ? { color: `rgb(${centreBand.rgb.join(',')})` } : {}) }} />
               <span className="text-neon-cyan">{Math.round(centre.speed * UNITS[settings.unit])} {settings.unit.toUpperCase()}</span>
-              <span className="text-gray-500">FROM {centre.point}</span>
+              <span className="text-osint-muted">FROM {centre.point}</span>
             </>
-          ) : <span className="text-gray-600">—</span>}
+          ) : <span className="text-osint-muted">—</span>}
         </AtCentre>
       )}
 
       <div className="mt-1 flex items-center gap-0.5">
-        <IconButton label="Back three hours" onClick={() => stepFrame(-1)} disabled={!timeline || at <= first}><MdSkipPrevious className="w-4 h-4" /></IconButton>
+        <IconButton label="Back three hours" onClick={() => stepFrame(-1)} disabled={!timeline || at <= first}><LuSkipBack className="w-4 h-4" /></IconButton>
         <IconButton label={playing ? 'Pause' : 'Play'} onClick={togglePlay} disabled={!timeline} active={playing}>
-          {playing ? <MdPause className="w-4 h-4" /> : <MdPlayArrow className="w-4 h-4" />}
+          {playing ? <LuPause className="w-4 h-4" /> : <LuPlay className="w-4 h-4" />}
         </IconButton>
-        <IconButton label="Forward three hours" onClick={() => stepFrame(1)} disabled={!timeline || at >= last}><MdSkipNext className="w-4 h-4" /></IconButton>
+        <IconButton label="Forward three hours" onClick={() => stepFrame(1)} disabled={!timeline || at >= last}><LuSkipForward className="w-4 h-4" /></IconButton>
         <div className="ml-auto flex items-center gap-0.5">
           {timeline && rel !== 'NOW' && <TextButton onClick={() => seek(Math.min(last, Math.max(first, Date.now())))}>NOW</TextButton>}
           <TextButton title="Playback speed: model hours per second"

@@ -148,7 +148,7 @@ struct MapTab: View {
                 .safeAreaInset(edge: .top, spacing: 0) {
                     topBar
                         .padding(.horizontal)
-                        .padding(.top, 8)
+                        .padding(.top, Space.sm)
                 }
                 .themedScreenBackground(theme)
                 .task {
@@ -204,12 +204,12 @@ struct MapTab: View {
                                 .font(.caption2)
                                 .foregroundStyle(theme.textMuted)
                                 .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
+                                .padding(.vertical, Space.xs)
                                 .mapBarSurface(in: Capsule())
                         }
                         TimeSliderView()
                     }
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, Space.md)
                     .padding(.vertical, 6)
                 }
                 .onChange(of: playback.isReplaying) { _, replaying in
@@ -693,7 +693,7 @@ struct MapTab: View {
     // MARK: - Top card (Apple-native)
 
     private var topBar: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Space.sm) {
             searchRow
             statusRow
 
@@ -751,10 +751,10 @@ struct MapTab: View {
             let allIds = layerLoadState.keys.sorted()
             let visibleIds = Array(allIds.prefix(Self.loadingRowsVisibleLimit))
             let overflow = allIds.count - visibleIds.count
-            VStack(spacing: 4) {
+            VStack(spacing: Space.xs) {
                 ForEach(visibleIds, id: \.self) { id in
                     let state = layerLoadState[id] ?? .loading
-                    HStack(spacing: 8) {
+                    HStack(spacing: Space.sm) {
                         Image(systemName: registry.symbol(for: id))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(registry.color(for: id))
@@ -777,8 +777,8 @@ struct MapTab: View {
                                 .accessibilityLabel("Cancelled")
                         }
                     }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, Space.sm)
+                    .padding(.vertical, Space.xs)
                     .background(theme.surfaceElevated, in: Capsule())
                     .transition(.asymmetric(
                         insertion: .opacity.combined(with: .scale(scale: 0.9, anchor: .top)),
@@ -800,7 +800,7 @@ struct MapTab: View {
 
     /// Search field + inline trailing actions, all on a single row.
     private var searchRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             GeocodeSearchBar(
                 model: searchModel,
                 onSubmit: { runGeocodeSearch() },
@@ -907,7 +907,7 @@ struct MapTab: View {
         // macOS inspector (feature selection otherwise out-ranks it). No-op on
         // iOS, where the Layers button is only reachable with no feature sheet.
         Button { selectedFeature = nil; lookAroundScene = nil; showLayers = true } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 Image(systemName: "square.3.stack.3d")
                     .accessibilityHidden(true)   // named by the button below
                 Text("\(settings.activeLayerIds.count)")
@@ -916,7 +916,7 @@ struct MapTab: View {
             }
             .foregroundStyle(.tint)
             .frame(height: 36)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Space.md)
             .mapBarSurface(in: Capsule())
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -986,7 +986,7 @@ struct MapTab: View {
             // app-connectivity indicator: every layer on this map is fetched
             // over REST and keeps working with the socket down, so the
             // non-live state is muted, not red, and never says "OFFLINE".
-            HStack(spacing: 4) {
+            HStack(spacing: Space.xs) {
                 Circle()
                     .fill(ws.isConnected ? theme.success : theme.textMuted)
                     .frame(width: 6, height: 6)
@@ -1021,7 +1021,7 @@ struct MapTab: View {
                 .lineLimit(2)
                 .multilineTextAlignment(.trailing)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Space.xs)
     }
 
     /// "N shown" with, when they differ, how many are loaded and how many the
@@ -1061,8 +1061,8 @@ struct MapTab: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(8)
-        .mapBarSurface(in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(Space.sm)
+        .mapBarSurface(in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
     }
 
     private func jstFormatted(_ date: Date) -> String {

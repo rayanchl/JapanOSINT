@@ -86,7 +86,7 @@ export default function ViewBelow({ lat, lng, altKm, headingDeg, accent = '#00f0
         title="Esri World Imagery under its live position. Archive imagery, not a live camera feed."
       >
         <div ref={boxRef} className="h-full w-full" />
-        {failed && <div className="absolute inset-0 flex items-center justify-center text-[9px] font-mono text-gray-500">VIEW UNAVAILABLE (WEBGL)</div>}
+        {failed && <div className="absolute inset-0 flex items-center justify-center text-[9px] font-mono text-osint-muted">VIEW UNAVAILABLE (WEBGL)</div>}
 
         <svg className="pointer-events-none absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2" viewBox="0 0 28 28" aria-hidden>
           <g stroke={accent} strokeWidth="1.25" strokeLinecap="round" opacity="0.9">
@@ -116,7 +116,7 @@ export default function ViewBelow({ lat, lng, altKm, headingDeg, accent = '#00f0
 
         {corner && <div className="absolute bottom-1.5 left-1.5">{corner}</div>}
       </div>
-      <div className="px-2.5 py-1 text-[7px] leading-snug text-gray-600">{ESRI_IMAGERY_CREDIT}</div>
+      <div className="px-2.5 py-1 text-[7px] leading-snug text-osint-muted">{ESRI_IMAGERY_CREDIT}</div>
     </div>
   );
 }

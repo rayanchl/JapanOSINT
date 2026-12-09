@@ -11,7 +11,7 @@ struct VehiclePopup: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.md) {
                 BilingualHeader(feature: feature) {
                     Text("·").font(.title3).foregroundStyle(theme.textMuted)
                     Text(LayerRegistry.displayName(forId: feature.layerId))
@@ -90,10 +90,10 @@ struct VehiclePopup: View {
                         alignment: .trailing
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 }

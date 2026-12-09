@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LuRefreshCw } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
-import { Page, Card, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV } from '../ui/kit.jsx';
+import { Page, Card, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, RefreshButton } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { fmtCount, fmtInterval, statusTone, gradeTone } from '../../utils/sourceFormat.js';
 import { HealthBar, CollectorCard } from './CollectorsPage.jsx';
@@ -18,7 +17,7 @@ import { HealthBar, CollectorCard } from './CollectorsPage.jsx';
  * (losing scroll and focus) each time the page re-rendered. */
 function SourceRow({ s }) {
   return (
-  <tr className="border-b border-osint-border/40 hover:bg-white/5">
+  <tr className="border-b border-osint-border/40 hover:bg-osint-panel">
     <td className="px-3 py-2"><Pill tone={statusTone(s.status)}>{s.status || 'pending'}</Pill></td>
     <td className="px-3 py-2 min-w-[220px]">
       <Link to={`/console/sources/${encodeURIComponent(s.id)}`} className="text-osint-text hover:text-accent">{s.name || s.id}</Link>
@@ -68,7 +67,7 @@ export function AlsoListedSection({ count, path }) {
               <th scope="col" className="px-3 py-2">Source</th><th scope="col" className="px-3 py-2">Home collector</th><th scope="col" className="px-3 py-2">Why it is listed here</th>
             </tr></thead>
             <tbody>{rows.map((r) => (
-              <tr key={r.id} className="border-b border-osint-border/40 hover:bg-white/5">
+              <tr key={r.id} className="border-b border-osint-border/40 hover:bg-osint-panel">
                 <td className="px-3 py-2 min-w-[220px]"><Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-osint-text hover:text-accent">{r.name || r.id}</Link><div className="font-mono text-[10px] text-osint-muted truncate max-w-[360px]" title={r.id}>{r.id}</div></td>
                 <td className="px-3 py-2 font-mono text-[11px]"><Link to={`/console/collectors/${encodeURIComponent(r.collector)}`} className="text-osint-muted hover:text-accent">{r.collector_label || r.collector}</Link></td>
                 <td className="px-3 py-2 text-[11px]">{r.also_listed?.basis || ''}</td>
@@ -128,21 +127,22 @@ export default function CollectorDetailPage() {
     return { buckets, rest };
   }, [rows, groups]);
 
-  if (head.loading && !head.data) return <Page wide title={key}><LoadingState label="Loading collector…" /></Page>;
+  if (head.loading && !head.data) return <Page back={{ to: '/console/collectors', label: 'All collectors' }} title={key}><LoadingState label="Loading collector…" /></Page>;
   if (head.error) {
-    return <Page wide title={key} subtitle={<Link to="/console/collectors" className="hover:text-accent">← all collectors</Link>}>
+    return <Page back={{ to: '/console/collectors', label: 'All collectors' }} title={key}>
       <ErrorNotice error={head.error} title={head.error.status === 404 ? 'No registered source has this collector' : 'Could not load the collector'} onRetry={head.reload} />
     </Page>;
   }
   if (!c) return null;
 
   return (
-    <Page wide
+    <Page
+      back={{ to: '/console/collectors', label: 'All collectors' }}
       title={<span className="flex items-center gap-2 flex-wrap">{c.label || c.key}{c.label_ja && <span className="text-sm text-osint-muted font-normal">{c.label_ja}</span>}{isGroup && <Pill tone="accent" mono={false}>group of {fmtCount(children.length)} collectors</Pill>}</span>}
-      subtitle={<span className="flex flex-wrap items-center gap-x-2"><Link to="/console/collectors" className="hover:text-accent">← all collectors</Link><span>·</span><span className="font-mono">{c.key}</span>{!isGroup && c.group && <><span>·</span><span>in <Link to={`/console/collectors/${encodeURIComponent(c.group)}`} className="text-accent hover:underline">{c.group_label || c.group}</Link></span></>}</span>}
-      actions={<Button size="sm" onClick={() => head.reload()} title="Reload" aria-label="Reload"><LuRefreshCw size={12} /></Button>}
+      subtitle={c.description || null}
+      meta={<span className="flex flex-wrap items-center gap-x-2"><span>{c.key}</span>{!isGroup && c.group && <><span>·</span><span>in <Link to={`/console/collectors/${encodeURIComponent(c.group)}`} className="text-accent hover:underline">{c.group_label || c.group}</Link></span></>}</span>}
+      actions={<RefreshButton onClick={() => head.reload()} label="Reload" />}
     >
-      {c.description && <p className="text-xs text-osint-muted -mt-2">{c.description}</p>}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <Card>
           <KV pairs={[

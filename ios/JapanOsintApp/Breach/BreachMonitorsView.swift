@@ -39,14 +39,8 @@ enum BreachIdentifierKind: String, CaseIterable, Identifiable {
         }
     }
 
-    var icon: String {
-        switch self {
-        case .email:    return "envelope.fill"
-        case .domain:   return "globe"
-        case .username: return "person.fill"
-        case .phone:    return "phone.fill"
-        }
-    }
+    /// Same glyph the entity type uses everywhere else (`EntityStyle`).
+    var icon: String { EntityStyle(rawValue).symbol }
 
     var placeholder: String {
         switch self {
@@ -173,7 +167,7 @@ struct BreachMonitorsView: View {
     var body: some View {
         Group {
             if loading && monitors.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if monitors.isEmpty, let error {
                 OfflineStateView(kind: .error,
                                  title: "Couldn't load monitors",
@@ -262,10 +256,7 @@ struct BreachMonitorsView: View {
                     row(monitor)
                 }
             } header: {
-                Text("WATCHING")
-                    .font(Typography.display(10, weight: .semibold))
-                    .tracking(1.2)
-                    .foregroundStyle(theme.textMuted)
+                SectionHeader("Watching")
             }
         }
         .listStyle(.plain)
@@ -279,8 +270,7 @@ struct BreachMonitorsView: View {
             HStack(spacing: Space.sm) {
                 VStack(alignment: .leading, spacing: Space.xs) {
                     HStack(spacing: Space.sm) {
-                        Pill(text: monitor.kind.uppercased(),
-                             tone: kindTone(monitor.kind), size: .md)
+                        EntityTypeChip(type: monitor.kind)
                         Text(displayLabel(monitor))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(theme.text)
@@ -584,7 +574,7 @@ private struct BreachMonitorDetailSheet: View {
         NavigationStack {
             Group {
                 if loading && hits.isEmpty {
-                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    LoadingStateView()
                 } else if hits.isEmpty, let error {
                     OfflineStateView(kind: .error,
                                      title: "Couldn't load matches",
@@ -631,10 +621,7 @@ private struct BreachMonitorDetailSheet: View {
                     hitRow(hit)
                 }
             } header: {
-                Text("\(hits.count) MATCH\(hits.count == 1 ? "" : "ES")")
-                    .font(Typography.display(10, weight: .semibold))
-                    .tracking(1.2)
-                    .foregroundStyle(theme.textMuted)
+                SectionHeader("\(hits.count) match\(hits.count == 1 ? "" : "es")")
             } footer: {
                 Text("Each match is a record in a known breach corpus. Passwords and other secrets stay redacted — there is no reveal path from here.")
                     .font(.caption2)

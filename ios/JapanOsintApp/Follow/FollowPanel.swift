@@ -31,7 +31,7 @@ struct FollowPanel: View {
                     .font(.caption2)
                     .foregroundStyle(theme.textMuted)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(8)
+                    .padding(Space.sm)
                     .background(theme.surfaceElevated)
             }
             // `primeFailed` is the REST prime failing — that alone is the
@@ -51,7 +51,7 @@ struct FollowPanel: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Spacer()
             Toggle("Pause", isOn: $paused)
                 .toggleStyle(.switch)
@@ -67,7 +67,7 @@ struct FollowPanel: View {
                 .disabled(loading)
                 .accessibilityLabel("Reload follow log")
         }
-        .padding(8)
+        .padding(Space.sm)
     }
 
     private var list: some View {
@@ -102,7 +102,7 @@ struct FollowPanel: View {
                     .font(.system(.caption2, design: .monospaced))
                     .lineLimit(2)
                     .foregroundStyle(theme.text)
-                HStack(spacing: 8) {
+                HStack(spacing: Space.sm) {
                     if let c = ev.collector { Text(c).font(.caption2).foregroundStyle(theme.textMuted) }
                     if let n = ev.record_count {
                         Text("\(n) rec").font(.caption2.monospacedDigit()).foregroundStyle(theme.textMuted)

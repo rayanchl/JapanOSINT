@@ -11,8 +11,7 @@ import CollectorTtlsTab from './CollectorTtlsTab.jsx';
 import StationMergesTab from './StationMergesTab.jsx';
 import {
   Page, Section, Row, Card, Pill, Button, Input, Field, Segmented, Sheet, Toggle,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast,
-} from '../ui/kit.jsx';
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, Spinner, cx, toast, RefreshButton, Tabs } from '../ui/kit.jsx';
 
 /**
  * Admin panel — port of the iOS `AdminPanel` + `RepairWorkerView` +
@@ -94,8 +93,7 @@ export default function AdminPage() {
     <Page
       title="Admin panel"
       subtitle="Operator tools that affect every workspace on this host: the self-healing pipeline, the breach corpus, the pagination survey, the embedding-similarity thresholds and the server itself."
-      actions={<Segmented value={tab} onChange={setTab} options={TABS} />}
-      wide
+      tabs={<Tabs label="Admin sections" value={tab} onChange={setTab} options={TABS} />}
     >
       <OperatorLinks />
       {tab === 'maintenance' && <MaintenanceTab onOpenSource={setPipelineId} />}
@@ -185,7 +183,7 @@ export function AuditTab() {
           ].filter(Boolean)} />
         )}
       </Section>
-      <Section label="Audit events" right={<Button size="sm" variant="ghost" onClick={() => load(0)}><LuRefreshCw size={12} /></Button>} padded={false}>
+      <Section label="Audit events" right={<RefreshButton size="sm" onClick={() => load(0)} />} padded={false}>
         {state.loading && rows.length === 0 && <LoadingState label="Loading audit events…" />}
         {state.error && <div className="p-2"><ErrorNotice error={state.error} title={opError(state.error) || 'Could not load the audit log'} onRetry={() => load(0)} /></div>}
         {!state.loading && !state.error && rows.length === 0 && <EmptyState title={chain === 'platform' ? 'No audit events recorded in the platform chain.' : 'No audit events recorded for this workspace.'} />}
@@ -378,7 +376,7 @@ export function MaintenanceTab({ onOpenSource }) {
         <Segmented value={hours} onChange={setHours} options={WINDOWS} />
         <div className="flex items-center gap-2 text-[10px] font-mono text-osint-muted">
           {d?.generated_at && <span>generated {shortTime(d.generated_at)}</span>}
-          <Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>
+          <RefreshButton size="sm" onClick={() => reload()} />
         </div>
       </div>
       {loading && !d && <LoadingState label="Loading the maintenance digest…" />}
@@ -850,8 +848,8 @@ function BreachTab() {
             <Input mono placeholder="/path/on/server" value={ingestPath} onChange={(e) => setIngestPath(e.target.value)} />
           </Field>
           <Segmented value={ingestType} onChange={setIngestType} options={['auto', 'email', 'username', 'phone', 'password'].map((t) => ({ value: t, label: t }))} />
-          <Toggle label="Dry run" on={dryRun} onChange={setDryRun} />
-          <Toggle label="Materialize records" on={materialize} onChange={setMaterialize} />
+          <Toggle block label="Dry run" on={dryRun} onChange={setDryRun} />
+          <Toggle block label="Materialize records" on={materialize} onChange={setMaterialize} />
           <div className="text-[11px] text-osint-muted">Materializing writes one searchable row per identity — roughly 4 rows per record, and tens of gigabytes on a 100M-record corpus. Leave it off to build only the hashed index.</div>
           <Button variant="primary" busy={ingesting} disabled={ingestBusy || !sourceId.trim() || !ingestPath.trim()} onClick={() => { if (materialize && !dryRun) setConfirmIngest(true); else runIngest(); }}>Start ingest</Button>
           {ingestBusy && <div className="text-[11px] text-accent">An ingest is already running.</div>}
@@ -935,7 +933,7 @@ function PaginationTab() {
         </div>
         {err && <ErrorNotice error={err} title={opError(err) || 'Could not start the probe'} className="mt-2" />}
       </Section>
-      <Section label={`Jobs · ${rows.length}`} right={<Button size="sm" variant="ghost" onClick={() => jobsQ.reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
+      <Section label={`Jobs · ${rows.length}`} right={<RefreshButton size="sm" onClick={() => jobsQ.reload()} />} padded={false}>
         {jobsQ.error && <div className="p-2"><ErrorNotice error={jobsQ.error} title={opError(jobsQ.error) || 'Could not list jobs'} onRetry={jobsQ.reload} /></div>}
         {!jobsQ.error && rows.length === 0 && <EmptyState title="No probe jobs (in-memory on the server; the list resets on restart)." />}
         {rows.length > 0 && (
@@ -973,7 +971,7 @@ function CapabilityCard({ label, path }) {
   const { data, error, loading, reload } = useApi(path);
   const pairs = data && typeof data === 'object' ? Object.entries(data).map(([k, v]) => [k, typeof v === 'boolean' ? (v ? 'yes' : 'no') : v]) : [];
   return (
-    <Section label={label} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>}>
+    <Section label={label} right={<RefreshButton size="sm" onClick={() => reload()} />}>
       {loading && !data && <LoadingState />}
       {error && <ErrorNotice error={error} title={opError(error) || 'Unavailable'} onRetry={reload} />}
       {data && (pairs.length ? <KV pairs={pairs} /> : <pre className="text-[11px] font-mono text-osint-muted">{JSON.stringify(data, null, 2)}</pre>)}

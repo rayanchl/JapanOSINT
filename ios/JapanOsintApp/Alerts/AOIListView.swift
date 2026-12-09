@@ -50,7 +50,7 @@ struct AOIListView: View {
     var body: some View {
         Group {
             if loading && areas.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if areas.isEmpty {
                 emptyState
             } else {

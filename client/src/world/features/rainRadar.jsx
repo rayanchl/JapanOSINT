@@ -14,7 +14,7 @@
  * key worldRainRadar (client-only layer def in world/layers/weather.js).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MdPause, MdPlayArrow, MdSkipNext, MdSkipPrevious, MdUmbrella } from 'react-icons/md';
+import { LuPause, LuPlay, LuSkipForward, LuSkipBack, LuUmbrella } from 'react-icons/lu';
 import {
   AtCentre, BoxShell, Choice, DockPortal, IconButton, Legend, ResetButton, TextButton, TimeReadout, TimeTrack, Tune,
 } from '../weather/TimeBox.jsx';
@@ -347,14 +347,14 @@ function RainBox({ map }) {
 
   const date = new Date(at);
   const rel = live || (!playing && at >= last) ? 'LIVE' : ago(now - at);
-  const tone = rel === 'LIVE' ? 'text-neon-cyan' : 'text-gray-400';
+  const tone = rel === 'LIVE' ? 'text-neon-cyan' : 'text-osint-muted';
   const waiting = times.length > 0 && !((w >= 1 || loaded.has(times[i0])) && (w <= 0 || loaded.has(times[i1])));
   const marks = times.length ? halfHours(first, last) : [];
   const sourceError = index?.errors?.[source];
 
   return (
     <BoxShell
-      icon={MdUmbrella} title="Rain" source={SOURCES[source].label}
+      icon={LuUmbrella} title="Rain" source={SOURCES[source].label}
       open={settings.open} playing={playing} tuning={tuning}
       onOpen={() => update({ open: true })}
       onFold={() => { setTuning(false); update({ open: false }); }}
@@ -380,7 +380,7 @@ function RainBox({ map }) {
           <div className="flex items-center gap-2">
             {source === 'rainviewer' && (
               <>
-                <span className="text-[8.5px] tracking-[0.16em] text-gray-500">SNOW</span>
+                <span className="text-[8.5px] tracking-[0.16em] text-osint-muted">SNOW</span>
                 <Choice label="How snow is drawn" value={settings.snow ? 'own' : 'rain'} onChange={(v) => update({ snow: v === 'own' })}
                   options={[{ value: 'own', label: 'IN BLUE' }, { value: 'rain', label: 'AS RAIN' }]} />
               </>
@@ -397,32 +397,32 @@ function RainBox({ map }) {
       {times.length > 0 ? (
         <TimeReadout at={date} rel={rel} note={busy ? 'LOOP BACK IN 1 MIN' : undefined} tone={tone} waiting={waiting} live={rel === 'LIVE'} />
       ) : (
-        <div className="min-h-[30px] pt-1 text-[10px] tracking-[0.16em] text-gray-500">
+        <div className="min-h-[30px] pt-1 text-[10px] tracking-[0.16em] text-osint-muted">
           {unavailable || sourceError ? `RADAR UNAVAILABLE (${sourceError || unavailable}) — RETRYING` : 'LOADING RADAR…'}
         </div>
       )}
 
       {times.length > 0 && (
         <AtCentre title={centre && typeof centre === 'object' ? `About ${centre.value} ${centre.unit} on radar` : undefined}>
-          {!centre ? <span className="text-gray-600">—</span>
-            : centre === 'outside' ? <span className="text-gray-500">OUTSIDE JMA COVERAGE</span>
-              : centre === 'none' ? <span className="text-gray-500">NO RAIN ON RADAR</span>
+          {!centre ? <span className="text-osint-muted">—</span>
+            : centre === 'outside' ? <span className="text-osint-muted">OUTSIDE JMA COVERAGE</span>
+              : centre === 'none' ? <span className="text-osint-muted">NO RAIN ON RADAR</span>
                 : (
                   <>
                     <span className="w-2 h-2 rounded-[2px] shrink-0" style={{ background: centre.color }} />
                     <span className="text-neon-cyan">{centre.name.toUpperCase()}</span>
-                    <span className="text-gray-500">~{centre.value} {centre.unit}</span>
+                    <span className="text-osint-muted">~{centre.value} {centre.unit}</span>
                   </>
                 )}
         </AtCentre>
       )}
 
       <div className="mt-1 flex items-center gap-0.5">
-        <IconButton label="Back ten minutes" onClick={() => stepFrame(-1)} disabled={!times.length || busy || at <= first}><MdSkipPrevious className="w-4 h-4" /></IconButton>
+        <IconButton label="Back ten minutes" onClick={() => stepFrame(-1)} disabled={!times.length || busy || at <= first}><LuSkipBack className="w-4 h-4" /></IconButton>
         <IconButton label={playing ? 'Pause' : 'Play the last two hours'} onClick={togglePlay} disabled={busy || times.length < 2} active={playing}>
-          {playing ? <MdPause className="w-4 h-4" /> : <MdPlayArrow className="w-4 h-4" />}
+          {playing ? <LuPause className="w-4 h-4" /> : <LuPlay className="w-4 h-4" />}
         </IconButton>
-        <IconButton label="Forward ten minutes" onClick={() => stepFrame(1)} disabled={!times.length || busy || at >= last}><MdSkipNext className="w-4 h-4" /></IconButton>
+        <IconButton label="Forward ten minutes" onClick={() => stepFrame(1)} disabled={!times.length || busy || at >= last}><LuSkipForward className="w-4 h-4" /></IconButton>
         <div className="ml-auto flex items-center gap-0.5">
           {times.length > 0 && rel !== 'LIVE' && <TextButton onClick={() => { setPlaying(false); seek(Infinity); }}>LIVE</TextButton>}
           <TextButton title="Loop speed: radar minutes per second"

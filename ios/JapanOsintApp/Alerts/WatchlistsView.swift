@@ -29,7 +29,7 @@ struct WatchlistsView: View {
     var body: some View {
         Group {
             if loading && lists.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                LoadingStateView()
             } else if lists.isEmpty {
                 emptyState
             } else {
@@ -88,7 +88,7 @@ struct WatchlistsView: View {
 
     private func row(_ wl: Watchlist) -> some View {
         let ids = wl.entity_ids ?? []
-        return VStack(alignment: .leading, spacing: 4) {
+        return VStack(alignment: .leading, spacing: Space.xs) {
             HStack(spacing: Space.sm) {
                 Image(systemName: "person.2.fill")
                     .font(.body)

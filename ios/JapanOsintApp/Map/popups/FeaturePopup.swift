@@ -27,7 +27,7 @@ struct FeaturePopup: View {
                             img.resizable()
                                .scaledToFill()
                                .frame(maxWidth: .infinity, maxHeight: 200)
-                               .clipShape(RoundedRectangle(cornerRadius: 10))
+                               .clipShape(RoundedRectangle(cornerRadius: Radius.md))
                         case .failure:  EmptyView()
                         @unknown default: EmptyView()
                         }
@@ -114,7 +114,7 @@ struct FeaturePopup: View {
         .foregroundStyle(theme.textMuted)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
     }
 
     /// Best-effort "info path" for a map feature. Map layers flow through a
@@ -156,7 +156,7 @@ struct FeaturePopup: View {
         VStack(spacing: 1) {
             ForEach(provenanceRows.indices, id: \.self) { i in
                 let (label, value) = provenanceRows[i]
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(label)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -174,17 +174,17 @@ struct FeaturePopup: View {
                     }
                     Spacer(minLength: 0)
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var propertiesGrid: some View {
         VStack(spacing: 1) {
             ForEach(sortedKeys, id: \.self) { key in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(key)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -195,11 +195,11 @@ struct FeaturePopup: View {
                         foregroundStyle: AnyShapeStyle(theme.text)
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var sortedKeys: [String] {

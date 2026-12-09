@@ -28,7 +28,7 @@ const RING = 'world-camerawall-ring';
 /** The wall's width by its columns. */
 const WIDTH = { 1: 480, 2: 760, 3: 960, 4: 1180 };
 
-const iconBtn = 'flex h-5 min-w-5 items-center justify-center rounded-sm border border-osint-border bg-osint-surface/80 px-1 font-mono text-[10px] text-gray-400 hover:border-neon-cyan/60 hover:text-neon-cyan transition-colors';
+const iconBtn = 'flex h-5 min-w-5 items-center justify-center rounded-sm border border-osint-border bg-osint-surface/80 px-1 font-mono text-[10px] text-osint-muted hover:border-accent/40 hover:text-accent transition-colors';
 
 function CameraTile({ camera, slot, solo, focused, pulse, fullscreen, onFlyTo }) {
   const [refreshKey, setRefreshKey] = useState(0);
@@ -63,7 +63,7 @@ function CameraTile({ camera, slot, solo, focused, pulse, fullscreen, onFlyTo })
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-mono text-[10px] font-bold uppercase tracking-widest text-gray-100" title={camera.name}>
+          <h3 className="truncate font-mono text-[10px] font-bold uppercase tracking-widest text-osint-text" title={camera.name}>
             {camera.name}
           </h3>
           <p className="truncate font-mono text-[8px] uppercase tracking-wider text-neon-cyan/80">
@@ -228,9 +228,9 @@ export default function CameraWallFeature({ map }) {
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-osint-border bg-osint-surface/90 px-3 py-1.5 font-mono">
         <span className="text-[10px] font-bold tracking-[0.3em] text-neon-cyan">{solo ? 'CAMERA' : 'CAMERA WALL'}</span>
-        <span className="text-[9px] tabular-nums tracking-[0.2em] text-gray-400">{n}/{WALL_MAX}</span>
+        <span className="text-[9px] tabular-nums tracking-[0.2em] text-osint-muted">{n}/{WALL_MAX}</span>
         <span
-          className={`min-w-0 flex-1 truncate text-[9px] tracking-[0.12em] ${noticeShown ? 'text-neon-yellow' : 'text-gray-500'}`}
+          className={`min-w-0 flex-1 truncate text-[9px] tracking-[0.12em] ${noticeShown ? 'text-neon-yellow' : 'text-osint-muted'}`}
           aria-live="polite"
         >
           {noticeShown ?? (n < WALL_MAX ? 'Add cameras from their map popup or a live preview · Esc closes' : 'Full: close one to add another')}
