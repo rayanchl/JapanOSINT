@@ -1,5 +1,5 @@
-/* collectors/sources/world_geotag.c — see world_geotag.h. */
-#include "world_geotag.h"
+/* collectors/sources/world_geotag.c — see world_geotag.inc. */
+#include "world_geotag.inc"
 #include "core/worldplaces.h"
 #include "lib/rss_atom.h"
 #include "third_party/cJSON.h"
@@ -36,6 +36,8 @@ static int wg_emit(intel_sink *s, const intel_item *it) {
            hit.country[0] ? ", " : "", hit.country);
   cJSON_DeleteItemFromObject(p, "geo_basis");
   cJSON_AddStringToObject(p, "geo_basis", basis);
+  cJSON_DeleteItemFromObject(p, "geo_precision");
+  cJSON_AddStringToObject(p, "geo_precision", hit.kind[0] ? hit.kind : "place");  /* city / region / country centroid */
   cJSON *gp = cJSON_CreateObject();
   cJSON_AddStringToObject(gp, "name", hit.name);
   if (hit.region[0]) cJSON_AddStringToObject(gp, "region", hit.region);

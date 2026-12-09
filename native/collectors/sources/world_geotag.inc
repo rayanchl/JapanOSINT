@@ -1,4 +1,4 @@
-/* collectors/sources/world_geotag.h — place a text record on the map by the
+/* collectors/sources/world_geotag.inc — place a text record on the map by the
  * place it NAMES (OSIRIS alert-places, ported onto core/worldplaces.h).
  *
  * A sink wrapper: every item a collector emits passes through, and an item
@@ -9,8 +9,8 @@
  * from a name, never a measured location. No match = no geometry: a record is
  * never given a default point (rule 1). Notice rows (collector-*) and items
  * that already have geometry pass through untouched. */
-#ifndef JO_WORLD_GEOTAG_H
-#define JO_WORLD_GEOTAG_H
+#ifndef JO_WORLD_GEOTAG_INC
+#define JO_WORLD_GEOTAG_INC
 #include "source.h"
 
 typedef struct world_geotag_sink {

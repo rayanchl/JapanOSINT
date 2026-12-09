@@ -60,7 +60,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     free(body);
     cJSON *chart = root ? cJSON_GetObjectItem(root, "chart") : NULL;
     cJSON *res = chart ? cJSON_GetObjectItem(chart, "result") : NULL;
-    cJSON *r0 = cJSON_IsArray(res) ? cJSON_GetArrayItem(res, 0) : NULL;
+    /* exhaustive-ok: v8 chart answers ONE result per requested symbol (one symbol is asked per request) */
+    cJSON *r0 = cJSON_IsArray(res) ? cJSON_GetArrayItem(res, 0) : NULL;  /* exhaustive-ok: one result per single-symbol request */
     cJSON *meta = r0 ? cJSON_GetObjectItem(r0, "meta") : NULL;
     double price = 0;
     if (!cJSON_IsObject(meta) || !jo_num(meta, "regularMarketPrice", &price)) {

@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-540 variables. A first-boot subset, with example values, is in `.env.example`.
+543 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -56,6 +56,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `CERTSTREAM_WINDOW_MS` | `10000` | `1..INT_MAX` | `collectors/sources/certstream_jp.c` |
 | `CHAINALYSIS_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `CHILECOMPRA_TICKET` |  |  | `collectors/sources/reg2_cl_mercadopublico.c` |
+| `CINII_APPID` |  |  | `collectors/sources/platform_families.c` |
 | `CIRCL_AUTH` |  |  | `collectors/sources/domains_world.c` |
 | `CLOUDFLARE_API_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
 | `CL_MERCADOPUBLICO_TICKET` |  |  | `collectors/pivot/table/hp_americas_deep.c` |
@@ -542,6 +543,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `WIKIMAPIA_KEY` |  |  | `collectors/sources/geodata_world.c` |
 | `WINDY_API_KEY` |  |  | `collectors/sources/cam_windy_api.c`, `collectors/sources/windy_japan.c` |
 | `WORLDBANK_SANCTIONS_APIKEY` |  |  | `collectors/pivot/table/hp3_worldbank_sanctions.c` |
+| `WORLD_TELEGRAM_CHANNELS` |  |  | `collectors/sources/world_telegram.c` |
+| `WORLD_TELEGRAM_WINDOW_H` | `72` | `1..24L * 365` | `collectors/sources/world_telegram.c` |
 | `WSDOT_ACCESS_CODE` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `XBOX_API_KEY` |  |  | `collectors/sources/psn_xbox_jp.c` |
 | `YAHOO_APP_ID` |  |  | `collectors/sources/yahoo_map_api.c` |

@@ -4,7 +4,7 @@
  * Ported from OSIRIS (osirisai.live, MIT): src/lib/telegram.ts (the parser)
  * and src/app/api/news/route.ts (the channel list). See the OSIRIS licence in
  * the port report. The per-channel ENTITY lookup already exists and is reused,
- * not duplicated: the hpengine pivot on https://t.me/s/{qn} in
+ * not duplicated: the hpengine pivot on t.me/s/{qn} (TELEGRAM_CHANNEL_PREVIEW) in
  * collectors/pivot/table/hp_people_ident.c. This row is the scheduled half:
  * the OSIRIS channel list, read every few minutes.
  *
@@ -21,7 +21,7 @@
  * keyword score is derived, not fetched, and is not stored as a fact.
  *
  * GEOMETRY. A post is placed only when its text names a place on the GeoNames
- * list (world_geotag.h), labelled properties.geo_basis; otherwise it has none.
+ * list (world_geotag.inc), labelled properties.geo_basis; otherwise it has none.
  *
  * WINDOW (rule 2, disclosed). Telegram's preview serves ~20 posts a page and
  * links the previous page (data-before). The walk follows it back until a
@@ -35,7 +35,8 @@
 #include "lib/htmlparse.h"
 #include "lib/pagewalk.h"
 #include "lib/jocore.h"
-#include "world_geotag.h"
+#include "lib/joenv.h"
+#include "world_geotag.inc"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -450,8 +451,7 @@ static int tg_page(const source_ctx *ctx, intel_sink *sink, const tg_chan *ch,
 static int run(const source_ctx *ctx, intel_sink *sink) {
   tg_chan chans[TG_MAX_CHANNELS];
   int nch = tg_channels(chans, TG_MAX_CHANNELS);
-  const char *wh = jo_env("WORLD_TELEGRAM_WINDOW_H");
-  long window_h = (wh && atol(wh) > 0) ? atol(wh) : 72;
+  long window_h = jo_env_long("WORLD_TELEGRAM_WINDOW_H", 72, 1, 24L * 365);
   int page_max = jo_page_max(NULL);
   time_t cutoff = time(NULL) - (time_t)window_h * 3600;
 

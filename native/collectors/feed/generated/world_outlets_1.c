@@ -4,7 +4,7 @@
 
 /* SYM, id, name, name_ja, collector, category, url, lang, tags_json, interval, description */
 #include "_source_macros.inc"
-#include "world_geotag.h"  /* OSIRIS wire rows (tass, times-israel-2) are geotagged */
+#include "world_geotag.inc"  /* OSIRIS wire rows (tass, times-israel-2) are geotagged */
 
 RSS_GEO(out_tass, "tass", "TASS (Russia)", "TASS (Russia)", "world_outlets", "news",
   "https://tass.com/rss/v2.xml", "en", "[\"news\",\"russia\",\"national-outlet\"]", 3600,

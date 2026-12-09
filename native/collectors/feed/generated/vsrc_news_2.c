@@ -6,7 +6,7 @@
  * since — this file, not the manifest, is the current copy. The
  * generator refuses to overwrite it without --force. */
 #include "_verified_macros.inc"
-#include "world_geotag.h"  /* eco-sg-cna is an OSIRIS wire row: geotagged */
+#include "world_geotag.inc"  /* eco-sg-cna is an OSIRIS wire row: geotagged */
 
 VRSS(eco_ke_kbc, "eco-ke-kbc", "Kenya Broadcasting Corporation", "ケニア放送公社",
   "news", "wire",

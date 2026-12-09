@@ -7,9 +7,9 @@
  * scmp-topnews, tass, times-israel-2, eco-sg-cna and the newsroom desks — see
  * the port report). Each row below was fetched on 2026-12-09: HTTP 200 and at
  * least one <item>. Items are geotagged by the place they name
- * (world_geotag.h): a derived point, labelled as one, or no point at all. */
+ * (world_geotag.inc): a derived point, labelled as one, or no point at all. */
 #include "source.h"
-#include "world_geotag.h"
+#include "world_geotag.inc"
 
 #define WN_TAGS(desk) "[\"news\",\"world\",\"osiris-newsroom\",\"desk:" desk "\"]"
 

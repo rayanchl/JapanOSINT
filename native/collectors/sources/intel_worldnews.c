@@ -5,7 +5,7 @@
  * rss_collect; each article is one FTS-indexed intel row. Scheduled hourly. */
 #include "source.h"
 #include "lib/rss_atom.h"
-#include "world_geotag.h"  /* OSIRIS wire rows: items placed by the place they name */
+#include "world_geotag.inc"  /* OSIRIS wire rows: items placed by the place they name */
 
 #define COLL     "world_outlets"
 #define INTERVAL 3600
