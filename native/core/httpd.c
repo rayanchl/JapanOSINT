@@ -56,6 +56,7 @@
 #include "dbexplorerapi.h"
 #include "maintenanceapi.h"
 #include "geoproxyapi.h"
+#include "worldmobapi.h"
 #include "sweepapi.h"
 #include "searchapi.h"
 #include "progress.h"
@@ -1563,7 +1564,7 @@ static int export_offload(hs_conn *c, exp_arg *ea) {
  * an FTS JOIN + COUNT over breach_items, and a monitor rescan that walks all
  * of it (plus the value_domain backfill). Same stall, same remedy. */
 typedef enum { OB_GEOCODE, OB_REVERSE, OB_PLATEAU, OB_PROBE, OB_CAMPROXY,
-               OB_BREACH_SEARCH, OB_BREACH_RESCAN } ob_kind;
+               OB_BREACH_SEARCH, OB_BREACH_RESCAN, OB_WORLDMOB } ob_kind;
 
 typedef struct {
   hs_mgr *mgr; unsigned long cid;
@@ -1615,6 +1616,13 @@ static void *ob_thread(void *vp) {
       db_worker_close(&own);
       if (ej) wakeup_reply_big(a->mgr, a->cid, ist, ej);   /* consumes ej */
       else    wakeup_reply_raw(a->mgr, a->cid, img, ilen, ict);
+      break;
+    }
+    case OB_WORLDMOB: {          /* s1 = live|aircraft|route|resolve, s2 = arg */
+      int st = 500;
+      char *b = worldmob_lookup(a->s1, a->s2, &st);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}");
       break;
     }
     case OB_BREACH_SEARCH: {
@@ -5669,6 +5677,43 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (!body) { reply_json(c, 500,
         "{\"error\":\"Failed to load discovery feed\"}"); return; }
       reply_json(c, 200, body); free(body); return;
+    }
+
+    /* GET /api/world/{aviation,cameras}/... — OSIRIS aircraft card + camera
+     * viewer lookups (core/worldmobapi.c). Upstream lookups run off-loop. */
+    if (eq(u, "/api/world/cameras/details")) {
+      char *ids = NULL;
+      {
+        size_t cap = 8192;
+        ids = calloc(1, cap);
+        if (ids) hs_get_var(&hm->query, "ids", ids, cap);
+      }
+      int st = 500;
+      char *body = ids ? worldmob_camera_details(g_db, ids, &st) : NULL;
+      free(ids);
+      if (!body) { reply_json(c, 500, "{\"error\":\"camera details failed\"}"); return; }
+      reply_json(c, st, body); free(body); return;
+    }
+    if (eq(u, "/api/world/aviation/live") || eq(u, "/api/world/aviation/aircraft") ||
+        eq(u, "/api/world/aviation/route") || eq(u, "/api/world/cameras/resolve")) {
+      ob_arg oa = {0};
+      oa.kind = OB_WORLDMOB;
+      const char *what = eq(u, "/api/world/aviation/live") ? "live"
+                       : eq(u, "/api/world/aviation/aircraft") ? "aircraft"
+                       : eq(u, "/api/world/aviation/route") ? "route" : "resolve";
+      const char *param = !strcmp(what, "route") ? "callsign"
+                        : !strcmp(what, "resolve") ? "url" : "hex";
+      snprintf(oa.s1, sizeof oa.s1, "%s", what);
+      int got = hs_get_var(&hm->query, param, oa.s2, sizeof oa.s2);
+      if (got < 0 || (size_t)got >= sizeof oa.s2 - 1) {
+        reply_json(c, 400, "{\"error\":\"missing or over-long parameter\"}");
+        return;
+      }
+      if (ob_offload(c, &oa)) return;
+      int st = 500;
+      char *body = worldmob_lookup(oa.s1, oa.s2, &st);
+      if (!body) { reply_json(c, 500, "{\"error\":\"server_error\"}"); return; }
+      reply_json(c, st, body); free(body); return;
     }
 
     /* GET /api/data/cameras/proxy?camera_uid= — port of data.js cameras/proxy.
