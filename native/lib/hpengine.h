@@ -114,6 +114,8 @@ typedef enum {
  *   {ql}/{qU} lower/upper-cased entity      {qn}      spaces stripped
  *   {qlat}/{qlon}  the two numbers of a "lat,lon" coordinate entity; a row
  *            using them does not fire for an entity that is not such a pair
+ *   {qa}/{qb}  the halves of a "system:name" or "system/name" entity, split at
+ *            the first ':' or '/' ({qa} lower-cased); same no-fire rule
  *   {key}    credential from key_env        {keyb64}  base64("<key>:")
  *   {ago:<seconds>}  RFC 3339 UTC of (now - seconds). NOT entity-derived: it
  *            is for an upstream whose only ordering is "everything at or
@@ -686,6 +688,48 @@ typedef struct hp_source {
    * Opt-in, because a page's navigation and layout tables are cells too.
    * Appended last so no existing initializer moves. */
   int         detail_html_kv;
+  /* index_capture: with `index_url`, the found link names an EDITION and the
+   * row's own `url` stays a template. The run of [A-Za-z0-9_-] characters that
+   * follows the first `index_capture` in the matched href becomes `{idx}`, and
+   * `{idx}` expands in url, post_body and next_tmpl. NHSBSA's English
+   * Prescribing Data is one table a month (`EPD_202506`), read through a SQL
+   * endpoint that names the table twice; the dataset page lists the newest
+   * month's file first (`…/epd_202506.csv`), so `index_href_must = "/epd_"`
+   * and `index_capture = "/epd_"` give `{idx}` = 202506 whatever month it is.
+   * No match fails the row, as index_url always has. Without index_capture,
+   * index_url REPLACES the url, as before.
+   *
+   * snapshot=1 (with page_resume): the row is a MIRROR of one edition, read
+   * over a cycle of runs. The stored position carries the instant the cycle
+   * began; when a cycle COMPLETES (the walk ended on the upstream's own end of
+   * data, no page failed, no ceiling stopped it) the engine asks the caller to
+   * delete this source's records not seen since that instant —
+   * source_ctx.supersede. So the previous edition stays readable until the
+   * new one is whole, and is then replaced. A stored position for another
+   * edition ({idx} no longer in it) is dropped and a new cycle starts. A page
+   * that fails with a transient status (transport, 408, 409, 429, 5xx) keeps
+   * its position instead of clearing it, because re-reading a 900-page cycle
+   * from the start for one refused page is the wrong trade. Appended last. */
+  const char *index_capture;
+  int         snapshot;
+  /* `path=value:outcome[,path=value:outcome…]` (2026-12-07) — the record
+   * DECLARES its outcome (core/result_judge.h) when the field at `path` (the
+   * flattened record's own dotted name, matched exactly) renders exactly as
+   * `value` — a JSON number, bool or null as written: `0`, `false`, `null`.
+   * `outcome` is `data`, `empty` or `not_obtained`. The record is still
+   * stored, whole (rule 2); it carries `"jo_outcome"`, which the judge takes
+   * at its word. First matching entry wins; a value cannot contain `,`.
+   *
+   * For an upstream that answers "nothing" or "error" AS a record, which the
+   * judge's structural fallback reads as data: IIJ IHR answers an origin AS
+   * that announces nothing with `{"count":0,"results":[]}`, stored as one
+   * record (`count=0:empty`); mastersindia answers a value that is not a
+   * GSTIN with `{"error":true,"message":"paramter missing"}`
+   * (`error=true:not_obtained`). Both are in the recorded pivot sweeps of
+   * 2026-12-04 and 12-06. A malformed spec stamps nothing and fails hptest's
+   * walk over every registered row (hp_outcome_when_check). Off when NULL.
+   * Appended last. */
+  const char *outcome_when;
 } hp_source;
 
 /* Register `n` rows. `defs` must be static storage of at least n entries owned
@@ -745,6 +789,16 @@ int hp_source_uses_entity(const char *id);
  * every row cache the answer. */
 const hp_source *hp_spec_get(const char *id);
 
+/* Would a row whose shape gate is `w` fire for `entity`? Exactly the test
+ * hp_run applies before spending a request (1 yes, 0 "entity shape mismatch —
+ * skipped"). HP_ANY is always 1. And the gate's name ("domain", "ip", …). */
+int hp_want_matches(hp_want w, const char *entity);
+const char *hp_want_label(hp_want w);
+
+/* 1 when `spec` is a well-formed `outcome_when` (see hp_source), else 0 with
+ * the first problem in `why` (may be NULL). NULL and "" are well-formed (off). */
+int hp_outcome_when_check(const char *spec, char *why, size_t cap);
+
 /* XML text → the characters it denotes, in place: unwraps every CDATA section
  * (payload verbatim), decodes the five predefined entities and numeric
  * character references to UTF-8, leaves anything undecodable literal, never
@@ -752,6 +806,11 @@ const hp_source *hp_spec_get(const char *id);
  * hand-written feed parser can call the same decoder the XML record path
  * uses. Text with no '&' and no '<' is untouched. */
 void hp_xml_decode(char *s);
+
+/* How many JSON pages hp_run_json read as a stream of records instead of one
+ * tree (see hp_run_json_stream in hpengine.c). Tests read it to prove which
+ * path ran; nothing else should. */
+long hp_json_streamed_pages(void);
 
 /* Declare + register a table in one line at the bottom of a collector file. */
 #define HP_REGISTER_TABLE(TBL)                                                \

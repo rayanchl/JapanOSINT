@@ -38,7 +38,7 @@ static sqlite3 *open_conn(const char *path, int busy_ms) {
   int rc = sqlite3_open_v2(path, &h, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE |
                            SQLITE_OPEN_FULLMUTEX, NULL);
   assert(rc == SQLITE_OK);
-  sqlite3_busy_timeout(h, busy_ms);
+  db_set_busy_ms(h, busy_ms);   /* what db_attach() installs: the gate-aware handler */
   return h;
 }
 
@@ -69,6 +69,14 @@ static int count_rows(sqlite3 *h) {
   if (sqlite3_step(s) == SQLITE_ROW) n = sqlite3_column_int(s, 0);
   sqlite3_finalize(s);
   return n;
+}
+
+typedef struct { sqlite3 *h; int ms; } release_arg;
+static void *release_thread(void *vp) {
+  release_arg *a = vp;
+  usleep(a->ms * 1000);
+  sqlite3_exec(a->h, "COMMIT", NULL, NULL, NULL);
+  return NULL;
 }
 
 typedef struct { db_handle db; int rc; double ms; } pod_arg;
@@ -149,7 +157,7 @@ int main(void) {
   assert(pa.ms < bound && "TRUNCATE attempts are bounded");
 
   /* The borrowed connection gets its own timeout back. */
-  assert(busy_timeout_of(pa.db.h) == 30000);
+  assert(db_busy_ms_get(pa.db.h) == 30000);
   printf("  pod restored the connection's busy_timeout: ok\n");
 
   /* Nothing was lost: 2000 + 2000 + the writer's row. */
@@ -167,7 +175,21 @@ int main(void) {
   printf("  pod run without readers: rc=%d, -wal now %lld bytes\n", pa.rc, wal);
   assert(pa.rc == 0);
   assert(wal == 0);
-  assert(busy_timeout_of(pa.db.h) == 30000);
+  assert(db_busy_ms_get(pa.db.h) == 30000);
+
+  /* The borrowed handle must still WAIT for a held write lock (the gate-aware
+   * handler survived the pod's save/restore). The old PRAGMA busy_timeout
+   * restore read 0 under the handler and cleared it: this write then failed
+   * at once with SQLITE_BUSY. */
+  { sqlite3 *holder = open_conn(path, 5000);
+    exec_ok(holder, "BEGIN IMMEDIATE");
+    release_arg ra = { holder, 300 };
+    pthread_t rt; assert(pthread_create(&rt, NULL, release_thread, &ra) == 0);
+    int brc = sqlite3_exec(pa.db.h, "BEGIN IMMEDIATE; INSERT INTO t(x) VALUES (-2); COMMIT;", NULL, NULL, NULL);
+    pthread_join(rt, NULL);
+    assert(brc == SQLITE_OK && "the pod cleared the connection's busy handler");
+    printf("  borrowed connection still waits on a held write lock: ok\n");
+    sqlite3_close(holder); }
 
   sqlite3_close(w); sqlite3_close(reader); sqlite3_close(pa.db.h); sqlite3_close(init);
   unlink(path);

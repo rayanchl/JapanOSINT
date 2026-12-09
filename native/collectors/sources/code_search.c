@@ -4,10 +4,9 @@
  * osint_dispatcher.c: {SERVICE_GITHUB_USER_LOOKUP, handle_code_search,
  * "GITHUB_CODE_SEARCH", true}. (The CREDENTIAL_LEAK_SEARCH alias maps to a
  * *different* handler handle_credential_leak_search → not this file.)
- * Entity = keyword. GITHUB_TOKEN / GITHUB_API_TOKEN is optional (upstream
- * never sends it as a header — it only affects the rate-limit message), so
- * NOT a hard gate. Builds {query,github_code,github_repos,gitlab,
- * credential_scan} exactly.
+ * Entity = keyword. GITHUB_TOKEN / GITHUB_API_TOKEN gates the two GitHub
+ * code-search legs (sent as a Bearer header since 2026-12-07; see http_get);
+ * repository search and GitLab project search are keyless.
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per individual finding —
  * one per GitHub code match, one per GitHub repo, one per GitLab project, and
@@ -23,14 +22,25 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "_credential_notice.inc"
 
 /* GitHub requires a User-Agent. Upstream uses bare http_get (libcurl default
  * UA); we set a UA so the API doesn't 403 the request outright. */
-static const char *GH_HDR[2] = { NULL };
+/* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). The port
+ * read GITHUB_TOKEN and never sent it — "upstream never sends it as a
+ * header", reproduced faithfully, the OSINTsaas "auth built, then discarded"
+ * class (its AUDIT.md §4.1). GitHub's code search refuses unauthenticated
+ * requests, so the code and credential-pattern legs were 401s read as "no
+ * match", and GitLab's /search needs a token too. Now: the token is sent;
+ * without it the two code-search legs are skipped with a needs-credential
+ * notice (never called unauthenticated); GitLab is asked through its keyless
+ * /projects?search=; a run that reached nothing is -1. */
+static __thread const char *g_gh_hdr_tl[3];   /* this run's headers */
 
 static int http_get(http_client *h, const char *url, long *code, cJSON **out) {
   http_response hr = {0};
-  int hc = http_request(h, "GET", url, GH_HDR, NULL, 0, 20000, 1, &hr);
+  int hc = http_request(h, "GET", url, g_gh_hdr_tl[0] ? g_gh_hdr_tl : NULL,
+                        NULL, 0, 20000, 1, &hr);
   *code = hr.status;
   *out = (hc == 0 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
@@ -141,7 +151,7 @@ static cJSON *gitlab(http_client *h, const char *q) {
   char enc[1024]; jo_uri_encode_buf(q, enc, sizeof enc);
   char url[1100];
   snprintf(url, sizeof url,
-    "https://gitlab.com/api/v4/search?scope=projects&search=%s", enc);
+    "https://gitlab.com/api/v4/projects?search=%s&per_page=100", enc);
   long code = 0; cJSON *j = NULL;
   int hc = http_get(h, url, &code, &j);
   if (hc != 0 || code != 200 || !j || !cJSON_IsArray(j)) {
@@ -291,14 +301,27 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *q = ctx->entity;
   if (!q || !*q) return -1;
 
-  const char *tok = jo_getenv("GITHUB_TOKEN");
-  if (!tok) tok = jo_getenv("GITHUB_API_TOKEN");
-  int have_tok = tok && *tok;
+  const char *tok = jo_env("GITHUB_TOKEN");
+  if (!tok) tok = jo_env("GITHUB_API_TOKEN");
+  int have_tok = tok != NULL;
+  char auth[300] = "";
+  if (have_tok) snprintf(auth, sizeof auth, "Authorization: Bearer %s", tok);
+  g_gh_hdr_tl[0] = have_tok ? auth : NULL;
+  g_gh_hdr_tl[1] = NULL;
 
-  cJSON *gc = github_code(ctx->http, q, have_tok);
+  cJSON *gc = NULL, *cs = NULL;
+  if (have_tok) {
+    gc = github_code(ctx->http, q, have_tok);
+    cs = credential_scan(ctx->http, q);
+  } else {
+    jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "GITHUB_CODE_SEARCH",
+                        "GitHub code search",
+                        (const char *const[]){"GITHUB_TOKEN", "GITHUB_API_TOKEN", NULL},
+                        NULL, "a GitHub personal access token");
+  }
   cJSON *gr = github_repos(ctx->http, q);
+  g_gh_hdr_tl[0] = NULL;                    /* never send the GitHub token to GitLab */
   cJSON *gl = gitlab(ctx->http, q);
-  cJSON *cs = credential_scan(ctx->http, q);
 
   seen_t seen = {0};
   int emitted = 0;
@@ -370,7 +393,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (gr) cJSON_Delete(gr);
   if (gl) cJSON_Delete(gl);
   if (cs) cJSON_Delete(cs);
-  (void)emitted;             /* nothing found → emitted nothing, honest 0 */
+  /* -1 only when nothing answered at all: no repo search, no GitLab, and
+   * (with a token) no code search either. */
+  if (emitted == 0 && !gr && !gl && !gc) return -1;
   return 0;
 }
 

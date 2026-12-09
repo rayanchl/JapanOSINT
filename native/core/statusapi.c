@@ -25,6 +25,7 @@
 #include <sys/time.h>
 #include <pthread.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
+#include "../lib/joclock.h"
 
 static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
@@ -37,7 +38,6 @@ static void add_num_or_null(cJSON *o, const char *k, sqlite3_stmt *s, int i) {
   cJSON_AddItemToObject(o, k, sqlite3_column_type(s, i) == SQLITE_NULL
     ? cJSON_CreateNull() : cJSON_CreateNumber(sqlite3_column_double(s, i)));
 }
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 /* The Node entrypoint runs applyOverlayToEnv() (apiKeysStore.js) BEFORE the
  * routes load: every non-empty string in data/api-keys.json (the iOS
  * API-keys tab store) is written into process.env, overriding .env/ambient.
@@ -277,8 +277,7 @@ static sched_t *load_sched(db_handle *db, int *out_n) {
 }
 
 static void iso_epoch(long long t, char *buf, size_t n) {
-  time_t tt = (time_t)t; struct tm tm; gmtime_r(&tt, &tm);
-  strftime(buf, n, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_epoch_s((time_t)t, buf, n);
 }
 
 /* The `sched` object on a status row. Two quarantines are reported side by
@@ -388,9 +387,10 @@ static cJSON *status_row(sqlite3_stmt *s, agg_t *A, int na,
       add_str_or_null(o,"collectorGroupLabel", gm ? gm->label : NULL);
     }
     add_str_or_null(o,"engine", d ? (d->engine && d->engine[0] ? d->engine : "native") : NULL);
-    add_str_or_null(o,"kind", d ? (d->collector && d->collector[0] == '_' ? "internal"
+    add_str_or_null(o,"kind", d ? (source_def_is_internal(d) ? "internal"
                                  : d->update_interval_sec > 0 ? "scheduled"
                                  : registry_is_entity_pivot(d) ? "pivot" : "unreachable") : NULL);
+    add_str_or_null(o,"sourceKind", d ? source_def_kind_name(source_def_kind_of(d)) : NULL);
   }
   cJSON_AddItemToObject(o,"updateInterval",
     (m && m->update_interval > 0) ? cJSON_CreateNumber((double)m->update_interval)
@@ -787,7 +787,7 @@ char *statusapi_build_view(db_handle *db, int include_breach,
     cJSON_AddItemToObject(ctr, "stories", st ? st : cJSON_CreateNull());
     cJSON_AddItemToObject(summary, "counters", ctr); }
 
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *env = cJSON_CreateObject();
   cJSON_AddItemToObject(env,"summary", summary);
   cJSON_AddItemToObject(env,"apis", apis);
@@ -809,6 +809,13 @@ char *statusapi_build_view(db_handle *db, int include_breach,
                      "describe every source. Use ?offset= to walk the rest."
                    : "every registered source (no ?limit given)");
     cJSON_AddItemToObject(env, "view", view);
+    /* The same window in the envelope every other list route uses. */
+    cJSON *pg = cJSON_CreateObject();
+    cJSON_AddNumberToObject(pg, "limit", limit);
+    cJSON_AddNumberToObject(pg, "offset", offset);
+    cJSON_AddNumberToObject(pg, "total", row_idx);
+    cJSON_AddBoolToObject(pg, "has_more", windowed && offset + kept < row_idx);
+    cJSON_AddItemToObject(env, "page", pg);
   }
   /* Every vector index (lib/vecindex registry), compact: embedded / eligible
    * / failed / refused / backlog / model / dim / state / last_run. Read from
@@ -932,7 +939,7 @@ char *statusapi_probe(db_handle *db, const char *id, int *st) {
   http_response_free(&r);
   http_client_free(hc);
 
-  char now[40]; jo_iso_now_ms(now, sizeof now);
+  char now[40]; jo_iso_now(now, sizeof now);
 
   sqlite3_stmt *s = NULL;
   if (sqlite3_prepare_v2(db->h,

@@ -109,6 +109,9 @@ AUXDEV=()
 : "${LLAMA_MODEL:=$REPO/models/Qwen3.8-27B-Q4_K_M.gguf}"
 : "${LLAMA_PORT:=8080}"
 : "${LLAMA_CTX:=32768}"
+# The binary pins the phase-1 analysis to slot 0 (id_slot) when /props reports
+# >= 2 total_slots, so its fixed prompt head stays in that slot's cache from
+# one search to the next. That works over the shared pool below as well.
 : "${LLAMA_HOST:=127.0.0.1}"
 # Generations the main server runs at once. The slots SHARE the one context
 # (--kv-unified), so this costs no extra memory: LLAMA_CTX stays the size of
@@ -606,7 +609,9 @@ cmd_llama(){
   [ -x "$LLAMA_BIN" ]   || die "llama-server missing/not executable: $LLAMA_BIN"
   [ -f "$LLAMA_MODEL" ] || die "model missing: $LLAMA_MODEL"
   local lg; lg="$(logfile llama)"; : >"$lg"
-  say "llama: $(basename "$LLAMA_BIN")  $(basename "$LLAMA_MODEL")  :$LLAMA_PORT (ctx $LLAMA_CTX)"
+  local par="${LLAMA_PARALLEL:-1}"
+  [ "$par" -ge 1 ] 2>/dev/null || par=1
+  say "llama: $(basename "$LLAMA_BIN")  $(basename "$LLAMA_MODEL")  :$LLAMA_PORT (ctx $LLAMA_CTX per slot x $par slot(s))"
   # dylibs sit beside the binary → DYLD_LIBRARY_PATH so dyld finds
   # libllama/libggml*. exec-chain keeps ONE pid (subshell→nohup→env→
   # llama-server, all exec, no fork) so $! is the real llama-server, not a

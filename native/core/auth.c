@@ -73,7 +73,7 @@ static int verify_hs256(const char *secret, const char *signing_input,
 /* ── Asymmetric (RS256/ES256) via the project JWKS — port of jose
  * createRemoteJWKSet + jwtVerify(algorithms:['ES256','RS256']).
  *
- * THE EVENT LOOP NEVER FETCHES. auth_check() runs on the mongoose loop for
+ * THE EVENT LOOP NEVER FETCHES. auth_check() runs on the event loop for
  * every /api request, before anything is authenticated, and it used to call
  * http_request() (8 s timeout) inline whenever the cache was older than
  * JWKS_TTL or a token named a kid the cache lacked. One request with a

@@ -42,7 +42,9 @@ The rules are data about these three registers as read on 2026-10-24. A
 re-run over a regenerated table (new rows) classifies the new rows the same
 way; a rule that no longer matches anything is harmless.
 """
-import re, sys, collections
+import re, sys, collections, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import manifest
 
 REGION = {
  'news_northam': 'US CA',
@@ -161,22 +163,31 @@ def cmd_apply(plan, files):
 
 
 def cmd_manifest(plan, files):
+    # Read and rewritten through manifest.py (rule 4c: one parser). A line that
+    # looks like a row and is not, or whose opts repeat a key, is left as it is
+    # and COUNTED -- never silently skipped as if it were a comment.
     for f in files:
-        out = []; n = 0; miss = 0
-        for line in open(f, encoding='utf-8'):
-            if line.startswith('#') or '|' not in line:
-                out.append(line); continue
-            fld = line.rstrip('\n').split('|')
-            if fld[0] not in plan:
-                miss += 1; out.append(line); continue
-            _, key, cat = plan[fld[0]]
-            fld[3] = cat
-            while len(fld) < 13:
-                fld.append('')
-            fld[12] = (fld[12] + ';' if fld[12] else '') + f'collector={key}'
-            out.append('|'.join(fld) + '\n'); n += 1
+        out = []; n = 0; miss = 0; bad = 0
+        for lno, raw, kind, row in manifest.iter_lines(f):
+            if kind == 'skip':
+                out.append(raw + '\n'); continue
+            if kind == 'bad':
+                bad += 1; out.append(raw + '\n')
+                print(f'{f}:{lno}: NOT CHECKED, {raw.count("|") + 1} fields', file=sys.stderr)
+                continue
+            if row['id'] not in plan:
+                miss += 1; out.append(raw + '\n'); continue
+            _, key, cat = plan[row['id']]
+            opts = manifest.set_opt(row['opts'], 'collector', key)
+            if opts is None:
+                bad += 1; out.append(raw + '\n')
+                print(f'{f}:{lno}: NOT CHECKED, duplicate key in opts', file=sys.stderr)
+                continue
+            row['category'] = cat
+            row['opts'] = opts
+            out.append(manifest.join_row(row) + '\n'); n += 1
         open(f, 'w', encoding='utf-8').write(''.join(out))
-        print(f'{f}: {n} rows mirrored, {miss} rows not in the tree (left as they are)', file=sys.stderr)
+        print(f'{f}: {n} rows mirrored, {miss} rows not in the tree (left as they are), {bad} not checked', file=sys.stderr)
 
 
 if __name__ == '__main__':

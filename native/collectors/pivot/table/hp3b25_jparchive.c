@@ -1728,6 +1728,7 @@ static const hp_source HP3B25_JPARCHIVE[] = {
     .next_path = "resumptionToken",
     .next_tmpl = "https://repository.kulib.kyoto-u.ac.jp/dspace-oai/request?verb=ListRecords&resumptionToken={v}",
     .page_max = 2600,
+    .page_resume = 1,  /* measured 2026-11-29: the token is a plain offset (oai_dc////100), 256,863 records = 2,569 pages; a run is cut by the scheduler at 900 s, so without this every run re-read the same head and never reached the tail */
     .timeout_ms = 60000,
     .title_keys = "metadata.oai_dc:dc.dc:title",
     .description = "OAI-PMH ListRecords of the same repository in Dublin Core: 100 "

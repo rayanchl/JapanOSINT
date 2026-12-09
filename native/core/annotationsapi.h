@@ -112,7 +112,7 @@ char *annotationsapi(db_handle *db, const tenant_ctx *t, const char *method,
  *
  *    // ---- Roadmap 15: /api/annotations[/:id] (tenant-scoped notes) ----
  *    if (eq(u, "/api/annotations") || starts(u, "/api/annotations/")) {
- *      struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *      hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *      char xtid[128] = {0};
  *      if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *      tenant_ctx tc;
@@ -126,7 +126,7 @@ char *annotationsapi(db_handle *db, const tenant_ctx *t, const char *method,
  *        size_t rl = u.len - 17; if (rl >= sizeof rest) rl = sizeof rest - 1;
  *        memcpy(rest, u.buf + 17, rl);
  *        char *sl = strchr(rest, '/'); if (sl) *sl = 0;   // no sub-actions
- *        mg_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
+ *        hs_url_decode(rest, strlen(rest), aid, sizeof aid, 0);
  *      }
  *      char meth[12] = {0};
  *      size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;
@@ -146,7 +146,7 @@ char *annotationsapi(db_handle *db, const tenant_ctx *t, const char *method,
  *
  *    Note: this module parses its own querystring (it needs six params, two
  *    of which are free-text), so unlike the alerts block nothing is pulled
- *    out with mg_http_get_var — the raw query is passed straight through.
+ *    out with hs_get_var — the raw query is passed straight through.
  *    body_md accepts up to 64 KB, so the server's max body size must stay
  *    comfortably above that.
  * ───────────────────────────────────────────────────────────────────────── */

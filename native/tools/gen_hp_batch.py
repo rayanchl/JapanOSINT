@@ -33,6 +33,18 @@ Opts worth knowing, because each one closes a gap a batch hit for real
 (lib/hpengine.h documents every field; these are the ones that were added
 after a verified source could not be expressed):
 
+  collector=<key>         the row's collector. WITHOUT it an hpengine row takes
+                          its TABLE's file name, so a beat that mixes kinds of
+                          thing (ArcGIS layers: parcels, hydrants, flood zones,
+                          schools; a register of every public body) is ONE
+                          collector on every Collectors page. 2026-11-16: the
+                          ~25,800 rows of hp3b44/46/47/48/53/58-64 had to be
+                          split afterwards (tools/split_beats_by_theme.py).
+                          Declare it per row, or let --auto-collector derive it
+                          from the layer's name (below). The key needs a line in
+                          tools/gen_collectors_def.py; `<region>_gis_<theme>`
+                          keys are derived there and need none.
+
   id_keys=a,b,c           FIRST-MATCH per record: the engine takes the first
                           listed key that resolves to a non-empty value and
                           ignores the rest, so the order IS the identity. An
@@ -108,7 +120,10 @@ WANT = {"any": "HP_ANY", "domain": "HP_DOMAIN", "ip": "HP_IP",
         "icao24": "HP_ICAO24", "eth": "HP_ETH", "btc": "HP_BTC",
         "asn": "HP_ASN"}
 
-STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", "link_tmpl",
+# --auto-collector state (set in main): derive a row's collector from its layer name.
+AUTO = {"mode": None, "region": "world"}
+
+STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "outcome_when", "link_keys", "link_tmpl",
             "charset", "next_tmpl", "next_body",
             # A JSON "table": records that are ARRAYS, with the column names in
             # a sibling array this names. Without it such rows key on POSITIONS.
@@ -128,6 +143,8 @@ STR_OPTS = {"array_path", "title_keys", "id_keys", "require_keys", "link_keys", 
             # each edition (monthly attachment ids): hp_run fetches index_url
             # first and follows its first href containing index_href_must.
             "index_url", "index_href_must",
+            # the edition the matched link names becomes {idx} (hpengine.h)
+            "index_capture",
             # the unit date_back steps in: d (default), w, m, y
             "date_step",
             # the field each record gets the rendered {date…} in, for keying
@@ -175,6 +192,8 @@ INT_OPTS = {"detail_max", "page_start", "page_size", "page_max", "max_items",
             # first batch to need it had every such row rejected as an unknown
             # opt. The same gap, found the same way, as page_walk above.
             "page_resume",
+            # a mirror of one edition, replaced when a new one is read whole
+            "snapshot",
             # The other cycle axis: a collection whose only slice is a date
             # window (window_days wide, walked forward from window_from). Its
             # {wstart}/{wend} tokens go in the url, so a manifest must be able
@@ -370,6 +389,14 @@ def emit_row(r):
                 raise SystemExit("%s: %s: opt %s=%r is not an integer"
                                  % (r["_src"], r["id"], k, v))
         o[k] = v
+    if AUTO["mode"] == "gis" and "collector" not in o:
+        # An ArcGIS/WFS layer row: `<region>_gis_<theme>` from the LAYER's own
+        # name by the ordered rules of tools/split_beats_by_theme.py (the same
+        # rules that split the shipped beats); `_other` when none matches.
+        import split_beats_by_theme as _S
+        _layer = r["name"].split(" \u2014 ", 1)[-1]
+        _theme, _how = _S.theme_of(_layer, _S.service_of(r["url"]), r["category"])
+        o["collector"] = "%s_gis_%s" % (AUTO["region"], _theme)
     hdrs = [o.pop(h) for h in HDR_OPTS if h in o]
     L = ['  { .id = "%s", .name = %s,' % (r["id"], cstr(r["name"]))]
     if r["name_ja"]:
@@ -520,7 +547,17 @@ def main():
                          "table is hand-maintained after its first generation, "
                          "and regenerating reverts repairs the manifest never "
                          "learned about")
+    ap.add_argument("--auto-collector", choices=["none", "gis"], default="none",
+                    help="gis: a row with no collector= opt gets "
+                         "<region>_gis_<theme>, the theme read from the layer "
+                         "name by tools/split_beats_by_theme.py. Default none: "
+                         "the collector is the table's file name, which is "
+                         "wrong for any beat that mixes kinds of thing")
+    ap.add_argument("--region", default="world", choices=["us", "eu", "jp", "world"],
+                    help="region part of an --auto-collector key")
     a = ap.parse_args()
+    AUTO["mode"] = None if a.auto_collector == "none" else a.auto_collector
+    AUTO["region"] = a.region
 
     rows = load(a.manifests)
     sys.stderr.write("%d manifest rows\n" % len(rows))

@@ -63,10 +63,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON *j = (hc == 0 && hr.body) ? cJSON_Parse(hr.body) : NULL;
   http_response_free(&hr);
 
-  /* HTTP failure → honest empty. */
+  /* HTTP failure is not "no ASN" (audit 2026-12-07,
+   * docs/osintsaas-port-audit-2026-12-07.tsv): -1, so the dispatcher files it
+   * as not obtained. ip-api's own {"status":"fail"} below stays the empty. */
   if (hc != 0 || status < 200 || status >= 300 || !j) {
     if (j) cJSON_Delete(j);
-    return 0;
+    return -1;
   }
 
   /* j.status !== "success" → not found → honest empty. */

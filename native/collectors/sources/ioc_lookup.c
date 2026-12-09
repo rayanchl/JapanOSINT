@@ -12,6 +12,7 @@
 #include "core/httpclient.h"
 #include "third_party/cJSON.h"
 #include "lib/threatintel.h"
+#include "_credential_notice.inc"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -86,20 +87,24 @@ static int ioc_run(const source_ctx *ctx, intel_sink *sink) {
    * result, rather than manufacturing an all-clear. */
   const char *auth = abusech_auth_header();
   if (!auth) {
-    fprintf(stderr, "[IOC_LOOKUP] threatfox skipped: no ABUSE_CH_AUTH_KEY "
-                    "(abuse.ch requires one; an unauthenticated query would "
-                    "return an empty result that looks like 'not malicious')\n");
+    /* The log line said the right thing and the run still returned a bare 0,
+     * which the dispatcher reports as "no data" — the all-clear the comment
+     * above warns about (audit 2026-12-07,
+     * docs/osintsaas-port-audit-2026-12-07.tsv). Now a notice. */
     free(body);
-    return 0;
+    return jo_needs_credential(sink, ctx->source_id ? ctx->source_id : "IOC_LOOKUP",
+                               "ThreatFox (abuse.ch)",
+                               (const char *const[]){"ABUSE_CH_AUTH_KEY", "THREATFOX_AUTH_KEY", NULL},
+                               "https://threatfox-api.abuse.ch/api/v1/", "free abuse.ch account");
   }
   const char *headers[] = { "Content-Type: application/json", auth, NULL };
   http_response hr = {0};
   if (http_request(ctx->http, "POST", "https://threatfox-api.abuse.ch/api/v1/",
                    headers, body, strlen(body), 12000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); free(body); return 0; }
+      hr.status != 200 || !hr.body) { http_response_free(&hr); free(body); return -1; }
   free(body);
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return -1;
   const char *status = jo_str(j, "query_status");
   cJSON *data = cJSON_GetObjectItem(j, "data");
   int emitted = 0;

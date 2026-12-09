@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS collector_anomaly (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     source_id        TEXT NOT NULL REFERENCES sources(id),
     fetch_log_id     INTEGER REFERENCES fetch_log(id),
-    verdict          TEXT NOT NULL CHECK(verdict IN ('records_drop','status_bad','sanity_failed','duration_outlier','manual')),
+    verdict          TEXT NOT NULL CHECK(verdict IN ('records_drop','status_bad','sanity_failed','never_produced','duration_outlier','manual')),
     reason           TEXT,
     evidence         TEXT,
     escalation_level INTEGER NOT NULL DEFAULT 0,
@@ -1028,8 +1028,8 @@ CREATE TABLE IF NOT EXISTS camera_stills_state (
 -- $JO_UPLOAD_DIR, never in SQLite: a 64 MiB blob in a row would wreck the
 -- page cache of a multi-GB database. This table is metadata only.
 --
--- Why chunking at all: MG_MAX_RECV_SIZE is 3 MB and mongoose buffers a whole
--- request body in the event loop, so a single-shot upload would either cap
+-- Why chunking at all: the server buffers a whole request body (ceiling 2.5 MB,
+-- JO_MAX_BODY_BYTES) in the event loop, so a single-shot upload would either cap
 -- attachments at a few MB or raise the per-connection memory ceiling for
 -- EVERY connection in the server.
 CREATE TABLE IF NOT EXISTS uploads (

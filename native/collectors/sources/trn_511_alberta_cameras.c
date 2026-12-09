@@ -3,7 +3,8 @@
  * Emits: one intel row per Alberta highway camera — camera Id, Source,
  * SourceId, Roadway, Direction and Location, plus every published view with its
  * image URL, status and description, pinned on the camera's own coordinates.
- * Keyless.
+ * Needs a free developer key since 2026 ($ALBERTA_511_API_KEY): without it the API answers
+ * HTTP 400 "Invalid Key" and the run files a needs-credential notice.
  * Licence: Government of Alberta 511 open API — Open Government Licence –
  * Alberta.
  *
@@ -18,7 +19,8 @@
 static int run(const source_ctx *ctx, intel_sink *sink) {
   int n = trn_511_cameras(ctx, sink, "511-alberta-cameras",
       "https://511.alberta.ca/api/v2/get/cameras", "Government of Alberta (511)",
-      "[\"transport\",\"camera\",\"alberta\",\"road\"]");
+      "[\"transport\",\"camera\",\"alberta\",\"road\"]",
+      "ALBERTA_511_API_KEY", "free developer key from 511.alberta.ca (My 511 > Developer)");
   if (n < 0) return -1;
   fprintf(stderr, "[511-alberta-cameras] emitted %d\n", n);
   return 0;

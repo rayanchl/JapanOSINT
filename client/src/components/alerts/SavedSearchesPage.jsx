@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LuRefreshCw, LuPlay, LuPencil, LuTrash2, LuBellRing, LuPin, LuPinOff, LuHistory, LuEraser } from 'react-icons/lu';
 import { api, errorMessage, ApiError } from '../../api/client.js';
@@ -162,10 +162,12 @@ export default function SavedSearchesPage() {
 }
 
 function RenameSheet({ search, onClose, onSaved }) {
-  const [name, setName] = useState('');
+  const [name, setName] = useState(search?.name || '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
-  useEffect(() => { if (search) { setName(search.name || ''); setError(null); } }, [search]);
+  // A different search to rename re-seeds the draft (derived while rendering).
+  const [seededFor, setSeededFor] = useState(search);
+  if (seededFor !== search) { setSeededFor(search); if (search) { setName(search.name || ''); setError(null); } }
   const save = async () => {
     setSaving(true); setError(null);
     try { await api.patch(`/api/saved-searches/${encodeURIComponent(search.id)}`, { name: name.trim() }); toast('Renamed', { tone: 'accent' }); onSaved(); }
@@ -188,7 +190,11 @@ function ToAlertSheet({ search, onClose, onCreated }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [why, setWhy] = useState(null);
-  useEffect(() => { if (search) { setName(''); setChannels([emptyChannel('email')]); setError(null); setWhy(null); } }, [search]);
+  const [seededFor, setSeededFor] = useState(search);
+  if (seededFor !== search) {
+    setSeededFor(search);
+    if (search) { setName(''); setChannels([emptyChannel('email')]); setError(null); setWhy(null); }
+  }
 
   const create = async () => {
     setError(null); setWhy(null);
@@ -223,7 +229,7 @@ function ToAlertSheet({ search, onClose, onCreated }) {
           <Section label="Deliver to">
             <ChannelsEditor channels={channels} onChange={setChannels} />
           </Section>
-          {why && <div className="rounded-md border border-accent/40 bg-accent/10 px-3 py-2 text-xs text-accent">Why can't this be an alert? {why}</div>}
+          {why && <div className="rounded-md border border-accent/40 bg-accent/10 px-3 py-2 text-xs text-accent">Why can&apos;t this be an alert? {why}</div>}
           {error && !why && <ErrorNotice error={error} title="Could not create the rule" />}
         </div>
       )}
@@ -274,7 +280,7 @@ function HistorySection({ onRun, mine = false }) {
       {rows.length > 0 && (
         <div className="px-3 py-2 space-y-0.5">
           <PagedFooter shown={rows.length} total={list.total} hasMore={list.hasMore} busy={list.loadingMore} onMore={list.loadMore} error={list.moreError} noun="recent searches" />
-          {meta?.retained_max != null && <div className="text-[10px] text-osint-muted">the server keeps each member's {meta.retained_max} most recent searches</div>}
+          {meta?.retained_max != null && <div className="text-[10px] text-osint-muted">the server keeps each member&apos;s {meta.retained_max} most recent searches</div>}
         </div>
       )}
       <ConfirmDialog open={confirmClear} onClose={() => setConfirmClear(false)} onConfirm={clear} title="Clear search history?" confirmLabel="Clear history" message="Removes every search you ran from the workspace history. Your teammates' searches and all saved searches are kept." />

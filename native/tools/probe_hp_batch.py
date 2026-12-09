@@ -425,6 +425,7 @@ IMPOSSIBLE = {
     "ql": "zzqx9nonexistent7q",
     "qU": "ZZQX9NONEXISTENT7Q",
     "qn": "Zzqx9NonexistentEntity7Q",
+    "qsql": "zzqx9nonexistent7q",
     "Q":  "zzqx9nonexistent7q",
 }
 # Every entity token hp_expand() (lib/hpengine.c) recognises: {q} {qd} {qc}
@@ -435,7 +436,7 @@ IMPOSSIBLE = {
 # --check-filter silently skipped the honoured-filter check for it entirely
 # -- a PASS that never actually asked the question, which is exactly the
 # failure class rule 4d exists to catch.
-TOKEN_RE = re.compile(r"\{(qlat|qlon|q[cdhlnuU]?|Q)\}")
+TOKEN_RE = re.compile(r"\{(qlat|qlon|qsql|q[cdhlnuU]?|Q)\}")
 # What a pivot row's POST body is probed with. The manifest's `probe` field
 # carries a URL with the author's entity already inlined, but a body template
 # has no such field, so it gets one fixed, common term.
@@ -998,6 +999,10 @@ def _judge(r, url, shift=0, entity=None):
         return (sid, url, "NET_ERR", "", 0, 0, 0, str(e.reason)[:60])
     except socket.timeout:
         return (sid, url, "TIMEOUT", "", 0, 0, 0, "timeout")
+    except jo_http.NeedsCredential as e:
+        # The engine sends nothing to this host without the credential, so the
+        # row is GATED here too - not a dead endpoint and not a pass.
+        return (sid, url, "GATED", "", 0, 0, 0, str(e)[:60])
     except Exception as e:
         return (sid, url, "ERR", "", 0, 0, 0, ("%s: %s" % (type(e).__name__, e))[:60])
 

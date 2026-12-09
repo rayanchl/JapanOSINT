@@ -20,6 +20,7 @@
  *
  * Earlier triage, kept for the record: */
 #include "lib/jocore.h"
+#include "lib/joenv.h"
 static int jps_walk(const source_ctx *c, intel_sink *s, const char *id,
                     const char *base, const char *tags) {
   int page_max = jo_page_max_for(0);   /* exhaustive-ok: JO_PAGE_MAX runaway ceiling (pagewalk's default, resolved there not re-read here), remainder disclosed as a truncation notice */

@@ -13,7 +13,8 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
-#include "../lib/joclock.h"
+#include "lib/joenv.h"
+#include "../lib/jocore.h"
 
 typedef struct llm_job {
   const llm_worker_req *req;  /* borrowed: the caller blocks until done */
@@ -58,21 +59,12 @@ static int g_nworkers = 0;
 static pthread_mutex_t g_reg_mu = PTHREAD_MUTEX_INITIALIZER;
 
 
-static long env_long(const char *k, long dflt, long lo) {
-  const char *v = getenv(k);
-  if (!v || !*v) return dflt;
-  char *end = NULL;
-  long n = strtol(v, &end, 10);
-  if (!end || end == v || *end) return dflt;
-  return n < lo ? lo : n;
-}
-
 int llm_worker_queue_max(void) {
-  return (int)env_long("JO_LLM_QUEUE_MAX", 64, 1);
+  return (int)jo_env_long("JO_LLM_QUEUE_MAX", 64, 1, LONG_MAX);
 }
 
 int llm_worker_queue_wait_ms(int timeout_ms) {
-  long f = env_long("JO_LLM_QUEUE_WAIT_FACTOR", 4, 1);
+  long f = jo_env_long("JO_LLM_QUEUE_WAIT_FACTOR", 4, 1, LONG_MAX);
   long long t = (long long)(timeout_ms > 0 ? timeout_ms : 30000) * f;
   return t > 0x7fffffff ? 0x7fffffff : (int)t;
 }
@@ -122,10 +114,10 @@ static int parallel_for(const char *base_url, long *pool_tokens) {
   long n = 1;
   *pool_tokens = 0;
   if (!strcmp(m, base_url)) {
-    n = env_long("JO_LLM_PARALLEL", 1, 1);
-    if (n > 1) *pool_tokens = env_long("JO_LLM_CTX_POOL_TOKENS", 0, 0);
+    n = jo_env_long("JO_LLM_PARALLEL", 1, 1, LONG_MAX);
+    if (n > 1) *pool_tokens = jo_env_long("JO_LLM_CTX_POOL_TOKENS", 0, 0, LONG_MAX);
   } else if (s && *s && !strcmp(s, base_url)) {
-    n = env_long("JO_LLM_SUGGEST_PARALLEL", 1, 1);
+    n = jo_env_long("JO_LLM_SUGGEST_PARALLEL", 1, 1, LONG_MAX);
   }
   return n > LLM_MAX_PARALLEL ? LLM_MAX_PARALLEL : (int)n;
 }

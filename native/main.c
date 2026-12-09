@@ -7,6 +7,8 @@
  *   --run <id> [entity]   run one registered source through the real sink
  *   --dispatch <id> <entity>  run one source through the OSINT dispatcher and
  *                         print the captured {record_count,records} JSON
+ *   --route-eval <file> [ctx]  score the phase-1 service menu against a
+ *                         labelled set (docs/routing-eval.tsv); no LLM
  *   --list-sources        list the registered sources and exit
  *   --schedule            how each source is actually scheduled, as TSV
  *   --dump-source-cards   print every source's index card (core/source_card.h)
@@ -18,6 +20,7 @@
  *
  * An unrecognised flag or a missing operand is an error (exit 2), never a
  * silent fall-through to the self-test — see the validation block in main(). */
+#include "lib/joenv.h"
 #include "core/db.h"
 #include "core/cadence.h"
 #include "core/source_interval.h"
@@ -30,6 +33,8 @@
 #include "core/collectortab.h"
 #include "lib/derive_pivot.h"
 #include "core/osint_dispatch.h"
+#include "core/pipeline.h"
+#include "core/fewshot.h"
 #include "core/intel.h"
 #include "core/keysapi.h"
 #include "core/breach_index.h"
@@ -40,6 +45,7 @@
 #include "core/evidence.h"
 #include "core/source_card.h"
 #include "core/feeddisc.h"
+#include "core/route_types.h"   /* route_pivot_label — --list-pivots */
 #include "lib/hpengine.h"       /* hp_spec_get — --list-pivots */
 #include "source.h"
 #include <stdio.h>
@@ -109,6 +115,13 @@ static void usage(FILE *out) {
     "  --run <id> [entity]        run one registered source through the real sink\n"
     "  --dispatch <id> <entity>   run one source through the OSINT dispatcher and\n"
     "                             print the captured {record_count,records} JSON\n"
+    "  --route-eval <file> [ctx]\n"
+    "                             score the phase-1 service menu against a labelled\n"
+    "                             set (docs/routing-eval.tsv): population<TAB>query<TAB>\n"
+    "                             pivot ids that must ALL be on the menu, '|'-separated.\n"
+    "                             Prints every miss and a per-population summary; no\n"
+    "                             LLM. [ctx] = the analysis model's context in tokens\n"
+    "                             (default 16384), from which the menu budget is derived\n"
     "  --list-sources             list the registered sources and exit\n"
     "  --list-urls                TSV: id, kind, engine, category, collector,\n"
     "                             interval, method, url for every source\n"
@@ -194,7 +207,7 @@ int main(int argc, char **argv) {
   static const char *KNOWN[] = {
     "--serve", "--sched", "--list-sources", "--list-urls", "--schedule", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
-    "--run", "--dispatch", "--list-pivots", "--rejudge",
+    "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval",
     "--ingest", "--type", "--materialize", "--dry-run",
     "--selftest", "--help", "-h", NULL
   };
@@ -216,6 +229,7 @@ int main(int argc, char **argv) {
      * first operand is checked. */
     int need = !strcmp(argv[i], "--run")      ? 1
              : !strcmp(argv[i], "--dispatch") ? 2
+             : !strcmp(argv[i], "--route-eval") ? 1
              : !strcmp(argv[i], "--ingest")   ? 2
              : !strcmp(argv[i], "--rejudge")  ? 1
              : !strcmp(argv[i], "--type")     ? 1 : 0;
@@ -282,7 +296,8 @@ int main(int argc, char **argv) {
       "hash", "icao24", "eth", "btc", "asn" };
     const source_card *cards = NULL;
     int n = source_cards_all(&cards);
-    printf("id\tcollector\tengine\tentity_types\tprovenance\twant\tkey_env\tmethod\turl\n");
+    printf("id\tcollector\tengine\tentity_types\tprovenance\twant\tkey_env\tmethod\turl"
+           "\troute_types\troute_sample\n");
     for (int k = 0; cards && k < n; k++) {
       const source_def *d = cards[k].def;
       if (!registry_is_entity_pivot(d)) continue;
@@ -302,6 +317,13 @@ int main(int argc, char **argv) {
              h && h->key_env ? h->key_env : "-",
              h ? (h->post_body ? "POST" : "GET") : "-");
       for (const char *p = url; *p; p++)        /* a url never holds these; a row must stay a row */
+        putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
+      /* core/route_types.h's finer label and the table's sample — the
+       * sweep's sample comes from here when the card cannot say */
+      char lab[256];
+      const char *smp = route_pivot_sample(d->id);
+      printf("\t%s\t", route_pivot_label(d->id, lab, sizeof lab));
+      for (const char *p = smp ? smp : ""; *p; p++)
         putchar(*p == '\t' || *p == '\n' || *p == '\r' ? ' ' : *p);
       putchar('\n');
     }
@@ -479,8 +501,9 @@ int main(int argc, char **argv) {
     if (strcmp(argv[i], "--list-sources")) continue;
     const source_def **a = registry_all();
     for (int k = 0; k < registry_count(); k++)
-      printf("%-22s collector=%-12s interval=%d\n",
-             a[k]->id, a[k]->collector, a[k]->update_interval_sec);
+      printf("%-22s collector=%-12s interval=%d kind=%s\n",
+             a[k]->id, a[k]->collector, a[k]->update_interval_sec,
+             source_def_kind_name(source_def_kind_of(a[k])));
     return 0;
   }
 
@@ -520,11 +543,110 @@ int main(int argc, char **argv) {
        * replays it (osint_result.run_rc). */
       printf("run: rc=%d emitted=%d refused=%d hosts=%d hosts_ok=%d\n",
              r.run_rc, r.emitted, r.refused, r.hosts, r.hosts_ok);
+      /* The outcome and provenance (2026-12-07), after the run line so a
+       * reader of the lines above sees them where they always were. */
+      { cJSON *pv = osint_provenance_json(&r);
+        char *pj = pv ? cJSON_PrintUnformatted(pv) : NULL;
+        printf("outcome=%s%s%s provenance=%s\n", r.outcome ? r.outcome : "-",
+               r.outcome_why[0] ? "/" : "", r.outcome_why, pj ? pj : "null");
+        free(pj); cJSON_Delete(pv); }
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);
       db_close(&db);
       return 0;
+    }
+    /* --route-eval <file> [ctx] → what the analysis model would be OFFERED
+     * for each labelled query, scored against the pivots that query needs.
+     * It calls osint_phase1_menu(), the function the pipeline itself calls,
+     * so the number is about the product and not about a re-implementation
+     * of it. No LLM is involved: a pivot that is not on the menu cannot be
+     * chosen however good the model is, and that is the part measured here.
+     * Whether the service index answered is printed with the result, because
+     * a registry-order number and a semantic one are different measurements.
+     * Exit 1 when the SET is wrong (an expected id that is not a registered
+     * entity pivot), never for a low score — this is a measurement, not a
+     * gate. */
+    if (!strcmp(argv[i], "--route-eval") && i + 1 < argc) {
+      /* The budget is derived exactly as a search derives it, from a context
+       * size in TOKENS: launch.sh's default LLAMA_CTX unless one is given. */
+      int ctx_tokens = (i + 2 < argc && !is_flag(argv[i + 2]))
+                       ? atoi(argv[i + 2]) : 32768;
+      size_t ctx_chars = llm_ctx_chars_of(ctx_tokens, 2048);
+      long bud_min = -1, bud_max = 0, menu_sum = 0;
+      FILE *f = fopen(argv[i + 1], "r");
+      if (!f) { perror(argv[i + 1]); db_close(&db); return 2; }
+      enum { NPOP = 8 };
+      char popn[NPOP][32]; int popq[NPOP] = {0}, popok[NPOP] = {0}, npop = 0;
+      int want_ids = 0, got_ids = 0, bad_ids = 0, nsem = 0, nq = 0;
+      char line[4096];
+      while (fgets(line, sizeof line, f)) {
+        line[strcspn(line, "\r\n")] = 0;
+        if (!line[0] || line[0] == '#') continue;
+        char *q = strchr(line, '\t');
+        char *exp = q ? strchr(q + 1, '\t') : NULL;
+        if (!q || !exp) { fprintf(stderr, "route-eval: malformed line: %s\n", line); bad_ids++; continue; }
+        *q++ = 0; *exp++ = 0;
+        int pi = 0;
+        while (pi < npop && strcmp(popn[pi], line)) pi++;
+        if (pi == npop) {
+          if (npop == NPOP) { fprintf(stderr, "route-eval: too many populations\n"); bad_ids++; continue; }
+          snprintf(popn[npop++], sizeof popn[0], "%.31s", line);
+        }
+        char **ids = NULL; int n = 0;
+        osint_catalogue_note cat; osint_menu_info mi;
+        char *fsblock = fewshot_select(&db, q, NULL);
+        long budget = osint_phase1_menu_budget(ctx_chars, q, fsblock, NULL);
+        free(fsblock);
+        if (bud_min < 0 || budget < bud_min) bud_min = budget;
+        if (budget > bud_max) bud_max = budget;
+        char *menu = osint_phase1_menu(&db, q, (size_t)budget, &cat, &ids, &n, &mi);
+        free(menu);
+        nq++; popq[pi]++; menu_sum += n;
+        if (mi.semantic) nsem++;
+        char missing[2048] = ""; int miss = 0;
+        for (char *save = NULL, *e = strtok_r(exp, "|", &save); e;
+             e = strtok_r(NULL, "|", &save)) {
+          const source_def *d = registry_get(e);
+          if (!d || !registry_is_entity_pivot(d)) {
+            fprintf(stderr, "route-eval: '%s' (query '%s') is not a registered "
+                            "entity pivot — fix the set\n", e, q);
+            bad_ids++;
+            continue;
+          }
+          want_ids++;
+          int on = 0;
+          for (int k = 0; k < n && !on; k++) on = !strcmp(ids[k], e);
+          if (on) got_ids++;
+          else {
+            size_t ml = strlen(missing);
+            snprintf(missing + ml, sizeof missing - ml, "%s%s", miss ? "|" : "", e);
+            miss++;
+          }
+        }
+        if (!miss) popok[pi]++;
+        else printf("MISS\t%s\t%s\tnot on the menu: %s\t(menu of %d, %s)\n",
+                    popn[pi], q, missing, n,
+                    mi.semantic ? "semantic" : "registry order");
+        for (int k = 0; k < n; k++) free(ids[k]);
+        free(ids);
+      }
+      fclose(f);
+      int allok = 0;
+      for (int k = 0; k < npop; k++) {
+        printf("%-10s all expected pivots on the menu: %d of %d queries\n",
+               popn[k], popok[k], popq[k]);
+        allok += popok[k];
+      }
+      printf("total      all expected pivots on the menu: %d of %d queries; "
+             "%d of %d expected pivots offered\n", allok, nq, got_ids, want_ids);
+      printf("menu       %d of %d queries ranked by the service index%s; mean "
+             "menu %ld ids; menu budget %ld-%ld bytes (a %d-token context less "
+             "the measured prompt)\n", nsem, nq,
+             nsem == nq ? "" : " (the rest fell back to registry order)",
+             nq ? menu_sum / nq : 0, bud_min < 0 ? 0 : bud_min, bud_max, ctx_tokens);
+      db_close(&db);
+      return bad_ids ? 1 : 0;
     }
     if (!strcmp(argv[i], "--schedule")) {
       /* How every registered source is ACTUALLY scheduled, from the functions
@@ -535,8 +657,8 @@ int main(int argc, char **argv) {
       const source_def **a = registry_all();
       sched_policy pol; sched_policy_load(&pol);
       time_t now = time(NULL);
-      printf("id\tcollector\tkind\tdeclared\tadaptive\tmeasured\toverride\t"
-             "runs_every\tbasis\tfailures\tlast_run\tnext_due_in\n");
+      printf("id\tcollector\tsource_kind\tkind\tdeclared\tadaptive\tmeasured\toverride\t"
+             "runs_every\tbasis\tfailures\tlast_run\tnext_due_in\texempt\n");
       for (int k = 0; k < registry_count(); k++) {
         const source_def *d = a[k];
         sched_state st; sched_state_load_one(&db, d->id, &st);
@@ -549,17 +671,21 @@ int main(int argc, char **argv) {
         const char *basis = !sched ? "on-demand" : ov > 0 ? "override"
                           : st.quarantined ? "quarantine-probe"
                           : st.consecutive_failures > 0 ? "backoff"
-                          : exempt ? exempt : strcmp(cadence_mode_for(base), "declared")
-                          ? cadence_mode_for(base)
+                          : exempt ? exempt   /* pod / realtime: runs as declared, outside the global interval */
+                          : strcmp(cadence_mode_for_row(d->update_interval_sec, base), "declared")
+                          ? cadence_mode_for_row(d->update_interval_sec, base)
                           : base != d->update_interval_sec ? "measured" : "declared";
         time_t due = sched_next_due(&st, &pol, d, st.last_run);
-        printf("%s\t%s\t%s\t%d\t%d\t%ld\t%ld\t%ld\t%s\t%d\t%ld\t",
-               d->id, d->collector, !sched ? "pivot" : pod ? "pod" : "scheduled",
+        printf("%s\t%s\t%s\t%s\t%d\t%d\t%ld\t%ld\t%ld\t%s\t%d\t%ld\t",
+               d->id, d->collector, source_def_kind_name(source_def_kind_of(d)), pod ? "pod" : !sched ? "pivot" : "scheduled",
                d->update_interval_sec, d->adaptive_interval, st.freshness_interval,
                ov, sched_next_delay(&st, &pol, d), basis,
                st.consecutive_failures, (long)st.last_run);
-        if (!sched) printf("\n");
-        else printf("%ld\n", due > now ? (long)(due - now) : 0L);
+        /* `exempt` is cadence_exempt_reason: why the policy does not move this
+         * row ("pod" | "realtime"), shown even when a per-source override, a
+         * quarantine or a backoff is what decides `basis` ("-" = governed). */
+        if (!sched) printf("\t%s\n", "-");
+        else printf("%ld\t%s\n", due > now ? (long)(due - now) : 0L, exempt ? exempt : "-");
       }
       db_close(&db);
       return 0;
@@ -610,8 +736,7 @@ int main(int argc, char **argv) {
   if (!selftest) {
     /* P3 serve path: no heavy preamble (integrity scan + 5s llm probe would
      * delay the listener). PORT env overrides; default 4000. */
-    const char *pe = getenv("PORT");
-    int port = pe && *pe ? atoi(pe) : 4000;
+    int port = jo_env_int("PORT", 4000, 0, 65535);
     /* Fold the write-ahead log back now, while this is the only connection
      * in the process (see db_boot_checkpoint). */
     fprintf(stderr, "[db] database open; folding the write-ahead log before "

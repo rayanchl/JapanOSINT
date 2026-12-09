@@ -408,7 +408,7 @@ struct GraphCanvasView: View {
                                style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
             }
 
-            if edge.relationship == "pivot_discovered" {
+            if edge.relationship == "pivot_discovered" || edge.relationship == "reported_by" {
                 // Directed: a pivot went FROM source TO target. The arrow is
                 // the whole point — reversing it inverts the finding.
                 let inset = model.radius(at: link.b) * zoom + 2
@@ -796,7 +796,7 @@ struct GraphCanvasView: View {
         }
         switch edge.relationship {
         case "asserted":         return theme.text.opacity(0.45)
-        case "pivot_discovered": return theme.accentAlt.opacity(0.55)
+        case "pivot_discovered", "reported_by": return theme.accentAlt.opacity(0.55)
         default:                 return theme.textMuted.opacity(0.5)
         }
     }

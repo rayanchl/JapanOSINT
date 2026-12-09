@@ -116,6 +116,10 @@ static const hp_source HP2_EU_CENTRAL[] = {
     .type = "scraped", .mode = HP_HTML, .free_tier = 1,
     .url = "https://www.orsr.sk/hladaj_subjekt.asp?OBMENO={q}&PF=0&SID=0&S=on",
     .base = "https://www.orsr.sk", .filter_query = 1,
+    /* the page is windows-1250 (its meta tag; no charset header) and titles
+     * stored as raw cp1250 bytes (pivot sweep 2026-12-04, finding E;
+     * hptest 10e) */
+    .charset = "windows-1250",
     .description = "Slovak commercial register extracts — IČO, legal form, "
       "the executive body with each member's address and effective dates, the "
       "shareholders and their contributions, and the full history of changes" },

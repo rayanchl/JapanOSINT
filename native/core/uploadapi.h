@@ -17,16 +17,16 @@
  * ──────────────────────────────────────────────────────────────────────────
  * THE CONSTRAINT THAT SHAPES THE WHOLE DESIGN
  * ──────────────────────────────────────────────────────────────────────────
- * third_party/mongoose.h:989 defines MG_MAX_RECV_SIZE as 3 MiB, and mongoose
- * buffers an entire request body in the event loop before MG_EV_HTTP_MSG
- * fires. That define is a per-CONNECTION ceiling: raising it to admit a 64 MiB
+ * JO_MAX_BODY_BYTES (httpd.c) is 2.5 MiB, and the server layer
+ * buffers an entire request body in the event loop before HS_EV_HTTP_MSG
+ * fires. That is a per-CONNECTION ceiling: raising it to admit a 64 MiB
  * attachment would raise the memory ceiling of every concurrent connection on
- * the server, so it is not an acceptable fix, and MG_EV_HTTP_CHUNK streaming
- * would mean a second, hand-rolled body assembler inside the event loop.
+ * the server, so it is not an acceptable fix, and streaming the body to disk
+ * would mean a second body assembler inside the event loop.
  *
  * Therefore the split happens in the CLIENT. The file is cut into parts of at
  * most JO_UPLOAD_PART_MAX_BYTES (default 1 MiB — generous headroom under the
- * 3 MiB cap, which the request line, headers and mongoose's own framing share)
+ * 2.5 MiB cap, which the request line, headers and framing sit beside)
  * and each part is a separate POST. Nothing in this module ever sees more than
  * one part per request until commit, where the assembled buffer is read back
  * off disk, not out of a socket.
@@ -189,7 +189,7 @@
  *   JO_UPLOAD_MAX_BYTES       67108864   (64 MiB per file; clamped 64 KiB..256 MiB)
  *   JO_UPLOAD_PART_MAX_BYTES  1048576    (1 MiB per part; clamped 64 KiB..2 MiB —
  *                                         2 MiB is the highest value that still
- *                                         leaves headroom under MG_MAX_RECV_SIZE)
+ *                                         leaves headroom under JO_MAX_BODY_BYTES)
  *   JO_UPLOAD_TTL_SEC         86400      (24 h IDLE ttl for an open upload)
  *   JO_UPLOAD_ROW_TTL_SEC     604800     (7 d before a committed/aborted row is
  *                                         deleted; until then a client that
@@ -300,13 +300,13 @@
  *     and passes `bdy`. A part body is BINARY. It contains NUL, it is up to
  *     1 MiB, and copying it is both a needless megabyte memcpy per part and a
  *     lie about its type. Pass hm->body.buf and hm->body.len DIRECTLY —
- *     mongoose owns that buffer for the duration of the MG_EV_HTTP_MSG
+ *     the server layer owns that buffer for the duration of the HS_EV_HTTP_MSG
  *     callback, which is strictly longer than the uploadapi() call, and
  *     uploadapi() never retains the pointer.
  *
  *   // ---- chunked client file upload → evidence blob store ----
  *   if (eq(u, "/api/uploads") || starts(u, "/api/uploads/")) {
- *     struct mg_str *xt = mg_http_get_header(hm, "X-Tenant-Id");
+ *     hs_str *xt = hs_get_header(hm, "X-Tenant-Id");
  *     char xtid[128] = {0};
  *     if (xt && xt->len < sizeof xtid) { memcpy(xtid, xt->buf, xt->len); xtid[xt->len]=0; }
  *     tenant_ctx tc;
@@ -321,7 +321,7 @@
  *       memcpy(rest, u.buf + 13, rl);
  *       char *sl = strchr(rest, '/');
  *       if (sl) { *sl = 0; snprintf(act, sizeof act, "%s", sl + 1); }
- *       mg_url_decode(rest, strlen(rest), uid2, sizeof uid2, 0);
+ *       hs_url_decode(rest, strlen(rest), uid2, sizeof uid2, 0);
  *     }
  *     char meth[12] = {0};
  *     size_t ml = hm->method.len < sizeof meth - 1 ? hm->method.len : sizeof meth - 1;

@@ -85,11 +85,19 @@ static int cred_run(const source_ctx *ctx, intel_sink *sink) {
   char auth[256]; snprintf(auth, sizeof auth, "Authorization: Bearer %s", token);
   const char *headers[] = { auth, "Accept: application/vnd.github+json", NULL };
 
+  /* A refused search is not "no leak found" (audit 2026-12-07,
+   * docs/osintsaas-port-audit-2026-12-07.tsv): with a token set, a 401/403
+   * from GitHub returned 0 here — error=no_data, measured that day. */
   http_response hr = {0};
-  if (http_request(ctx->http, "GET", url, headers, NULL, 0, 15000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
+  int hc = http_request(ctx->http, "GET", url, headers, NULL, 0, 15000, 1, &hr);
+  if (hc != 0 || hr.status != 200 || !hr.body) {
+    fprintf(stderr, "[%s] GitHub code search http status=%ld\n",
+            ctx->source_id ? ctx->source_id : "CREDENTIAL_LEAK_SEARCH", hc ? 0L : (long)hr.status);
+    http_response_free(&hr);
+    return -1;
+  }
   cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j) return 0;
+  if (!j) return -1;
   cJSON *items = cJSON_GetObjectItem(j, "items");
   int emitted = 0, n = (items && cJSON_IsArray(items)) ? cJSON_GetArraySize(items) : 0;
   for (int i = 0; i < n; i++) emitted += emit_hit(sink, entity, cJSON_GetArrayItem(items, i));

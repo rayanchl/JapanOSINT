@@ -78,6 +78,12 @@ struct AdminPanel: View {
         navRow(icon: "calendar.badge.clock",
                title: "Scheduler",
                subtitle: "Collection cadence") { SchedulerTab() }
+        navRow(icon: "timer",
+               title: "Collector TTLs",
+               subtitle: "Per-source cache lifetime") { CollectorTtlsView() }
+        navRow(icon: "tram.fill",
+               title: "Station merges",
+               subtitle: "Review LLM-judged station pairs") { StationMergesView() }
         navRow(icon: "scroll",
                title: "Follow log",
                subtitle: "Live activity stream") { FollowLogTab() }

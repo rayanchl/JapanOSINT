@@ -47,7 +47,10 @@ final class GraphCanvasModel: ObservableObject {
     /// never expanded through.
     static let hubDegreeThreshold = 50
 
-    static let relTypeOptions = ["asserted", "co_mention", "pivot_discovered"]
+    /// `reported_by` (2026-12-07): a search's edge from the entity a pivot was
+    /// asked about to a value found in that pivot's answer. It replaced
+    /// `pivot_discovered`, which older edges still carry.
+    static let relTypeOptions = ["asserted", "co_mention", "reported_by", "pivot_discovered"]
 
     // ── Controls ───────────────────────────────────────────────────────────
 
@@ -424,6 +427,7 @@ final class GraphCanvasModel: ObservableObject {
         case "asserted":         return "Asserted"
         case "co_mention":       return "Co-mention"
         case "pivot_discovered": return "Pivot-discovered"
+        case "reported_by":      return "Reported by"
         default:                 return relationship
         }
     }

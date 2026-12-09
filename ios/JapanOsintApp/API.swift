@@ -477,6 +477,16 @@ struct API: Sendable {
         if case APIError.http(let code, let body) = error, code == 409, body.contains("run_in_flight") {
             return "already running on the server"
         }
+        if case APIError.http(let code, _) = error, code == 403 {
+            return "not allowed: running a source needs the platform-operator role or workspace owner/admin (a pod: operator only)"
+        }
+        if case APIError.http(let code, _) = error, code == 429 {
+            return "rate limited: too many runs in a minute, try again shortly"
+        }
+        if case APIError.http(let code, _) = error, code == 400,
+           case APIError.http(_, let body) = error, body.contains("entity_not_accepted") {
+            return "this source takes no entity: run it without one"
+        }
         return "failed: \(error.localizedDescription)"
     }
 

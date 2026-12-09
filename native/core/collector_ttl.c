@@ -2,6 +2,7 @@
 #include "collector_ttl.h"
 #include "audit.h"
 #include "../source.h"
+#include "../lib/joclock.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
 #include <math.h>
@@ -13,11 +14,6 @@
 /* A source id longer than this is not one (registry ids are short); refusing
  * it before the lookup keeps an attacker-sized path out of the audit row. */
 #define CTTL_KEY_MAX 255
-
-static long long now_ms(void) {
-  struct timeval tv; gettimeofday(&tv, NULL);
-  return (long long)tv.tv_sec * 1000 + tv.tv_usec / 1000;
-}
 
 static int has_column(db_handle *db, const char *table, const char *col) {
   char sql[128];
@@ -225,7 +221,7 @@ char *collector_ttl_api_put(db_handle *db, const char *key, const char *body,
   }
   sqlite3_bind_text(s, 1, key, -1, SQLITE_TRANSIENT);
   sqlite3_bind_int64(s, 2, v);
-  sqlite3_bind_int64(s, 3, now_ms());
+  sqlite3_bind_int64(s, 3, jo_wall_ms());
   if (user_id && *user_id) sqlite3_bind_text(s, 4, user_id, -1, SQLITE_TRANSIENT);
   else sqlite3_bind_null(s, 4);
   int rc = sqlite3_step(s);

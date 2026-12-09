@@ -7,6 +7,7 @@ import { useMoreRows } from '../../hooks/usePagedList.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import ThresholdsTab from './ThresholdsTab.jsx';
 import ModelsTab from './ModelsTab.jsx';
+import RunControl from '../sources/RunControl.jsx';
 import CollectorTtlsTab from './CollectorTtlsTab.jsx';
 import StationMergesTab from './StationMergesTab.jsx';
 import {
@@ -178,7 +179,7 @@ export function AuditTab() {
         {verify.error && <ErrorNotice error={verify.error} title="Verification could not run" />}
         {v && (
           <KV className="mt-2" pairs={[
-            ['result', <Pill tone={v.ok ? 'success' : 'danger'}>{v.ok ? 'chain intact' : 'chain BROKEN'}</Pill>],
+            ['result', <Pill key="v" tone={v.ok ? 'success' : 'danger'}>{v.ok ? 'chain intact' : 'chain BROKEN'}</Pill>],
             ['rows verified', v.count],
             v.brokenAt != null && ['broken at chain_seq', v.brokenAt],
             v.reason && ['reason', v.reason],
@@ -295,7 +296,7 @@ export function RepairCard({ row, busy, onApprove, onReject, onRevert, onOpenSou
       </div>
       {swap && <UrlDiff oldUrl={swap.old_url} newUrl={swap.new_url} />}
       {swap && swap.runtime_override === false && (
-        <div className="text-[11px] text-accent">old_url isn't matchable by a runtime override — applying records the swap but may not rewrite live traffic.</div>
+        <div className="text-[11px] text-accent">old_url isn&apos;t matchable by a runtime override — applying records the swap but may not rewrite live traffic.</div>
       )}
       {row.pr_url && <a href={row.pr_url} target="_blank" rel="noreferrer" className="text-xs text-accent hover:underline">Open PR ↗</a>}
       {(approvable && (onApprove || onReject)) || (row.status === 'merged' && onRevert) ? (
@@ -545,6 +546,9 @@ function AnomalyCard({ a, busy, onRequeue }) {
 function SourcePipelineSheet({ sourceId, onClose }) {
   const { data: p, error, loading, reload } = useApi(sourceId ? `/api/admin/maintenance/source/${encodeURIComponent(sourceId)}` : null, { deps: [sourceId] });
   const src = useApi(sourceId ? `/api/sources/${encodeURIComponent(sourceId)}` : null, { deps: [sourceId] });
+  // The source's kind decides how it is run (RunControl): pivots need an entity,
+  // pods run for an operator with none. Read from the same detail route the source pages use.
+  const kindInfo = useApi(sourceId ? `/api/sources/${encodeURIComponent(sourceId)}/detail` : null, { deps: [sourceId] });
   const [busy, setBusy] = useState(new Set());
   const [actError, setActError] = useState(null);
   const [confirmCapture, setConfirmCapture] = useState(false);
@@ -568,7 +572,9 @@ function SourcePipelineSheet({ sourceId, onClose }) {
     <Sheet open onClose={onClose} title={sourceId} width="max-w-3xl" footer={<Button onClick={onClose}>Close</Button>}>
       <div className="space-y-4">
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" busy={busy.has('run')} onClick={() => act('run', () => api.post(`/api/intel/sources/${encodeURIComponent(sourceId)}/run`), 'Collector run finished')}><LuPlay size={12} /> Re-run collector</Button>
+          {kindInfo.data?.registry?.kind
+            ? <RunControl compact label="Re-run collector" source={{ id: sourceId, kind: kindInfo.data.registry.kind, is_entity_pivot: kindInfo.data.registry.is_entity_pivot }} onDone={() => { reload({ silent: true }); src.reload({ silent: true }); }} />
+            : <span className="text-[10px] text-osint-muted">{kindInfo.loading ? 'checking how this source is run…' : 'Run is unavailable: the source kind could not be read.'}</span>}
           {s?.quarantine?.active && <Button size="sm" busy={busy.has('q')} onClick={() => act('q', () => api.post(`/api/admin/sources/${encodeURIComponent(sourceId)}/unquarantine`), 'Quarantine cleared')}><LuLockOpen size={12} /> Clear quarantine</Button>}
           <Button size="sm" variant="ghost" onClick={() => { reload(); src.reload(); }}><LuRefreshCw size={12} /> Refresh</Button>
         </div>
@@ -784,7 +790,7 @@ function BreachTab() {
             <div><div className="font-mono text-xl font-bold text-neon-red">{summary ? (summary.breachMaterialized ?? 0).toLocaleString() : '—'}</div><div className="text-[10px] text-osint-muted">with records</div></div>
           </div>
           <Button busy={runningCollector} onClick={runCollector}><LuPlay size={12} /> Run collector</Button>
-          <div className="text-[11px] text-osint-muted">Runs the breach-corpus collector, which loads the seed straight into the catalog — the same thing step 3 does, on the server's daily schedule.</div>
+          <div className="text-[11px] text-osint-muted">Runs the breach-corpus collector, which loads the seed straight into the catalog — the same thing step 3 does, on the server&apos;s daily schedule.</div>
         </StepCard>
 
         <StepCard n={2} title="Parse" hint="Reads and normalizes the seed. Writes nothing.">

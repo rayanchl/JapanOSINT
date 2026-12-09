@@ -28,6 +28,10 @@ static const hp_source HP3_SIGINT[] = {
     .tags = "\"sigint\",\"radio\",\"callsign\",\"us\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://callook.info/{qU}/json",
+    /* an unlicensed callsign answers {"status":"INVALID"} at HTTP 200; with
+     * nothing required it was stored as a licence record, success=1 (pivot
+     * sweep 2026-12-04, finding C; hptest 10d). Every licence has one. */
+    .require_keys = "current.callsign",
     .description = "The full FCC amateur licence record behind a US callsign: "
       "licensee name and mailing address, operator class, grant, expiry "
       "and effective dates, previous callsigns, FRN and the ULS file "
@@ -213,6 +217,8 @@ static const hp_source HP3_SIGINT[] = {
     .tags = "\"hazard\",\"seismic\",\"europe\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=200&minmag=3",
+    .id_keys = "id",
+    .page_walk = 1,
     .interval = 3600,
     .description = "The European-Mediterranean Seismological Centre event feed, with "
       "denser coverage of the Mediterranean, Middle East and Caucasus "

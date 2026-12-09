@@ -27,9 +27,11 @@
 #include "../third_party/cJSON.h"
 #include "csv.h"            /* csv_decode_sjis() — the Shift_JIS leg of jo_get */
 #include "feedlib.h"        /* feed_url_host_is_jp() — the gate on that leg   */
+#include "ws.h"             /* ws_last_oversize_dropped*() — jo_ws_oversize_notice */
 
 #include <ctype.h>
 #include <math.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -228,6 +230,33 @@ static inline void jo_utf8_trunc(char *s, size_t max_bytes) {
   if (strlen(s) <= max_bytes) return;
   while (max_bytes > 0 && ((unsigned char)s[max_bytes] & 0xC0) == 0x80) max_bytes--;
   s[max_bytes] = 0;
+}
+
+/* snprintf() into a fixed buffer, cut at a UTF-8 boundary. A plain snprintf
+ * cuts at the byte, so a long bio or post text left the last character
+ * half-written: BLUESKY_ACTOR_SEARCH stored a summary Python's sqlite3
+ * cannot decode (pivot sweep 2026-12-04, finding E). Formats into a scratch
+ * buffer large enough for the whole result, then jo_utf8_trunc()s it to fit.
+ * Returns the length written. */
+static inline size_t jo_snprintf_utf8(char *dst, size_t cap, const char *fmt, ...)
+    __attribute__((format(printf, 3, 4)));
+static inline size_t jo_snprintf_utf8(char *dst, size_t cap, const char *fmt, ...) {
+  if (!dst || !cap) return 0;
+  va_list ap;
+  va_start(ap, fmt);
+  int need = vsnprintf(NULL, 0, fmt, ap);
+  va_end(ap);
+  if (need < 0) { dst[0] = 0; return 0; }
+  char *tmp = (char *)malloc((size_t)need + 1);
+  if (!tmp) { dst[0] = 0; return 0; }
+  va_start(ap, fmt);
+  vsnprintf(tmp, (size_t)need + 1, fmt, ap);
+  va_end(ap);
+  jo_utf8_trunc(tmp, cap - 1);
+  size_t n = strlen(tmp);
+  memcpy(dst, tmp, n + 1);
+  free(tmp);
+  return n;
 }
 
 /* Case-insensitive (ASCII) strstr. strcasestr() itself is a GNU/BSD
@@ -516,51 +545,8 @@ static inline void jo_abs_url(const char *href, const char *base,
 
 /* -------------------------------------------------------------------- time */
 
-/* ISO-8601 UTC timestamps: ONE implementation for the two shapes the tree
- * stores (2026-11-07: core/ held 24 private iso_now/now_iso copies).
- *
- *   ms  >= 0   "YYYY-MM-DDTHH:MM:SS.mmmZ"   (Node's toISOString; 24 chars)
- *   ms  <  0   "YYYY-MM-DDTHH:MM:SSZ"       (20 chars)
- *
- * The two shapes are NOT interchangeable: a stored timestamp's spelling is
- * part of the data, and the two sort differently as strings ('.' < 'Z'), so
- * each caller keeps the shape it always wrote. The %0Nd widths are minimums,
- * not caps: to -Wformat-truncation `tm_year + 1900` is a plain int worth up
- * to 11 characters, so the fixed stamp "may be truncated"; the modulos are
- * identity for every value gmtime_r can return and make the length provable.
- * On a gmtime_r failure (impossible in practice) it writes "" rather than a
- * plausible time. */
-static inline void jo_iso_fmt(time_t sec, int ms, char *o, size_t n) {
-  struct tm tm;
-  if (!o || !n) return;
-  if (!gmtime_r(&sec, &tm)) { o[0] = 0; return; }
-  if (ms >= 0)
-    snprintf(o, n, "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ",
-             (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
-             (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
-             (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u,
-             (unsigned)ms % 1000u);
-  else
-    snprintf(o, n, "%04u-%02u-%02uT%02u:%02u:%02uZ",
-             (unsigned)(tm.tm_year + 1900) % 10000u, (unsigned)(tm.tm_mon + 1) % 100u,
-             (unsigned)tm.tm_mday % 100u, (unsigned)tm.tm_hour % 100u,
-             (unsigned)tm.tm_min % 100u, (unsigned)tm.tm_sec % 100u);
-}
-
-/* "now", milliseconds — the shape core/intel.c stores in fetched_at. */
-static inline void jo_iso_now_ms(char *o, size_t n) {
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  jo_iso_fmt(tv.tv_sec, (int)(tv.tv_usec / 1000), o, n);
-}
-
-/* "now", whole seconds. */
-static inline void jo_iso_now_sec(char *o, size_t n) {
-  jo_iso_fmt(time(NULL), -1, o, n);
-}
-
-/* The original name, kept for the collectors that call it: same shape. */
-static inline void jo_iso_now(char *o, size_t n) { jo_iso_now_ms(o, n); }
+/* The ISO-8601 formatters (jo_iso_fmt, jo_iso_now*, jo_sql_now) live in
+ * joclock.h with the clocks — the one clock/time-format header. */
 
 /* `days` before now as a bare ISO date (UTC) — the `from=` half of every
  * windowed API query. On the (impossible in practice) gmtime failure it writes
@@ -747,9 +733,9 @@ static inline char *jo_get(const source_ctx *ctx, const char *url,
   return jo_get_t(ctx, url, headers, tag, 20000);
 }
 
-/* jo_get with the status handed back explicitly (0 = no response). Same body
- * contract as jo_get; jo_get's own signature is unchanged on purpose — 130
- * callers. */
+/* jo_get with the status handed back (restored 2026-12-09: L11 removed it as
+ * callerless; the OSINTsaas port audit's collectors read it to tell a refusal
+ * from an honest empty). */
 static inline char *jo_get_st(const source_ctx *ctx, const char *url,
                               const char *const *headers, const char *tag,
                               long *status) {
@@ -960,6 +946,97 @@ static inline void jo_truncation_notice(intel_sink *sink, const char *source_id,
                                         const char *remedy) {
   jo_truncation_notice_ex(sink, source_id, query, (long)used, available,
                           reason, remedy, NULL);
+}
+
+/* A WebSocket collector's disclosure of what lib/ws.c refused to buffer: a
+ * message over $JO_WS_MAX_MSG_BYTES is dropped whole (LIB-18, ARC-01), so the
+ * rows the run emitted are not everything the peer sent. Call after
+ * ws_collect() with the number of rows emitted; files nothing when nothing was
+ * dropped. The count of messages and their bytes go out as data (rule 2), not
+ * as the stderr line ws.c also writes. */
+static inline void jo_ws_oversize_notice_n(intel_sink *sink, const char *source_id,
+                                           const char *endpoint, long used,
+                                           int dropped, size_t bytes, size_t ceiling) {
+  if (dropped <= 0) return;
+  cJSON *x = cJSON_CreateObject();
+  if (x) {
+    cJSON_AddNumberToObject(x, "messages_dropped", (double)dropped);
+    cJSON_AddNumberToObject(x, "bytes_dropped", (double)bytes);
+    cJSON_AddNumberToObject(x, "max_message_bytes", (double)ceiling);
+  }
+  jo_truncation_notice_ex(sink, source_id, endpoint, used, -1,
+    "websocket messages over the per-message ceiling were dropped whole",
+    "raise JO_WS_MAX_MSG_BYTES if the upstream's messages are legitimately larger",
+    x);
+}
+static inline void jo_ws_oversize_notice(intel_sink *sink, const char *source_id,
+                                         const char *endpoint, long used) {
+  jo_ws_oversize_notice_n(sink, source_id, endpoint, used,
+                          ws_last_oversize_dropped(),
+                          ws_last_oversize_dropped_bytes(), ws_message_ceiling());
+}
+
+/* ------------------------------------------------------- $record identity */
+/* A key that is a hash of a record's OWN fields, for a register that
+ * publishes no identifier on a platform that re-mints its row id whenever the
+ * dataset is replaced (Socrata's `:id`). One copy, read by hpengine's
+ * `id_keys = "$record"` and by the VJSON_IDKEYS shim.
+ *
+ * Skipped: a top-level name beginning ':' (the platform's system fields) or
+ * '_' (engine annotations), and anything under `detail.` (a merged second
+ * hop). Nested objects and arrays are walked with dotted names, so a flat
+ * record and its nested original hash alike. Per-field hashes are FINALISED
+ * and then summed: the sum makes the key independent of column order, and the
+ * finaliser is what stops a +1 in one figure cancelling a -1 in another
+ * (measured on Oakland's Form 460 summary: 83,609 keys for 97,258 distinct
+ * records without it). */
+static inline void jo_record_key_walk(const cJSON *v, const char *name,
+                                      unsigned long long *h, int *present) {
+  if (!v) return;
+  if (cJSON_IsObject(v) || cJSON_IsArray(v)) {
+    int idx = 0;
+    for (const cJSON *c = v->child; c; c = c->next, idx++) {
+      char sub[512], num[24];
+      const char *leaf = c->string;
+      if (!leaf) { snprintf(num, sizeof num, "%d", idx); leaf = num; }
+      if (!*name && (leaf[0] == ':' || leaf[0] == '_')) continue;
+      snprintf(sub, sizeof sub, "%s%s%s", name, *name ? "." : "", leaf);
+      if (!strncmp(sub, "detail.", 7) || !strcmp(sub, "detail")) continue;
+      jo_record_key_walk(c, sub, h, present);
+    }
+    return;
+  }
+  char buf[64];
+  const char *val = NULL;
+  if (cJSON_IsString(v)) val = v->valuestring && v->valuestring[0] ? v->valuestring : NULL;
+  else if (cJSON_IsNumber(v)) {
+    double d = v->valuedouble;
+    if (d >= -9.2e18 && d < 9.2e18 && d == (double)(long long)d)
+      snprintf(buf, sizeof buf, "%lld", (long long)d);
+    else
+      snprintf(buf, sizeof buf, "%.10g", d);
+    val = buf;
+  } else if (cJSON_IsBool(v)) val = cJSON_IsTrue(v) ? "true" : "false";
+  if (!val || !*val) return;
+  (*present)++;
+  unsigned long long fh = 1469598103934665603ULL;
+  for (const unsigned char *c = (const unsigned char *)name; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+  fh ^= 0x1f; fh *= 1099511628211ULL;
+  for (const unsigned char *c = (const unsigned char *)val; *c; c++) { fh ^= *c; fh *= 1099511628211ULL; }
+  fh ^= fh >> 30; fh *= 0xbf58476d1ce4e5b9ULL;
+  fh ^= fh >> 27; fh *= 0x94d049bb133111ebULL;
+  fh ^= fh >> 31;
+  *h += fh;
+}
+
+/* Writes "r:<16 hex>" into `out`; returns 0 when the record has no field to
+ * hash (the caller then falls back as for any unmatched key). */
+static inline int jo_record_key(const cJSON *rec, char *out, size_t cap) {
+  unsigned long long h = 0; int present = 0;
+  jo_record_key_walk(rec, "", &h, &present);
+  if (!present) return 0;
+  snprintf(out, cap, "r:%016llx", h);
+  return 1;
 }
 
 #endif /* JO_CORE_H */

@@ -1,6 +1,7 @@
 /* core/source_aggs.c - see source_aggs.h. */
 #include "source_aggs.h"
 #include "../lib/joclock.h"
+#include "../lib/joenv.h"
 #include "../third_party/sqlite3.h"
 #include <pthread.h>
 #include <stdatomic.h>
@@ -117,11 +118,6 @@ static source_agg *compute(sqlite3 *h, long slice, int *out_n) {
   return out;
 }
 
-static long env_long(const char *k, long dflt, long lo) {
-  const char *e = getenv(k);
-  long v = (e && *e) ? strtol(e, NULL, 10) : dflt;
-  return v < lo ? lo : v;
-}
 
 static void publish(source_agg *arr, int n) {
   pthread_rwlock_wrlock(&g_rw);
@@ -140,8 +136,8 @@ static void *agg_thread(void *vp) {
     atomic_store(&g_thread_on, 0);
     return NULL;
   }
-  long every = env_long("JO_SOURCE_AGGS_SEC", 900, 60);
-  long slice = env_long("JO_SOURCE_AGGS_SLICE", 50000, 1000);
+  long every = jo_env_long("JO_SOURCE_AGGS_SEC", 900, 60, LONG_MAX);
+  long slice = jo_env_long("JO_SOURCE_AGGS_SLICE", 50000, 1000, LONG_MAX);
   for (;;) {
     struct timespec a, b;
     clock_gettime(CLOCK_MONOTONIC, &a);

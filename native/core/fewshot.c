@@ -7,13 +7,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 const vecindex_spec fewshot_spec = {
   .name = "fewshot", .table = "fewshot_vec", .key_col = "key",
   .meta_table = "fewshot_vec_meta", .done_table = "fewshot_vec_done",
   .fail_table = "fewshot_vec_failed", .cols = NULL, .ncols = 0,
   .rebuild_hint = " (rebuild: DROP TABLE fewshot_vec, fewshot_vec_meta, "
-                  "fewshot_vec_done, fewshot_vec_failed — 76 short texts, "
+                  "fewshot_vec_done, fewshot_vec_failed — 90 short texts, "
                   "seconds to re-embed)" };
 VECINDEX_REGISTER(fewshot_spec)
 
@@ -137,8 +138,7 @@ static int ensure_index(db_handle *db) {
     llm_client llm = { .http = NULL, .base_url = vecindex_query_url(),
                        .interactive = 1, .bound_queue_wait = 1 };
     char ts[40];
-    time_t t = time(NULL); struct tm g; gmtime_r(&t, &g);
-    strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%S.000Z", &g);
+    jo_iso_now_ms0(ts, sizeof ts);
     vecindex_stats st = {0};
     int rc = vecindex_sync(db, &fewshot_spec, &llm, model, it, g_n, 32, ts, ts, &st);
     free(it);

@@ -35,6 +35,10 @@ static cJSON *query_gdelt(http_client *http, const char *query) {
   http_response hr = {0};
   int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
   if (hc != 0 || hr.status != 200 || !hr.body) {
+    /* GDELT rate-limits hard and intermittently (kept from news_archive.c's
+     * copy, folded 2026-12-07). */
+    fprintf(stderr, "[news] GDELT rc=%d http status=%d — 0 articles\n",
+            hc, (int)hr.status);
     http_response_free(&hr);
     cJSON_AddStringToObject(result, "error", "API request failed");
     return result;
@@ -91,12 +95,16 @@ static cJSON *query_newsapi(http_client *http, const char *query) {
   if (!enc) { cJSON_AddStringToObject(result, "error", "Query encoding failed"); return result; }
   char url[1024];
   snprintf(url, sizeof url,
-    "https://newsapi.org/v2/everything?q=%s&sortBy=publishedAt&pageSize=20&apiKey=%s",
-    enc, api_key);
+    "https://newsapi.org/v2/everything?q=%s&sortBy=publishedAt&pageSize=20",
+    enc);
   free(enc);
 
+  /* The key goes in NewsAPI's X-Api-Key header, not the URL, where a
+   * transport error printed it (audit 2026-12-07). */
+  char kh[200]; snprintf(kh, sizeof kh, "X-Api-Key: %s", api_key);
+  const char *hdrs[] = { kh, NULL };
   http_response hr = {0};
-  int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
+  int hc = http_request(http, "GET", url, hdrs, NULL, 0, 30000, 1, &hr);
   if (hc != 0 || hr.status != 200 || !hr.body) {
     http_response_free(&hr);
     cJSON_AddStringToObject(result, "error", "API request failed");
@@ -231,11 +239,23 @@ static int run_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
   emitted += emit_articles(sink, svc, query, tags, gdelt);
   emitted += emit_articles(sink, svc, query, tags, newsapi);
 
+  int gdelt_failed = !gdelt || cJSON_GetObjectItem(gdelt, "error") != NULL;
+  int newsapi_failed = !newsapi || cJSON_GetObjectItem(newsapi, "error") != NULL;
   cJSON_Delete(gdelt);
   if (newsapi) cJSON_Delete(newsapi);
 
-  (void)emitted;
+  /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv): a throttled
+   * or refused GDELT with no NewsAPI key returned 0 here — "no coverage" for a
+   * search that reached nothing (measured that day for "Toyota": hosts_ok=0,
+   * error=no_data). Nothing obtained from any configured source is -1. */
+  if (emitted == 0 && gdelt_failed && newsapi_failed) return -1;
   return 0;   /* honest empty is not an error */
+}
+
+/* NEWS_AGGREGATOR and NEWS_ARCHIVE both run this (news_archive.c, folded
+ * 2026-12-07). */
+int jo_news_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
+  return run_svc(ctx, sink, svc);
 }
 
 static int run_news(const source_ctx *ctx, intel_sink *sink) {
