@@ -1143,8 +1143,8 @@ answering 503, 5 unreachable from this container's egress). `MAX_SOURCES` went
 131,072 → 524,288 before this batch: 128,048 rows would have left it 3,024
 short of silently dropping registrations.
 
-**Batch 75 closed batch 70's "not done" list** (2026-12-07,
-`native/collectors/OSINT_SOURCES_BATCH_75_REFERENCE_COVERAGE.md`): 40 rows on
+**Batch 81 closed batch 70's "not done" list** (2026-12-07,
+`native/collectors/OSINT_SOURCES_BATCH_81_REFERENCE_COVERAGE.md`): 40 rows on
 the OSINTsaas reference hosts, every one engine-measured with stored equal to
 emitted. **The API-worded links were 2,037 once the per-host cap of 10 was
 lifted, and they yielded 2 rows**: 737 are documentation of keyed products and
@@ -1163,4 +1163,4 @@ matching `href_must` ends an HTML walk silently** (VirtualBox's page 14 held
 only tickets while pages 15–16 held changesets), so narrow the query to the
 record type rather than the anchor.
 
-Batch 75 was generated as 74 (73 was taken by `hp3b73_cameras.c`) and renumbered to 75 at merge time, because main merged its own batch 74 (14,590 Socrata datasets) while it was being measured: `docs/verified-sources-batch74.tsv` would have collided. The ninth renumbering this tree records.
+Batch 81 was generated as 74 (73 was taken by `hp3b73_cameras.c`), renumbered to 75 when main merged its own batch 74 (14,590 Socrata datasets), and renumbered again to 81 when main merged batches 75–80 (CKAN datastore tables) while PR #112 waited: `docs/verified-sources-batch75.tsv` collided. The ninth and tenth renumberings this tree records.

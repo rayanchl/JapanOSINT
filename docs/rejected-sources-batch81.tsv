@@ -2973,26 +2973,26 @@ OSINTSAAS_CAT_994	www.ncdc.noaa.gov	GET https://search.usa.gov/search	form-html-
 	websta.me	https://websta.me/wp-json/wp/v2/users	wp-collection-empty-or-refused	collection answered HTTP 401 with 0 record(s)
 	weverify.eu	https://weverify.eu/wp-json/wp/v2/pages	wp-pages	static site pages, not a record set
 	weverify.eu	https://weverify.eu/wp-json/wp/v2/users	wp-users	author/staff register of a site; personal names, not a record set this pass adds
-JO75_WP_CAACOZA_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_CAAKZ_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_CAACAYMAN_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_COLOMBIACOMPRAGOVCO_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_EBRABE_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_GEORGIACOURTSGOV_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_GEOPORTALGOVPL_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_FIJIGOVFJ_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_POLITIFACT_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_QKBGOVAL_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_REGISTERIRI_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_SARSGOVZA_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_URSBGOUG_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_WEVERIFYEU_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_CITIZENEVIDENCE_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_COMPANIESGOVMU_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_FACTCHECK_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_PARISMOU_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_REPORTERSLAB_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
-JO75_WP_STOPFAKE_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_CAACOZA_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_CAAKZ_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_CAACAYMAN_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_COLOMBIACOMPRAGOVCO_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_EBRABE_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_GEORGIACOURTSGOV_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_GEOPORTALGOVPL_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_FIJIGOVFJ_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_POLITIFACT_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_QKBGOVAL_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_REGISTERIRI_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_SARSGOVZA_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_URSBGOUG_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_WEVERIFYEU_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_CITIZENEVIDENCE_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_COMPANIESGOVMU_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_FACTCHECK_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_PARISMOU_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_REPORTERSLAB_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
+JO81_WP_STOPFAKE_POSTS			wp-second-reading	the host's feed is already registered and reads the same posts collection; only custom post types were authored on this host
 	192.com		wp-no-rest-root	no WordPress REST root answered (no-rest-root)
 	2-reg.com		wp-no-rest-root	no WordPress REST root answered (no-rest-root)
 	29a.ch		wp-no-rest-root	no WordPress REST root answered (no-rest-root)
