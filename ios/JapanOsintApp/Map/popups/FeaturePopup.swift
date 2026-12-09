@@ -5,6 +5,7 @@ import CoreLocation
 struct FeaturePopup: View {
     let feature: GeoFeature
     var showsMiniMap: Bool = false
+    var mapActions: MapActions? = nil
     @EnvironmentObject var saved: SavedStore
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
@@ -14,6 +15,9 @@ struct FeaturePopup: View {
             VStack(alignment: .leading, spacing: 14) {
                 header
                 if isApproximateTime { approximateTimeBadge }
+                // Earthquake card / satellite orbit + "View below" (renders
+                // nothing for other features).
+                WorldFeatureSections(feature: feature, mapActions: mapActions)
 
                 if let urlStr = feature.imageURL, let url = URL(string: urlStr) {
                     AsyncImage(url: url) { phase in
