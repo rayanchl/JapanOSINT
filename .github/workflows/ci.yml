@@ -136,8 +136,13 @@ jobs:
         working-directory: native
         run: make tools-selftest
 
+      # test_s* run in the `unit-s` job below (2026-12-09: on PR #118, at
+      # 232,171 sources, this step took 39.6 of the job's 48 min, linking 174
+      # tests for 19.5 min and running them for 19.3, 13.7 of it test_s*).
       - name: Unit tests (dispatcher fan-out)
         working-directory: native
+        env:
+          JO_UNIT_SKIP: '^test_s'
         run: make unit
 
       # The offline engine tests. hpengine.c is the only code path with
@@ -300,6 +305,51 @@ jobs:
         # (~0.75 s) and slip under 1.0. Healthy probes measure ~0.01 s.
         run: tools/ci_concurrency_gate.sh ./bin/japanosint 0.5
 
+  # The test_s* unit tests, split out of build-and-test (see its unit step).
+  # Mostly O(registry): test_source_category, test_sourceindexapi,
+  # test_service_vec. Own job, own ceiling, so the next registry growth costs
+  # this job and not the gates in build-and-test.
+  unit-s:
+    name: unit (test_s)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      JO_SCHEMA: ${{ github.workspace }}/native/core/schema.sql
+    steps:
+      - uses: actions/checkout@v4
+      # Step, not job-level env: `runner` is out of scope up there. See
+      # build-and-test above.
+      - name: Resolve the scratch DB path
+        run: echo "JO_DB=$RUNNER_TEMP/ci-unit-s.db" >> "$GITHUB_ENV"
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
+            mecab-ipadic-utf8 ffmpeg
+      - name: Install ccache
+        run: sudo apt-get install -y --no-install-recommends ccache
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+      - name: Build
+        working-directory: native
+        env:
+          CC: ccache cc
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_MAXSIZE: 1G
+        run: make -j"$(nproc)"
+      - name: Unit tests test_s*
+        working-directory: native
+        env:
+          JO_UNIT_ONLY: '^test_s'
+        run: make unit
+
   # The race class this repo has already been bitten by — a strtok() cursor
   # shared between 8 scheduler workers and the HTTP thread, and transactions
   # crossing a shared SQLite handle — has never had a CI gate; `make tsan-sched`
@@ -456,7 +506,9 @@ jobs:
           CC: ccache cc
           CCACHE_DIR: ${{ runner.temp }}/ccache
           CCACHE_MAXSIZE: 1G
-          JO_UNIT_SKIP: '^test_source_category$'
+          # test_s* and the three DB tests run in thread-sanitizer-split
+          # below, test_source_category in its own job.
+          JO_UNIT_SKIP: '^test_s|^test_(ops_db_modules|db_seed|db_migrations)$'
         run: make tsan-test
 
   # test_source_category under TSan, split out of the job above (see there).
@@ -479,6 +531,58 @@ jobs:
         working-directory: native
         env:
           JO_UNIT_ONLY: '^test_source_category$'
+        run: make tsan-test
+
+  # 2026-12-09: on PR #118 (232,171 sources) the thread-sanitizer job took 88
+  # of its 150 min, and 112 on PR #117: 80 min running tests, of which
+  # test_ops_db_modules 805 s, test_sourceindexapi 695 s, test_db_seed 321 s,
+  # test_db_migrations 279 s, and test_s* (without test_source_category) 27
+  # min in all. Those move here, in two shards of about 25 min each, and the
+  # `thread-sanitizer` job keeps its name and the rest (about 30 min). The
+  # three jobs with test_source_category's cover every test exactly once:
+  # thread-sanitizer SKIPs the two regexes below plus test_s*, whose
+  # test_source_category goes to its own job and the rest to shard s.
+  thread-sanitizer-split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: db
+            only: '^test_(ops_db_modules|db_seed|db_migrations)$'
+            skip: ''
+          - shard: s
+            only: '^test_s'
+            skip: '^test_source_category$'
+    name: thread-sanitizer (${{ matrix.shard }})
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcurl4-openssl-dev libssl-dev libmecab-dev mecab zlib1g-dev \
+            mecab-ipadic-utf8 util-linux
+      - name: Install ccache
+        run: sudo apt-get install -y --no-install-recommends ccache
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-tsan-${{ runner.os }}-gcc-${{ hashFiles('native/Makefile') }}-
+      - name: Unit tests under ThreadSanitizer
+        working-directory: native
+        env:
+          CC: ccache cc
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_MAXSIZE: 1G
+          JO_UNIT_ONLY: ${{ matrix.only }}
+          JO_UNIT_SKIP: ${{ matrix.skip }}
         run: make tsan-test
 
   # 57 JS files, a tracked lockfile and a vitest block that was configured in
@@ -733,8 +837,13 @@ jobs:
         working-directory: native
         run: make selftest
 
+      # test_s* run in the `unit-s` job below (2026-12-09: on PR #118, at
+      # 232,171 sources, this step took 39.6 of the job's 48 min, linking 174
+      # tests for 19.5 min and running them for 19.3, 13.7 of it test_s*).
       - name: Unit tests (dispatcher fan-out)
         working-directory: native
+        env:
+          JO_UNIT_SKIP: '^test_s'
         run: make unit
 
       - name: Record-engine tests (house rules 1 and 2)
