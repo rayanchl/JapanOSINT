@@ -120,6 +120,11 @@ static const cred_def CREDS[] = {
   {"mapfan-api",                {"MAPFAN_API_KEY"},{0},{0}},
   {"marinetraffic-jp",          {"MARINETRAFFIC_API_KEY"},{0},{0}},
   {"nasa-firms-jp",             {0},{"NASA_FIRMS_MAP_KEY","FIRMS_MAP_KEY"},{0}},
+  /* world hazards (branch world/engine-hazards) */
+  {"FIRMS_GLOBAL",              {"FIRMS_MAP_KEY"},{0},{0}},
+  {"OPENAQ_GLOBAL",             {0},{"OPENAQ_API_KEY","OPENAQ_KEY"},{0}},
+  {"cloudflare-radar-outages",  {"CLOUDFLARE_API_TOKEN"},{0},{0}},
+  {"cloudflare-radar-l3-origins",{"CLOUDFLARE_API_TOKEN"},{0},{0}},
   {"navitime-api",              {"NAVITIME_API_KEY"},{0},{0}},
   {"nvd-cpe-dictionary",        {"NVD_API_KEY"},{0},{0}},
   {"psn-xbox-jp",               {"XBOX_API_KEY"},{0},{0}},

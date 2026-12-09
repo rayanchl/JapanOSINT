@@ -106,6 +106,65 @@ LAYER("satellite-orbits", "Satellite Tracking", "satellite",
       "satellite-orbit", "point",
       "layer:satellite-tracking|cat:space")
 
+/* ── World hazards, conflict & space (branch world/engine-hazards) ──────
+ * One contiguous block, kept together for merging. Every row matches by id:
+ * and sits ABOVE the broad cat: rows below, because its members' categories
+ * (environment, disaster, weather, energy, satellite, intelligence) would
+ * otherwise drop them into a layer of the wrong data type — a GDACS alert is
+ * not a weather observation and a frontline polygon is not "Environment".
+ * Point/area-mixed rows declare NULL (drawn per geometry), never a guess.
+ *
+ * Multi-hazard disaster ALERTS (GDACS: EC-JRC/UN), each scored green/orange/
+ * red. The RSS rows pin the event; the CAP row also carries the affected-area
+ * polygon, so the layer is mixed. Fuses across the four GDACS products. */
+LAYER("disaster-alerts", "Disaster Alerts (GDACS)", "hazard",
+      "disaster-alert", NULL,
+      "id:GDACS_DISASTERS|id:gdacs|id:gdacs-cap-alerts|idp:geo-gdacs-|"
+      "id:afr-gdacs-eq")
+
+/* Open natural events curated by NASA EONET (storms, icebergs, dust, floods,
+ * fires…), each the event's latest Point or Polygon — mixed. The
+ * volcano-only and wildfire-only EONET rows stay in `volcanoes`/`wildfires`
+ * through their own categories; these are the all-category products plus
+ * the storm product, which cat:weather would misfile as an observation. */
+LAYER("natural-events", "Natural Events (EONET)", "hazard",
+      "natural-event", NULL,
+      "id:nasa-eonet-events|id:geo-nasa-eonet-geojson|"
+      "id:sci-volcano-eonet-open|id:geo-nasa-eonet-storms")
+
+/* Official weather WARNINGS with their alert-area polygon (US NWS CAP).
+ * Zone-referenced alerts carry no geometry upstream and are not geocoded,
+ * so every served feature is an area. */
+LAYER("weather-alerts", "Weather Alerts", "weather",
+      "weather-warning", "polygon",
+      "id:nws-alerts-us|idp:geo-nws-alerts-|id:geo-nws-cap-index")
+
+/* Front-line maps: areas by control status + the map's markers — mixed. */
+LAYER("conflict-frontlines", "Conflict Frontlines", "defense",
+      "frontline-area", NULL,
+      "id:deepstate-frontlines")
+
+/* Geocoded GDELT 2.0 event records (CAMEO-coded, worldwide). The id is the
+ * one the clients already request (/api/data/gdelt). */
+LAYER("gdelt", "GDELT Events", "intelligence",
+      "geopolitical-event", "point",
+      "id:gdelt-events|layer:gdelt")
+
+/* Nuclear facility locations worldwide: the JP OSM list plus the Wikidata
+ * and EMODnet worldwide registers. Facilities, not radiation readings. */
+LAYER("nuclear-facilities", "Nuclear Facilities", "infrastructure",
+      "nuclear-facility", "point",
+      "id:nuclear-facilities|layer:nuclear-facilities|id:WD_NUCLEAR_PLANTS|"
+      "id:eu-emodnet-ha-nuclear")
+
+/* Satellite ground stations: the JP agency list plus the worldwide SatNOGS
+ * open network (each station's own published position). */
+LAYER("satellite-ground-stations", "Satellite Ground Stations", "satellite",
+      "ground-station", "point",
+      "id:satellite-ground-stations|layer:satellite-ground-stations|"
+      "id:satnogs-network-stations")
+/* ── end world hazards block ─────────────────────────────────────────── */
+
 /* ── Seismic / volcanic / hazard events ──────────────────────────────── */
 
 /* JMA + USGS + BGS + every other cat:seismic feed: one earthquake-event
