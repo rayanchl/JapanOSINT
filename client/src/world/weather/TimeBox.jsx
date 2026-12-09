@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MdExpandLess, MdExpandMore, MdTune } from 'react-icons/md';
+import { LuChevronUp, LuChevronDown, LuSlidersHorizontal } from 'react-icons/lu';
 import { DAYS, MONTHS, clock, zulu } from './time.js';
 import { Button, Card, SectionLabel, Segmented, cx } from '../../components/ui/kit.jsx';
 
@@ -47,11 +47,11 @@ export function BoxShell({ icon: Icon, title, source, open, playing, tuning, chi
   if (!open) {
     return (
       <button type="button" onClick={onOpen} title={`Show the ${title.toLowerCase()} controls`} className="group block text-left">
-        <Card as="span" padded={false} className="flex items-center gap-2 h-7 pl-2 pr-1 bg-osint-surface/90 backdrop-blur-sm shadow-lg group-hover:border-neon-cyan/50 transition-colors">
+        <Card as="span" padded={false} className="flex items-center gap-2 h-7 pl-2 pr-1 bg-osint-surface/90 backdrop-blur-sm shadow-lg group-hover:border-accent/40 transition-colors">
           <Icon className={cx('w-3.5 h-3.5 text-neon-cyan', playing && 'animate-pulse')} />
           <SectionLabel>{title}</SectionLabel>
           {chip}
-          <MdExpandLess className="w-3.5 h-3.5 text-osint-muted" />
+          <LuChevronUp className="w-3.5 h-3.5 text-osint-muted" />
         </Card>
       </button>
     );
@@ -65,9 +65,9 @@ export function BoxShell({ icon: Icon, title, source, open, playing, tuning, chi
         </SectionLabel>
         <div className="flex items-center">
           {tune && (
-            <IconButton label="Tune" onClick={onTune} active={tuning}><MdTune className="w-3.5 h-3.5" /></IconButton>
+            <IconButton label="Tune" onClick={onTune} active={tuning}><LuSlidersHorizontal className="w-3.5 h-3.5" /></IconButton>
           )}
-          <IconButton label={`Hide the ${title.toLowerCase()} controls`} onClick={onFold}><MdExpandMore className="w-3.5 h-3.5" /></IconButton>
+          <IconButton label={`Hide the ${title.toLowerCase()} controls`} onClick={onFold}><LuChevronDown className="w-3.5 h-3.5" /></IconButton>
         </div>
       </div>
       {tuning && tune && <div className="px-2.5 py-2 flex flex-col gap-2 border-b border-osint-border">{tune}</div>}
@@ -77,19 +77,19 @@ export function BoxShell({ icon: Icon, title, source, open, playing, tuning, chi
 }
 
 /** The time in large type, and under it UTC, how far it is from now, and whether it's still loading. */
-export function TimeReadout({ at, rel, note, tone = 'text-gray-400', waiting, live }) {
+export function TimeReadout({ at, rel, note, tone = 'text-osint-muted', waiting, live }) {
   return (
     <div className="min-h-[30px]">
       <div className="text-[12px] leading-tight font-semibold tracking-wider text-neon-cyan tabular-nums">
         {DAYS[at.getDay()]} {at.getDate()} {MONTHS[at.getMonth()]} {clock(at)}
       </div>
       <div className="mt-0.5 flex items-baseline gap-1.5 whitespace-nowrap text-[9px] tracking-[0.12em] tabular-nums">
-        <span className="text-gray-500">{zulu(at)}</span>
+        <span className="text-osint-muted">{zulu(at)}</span>
         <span className={`flex items-center gap-1 ${tone}`}>
           {live && <span className="w-[5px] h-[5px] rounded-full bg-neon-cyan animate-pulse self-center" />}
           {rel}{note && ` · ${note}`}
         </span>
-        {waiting && <span className="text-gray-500 animate-pulse">LOADING</span>}
+        {waiting && <span className="text-osint-muted animate-pulse">LOADING</span>}
       </div>
     </div>
   );
@@ -99,7 +99,7 @@ export function TimeReadout({ at, rel, note, tone = 'text-gray-400', waiting, li
 export function AtCentre({ title, children }) {
   return (
     <div className="mt-1 flex items-center gap-1.5 h-4 whitespace-nowrap text-[9px] tracking-[0.12em] tabular-nums overflow-hidden" title={title}>
-      <span className="text-gray-600">MAP CENTRE</span>
+      <span className="text-osint-muted">MAP CENTRE</span>
       {children}
     </div>
   );
@@ -110,7 +110,7 @@ export function TimeTrack({ first, last, now, at, step, times, loaded, ticks = [
   const pct = (t) => (last > first ? ((t - first) / (last - first)) * 100 : 0);
   return (
     <div className="relative h-[30px] mx-1 mt-0.5">
-      <div className="absolute inset-x-0 top-[10px] h-[3px] rounded-full overflow-hidden bg-gray-700/60">
+      <div className="absolute inset-x-0 top-[10px] h-[3px] rounded-full overflow-hidden bg-osint-border">
         {now < last && (
           <div className="absolute inset-y-0 right-0"
             style={{ left: `${pct(Math.max(now, first))}%`, background: 'repeating-linear-gradient(90deg, rgba(0,240,255,0.35) 0 5px, transparent 5px 8px)' }} />
@@ -119,12 +119,12 @@ export function TimeTrack({ first, last, now, at, step, times, loaded, ticks = [
           style={{ left: `${Math.min(pct(at), pct(Math.min(now, last)))}%`, width: `${Math.abs(pct(at) - pct(Math.min(now, last)))}%` }} />
       </div>
       {times.map((t) => (
-        <span key={t} className={`absolute top-[4px] w-[2px] h-[2px] -ml-px rounded-full ${loaded.has(t) ? 'bg-gray-300' : 'bg-gray-700'}`}
+        <span key={t} className={`absolute top-[4px] w-[2px] h-[2px] -ml-px rounded-full ${loaded.has(t) ? 'bg-osint-text/70' : 'bg-osint-border'}`}
           style={{ left: `${pct(t)}%` }} />
       ))}
-      {ticks.map((t) => <span key={t} className="absolute top-[8px] h-[8px] w-px bg-gray-600" style={{ left: `${pct(t)}%` }} />)}
+      {ticks.map((t) => <span key={t} className="absolute top-[8px] h-[8px] w-px bg-osint-muted/50" style={{ left: `${pct(t)}%` }} />)}
       {labels.map((l) => (
-        <span key={l.at} className="absolute top-[17px] -translate-x-1/2 text-[8px] tracking-[0.08em] text-gray-500 whitespace-nowrap" style={{ left: `${pct(l.at)}%` }}>{l.label}</span>
+        <span key={l.at} className="absolute top-[17px] -translate-x-1/2 text-[8px] tracking-[0.08em] text-osint-muted whitespace-nowrap" style={{ left: `${pct(l.at)}%` }}>{l.label}</span>
       ))}
       {now >= first && now <= last && <span className="absolute top-[3px] h-[16px] w-px bg-neon-cyan/80" style={{ left: `${pct(now)}%` }} />}
       <input
@@ -142,7 +142,7 @@ export function TimeTrack({ first, last, now, at, step, times, loaded, ticks = [
 
 export function TextButton({ title, onClick, active, children }) {
   return (
-    <Button size="sm" variant={active ? 'cyan' : 'ghost'} onClick={onClick} title={title} className="h-6 font-mono tabular-nums">
+    <Button size="sm" variant={active ? 'cyan' : 'ghost'} onClick={onClick} title={title} className="font-mono tabular-nums">
       {children}
     </Button>
   );
@@ -151,7 +151,7 @@ export function TextButton({ title, onClick, active, children }) {
 export function IconButton({ label, onClick, disabled, active, children }) {
   return (
     <button type="button" title={label} aria-label={label} onClick={onClick} disabled={disabled} aria-pressed={active}
-      className={`flex w-6 h-6 shrink-0 rounded items-center justify-center transition-colors disabled:opacity-25 ${active ? 'text-neon-cyan bg-neon-cyan/15' : 'text-gray-400 hover:text-gray-100 hover:bg-white/5'}`}>
+      className={`flex w-6 h-6 shrink-0 rounded items-center justify-center transition-colors disabled:opacity-25 ${active ? 'text-neon-cyan bg-neon-cyan/15' : 'text-osint-muted hover:text-osint-text hover:bg-osint-panel'}`}>
       {children}
     </button>
   );
@@ -171,7 +171,7 @@ export function Tune({ label, value, min, max, step, format, onChange }) {
 export function Choice({ label, value, options, onChange }) {
   return (
     <div role="radiogroup" aria-label={label}>
-      <Segmented value={value} onChange={onChange} options={options} />
+      <Segmented size="sm" value={value} onChange={onChange} options={options} />
     </div>
   );
 }
@@ -185,7 +185,7 @@ export function Legend({ title, steps }) {
         {steps.map((s) => (
           <div key={s.value + s.name} className="flex flex-col items-start gap-0.5 flex-1 min-w-0" title={s.name}>
             <span className="h-[5px] w-full" style={{ background: s.color }} />
-            <span className="text-[8px] tabular-nums text-gray-500">{s.value}</span>
+            <span className="text-[8px] tabular-nums text-osint-muted">{s.value}</span>
           </div>
         ))}
       </div>

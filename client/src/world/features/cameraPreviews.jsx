@@ -373,7 +373,7 @@ function CameraPreviews({ map, layers, layerData }) {
           className="absolute z-[25] font-mono backdrop-blur-sm bg-osint-surface/80"
           style={{ left: 270, bottom: 34 }}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${enabled ? 'animate-pulse bg-neon-red' : 'bg-gray-600'}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${enabled ? 'animate-pulse bg-neon-red' : 'bg-osint-muted/50'}`} />
           Live previews{active && zoomLow ? ' · zoom in' : ''}
         </Button>
       )}

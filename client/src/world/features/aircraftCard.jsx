@@ -286,20 +286,20 @@ function AircraftCardView({ map, sel, onClose }) {
           <div className="flex items-end justify-between gap-2">
             <div className="min-w-0">
               <SectionLabel>From</SectionLabel>
-              <div className="truncate text-[12px] font-bold text-gray-100">{end(routeObj?.origin, first.feedOrigin)} <span className="text-[9px] font-normal text-gray-400">{routeObj?.origin?.city || ''}</span></div>
+              <div className="truncate text-[12px] font-bold text-osint-text">{end(routeObj?.origin, first.feedOrigin)} <span className="text-[9px] font-normal text-osint-muted">{routeObj?.origin?.city || ''}</span></div>
             </div>
             <div className="min-w-0 text-right">
               <SectionLabel className="justify-end">To</SectionLabel>
-              <div className="truncate text-[12px] font-bold text-gray-100">{end(routeObj?.destination, first.feedDestination)} <span className="text-[9px] font-normal text-gray-400">{routeObj?.destination?.city || ''}</span></div>
+              <div className="truncate text-[12px] font-bold text-osint-text">{end(routeObj?.destination, first.feedDestination)} <span className="text-[9px] font-normal text-osint-muted">{routeObj?.destination?.city || ''}</span></div>
             </div>
           </div>
           {progress !== null && (
             <>
               <div className="my-1.5 h-[2px] rounded bg-white/10"><div className="h-full rounded" style={{ width: `${Math.round(progress * 100)}%`, background: ACCENT }} /></div>
-              <div className="text-center text-[9px] text-gray-500">{Math.round(progress * 100)}% OF GREAT-CIRCLE DISTANCE</div>
+              <div className="text-center text-[9px] text-osint-muted">{Math.round(progress * 100)}% OF GREAT-CIRCLE DISTANCE</div>
             </>
           )}
-          {!routeObj && <div className="mt-1 text-[8px] text-gray-600">{route === null ? 'LOOKING UP ROUTE…' : 'ROUTE FROM FEED (NOT VERIFIED)'}</div>}
+          {!routeObj && <div className="mt-1 text-[8px] text-osint-muted">{route === null ? 'LOOKING UP ROUTE…' : 'ROUTE FROM FEED (NOT VERIFIED)'}</div>}
         </div>
       )}
 
@@ -308,7 +308,7 @@ function AircraftCardView({ map, sel, onClose }) {
           ['ADS-B EXCHANGE', hex ? `https://globe.adsbexchange.com/?icao=${encodeURIComponent(hex)}` : null],
           ['FLIGHTAWARE', callsign ? `https://www.flightaware.com/live/flight/${encodeURIComponent(callsign)}` : null],
         ].filter(([, href]) => href).map(([text, href]) => (
-          <a key={text} href={href} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1 py-2 text-gray-400 transition-colors hover:bg-white/5 hover:text-white">
+          <a key={text} href={href} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1 py-2 text-osint-muted transition-colors hover:bg-osint-panel hover:text-white">
             {text} ↗
           </a>
         ))}

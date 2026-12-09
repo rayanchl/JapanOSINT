@@ -114,7 +114,7 @@ function ago(ms) {
   return `${Math.round(s / 86400)} d ago`;
 }
 
-const Loading = ({ children }) => <div className="px-2.5 py-1 text-[9px] font-mono tracking-[0.1em] text-gray-500 animate-pulse">{children}</div>;
+const Loading = ({ children }) => <div className="px-2.5 py-1 text-[9px] font-mono tracking-[0.1em] text-osint-muted animate-pulse">{children}</div>;
 
 export default function QuakeCard({ quake, details, onClose }) {
   const d = details || {};
@@ -164,7 +164,7 @@ export default function QuakeCard({ quake, details, onClose }) {
 
       {quake.kind === 'usgs' && (
         <div className="border-t border-white/5 px-2.5 py-2">
-          <div className="text-[8px] font-mono tracking-[0.15em] text-gray-500">SHAKEMAP (MMI CONTOURS)</div>
+          <div className="text-[8px] font-mono tracking-[0.15em] text-osint-muted">SHAKEMAP (MMI CONTOURS)</div>
           {d.shakemap ? (
             <div className="mt-1 flex h-2 overflow-hidden rounded">
               {Array.from({ length: Math.max(1, (d.shakemapTop ?? 2) - 1) }, (_, i) => i + 2).map((v) => (
@@ -172,15 +172,15 @@ export default function QuakeCard({ quake, details, onClose }) {
               ))}
             </div>
           ) : d.recordPending || d.shakemapPending ? <Loading>READING USGS EVENT RECORD…</Loading>
-            : <div className="text-[10px] text-gray-500">No ShakeMap for this event.</div>}
-          {d.shakemap && <div className="mt-0.5 flex justify-between text-[8px] font-mono text-gray-500"><span>II weak</span><span>{mmiRoman(d.shakemapTop ?? 2)} {mmiWord(d.shakemapTop ?? 2)}</span></div>}
-          {d.reviewed !== undefined && <div className="mt-1 text-[8px] font-mono text-gray-600">{d.reviewed ? 'REVIEWED SOLUTION' : 'AUTOMATIC SOLUTION'}</div>}
+            : <div className="text-[10px] text-osint-muted">No ShakeMap for this event.</div>}
+          {d.shakemap && <div className="mt-0.5 flex justify-between text-[8px] font-mono text-osint-muted"><span>II weak</span><span>{mmiRoman(d.shakemapTop ?? 2)} {mmiWord(d.shakemapTop ?? 2)}</span></div>}
+          {d.reviewed !== undefined && <div className="mt-1 text-[8px] font-mono text-osint-muted">{d.reviewed ? 'REVIEWED SOLUTION' : 'AUTOMATIC SOLUTION'}</div>}
         </div>
       )}
 
       {(quake.kind === 'jma' || quake.jmaToo) && (
         <div className="border-t border-white/5 px-2.5 py-2">
-          <div className="text-[8px] font-mono tracking-[0.15em] text-gray-500">JMA OBSERVED INTENSITY (震度)</div>
+          <div className="text-[8px] font-mono tracking-[0.15em] text-osint-muted">JMA OBSERVED INTENSITY (震度)</div>
           {d.jmaPending && <Loading>READING JMA REPORT…</Loading>}
           {d.jma && (
             <>
@@ -191,12 +191,12 @@ export default function QuakeCard({ quake, details, onClose }) {
                   </span>
                 ))}
               </div>
-              {jmaEvent?.headline && <div className="mt-1 text-[10px] text-gray-400">{jmaEvent.headline}</div>}
-              {jmaEvent?.url && <a href={jmaEvent.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-[9px] font-mono text-neon-cyan/80 hover:text-neon-cyan">JMA REPORT JSON ↗</a>}
+              {jmaEvent?.headline && <div className="mt-1 text-[10px] text-osint-muted">{jmaEvent.headline}</div>}
+              {jmaEvent?.url && <a href={jmaEvent.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-[9px] font-mono text-neon-cyan/80 hover:text-accent">JMA REPORT JSON ↗</a>}
             </>
           )}
           {!d.jmaPending && !d.jma && (
-            <div className="text-[10px] text-gray-500">
+            <div className="text-[10px] text-osint-muted">
               {quake.seed ? 'Sample record: no JMA report to read.' : `No station report found (${d.jmaError || 'not in JMA recent list'}).`}
             </div>
           )}
@@ -205,15 +205,15 @@ export default function QuakeCard({ quake, details, onClose }) {
 
       {quake.kind === 'usgs' && (d.sequencePending || d.sequence) && (
         <div className="border-t border-white/5 px-2.5 py-2">
-          <div className="text-[8px] font-mono tracking-[0.15em] text-gray-500">
+          <div className="text-[8px] font-mono tracking-[0.15em] text-osint-muted">
             AFTERSHOCKS ≥ M{d.sequence?.minMag ?? 2.5} WITHIN {d.sequence?.radiusKm ?? '…'} KM
           </div>
           {d.sequencePending ? <Loading>COUNTING…</Loading> : d.sequence.events.length ? (
             <>
-              <div className="text-[11px] font-mono text-gray-200">{d.sequence.events.length}{d.sequence.capped ? '+' : ''} events</div>
+              <div className="text-[11px] font-mono text-osint-text">{d.sequence.events.length}{d.sequence.capped ? '+' : ''} events</div>
               <SequenceChart mainMag={mag} mainTime={quake.time} events={d.sequence.events} minMag={d.sequence.minMag} />
             </>
-          ) : <div className="text-[10px] text-gray-500">None recorded so far.</div>}
+          ) : <div className="text-[10px] text-osint-muted">None recorded so far.</div>}
         </div>
       )}
 
@@ -222,7 +222,7 @@ export default function QuakeCard({ quake, details, onClose }) {
           href={quake.url || `https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(quake.id)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="block border-t border-white/5 px-2.5 py-2 text-center text-[9px] font-mono tracking-[0.15em] hover:bg-white/5"
+          className="block border-t border-white/5 px-2.5 py-2 text-center text-[9px] font-mono tracking-[0.15em] hover:bg-osint-panel"
           style={{ color: ACCENT }}
         >
           EVENT PAGE ↗

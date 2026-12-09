@@ -142,10 +142,10 @@ function PlayerBody({ camera, fit, refreshKey, onState, view, declared, resolved
   } else if (view === 'offline') {
     body = (
       <Overlay>
-        <p className="font-mono text-[11px] uppercase tracking-widest text-gray-300">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-osint-text">
           {resolved.kind === 'missing' ? 'Camera withdrawn' : 'Camera offline'}
         </p>
-        <p className="mt-1 font-mono text-[9px] uppercase text-gray-500">
+        <p className="mt-1 font-mono text-[9px] uppercase text-osint-muted">
           {resolved.kind === 'missing' ? 'No longer published at source' : 'The operator has this feed off air'}
         </p>
       </Overlay>
@@ -154,7 +154,7 @@ function PlayerBody({ camera, fit, refreshKey, onState, view, declared, resolved
     body = (
       <Overlay>
         <p className="font-mono text-[11px] uppercase tracking-widest text-neon-cyan">Hosted off-platform</p>
-        <p className="mt-1 font-mono text-[9px] uppercase text-gray-500">This feed plays on the operator&apos;s page</p>
+        <p className="mt-1 font-mono text-[9px] uppercase text-osint-muted">This feed plays on the operator&apos;s page</p>
         <a
           href={camera.external_url}
           target="_blank"
@@ -169,7 +169,7 @@ function PlayerBody({ camera, fit, refreshKey, onState, view, declared, resolved
     body = (
       <Overlay>
         <span className="mb-1 block font-mono text-[10px] tracking-widest text-neon-red">FEED UNAVAILABLE</span>
-        <span className="font-mono text-[9px] text-gray-500">Camera may be offline or restricted</span>
+        <span className="font-mono text-[9px] text-osint-muted">Camera may be offline or restricted</span>
         <button
           type="button"
           onClick={onRetry}
@@ -183,7 +183,7 @@ function PlayerBody({ camera, fit, refreshKey, onState, view, declared, resolved
     body = (
       <Overlay>
         <p className="font-mono text-[11px] uppercase tracking-widest text-neon-cyan">HLS stream</p>
-        <p className="mt-1 font-mono text-[9px] uppercase text-gray-500">This browser has no native HLS player (Safari does)</p>
+        <p className="mt-1 font-mono text-[9px] uppercase text-osint-muted">This browser has no native HLS player (Safari does)</p>
         {(camera.external_url || camera.stream_url) && (
           <a
             href={camera.external_url || camera.stream_url}

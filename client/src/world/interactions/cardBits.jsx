@@ -92,7 +92,7 @@ export function LiveBadge({ live, accent, text }) {
       </span>
     );
   }
-  return text ? <span className="mt-[1px] flex-shrink-0 text-[8px] font-mono tracking-[0.12em] text-gray-500">{text}</span> : null;
+  return text ? <span className="mt-[1px] flex-shrink-0 text-[8px] font-mono tracking-[0.12em] text-osint-muted">{text}</span> : null;
 }
 
 export function flyTo(lat, lon, zoom) {

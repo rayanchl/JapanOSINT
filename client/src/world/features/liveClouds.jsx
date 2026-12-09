@@ -14,7 +14,7 @@
  * Re-adds its source/layer after a basemap switch ('style.load').
  */
 import { useEffect, useMemo, useState } from 'react';
-import { MdCloud } from 'react-icons/md';
+import { LuCloud } from 'react-icons/lu';
 import { BoxShell, Choice, DockPortal, ResetButton, TimeReadout, Tune } from '../weather/TimeBox.jsx';
 import { CLOUDS_LAYER, CLOUDS_MAX_ZOOM, frameTime } from '../weather/liveClouds.js';
 import { cloudOpacityExpression, cloudSourceSpec } from '../weather/cloudSources.js';
@@ -114,12 +114,12 @@ function CloudsBox({ map }) {
 
   return (
     <BoxShell
-      icon={MdCloud} title="Clouds" source={label}
+      icon={LuCloud} title="Clouds" source={label}
       open={settings.open} playing={false} tuning={tuning}
       onOpen={() => update({ open: true })}
       onFold={() => { setTuning(false); update({ open: false }); }}
       onTune={() => setTuning((o) => !o)}
-      chip={at && <span className="text-[9px] tracking-wider text-gray-400 tabular-nums">{rel}</span>}
+      chip={at && <span className="text-[9px] tracking-wider text-osint-muted tabular-nums">{rel}</span>}
       tune={(
         <div className="flex items-end gap-2">
           <div className="flex-1"><Tune label="OPACITY" value={settings.opacity} min={0.2} max={1} step={0.05}
@@ -133,10 +133,10 @@ function CloudsBox({ map }) {
           options={[{ value: 'gmgsi', label: 'WORLD · GMGSI' }, { value: 'himawari', label: 'ASIA-PAC · HIMAWARI' }]} />
       </div>
       {at ? (
-        <TimeReadout at={at} rel={rel} tone="text-gray-400"
+        <TimeReadout at={at} rel={rel} tone="text-osint-muted"
           note={settings.source === 'himawari' ? 'Z3–5 ONLY' : `HOURLY · ≤Z${CLOUDS_MAX_ZOOM}`} />
       ) : (
-        <div className="min-h-[30px] pt-1 text-[10px] tracking-[0.16em] text-gray-500">{error ? `HIMAWARI UNAVAILABLE (${error}) — RETRYING` : 'LOADING…'}</div>
+        <div className="min-h-[30px] pt-1 text-[10px] tracking-[0.16em] text-osint-muted">{error ? `HIMAWARI UNAVAILABLE (${error}) — RETRYING` : 'LOADING…'}</div>
       )}
     </BoxShell>
   );
