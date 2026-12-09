@@ -121,6 +121,16 @@ The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling t
 - Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples. `test_prompt_prefix` pins it.
 
 History and measurements: `docs/history/osintsaas-mechanics.md`.
+## Code ported from OSINTsaas
+
+The 68 hand-written files and 7 tables taken from OSINTsaas were audited on 2026-12-07 against what OSINTsaas itself later found (`docs/osintsaas-port-audit-2026-12-07.tsv`). What it established, for any collector:
+- Never parse a number out of an error or deprecation body (`strtod`/`atof` on Etherscan V1's notice gave `balance_eth: 0`); a refused or failed upstream returns -1, not 0 records with rc 0.
+- A key that is read must be sent; a keyed upstream with no key is not called, and its refusal is never "nothing found" or a clean verdict (CLEAR, SAFE, "appears secure").
+- A 403/429 or a bot wall is not a profile; a page's own chrome is not a mention.
+- A duplicate of an existing source stays registered and runs the one better implementation; it is never deleted.
+- HTTP log lines never print query strings (keys live there).
+
+History: `docs/history/osintsaas-port-audit.md`.
 
 ## Cadence, source pages API, embeddings and tenancy
 

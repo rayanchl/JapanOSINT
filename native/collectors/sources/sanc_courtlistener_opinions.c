@@ -27,8 +27,18 @@
 #include "sanc_common.inc"
 #include "lib/jocore.h"   /* jo_props_absorb */
 
-static int run(const source_ctx *ctx, intel_sink *sink) {
-  const char *q = ctx->entity;
+/* THE CourtListener opinion search. LEGAL_SEARCH, BANKRUPTCY_SEARCH and
+ * CRIMINAL_RECORDS (legal_records.c, ports of OSINTsaas court_records.c) run
+ * it since 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv): their copy
+ * sent this same request, returned 0 when CourtListener refused (it answers
+ * this container with a 405 "Human Verification" page), and LEGAL_SEARCH and
+ * CRIMINAL_RECORDS sent byte-identical queries. `svc` names the calling row;
+ * `query` is what is asked (BANKRUPTCY_SEARCH adds a word). Either token
+ * variable is read: COURTLISTENER_TOKEN, or COURTLISTENER_API_KEY as the
+ * copy named it. */
+int jo_courtlistener_opinions(const source_ctx *ctx, intel_sink *sink,
+                              const char *svc, const char *query) {
+  const char *q = query;
   if (!q || !*q) return 0;                    /* no pivot value -> honest empty */
 
   char *enc = jo_urlencode(q);
@@ -41,6 +51,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   char authbuf[160];
   const char *auth = NULL;
   const char *tok = jo_env("COURTLISTENER_TOKEN");
+  if (!tok) tok = jo_env("COURTLISTENER_API_KEY");
   if (tok) {
     snprintf(authbuf, sizeof authbuf, "Authorization: Token %s", tok);
     auth = authbuf;
@@ -93,7 +104,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     cJSON_Delete(body);
 
     cJSON *props = cJSON_CreateObject();
-    sanc_add(props, "service", "COURTLISTENER_OPINIONS");
+    sanc_add(props, "service", svc);
+    if (ctx->entity && strcmp(ctx->entity, q) != 0) sanc_add(props, "entity", ctx->entity);
     sanc_add(props, "query", q);
     sanc_add(props, "court", court);
     sanc_add(props, "court_id", court_id);
@@ -130,6 +142,10 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
    * name does not appear in ~10 million US opinions. R3 — return 0. */
   fprintf(stderr, "[courtlistener] emitted %d for \"%s\"\n", n, q);
   return 0;
+}
+
+static int run(const source_ctx *ctx, intel_sink *sink) {
+  return jo_courtlistener_opinions(ctx, sink, "COURTLISTENER_OPINIONS", ctx->entity);
 }
 
 static const source_def sanc_courtlistener_opinions_def = {
