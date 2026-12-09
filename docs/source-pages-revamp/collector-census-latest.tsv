@@ -1,4 +1,4 @@
-# collector census - ./bin/japanosint --collector-census (registry 250152 sources)
+# collector census - ./bin/japanosint --collector-census (registry 259141 sources)
 key	sources	categories
 _breach	1	breach:1
 _enrich	3	enrichment:3
@@ -623,6 +623,7 @@ hp3b78_ckan	17599	open-data:17599
 hp3b79_ckan	17157	open-data:17157
 hp3b80_ckan	14995	open-data:14995
 hp3b82_ckan	17981	open-data:17981
+hp3b83_ckan	8989	open-data:8989
 hp_americas_deep	20	government:14;economy:3;health:2
 hp_apac_deep	18	government:14;economy:3;legal:1
 hp_chain_finance	20	cyber:12;economy:8
