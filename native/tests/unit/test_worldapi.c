@@ -40,6 +40,20 @@ int main(void) {
   int st = 0;
   cJSON *j;
 
+  printf("-- the world-intel layers.def block resolves its members\n");
+  {
+    static const char *M[][2] = {
+      { "world-geonames-places", "world-places" }, { "FEODO_GLOBAL", "malware-c2" },
+      { "cyb-viriback-tracker", "malware-c2" }, { "world-c2intel-feeds", "malware-c2" },
+      { "bbc-world", "news-geotagged" }, { "world-telegram", "telegram-geotagged" } };
+    for (size_t i = 0; i < sizeof M / sizeof *M; i++) {
+      const char *l = layertab_layer_for_source(M[i][0]);
+      char w[160];
+      snprintf(w, sizeof w, "%s -> %s (got %s)", M[i][0], M[i][1], l ? l : "none");
+      ok(l && !strcmp(l, M[i][1]), w);
+    }
+  }
+
   printf("-- refusals\n");
   j = call(&db, "/places/nearest", "lat=95&lon=1", &st); ok(st == 400, "nearest: bad lat -> 400"); cJSON_Delete(j);
   j = call(&db, "/places/search", "q=", &st); ok(st == 400, "search: empty q -> 400"); cJSON_Delete(j);
