@@ -242,6 +242,9 @@ final class LayerRegistry: ObservableObject {
         "natural-events":       semanticYellow,
         "weather-alerts":       "#ab47bc",
         "conflict-frontlines":  semanticRed,
+        "conflict-zones":       "#c62828",
+        "conflict-events":      "#ad1457",
+        "country-risk":         "#8e24aa",
         "gdelt":                "#ff8a65",
         "satellite-ground-stations": semanticGreen,
         "world-places":         "#78909c",
@@ -267,6 +270,36 @@ final class LayerRegistry: ObservableObject {
             h &*= 16_777_619
         }
         return Color(hex: palette[Int(h % UInt32(palette.count))])
+    }
+
+    /// Per-feature colour for the layers whose features carry their own
+    /// measured value (same ramps as the site's MapView overrides):
+    ///   conflict-zones  the zone's `event_count`
+    ///   country-risk    `inform_risk`, INFORM's published 0-10 score
+    /// A feature without the value is grey (unmeasured), never shaded as if
+    /// it had one. Every other layer keeps its layer colour.
+    func color(for feature: GeoFeature) -> Color {
+        func num(_ key: String) -> Double? {
+            let v = feature.properties[key]?.value
+            if let d = v as? Double { return d }
+            if let i = v as? Int { return Double(i) }
+            return nil
+        }
+        func ramp(_ x: Double, _ stops: [(Double, String)]) -> Color {
+            var hex = stops[0].1
+            for (t, h) in stops where x >= t { hex = h }
+            return Color(hex: hex)
+        }
+        switch feature.layerId {
+        case "conflict-zones":
+            guard let n = num("event_count") else { return Color(hex: "#6b7280") }
+            return ramp(n, [(0, "#ffcc80"), (20, "#ff7043"), (100, "#e53935"), (500, "#8e0000")])
+        case "country-risk":
+            guard let r = num("inform_risk") else { return Color(hex: "#6b7280") }
+            return ramp(r, [(0, "#e8f5e9"), (2, "#a5d6a7"), (4, "#fff176"), (6, "#ff8a65"), (8, "#c62828")])
+        default:
+            return color(for: feature.layerId)
+        }
     }
 
     /// Hand-picked SF Symbol per layer id. Keeps the substring heuristic
@@ -316,6 +349,9 @@ final class LayerRegistry: ObservableObject {
         "natural-events":       "tornado",
         "weather-alerts":       "cloud.bolt.rain.fill",
         "conflict-frontlines":  "flag.2.crossed.fill",
+        "conflict-zones":       "flame.fill",
+        "conflict-events":      "burst.fill",
+        "country-risk":         "shield.lefthalf.filled",
         // "gdelt" and "satellite-ground-stations" already have symbols below.
         "unassigned-geocoded":  "mappin.and.ellipse",
 
