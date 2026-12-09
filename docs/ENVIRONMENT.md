@@ -4,15 +4,15 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-541 variables. A first-boot subset, with example values, is in `.env.example`.
+542 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
 | `ABR_GUID` |  |  | `collectors/pivot/table/hp_apac_deep.c`, `collectors/sources/reg_au_abr.c` |
-| `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c` |
-| `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ip_reputation.c`, `collectors/sources/ipthreat_world2.c`, `collectors/sources/threat_intel.c` |
+| `ABUSECH_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` |
+| `ABUSEIPDB_API_KEY` |  |  | `collectors/sources/abuseipdb_jp.c`, `collectors/sources/ipthreat_world2.c` |
 | `ABUSEIPDB_LIMIT` | `10000` | `1..LONG_MAX` | `collectors/sources/abuseipdb_jp.c` |
-| `ABUSE_CH_AUTH_KEY` |  |  | `lib/threatintel.c` |
+| `ABUSE_CH_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `lib/threatintel.c` |
 | `ADMIN_TOTP_SECRET` |  |  | `core/keysapi.c` |
 | `AERODATABOX_KEY` |  |  | `collectors/sources/flight_adsb.c` |
 | `AGOOP_API_KEY` |  |  | `collectors/sources/agoop_flow.c` |
@@ -65,7 +65,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `CONGRESS_GOV_API_KEY` |  |  | `collectors/pivot/table/hp3b38_usa.c` |
 | `CORE_API_KEY` |  |  | `collectors/sources/research_world2.c` |
 | `COTRIP_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
-| `COURTLISTENER_API_KEY` |  |  | `collectors/feed/generated/hp16_us_legal_1.c`, `collectors/sources/legal_records.c` |
+| `COURTLISTENER_API_KEY` |  |  | `collectors/feed/generated/hp16_us_legal_1.c`, `collectors/sources/sanc_courtlistener_opinions.c` |
 | `COURTLISTENER_TOKEN` |  |  | `collectors/sources/sanc_courtlistener_opinions.c` |
 | `CQC_API_KEY` |  |  | `collectors/pivot/table/hp3b31_ukie.c` |
 | `CRIMINALIP_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survnet.c`, `collectors/sources/attacksurface_world.c` |
@@ -101,7 +101,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `ESTAT_EMPLOYMENT_STATS_DATA_ID` |  |  | `collectors/sources/estat_employment.c` |
 | `ESTAT_HOUSEHOLD_STATS_DATA_ID` |  |  | `collectors/sources/estat_household.c` |
 | `ESTAT_INDUSTRY_STATS_DATA_ID` |  |  | `collectors/sources/estat_industry.c` |
-| `ETHERSCAN_API_KEY` |  |  | `collectors/sources/crypto_onchain.c`, `collectors/sources/whale_monitor.c` |
+| `ETHERSCAN_API_KEY` |  |  | `collectors/sources/crypto_onchain.c` |
 | `FACEBOOK_ACCESS_TOKEN` |  |  | `collectors/sources/facebook_geo.c`, `collectors/sources/social_platforms.c` |
 | `FCA_API_KEY` |  |  | `collectors/pivot/table/hp3b31_ukie.c` |
 | `FCC_API_KEY` |  |  | `collectors/pivot/table/hp3b19_northam.c`, `collectors/pivot/table/hp3b31_usfed.c` |
@@ -157,7 +157,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `INTELX_API_KEY` |  |  | `collectors/sources/dark_web_monitor.c` |
 | `INVOICE_APP_ID` |  |  | `collectors/sources/corp_registry.c` |
 | `IPINFO_TOKEN` |  |  | `collectors/sources/domain_world2.c` |
-| `IPQS_API_KEY` |  |  | `collectors/sources/ip_reputation.c` |
+| `IPQS_API_KEY` |  |  | `collectors/sources/ipthreat_world2.c` |
 | `IPQUALITYSCORE_KEY` |  |  | `collectors/sources/ipthreat_world2.c` |
 | `JAXA_GPORTAL_TOKEN` |  |  | `collectors/sources/alos_palsar.c`, `collectors/sources/gcom_w.c` |
 | `JO_ALERT_DELIVER_INTERVAL_SEC` | `5` | `1..300` | `core/alert_deliver.c` |
@@ -240,6 +240,8 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_JSONLIST_PAGE_MAX` |  | `1..INT_MAX` | `collectors/feed/generated/vsrc_economy_1.c`, `collectors/feed/generated/vsrc_government_3.c`, `collectors/feed/generated/vsrc_infrastructure_1.c` and 2 more |
 | `JO_JSONSTREAM_MAX_RECORDS` | `0` | `1..LONG_MAX` | `lib/jsonstream.c` |
 | `JO_JWT_ISS` |  |  | `core/auth.c` |
+| `JO_LLM_ANALYSIS_SLOT` | `0` | `-1..INT_MAX` | `core/llm.c` |
+| `JO_LLM_CACHE_PROMPT` |  |  | `core/llm.c` |
 | `JO_LLM_CACHE_TTL_SEC` | `0` | `1..LONG_MAX` | `core/llmcache.c` |
 | `JO_LLM_QUEUE_MAX` | `64` | `1..LONG_MAX` | `core/llm_worker.c` |
 | `JO_LLM_QUEUE_WAIT_FACTOR` | `4` | `1..LONG_MAX` | `core/llm_worker.c` |
@@ -380,7 +382,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `LLM_TRIAGE_MODEL` |  |  | `collectors/pod/anomaly_triage.c` |
 | `LLM_TRIAGE_TIMEOUT_MS` | `30000` | `1..INT_MAX` | `collectors/pod/anomaly_triage.c` |
 | `LUUP_MOBILE_TOKEN` |  |  | `collectors/sources/luup_private.c` |
-| `MALWAREBAZAAR_AUTH_KEY` |  |  | `collectors/sources/threatfeeds_world.c` |
+| `MALWAREBAZAAR_AUTH_KEY` |  |  | `collectors/sources/hash_lookup.c`, `collectors/sources/threatfeeds_world.c` |
 | `MAPFAN_API_KEY` |  |  | `collectors/sources/mapfan_api.c` |
 | `MARINETRAFFIC_API_KEY` |  |  | `collectors/sources/marinetraffic_jp.c` |
 | `MECAB_IPADIC` |  |  | `core/fts.c` |
@@ -413,12 +415,12 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `NETLAS_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
 | `NETLAS_LIMIT` | `100` | `1..LONG_MAX` | `collectors/sources/netlas_jp.c` |
 | `NETLAS_QUERY` |  |  | `collectors/sources/netlas_jp.c` |
-| `NEWSAPI_KEY` |  |  | `collectors/sources/news_aggregator.c`, `collectors/sources/news_archive.c`, `collectors/sources/news_world2.c` |
+| `NEWSAPI_KEY` |  |  | `collectors/sources/news_aggregator.c`, `collectors/sources/news_world2.c` |
 | `NSW_TRANSPORT_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `NTA_HOUJIN_APP_ID` |  |  | `collectors/pivot/table/hp3b31_jpgov.c` |
 | `NTA_INVOICE_APP_ID` |  |  | `collectors/pivot/table/hp3b31_jpgov.c` |
 | `NUMVERIFY_API_KEY` |  |  | `collectors/sources/phone_intel.c` |
-| `NUMVERIFY_KEY` |  |  | `collectors/sources/contact_world.c` |
+| `NUMVERIFY_KEY` |  |  | `collectors/sources/contact_world.c`, `collectors/sources/phone_intel.c` |
 | `NVD_API_KEY` |  |  | `collectors/sources/cert_nvd_cpe.c` |
 | `NY511_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survcam.c` |
 | `NZBN_ACCESS_TOKEN` |  |  | `collectors/pivot/table/hp_apac_deep.c` |
@@ -438,7 +440,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENCELLID_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
 | `OPENCELLID_KEY` |  |  | `collectors/sources/wireless_world2.c` |
 | `OPENCORPORATES_API_KEY` |  |  | `collectors/pivot/table/hp_people_ident.c`, `collectors/sources/corporate_world2.c`, `collectors/sources/people_finder.c` |
-| `OPENSANCTIONS_API_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c`, `collectors/sources/pep_watchlist.c`, `collectors/sources/sanctions_world2.c` |
+| `OPENSANCTIONS_API_KEY` |  |  | `collectors/pivot/table/hp_maritime_air.c`, `collectors/sources/pep_watchlist.c` |
 | `OPENSECRETS_KEY` |  |  | `collectors/sources/transparency_world.c` |
 | `OPENSKY_CLIENT_ID` |  |  | `collectors/sources/flight_adsb.c` |
 | `OPENSKY_CLIENT_SECRET` |  |  | `collectors/sources/flight_adsb.c` |
@@ -533,7 +535,6 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `W3W_API_KEY` |  |  | `collectors/sources/geopremium_world.c` |
 | `WDCGG_REGISTRY_URL` |  |  | `collectors/sources/wdcgg_co2.c` |
 | `WEATHERAPI_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
-| `WHALE_ALERT_API_KEY` |  |  | `collectors/sources/whale_monitor.c` |
 | `WHOISFREAKS_API_KEY` |  |  | `collectors/sources/domain_world2.c` |
 | `WHOISXML_API_KEY` |  |  | `collectors/sources/reverse_whois.c` |
 | `WHOXY_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |

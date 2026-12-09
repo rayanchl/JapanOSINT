@@ -24,7 +24,25 @@
 #include <netdb.h>
 #include <sys/socket.h>
 
-typedef struct { char *host; int requests; int ok; } host_log;
+/* A URL as it may appear in a log line: everything before the query string.
+ * Keyed rows put credentials in the query (`apikey=`, `key=`, `api_key=`),
+ * and these lines go to stderr, which ends up in container logs nobody treats
+ * as a credential store: a transport error on a keyed Etherscan or Whale Alert
+ * call printed the key (audit 2026-12-07,
+ * docs/osintsaas-port-audit-2026-12-07.tsv). A key in the URL PATH (the
+ * IPQualityScore form) is still the caller's to keep out of its own logs.
+ * Use as `"%.*s%s", LOGURL(u)`. */
+static int url_log_len(const char *u) {
+  if (!u) return 0;
+  size_t n = strcspn(u, "?#");
+  return n > 400 ? 400 : (int)n;
+}
+#define LOGURL(u) url_log_len(u), (u) ? (u) : "", ((u) && strpbrk((u), "?#")) ? "?[query not logged]" : ""
+
+/* `status`: the LAST HTTP status this host answered (0 = no exchange
+ * completed). Kept for the per-finding provenance block (osint_dispatch.h),
+ * which names the status the answer came with rather than "it worked". */
+typedef struct { char *host; int requests; int ok; long status; } host_log;
 
 struct http_client { CURLSH *share; host_log *hosts; int n_hosts, cap_hosts;
                      unsigned long long bytes_in; int requests; };
@@ -45,6 +63,7 @@ static void log_host(http_client *c, const char *url, long status, int hard) {
     if (strcmp(c->hosts[i].host, host) == 0) {
       c->hosts[i].requests++;
       if (ok) c->hosts[i].ok = 1;
+      c->hosts[i].status = hard ? 0 : status;
       return;
     }
   }
@@ -57,6 +76,7 @@ static void log_host(http_client *c, const char *url, long status, int hard) {
   c->hosts[c->n_hosts].host = strdup(host);
   c->hosts[c->n_hosts].requests = 1;
   c->hosts[c->n_hosts].ok = ok;
+  c->hosts[c->n_hosts].status = hard ? 0 : status;
   c->n_hosts++;
 }
 
@@ -72,6 +92,11 @@ const char *http_client_host_at(http_client *c, int i,
   if (out_requests) *out_requests = c->hosts[i].requests;
   if (out_ok)       *out_ok       = c->hosts[i].ok;
   return c->hosts[i].host;
+}
+
+long http_client_host_status(http_client *c, int i) {
+  if (!c || i < 0 || i >= c->n_hosts) return 0;
+  return c->hosts[i].status;
 }
 
 /* THERE IS NO RESPONSE-SIZE CEILING (the owner's decision of 2026-12-02,
@@ -892,7 +917,7 @@ static int do_once(http_client *c, const char *method, const char *url,
   { int gk = g_strict_once ? hostgate_url_check_strict(url)
                            : hostgate_url_check(url);
     if (gk != HG_URL_OK) {
-      fprintf(stderr, "[http] refused %s: %s\n", url, hostgate_url_reason(gk));
+      fprintf(stderr, "[http] refused %.*s%s: %s\n", LOGURL(url), hostgate_url_reason(gk));
       out->status = 0; out->body = NULL; out->body_len = 0; return 1;
     } }
   CURL *e = curl_easy_init();
@@ -988,7 +1013,7 @@ static int do_once(http_client *c, const char *method, const char *url,
    * HTTP/1.1 pinned, inside the same host-gate slot. Any other failure is
    * returned as before; a second HTTP/2 error cannot occur on the retry. */
   if (rc == CURLE_HTTP2 || rc == CURLE_HTTP2_STREAM) {
-    fprintf(stderr, "[http] %s: %s; retrying once over HTTP/1.1\n", url,
+    fprintf(stderr, "[http] %.*s%s: %s; retrying once over HTTP/1.1\n", LOGURL(url),
             ebuf[0] ? ebuf : curl_easy_strerror(rc));
     free(b.buf); b.buf = NULL; b.len = 0;
     hs.retry_after_ms = -1;
@@ -1036,9 +1061,9 @@ static int do_once(http_client *c, const char *method, const char *url,
 
   if (rc != CURLE_OK) {
     if (ebuf[0])  /* the sentence that names WHICH failure, not the class */
-      fprintf(stderr, "[http] %s: %s (%s)\n", url, ebuf, curl_easy_strerror(rc));
+      fprintf(stderr, "[http] %.*s%s: %s (%s)\n", LOGURL(url), ebuf, curl_easy_strerror(rc));
     else  /* callers log only "transport failure"; say which one */
-      fprintf(stderr, "[http] %s: %s\n", url, curl_easy_strerror(rc));
+      fprintf(stderr, "[http] %.*s%s: %s\n", LOGURL(url), curl_easy_strerror(rc));
     free(b.buf); out->status = 0; out->body = NULL; out->body_len = 0; return 1;
   }
   out->status = code;
@@ -1082,7 +1107,7 @@ static int do_follow(http_client *c, const char *method, const char *url,
         !g_redirect_url[0])
       break;                                    /* not a redirect: done */
     if (hop >= 5) {                             /* libcurl's MAXREDIRS, same */
-      fprintf(stderr, "[http] %s: too many redirects\n", url);
+      fprintf(stderr, "[http] %.*s%s: too many redirects\n", LOGURL(url));
       http_response_free(out);
       free(stripped);
       return 1;
@@ -1094,8 +1119,8 @@ static int do_follow(http_client *c, const char *method, const char *url,
       while (hdrs[nh]) nh++;
       const char **ns = malloc((nh + 1) * sizeof *ns);
       if (!ns) {                                /* fail closed, as the override path */
-        fprintf(stderr, "[http] refusing redirect to %s: cannot build a "
-                        "credential-free header list\n", next);
+        fprintf(stderr, "[http] refusing redirect to %.*s%s: cannot build a "
+                        "credential-free header list\n", LOGURL(next));
         http_response_free(out);
         free(stripped);
         return 1;
@@ -1160,7 +1185,7 @@ int http_request(http_client *c, const char *method, const char *url,
   const char *const *eff_headers = headers;
   const char **stripped = NULL;
   if (eff != url && eff && url && strcmp(eff, url) != 0) {
-    fprintf(stderr, "[url-override] rewrite %s -> %s\n", url, eff);
+    fprintf(stderr, "[url-override] rewrite %.*s%s -> %.*s%s\n", LOGURL(url), LOGURL(eff));
     if (!hostgate_same_host(url, eff) && headers && *headers) {
       /* This scan MUST reach the end of the array. It used to stop at 23 KEPT
        * headers — a bound on the wrong counter and in the wrong direction: a
@@ -1182,8 +1207,8 @@ int http_request(http_client *c, const char *method, const char *url,
       if (dropped) {
         stripped = malloc((nh + 1) * sizeof *stripped);
         if (!stripped) {
-          fprintf(stderr, "[url-override] refusing %s: cannot build a "
-                          "credential-free header list\n", eff);
+          fprintf(stderr, "[url-override] refusing %.*s%s: cannot build a "
+                          "credential-free header list\n", LOGURL(eff));
           return 1;                 /* out is already zeroed: status 0, no body */
         }
         size_t n = 0;
@@ -1226,8 +1251,8 @@ int http_request(http_client *c, const char *method, const char *url,
       hostgate_penalize(url, ra_ms);
       if (ra_wait == -1) {
         if (retryable && attempt < retries)
-          fprintf(stderr, "[http] %s: %ld with Retry-After %ld s — longer than "
-                          "we wait, not retrying\n", url, r.status, ra_ms / 1000);
+          fprintf(stderr, "[http] %.*s%s: %ld with Retry-After %ld s — longer than "
+                          "we wait, not retrying\n", LOGURL(url), r.status, ra_ms / 1000);
         retryable = 0;
       }
     }
@@ -1316,6 +1341,7 @@ void http_client_absorb(http_client *dst, const http_client *src) {
     if (j < dst->n_hosts) {
       dst->hosts[j].requests += h->requests;
       if (h->ok) dst->hosts[j].ok = 1;
+      if (h->status) dst->hosts[j].status = h->status;
       continue;
     }
     if (dst->n_hosts >= dst->cap_hosts) {
@@ -1329,6 +1355,7 @@ void http_client_absorb(http_client *dst, const http_client *src) {
     dst->hosts[dst->n_hosts].host = dup;
     dst->hosts[dst->n_hosts].requests = h->requests;
     dst->hosts[dst->n_hosts].ok = h->ok;
+    dst->hosts[dst->n_hosts].status = h->status;
     dst->n_hosts++;
   }
 }

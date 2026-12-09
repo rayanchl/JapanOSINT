@@ -345,7 +345,7 @@ static int emit_one(intel_sink *sink, const char *svc, const char *prefix,
   it.remote_key = rk;
   it.title = title;
   it.body = bj;
-  it.summary = "domain age resolved";
+  it.summary = strcmp(svc, "DOMAIN_HISTORY") ? "domain age resolved" : "domain history resolved";
   it.record_type = "osint_service_result";
   it.properties_json = pj;
   it.tags_json = tags;
@@ -365,12 +365,23 @@ static int run_svc(const source_ctx *ctx, intel_sink *sink,
 
   int success = 0, conf = 0;
   cJSON *data = domain_age_build(ctx->http, domain, &success, &conf);
-  /* RDAP fail (no "dates") → emit nothing. */
+  /* RDAP fail (no "dates") → emit nothing. A refused or broken RDAP fetch is
+   * -1, not "no record" (audit 2026-12-07): only rdap.org's 404 for a domain
+   * it does not know is the honest empty. */
+  long st = feed_last_json_status();
   int rc = 0;
   if (success) rc = emit_one(sink, svc, prefix, domain, data);
+  else if (st != 404 && !feed_status_declared_empty(st) && st != 200) rc = -1;
   cJSON_Delete(data);
   free(domain);
   return rc;
+}
+
+/* DOMAIN_AGE and DOMAIN_HISTORY both run this (domain_history.c, folded
+ * 2026-12-07). */
+int jo_domain_age_svc(const source_ctx *ctx, intel_sink *sink, const char *svc,
+                      const char *prefix) {
+  return run_svc(ctx, sink, svc, prefix);
 }
 
 static int run_age(const source_ctx *ctx, intel_sink *sink) {

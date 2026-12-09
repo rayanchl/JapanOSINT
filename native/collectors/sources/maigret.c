@@ -21,6 +21,8 @@
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
 #include <string.h>
+#include <strings.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <regex.h>
@@ -152,6 +154,58 @@ static int emit_profile(intel_sink *sink, const char *username,
   return rc >= 0 ? 1 : 0;
 }
 
+/* Sherlock's table (username_osint.c reads the same file). Used only to skip
+ * the sites it already probes — see the audit note in jo_maigret_run(). */
+typedef struct {
+  const char *name, *url_template, *check_type;
+  int expected_status;
+  const char *needle, *category;
+  int enabled;
+} sherlock_row;
+static const sherlock_row SHERLOCK_ROWS[] = {
+#include "username_osint_platforms.inc"
+};
+
+/* Same template modulo scheme-less "www." and a trailing slash. */
+static void tmpl_norm(const char *t, char *out, size_t cap) {
+  if (!strncmp(t, "https://", 8)) t += 8; else if (!strncmp(t, "http://", 7)) t += 7;
+  if (!strncasecmp(t, "www.", 4)) t += 4;
+  size_t n = 0;
+  for (; t[n] && n + 1 < cap; n++) out[n] = (char)tolower((unsigned char)t[n]);
+  while (n > 0 && out[n - 1] == '/') n--;
+  out[n] = 0;
+}
+static int in_sherlock_table(const char *tmpl) {
+  char a[512], b[512];
+  tmpl_norm(tmpl, a, sizeof a);
+  for (size_t i = 0; i < sizeof SHERLOCK_ROWS / sizeof SHERLOCK_ROWS[0]; i++) {
+    if (!SHERLOCK_ROWS[i].url_template) continue;
+    tmpl_norm(SHERLOCK_ROWS[i].url_template, b, sizeof b);
+    if (!strcmp(a, b)) return 1;
+  }
+  return 0;
+}
+
+/* A probe answer that says the profile EXISTS: a 2xx page, and then the
+ * site's own discriminator. The port took "status != 404" as found, so a 403
+ * bot wall, a 429 or a 5xx was a profile. */
+static int maigret_found(const site_data_t *s, long status, const char *body) {
+  if (!body || status < 200 || status >= 300) return 0;
+  if (strcmp(s->check_type, "status_code") == 0) return 1;
+  if (strcmp(s->check_type, "response_text") == 0) {
+    if (s->error_text && *s->error_text) return strstr(body, s->error_text) == NULL;
+    if (s->username_claimed && *s->username_claimed) return strstr(body, s->username_claimed) != NULL;
+    return 0;
+  }
+  return strcmp(s->check_type, "response_url") == 0;
+}
+
+/* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). 41 of this
+ * table's 42 sites are in Sherlock's table, which SOCIAL_USERNAME runs in the
+ * same pass with a control-handle check; this copy probed them again with
+ * "anything but 404 is a profile", which stores a profile for every 403 and
+ * 429. Each site is now read once, by the better check: this loop skips the
+ * Sherlock sites and, for the rest, needs a 2xx answer (maigret_found). */
 int jo_maigret_run(const source_ctx *ctx, intel_sink *sink) {
   const char *username = ctx->entity;
   if (!username || !*username) return -1;
@@ -165,6 +219,7 @@ int jo_maigret_run(const source_ctx *ctx, intel_sink *sink) {
     char url[512];
     replace_placeholder(url, sizeof url, s->url_template, username);
 
+    if (in_sherlock_table(s->url_template)) continue;   /* Sherlock reads it */
     struct timeval t0, t1;
     gettimeofday(&t0, NULL);
     http_response hr = {0};
@@ -173,22 +228,9 @@ int jo_maigret_run(const source_ctx *ctx, intel_sink *sink) {
     double ms = (t1.tv_sec - t0.tv_sec) * 1000.0 +
                 (t1.tv_usec - t0.tv_usec) / 1000.0;
 
-    int found = 0;
-    if (hc == 0 && hr.body) {
-      if (strcmp(s->check_type, "status_code") == 0) {
-        int expected = atoi(s->error_code);
-        found = ((int)hr.status != expected);
-      } else if (strcmp(s->check_type, "response_text") == 0) {
-        if (s->error_text && *s->error_text)
-          found = (strstr(hr.body, s->error_text) == NULL);
-        else if (s->username_claimed && *s->username_claimed)
-          found = (strstr(hr.body, s->username_claimed) != NULL);
-      } else if (strcmp(s->check_type, "response_url") == 0) {
-        found = (hr.status == 200);
-      }
-      if (found && s->regex_check && *s->regex_check)
-        found = validate_regex(hr.body, s->regex_check);
-    }
+    int found = hc == 0 && maigret_found(s, hr.status, hr.body);
+    if (found && s->regex_check && *s->regex_check)
+      found = validate_regex(hr.body, s->regex_check);
     http_response_free(&hr);
 
     /* Per-record emit: only confirmed-found profiles surface as rows. */

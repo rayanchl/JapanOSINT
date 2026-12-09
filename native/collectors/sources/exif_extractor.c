@@ -121,7 +121,8 @@ static int exif_run(const source_ctx *ctx, intel_sink *sink) {
     return 0;
   }
   http_response hr = {0};
-  if (http_request(ctx->http, "GET", url, NULL, NULL, 0, 15000, 1, &hr) != 0 ||
+  /* The query's own URL: strict ruleset, every hop re-judged (audit 2026-12-07). */
+  if (http_request_strict(ctx->http, "GET", url, NULL, NULL, 0, 15000, 1, 1, &hr) != 0 ||
       hr.status != 200 || !hr.body || hr.body_len < 4) {
     fprintf(stderr, "[EXIF_EXTRACTOR] fetch failed status=%ld len=%zu %s\n",
             hr.status, hr.body_len, url);

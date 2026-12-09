@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>          /* strcasecmp */
 #include <ctype.h>
 #include <time.h>
 #include <pthread.h>
@@ -330,8 +331,18 @@ static void dispatch_one(disp_pool *p, disp_job *job, db_handle *db,
   if (r.resolved_from && r.resolver)
     cJSON_AddStringToObject(sr, "resolver", r.resolver);
   cJSON_AddStringToObject(sr, "entity", t->entity);
+  /* The type the pivot was asked for — what the graph needs to name the
+   * entity a finding is about (record_findings_graph). */
+  cJSON_AddStringToObject(sr, "entity_type", t->type ? t->type : "unknown");
   cJSON_AddBoolToObject(sr, "success", r.success);
   cJSON_AddNumberToObject(sr, "confidence", r.confidence);
+  /* data | empty | not_obtained, and why (core/result_judge.h). `success`
+   * stays — every client reads it — and now means outcome == data. */
+  cJSON_AddStringToObject(sr, "outcome", r.outcome ? r.outcome : "not_obtained");
+  if (r.outcome_why[0]) cJSON_AddStringToObject(sr, "outcome_why", r.outcome_why);
+  /* How this answer was obtained, from where, with what status, when, and
+   * whether it is evidence (osint_provenance_json). */
+  cJSON_AddItemToObject(sr, "provenance", osint_provenance_json(&r));
   if (r.data) {
     cJSON *d = cJSON_Parse(r.data);              /* keep structure if JSON */
     cJSON_AddItemToObject(sr, "data", d ? d : cJSON_CreateString(r.data));
@@ -786,7 +797,46 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
   for (int i = 0; i < cJSON_GetArraySize(ents); i++) {
     cJSON *e = cJSON_GetArrayItem(ents, i);
     const char *shape = route_shape_type(ent_str(e, "value"));
-    if (!shape) continue;                       /* a name, a word: the model's */
+    if (!shape) {
+      /* 4a. a type the characters would show, on a value that does not show
+       * it. Measured 2026-12-07 with Qwen2.5-1.5B through this path: the VIN
+       * 1HGCM82633A004352 came back as an ip, routed to IP_GEOLOCATION,
+       * REVERSE_DNS and ASN_LOOKUP, and nothing here contradicted it — a
+       * value with no shape was left entirely to the model. But ip, email,
+       * cve, asn, subnet, mac and coordinates are decided by shape
+       * (route_shape_authoritative), so a value without that shape is NOT
+       * one: the type becomes unknown and the pivots labelled only for
+       * shaped types are not called; unlabelled and free-text ones stay. */
+      const char *ty = ent_str(e, "type");
+      if (*ty && route_shape_authoritative(ty)) {
+        char had[32], dropped[300] = "";
+        snprintf(had, sizeof had, "%s", ty);
+        size_t dl = 0;
+        int nd = 0;
+        cJSON *sv = ent_services(e, 0);
+        for (int j = sv ? cJSON_GetArraySize(sv) - 1 : -1; j >= 0; j--) {
+          cJSON *sj = cJSON_GetArrayItem(sv, j);
+          if (!cJSON_IsString(sj)) continue;
+          int any = 0;
+          if (!route_pivot_types(sj->valuestring, NULL, &any) || any) continue;
+          if (dl < sizeof dropped - 1) {
+            dl += (size_t)snprintf(dropped + dl, sizeof dropped - dl, "%s%s",
+                                   nd ? ", " : "", sj->valuestring);
+            if (dl >= sizeof dropped) dl = sizeof dropped - 1;
+          }
+          nd++;
+          cJSON_DeleteItemFromArray(sv, j);
+        }
+        ent_set_str(e, "type", "unknown");
+        snprintf(d, sizeof d,
+          "the analysis model typed \"%.100s\" as %s, but it does not have "
+          "the shape of one; its type was set to unknown%s%s", ent_str(e, "value"),
+          had, nd ? " and it was NOT sent to the pivots labelled for typed "
+          "values: " : "", nd ? dropped : "");
+        if (note) note("entity_type_contradicted_by_shape", d, user);
+      }
+      continue;                                 /* a name, a word: the model's */
+    }
 
     /* 4. type by shape */
     char had[32];
@@ -855,6 +905,93 @@ static void reconcile_entities(const char *query, cJSON *ents, const cJSON *rec,
       }
     }
   }
+}
+
+/* GRAPH EDGES FROM FINDINGS (2026-12-07). The graph used to link EVERY query
+ * entity to EVERY entity a follow-up round discovered, as `pivot_discovered`
+ * at weight 1.0 — so a search for a person and a phone number, whose second
+ * round found a company in the phone lookup's answer, recorded the company
+ * as related to the PERSON as firmly as to the phone, on no evidence at all.
+ *
+ * An edge is now recorded per FINDING: `src --[reported_by]--> dst` where
+ * src is the entity a pivot was asked about, dst a discovered entity, and
+ * only when that pivot's own result (a) is the one the round named as the
+ * discovery's source, (b) has outcome `data`, (c) was obtained — provenance
+ * not link_only / refused / not_configured — and (d) contains the value in
+ * its records (route_value_in_text, the grounding rule the follow-up round
+ * already applies to the whole view). The weight is that finding's
+ * confidence by how it was obtained; the evidence is the run row, which
+ * carries every finding's provenance. A discovery no result backs gets no
+ * edge and is counted in *unbacked — the entity and its mention stay, the
+ * claim of a relationship does not.
+ *
+ * `reported_by` claims only what happened: this value was in what that
+ * pivot returned about that entity. Not that they are the same person, not
+ * that one owns the other. Returns edges written. */
+static double edge_confidence(const char *obtained) {
+  if (!obtained || !*obtained)              return 0.40;
+  if (!strcmp(obtained, "live_query"))      return 0.75;
+  if (!strcmp(obtained, "from_cache"))      return 0.70;
+  if (!strcmp(obtained, "model_inferred"))  return 0.50;
+  if (!strcmp(obtained, "unknown"))         return 0.40;
+  return -1;                  /* link_only, refused, not_configured: nothing */
+}
+
+static int record_findings_graph(db_handle *db, const cJSON *results,
+                                 const cJSON *discovered, const char *run_uid,
+                                 int *unbacked) {
+  int written = 0;
+  if (unbacked) *unbacked = 0;
+  const cJSON *d;
+  cJSON_ArrayForEach(d, discovered) {
+    const cJSON *v = cJSON_GetObjectItem(d, "value");
+    const cJSON *ty = cJSON_GetObjectItem(d, "type");
+    const cJSON *by = cJSON_GetObjectItem(d, "discovered_by");
+    if (!cJSON_IsString(v) || !v->valuestring[0]) continue;
+    const char *dtype = cJSON_IsString(ty) ? ty->valuestring : "unknown";
+    int backed = 0;
+    const cJSON *r;
+    cJSON_ArrayForEach(r, results) {
+      const cJSON *nm = cJSON_GetObjectItem(r, "name");
+      const cJSON *rf = cJSON_GetObjectItem(r, "resolved_from");
+      if (!cJSON_IsString(by) || !cJSON_IsString(nm)) continue;
+      /* the round names a service as it was shown; a resolved name counts */
+      if (strcasecmp(nm->valuestring, by->valuestring) &&
+          !(cJSON_IsString(rf) && !strcasecmp(rf->valuestring, by->valuestring)))
+        continue;
+      const cJSON *oc = cJSON_GetObjectItem(r, "outcome");
+      if (!cJSON_IsString(oc) || strcmp(oc->valuestring, "data")) continue;
+      const cJSON *pv = cJSON_GetObjectItem(r, "provenance");
+      const cJSON *how = pv ? cJSON_GetObjectItem(pv, "obtained") : NULL;
+      double conf = edge_confidence(cJSON_IsString(how) ? how->valuestring : NULL);
+      if (conf < 0) continue;
+      const cJSON *ent = cJSON_GetObjectItem(r, "entity");
+      if (!cJSON_IsString(ent) || !ent->valuestring[0]) continue;
+      const cJSON *dat = cJSON_GetObjectItem(r, "data");
+      const cJSON *recs = dat ? cJSON_GetObjectItem(dat, "records") : NULL;
+      char *txt = recs ? cJSON_PrintUnformatted(recs) : NULL;
+      int found = txt && route_value_in_text(v->valuestring, txt);
+      free(txt);
+      if (!found) continue;
+      const cJSON *et = cJSON_GetObjectItem(r, "entity_type");
+      char *src = es_upsert_entity(db, cJSON_IsString(et) ? et->valuestring : "unknown",
+                                   ent->valuestring);
+      char *dst = es_upsert_entity(db, dtype, v->valuestring);
+      if (src && dst && es_add_relationship(db, src, dst, "reported_by", conf,
+                                            run_uid) > 0) {
+        written++;
+        backed = 1;
+      }
+      free(src); free(dst);
+    }
+    if (!backed) {
+      if (unbacked) (*unbacked)++;
+      fprintf(stderr, "[pipeline] %s: no edge for \"%.80s\" — no result of %s "
+                      "that obtained data contains it\n", run_uid,
+              v->valuestring, cJSON_IsString(by) ? by->valuestring : "(unnamed)");
+    }
+  }
+  return written;
 }
 
 /* PHASE-2 GROUNDING. A follow-up round is shown the results so far and asked
@@ -1178,8 +1315,12 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   const char *aschema = dynschema ? dynschema : schema_load("osint_analysis");
   llm_status ast = LLM_ERR_BAD_REQUEST;
   long ahttp = 0;
-  char *araw = m1 ? llm_chat_ex(llm, m1, aschema, 2048, 0.2, llm_timeout_ms(),
-                                &ast, &ahttp)
+  /* Pinned to its own slot when the server runs two or more (launch.sh
+   * --parallel): the analysis prompt's fixed head is identical for every
+   * search (core/prompts.c), and a slot that only ever holds it keeps that
+   * head cached between searches. */
+  char *araw = m1 ? llm_chat_slot(llm, m1, aschema, 2048, 0.2, llm_timeout_ms(),
+                                  &ast, &ahttp, llm_analysis_slot(llm))
                   : NULL;
   free(dynschema);
   free(m1);
@@ -1495,6 +1636,24 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
   { cJSON *se = serr_json ? cJSON_Parse(serr_json) : NULL;
     cJSON_AddItemToObject(props, "stage_errors", se ? se : cJSON_CreateArray()); }
   free(serr_json);
+  /* EVERY FINDING'S PROVENANCE, on the stored run row (2026-12-07): which
+   * pivot, about which entity, what came of it and how it was obtained. The
+   * pivots' own rows are the upstream's records and are stored as they came;
+   * this row is the one the run's graph edges name as their evidence, so it
+   * is where "how do we know" has to be readable after the in-memory results
+   * are gone. One entry per service result, none dropped. */
+  { cJSON *fs = cJSON_AddArrayToObject(props, "findings");
+    const cJSON *r;
+    cJSON_ArrayForEach(r, results) {
+      cJSON *f = cJSON_CreateObject();
+      static const char *const K[] = { "name", "entity", "entity_type", "outcome",
+                                        "outcome_why", "record_count", "provenance" };
+      for (size_t k = 0; k < sizeof K / sizeof *K; k++) {
+        const cJSON *x = cJSON_GetObjectItem(r, K[k]);
+        if (x) cJSON_AddItemToObject(f, K[k], cJSON_Duplicate(x, 1));
+      }
+      cJSON_AddItemToArray(fs, f);
+    } }
   char *pj = cJSON_PrintUnformatted(props);
   cJSON_Delete(props);
 
@@ -1529,8 +1688,9 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
 
   /* searchIngest.js step-2: entity graph via the SAME es_* surface the NER
    * enricher uses (one path). seeds = query entities (field 'query', 0.9);
-   * discovered = phase-2 pivots (field service:<by>, 0.6); seed->discovered
-   * = pivot_discovered weight 1.0 evidence=run uid. */
+   * discovered = phase-2 pivots (field service:<by>, 0.6); edges are
+   * recorded per finding — record_findings_graph(), which replaced the
+   * seed x discovered `pivot_discovered` links on 2026-12-07. */
   {
     char **seeds = NULL; int nseed = 0, cseed = 0;
     for (int i = 0; i < ne; i++) {
@@ -1564,12 +1724,16 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
       if (!id) continue;
       es_add_mention(db, id, uid, "osint-search", v->valuestring,
                      fld, 0.6, "osint-search");
-      for (int sx = 0; sx < nseed; sx++)
-        es_add_relationship(db, seeds[sx], id, "pivot_discovered", 1.0, uid);
       free(id);
     }
     for (int sx = 0; sx < nseed; sx++) free(seeds[sx]);
     free(seeds);
+    /* Edges per finding, not seed x discovered (record_findings_graph). */
+    int unbacked = 0;
+    int edges = record_findings_graph(db, results, discovered, uid, &unbacked);
+    fprintf(stderr, "[pipeline] %s graph: %d reported_by edge(s), %d "
+                    "discovered entit%s with no backing finding (no edge)\n",
+            request_id, edges, unbacked, unbacked == 1 ? "y" : "ies");
   }
   cJSON_Delete(discovered);
   cJSON_Delete(results);

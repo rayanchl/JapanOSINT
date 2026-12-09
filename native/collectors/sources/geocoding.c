@@ -138,7 +138,10 @@ static int run_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
   if (!q || !*q) return 0;
 
   cJSON *json = geo_geocode_fetch(ctx->http, q);
-  if (!json) return 0;   /* HTTP/parse failure → honest empty */
+  /* A refused or broken fetch is not "no such place" (audit 2026-12-07): -1,
+   * so the dispatcher files it as not obtained. An empty array is the
+   * honest empty and returns 0 below. */
+  if (!json) return -1;
 
   int emitted = 0;
   int n = cJSON_GetArraySize(json);
@@ -147,6 +150,12 @@ static int run_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
   cJSON_Delete(json);
   (void)emitted;          /* zero results → emitted nothing, still success */
   return 0;
+}
+
+/* GEOCODING, ADDRESS_RESOLVER and REVERSE_GEOCODING all run this
+ * (address_resolver.c, reverse_geocoding.c — folded 2026-12-07). */
+int jo_geocode_svc(const source_ctx *ctx, intel_sink *sink, const char *svc) {
+  return run_svc(ctx, sink, svc);
 }
 
 static int run_geocode(const source_ctx *ctx, intel_sink *sink) {

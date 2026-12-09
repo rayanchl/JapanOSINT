@@ -18,6 +18,9 @@
 #include "_jp_osint.inc"
 #include "_credential_notice.inc"  /* key gates file a needs-credential notice */
 
+/* crypto_onchain.c — the one Etherscan (Ethereum mainnet) balance reading. */
+int jo_eth_balance_run(const source_ctx *ctx, intel_sink *sink);
+
 
 static int etherscan_family(const source_ctx *ctx, intel_sink *sink,
                             const char *service, const char *host, const char *keyenv,
@@ -78,7 +81,12 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   char *enc = jo_urlencode(q);
   if (!enc) return 0;
   int n = 0;
-  if      (!strcmp(sid, "ETHERSCAN_BALANCE"))   n = etherscan_family(ctx, sink, "ETHERSCAN_BALANCE", "api.etherscan.io", "ETHERSCAN_API_KEY", "eth", "ETH", "etherscan.io", enc);
+  /* ETHERSCAN_BALANCE is the same reading as DEFI_TRACKER and is now that
+   * implementation (crypto_onchain.c, Etherscan V2): this row's V1 call
+   * answers every address with the deprecation notice, status "0", so it had
+   * stored nothing since V1 was switched off (audit 2026-12-07). The other
+   * explorers keep their own hosts here. */
+  if      (!strcmp(sid, "ETHERSCAN_BALANCE"))   { free(enc); return jo_eth_balance_run(ctx, sink); }
   else if (!strcmp(sid, "BSCSCAN_BALANCE"))     n = etherscan_family(ctx, sink, "BSCSCAN_BALANCE", "api.bscscan.com", "BSCSCAN_API_KEY", "bsc", "BNB", "bscscan.com", enc);
   else if (!strcmp(sid, "POLYGONSCAN_BALANCE")) n = etherscan_family(ctx, sink, "POLYGONSCAN_BALANCE", "api.polygonscan.com", "POLYGONSCAN_API_KEY", "polygon", "MATIC", "polygonscan.com", enc);
   else if (!strcmp(sid, "ARBISCAN_BALANCE"))    n = etherscan_family(ctx, sink, "ARBISCAN_BALANCE", "api.arbiscan.io", "ARBISCAN_API_KEY", "arbitrum", "ETH", "arbiscan.io", enc);

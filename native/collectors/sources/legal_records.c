@@ -19,82 +19,36 @@
 #include <string.h>
 #include <ctype.h>
 
-static int courtlistener(const source_ctx *ctx, intel_sink *sink,
-                         const char *entity, const char *q, const char *service,
-                         const char *tags) {
-  char enc[512]; jo_urlencode_buf(q, enc, sizeof enc);
-  char url[640];
-  snprintf(url, sizeof url,
-    "https://www.courtlistener.com/api/rest/v4/search/?q=%s&type=o", enc);
-  /* CourtListener works unauthenticated (rate-limited); a token raises limits. */
-  const char *key = jo_getenv("COURTLISTENER_API_KEY");
-  char auth[160] = {0};
-  const char *headers[2] = { NULL, NULL };
-  if (key && *key) { snprintf(auth, sizeof auth, "Authorization: Token %s", key); headers[0] = auth; }
-
-  http_response hr = {0};
-  if (http_request(ctx->http, "GET", url, headers[0] ? headers : NULL, NULL, 0, 15000, 1, &hr) != 0 ||
-      hr.status != 200 || !hr.body) { http_response_free(&hr); return 0; }
-  cJSON *j = cJSON_Parse(hr.body); http_response_free(&hr);
-  if (!j) return 0;
-  cJSON *res = cJSON_GetObjectItem(j, "results");
-  int emitted = 0, n = (res && cJSON_IsArray(res)) ? cJSON_GetArraySize(res) : 0;
-  for (int i = 0; i < n; i++) {
-    cJSON *r = cJSON_GetArrayItem(res, i);
-    const char *cn = jo_str(r, "caseName");
-    const char *court = jo_str(r, "court");
-    const char *date = jo_str(r, "dateFiled");
-    const char *rel = jo_str(r, "absolute_url");
-    if (!cn) continue;
-    char link[512] = {0};
-    if (rel) snprintf(link, sizeof link, "https://www.courtlistener.com%s", rel);
-
-    cJSON *out = cJSON_CreateObject();
-    cJSON_AddStringToObject(out, "source", "courtlistener.com");
-    cJSON_AddStringToObject(out, "case_name", cn);
-    if (court) cJSON_AddStringToObject(out, "court", court);
-    if (date) cJSON_AddStringToObject(out, "date_filed", date);
-    if (*link) cJSON_AddStringToObject(out, "url", link);
-    char *bj = cJSON_PrintUnformatted(out);
-    cJSON *props = cJSON_CreateObject();
-    cJSON_AddStringToObject(props, "service", service);
-    cJSON_AddStringToObject(props, "entity", entity);
-    char *pj = cJSON_PrintUnformatted(props);
-    char rk[400], title[400];
-    snprintf(rk, sizeof rk, "legal:%s:%s", service, *link ? link : cn);
-    snprintf(title, sizeof title, "%s — %s", cn, court ? court : "court record");
-    intel_item it = {0};
-    it.remote_key = rk; it.title = title; it.body = bj; it.summary = cn;
-    it.link = *link ? link : NULL; it.record_type = "osint_service_result";
-    it.properties_json = pj; it.tags_json = tags;
-    if (sink->emit(sink, &it) >= 0) emitted++;
-    free(bj); free(pj); cJSON_Delete(out); cJSON_Delete(props);
-  }
-  cJSON_Delete(j);
-  return emitted;
-}
+/* FOLDED, 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). This file's
+ * courtlistener() was a third copy of the opinion search
+ * COURTLISTENER_OPINIONS (sanc_courtlistener_opinions.c) and COURTLISTENER
+ * (us_world.c) send. It returned 0 on any failure — CourtListener now answers
+ * this container's anonymous requests with a 405 "Human Verification" page,
+ * so all three rows here reported "no court records" for every name (measured
+ * that day: hosts_ok=0, error=no_data) — and LEGAL_SEARCH and CRIMINAL_RECORDS
+ * sent byte-identical requests. All three rows stay registered (rule 1b) and
+ * run COURTLISTENER_OPINIONS' implementation, which returns -1 on a refusal
+ * and stores the docket number, citations and precedential status this copy
+ * dropped. CRIMINAL_RECORDS is what its description says: opinions that name
+ * the person, not a criminal-records register. */
+int jo_courtlistener_opinions(const source_ctx *ctx, intel_sink *sink,
+                              const char *svc, const char *query);  /* sanc_courtlistener_opinions.c */
 
 /* run() is a STATUS code, not a row count: core/scheduler.c does
  * `status = rc == 0 ? "ok" : "error"`, so returning the emitted count marked
  * every successful search as an errored run and fed the anomaly detector. */
 static int run_legal(const source_ctx *ctx, intel_sink *sink) {
   if (!ctx->entity || !*ctx->entity) return 0;
-  courtlistener(ctx, sink, ctx->entity, ctx->entity, "LEGAL_SEARCH",
-                "[\"osint-search\",\"LEGAL_SEARCH\"]");
-  return 0;
+  return jo_courtlistener_opinions(ctx, sink, "LEGAL_SEARCH", ctx->entity);
 }
 static int run_bankruptcy(const source_ctx *ctx, intel_sink *sink) {
   if (!ctx->entity || !*ctx->entity) return 0;
   char q[300]; snprintf(q, sizeof q, "%s bankruptcy", ctx->entity);
-  courtlistener(ctx, sink, ctx->entity, q, "BANKRUPTCY_SEARCH",
-                "[\"osint-search\",\"BANKRUPTCY_SEARCH\"]");
-  return 0;
+  return jo_courtlistener_opinions(ctx, sink, "BANKRUPTCY_SEARCH", q);
 }
 static int run_criminal(const source_ctx *ctx, intel_sink *sink) {
   if (!ctx->entity || !*ctx->entity) return 0;
-  courtlistener(ctx, sink, ctx->entity, ctx->entity, "CRIMINAL_RECORDS",
-                "[\"osint-search\",\"CRIMINAL_RECORDS\"]");
-  return 0;
+  return jo_courtlistener_opinions(ctx, sink, "CRIMINAL_RECORDS", ctx->entity);
 }
 
 static const source_def legal_def = {

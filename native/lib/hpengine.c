@@ -2130,6 +2130,71 @@ out:
   return dup;
 }
 
+/* outcome_when (hp_source, 2026-12-07). One parser for the matcher and the
+ * checker, so a spec the checker accepts is a spec the matcher reads.
+ * Calls `fn` per entry with path/value/outcome as (pointer, length) pairs;
+ * returns 0 on the first malformed entry with the reason in `why`. */
+typedef int (*hp_ow_fn)(const char *path, size_t pn, const char *val, size_t vn,
+                        const char *oc, size_t on, void *u);
+static int hp_ow_walk(const char *spec, hp_ow_fn fn, void *u, char *why, size_t cap) {
+  if (!spec || !*spec) return 1;
+  const char *p = spec;
+  while (*p) {
+    size_t n = strcspn(p, ",");
+    const char *eq = memchr(p, '=', n);
+    const char *co = NULL;
+    for (const char *q = p + n; q > p; q--) if (q[-1] == ':') { co = q - 1; break; }
+    if (!eq || eq == p || !co || co < eq) {
+      if (why) snprintf(why, cap, "entry \"%.*s\" is not path=value:outcome", (int)n, p);
+      return 0;
+    }
+    size_t on = (size_t)(p + n - (co + 1));
+    if (!((on == 4 && !strncmp(co + 1, "data", 4)) ||
+          (on == 5 && !strncmp(co + 1, "empty", 5)) ||
+          (on == 12 && !strncmp(co + 1, "not_obtained", 12)))) {
+      if (why) snprintf(why, cap, "outcome \"%.*s\" is not data, empty or not_obtained",
+                        (int)on, co + 1);
+      return 0;
+    }
+    if (fn && fn(p, (size_t)(eq - p), eq + 1, (size_t)(co - eq - 1), co + 1, on, u))
+      return 1;                               /* matched: stop */
+    p += n;
+    if (*p == ',') p++;
+  }
+  return 1;
+}
+
+int hp_outcome_when_check(const char *spec, char *why, size_t cap) {
+  if (why && cap) why[0] = 0;
+  return hp_ow_walk(spec, NULL, NULL, why, cap);
+}
+
+typedef struct { const cJSON *flat; const char *hit; } hp_ow_ctx;
+
+static int hp_ow_try(const char *path, size_t pn, const char *val, size_t vn,
+                     const char *oc, size_t on, void *u) {
+  hp_ow_ctx *c = u;
+  char key[256], buf[64];
+  if (pn >= sizeof key) return 0;
+  memcpy(key, path, pn); key[pn] = 0;
+  const cJSON *v = cJSON_GetObjectItemCaseSensitive(c->flat, key);
+  if (!v) return 0;
+  const char *txt = cJSON_IsNull(v) ? "null" : hp_scalar_str(v, buf, sizeof buf);
+  if (!txt || strlen(txt) != vn || strncmp(txt, val, vn)) return 0;
+  c->hit = on == 4 ? "data" : on == 5 ? "empty" : "not_obtained";
+  (void)oc;
+  return 1;
+}
+
+/* The declared outcome for this record, or NULL (no spec, no match, or a
+ * malformed spec — which hptest's registry walk refuses to let ship). */
+static const char *hp_outcome_when_match(const char *spec, const cJSON *flat) {
+  if (!spec || !*spec || !flat) return NULL;
+  hp_ow_ctx c = { flat, NULL };
+  hp_ow_walk(spec, hp_ow_try, &c, NULL, 0);
+  return c.hit;
+}
+
 static unsigned char *hp_collision_map(hp_run_state *st, cJSON *arr, int n,
                                        hp_flat_fn flat_fn) {
   if (n < 2) return NULL;
@@ -2173,6 +2238,12 @@ static void hp_emit_record(hp_run_state *st, cJSON *flat) {
     }
   }
   hp_stamp_date(s, st->vars, flat);
+  /* outcome_when: the row says what this record IS — kept, and marked. */
+  {
+    const char *oc = hp_outcome_when_match(s->outcome_when, flat);
+    if (oc && !cJSON_GetObjectItemCaseSensitive(flat, "jo_outcome"))
+      cJSON_AddStringToObject(flat, "jo_outcome", oc);
+  }
 
   if (s->filter_query && st->vars->raw) {
     char *txt = cJSON_PrintUnformatted(flat);
@@ -7585,6 +7656,7 @@ char *hp_describe_json(const char *id) {
   hp_desc_str(pa, "title_keys", s->title_keys);
   hp_desc_str(pa, "id_keys", s->id_keys);
   hp_desc_str(pa, "require_keys", s->require_keys);
+  hp_desc_str(pa, "outcome_when", s->outcome_when);
   hp_desc_str(pa, "link_keys", s->link_keys);
   hp_desc_str(pa, "link_tmpl", s->link_tmpl);
   hp_desc_str(pa, "date_keys", s->date_keys);
