@@ -6,6 +6,7 @@
  * since — this file, not the manifest, is the current copy. The
  * generator refuses to overwrite it without --force. */
 #include "_verified_macros.inc"
+#include "world_geotag.h"  /* eco-sg-cna is an OSIRIS wire row: geotagged */
 
 VRSS(eco_ke_kbc, "eco-ke-kbc", "Kenya Broadcasting Corporation", "ケニア放送公社",
   "news", "wire",
@@ -289,7 +290,7 @@ VRSS(eco_sd_dabanga, "eco-sd-dabanga", "Radio Dabanga Sudan", "ラジオ・ダ�
   "en", "[\"sudan\",\"conflict\",\"humanitarian\",\"horn-of-africa\"]", 1800,
   "Sudan-focused broadcaster reporting on the war, displacement and food security.");
 
-VRSS(eco_sg_cna, "eco-sg-cna", "Channel NewsAsia", "チャンネル・ニュース・アジア",
+RSS_GEO(eco_sg_cna, "eco-sg-cna", "Channel NewsAsia", "チャンネル・ニュース・アジア",
   "news", "wire",
   "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
   "en", "[\"singapore\",\"asean\",\"asia\",\"business\"]", 1800,
