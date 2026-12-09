@@ -7,6 +7,7 @@ import apiUrl from '../../utils/apiUrl.js';
 import { LAYER_DEFINITIONS } from '../../hooks/useMapLayers';
 import StationPopup from './popups/StationPopup.jsx';
 import VehiclePopup from './popups/VehiclePopup.jsx';
+import { MalwareLinkDetail, LiveTvDetail, SupplySiteDetail } from './popups/WorldLinkPopups.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import fetchImageObjectUrl from '../../utils/authedImage.js';
 import CameraStills from './CameraStills.jsx';
@@ -1003,6 +1004,12 @@ const DETAIL_RENDERERS = {
   unifiedStations: StationPopup,
   'unified-stations': StationPopup,
   liveVehicle: VehiclePopup,
+  malwareLinks: MalwareLinkDetail,
+  'malware-links': MalwareLinkDetail,
+  liveTv: LiveTvDetail,
+  'live-tv': LiveTvDetail,
+  supplyChainFacilities: SupplySiteDetail,
+  'supply-chain-facilities': SupplySiteDetail,
 };
 
 export default function MapPopup({ feature, layerType, layerDef: catalogDef, onClose, position }) {
