@@ -826,6 +826,89 @@ function addLayerToMapInner(map, layerId, layerDef, opacity, sourceId, mainLayer
       });
       break;
 
+    // GDACS alerts: coloured by the alert level GDACS itself assigned
+    // (Green / Orange / Red; RSS rows carry `alert_level`, the MAP API and CAP
+    // rows `alertlevel`). No level → the layer colour, never a guessed level.
+    // The layer is mixed (CAP rows carry the affected-area polygon), so the
+    // override draws both families itself.
+    case 'disasterAlerts': {
+      const level = ['downcase', ['to-string', ['coalesce', ['get', 'alert_level'], ['get', 'alertlevel'], '']]];
+      const color = ['match', level, 'red', '#d32f2f', 'orange', '#fb8c00', 'green', '#43a047', layerDef.color];
+      map.addLayer({
+        id: `${mainLayerId}-area`, type: 'fill', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: { 'fill-color': color, 'fill-opacity': opacity * 0.2, 'fill-outline-color': color },
+      });
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]],
+        paint: {
+          'circle-radius': ['match', level, 'red', 12, 'orange', 9, 7],
+          'circle-color': color,
+          'circle-opacity': opacity * 0.85,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+    }
+
+    // DeepStateMap: each area keeps the fill/stroke colour the map itself
+    // publishes (occupied red, liberated blue, unknown grey …); markers are
+    // points. Missing style → the layer colour.
+    case 'conflictFrontlines':
+      map.addLayer({
+        id: `${mainLayerId}-area`, type: 'fill', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: {
+          'fill-color': ['coalesce', ['get', 'fill'], layerDef.color],
+          'fill-opacity': ['*', opacity, ['coalesce', ['get', 'fill-opacity'], 0.3]],
+        },
+      });
+      map.addLayer({
+        id: `${mainLayerId}-outline`, type: 'line', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]],
+        paint: {
+          'line-color': ['coalesce', ['get', 'stroke'], layerDef.color],
+          'line-width': 1,
+          'line-opacity': opacity * 0.8,
+        },
+      });
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        filter: ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]],
+        paint: {
+          'circle-radius': 5,
+          'circle-color': layerDef.color,
+          'circle-opacity': opacity * 0.85,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.5,
+        },
+      });
+      break;
+
+    // GDELT 2.0 QuadClass: 1 verbal cooperation, 2 material cooperation,
+    // 3 verbal conflict, 4 material conflict (GDELT's own classification).
+    case 'gdeltEvents':
+      map.addLayer({
+        id: mainLayerId, type: 'circle', source: sourceId,
+        paint: {
+          'circle-radius': 4,
+          'circle-color': [
+            'match', ['to-number', ['coalesce', ['get', 'quad_class'], 0]],
+            1, '#66bb6a', 2, '#26a69a', 3, '#ffa726', 4, '#e53935',
+            layerDef.color,
+          ],
+          'circle-opacity': opacity * 0.8,
+          'circle-stroke-width': 0.5,
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-opacity': opacity * 0.3,
+        },
+      });
+      break;
+
     case 'weather':
       map.addLayer({
         id: mainLayerId,
