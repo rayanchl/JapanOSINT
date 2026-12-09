@@ -627,25 +627,73 @@ done:
 typedef struct {
   int ngroups_total, nrows_total, fused_groups, basis_n[3];
   long long build_ms; time_t built; int cache_hit;
+  int stale, tail_rows;        /* served from a grouping older than the rows */
   int ng;                      /* groups in this page            */
   int *gstart;                 /* ng + 1                         */
   long long *rowids;           /* gstart[ng]                     */
   unsigned char *gbasis;       /* ng                             */
 } fz_page;
 
+/* Rows of `where` stored after the grouping was built (rowid > maxrow), in
+ * rowid order: served as features of their own after the grouped ones while
+ * the grouping is stale (see fz_get_page). malloc'd; *n gets the count. */
+static long long *fz_tail_rows(db_handle *db, const char *where,
+                               long long after, int *n) {
+  *n = 0;
+  char *q = sqlite3_mprintf("SELECT rowid FROM intel_items WHERE (%s) AND "
+                            "rowid > %lld ORDER BY rowid", where, after);
+  if (!q) return NULL;
+  sqlite3_stmt *s = NULL;
+  long long *v = NULL; int cap = 0;
+  if (sqlite3_prepare_v2(db->h, q, -1, &s, NULL) == SQLITE_OK)
+    while (sqlite3_step(s) == SQLITE_ROW) {
+      if (*n == cap) {
+        int nc = cap ? cap * 2 : 256;
+        long long *nv = realloc(v, (size_t)nc * sizeof *nv);
+        if (!nv) break;
+        v = nv; cap = nc;
+      }
+      v[(*n)++] = sqlite3_column_int64(s, 0);
+    }
+  sqlite3_finalize(s);
+  sqlite3_free(q);
+  return v;
+}
+
+/* The cached grouping for a layer, rebuilt when the predicate's COUNT or
+ * MAX(rowid) moved or JO_FUSION_TTL_SEC passed — except within
+ * JO_FUSION_GRACE_SEC (default 60 s) of the build, where a changed layer is
+ * served from the existing grouping PLUS the rows stored since, each as a
+ * feature of its own, and _meta.fusion says so (stale, rows_since_build).
+ * That keeps a live layer (unified-flights receives rows continuously and
+ * measured 1.8 s per rebuild over 486k rows) from paying the rebuild on every
+ * request, without leaving a stored row unserved.
+ *
+ * A page holds at most `lim` groups AND at most `lim` rows (at least one
+ * group): a moving entity's history makes a group of hundreds of rows, and a
+ * page of 10,000 such groups would be the whole layer in one response. */
 static int fz_get_page(db_handle *db, const fusion_rule *rule,
                        const char *layer_id, const char *where,
                        long long count, long long maxrow,
                        int off, int lim, fz_page *pg) {
   memset(pg, 0, sizeof *pg);
   int ttl = jo_env_int("JO_FUSION_TTL_SEC", 300, 0, 86400);
+  int grace = jo_env_int("JO_FUSION_GRACE_SEC", 60, 0, 86400);
   time_t now = time(NULL);
+  int stale = 0;
+  long long built_maxrow = 0;
   pthread_mutex_lock(&g_fz_mu);
   fz_entry *hit = NULL;
-  for (int i = 0; i < FUSION_CACHE_SLOTS; i++)
-    if (g_fz[i].layer[0] && !strcmp(g_fz[i].layer, layer_id) &&
-        g_fz[i].count == count && g_fz[i].maxrow == maxrow &&
-        now - g_fz[i].built <= ttl) { hit = &g_fz[i]; break; }
+  for (int i = 0; i < FUSION_CACHE_SLOTS; i++) {
+    fz_entry *e = &g_fz[i];
+    if (!e->layer[0] || strcmp(e->layer, layer_id)) continue;
+    if (e->count == count && e->maxrow == maxrow && now - e->built <= ttl) {
+      hit = e;
+    } else if (grace > 0 && now - e->built <= grace && maxrow >= e->maxrow) {
+      hit = e; stale = 1; built_maxrow = e->maxrow;
+    }
+    break;
+  }
   pthread_mutex_unlock(&g_fz_mu);
 
   fz_entry fresh;
@@ -655,6 +703,8 @@ static int fz_get_page(db_handle *db, const fusion_rule *rule,
     snprintf(fresh.layer, sizeof fresh.layer, "%s", layer_id);
     fresh.count = count; fresh.maxrow = maxrow;
   }
+  int ntail = 0;
+  long long *tail = stale ? fz_tail_rows(db, where, built_maxrow, &ntail) : NULL;
 
   pthread_mutex_lock(&g_fz_mu);
   if (!hit) {
@@ -676,25 +726,45 @@ static int fz_get_page(db_handle *db, const fusion_rule *rule,
     pg->cache_hit = 1;
   }
   /* re-validate: another thread may have replaced the entry meanwhile */
-  if (strcmp(hit->layer, layer_id)) { pthread_mutex_unlock(&g_fz_mu); return -1; }
-  pg->ngroups_total = hit->ngroups; pg->nrows_total = hit->nrows;
+  if (strcmp(hit->layer, layer_id) || (stale && hit->maxrow != built_maxrow)) {
+    pthread_mutex_unlock(&g_fz_mu); free(tail); return -1;
+  }
+  pg->stale = stale; pg->tail_rows = ntail;
+  pg->ngroups_total = hit->ngroups + ntail; pg->nrows_total = hit->nrows + ntail;
   pg->fused_groups = hit->fused_groups;
   memcpy(pg->basis_n, hit->basis_n, sizeof pg->basis_n);
   pg->build_ms = hit->build_ms; pg->built = hit->built;
-  int a = off < hit->ngroups ? off : hit->ngroups;
-  int b = (long long)a + lim < hit->ngroups ? a + lim : hit->ngroups;
+  int G = hit->ngroups;
+  int a = off < pg->ngroups_total ? off : pg->ngroups_total;
+  int b = a, rows = 0;
+  while (b < pg->ngroups_total && b - a < lim) {
+    int sz = b < G ? hit->gstart[b + 1] - hit->gstart[b] : 1;
+    if (b > a && rows + sz > lim) break;
+    rows += sz; b++;
+  }
   pg->ng = b - a;
-  int nr = hit->gstart[b] - hit->gstart[a];
   pg->gstart = malloc(((size_t)pg->ng + 1) * sizeof *pg->gstart);
-  pg->rowids = malloc((size_t)(nr ? nr : 1) * sizeof *pg->rowids);
+  pg->rowids = malloc((size_t)(rows ? rows : 1) * sizeof *pg->rowids);
   pg->gbasis = malloc((size_t)(pg->ng ? pg->ng : 1));
   int ok = pg->gstart && pg->rowids && pg->gbasis;
   if (ok) {
-    for (int k = 0; k <= pg->ng; k++) pg->gstart[k] = hit->gstart[a + k] - hit->gstart[a];
-    memcpy(pg->rowids, hit->rowids + hit->gstart[a], (size_t)nr * sizeof *pg->rowids);
-    memcpy(pg->gbasis, hit->gbasis + a, (size_t)pg->ng);
+    int w = 0;
+    for (int k = 0; k < pg->ng; k++) {
+      int g = a + k;
+      pg->gstart[k] = w;
+      if (g < G) {
+        for (int i = hit->gstart[g]; i < hit->gstart[g + 1]; i++)
+          pg->rowids[w++] = hit->rowids[i];
+        pg->gbasis[k] = hit->gbasis[g];
+      } else {
+        pg->rowids[w++] = tail[g - G];
+        pg->gbasis[k] = 0;
+      }
+    }
+    pg->gstart[pg->ng] = w;
   }
   pthread_mutex_unlock(&g_fz_mu);
+  free(tail);
   if (!ok) { free(pg->gstart); free(pg->rowids); free(pg->gbasis); return -1; }
   return 0;
 }
@@ -868,6 +938,13 @@ char *dataapi_layer_fc_ex(db_handle *db, const char *layer_id,
       cJSON_AddNumberToObject(fz, "proximity_m", rule->prox_m);
       cJSON_AddNumberToObject(fz, "page_rows", rows_served);
       cJSON_AddStringToObject(fz, "cache", pg.cache_hit ? "hit" : "built");
+      cJSON_AddBoolToObject(fz, "stale", pg.stale);
+      if (pg.stale) {
+        cJSON_AddNumberToObject(fz, "rows_since_build", pg.tail_rows);
+        cJSON_AddStringToObject(fz, "stale_note",
+          "rows stored since the grouping was built are served one by one "
+          "after the grouped features, unfused until the next build");
+      }
       cJSON_AddNumberToObject(fz, "build_ms", (double)pg.build_ms);
       cJSON_AddNumberToObject(fz, "page_ms", (double)page_ms);
       char bt[40]; struct tm tm; gmtime_r(&pg.built, &tm);

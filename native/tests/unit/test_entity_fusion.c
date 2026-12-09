@@ -319,6 +319,29 @@ int main(void) {
     free_all(f, 5);
   }
 
+  printf("-- proximity: a centroid is not a position\n");
+  {
+    cJSON *f[2] = {
+      feat("a", "cam-tabi_cam", 35.6762, 139.6503, "2026-12-09T00:00:00Z",
+           "{\"name\":\"Tokyo\",\"geo_precision\":\"prefecture\"}"),
+      feat("b", "cam-webcamendirect_list", 35.6762, 139.6503, "2026-12-09T00:00:00Z",
+           "{\"name\":\"Tokyo\",\"geo_uncertain\":1}"),
+    };
+    int gof[2]; unsigned char bof[2];
+    ok(group_feats(cam, f, 2, gof, bof) == 2,
+       "two webcams named Tokyo placed at the Tokyo centroid stay two (measured false merge, now refused)");
+    free_all(f, 2);
+    cJSON *g[2] = {
+      feat("a", "cam-tabi_cam", 35.6768601, 139.7638947, "2026-12-09T00:00:00Z",
+           "{\"name\":\"Tokyo\",\"geo_precision\":\"exact\",\"geo_provenance\":\"geocoded:nominatim\"}"),
+      feat("b", "cam-webcamendirect_list", 35.6768601, 139.7638947, "2026-12-09T00:00:00Z",
+           "{\"name\":\"Tokyo\",\"geo_precision\":\"exact\",\"geo_provenance\":\"geocoded:nominatim\"}"),
+    };
+    ok(group_feats(cam, g, 2, gof, bof) == 2,
+       "a point geocoded from the name is not evidence: two 'Tokyo' rows at Nominatim's Tokyo point stay two");
+    free_all(g, 2);
+  }
+
   printf("-- proximity: a name one source uses twice nearby is ambiguous\n");
   {
     cJSON *f[3] = {
@@ -377,18 +400,52 @@ int main(void) {
 
     cJSON *p1 = served("unified-flights", 3, 0, 1);
     cJSON *p2 = served("unified-flights", 3, 3, 1);
-    ok(cJSON_GetArraySize(cJSON_GetObjectItem(p1, "features")) == 3 &&
+    ok(cJSON_GetArraySize(cJSON_GetObjectItem(p1, "features")) == 1 &&
        cJSON_IsTrue(cJSON_GetObjectItem(cJSON_GetObjectItem(p1, "_meta"), "truncated")) &&
-       metan(p1, "next_offset") == 3 &&
-       cJSON_GetArraySize(cJSON_GetObjectItem(p2, "features")) == 1 &&
+       metan(p1, "next_offset") == 1,
+       "a page holds at most `limit` ROWS too: one 2-row aircraft, then the next would pass 3");
+    ok(cJSON_GetArraySize(cJSON_GetObjectItem(p2, "features")) == 1 &&
        !cJSON_IsTrue(cJSON_GetObjectItem(cJSON_GetObjectItem(p2, "_meta"), "truncated")),
-       "paging is in entities: 3 then 1, next_offset 3, the last page not truncated");
+       "the last page is not truncated");
     cJSON_Delete(p1); cJSON_Delete(p2);
+    {
+      int off = 0, total = 0, pages = 0;
+      for (;;) {
+        cJSON *pg = served("unified-flights", 3, off, 1);
+        total += cJSON_GetArraySize(cJSON_GetObjectItem(pg, "features"));
+        pages++;
+        int more = cJSON_IsTrue(cJSON_GetObjectItem(cJSON_GetObjectItem(pg, "_meta"), "truncated"));
+        if (more) off = (int)metan(pg, "next_offset");
+        cJSON_Delete(pg);
+        if (!more || pages > 10) break;
+      }
+      ok(total == 4 && pages == 3, "walking next_offset serves every entity exactly once (4 in 3 pages)");
+    }
+
+    /* a row stored after the grouping was built: within the grace window it is
+     * served on its own after the grouped features, and _meta says so */
+    ins("unified-flights|ADSB_LIVE_aaaaaa", "unified-flights", "unified-flights", 50, 10,
+        "2026-12-08T06:27:00Z", "{\"icao24\":\"8744f6\",\"last_contact\":1796711999}");
+    cJSON *st = served("unified-flights", 0, 0, 1);
+    cJSON *sfz = cJSON_GetObjectItem(cJSON_GetObjectItem(st, "_meta"), "fusion");
+    ok(cJSON_IsTrue(cJSON_GetObjectItem(sfz, "stale")) &&
+       cJSON_GetObjectItem(sfz, "rows_since_build")->valueint == 1 &&
+       metan(st, "records_available") == 5 &&
+       cJSON_GetArraySize(cJSON_GetObjectItem(st, "features")) == 5,
+       "a row newer than the grouping is served (unfused, stated) instead of waiting for a rebuild");
+    cJSON_Delete(st);
+    setenv("JO_FUSION_GRACE_SEC", "0", 1);
+    cJSON *rb = served("unified-flights", 0, 0, 1);
+    ok(metan(rb, "records_available") == 4 && metan(rb, "records_raw") == 8 &&
+       !cJSON_IsTrue(cJSON_GetObjectItem(cJSON_GetObjectItem(cJSON_GetObjectItem(rb, "_meta"), "fusion"), "stale")),
+       "past the grace window the grouping is rebuilt and the new fix joins its aircraft");
+    cJSON_Delete(rb);
+    unsetenv("JO_FUSION_GRACE_SEC");
 
     cJSON *raw = served("unified-flights", 0, 0, 0);
-    ok(cJSON_GetArraySize(cJSON_GetObjectItem(raw, "features")) == 7 &&
-       metan(raw, "records_available") == 7,
-       "?fuse=0 serves the 7 stored rows one by one");
+    ok(cJSON_GetArraySize(cJSON_GetObjectItem(raw, "features")) == 8 &&
+       metan(raw, "records_available") == 8,
+       "?fuse=0 serves the 8 stored rows one by one");
     cJSON_Delete(raw);
 
     /* cameras: keyspace row from a transport source + a bridged hp row with

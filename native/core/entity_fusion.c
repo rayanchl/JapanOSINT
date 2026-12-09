@@ -437,6 +437,40 @@ static void name_one(const char *k, void *vp) {
   if (cJSON_IsString(v) && v->valuestring) x->name = fusion_norm_name(v->valuestring);
 }
 
+/* Proximity needs a point that IS the thing's position. A record that says
+ * its point is approximate (geo_uncertain, or a geo_precision coarser than an
+ * exact fix: a city or prefecture centroid) shares that point with every
+ * other record placed at the same centroid, so "same name, same point" would
+ * merge two different webcams both called "Tokyo". Measured on the cameras
+ * layer 2026-12-09 (docs/entity-fusion-audit-2026-12-09.md). */
+static int precise_position(const cJSON *props) {
+  if (!props) return 1;
+  const cJSON *u = cJSON_GetObjectItemCaseSensitive(props, "geo_uncertain");
+  if (cJSON_IsTrue(u) || (cJSON_IsNumber(u) && u->valuedouble != 0) ||
+      (cJSON_IsString(u) && u->valuestring && u->valuestring[0] &&
+       strcmp(u->valuestring, "0") && strcasecmp(u->valuestring, "false")))
+    return 0;
+  /* A point GEOCODED from the record's own name or text is a function of
+   * that name: two records called "Tokyo" geocode to the same point, so
+   * proximity would only restate the name. Measured: tabi_cam and
+   * webcamendirect both carry "Tokyo" at Nominatim's Tokyo point with
+   * geo_precision "exact" and geo_provenance "geocoded:nominatim". */
+  const cJSON *gv = cJSON_GetObjectItemCaseSensitive(props, "geo_provenance");
+  if (cJSON_IsString(gv) && gv->valuestring &&
+      (!strncasecmp(gv->valuestring, "geocoded", 8) ||
+       !strncasecmp(gv->valuestring, "llm", 3) ||
+       strstr(gv->valuestring, "centroid")))
+    return 0;
+  const cJSON *p = cJSON_GetObjectItemCaseSensitive(props, "geo_precision");
+  if (cJSON_IsString(p) && p->valuestring && p->valuestring[0]) {
+    static const char *OK[] = { "exact", "point", "address", "building",
+                                "rooftop", "street", NULL };
+    for (int i = 0; OK[i]; i++) if (!strcasecmp(p->valuestring, OK[i])) return 1;
+    return 0;
+  }
+  return 1;
+}
+
 void fusion_row_fill(fusion_row *r, const fusion_rule *rule, int src,
                      const char *source_id, const cJSON *props,
                      const char *props_json, const char *title,
@@ -461,7 +495,7 @@ void fusion_row_fill(fusion_row *r, const fusion_rule *rule, int src,
       each_name(rule->url_keys, url_one, &u);
     }
   }
-  if (rule->prox_m > 0) {
+  if (rule->prox_m > 0 && precise_position(props)) {
     namectx n = { props, NULL };
     if (props) each_name(rule->name_keys, name_one, &n);
     if (!n.name && title) n.name = fusion_norm_name(title);
