@@ -322,7 +322,7 @@ function ApiRowBody({ api, expanded, onToggle, onApiUpdate }) {
                 onClick={pingNow}
                 disabled={pinging || !api.configured}
                 title={!api.configured ? `Set ${api.missingVars.join(', ')} first` : 'Probe once with your credentials'}
-                className="px-2 py-0.5 rounded text-[10px] border bg-neon-cyan/10 text-neon-cyan border-neon-cyan/40 hover:bg-neon-cyan/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-2 py-0.5 rounded text-[10px] border bg-accent/10 text-accent border-accent/40 hover:bg-accent/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {pinging ? 'Pinging…' : 'Ping now'}
               </button>
@@ -457,7 +457,7 @@ export default function SourcesPanel({ onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="text-osint-muted hover:text-neon-cyan text-sm leading-none"
+          className="text-osint-muted hover:text-accent text-sm leading-none"
           aria-label="Close"
         >
           ✕
@@ -539,7 +539,7 @@ export default function SourcesPanel({ onClose }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') setSearchApplied(search.trim()); }}
-          className="w-full bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-xs text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-neon-cyan/50"
+          className="w-full bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-xs text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-accent/60"
         />
         <div className="flex flex-wrap gap-1">
           {FILTERS.map((f) => (
@@ -550,7 +550,7 @@ export default function SourcesPanel({ onClose }) {
               onClick={() => setFilter(f.key)}
               className={`px-2 py-0.5 rounded text-[10px] border transition-colors ${
                 filter === f.key
-                  ? 'bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40'
+                  ? 'bg-accent/15 text-accent border-accent/40'
                   : 'bg-osint-bg/40 text-osint-muted border-osint-border hover:text-osint-text'
               }`}
             >

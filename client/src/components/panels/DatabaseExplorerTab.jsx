@@ -118,7 +118,7 @@ export default function DatabaseExplorerTab() {
               setSelected(t.name);
             }}
             className={`w-full text-left px-3 py-1.5 text-[11px] font-mono border-b border-osint-border/30 hover:bg-white/5 transition-colors ${
-              selected === t.name ? 'bg-neon-cyan/10 text-neon-cyan' : 'text-osint-text'
+              selected === t.name ? 'bg-accent/10 text-accent' : 'text-osint-text'
             }`}
           >
             <div>{t.name}</div>
@@ -136,7 +136,7 @@ export default function DatabaseExplorerTab() {
             value={q}
             onChange={(e) => { setQ(e.target.value); setOffset(0); }}
             placeholder="Filter text columns..."
-            className="flex-1 px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[11px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-neon-cyan/40 font-mono"
+            className="flex-1 px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[11px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-accent/60 font-mono"
           />
           <select
             value={limit}
@@ -169,12 +169,12 @@ export default function DatabaseExplorerTab() {
                     <th
                       key={c.name}
                       onClick={() => handleSort(c.name)}
-                      className="text-left px-2 py-1 border-b border-osint-border/50 text-osint-muted uppercase tracking-wider font-normal cursor-pointer hover:text-neon-cyan"
+                      className="text-left px-2 py-1 border-b border-osint-border/50 text-osint-muted uppercase tracking-wider font-normal cursor-pointer hover:text-accent"
                       title={`${c.name} · ${c.type}`}
                     >
                       {c.name}
                       {orderBy === c.name && (
-                        <span className="ml-1 text-neon-cyan">
+                        <span className="ml-1 text-accent">
                           {orderDir === 'DESC' ? '▾' : '▴'}
                         </span>
                       )}
@@ -235,7 +235,7 @@ export default function DatabaseExplorerTab() {
                 type="button"
                 disabled={offset <= 0}
                 onClick={() => setOffset(Math.max(0, offset - limit))}
-                className="px-2 py-0.5 rounded border border-osint-border hover:text-neon-cyan disabled:opacity-30 disabled:cursor-not-allowed"
+                className="px-2 py-0.5 rounded border border-osint-border hover:text-accent disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 ‹ Prev
               </button>
@@ -246,7 +246,7 @@ export default function DatabaseExplorerTab() {
                 type="button"
                 disabled={offset + limit >= data.total}
                 onClick={() => setOffset(offset + limit)}
-                className="px-2 py-0.5 rounded border border-osint-border hover:text-neon-cyan disabled:opacity-30 disabled:cursor-not-allowed"
+                className="px-2 py-0.5 rounded border border-osint-border hover:text-accent disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 Next ›
               </button>

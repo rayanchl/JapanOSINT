@@ -207,7 +207,7 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
                 e.stopPropagation();
                 navigator.clipboard?.writeText(hit.url).catch(() => {});
               }}
-              className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-neon-cyan hover:border-neon-cyan/40 font-mono"
+              className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-accent hover:border-accent/40 font-mono"
             >
               copy URL
             </button>
@@ -216,7 +216,7 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-neon-cyan hover:border-neon-cyan/40 font-mono"
+              className="px-1.5 py-0.5 rounded text-[9px] border border-osint-border/60 text-osint-muted hover:text-accent hover:border-accent/40 font-mono"
             >
               open ↗
             </a>
@@ -304,7 +304,7 @@ function FilterStrip({
             onClick={() => setStatusFilter(p.key)}
             className={`px-2 py-0.5 rounded text-[10px] border transition-colors font-mono ${
               statusFilter === p.key
-                ? 'bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40'
+                ? 'bg-accent/15 text-accent border-accent/40'
                 : 'bg-osint-bg/40 text-osint-muted border-osint-border hover:text-osint-text'
             }`}
           >
@@ -340,12 +340,12 @@ function FilterStrip({
           placeholder="filter host or path…"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-[10px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-neon-cyan/50 font-mono"
+          className="bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-[10px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-accent/60 font-mono"
         />
         <select
           value={collectorFilter}
           onChange={(e) => setCollectorFilter(e.target.value)}
-          className="bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-[10px] text-osint-text focus:outline-none focus:border-neon-cyan/50 font-mono"
+          className="bg-osint-bg/60 border border-osint-border rounded px-2 py-1 text-[10px] text-osint-text focus:outline-none focus:border-accent/60 font-mono"
         >
           <option value="">All collectors</option>
           {collectorChoices.map((c) => (
@@ -454,7 +454,7 @@ export default function FollowPanel({ onClose, embedded = false }) {
           <button
             type="button"
             onClick={onClose}
-            className="ml-1 text-osint-muted hover:text-neon-cyan text-sm leading-none px-1"
+            className="ml-1 text-osint-muted hover:text-accent text-sm leading-none px-1"
             aria-label="Close"
           >
             ✕
@@ -531,7 +531,7 @@ export default function FollowPanel({ onClose, embedded = false }) {
         className="flex-1 overflow-y-auto min-h-0"
       >
         {filtered.length === 0 ? (
-          <div className="text-osint-muted text-xs px-3 py-6 text-center italic">
+          <div className="text-osint-muted text-xs px-3 py-6 text-center">
             {hits.length > 0
               ? 'No hits match the current filter.'
               : liveAvailable

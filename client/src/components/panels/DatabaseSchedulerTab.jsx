@@ -133,8 +133,8 @@ export default function DatabaseSchedulerTab() {
               onClick={() => setFilter(f.id)}
               className={`px-2 py-0.5 rounded text-[10px] border transition-colors ${
                 filter === f.id
-                  ? 'bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40'
-                  : 'bg-transparent text-osint-muted border-osint-border hover:text-neon-cyan'
+                  ? 'bg-accent/15 text-accent border-accent/40'
+                  : 'bg-transparent text-osint-muted border-osint-border hover:text-accent'
               }`}
             >
               {f.label}
@@ -146,7 +146,7 @@ export default function DatabaseSchedulerTab() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Filter by id, name, category..."
-          className="flex-1 px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[11px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-neon-cyan/40 font-mono"
+          className="flex-1 px-2 py-1 bg-osint-bg/60 border border-osint-border rounded text-[11px] text-osint-text placeholder:text-osint-muted/70 focus:outline-none focus:border-accent/60 font-mono"
         />
         <span className="text-[10px] text-osint-muted">
           {state ? `${filteredSources.length}/${state.sources?.length ?? 0}` : '—'}
@@ -169,11 +169,11 @@ export default function DatabaseSchedulerTab() {
                 <th
                   key={key}
                   onClick={() => toggleSort(key)}
-                  className="text-left px-2 py-1 border-b border-osint-border/50 text-osint-muted uppercase tracking-wider font-normal cursor-pointer hover:text-neon-cyan"
+                  className="text-left px-2 py-1 border-b border-osint-border/50 text-osint-muted uppercase tracking-wider font-normal cursor-pointer hover:text-accent"
                 >
                   {label}
                   {sortBy === key && (
-                    <span className="ml-1 text-neon-cyan">
+                    <span className="ml-1 text-accent">
                       {sortDir === 'DESC' ? '▾' : '▴'}
                     </span>
                   )}
