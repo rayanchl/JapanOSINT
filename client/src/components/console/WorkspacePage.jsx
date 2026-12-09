@@ -229,7 +229,7 @@ function SwitchView() {
                   type="button"
                   disabled={busy != null}
                   onClick={async () => { setBusy(m.id); await auth.switchTenant(m.id); setBusy(null); toast(`Switched to ${m.name}`); }}
-                  className={cx('w-full flex items-center justify-between gap-3 px-3 py-2 text-left', active ? 'text-accent' : 'text-osint-text hover:bg-white/5')}
+                  className={cx('w-full flex items-center justify-between gap-3 px-3 py-2 text-left', active ? 'text-accent' : 'text-osint-text hover:bg-osint-panel')}
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <LuUsers size={14} />

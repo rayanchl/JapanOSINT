@@ -117,7 +117,7 @@ export default function DatabaseExplorerTab() {
               setExpandedRow(null);
               setSelected(t.name);
             }}
-            className={`w-full text-left px-3 py-1.5 text-[11px] font-mono border-b border-osint-border/30 hover:bg-white/5 transition-colors ${
+            className={`w-full text-left px-3 py-1.5 text-[11px] font-mono border-b border-osint-border/30 hover:bg-osint-panel transition-colors ${
               selected === t.name ? 'bg-accent/10 text-accent' : 'text-osint-text'
             }`}
           >
@@ -189,7 +189,7 @@ export default function DatabaseExplorerTab() {
                     <React.Fragment key={idx}>
                       <tr
                         onClick={() => setExpandedRow(isExpanded ? null : idx)}
-                        className={`border-b border-osint-border/20 hover:bg-white/5 cursor-pointer ${
+                        className={`border-b border-osint-border/20 hover:bg-osint-panel cursor-pointer ${
                           isExpanded ? 'bg-neon-cyan/5' : ''
                         }`}
                       >

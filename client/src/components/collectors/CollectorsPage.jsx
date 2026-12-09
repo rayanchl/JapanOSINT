@@ -81,7 +81,7 @@ function GroupSection({ g, open, onToggle }) {
   const unassigned = g.key === 'grp_unassigned';
   return (
     <section className={cx('rounded-[12px] border', unassigned ? 'border-neon-red/40' : 'border-osint-border/60')}>
-      <button type="button" onClick={onToggle} className="w-full text-left p-3 hover:bg-white/5 rounded-t-[12px]">
+      <button type="button" onClick={onToggle} className="w-full text-left p-3 hover:bg-osint-panel rounded-t-[12px]">
         <div className="flex items-start gap-2">
           {open ? <LuChevronDown size={16} className="mt-1 text-osint-muted" /> : <LuChevronRight size={16} className="mt-1 text-osint-muted" />}
           <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export function SingletonFold({ items, groupKey }) {
   if (!items.length) return null;
   return (
     <div className="rounded-[10px] border border-osint-border/40">
-      <button type="button" onClick={() => setOpen((o) => !o)} className="w-full text-left px-3 py-2 text-[11px] text-osint-muted hover:bg-white/5 flex items-center gap-2" data-testid={`singletons-${groupKey}`}>
+      <button type="button" onClick={() => setOpen((o) => !o)} className="w-full text-left px-3 py-2 text-[11px] text-osint-muted hover:bg-osint-panel flex items-center gap-2" data-testid={`singletons-${groupKey}`}>
         {open ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
         <span>{fmtCount(items.length)} single-source collector{items.length === 1 ? '' : 's'}</span>
       </button>

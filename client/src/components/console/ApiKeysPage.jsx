@@ -167,7 +167,7 @@ export default function ApiKeysPage() {
                 const usedBy = statusRows.filter((s) => (s.envVars || []).some((v) => v.name === r.name)).length;
                 return (
                   <li key={r.name}>
-                    <button type="button" onClick={() => setSelected(r.name)} className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-white/5">
+                    <button type="button" onClick={() => setSelected(r.name)} className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-osint-panel">
                       <LuKey size={15} className={r.set ? 'text-neon-green' : 'text-osint-muted'} />
                       <span className="min-w-0 flex-1">
                         <span className="block font-mono text-sm text-osint-text truncate">{r.name}</span>

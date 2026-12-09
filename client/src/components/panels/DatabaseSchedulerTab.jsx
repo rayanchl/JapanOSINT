@@ -185,7 +185,7 @@ export default function DatabaseSchedulerTab() {
             {filteredSources.map((s) => (
               <tr
                 key={s.id}
-                className="border-b border-osint-border/20 hover:bg-white/5"
+                className="border-b border-osint-border/20 hover:bg-osint-panel"
               >
                 <td className="px-2 py-1 text-osint-text">
                   <div className="text-osint-text">{s.id}</div>

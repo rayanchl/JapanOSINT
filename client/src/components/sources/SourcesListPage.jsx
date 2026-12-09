@@ -89,7 +89,7 @@ export function SemanticSourceResults({ q, k = 50 }) {
             <thead><tr className="border-b border-osint-border text-osint-muted uppercase tracking-wider text-left"><th className="px-3 py-2">Source</th><th className="px-3 py-2">Kind</th><th className="px-3 py-2">Category</th><th className="px-3 py-2 text-right">Score</th><th className="px-3 py-2 text-right">Vector · keyword rank</th></tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-osint-border/40 hover:bg-white/5">
+                <tr key={r.id} className="border-b border-osint-border/40 hover:bg-osint-panel">
                   <td className="px-3 py-2"><Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-osint-text hover:text-accent">{r.name || r.id}</Link><div className="font-mono text-[10px] text-osint-muted">{r.id}</div></td>
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{r.kind}</td>
                   <td className="px-3 py-2 font-mono text-[11px] text-osint-muted">{r.category || '—'}</td>
@@ -273,7 +273,7 @@ export default function SourcesListPage() {
             </thead>
             <tbody>
               {list.rows.map((s) => (
-                <tr key={s.id} className="border-b border-osint-border/40 hover:bg-white/5">
+                <tr key={s.id} className="border-b border-osint-border/40 hover:bg-osint-panel">
                   <td className="px-3 py-2">
                     <Pill tone={statusTone(s.status)}>{s.status || 'pending'}</Pill>
                     {/* WHY it is not working, next to the fact that it is not.

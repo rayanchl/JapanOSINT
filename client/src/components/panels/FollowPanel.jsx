@@ -123,7 +123,7 @@ const HitRow = memo(function HitRow({ hit, hitKey, expanded, setExpanded }) {
       <button
         type="button"
         onClick={onToggle}
-        className="w-full grid items-center gap-2 px-2 py-1 text-left hover:bg-white/5 transition-colors"
+        className="w-full grid items-center gap-2 px-2 py-1 text-left hover:bg-osint-panel transition-colors"
         style={{ gridTemplateColumns: '44px 44px 132px 1fr 1.4fr 56px 60px 48px 56px' }}
       >
         <MethodChip method={hit.method} />

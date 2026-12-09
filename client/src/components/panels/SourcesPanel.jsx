@@ -192,7 +192,7 @@ function ApiRowBody({ api, expanded, onToggle, onApiUpdate }) {
       <button
         type="button"
         onClick={onToggle}
-        className="w-full grid grid-cols-12 gap-2 items-center px-2 py-1.5 text-left hover:bg-white/5 transition-colors"
+        className="w-full grid grid-cols-12 gap-2 items-center px-2 py-1.5 text-left hover:bg-osint-panel transition-colors"
       >
         <div className="col-span-5 truncate">
           <div className="text-[11px] text-osint-text font-medium truncate">

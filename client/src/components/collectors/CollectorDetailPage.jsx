@@ -17,7 +17,7 @@ import { HealthBar, CollectorCard } from './CollectorsPage.jsx';
  * (losing scroll and focus) each time the page re-rendered. */
 function SourceRow({ s }) {
   return (
-  <tr className="border-b border-osint-border/40 hover:bg-white/5">
+  <tr className="border-b border-osint-border/40 hover:bg-osint-panel">
     <td className="px-3 py-2"><Pill tone={statusTone(s.status)}>{s.status || 'pending'}</Pill></td>
     <td className="px-3 py-2 min-w-[220px]">
       <Link to={`/console/sources/${encodeURIComponent(s.id)}`} className="text-osint-text hover:text-accent">{s.name || s.id}</Link>
@@ -67,7 +67,7 @@ export function AlsoListedSection({ count, path }) {
               <th scope="col" className="px-3 py-2">Source</th><th scope="col" className="px-3 py-2">Home collector</th><th scope="col" className="px-3 py-2">Why it is listed here</th>
             </tr></thead>
             <tbody>{rows.map((r) => (
-              <tr key={r.id} className="border-b border-osint-border/40 hover:bg-white/5">
+              <tr key={r.id} className="border-b border-osint-border/40 hover:bg-osint-panel">
                 <td className="px-3 py-2 min-w-[220px]"><Link to={`/console/sources/${encodeURIComponent(r.id)}`} className="text-osint-text hover:text-accent">{r.name || r.id}</Link><div className="font-mono text-[10px] text-osint-muted truncate max-w-[360px]" title={r.id}>{r.id}</div></td>
                 <td className="px-3 py-2 font-mono text-[11px]"><Link to={`/console/collectors/${encodeURIComponent(r.collector)}`} className="text-osint-muted hover:text-accent">{r.collector_label || r.collector}</Link></td>
                 <td className="px-3 py-2 text-[11px]">{r.also_listed?.basis || ''}</td>

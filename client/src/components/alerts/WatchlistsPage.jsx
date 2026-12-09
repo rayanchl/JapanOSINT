@@ -223,7 +223,7 @@ function WatchlistEditor({ open, watchlist, onClose, onSaved }) {
               const on = selected.some((s) => s.id === e.entity_id);
               return (
                 <li key={e.entity_id}>
-                  <button type="button" disabled={on} onClick={() => add(e)} className="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-white/5 disabled:opacity-40">
+                  <button type="button" disabled={on} onClick={() => add(e)} className="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-osint-panel disabled:opacity-40">
                     <span className={cx('px-1.5 py-0.5 rounded border text-[10px]', v.color)}>{v.label}</span>
                     <span className="text-sm text-osint-text flex-1 truncate">{e.value}</span>
                     <span className="text-[11px] text-osint-muted font-mono">{e.mention_count} mentions</span>
