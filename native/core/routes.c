@@ -232,6 +232,12 @@ static const route_row ROUTES[] = {
   /* May run a collector on a cold cache; the run gate is applied there. */
   R(RM_ANY,  "/api/data/:id",            RG_AUTH,   RR_WORKER, 0, "layer-data"),
   R(RM_ANY,  "/api/transit*",            RG_AUTH,   RR_WORKER, 0, "transit"),
+  /* ---- world: places / sanctions / dossier (core/worldapi.h) ---------- */
+  /* Places and the SDN screen read no workspace rows; the dossier reads
+   * intel_items scoped to the caller's workspace, like ?near=. */
+  R(RM_GET,  "/api/world/places/*",      RG_AUTH,   RR_WORKER, 0, "world-places"),
+  R(RM_GET,  "/api/world/sanctions*",    RG_AUTH,   RR_WORKER, 0, "world-sanctions"),
+  R(RM_GET,  "/api/world/dossier*",      RG_TENANT, RR_WORKER, 0, "world-dossier"),
 };
 
 #define NROUTES (sizeof ROUTES / sizeof ROUTES[0])

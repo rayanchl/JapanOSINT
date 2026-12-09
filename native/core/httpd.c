@@ -61,6 +61,7 @@
 #include "progress.h"
 #include "dataapi.h"
 #include "transitapi.h"
+#include "worldapi.h"
 #include "camera_store.h"
 #include "breach_store.h"
 #include "breach_jobs.h"
@@ -5919,6 +5920,29 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
           "{\"error\":\"collector_run_rate_limited\"}"); return; }
         if (body) { reply_json(c, 200, body); free(body); return; }
       }
+    }
+
+    /* /api/world/{places,sanctions,dossier} — core/worldapi.h (OSIRIS places,
+     * sanctions screen and region dossier). Off-loop: each may call one
+     * upstream (Wikidata, OSRM/Valhalla, OpenSanctions) or scan a radius. */
+    if (starts(u, "/api/world/places/") || starts(u, "/api/world/sanctions") ||
+        starts(u, "/api/world/dossier")) {
+      char wp[256] = {0};
+      size_t pre = strlen("/api/world");
+      size_t sl = u.len - pre;
+      if (sl >= sizeof wp) {
+        reply_json(c, 414, "{\"error\":\"uri_too_long\"}");
+        return;
+      }
+      memcpy(wp, u.buf + pre, sl); wp[sl] = 0;
+      if (starts(u, "/api/world/dossier")) {
+        tenant_ctx tc;
+        if (tenant_or_reply(c, hm, &usr, &tc) != 0) return;
+        sem_spawn(c, hm, worldapi_route, tc.tenant_id, wp, opgate_check(&usr) == 0);
+      } else {
+        sem_spawn(c, hm, worldapi_route, "", wp, opgate_check(&usr) == 0);
+      }
+      return;
     }
 
     /* /api/transit* — port of routes/transit.js (transport sweep + gtfs_*). */

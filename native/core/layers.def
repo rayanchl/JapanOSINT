@@ -222,6 +222,21 @@ LAYER("transport", "Transport (Other)", "transport",
       "transport-data", NULL,
       "layer:transport|cat:transport")
 
+/* ── World intel (OSIRIS port: places, cyber C2, geotagged news) ────────
+ * ONE contiguous block, owned by the world/engine-intel branch. It sits above
+ * the cyber, geodata and media-news rows on purpose: first match wins, and
+ * each row here is a narrower data type than the broad cat: rows below
+ * (geodata is cat:geospatial, cyber is cat:cyber, media-news is cat:news),
+ * so the members would otherwise fall into those mixed layers.
+ *
+ * world-places: GeoNames towns of 5,000+ people (world-geonames-places,
+ * record_type geonames-place) — a gazetteer, one point per town, worldwide.
+ * The countries/regions the same feed stores carry no point and so never
+ * appear on a map. */
+LAYER("world-places", "World Places (GeoNames)", "geospatial",
+      "gazetteer-place", "point",
+      "id:world-geonames-places")
+
 /* ── Cyber / network ─────────────────────────────────────────────────── */
 
 LAYER("cyber", "Cyber Threats", "cyber",
