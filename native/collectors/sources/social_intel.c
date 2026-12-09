@@ -9,10 +9,9 @@
  * (≤64, alnum/_/./-); GitHub (api.github.com/users/<u>), Reddit
  * (reddit.com/user/<u>/about.json) and Keybase (keybase.io lookup) are
  * queried via their full JSON APIs (profile + stats + verified identities);
- * the remaining PLATFORMS[] (twitter/instagram/…/telegram) get a simple
- * base-URL GET with the >1000-byte-body heuristic, skipping auth-required
- * platforms whose env var is unset (same env keys). No API key for the core
- * path. Invalid username → upstream returns NULL → here -1.
+ * the rest of the original's platform list (a ">1000-byte body is a
+ * profile" GET) is not run since 2026-12-07 — see jo_social_intel_run().
+ * No API key. Invalid username → upstream returns NULL → here -1.
  *
  * PER-RECORD EMIT: emits ONE osint_service_result row per platform where a real
  * profile was actually fetched (remote_key="profile:<platform>:<username>",
@@ -30,35 +29,6 @@
 #include <stdlib.h>
 #include <time.h>
 #include "_timefmt.inc"
-
-typedef struct {
-  const char *name;
-  const char *base_url;
-  int requires_auth;
-  const char *env_key;
-} platform_t;
-
-static const platform_t PLATFORMS[] = {
-  {"twitter",    "https://twitter.com/%s",                  1, "TWITTER_BEARER_TOKEN"},
-  {"github",     "https://github.com/%s",                   0, NULL},
-  {"reddit",     "https://reddit.com/u/%s",                 0, NULL},
-  {"instagram",  "https://instagram.com/%s",                1, "INSTAGRAM_TOKEN"},
-  {"tiktok",     "https://tiktok.com/@%s",                  1, NULL},
-  {"linkedin",   "https://linkedin.com/in/%s",              1, "PROXYCURL_API_KEY"},
-  {"facebook",   "https://facebook.com/%s",                 1, NULL},
-  {"youtube",    "https://youtube.com/@%s",                 0, NULL},
-  {"twitch",     "https://twitch.tv/%s",                    0, NULL},
-  {"keybase",    "https://keybase.io/%s",                   0, NULL},
-  {"medium",     "https://medium.com/@%s",                  0, NULL},
-  {"dev.to",     "https://dev.to/%s",                       0, NULL},
-  {"hackernews", "https://news.ycombinator.com/user?id=%s", 0, NULL},
-  {"pinterest",  "https://pinterest.com/%s",                0, NULL},
-  {"tumblr",     "https://%s.tumblr.com",                   0, NULL},
-  {"snapchat",   "https://snapchat.com/add/%s",             0, NULL},
-  {"telegram",   "https://t.me/%s",                         0, NULL},
-  {"discord",    NULL,                                      0, NULL},
-  {NULL, NULL, 0, NULL}
-};
 
 static int is_valid_username(const char *u) {
   if (!u || !*u) return 0;
@@ -245,30 +215,6 @@ static cJSON *query_keybase(http_client *http, const char *username) {
   return result;
 }
 
-/* simple base-URL GET; >1000 bytes ≈ a real profile (upstream heuristic) */
-static cJSON *check_platform_simple(http_client *http, const char *username,
-                                    const platform_t *p) {
-  if (!p->base_url) return NULL;
-  char url[256];
-  snprintf(url, sizeof url, p->base_url, username);
-
-  char *body = feed_get_text(http, url, 30000);
-  if (!body) return NULL;
-  int found = strlen(body) > 1000;
-  free(body);
-  if (!found) return NULL;
-
-  cJSON *result = cJSON_CreateObject();
-  cJSON_AddStringToObject(result, "platform", p->name);
-  cJSON_AddBoolToObject(result, "found", 1);
-  cJSON *profile = cJSON_CreateObject();
-  cJSON_AddStringToObject(profile, "username", username);
-  cJSON_AddStringToObject(profile, "profile_url", url);
-  cJSON_AddStringToObject(profile, "verification", "url_check_only");
-  cJSON_AddItemToObject(result, "profile", profile);
-  return result;
-}
-
 /* Emit ONE intel row for a single real, found profile. `result` is the object
  * returned by a query_* / check_platform_simple ({platform,found,profile}); its
  * "profile" object (real fetched data) becomes the body verbatim. link =
@@ -332,18 +278,17 @@ int jo_social_intel_run(const source_ctx *ctx, intel_sink *sink) {
   emit_profile(sink, username, query_reddit(ctx->http, username));
   emit_profile(sink, username, query_keybase(ctx->http, username));
 
-  for (int i = 0; PLATFORMS[i].name; i++) {
-    if (ctx->cancel && *ctx->cancel) break;
-    if (strcmp(PLATFORMS[i].name, "github") == 0 ||
-        strcmp(PLATFORMS[i].name, "reddit") == 0 ||
-        strcmp(PLATFORMS[i].name, "keybase") == 0) continue;
-    if (PLATFORMS[i].requires_auth && PLATFORMS[i].env_key) {
-      { const char *k = jo_getenv(PLATFORMS[i].env_key);  /* a workspace key counts */
-        if (!k || !*k) continue; }
-    }
-    emit_profile(sink, username,
-                 check_platform_simple(ctx->http, username, &PLATFORMS[i]));
-  }
+  /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). The rest of
+   * PLATFORMS[] went through check_platform_simple(): "a page over 1,000
+   * bytes is a profile". A login wall, a cookie banner or a soft-404 page is
+   * over 1,000 bytes, so a handle that exists nowhere was "found" on every
+   * site that serves one — the false-presence class OSINTsaas's audit names
+   * for its own social lookups (§0g). All fourteen of those sites are in the
+   * Sherlock table SOCIAL_USERNAME also runs (username_osint_platforms.inc),
+   * whose check asks a control handle and keeps a hit only when the site
+   * answers it differently. One reading per site, the better one: the shallow
+   * loop and its table are gone. The three API lookups above are kept — they read the
+   * platform's own user API, not a page size. */
   return 0;   /* honest empty is not an error */
 }
 

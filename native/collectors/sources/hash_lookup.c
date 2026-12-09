@@ -1,17 +1,15 @@
 /* collectors/osint/sources/hash_lookup.c
- * OSINT service — HASH_LOOKUP (osint_dispatcher.c service_registry[]).
+ * OSINT service — HASH_LOOKUP (a port of OSINTsaas's dispatcher row).
  * On-demand (interval 0); ctx->entity = a file hash (MD5/SHA1/SHA256/SHA512).
- * Sources: MalwareBazaar (mb-api.abuse.ch, POST form, no key) + VirusTotal v3
- * files endpoint (only when VIRUSTOTAL_API_KEY is present; absent → that
- * enrichment is simply skipped, no fabricated note/row).
+ * Sources: VirusTotal v3 (VIRUSTOTAL_LOOKUP's implementation, malware_world.c,
+ * VIRUSTOTAL_API_KEY) and MalwareBazaar get_info (mb-api.abuse.ch, POST form,
+ * ABUSECH_AUTH_KEY or MALWAREBAZAAR_AUTH_KEY). Each missing key files a
+ * needs-credential notice; neither upstream is called without its key.
  *
- * PER-RECORD EMIT: emits ONE intel row keyed "hash:<hash>" ONLY when the hash
- * is actually found in MalwareBazaar and/or VirusTotal. title is the
- * MalwareBazaar/VT verdict (MALICIOUS / known file). body = the real
- * MalwareBazaar fields (+ VirusTotal block when keyed) plus the computed
- * assessment. No {success,confidence,data} envelope. Invalid hash, not-found,
- * or total fetch failure → emit nothing (return 0). The fixed
- * analysis_resources URL list has been removed. */
+ * PER-RECORD EMIT: VirusTotal's object is its own record (vt:files:<hash>);
+ * a MalwareBazaar hit is one record keyed "hash:<hash>" with the real
+ * MalwareBazaar fields. Not in either → nothing, 0; neither reached → -1.
+ * Audit 2026-12-07: see run(). */
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
@@ -20,6 +18,10 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <time.h>
+#include "lib/jocore.h"
+#include "_credential_notice.inc"
+
+int jo_virustotal_lookup(const source_ctx *ctx, intel_sink *sink, const char *svc);  /* malware_world.c */
 
 typedef enum { HASH_UNKNOWN=0, HASH_MD5, HASH_SHA1, HASH_SHA256, HASH_SHA512 } hash_type_t;
 
@@ -46,135 +48,18 @@ static const char *hash_type_name(hash_type_t t) {
   }
 }
 
-/* query_virustotal: key-gated; without VIRUSTOTAL_API_KEY → NULL (note). */
-static cJSON *query_virustotal(http_client *http, const char *hash) {
-  const char *api_key = jo_getenv("VIRUSTOTAL_API_KEY");
-  if (!api_key || !*api_key) return NULL;
-
-  cJSON *result = cJSON_CreateObject();
-  cJSON_AddStringToObject(result, "source", "VirusTotal");
-
-  char hl[130];
-  size_t len = strlen(hash);
-  if (len >= sizeof hl) len = sizeof hl - 1;
-  for (size_t i = 0; i < len; i++) hl[i] = (char)tolower((unsigned char)hash[i]);
-  hl[len] = '\0';
-
-  char url[512];
-  snprintf(url, sizeof url, "https://www.virustotal.com/api/v3/files/%s", hl);
-  http_response hr = {0};
-  int hc = http_request(http, "GET", url, NULL, NULL, 0, 30000, 1, &hr);
-  if (hc != 0 || !hr.body) {
-    http_response_free(&hr);
-    cJSON_AddStringToObject(result, "error", "Request failed");
-    return result;
-  }
-  if (hr.status == 404) {
-    http_response_free(&hr);
-    cJSON_AddStringToObject(result, "status", "not_found");
-    cJSON_AddStringToObject(result, "message",
-      "Hash not found in VirusTotal database");
-    return result;
-  }
-  if (hr.status != 200) {
-    http_response_free(&hr);
-    cJSON_AddStringToObject(result, "error", "API request failed");
-    return result;
-  }
-  cJSON *json = cJSON_Parse(hr.body);
-  http_response_free(&hr);
-  if (!json) { cJSON_AddStringToObject(result, "error", "Invalid JSON response"); return result; }
-
-  cJSON *data = cJSON_GetObjectItem(json, "data");
-  if (!data) {
-    cJSON_Delete(json);
-    cJSON_AddStringToObject(result, "error", "Unexpected response format");
-    return result;
-  }
-  cJSON *attr = cJSON_GetObjectItem(data, "attributes");
-  if (attr) {
-    cJSON_AddStringToObject(result, "status", "found");
-    cJSON *td = cJSON_GetObjectItem(attr, "type_description");
-    if (td && cJSON_IsString(td)) cJSON_AddStringToObject(result, "file_type", td->valuestring);
-    cJSON *size = cJSON_GetObjectItem(attr, "size");
-    if (size && cJSON_IsNumber(size)) cJSON_AddNumberToObject(result, "file_size", size->valuedouble);
-    cJSON *names = cJSON_GetObjectItem(attr, "names");
-    if (names && cJSON_IsArray(names)) {
-      cJSON *no = cJSON_CreateArray();
-      int c = cJSON_GetArraySize(names);
-      for (int i = 0; i < c; i++) {
-        cJSON *nm = cJSON_GetArrayItem(names, i);
-        if (nm && cJSON_IsString(nm)) cJSON_AddItemToArray(no, cJSON_CreateString(nm->valuestring));
-      }
-      cJSON_AddItemToObject(result, "known_names", no);
-    }
-    cJSON *stats = cJSON_GetObjectItem(attr, "last_analysis_stats");
-    if (stats) {
-      cJSON *m = cJSON_GetObjectItem(stats, "malicious");
-      cJSON *s = cJSON_GetObjectItem(stats, "suspicious");
-      cJSON *u = cJSON_GetObjectItem(stats, "undetected");
-      cJSON *h = cJSON_GetObjectItem(stats, "harmless");
-      int mal = m ? (int)m->valuedouble : 0;
-      int sus = s ? (int)s->valuedouble : 0;
-      int und = u ? (int)u->valuedouble : 0;
-      int har = h ? (int)h->valuedouble : 0;
-      cJSON *det = cJSON_CreateObject();
-      cJSON_AddNumberToObject(det, "malicious", mal);
-      cJSON_AddNumberToObject(det, "suspicious", sus);
-      cJSON_AddNumberToObject(det, "undetected", und);
-      cJSON_AddNumberToObject(det, "harmless", har);
-      cJSON_AddNumberToObject(det, "total", mal + sus + und + har);
-      int total = mal + sus + und + har;
-      if (total > 0)
-        cJSON_AddNumberToObject(det, "detection_ratio",
-          (double)(mal + sus) / total * 100);
-      cJSON_AddItemToObject(result, "detection_stats", det);
-      const char *tl;
-      if (mal >= 10) tl = "HIGH";
-      else if (mal >= 5 || sus >= 3) tl = "MEDIUM";
-      else if (mal > 0 || sus > 0) tl = "LOW";
-      else tl = "CLEAN";
-      cJSON_AddStringToObject(result, "threat_level", tl);
-    }
-    cJSON *pop = cJSON_GetObjectItem(attr, "popular_threat_classification");
-    if (pop) {
-      cJSON *label = cJSON_GetObjectItem(pop, "suggested_threat_label");
-      if (label && cJSON_IsString(label))
-        cJSON_AddStringToObject(result, "threat_label", label->valuestring);
-      cJSON *cat = cJSON_GetObjectItem(pop, "popular_threat_category");
-      if (cat && cJSON_IsArray(cat) && cJSON_GetArraySize(cat) > 0) {
-        cJSON *first = cJSON_GetArrayItem(cat, 0);  /* exhaustive-ok: display pick; threat_categories_all carries every category */
-        cJSON_AddItemToObject(result, "threat_categories_all", cJSON_Duplicate(cat, 1));
-        cJSON *val = cJSON_GetObjectItem(first, "value");
-        if (val && cJSON_IsString(val))
-          cJSON_AddStringToObject(result, "threat_category", val->valuestring);
-      }
-    }
-    cJSON *md5 = cJSON_GetObjectItem(attr, "md5");
-    cJSON *sha1 = cJSON_GetObjectItem(attr, "sha1");
-    cJSON *sha256 = cJSON_GetObjectItem(attr, "sha256");
-    cJSON *hashes = cJSON_CreateObject();
-    if (md5 && cJSON_IsString(md5)) cJSON_AddStringToObject(hashes, "md5", md5->valuestring);
-    if (sha1 && cJSON_IsString(sha1)) cJSON_AddStringToObject(hashes, "sha1", sha1->valuestring);
-    if (sha256 && cJSON_IsString(sha256)) cJSON_AddStringToObject(hashes, "sha256", sha256->valuestring);
-    cJSON_AddItemToObject(result, "hashes", hashes);
-    cJSON *la = cJSON_GetObjectItem(attr, "last_analysis_date");
-    if (la && cJSON_IsNumber(la)) cJSON_AddNumberToObject(result, "last_analysis_timestamp", la->valuedouble);
-    cJSON *fs = cJSON_GetObjectItem(attr, "first_submission_date");
-    if (fs && cJSON_IsNumber(fs)) cJSON_AddNumberToObject(result, "first_seen_timestamp", fs->valuedouble);
-  }
-  cJSON_Delete(json);
-  return result;
-}
-
-/* query_malwarebazaar: POST query=get_info&hash=<h>, no key. */
-static cJSON *query_malwarebazaar(http_client *http, const char *hash) {
+/* query_malwarebazaar: POST query=get_info&hash=<h> with the abuse.ch
+ * Auth-Key (the port sent none; abuse.ch has refused keyless calls since
+ * 2026-07). */
+static cJSON *query_malwarebazaar(http_client *http, const char *hash,
+                                  const char *authkey) {
   cJSON *result = cJSON_CreateObject();
   cJSON_AddStringToObject(result, "source", "MalwareBazaar");
 
   char post[256];
   snprintf(post, sizeof post, "query=get_info&hash=%s", hash);
-  const char *hdrs[] = { "Content-Type: application/x-www-form-urlencoded", NULL };
+  char ah[200]; snprintf(ah, sizeof ah, "Auth-Key: %s", authkey);
+  const char *hdrs[] = { "Content-Type: application/x-www-form-urlencoded", ah, NULL };
   http_response hr = {0};
   int hc = http_request(http, "POST", "https://mb-api.abuse.ch/api/v1/",
                         hdrs, post, strlen(post), 30000, 1, &hr);
@@ -271,25 +156,40 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   cJSON_AddStringToObject(root, "hash", hash);
   cJSON_AddStringToObject(root, "hash_type", hash_type_name(type));
 
-  /* VirusTotal only when keyed (NULL = skip enrichment, no fabricated note). */
-  cJSON *vt = query_virustotal(ctx->http, hash);
-  cJSON *mb = query_malwarebazaar(ctx->http, hash);
+  /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). Both halves
+   * of the port reached nothing: its VirusTotal call read the key and sent no
+   * x-apikey header (401), and MalwareBazaar was called without the Auth-Key
+   * abuse.ch now requires (401) — and "not found in any source" was returned
+   * as 0, so the EICAR test file read as an unknown hash (measured that day:
+   * hosts_ok=0, error=no_data). Now the VirusTotal half is
+   * VIRUSTOTAL_LOOKUP's implementation (its own record), MalwareBazaar is
+   * asked with ABUSECH_AUTH_KEY / MALWAREBAZAAR_AUTH_KEY as MALWAREBAZAAR
+   * (threatfeeds_world.c) asks it, a missing key is a needs-credential
+   * notice, and a lookup that reached neither is -1. */
+  const char *svc = ctx->source_id && *ctx->source_id ? ctx->source_id : "HASH_LOOKUP";
+  int n = 0, failed = 0, answered = 0;
+  int vr = jo_virustotal_lookup(ctx, sink, svc);
+  jo_acc(vr, &n, &failed);
+  if (vr >= 0 && jo_env("VIRUSTOTAL_API_KEY")) answered = 1;
+  /* abuse.ch's one credential, under the three names this tree reads it by
+   * (lib/threatintel.c: ABUSE_CH_AUTH_KEY; threatfeeds_world.c: the other two). */
+  const char *mbkey = jo_env("ABUSE_CH_AUTH_KEY");
+  if (!mbkey) mbkey = jo_env("ABUSECH_AUTH_KEY");
+  if (!mbkey) mbkey = jo_env("MALWAREBAZAAR_AUTH_KEY");
+  cJSON *vt = NULL;
+  cJSON *mb = NULL;
+  if (!mbkey)
+    jo_needs_credential(sink, svc, "MalwareBazaar",
+                        (const char *const[]){"ABUSE_CH_AUTH_KEY", "ABUSECH_AUTH_KEY", "MALWAREBAZAAR_AUTH_KEY", NULL},
+                        "https://mb-api.abuse.ch/api/v1/", "free abuse.ch account");
+  else {
+    mb = query_malwarebazaar(ctx->http, hash, mbkey);
+    if (cJSON_GetObjectItem(mb, "error")) failed++;
+    else answered = 1;
+  }
 
   int is_malicious = 0, is_found = 0;
   const char *threat_label = NULL;
-  if (vt) {
-    cJSON *st = cJSON_GetObjectItem(vt, "status");
-    if (st && cJSON_IsString(st) && strcmp(st->valuestring, "found") == 0) {
-      is_found = 1;
-      cJSON *th = cJSON_GetObjectItem(vt, "threat_level");
-      if (th && cJSON_IsString(th) &&
-          (strcmp(th->valuestring, "HIGH") == 0 ||
-           strcmp(th->valuestring, "MEDIUM") == 0))
-        is_malicious = 1;
-      cJSON *lb = cJSON_GetObjectItem(vt, "threat_label");
-      if (lb && cJSON_IsString(lb)) threat_label = lb->valuestring;
-    }
-  }
   if (mb) {
     cJSON *st = cJSON_GetObjectItem(mb, "status");
     if (st && cJSON_IsString(st) && strcmp(st->valuestring, "found") == 0) {
@@ -301,29 +201,29 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     }
   }
 
-  /* Not found in any source → emit nothing (honest empty). */
+  /* Not in MalwareBazaar: nothing more to emit. -1 only when neither source
+   * was reached and nothing was obtained. */
   if (!is_found) {
-    if (vt) cJSON_Delete(vt);
     if (mb) cJSON_Delete(mb);
     cJSON_Delete(root);
-    return 0;
+    return (n == 0 && failed && !answered) ? -1 : 0;
   }
 
-  if (vt) cJSON_AddItemToObject(root, "virustotal", vt);
+  (void)vt;
   if (mb) cJSON_AddItemToObject(root, "malwarebazaar", mb);
 
   cJSON *assess = cJSON_CreateObject();
   cJSON_AddBoolToObject(assess, "found", is_found);
   cJSON_AddBoolToObject(assess, "malicious", is_malicious);
   if (threat_label) cJSON_AddStringToObject(assess, "classification", threat_label);
-  const char *verdict = is_malicious ? "MALICIOUS" : "POTENTIALLY_SAFE";
+  const char *verdict = "MALICIOUS";   /* MalwareBazaar holds malware samples */
   cJSON_AddStringToObject(assess, "verdict", verdict);
   cJSON_AddItemToObject(root, "assessment", assess);
 
   char *bj = cJSON_PrintUnformatted(root);
 
   cJSON *props = cJSON_CreateObject();
-  cJSON_AddStringToObject(props, "service", "HASH_LOOKUP");
+  cJSON_AddStringToObject(props, "service", svc);
   cJSON_AddStringToObject(props, "entity", hash);
   cJSON_AddStringToObject(props, "verdict", verdict);
   if (threat_label) cJSON_AddStringToObject(props, "classification", threat_label);

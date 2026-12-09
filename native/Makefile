@@ -464,12 +464,15 @@ source-count:
 #
 #   make && make collectors-def && make      # the def is compiled in, so rebuild
 #
-# The census TSV is kept under docs/source-pages-revamp/ as the record the
-# generator ran from. collectors-def-check runs the generator WITHOUT writing:
-# it exits non-zero while any registered collector key has no def line.
+# The census TSV is kept as docs/source-pages-revamp/collector-census-latest.tsv,
+# the record the generator last ran from. It is overwritten in place (owner's
+# decision 2026-12-09): the dated copies it replaced are in git history, and
+# `git log -p -- <that file>` gives the census as of any commit.
+# collectors-def-check runs the generator WITHOUT writing: it exits non-zero
+# while any registered collector key has no def line.
 CENSUS_DIR := ../docs/source-pages-revamp
 collectors-def: $(BIN)
-	@mkdir -p .run; d=$$(date +%F); f=$(CENSUS_DIR)/collector-census-$$d.tsv; \
+	@mkdir -p .run; f=$(CENSUS_DIR)/collector-census-latest.tsv; \
 	JO_DB=.run/census.db ./$(BIN) --collector-census > $$f && \
 	python3 tools/gen_collectors_def.py $$f > core/collectors.def && \
 	echo "core/collectors.def regenerated from $$f -- run make again to compile it in"

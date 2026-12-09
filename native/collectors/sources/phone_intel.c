@@ -17,6 +17,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include "lib/jocore.h"
+#include "_credential_notice.inc"
 
 typedef struct { const char *code, *country, *region; int min_len, max_len; } dialcode;
 
@@ -30,7 +32,7 @@ static const dialcode DIAL_CODES[] = {
   {"47","Norway","Europe",8,8},{"48","Poland","Europe",9,9},{"351","Portugal","Europe",9,9},
   {"353","Ireland","Europe",9,9},{"358","Finland","Europe",9,10},{"380","Ukraine","Europe",9,9},
   {"7","Russia","Europe/Asia",10,10},
-  {"81","Japan","Asia",10,10},{"82","South Korea","Asia",9,10},{"86","China","Asia",11,11},
+  {"81","Japan","Asia",9,10},{"82","South Korea","Asia",9,10},{"86","China","Asia",11,11},
   {"91","India","Asia",10,10},{"852","Hong Kong","Asia",8,8},{"65","Singapore","Asia",8,8},
   {"60","Malaysia","Asia",9,10},{"66","Thailand","Asia",9,9},{"63","Philippines","Asia",10,10},
   {"84","Vietnam","Asia",9,10},{"62","Indonesia","Asia",10,12},{"61","Australia","Oceania",9,9},
@@ -125,12 +127,16 @@ static cJSON *validate_phone(const char *norm) {
 
 /* NumVerify enrichment (real). NULL when no key or no usable response. */
 static cJSON *query_numverify(http_client *http, const char *norm) {
+  /* NUMVERIFY_KEY is the name NUMVERIFY_PHONE (contact_world.c) reads for the
+   * same call; either is accepted. The port sent the key over plain http://
+   * (audit 2026-12-07); it now uses https as NUMVERIFY_PHONE does. */
   const char *key = jo_getenv("NUMVERIFY_API_KEY");
+  if (!key || !*key) key = jo_getenv("NUMVERIFY_KEY");
   if (!key || !*key) return NULL;
   const char *num = norm[0] == '+' ? norm + 1 : norm;
   char url[512];
   snprintf(url, sizeof url,
-           "http://apilayer.net/api/validate?access_key=%s&number=%s&format=1", key, num);
+           "https://apilayer.net/api/validate?access_key=%s&number=%s&format=1", key, num);
   http_response hr = {0};
   if (http_request(http, "GET", url, NULL, NULL, 0, 10000, 2, &hr) != 0 ||
       hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
@@ -189,7 +195,11 @@ static int phone_run(const source_ctx *ctx, intel_sink *sink,
   } else if (mode == 2) {                /* PHONE_REPUTATION */
     /* no-fabrication: `valid` defaulted to true when nothing had determined
      * it. An undetermined verdict is now reported as such instead. */
-    cJSON *vv = cJSON_GetObjectItem(nv ? nv : val, "valid");
+    /* Only NumVerify's verdict drives a risk. The local table's length check
+     * said +81 3-1234-5678 — a well-formed Tokyo number — was "invalid", so
+     * this row reported "risk: high (invalid/unallocated number)" for it
+     * (audit 2026-12-07: Japan's national length was 10 only; landlines are 9). */
+    cJSON *vv = nv ? cJSON_GetObjectItem(nv, "valid") : NULL;
     int have_valid = vv && cJSON_IsBool(vv);
     int valid = have_valid ? cJSON_IsTrue(vv) : 0;
     cJSON *lt = nv ? cJSON_GetObjectItem(nv, "line_type") : NULL;
@@ -208,10 +218,21 @@ static int phone_run(const source_ctx *ctx, intel_sink *sink,
   cJSON_AddItemToObject(data, "validation", val);   /* val ownership → data */
   if (nv) cJSON_AddItemToObject(data, "numverify", nv);
 
+  /* Without NumVerify nothing was obtained about the number: the record is
+   * the input checked against a prefix/length table (OSINTsaas AUDIT.md §0g:
+   * "a module that computes something locally ... should set data_retrieved
+   * itself"). It says so, in the judge's contract and in words, and the
+   * missing key is a notice. */
+  if (!nv) {
+    cJSON_AddStringToObject(data, "jo_outcome", "not_obtained");
+    cJSON_AddStringToObject(data, "computed_locally",
+      "E.164 prefix and length table only; no phone source was queried");
+  }
   char *bj = cJSON_PrintUnformatted(data);
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", service);
   cJSON_AddStringToObject(props, "entity", phone);
+  if (!nv) cJSON_AddStringToObject(props, "jo_outcome", "not_obtained");
   char *pj = cJSON_PrintUnformatted(props);
 
   char rk[160], title[200];
@@ -227,6 +248,10 @@ static int phone_run(const source_ctx *ctx, intel_sink *sink,
   it.properties_json = pj;
   it.tags_json = tags;
   int rc = sink->emit(sink, &it);
+  if (!nv && !jo_env("NUMVERIFY_API_KEY") && !jo_env("NUMVERIFY_KEY"))
+    jo_needs_credential(sink, service, "NumVerify",
+                        (const char *const[]){"NUMVERIFY_API_KEY", "NUMVERIFY_KEY", NULL},
+                        "https://apilayer.net/api/validate", NULL);
 
   free(bj); free(pj);
   cJSON_Delete(data); cJSON_Delete(props);

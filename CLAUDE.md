@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 129,692** (measured 2026-12-07 on the merge of main (129,149) with the batch-70/84 branch (543 rows); main reads one more because it keeps one test fixture behind `JO_TEST_PODS`). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 259,684** (measured 2026-12-09 on the merge of main (259,141, batches 75 to 83 included) with the batch-70/84 branch's 543 rows). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
@@ -112,6 +112,25 @@ docs/                              plans, evidence TSVs, docs/history/ (dated hi
 ```
 
 The Makefile globs `collectors/` recursively; do not flatten it. Batch tooling table (probe, exclusions, pagination, reachability, emit audits, feed discovery, WordPress sweep, `cleanup_stale_uids.py`) is in `docs/history/batches-and-tooling.md`.
+
+## Search results: outcome, provenance, sourced edges, cache-friendly prompts
+
+- Every pivot result is judged `data`, `empty` or `not_obtained` (`core/result_judge.{c,h}`); `success` means data, confidence 0 otherwise. A collector record may declare `"jo_outcome"`; an hpengine row may declare `outcome_when = "path=value:outcome"`. A row whose payload is mostly static text, links or the echoed entity must say so rather than rely on the fallback.
+- Every finding carries a `provenance` block (how obtained, host, HTTP status, time, `is_evidence`); what is not known is `unknown`, never `live_query`.
+- A graph edge without evidence is refused and counted. Search records one `reported_by` edge per finding that actually obtained the value, weighted by its provenance — never seed × discovered fan-out.
+- Analysis and follow-up prompts keep everything fixed first and the fenced query last, so llama-server reuses the prefix (`cache_prompt`, `id_slot`, `LLAMA_PARALLEL`). Do not put per-query text ahead of the examples. `test_prompt_prefix` pins it.
+
+History and measurements: `docs/history/osintsaas-mechanics.md`.
+## Code ported from OSINTsaas
+
+The 68 hand-written files and 7 tables taken from OSINTsaas were audited on 2026-12-07 against what OSINTsaas itself later found (`docs/osintsaas-port-audit-2026-12-07.tsv`). What it established, for any collector:
+- Never parse a number out of an error or deprecation body (`strtod`/`atof` on Etherscan V1's notice gave `balance_eth: 0`); a refused or failed upstream returns -1, not 0 records with rc 0.
+- A key that is read must be sent; a keyed upstream with no key is not called, and its refusal is never "nothing found" or a clean verdict (CLEAR, SAFE, "appears secure").
+- A 403/429 or a bot wall is not a profile; a page's own chrome is not a mention.
+- A duplicate of an existing source stays registered and runs the one better implementation; it is never deleted.
+- HTTP log lines never print query strings (keys live there).
+
+History: `docs/history/osintsaas-port-audit.md`.
 
 ## Cadence, source pages API, embeddings and tenancy
 

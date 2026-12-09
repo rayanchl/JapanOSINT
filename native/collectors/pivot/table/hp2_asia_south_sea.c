@@ -16,6 +16,10 @@ static const hp_source HP2_ASIA_SS[] = {
     .url = "https://commonapi.mastersindia.co/commonapis/searchgstin?gstin={qn}",
     .title_keys = "data.lgnm,data.tradeNam", .id_keys = "data.gstin",
     .date_keys = "data.rgdt",
+    /* a value that is not a GSTIN answers {"error":true,"code":1001,
+     * "message":"paramter missing"} at HTTP 200, stored as a record and
+     * judged data in all three recorded sweeps (asked "Toyota") */
+    .outcome_when = "error=true:not_obtained",
     .description = "Indian GST registration behind a GSTIN — legal and trade "
       "name, registration date, constitution, jurisdiction and whether the "
       "registration is active or cancelled" },

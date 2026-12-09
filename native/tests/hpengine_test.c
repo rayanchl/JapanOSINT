@@ -1200,6 +1200,11 @@ static const hp_source T[] = {
   { .id = "T_REQKEYS", .name = "require_keys", .url = "https://x.test/rq",
     .array_path = ".", .require_keys = "code", .id_keys = "code", .title_keys = "name",
     .interval = 3600, .record_type = "t-reqkeys", .free_tier = 1, .description = "d" },
+  /* outcome_when (37h): the row declares what a record IS. */
+  { .id = "T_OUTCOME", .name = "outcome_when", .url = "https://x.test/oc",
+    .array_path = "items", .id_keys = "id", .title_keys = "name",
+    .outcome_when = "found=false:empty,meta.status=ERR:not_obtained",
+    .interval = 3600, .record_type = "t-outcome", .free_tier = 1, .description = "d" },
   /* A detail hop on a row that declares NO id_keys (37f). */
   { .id = "T_DEEP_NOID", .name = "detail hop, no id_keys", .url = "https://x.test/hn",
     .array_path = "items", .detail_url = "https://x.test/hnd/{v}", .detail_key = "num",
@@ -3930,6 +3935,47 @@ int main(void) {
   fx_add("/rq", 200, "[{\"date\":\"1151112\",\"code\":\"\"}]");
   rc = run_source("T_REQKEYS", "");
   ok(rc == 0 && g_ncap == 0, "37g: a file holding only the placeholder stores nothing and is not an error");
+
+  /* 37h. outcome_when (2026-12-07): a record the upstream uses to say
+   * "nothing" or "error" is KEPT and carries "jo_outcome", which the
+   * dispatcher's judge (core/result_judge.c) takes at its word. A record that
+   * matches no entry is untouched; a number, a bool and a nested path match
+   * as written. */
+  fx_reset();
+  fx_add("/oc", 200, "{\"items\":[{\"id\":\"1\",\"found\":false},"
+                     "{\"id\":\"2\",\"name\":\"Real\",\"found\":true},"
+                     "{\"id\":\"3\",\"name\":\"X\",\"meta\":{\"status\":\"ERR\"}},"
+                     "{\"id\":\"4\",\"name\":\"Y\",\"meta\":{\"status\":\"ERROR\"}}]}");
+  rc = run_source("T_OUTCOME", "");
+  {
+    int e = 0, n = 0, d = 0;
+    for (int i = 0; i < g_ncap; i++) {
+      const char *p = g_cap[i].props;
+      if (strstr(g_cap[i].key, "1") && strstr(p, "\"jo_outcome\":\"empty\"")) e++;
+      else if (strstr(g_cap[i].key, "3") && strstr(p, "\"jo_outcome\":\"not_obtained\"")) n++;
+      else if (!strstr(p, "jo_outcome")) d++;
+    }
+    ok(rc == 0 && g_ncap == 4 && e == 1 && n == 1 && d == 2,
+       "37h: outcome_when marks found:false empty and meta.status=ERR not_obtained, "
+       "keeps all four, leaves ERROR and found:true alone");
+  }
+  /* the row it was written for: IIJ IHR's empty answer (pivot sweeps
+   * 2026-12-04 / 12-06, origin AS 320193) */
+  fx_reset();
+  fx_add("hegemony/prefixes", 200, "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}");
+  rc = run_source("IHR_HEGEMONY_PREFIXES", "320193");
+  ok(rc == 0 && g_ncap == 1 && strstr(g_cap[0].props, "\"jo_outcome\":\"empty\""),
+     "37h: IHR's {count:0, results:[]} is stored and declared empty");
+  fx_reset();
+  fx_add("hegemony/prefixes", 200, "{\"count\":1,\"next\":null,\"results\":"
+         "[{\"prefix\":\"203.0.113.0/24\",\"asn\":2497,\"hege\":0.9}]}");
+  rc = run_source("IHR_HEGEMONY_PREFIXES", "320193");
+  ok(rc == 0 && g_ncap >= 1 && !strstr(g_cap[0].props, "jo_outcome"),
+     "37h: an IHR answer with prefixes is not marked");
+  char ow_why[160];
+  ok(hp_outcome_when_check("count=0:empty", ow_why, sizeof ow_why) &&
+     !hp_outcome_when_check("count=0:none", ow_why, sizeof ow_why),
+     "37h: hp_outcome_when_check accepts the three outcomes only");
 
   /* 37d. Records that point at the SAME detail record share one hop: the
    * second merges the first's fields from this run's cache and spends no

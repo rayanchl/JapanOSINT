@@ -107,7 +107,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   else { strncpy(full, url, sizeof full - 1); full[sizeof full - 1] = 0; }
 
   http_response hr = {0};
-  int hc = http_request(ctx->http, "GET", full, NULL, NULL, 0, 20000, 1, &hr);
+  /* The query's own URL: strict ruleset, every hop re-judged (audit 2026-12-07). */
+  int hc = http_request_strict(ctx->http, "GET", full, NULL, NULL, 0, 20000, 1, 1, &hr);
   long status = hr.status;
   char *body = (hc == 0 && hr.body) ? strdup(hr.body) : NULL;
   http_response_free(&hr);
