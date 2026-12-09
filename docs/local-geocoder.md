@@ -48,7 +48,7 @@ goes into git or into the main database.
 
 | dataset | source | licence | download | rows kept |
 |---|---|---|---|---|
-| geonames | `download.geonames.org/export/dump/allCountries.zip` + `countryInfo.txt`, `admin1CodesASCII.txt`, `admin2Codes.txt` | CC BY 4.0 | 423 MB zip (1.79 GB text) | 5,779,502 places (classes P and A), 12,448,180 name keys, 331,076 admin names, 252 countries |
+| geonames | `download.geonames.org/export/dump/allCountries.zip` + `admin2Codes.txt`; countries and admin1 are read from the rows `world-geonames-places` already stores (it fetches `countryInfo.txt` / `admin1CodesASCII.txt`; not fetched twice) | CC BY 4.0 | 423 MB zip (1.79 GB text) + 2.4 MB | 5,779,502 places (classes P and A), 12,448,180 name keys, 331,076 admin names, 252 countries |
 | geonames-postal | `export/zip/allCountries.zip` + `GB_full`, `NL_full`, `CA_full` | CC BY 4.0 | 20 + 15 + 3.6 + 6.4 MB | 5,012,150 postcodes |
 | mlit-isj-b | MLIT 位置参照情報 大字・町丁目レベル 19.0b, 47 prefectures | PDL 1.0 (政府標準利用規約, CC BY 4.0 compatible); credit 「出典：位置参照情報ダウンロードサービス（国土交通省）」 | 3.2 MB | 191,106 町字 points |
 | mlit-isj-a | MLIT 位置参照情報 街区レベル 24.0a, 47 prefectures | same | 128 MB | 17,895,301 街区 / 地番 representative points |
@@ -194,13 +194,66 @@ local index did not answer, the online body says so in `local`
 search bar shows the precision and zooms to it; the iOS `GeocodeHit` decodes
 `precision` and `dataset` (Swift not compiled here).
 
-## Measured results
+## Measured results (sample, 2026-12-09)
 
-See the section added after the sample run.
+**Sample.** For each of the 187 sources the audit classed address-or-place
+(130), other-coordinates (46), country-only (9) or IP (2), 200 ungeocoded rows
+(fewer when the source has fewer) were read from the live `japanmap.db`
+READ-ONLY (`node:sqlite`, `readOnly`, `query_only`), from an offset inside
+each source's pending rows: 37,400 rows. They were loaded into a scratch DB in
+WSL and the real `localgeo-backfill` pod was run on it. Nothing was written
+to the live DB. The scratch DBs were deleted afterwards.
+
+**Throughput.** 37,400 rows in 6.3 s wall (6,233 rows/s) for the pod,
+including the UPDATEs and the search-index re-mirror of the 21,785 placed
+rows; the placement step alone ran at 11,600 rows/s. At the pod's rate the
+5.79 M address rows are about 16 minutes of work and all 43.8 M pending rows
+about 2 hours (the live DB is busier and larger: expect slower).
+
+| audit class (sample rows) | record-crs | geocoded admin | city | postcode | not placed |
+|---|---|---|---|---|---|
+| address-or-place (26,000) | 11,414 (43.9%) | 1,937 (7.5%) | 1,537 (5.9%) | 3,395 (13.1%) | 7,717 (29.7%) |
+| other coordinates (9,200) | 2,600 (28.3%) | 200 (2.2%) | 307 (3.3%) | 395 (4.3%) | 5,698 (61.9%) |
+| country only (1,800) | 0 | 0 | 0 | 0 | 1,800 (by design) |
+| IP only (400) | 0 | 0 | 0 | 0 | 400 (out of scope) |
+
+The only Japanese rows in the sample (`JO46_AGS_SERVICES8_CALS_CONSTRUCTION`)
+carry their own point, so town/block precision does not appear in this table;
+it appears in the validation below and in the unit test.
+
+Why the rest was not placed (sum over the sample): no usable field 13,020
+(country-only, IP, statistical codes, and audit "address" keys that are not
+addresses: `DomainAddress`, `IsPreferred`, `ha_awards`, `VELOCITY`); no match
+1,538; ambiguous 622; owner's address in a GIS record 400; postcode/locality
+conflict 34; source refused by the address check 1 (2 sources:
+`JO61_USGIS_924D930B2B`, 38 of 183 pairs over 50 km; `JO58_AGS_US_LQ_IRIS_V3_NS_21_019403`,
+11 of 200).
+
+Scaled per source by its live ungeocoded count (`sample share x rows`, an
+estimate from 200 rows per source): about 3.47 M rows placed by their own
+declared-CRS geometry and 1.64 M geocoded; 4.31 M of the 5.79 M
+address-or-place rows.
+
+**Accuracy, measured against ground truth.** 4,423 sampled rows carry both
+their own point (record-crs) and geocodable address fields. Geocoding them
+with their geometry removed, the distance to the record's own point:
+
+| precision | n | p50 | p90 | p99 | > 50 km |
+|---|---|---|---|---|---|
+| town (MLIT 町字) | 74 | 1.0 km | 4.5 km | 18.6 km | 0 |
+| postcode | 3,209 | 2.1 km | 8.1 km | 90 km | 34 (1.1%) |
+| city | 527 | 4.0 km | 12.1 km | 253 km | 6 (1.1%) |
+| admin (county) | 613 | 17.2 km | 39.7 km | 86 km | 12 (2.0%) |
+
+The >50 km tail comes almost entirely from `JO61_USGIS_924D930B2B`, whose
+City/Zip are not the features' location; the per-source address check
+refuses that source, so in the pipeline those rows keep their own points and
+its address-only rows are not geocoded.
 
 ## Running it on the live database
 
 ```sh
+# 0. world-geonames-places must have run once (it owns countryInfo/admin1)
 # 1. build the index once (downloads ~606 MB; ~3 min; writes only
 #    <dir of JO_DB>/localgeo/)
 JO_DB=/path/to/japanmap.db ./bin/japanosint --run localgeo-datasets

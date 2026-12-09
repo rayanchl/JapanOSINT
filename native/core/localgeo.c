@@ -436,7 +436,7 @@ static lg_conn *conn_get(void) {
       c->h = NULL;
       return NULL;
     }
-    sqlite3_busy_timeout(c->h, 5000);
+    /* read-only file of its own, replaced by rename: no writer to wait for */
     /* a half-built or foreign file is not an index */
     sqlite3_stmt *s = NULL;
     int ok = sqlite3_prepare_v2(c->h, "SELECT v FROM meta WHERE k='schema'", -1, &s, NULL) == SQLITE_OK &&

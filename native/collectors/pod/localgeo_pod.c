@@ -59,11 +59,9 @@ static void scpy(char *d, size_t cap, const char *s) {
   d[n] = 0;
 }
 
-#define GN_DUMP "https://download.geonames.org/export/dump/"
-#define GN_ZIP  "https://download.geonames.org/export/zip/"
 #define ISJ_BASE "https://nlftp.mlit.go.jp/isj/dls/data/"
 #define GN_LIC  "CC BY 4.0"
-#define GN_ATTR "GeoNames (https://www.geonames.org), CC BY 4.0"
+#define GN_ATTR "GeoNames (geonames.org), CC BY 4.0"
 #define ISJ_LIC "政府標準利用規約 / PDL 1.0 (CC BY 4.0 compatible)"
 #define ISJ_ATTR "出典：位置参照情報ダウンロードサービス（国土交通省）"
 
@@ -132,6 +130,46 @@ static int isj_version(const source_ctx *ctx, const char *env, int floor_major,
 
 typedef struct { const char *name, *url, *file, *lic, *attr; } dsrc;
 
+/* Write GeoNames countryInfo / admin1CodesASCII back out, in their own TSV
+ * shapes, from the rows world-geonames-places stored (collectors/sources/
+ * world_places.c names every column). 0 on success; counts in *nci / *na1. */
+static int export_geonames_rows(db_handle *db, const char *ci_path, const char *a1_path,
+                                long *nci, long *na1) {
+  static const char *CC[19] = {
+    "iso", "iso3", "iso_numeric", "fips", "country", "capital", "area_sq_km",
+    "population", "continent", "tld", "currency_code", "currency_name", "phone",
+    "postal_code_format", "postal_code_regex", "languages", "geonameid",
+    "neighbours", "equivalent_fips_code" };
+  static const char *AC[4] = { "code", "name", "asciiname", "geonameid" };
+  *nci = *na1 = 0;
+  if (!db || !db->h) return -1;
+  for (int pass = 0; pass < 2; pass++) {
+    FILE *f = fopen(pass ? a1_path : ci_path, "wb");
+    if (!f) return -1;
+    sqlite3_stmt *s = NULL;
+    if (sqlite3_prepare_v2(db->h,
+          "SELECT properties FROM intel_items WHERE source_id='world-geonames-places'"
+          " AND record_type=?1", -1, &s, NULL) != SQLITE_OK) { fclose(f); return -1; }
+    sqlite3_bind_text(s, 1, pass ? "geonames-admin1" : "geonames-country", -1, SQLITE_STATIC);
+    while (sqlite3_step(s) == SQLITE_ROW) {
+      cJSON *p = cJSON_Parse((const char *)sqlite3_column_text(s, 0));
+      if (!p) continue;
+      int nc = pass ? 4 : 19;
+      for (int i = 0; i < nc; i++) {
+        const cJSON *v = cJSON_GetObjectItem(p, pass ? AC[i] : CC[i]);
+        fprintf(f, "%s%s", i ? "\t" : "",
+                (v && cJSON_IsString(v) && v->valuestring) ? v->valuestring : "");
+      }
+      fputc('\n', f);
+      if (pass) (*na1)++; else (*nci)++;
+      cJSON_Delete(p);
+    }
+    sqlite3_finalize(s);
+    if (fclose(f) != 0) return -1;
+  }
+  return 0;
+}
+
 static int datasets_run(const source_ctx *ctx, intel_sink *sink) {
   (void)sink;
   char dir[1024], src[1100];
@@ -141,18 +179,30 @@ static int datasets_run(const source_ctx *ctx, intel_sink *sink) {
     fprintf(stderr, "[localgeo-datasets] cannot create %s: %s\n", src, strerror(errno));
     return -1;
   }
+  /* countryInfo.txt and admin1CodesASCII.txt are NOT fetched again: the
+   * world-geonames-places feed already fetches and stores them (every
+   * column), so they are written back out of its rows (one service per
+   * upstream file; lint-sources dup-endpoint). */
+  char ci_path[1200], a1_path[1200];
+  SNPF(ci_path, sizeof ci_path, "%s/countryInfo.from-db.txt", src);
+  SNPF(a1_path, sizeof a1_path, "%s/admin1CodesASCII.from-db.txt", src);
+  long nci = 0, na1 = 0;
+  if (export_geonames_rows(ctx->db, ci_path, a1_path, &nci, &na1) != 0 || nci == 0 || na1 == 0) {
+    fprintf(stderr, "[localgeo-datasets] world-geonames-places has stored %ld countries and "
+                    "%ld regions: run it first (it owns countryInfo/admin1); index not rebuilt\n",
+            nci, na1);
+    return -1;
+  }
   static const dsrc FILES[] = {
-    { "geonames", GN_DUMP "allCountries.zip", "allCountries.zip", GN_LIC, GN_ATTR },
-    { "geonames-countryinfo", GN_DUMP "countryInfo.txt", "countryInfo.txt", GN_LIC, GN_ATTR },
-    { "geonames-admin1", GN_DUMP "admin1CodesASCII.txt", "admin1CodesASCII.txt", GN_LIC, GN_ATTR },
-    { "geonames-admin2", GN_DUMP "admin2Codes.txt", "admin2Codes.txt", GN_LIC, GN_ATTR },
-    { "geonames-postal", GN_ZIP "allCountries.zip", "postal_allCountries.zip", GN_LIC, GN_ATTR },
-    { "geonames-postal-gb", GN_ZIP "GB_full.csv.zip", "GB_full.csv.zip", GN_LIC, GN_ATTR },
-    { "geonames-postal-nl", GN_ZIP "NL_full.csv.zip", "NL_full.csv.zip", GN_LIC, GN_ATTR },
-    { "geonames-postal-ca", GN_ZIP "CA_full.csv.zip", "CA_full.csv.zip", GN_LIC, GN_ATTR },
+    { "geonames", "https://download.geonames.org/export/dump/allCountries.zip", "allCountries.zip", GN_LIC, GN_ATTR },
+    { "geonames-admin2", "https://download.geonames.org/export/dump/admin2Codes.txt", "admin2Codes.txt", GN_LIC, GN_ATTR },
+    { "geonames-postal", "https://download.geonames.org/export/zip/allCountries.zip", "postal_allCountries.zip", GN_LIC, GN_ATTR },
+    { "geonames-postal-gb", "https://download.geonames.org/export/zip/GB_full.csv.zip", "GB_full.csv.zip", GN_LIC, GN_ATTR },
+    { "geonames-postal-nl", "https://download.geonames.org/export/zip/NL_full.csv.zip", "NL_full.csv.zip", GN_LIC, GN_ATTR },
+    { "geonames-postal-ca", "https://download.geonames.org/export/zip/CA_full.csv.zip", "CA_full.csv.zip", GN_LIC, GN_ATTR },
   };
   enum { NF = sizeof FILES / sizeof *FILES };
-  lg_dataset_meta meta[NF + 2];
+  lg_dataset_meta meta[NF + 4];
   char paths[NF][1100];
   for (int i = 0; i < NF; i++) {
     SNPF(paths[i], sizeof paths[i], "%s/%s", src, FILES[i].file);
@@ -197,16 +247,20 @@ static int datasets_run(const source_ctx *ctx, intel_sink *sink) {
   SNPF(urlb, sizeof urlb, ISJ_BASE "%s/NN000-%s.zip (47 files)", vb, vb);
   meta[NF] = (lg_dataset_meta){ "mlit-isj-a", urla, ISJ_LIC, ISJ_ATTR, va, abytes };
   meta[NF + 1] = (lg_dataset_meta){ "mlit-isj-b", urlb, ISJ_LIC, ISJ_ATTR, vb, bbytes };
+  meta[NF + 2] = (lg_dataset_meta){ "geonames-countryinfo",
+    "stored rows of world-geonames-places (geonames-country)", GN_LIC, GN_ATTR, NULL, 0 };
+  meta[NF + 3] = (lg_dataset_meta){ "geonames-admin1",
+    "stored rows of world-geonames-places (geonames-admin1)", GN_LIC, GN_ATTR, NULL, 0 };
 
   lg_build_in in;
   memset(&in, 0, sizeof in);
-  in.geonames_zip = paths[0]; in.country_info = paths[1];
-  in.admin1 = paths[2]; in.admin2 = paths[3]; in.postal_all = paths[4];
-  in.postal_full[0] = paths[5]; in.postal_full[1] = paths[6]; in.postal_full[2] = paths[7];
+  in.geonames_zip = paths[0]; in.country_info = ci_path;
+  in.admin1 = a1_path; in.admin2 = paths[1]; in.postal_all = paths[2];
+  in.postal_full[0] = paths[3]; in.postal_full[1] = paths[4]; in.postal_full[2] = paths[5];
   in.npostal_full = 3;
   for (int p = 0; p < 47; p++) { in.isj_a[p] = apaths[p]; in.isj_b[p] = bpaths[p]; }
   in.nisj_a = in.nisj_b = 47;
-  in.datasets = meta; in.ndatasets = NF + 2;
+  in.datasets = meta; in.ndatasets = NF + 4;
   lg_build_stats st;
   char err[512];
   if (localgeo_build(localgeo_db_path(), &in, &st, err, sizeof err) != 0) {
@@ -232,7 +286,7 @@ static const source_def localgeo_datasets_def = {
   .name_ja = "ローカルジオコーダ用データセット",
   .update_interval_sec = 7 * 86400, .run = datasets_run,
   .category = "maintenance",
-  .url = "https://download.geonames.org/export/dump/",
+  .url = "internal://localgeo-datasets",
   .license = "GeoNames CC BY 4.0; MLIT 位置参照情報 PDL 1.0" };
 REGISTER_SOURCE(localgeo_datasets_def)
 
