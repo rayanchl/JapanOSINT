@@ -91,10 +91,10 @@ describe('Cases · Saved · Searches', () => {
   it('choosing a segment writes it to the URL, and the default one clears it', async () => {
     mount('/cases');
     await screen.findByText('body:cases');
-    fireEvent.click(screen.getByRole('button', { name: 'Searches' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Searches' }));
     expect(await screen.findByText('body:searches')).toBeTruthy();
     expect(where()).toBe('/cases?tab=searches');
-    fireEvent.click(screen.getByRole('button', { name: 'Cases' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Cases' }));
     expect(await screen.findByText('body:cases')).toBeTruthy();
     expect(where()).toBe('/cases');
   });
@@ -146,7 +146,7 @@ describe('Inbox · Rules · Timeline', () => {
   it('leaving a segment drops that segment\'s parameters', async () => {
     mount('/console/alerts?tab=rules&new=1&q=kobe');
     await screen.findByText('body:rules');
-    fireEvent.click(screen.getByRole('button', { name: 'Timeline' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Timeline' }));
     expect(await screen.findByText('body:timeline')).toBeTruthy();
     expect(where()).toBe('/console/alerts?tab=timeline');
   });

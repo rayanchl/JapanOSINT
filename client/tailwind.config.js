@@ -40,6 +40,10 @@ export default {
         control: 'var(--control-h)',
         'control-sm': 'var(--control-h-sm)',
       },
+      width: {
+        control: 'var(--control-h)',
+        'control-sm': 'var(--control-h-sm)',
+      },
       minHeight: {
         control: 'var(--control-h)',
         'control-sm': 'var(--control-h-sm)',
