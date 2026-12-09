@@ -8,6 +8,8 @@ import {
   truncationNotice,
   loadProgress,
 } from '../../hooks/layerCatalog.js';
+import { partitionByScope, scopeSetFrom, activeCountryLabel } from '../../hooks/layerCountryScope.js';
+import { SectionLabel, Pill, Toggle } from '../ui/kit.jsx';
 
 // Modality badge: the server's declaration, verbatim. `null` is shown as
 // "geom" (rendered by each feature's own geometry) — never as a guess.
@@ -263,6 +265,7 @@ export default function LayerPanel({
   onSetTemporalWindow,
   onSetAll,
   cameraRunActive = false,
+  activeCountry = null,
 }) {
   // Phones start with the panel folded (the iOS Map opens layers from the
   // bar); wide screens keep it open as before.
@@ -280,7 +283,28 @@ export default function LayerPanel({
 
   // Grouped by the SERVER's category, in the order the server first lists
   // each one (the client holds no category order of its own).
-  const groups = groupByCategory(catalog).map(([cat, ids]) => [cat, ids.filter((id) => layers[id])]);
+  // Country scope (hooks/layerCountryScope.js): only layers whose countries
+  // meet the active country + its neighbours, plus global ones. An ENABLED
+  // layer that falls outside stays listed under "Active elsewhere".
+  const [showAllCountries, setShowAllCountries] = useState(false);
+  const scopeSet = scopeSetFrom(activeCountry);
+  const { inScope, elsewhere, outOfScope } = partitionByScope(catalog, layers, scopeSet, { showAll: showAllCountries });
+  const groups = groupByCategory(catalog).map(([cat, ids]) => [cat, ids.filter((id) => layers[id] && inScope.has(id))]);
+  const elsewhereIds = elsewhere.filter((id) => layers[id]);
+  const renderItem = (id) => (
+    <LayerToggleItem
+      key={id}
+      id={id}
+      def={catalog[id]}
+      state={layers[id]}
+      onToggle={onToggleLayer}
+      onOpacityChange={onSetOpacity}
+      onTemporalChange={onSetTemporalWindow}
+      featureData={layerData[id]}
+      forceLoading={id === 'cameras' && cameraRunActive}
+      renderNotices={renderNotices[id]}
+    />
+  );
 
   const activeCount = Object.values(layers).filter((l) => l.visible).length;
 
@@ -315,6 +339,18 @@ export default function LayerPanel({
                   Server layer catalogue not obtained ({catalogError || 'request failed'}); showing the client table only.
                 </div>
               )}
+
+              {/* Active country under the map centre + the scope toggle. */}
+              <div className="mt-2 flex flex-col gap-1" data-testid="country-scope">
+                <SectionLabel
+                  right={!showAllCountries && outOfScope > 0
+                    ? <Pill title="Layers outside this country and its neighbours (not global)">{outOfScope} hidden</Pill>
+                    : null}
+                >
+                  <span data-testid="active-country">{activeCountryLabel(activeCountry)}</span>
+                </SectionLabel>
+                <Toggle on={showAllCountries} onChange={setShowAllCountries} label="Show all countries" />
+              </div>
 
               <div className="flex gap-2 mt-2">
                 <button
@@ -355,23 +391,24 @@ export default function LayerPanel({
                       {activeInCat > 0 ? `${activeInCat}/${ids.length}` : ids.length}
                     </span>
                   </button>
-                  {!isCollapsed && ids.map((id) => (
-                    <LayerToggleItem
-                      key={id}
-                      id={id}
-                      def={catalog[id]}
-                      state={layers[id]}
-                      onToggle={onToggleLayer}
-                      onOpacityChange={onSetOpacity}
-                      onTemporalChange={onSetTemporalWindow}
-                      featureData={layerData[id]}
-                      forceLoading={id === 'cameras' && cameraRunActive}
-                      renderNotices={renderNotices[id]}
-                    />
-                  ))}
+                  {!isCollapsed && ids.map(renderItem)}
                 </div>
               );
             })}
+
+            {/* Enabled layers outside the current country scope: still on the
+              * map, so still listed — never silently dropped. */}
+            {elsewhereIds.length > 0 && (
+              <div className="border-b border-osint-border/50" data-testid="active-elsewhere">
+                <SectionLabel
+                  className="px-3 py-1.5"
+                  right={<Pill tone="warning" title="Enabled, but outside the active country and its neighbours">{elsewhereIds.length}</Pill>}
+                >
+                  Active elsewhere
+                </SectionLabel>
+                {elsewhereIds.map(renderItem)}
+              </div>
+            )}
           </div>
         )}
       </div>

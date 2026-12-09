@@ -70,6 +70,10 @@ static const route_row ROUTES[] = {
      "source-settings-get"),
   R(RM_ANY,  "/api/sources",             RG_AUTH,   RR_WORKER, 0, "sources-list"),
   R(RM_ANY,  "/api/layers",              RG_AUTH,   RR_WORKER, 0, "layers"),
+  /* point -> active country + neighbours (core/countrygeo.h); compiled-in
+   * table, sub-millisecond, so it runs on the loop. */
+  R(RM_GET,  "/api/countries/at",        RG_AUTH,   RR_LOOP,   0, "countries-at"),
+  R(RM_GET,  "/api/countries",           RG_AUTH,   RR_LOOP,   0, "countries"),
   R(RM_ANY,  "/api/status",              RG_AUTH,   RR_WORKER, 0, "status"),
   R(RM_GET,  "/api/metrics",             RG_OPERATOR, RR_LOOP, RF_STRICT, "metrics"),
   R(RM_ANY,  "/api/intel/sources",       RG_AUTH,   RR_WORKER, 0, "intel-sources"),

@@ -315,6 +315,13 @@ struct MapTab: View {
             // Track the rect only — used by the menu's "Reverse-geocode
             // center" item. Layer fetches are no longer viewport-driven.
             visibleRect = ctx.rect
+            // The country under the centre scopes the Layers tab.
+            let centre = ctx.region.center
+            Task {
+                await registry.updateActiveCountry(
+                    lat: centre.latitude, lon: centre.longitude,
+                    baseURL: settings.backendBaseURL)
+            }
             // Drop the probed pin + address card as soon as the user pans
             // or zooms away from the resolved point. ε ≈ 1e-6° (~10 cm)
             // ignores micro-jitter while firing on any real gesture.

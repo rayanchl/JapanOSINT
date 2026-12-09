@@ -17,6 +17,7 @@ import useCameraDiscoveryStream from '../../hooks/useCameraDiscoveryStream';
 import useTimeWindow, { applyTimeWindow } from '../../hooks/useTimeWindow.js';
 import useAoi from '../../hooks/useAoi.js';
 import usePermalink from '../../hooks/usePermalink.js';
+import useActiveCountry from '../../hooks/useActiveCountry.js';
 import apiUrl from '../../utils/apiUrl.js';
 import { api } from '../../api/client.js';
 import { CopyButton } from '../ui/kit.jsx';
@@ -117,6 +118,8 @@ export default function MapPage() {
     mapRef.current = map;
     setMapReadyTick((t) => t + 1);
   }, []);
+  // The country under the map centre scopes the layer panel.
+  const activeCountry = useActiveCountry(mapRef, mapReadyTick);
 
   const handleFeatureClick = useCallback((feature, layerType, lngLat) => {
     // While drawing an AOI, map clicks place vertices — not popups.
@@ -279,6 +282,7 @@ export default function MapPage() {
         onSetTemporalWindow={setLayerTemporalWindow}
         onSetAll={setAllLayers}
         cameraRunActive={!!cameraActiveRun}
+        activeCountry={activeCountry}
       />
 
       {/* Floating top bar: layers pill · geocode · reverse-geocode · more menu */}

@@ -1088,3 +1088,16 @@ CREATE TABLE IF NOT EXISTS source_summary (
     generated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (source_id, fingerprint, model)
   );
+-- Where the geocoded rows of each (source, record_type) fall, by country:
+-- refreshed by the `layer-country-tally` _maint pod (core/layer_country.c)
+-- with the point rule of core/countrygeo.h. cc '' = no country within 200 nmi
+-- (high seas). GET /api/layers reads this small table to give every layer its
+-- `countries` / `global` — derived from the data, never per request.
+CREATE TABLE IF NOT EXISTS geo_country_tally (
+    source_id    TEXT NOT NULL,
+    record_type  TEXT NOT NULL DEFAULT '',
+    cc           TEXT NOT NULL DEFAULT '',
+    n            INTEGER NOT NULL,
+    computed_at  TEXT NOT NULL,
+    PRIMARY KEY (source_id, record_type, cc)
+  );
