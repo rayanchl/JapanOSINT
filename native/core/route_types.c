@@ -1,6 +1,7 @@
 /* core/route_types.c — see route_types.h for why. */
 #include "route_types.h"
 #include "source_card.h"
+#include "source_family.h"
 #include "../source.h"
 #include "../lib/hpengine.h"
 
@@ -849,11 +850,13 @@ int route_pivots_for(const char *type, const char ***out, int *n_primary) {
   if (!ids) return 0;
   int k = 0;
   /* primary, then accepted; within each, the table's order first, then the
-   * hpengine rows in registry order */
+   * hpengine rows in registry order. A platform-family MEMBER is never listed
+   * (house rule 5): its family is the one service the menu offers for it. */
   for (int pass = 0; pass < 2; pass++) {
     for (int t = 0; t < RT_NTABLE; t++) {
       const source_card *sc = source_card_get(RT_TABLE[t].id);
       if (!sc || sc->kind != SC_KIND_PIVOT) continue;
+      if (source_family_of(sc->def->id)) continue;
       const rt_label *l = &g_lab[sc - g_cards];
       if (l->table_rank != t || !(l->types & tb)) continue;
       if ((pass == 0) != ((l->primary & tb) != 0)) continue;
@@ -863,6 +866,7 @@ int route_pivots_for(const char *type, const char ***out, int *n_primary) {
       const rt_label *l = &g_lab[i];
       if (l->table_rank >= 0 || !(l->types & tb)) continue;
       if ((pass == 0) != ((l->primary & tb) != 0)) continue;
+      if (source_family_of(g_cards[i].def->id)) continue;
       ids[k++] = g_cards[i].def->id;
     }
     if (pass == 0 && n_primary) *n_primary = k;
