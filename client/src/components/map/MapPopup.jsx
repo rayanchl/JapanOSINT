@@ -12,6 +12,7 @@ import fetchImageObjectUrl from '../../utils/authedImage.js';
 import CameraStills from './CameraStills.jsx';
 import { cameraIdForProperties } from '../../utils/cameraStills.js';
 import ErrorBoundary from '../ui/ErrorBoundary.jsx';
+import AddToWallButton from '../../world/cameras/AddToWallButton.jsx';
 
 /**
  * Fetch a reverse-geocoded address label for a feature, using the server's
@@ -1051,6 +1052,7 @@ export default function MapPopup({ feature, layerType, layerDef: catalogDef, onC
             * (casesapi.c build_snapshot), so the label is what a case shows. */}
           <SaveStarButton size="sm" item={{ kind: refKind, refId, layerId: layerType, displayName: refTitle, lat: refLat, lon: refLon, properties }} />
           <PinToCaseButton refType={refKind} refId={refId} label={refTitle}>Pin</PinToCaseButton>
+          <AddToWallButton feature={feature} layerType={layerType} />
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-200 p-0.5 rounded hover:bg-osint-border/40"

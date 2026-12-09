@@ -242,6 +242,12 @@ const ALLOWED_CLIENT_LAYER_DEFINITIONS = [
   "wikipediaJaRecent",
   "windTurbines",
   "wineriesCraftbeer",
+  // Client-rendered weather toggles (endpoint: null, like plateauBuildings):
+  // never fetched from /api/data, the map feature reads public tiles / the
+  // engine wind route itself (world/features/{rainRadar,windLayer,liveClouds}).
+  "worldClouds",
+  "worldRainRadar",
+  "worldWind",
   "yahooNewsJpRss",
   "yahooRealtime"
 ];
