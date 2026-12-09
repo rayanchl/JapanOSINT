@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
   LuExternalLink, LuArrowRight, LuCheck, LuDatabase, LuUserRound,
@@ -402,7 +402,7 @@ function ResultBlock({ call, snap, anchorId, flash }) {
 }
 
 export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
-  const calls = snap?.results?.services || [];
+  const calls = useMemo(() => snap?.results?.services || [], [snap]);
   const ctx = useLinkContext();
   const [open, setOpen] = useState(defaultOpen);
   const [flash, setFlash] = useState(null);
@@ -412,19 +412,22 @@ export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
     calls.forEach((c, i) => { const n = serviceDisplayName(c.name); if (!m.has(n)) m.set(n, i); });
     return m;
   }, [calls]);
-  const lastReveal = useRef(null);
+  // A service card asked to show its result: open the panel and mark the
+  // block (adjusted while rendering, not in an effect)…
+  const [seenReveal, setSeenReveal] = useState(null);
+  const reveal = ctx?.reveal;
+  if (reveal && reveal !== seenReveal) {
+    setSeenReveal(reveal);
+    const i = firstIdx.get(reveal.name);
+    if (i !== undefined) { setOpen(true); setFlash(i); }
+  }
+  // …then scroll to it once the panel has unfolded, and let the ring fade.
   useEffect(() => {
-    const r = ctx?.reveal;
-    if (!r || r === lastReveal.current) return undefined;
-    lastReveal.current = r;
-    const i = firstIdx.get(r.name);
-    if (i === undefined) return undefined;
-    setOpen(true);
-    setFlash(i);
-    const t1 = setTimeout(() => document.getElementById(`${base}-${i}`)?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), 320);
+    if (flash === null) return undefined;
+    const t1 = setTimeout(() => document.getElementById(`${base}-${flash}`)?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), 320);
     const t2 = setTimeout(() => setFlash(null), 2000);
     return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [ctx?.reveal, firstIdx, base]);
+  }, [flash, base]);
   if (!calls.length) return null;
   const withPayload = calls.filter((c) => formatPayload(c.data)).length;
   return (

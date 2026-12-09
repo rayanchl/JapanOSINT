@@ -50,7 +50,8 @@ export function ClaudeSpinner({ className, label = 'running' }) {
 export function useHeldValue(value, minMs = 900) {
   const [shown, setShown] = useState(value);
   const [fading, setFading] = useState(false);
-  const lastChange = useRef(Date.now());
+  const lastChange = useRef(0);
+  useEffect(() => { lastChange.current = Date.now(); }, []);
   useEffect(() => {
     if (value === shown) return undefined;
     const wait = heldDelay(lastChange.current, Date.now(), minMs);
