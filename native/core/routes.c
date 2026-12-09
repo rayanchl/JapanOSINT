@@ -232,6 +232,15 @@ static const route_row ROUTES[] = {
   /* May run a collector on a cold cache; the run gate is applied there. */
   R(RM_ANY,  "/api/data/:id",            RG_AUTH,   RR_WORKER, 0, "layer-data"),
   R(RM_ANY,  "/api/transit*",            RG_AUTH,   RR_WORKER, 0, "transit"),
+
+  /* ---- /api/world mobility lookups (core/worldmobapi.c) --------------- */
+  /* aircraft card + camera viewer: upstream lookups run off the loop; the
+   * details read is one indexed SELECT per id (<=200). */
+  R(RM_GET,  "/api/world/aviation/live",     RG_AUTH, RR_WORKER, 0, "world-aviation-live"),
+  R(RM_GET,  "/api/world/aviation/aircraft", RG_AUTH, RR_WORKER, 0, "world-aviation-aircraft"),
+  R(RM_GET,  "/api/world/aviation/route",    RG_AUTH, RR_WORKER, 0, "world-aviation-route"),
+  R(RM_GET,  "/api/world/cameras/details",   RG_AUTH, RR_LOOP,   0, "world-cameras-details"),
+  R(RM_GET,  "/api/world/cameras/resolve",   RG_AUTH, RR_WORKER, 0, "world-cameras-resolve"),
 };
 
 #define NROUTES (sizeof ROUTES / sizeof ROUTES[0])

@@ -20,6 +20,13 @@ typedef int (*ws_on_msg)(const char *data, size_t len, void *ud);
 int ws_collect(const char *url, const char *const *headers,
                int window_ms, int max_msgs, ws_on_msg cb, void *ud);
 
+/* ws_collect, plus one text frame sent right after the handshake (a
+ * subscribe message, e.g. aisstream.io's {"APIKey":...}). `first_msg` NULL is
+ * exactly ws_collect. A send that fails returns -1 like a failed handshake. */
+int ws_collect_send(const char *url, const char *const *headers,
+                    const char *first_msg, int window_ms, int max_msgs,
+                    ws_on_msg cb, void *ud);
+
 /* Messages the LAST ws_collect() on this thread dropped for exceeding
  * $JO_WS_MAX_MSG_BYTES (default 16 MB). They were never delivered, so a
  * caller that wants to disclose a shortfall (rule 2) reads this after the

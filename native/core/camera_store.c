@@ -176,7 +176,11 @@ int camera_upsert(db_handle *db, intel_sink *sink, cJSON *feature,
   if (!m_oper) m_oper = str_or_null(p, "operator");
   const char *m_ctry  = str_or_null(pp, "country");
   if (!m_ctry) m_ctry = str_or_null(p, "country");
-  if (!m_ctry) m_ctry = "JP";
+  /* The Japan-era channels' own feature builders omit `country`; for them JP
+   * is what the JS did. A world channel (cam_make_feature_cc) that sends the
+   * key as an explicit null is saying "not known" — that stays null rather
+   * than being labelled Japanese (2026-12-09, OSIRIS camera regions). */
+  if (!m_ctry && !cJSON_GetObjectItem(p, "country")) m_ctry = "JP";
 
   char now_iso[40]; jo_iso_now(now_iso, sizeof now_iso);
   const char *m_first = str_or_null(pp, "first_seen_at");
