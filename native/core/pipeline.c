@@ -429,10 +429,8 @@ static int prompt_records_per_service(void) {
  * order) unless `pr` is a live ranker (core/prompt_rank.h), in which case the
  * ones most similar to the query — and the view says which rule chose them.
  * `pr` NULL is the positional path byte for byte. */
-static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr) {
-  cJSON *wrap = cJSON_CreateObject();
+static cJSON *results_view_tree(const cJSON *results, prompt_rank *pr, int keep) {
   cJSON *svcs = cJSON_Duplicate(results, 1);
-  int keep = prompt_records_per_service();
   cJSON *svc;
   cJSON_ArrayForEach(svc, svcs) {
     cJSON *data = cJSON_GetObjectItem(svc, "data");
@@ -442,7 +440,7 @@ static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr) {
     cJSON_AddNumberToObject(data, "records_shown", total > keep ? keep : total);
     if (total > keep) {
       int ranked = 0;
-      int by_sim = prompt_rank_select(pr, recs, keep, &ranked);
+      int by_sim = keep > 0 ? prompt_rank_select(pr, recs, keep, &ranked) : 0;
       for (int i = cJSON_GetArraySize(recs) - 1; i >= keep; i--)
         cJSON_DeleteItemFromArray(recs, i);
       cJSON_AddBoolToObject(data, "prompt_truncated", 1);
@@ -459,14 +457,103 @@ static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr) {
               "served by /api/search/results");
       } else
         cJSON_AddStringToObject(data, "prompt_truncated_note",
-          "only the first records are shown here; ALL record_count records were "
-          "fetched, stored and are served by /api/search/results");
+          keep == 0
+            ? "no records are shown here, for lack of room in the prompt; ALL "
+              "record_count records were fetched, stored and are served by "
+              "/api/search/results"
+            : "only the first records are shown here; ALL record_count records "
+              "were fetched, stored and are served by /api/search/results");
     }
   }
-  cJSON_AddItemToObject(wrap, "services", svcs);
-  char *out = cJSON_PrintUnformatted(wrap);
-  cJSON_Delete(wrap);
+  return svcs;
+}
+
+/* What results_view_for_prompt() had to give up to fit, for the stage note. */
+typedef struct {
+  int keep;          /* records per service actually shown */
+  int keep_wanted;   /* JO_PROMPT_RECORDS_PER_SERVICE */
+  int omitted;       /* services left out of the view entirely */
+  int services;      /* services in the results */
+  size_t bytes, max_bytes;
+} view_fit;
+
+/* The per-service bound alone does not bound the VIEW: every follow-up round
+ * adds services, and 8 records of each grew past the server's context by round
+ * 2 — the round's menu was squeezed to its 2,048-byte floor, the prompt still
+ * did not fit, and llama-server answered 400 for the round and for the
+ * synthesis (seen 2026-12-09). So with a measured `max_bytes` the view is
+ * fitted to it, giving up in this order, each step stated in-band:
+ *   1. fewer records per service (8, 4, 2, 1);
+ *   2. no records, only each service's own counts and status;
+ *   3. services left out, the latest first, with how many were left out.
+ * max_bytes 0 = unknown context: the per-service bound only, as before. */
+static char *results_view_for_prompt(const cJSON *results, prompt_rank *pr,
+                                     size_t max_bytes, view_fit *fit) {
+  view_fit lf;
+  if (!fit) fit = &lf;
+  memset(fit, 0, sizeof *fit);
+  fit->keep_wanted = prompt_records_per_service();
+  fit->services = cJSON_GetArraySize(results);
+  fit->max_bytes = max_bytes;
+  char *out = NULL;
+  for (int keep = fit->keep_wanted;; keep = keep > 1 ? keep / 2 : 0) {
+    cJSON *wrap = cJSON_CreateObject();
+    cJSON *svcs = results_view_tree(results, pr, keep);
+    cJSON_AddItemToObject(wrap, "services", svcs);
+    int omitted = 0;
+    for (;;) {
+      if (omitted) {
+        cJSON_DeleteItemFromObject(wrap, "services_not_shown");
+        cJSON_DeleteItemFromObject(wrap, "services_not_shown_note");
+        cJSON_AddNumberToObject(wrap, "services_not_shown", omitted);
+        cJSON_AddStringToObject(wrap, "services_not_shown_note",
+          "the prompt has no room for every service that ran: the most recent "
+          "ones are left out of this view; ALL their records were fetched, "
+          "stored and are served by /api/search/results");
+      }
+      free(out);
+      out = cJSON_PrintUnformatted(wrap);
+      if (!out || max_bytes == 0 || strlen(out) <= max_bytes) break;
+      if (keep > 0) break;                       /* shrink records first */
+      int n = cJSON_GetArraySize(svcs);
+      if (n == 0) break;                         /* nothing left to give up */
+      cJSON_DeleteItemFromArray(svcs, n - 1);
+      omitted++;
+    }
+    cJSON_Delete(wrap);
+    fit->keep = keep;
+    fit->omitted = omitted;
+    if (!out || max_bytes == 0 || strlen(out) <= max_bytes || keep == 0) break;
+  }
+  fit->bytes = out ? strlen(out) : 0;
   return out;
+}
+
+/* A stage note when the view had to give up more than the per-service bound. */
+static void note_view_fit(osint_request *rp, const char *stage,
+                          const view_fit *f) {
+  if (f->keep >= f->keep_wanted && !f->omitted) return;
+  char d[400];
+  snprintf(d, sizeof d,
+    "the gathered results did not fit the model's context (%zu-byte budget): "
+    "the prompt shows %d record%s per service instead of %d%s%d of %d "
+    "services left out; every record is still stored and shown in the results",
+    f->max_bytes, f->keep, f->keep == 1 ? "" : "s", f->keep_wanted,
+    f->omitted ? ", and " : ", ", f->omitted, f->services);
+  progress_stage_note(rp, stage, "results_view_bounded", d);
+  fprintf(stderr, "[pipeline] %s: %s\n", stage, d);
+}
+
+/* The byte budget for the results view inside a prompt built by `build` with
+ * an empty view: what the server's context leaves after that preamble, times
+ * `share` percent (a round keeps the rest for its menu). 0 = unknown. */
+static size_t results_view_budget(llm_client *llm, int reserve_tokens,
+                                  size_t preamble, int share) {
+  size_t ctx_chars = llm_ctx_chars(llm, reserve_tokens);
+  if (ctx_chars == 0) return 0;
+  long room = (long)ctx_chars - (long)preamble - 512;
+  if (room < 1024) room = 1024;     /* tiny, but the view says what it left out */
+  return (size_t)(room * share / 100);
 }
 
 static void run_tasks(osint_request *rp, db_handle *db, llm_client *llm,
@@ -1488,7 +1575,17 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
     int pct = 60 + round * 6; if (pct > 85) pct = 85;
     progress_set_phase(rp, "followup_analyzing", pct);
 
-    char *rj = results_view_for_prompt(results, prank);   /* labelled, bounded view */
+    /* The results take at most 60% of what the context leaves, so the
+     * round's menu (measured against this view in round_menu_build) keeps
+     * the rest. */
+    char stage_r[32];
+    snprintf(stage_r, sizeof stage_r, "followup_round_%d", round);
+    char *rprobe = prompt_phase2(query, "", "");
+    size_t rbudget = results_view_budget(llm, 2048, rprobe ? strlen(rprobe) : 0, 60);
+    free(rprobe);
+    view_fit rfit;
+    char *rj = results_view_for_prompt(results, prank, rbudget, &rfit);
+    note_view_fit(rp, stage_r, &rfit);
     round_menu rm;
     round_menu_build(&rm, db, llm, request_id, round, query, rj, qents,
                      discovered);
@@ -1617,7 +1714,15 @@ void osint_pipeline_run(db_handle *shared_db, llm_client *llm,
    * schema. Any failure falls back to the counts template. */
   char *synth_llm = NULL;
   {
-    char *rj = results_view_for_prompt(results, prank);   /* labelled, bounded view */
+    /* The synthesis had no budget at all: the same view as the rounds, sent
+     * whatever its size. Fitted to the context now, 1024 tokens kept for the
+     * answer (the max_tokens below). */
+    char *sprobe = prompt_synthesis(query, "");
+    size_t sbudget = results_view_budget(llm, 1024, sprobe ? strlen(sprobe) : 0, 90);
+    free(sprobe);
+    view_fit sfit;
+    char *rj = results_view_for_prompt(results, prank, sbudget, &sfit);
+    note_view_fit(rp, "synthesis", &sfit);
     char *ps = rj ? prompt_synthesis(query, rj) : NULL;
     free(rj);
     char *ms = ps ? prompt_to_messages(ps) : NULL;
