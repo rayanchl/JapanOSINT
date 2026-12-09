@@ -37,7 +37,7 @@ static size_t make_msg(unsigned char *b, int param, const long *X, int count,
   put_sm(b, p + 46, 90000000LL, 4); put_sm(b, p + 50, 0, 4);
   put_u(b, p + 63, 1000000, 4); put_u(b, p + 67, 1000000, 4); b[p + 71] = 0; p += 72;
   /* S4 */ put_u(b, p, 34, 4); b[p + 4] = 4; b[p + 9] = 2; b[p + 10] = (unsigned char)param; p += 34;
-  /* S5: template 5.3, one group, width 6 bits, order 1, 2 extra octets */
+  /* S5: template 5.3, one group, width 7 bits, order 1, 2 extra octets */
   long d[16]; long minsd = 0;
   for (int i = 1; i < count; i++) { d[i] = X[i] - X[i - 1]; if (i == 1 || d[i] < minsd) minsd = d[i]; }
   put_u(b, p, 49, 4); b[p + 4] = 5; put_u(b, p + 5, (uint64_t)count, 4);
@@ -45,7 +45,7 @@ static size_t make_msg(unsigned char *b, int param, const long *X, int count,
   put_u(b, p + 11, 0, 4);                 /* R = 0.0f */
   put_sm(b, p + 15, 0, 2); put_sm(b, p + 17, 1, 2);
   b[p + 19] = 8; b[p + 22] = 0;
-  put_u(b, p + 31, 1, 4); b[p + 35] = 6; b[p + 36] = 0;
+  put_u(b, p + 31, 1, 4); b[p + 35] = 7; b[p + 36] = 0;
   put_u(b, p + 37, (uint64_t)count, 4); b[p + 41] = 0;
   put_u(b, p + 42, (uint64_t)count, 4); b[p + 46] = 0; b[p + 47] = 1; b[p + 48] = 2;
   p += 49;
@@ -55,11 +55,11 @@ static size_t make_msg(unsigned char *b, int param, const long *X, int count,
   put_sm(b, q, X[0], 2); q += 2;
   put_sm(b, q, minsd, 2); q += 2;
   b[q++] = 0;                              /* group ref (8 bits) = 0 */
-  /* widths: 0 bits, lens: 0 bits → nothing; then `count` 6-bit values */
+  /* widths: 0 bits, lens: 0 bits → nothing; then `count` 7-bit values */
   int bit = 0; unsigned char cur = 0;
   for (int i = 0; i < count; i++) {
     long t = i == 0 ? 0 : d[i] - minsd;
-    for (int k = 5; k >= 0; k--) {
+    for (int k = 6; k >= 0; k--) {
       cur = (unsigned char)(cur | (((t >> k) & 1) << (7 - bit)));
       if (++bit == 8) { b[q++] = cur; cur = 0; bit = 0; }
     }
