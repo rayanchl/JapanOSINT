@@ -26,11 +26,12 @@
  * share "geoJSON.status.unknown"), so lib/geojson's content hash identifies it
  * — a redrawn area is a new record.
  *
- * SNAPSHOT. The map is a sequence of editions, each replacing the last. After
- * a run that read the whole edition, ctx->supersede (core/supersede.c, the
- * mechanism hpengine's `snapshot` rows use) deletes this source's records not
- * seen since the run began, so the map shows the current front, not every
- * front ever drawn on top of each other. Records an analyst referenced (case,
+ * SNAPSHOT. The map is a sequence of editions, each replacing the last.
+ * ctx->supersede (core/supersede.c, the mechanism hpengine's `snapshot` rows
+ * use) deletes this source's records not seen by the last COMPLETE run (its
+ * start is kept as the resume token "s=<epoch>"), so the map shows the
+ * current front, not every front ever drawn on top of each other — see the
+ * comment in run() for why the cut is the previous run, not this one. Records an analyst referenced (case,
  * annotation, evidence) are kept by supersede itself. A failed or empty fetch
  * supersedes nothing.
  *
@@ -148,16 +149,40 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     cJSON_AddStringToObject(p, "record_type", "frontline-feature");
     cJSON_AddStringToObject(p, "link", "https://deepstatemap.live/");
     cJSON_AddStringToObject(p, "attribution", "DeepStateMap.Live");
+    /* the map's own drawn area or marker position, not a survey fix */
+    cJSON_AddStringToObject(p, "geo_precision", "publisher-drawn");
     cJSON_AddStringToObject(p, "source", "deepstatemap");
+  }
+  /* Retire the editions older than the LAST complete run, before emitting
+   * this one. Why not "older than this run": the scheduler batches writes and
+   * flushes them only after run() returns (core/scheduler.c,
+   * intel_sink_flush), so this run's rows still carry the previous
+   * last_seen_at here, and superseding on this run's start deleted rows that
+   * the flush then re-inserted (measured: 125 areas churned on a re-run of an
+   * unchanged snapshot). Every row of the previous complete run IS flushed by
+   * now, so its start is a safe cut: what goes is exactly what that run did
+   * not see. Cost: a replaced area lingers one interval (1 h). */
+  long long prev = 0;
+  if (ctx->resume_in && sscanf(ctx->resume_in, "s=%lld", &prev) == 1 && prev > 0 &&
+      ctx->supersede) {
+    long long del = ctx->supersede(ctx, prev);
+    if (del > 0) fprintf(stderr, "[" DS_ID "] superseded %lld rows of older snapshots\n", del);
   }
   int n = geojson_emit_features(sink, DS_ID, feats);
   cJSON_Delete(doc);
   fprintf(stderr, "[" DS_ID "] emitted %d of %d features\n", n, total);
   if (n < 0) return -1;
-  /* The edition was read whole: retire the previous one. */
-  if (n > 0 && n == total && ctx->supersede) {
-    long long del = ctx->supersede(ctx, cycle_start);
-    if (del > 0) fprintf(stderr, "[" DS_ID "] superseded %lld rows of the previous snapshot\n", del);
+  /* Only a run that read the whole edition becomes the next cut. */
+  if (ctx->resume_out) {
+    if (n > 0 && n == total) {
+      char tok[40];
+      snprintf(tok, sizeof tok, "s=%lld", cycle_start);
+      ctx->resume_out(ctx, tok);
+    } else if (prev > 0) {
+      char tok[40];
+      snprintf(tok, sizeof tok, "s=%lld", prev);   /* keep the last good cut */
+      ctx->resume_out(ctx, tok);
+    }
   }
   return 0;
 }

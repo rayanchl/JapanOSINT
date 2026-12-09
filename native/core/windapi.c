@@ -32,6 +32,7 @@
 #endif
 #include "windapi.h"
 #include "httpclient.h"
+#include "../lib/joclock.h"
 #include <math.h>
 #include <pthread.h>
 #include <stdarg.h>
@@ -51,11 +52,7 @@
 
 /* ── small helpers ─────────────────────────────────────────────────────── */
 
-static void iso_of(time_t t, char *out, size_t n) {
-  struct tm tm;
-  gmtime_r(&t, &tm);
-  strftime(out, n, "%Y-%m-%dT%H:%M:%S.000Z", &tm);
-}
+static void iso_of(time_t t, char *out, size_t n) { jo_iso_fmt(t, 0, out, n); }
 
 /* "YYYY-MM-DDTHH:MM[:SS[.fff]][Z]" (UTC) → epoch, or -1. */
 static time_t iso_parse(const char *s) {

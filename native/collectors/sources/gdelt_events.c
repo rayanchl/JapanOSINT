@@ -188,6 +188,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   /* priorSliceUrls: latest + walk back i*15min on the 14-digit stamp. */
   cJSON *features = cJSON_CreateArray();
+  int slices_read = 0;
   char *stamp = latest + L - 15 - 14;          /* 14 digits before .export */
   struct tm tm0; memset(&tm0, 0, sizeof tm0);
   int have_t0 = (strptime(stamp, "%Y%m%d%H%M%S", &tm0) != NULL);
@@ -212,9 +213,18 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     free(zip);
     if (!csv) continue;
     rows_to_features(csv, features);
+    slices_read++;
     free(csv);
   }
 
+  /* No slice could be read (GDELT lists an export in lastupdate.txt before
+   * the file is served: measured 2026-12-09, the three newest slices 404):
+   * a FAILED fetch, not an empty quarter-hour (rule 1). */
+  if (slices_read == 0) {
+    cJSON_Delete(features);
+    fprintf(stderr, "[gdelt-events] no export slice could be read\n");
+    return -1;
+  }
   int n = geojson_emit_features(sink, "gdelt-events", features);
   cJSON_Delete(features);
   fprintf(stderr, "[gdelt-events] emitted %d\n", n);

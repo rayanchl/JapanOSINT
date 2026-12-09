@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-540 variables. A first-boot subset, with example values, is in `.env.example`.
+541 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -56,8 +56,9 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `CERTSTREAM_WINDOW_MS` | `10000` | `1..INT_MAX` | `collectors/sources/certstream_jp.c` |
 | `CHAINALYSIS_API_KEY` |  |  | `collectors/pivot/table/hp3b70_keyed.c` |
 | `CHILECOMPRA_TICKET` |  |  | `collectors/sources/reg2_cl_mercadopublico.c` |
+| `CINII_APPID` |  |  | `collectors/sources/platform_families.c` |
 | `CIRCL_AUTH` |  |  | `collectors/sources/domains_world.c` |
-| `CLOUDFLARE_API_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |
+| `CLOUDFLARE_API_TOKEN` |  |  | `collectors/pivot/table/hp3b31_survnet.c`, `collectors/sources/hz_cloudflare_radar_world.c` |
 | `CL_MERCADOPUBLICO_TICKET` |  |  | `collectors/pivot/table/hp_americas_deep.c` |
 | `COMPANIES_HOUSE_API_KEY` |  |  | `collectors/sources/people_finder.c`, `collectors/sources/reg_uk_companies.c` |
 | `COMTRADE_API_KEY` |  |  | `collectors/pivot/table/hp3b31_intlbody.c` |
@@ -431,7 +432,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `OPENALEX_API_KEY` |  |  | `collectors/feed/generated/hp16_jp_research_1.c`, `collectors/feed/generated/hp16_us_research_1.c`, `collectors/pivot/table/hp3b22_deeparchive.c` and 6 more |
 | `OPENAPIRO_KEY` |  |  | `collectors/sources/reg_ro.c` |
 | `OPENAPI_RO_KEY` |  |  | `collectors/sources/reg_ro.c` |
-| `OPENAQ_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survsensor.c` |
+| `OPENAQ_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survsensor.c`, `collectors/sources/airquality_world.c` |
 | `OPENAQ_KEY` |  |  | `collectors/sources/airquality_world.c` |
 | `OPENCAGE_KEY` |  |  | `collectors/sources/geopremium_world.c` |
 | `OPENCELLID_API_KEY` |  |  | `collectors/pivot/table/hp3b31_survnet.c` |

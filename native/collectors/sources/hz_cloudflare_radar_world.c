@@ -36,7 +36,8 @@
 #include <string.h>
 #include "_credential_notice.inc"
 
-#define CF_RADAR "https://api.cloudflare.com/client/v4/radar"
+#define CF_HOST  "https://api.cloudflare.com"
+#define CF_RADAR CF_HOST "/client/v4/radar"
 
 static const char *const CF_ENV[] = { "CLOUDFLARE_API_TOKEN", NULL };
 
@@ -55,7 +56,7 @@ static cJSON *cf_get(const source_ctx *ctx, const char *url, const char *svc,
   cJSON *ok = cJSON_GetObjectItem(doc, "success");
   if (cJSON_IsFalse(ok)) {
     cJSON *errs = cJSON_GetObjectItem(doc, "errors");
-    cJSON *e0 = cJSON_IsArray(errs) ? cJSON_GetArrayItem(errs, 0) : NULL;
+    cJSON *e0 = cJSON_IsArray(errs) ? cJSON_GetArrayItem(errs, 0) : NULL; /* exhaustive-ok: the first error message is logged; the refusal itself fails the run */
     const char *msg = e0 ? jo_sv(e0, "message") : NULL;
     fprintf(stderr, "[%s] Radar refused: %s\n", svc, msg ? msg : "(no message)");
     cJSON_Delete(doc);
@@ -92,7 +93,7 @@ static int cf_outage_page(const source_ctx *ctx, intel_sink *sink, const char *s
       cJSON *l; size_t off = 0;
       cJSON_ArrayForEach(l, locs) if (cJSON_IsString(l) && off + 4 < sizeof cc)
         off += (size_t)snprintf(cc + off, sizeof cc - off, "%s%s", off ? "," : "", l->valuestring);
-      cJSON *first = cJSON_GetArrayItem(locs, 0);
+      cJSON *first = cJSON_GetArrayItem(locs, 0); /* exhaustive-ok: country_iso2 is a filter convenience; every location stays in props.locations */
       if (cJSON_IsString(first))
         cJSON_AddStringToObject(props, "country_iso2", first->valuestring);
     }
@@ -132,7 +133,7 @@ static int cf_outages(const source_ctx *ctx, intel_sink *sink, const char *token
   /* limit/offset is a pair lib/pagewalk advances; it discloses a ceiling or
    * a failed later page as a collector-truncation-notice. */
   int n = pw_walk(ctx, sink, "cloudflare-radar-outages",
-                  CF_RADAR "/annotations/outages?dateRange=7d&format=json&limit=100&offset=0",
+                  CF_RADAR "/annotations/outages?dateRange=7d&format=json&limit=100&offset=0", /* exhaustive-ok: pw_walk advances limit/offset to the end and discloses a ceiling */
                   cf_fetch, cf_outage_page, (void *)token);
   if (n < 0) return -1;
   fprintf(stderr, "[cloudflare-radar-outages] emitted %d\n", n);
@@ -142,14 +143,14 @@ static int cf_outages(const source_ctx *ctx, intel_sink *sink, const char *token
 static int cf_origins(const source_ctx *ctx, intel_sink *sink, const char *token) {
   const char *svc = "cloudflare-radar-l3-origins";
   cJSON *doc = NULL;
-  cJSON *res = cf_get(ctx,
+  cJSON *res = cf_get(ctx, /* exhaustive-ok: a top-N ranking with no offset or next link; limit=250 covers every country */
     CF_RADAR "/attacks/layer3/top/locations/origin?dateRange=1d&format=json&limit=250", /* exhaustive-ok: a top-N ranking with no offset; 250 exceeds the number of ISO countries */
     svc, token, &doc);
   if (!res) return -1;
   cJSON *rows = cJSON_GetObjectItem(res, "top_0");
   cJSON *meta = cJSON_GetObjectItem(res, "meta");
   cJSON *dr = meta ? cJSON_GetObjectItem(meta, "dateRange") : NULL;
-  cJSON *dr0 = cJSON_IsArray(dr) ? cJSON_GetArrayItem(dr, 0) : NULL;
+  cJSON *dr0 = cJSON_IsArray(dr) ? cJSON_GetArrayItem(dr, 0) : NULL; /* exhaustive-ok: a top-N answer carries one dateRange (its window) */
   const char *end = dr0 ? jo_sv(dr0, "endTime") : NULL;
   int emitted = 0;
   cJSON *r;
