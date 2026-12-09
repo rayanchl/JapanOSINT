@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LuRefreshCw, LuChevronDown, LuChevronRight } from 'react-icons/lu';
+import { LuChevronDown, LuChevronRight } from 'react-icons/lu';
 import { useApi } from '../../hooks/useApi.js';
-import { Page, Card, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, cx } from '../ui/kit.jsx';
+import { Page, Card, Pill, Button, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, cx, RefreshButton, SearchInput, LinkButton } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { fmtCount, statusTone } from '../../utils/sourceFormat.js';
 
@@ -178,15 +178,16 @@ export default function CollectorsPage() {
   const toggle = (k) => setClosed((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
 
   return (
-    <Page wide title="Collectors"
-      subtitle={<span>Every source sits in exactly one collector, every collector under one heading · <Link to="/console/sources" className="text-accent hover:underline">all sources</Link></span>}
-      actions={<div className="flex gap-2">
-        <Button size="sm" onClick={() => { setAllOpen((v) => !v); setClosed(new Set()); }}>{allOpen ? 'collapse all' : 'expand all'}</Button>
-        <Button size="sm" onClick={() => reload()} title="Reload"><LuRefreshCw size={12} /></Button>
-      </div>}
+    <Page title="Collectors"
+      subtitle="Every source sits in exactly one collector, every collector under one heading."
+      actions={<>
+        <LinkButton to="/console/sources">All sources</LinkButton>
+        <Button onClick={() => { setAllOpen((v) => !v); setClosed(new Set()); }}>{allOpen ? 'Collapse all' : 'Expand all'}</Button>
+        <RefreshButton onClick={() => reload()} label="Reload collectors" />
+      </>}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <Input className="flex-1 min-w-[200px]" placeholder="filter groups and collectors (key, label, 日本語, description)…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchInput aria-label="Filter collectors" placeholder="filter groups and collectors (key, label, 日本語, description)…" value={q} onChange={(e) => setQ(e.target.value)} />
         <Segmented value={sort} onChange={setSort} options={[{ value: 'sources', label: 'most sources' }, { value: 'items', label: 'most items' }, { value: 'fetched', label: 'last fetched' }, { value: 'name', label: 'name' }]} />
       </div>
       {loading && rows.length === 0 && <LoadingState label="Loading collectors…" />}

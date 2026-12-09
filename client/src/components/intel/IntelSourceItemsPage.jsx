@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams, Link, useParams } from 'react-router-dom';
+import { useSearchParams, useParams } from 'react-router-dom';
 import RunControl from '../sources/RunControl.jsx';
 import { useApi } from '../../hooks/useApi.js';
 import { errorMessage } from '../../api/client.js';
 import { useIntelItems, SINCE_PRESETS, useSinceIso } from '../../hooks/useIntel.js';
 import { useRecordSearch } from '../../api/searchHistory.js';
 import { downloadExport } from '../../hooks/useCases.js';
-import { Page, Card, Pill, Button, Input, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, KV, cx, toast } from '../ui/kit.jsx';
+import { Page, Card, Pill, Button, Input, Segmented, Toggle, ErrorNotice, EmptyState, LoadingState, BoundNote, KV, cx, toast, SearchInput, LinkButton } from '../ui/kit.jsx';
 import IntelItemRow from './IntelItemRow.jsx';
 import { isSafeUrl } from '../../utils/safeUrl.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
@@ -72,10 +72,15 @@ export default function IntelSourceItemsPage() {
   };
 
   return (
-    <Page wide
+    <Page
       title={<span className="flex items-center gap-2 flex-wrap">{source?.name || id}{source?.name_ja && source.name_ja !== source.name && <span className="text-sm text-osint-muted font-normal">{source.name_ja}</span>}</span>}
-      subtitle={<span><Link to="/console/sources" className="hover:text-accent">← all sources</Link> · <span className="font-mono">{id}</span> · <Link to={`/console/sources/${encodeURIComponent(id)}`} className="text-accent hover:underline">how this source works →</Link>{source?.description ? ` — ${source.description}` : ''}</span>}
-      actions={!isBreach && source && <RunControl source={source} onDone={() => { reload(); sources.reload({ silent: true }); }} />}
+      back={{ to: '/console/sources', label: 'All sources' }}
+      subtitle={source?.description || null}
+      meta={id}
+      actions={<>
+        <LinkButton to={`/console/sources/${encodeURIComponent(id)}`}>How this source works</LinkButton>
+        {!isBreach && source && <RunControl source={source} onDone={() => { reload(); sources.reload({ silent: true }); }} />}
+      </>}
     >
       {sources.error && sources.error.status !== 404 && <ErrorNotice error={sources.error} title="Could not load source metadata" onRetry={sources.reload} />}
       {source && (
@@ -93,15 +98,15 @@ export default function IntelSourceItemsPage() {
       )}
 
       <form onSubmit={(e) => { e.preventDefault(); setQApplied(q.trim()); }} className="flex flex-wrap items-center gap-2">
-        <Input className="flex-1 min-w-[180px]" aria-label="Search within this source" placeholder="search within this source…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchInput aria-label="Search within this source" placeholder="search within this source…" value={q} onChange={(e) => setQ(e.target.value)} />
         <Button type="submit">Search</Button>
         <Segmented value={since} onChange={setSince} options={SINCE_PRESETS} />
         <Input className="w-[140px]" aria-label="Record type filter" placeholder="record_type" value={rt} onChange={(e) => setRt(e.target.value)} />
         <Toggle on={geo} onChange={setGeo} label="geolocated" />
         {qApplied && <Segmented value={sort} onChange={setSort} options={[{ value: 'newest', label: 'newest' }, { value: 'relevance', label: 'relevance' }, { value: 'trust', label: 'trust' }, { value: 'hybrid', label: 'hybrid' }]} />}
         <Segmented value={view} onChange={setView} options={[{ value: 'original', label: '原文' }, { value: 'translated', label: 'EN' }, { value: 'both', label: 'both' }]} />
-        <Button size="sm" busy={exporting} onClick={() => exportItems('csv')} title="Export every item matching these filters (GET /api/export)">Export CSV</Button>
-        <Button size="sm" busy={exporting} onClick={() => exportItems('json')}>JSON</Button>
+        <Button busy={exporting} onClick={() => exportItems('csv')} title="Export every item matching these filters (GET /api/export)">Export CSV</Button>
+        <Button busy={exporting} onClick={() => exportItems('json')}>Export JSON</Button>
       </form>
 
       {loading && items.length === 0 && <LoadingState />}

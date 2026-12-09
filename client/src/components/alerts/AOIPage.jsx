@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LuRefreshCw, LuMapPin, LuPencil, LuTrash2, LuBellRing, LuPenTool } from 'react-icons/lu';
+import { LuMapPin, LuPencil, LuTrash2, LuBellRing, LuPenTool } from 'react-icons/lu';
 import { usePaged } from '../../hooks/useCases.js';
 import { api, errorMessage } from '../../api/client.js';
 import { relativeTime, fmtAbs } from '../../utils/time.js';
@@ -9,8 +9,7 @@ import { canWriteWorkspace, readOnlyNote } from '../../auth/roles.js';
 import { useMemberNames, authorLabel } from '../../hooks/useMembers.js';
 import {
   Page, Card, Pill, Button, Input, TextArea, Field, Segmented, Sheet, ConfirmDialog, ErrorNotice, EmptyState,
-  LoadingState, BoundNote, CopyButton, toast, 
-} from '../ui/kit.jsx';
+  LoadingState, BoundNote, CopyButton, toast, RefreshButton } from '../ui/kit.jsx';
 
 /**
  * Areas of interest — port of iOS `AOIListView`.
@@ -63,7 +62,7 @@ export default function AOIPage() {
       subtitle="Saved geofences. One shape can back several alert rules; rules resolve it at match time."
       actions={(
         <>
-          <Button onClick={() => reload()} title="Refresh areas"><LuRefreshCw size={13} /></Button>
+          <RefreshButton onClick={() => reload()} label="Refresh areas" />
           {canWrite && <Button onClick={() => navigate('/?aoi=new')} title="Draw a new area on the map"><LuPenTool size={13} /> Draw on map</Button>}
           {canWrite && <Button variant="primary" onClick={() => setCreating(true)}><LuMapPin size={13} /> New area</Button>}
         </>

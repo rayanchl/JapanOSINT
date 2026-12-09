@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import { LuUsers, LuX, LuRefreshCw } from 'react-icons/lu';
+import { LuUsers, LuX } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { KeyPolicySheet } from './ApiKeysPage.jsx';
 import ReportTemplateTab from './ReportTemplateTab.jsx';
 import {
-  Page, Section, Row, Pill, Button, Input, Field, Select, Segmented,
-  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, Spinner, cx, toast,
-} from '../ui/kit.jsx';
+  Page, Section, Row, Pill, Button, Input, Field, Select,
+  ConfirmDialog, ErrorNotice, EmptyState, LoadingState, Spinner, cx, toast, RefreshButton, Tabs } from '../ui/kit.jsx';
 
 /**
  * Workspace — port of the iOS `WorkspaceSettingsTab` + `WorkspaceMembersView`.
@@ -47,8 +46,7 @@ export default function WorkspacePage() {
       subtitle={canManage
         ? 'Invite users by email and manage their roles, edit the report template, or switch workspace.'
         : 'Switch the active workspace.'}
-      actions={tabs.length > 1 ? <Segmented value={tab} onChange={setPicked} options={tabs} /> : null}
-      wide
+      tabs={tabs.length > 1 ? <Tabs label="Workspace sections" value={tab} onChange={setPicked} options={tabs} /> : null}
     >
       {!canManage && (
         <div className="text-[11px] text-osint-muted">Members need the owner or admin role; your role in this workspace is {auth.role || 'unknown'}.</div>
@@ -156,7 +154,7 @@ function MembersView() {
 
       {data && (
         <>
-          <Section label={`Members · ${members.length}`} right={<Button size="sm" variant="ghost" onClick={() => reload()}><LuRefreshCw size={12} /></Button>} padded={false}>
+          <Section label={`Members · ${members.length}`} right={<RefreshButton size="sm" onClick={() => reload()} />} padded={false}>
             {members.length === 0 ? (
               <EmptyState title="No members returned." />
             ) : (

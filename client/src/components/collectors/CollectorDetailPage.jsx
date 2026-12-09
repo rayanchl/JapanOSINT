@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LuRefreshCw } from 'react-icons/lu';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
-import { Page, Card, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV } from '../ui/kit.jsx';
+import { Page, Card, Pill, Button, Input, Segmented, ErrorNotice, EmptyState, LoadingState, BoundNote, PagedFooter, KV, RefreshButton } from '../ui/kit.jsx';
 import { relativeTime } from '../../utils/time.js';
 import { fmtCount, fmtInterval, statusTone, gradeTone } from '../../utils/sourceFormat.js';
 import { HealthBar, CollectorCard } from './CollectorsPage.jsx';
@@ -128,21 +127,22 @@ export default function CollectorDetailPage() {
     return { buckets, rest };
   }, [rows, groups]);
 
-  if (head.loading && !head.data) return <Page wide title={key}><LoadingState label="Loading collector…" /></Page>;
+  if (head.loading && !head.data) return <Page back={{ to: '/console/collectors', label: 'All collectors' }} title={key}><LoadingState label="Loading collector…" /></Page>;
   if (head.error) {
-    return <Page wide title={key} subtitle={<Link to="/console/collectors" className="hover:text-accent">← all collectors</Link>}>
+    return <Page back={{ to: '/console/collectors', label: 'All collectors' }} title={key}>
       <ErrorNotice error={head.error} title={head.error.status === 404 ? 'No registered source has this collector' : 'Could not load the collector'} onRetry={head.reload} />
     </Page>;
   }
   if (!c) return null;
 
   return (
-    <Page wide
+    <Page
+      back={{ to: '/console/collectors', label: 'All collectors' }}
       title={<span className="flex items-center gap-2 flex-wrap">{c.label || c.key}{c.label_ja && <span className="text-sm text-osint-muted font-normal">{c.label_ja}</span>}{isGroup && <Pill tone="accent" mono={false}>group of {fmtCount(children.length)} collectors</Pill>}</span>}
-      subtitle={<span className="flex flex-wrap items-center gap-x-2"><Link to="/console/collectors" className="hover:text-accent">← all collectors</Link><span>·</span><span className="font-mono">{c.key}</span>{!isGroup && c.group && <><span>·</span><span>in <Link to={`/console/collectors/${encodeURIComponent(c.group)}`} className="text-accent hover:underline">{c.group_label || c.group}</Link></span></>}</span>}
-      actions={<Button size="sm" onClick={() => head.reload()} title="Reload" aria-label="Reload"><LuRefreshCw size={12} /></Button>}
+      subtitle={c.description || null}
+      meta={<span className="flex flex-wrap items-center gap-x-2"><span>{c.key}</span>{!isGroup && c.group && <><span>·</span><span>in <Link to={`/console/collectors/${encodeURIComponent(c.group)}`} className="text-accent hover:underline">{c.group_label || c.group}</Link></span></>}</span>}
+      actions={<RefreshButton onClick={() => head.reload()} label="Reload" />}
     >
-      {c.description && <p className="text-xs text-osint-muted -mt-2">{c.description}</p>}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <Card>
           <KV pairs={[
