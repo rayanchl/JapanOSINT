@@ -173,6 +173,35 @@ LAYER("airspace-zones", "Airspace Zones", "transport",
       "airspace-boundary", "polygon",
       "cat:airspace")
 
+/* ── World mobility (OSIRIS port, 2026-12-09, branch world/engine-mobility) ──
+ *
+ * The OSIRIS aviation / maritime / transit groups. Positions of the SAME data
+ * type fuse into the existing layers through each source's declared `.layer`
+ * (matched by the unified-* rows below), so no layer is split by publisher:
+ *   world-aircraft (OpenSky + adsb.fi sweep)       -> unified-flights
+ *   aisstream-world (aisstream.io AIS)             -> unified-ais-ships
+ *   nga-world-port-index (NGA Pub 150, ~3.8k ports) -> unified-port-infra
+ *   OURAIRPORTS, OURAIRPORTS_LOOKUP (pivot hits)  -> unified-airports
+ * The two rows here are data types no layer carried before. Both sit ABOVE
+ * the unified-* and `transport` rows on purpose: PortWatch's chokepoint
+ * register has category "maritime", which unified-ais-ships (cat:maritime)
+ * would otherwise take — a fixed list of straits is not a ship position. */
+
+/* Live public-transport vehicles worldwide, from operators' GTFS-Realtime
+ * VehiclePositions feeds (one service, world_transit.c; Japan keeps its own
+ * unified-trains/buses). A vehicle point, not a stop and not a route. */
+LAYER("transit-vehicles", "Transit Vehicles (World)", "transport",
+      "transit-vehicle-position", "point",
+      "layer:transit-vehicles|id:world-transit-vehicles")
+
+/* Strategic maritime chokepoints (IMF PortWatch register: Hormuz, Malacca,
+ * Suez, Bab el-Mandeb, Panama, ...). Reference points, one per chokepoint. */
+LAYER("maritime-chokepoints", "Maritime Chokepoints", "ocean",
+      "chokepoint", "point",
+      "id:PORTWATCH_CHOKEPOINTS_DB")
+
+/* ── end world mobility ─────────────────────────────────────────────────── */
+
 /* ── Transport (the unified-* family keeps its ids — clients know them) ── */
 
 LAYER("unified-trains", "Trains", "transport",
