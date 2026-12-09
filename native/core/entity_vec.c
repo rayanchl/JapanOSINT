@@ -10,6 +10,8 @@
 #include <string.h>
 #include <strings.h>
 #include <time.h>
+#include "lib/joenv.h"
+#include "../lib/jocore.h"
 
 #define EVEC_SID "_entity_vec"
 /* Model input bound. Entity names are short; a 2 KB "address" is a parse
@@ -50,9 +52,6 @@ static char *entity_vec_text(const char *canonical, const char *romaji) {
   free(t);
   return b;
 }
-
-/* ISO-8601 UTC as "...SS.000Z" (whole seconds, a literal .000 — the
- * shape this file has always stored): jo_iso_fmt(time(NULL), 0, ...). */
 
 int entity_vec_ready(db_handle *db) {
   const vecindex_spec *s = &entity_vec_spec;
@@ -110,13 +109,12 @@ int entity_vec_tick(db_handle *db, struct http_client *http, int max_walk) {
   const char *base = vecindex_base_url();
   if (!base) return 0;
   if (max_walk <= 0) {
-    const char *e = getenv("JO_ENTITY_VEC_MAX_PER_RUN");
-    max_walk = (e && atoi(e) > 0) ? atoi(e) : 2000;
+    max_walk = jo_env_int_strict("JO_ENTITY_VEC_MAX_PER_RUN", 2000, 1, INT_MAX);
   }
   vecindex_ensure_meta(db, s);
   vecindex_ensure_side_tables(db, s);
   char now[40];
-  jo_iso_fmt(time(NULL), 0, now, sizeof now);
+  jo_iso_now_ms0(now, sizeof now);
 
   char model[256];
   if (vecindex_detect_model(http, base, model, sizeof model) != 0) {
@@ -251,7 +249,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 }
 
 static const source_def entity_vec_pod_def = {
-  .id = EVEC_SID, .collector = "_maint",
+  .id = EVEC_SID, .collector = "_maint", .kind = SOURCE_KIND_POD,
   .name = "Entity Name Index",
   .name_ja = "エンティティ名ベクトル索引",
   .description = "Embeds each entity's canonical name and romaji reading so the "

@@ -5,37 +5,31 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <pthread.h>
 
 /* ── abuse.ch Auth-Key (see header for the measured 401/200 split) ──────── */
-static char        g_abusech_hdr[160];
-static int         g_abusech_ok;
-static pthread_once_t g_abusech_once = PTHREAD_ONCE_INIT;
+/* Resolved on EVERY call, into a thread-local buffer. Never cached: the key
+ * comes through jo_getenv(), whose per-thread resolver may hand a workspace
+ * its own saved key, and a process-wide copy would show one workspace's key
+ * to every later run (and keep "no key" for the life of the process after a
+ * key is saved). The returned pointer is valid until this thread's next call. */
+static __thread char g_abusech_hdr[160];
 
-static void abusech_init(void) {
+const char *abusech_auth_header(void) {
   /* Same variable the existing key-gated abuse.ch collectors already use
    * (urlhaus-jp, threatfox-jp via threatintel_collect; threatfeeds-world and
-   * HASH_LOOKUP inline). Deliberately NOT a new name — one credential should
-   * not have two spellings. */
+   * HASH_LOOKUP inline). One credential, one spelling (plus the legacy alias). */
   const char *k = jo_getenv("ABUSE_CH_AUTH_KEY");
   if (!k || !*k) k = jo_getenv("THREATFOX_AUTH_KEY");
-  if (!k || !*k) return;
+  if (!k || !*k) return NULL;
   /* Truncation would send a corrupt key and get a confusing 401, so refuse
    * rather than half-send it. */
   int n = snprintf(g_abusech_hdr, sizeof g_abusech_hdr, "Auth-Key: %s", k);
   if (n <= 0 || (size_t)n >= sizeof g_abusech_hdr) {
     fprintf(stderr, "[abuse.ch] ABUSECH_AUTH_KEY too long (%d bytes); ignored\n", n);
     g_abusech_hdr[0] = 0;
-    return;
+    return NULL;
   }
-  g_abusech_ok = 1;
-}
-
-/* pthread_once, not a plain flag: collectors run on the scheduler's worker
- * pool and several abuse.ch sources can initialise this concurrently. */
-const char *abusech_auth_header(void) {
-  pthread_once(&g_abusech_once, abusech_init);
-  return g_abusech_ok ? g_abusech_hdr : NULL;
+  return g_abusech_hdr;
 }
 
 int threatintel_collect(const source_ctx *ctx, intel_sink *sink,

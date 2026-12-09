@@ -80,6 +80,8 @@ static const hp_source HP3_ENERGY[] = {
     .tags = "\"energy\",\"utility\",\"tariff\",\"us\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 0,
     .url = "https://api.openei.org/utility_rates?version=latest&format=json&api_key=DEMO_KEY&limit=100",
+    .id_keys = "label",
+    .page_walk = 1,
     .array_path = "items",
     .interval = 21600,
     .key_env = "JO_OPENEI_KEY",

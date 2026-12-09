@@ -34,7 +34,7 @@
 #include "fts.h"
 #include "../third_party/cJSON.h"
 #include "../third_party/sqlite3.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -42,6 +42,7 @@
 #include <time.h>
 #include <sys/time.h>
 #include "../lib/jocore.h"   /* jo_iso_now */
+#include "lib/joenv.h"
 
 /* ── output stream: bounded batches through the caller's writer ─────────── */
 
@@ -122,7 +123,6 @@ static const char *ctext(sqlite3_stmt *s, int i) {
   return sqlite3_column_type(s, i) == SQLITE_NULL
            ? NULL : (const char *)sqlite3_column_text(s, i);
 }
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 static void stamp_now(char *buf, size_t n) {          /* filename-safe */
   time_t t = time(NULL); struct tm g; gmtime_r(&t, &g);
   strftime(buf, n, "%Y%m%dT%H%M%SZ", &g);
@@ -143,13 +143,13 @@ static void fts_phrase(const char *q, char *out, size_t cap) {
   out[o] = 0;
 }
 
-/* mg_http_get_var over a raw query string. Reusing mongoose's parser (rather
+/* hs_get_var over a raw query string. Reusing the server layer's parser (rather
  * than a private percent-decoder) is what guarantees the export sees exactly
  * the values httpd.c's intel_items_run() sees for the same URL. */
 static int qs_var(const char *qs, const char *name, char *out, size_t cap) {
-  struct mg_str q = mg_str_n(qs ? qs : "", qs ? strlen(qs) : 0);
+  hs_str q = hs_nstr(qs ? qs : "", qs ? strlen(qs) : 0);
   out[0] = 0;
-  return mg_http_get_var(&q, name, out, cap);
+  return hs_get_var(&q, name, out, cap);
 }
 
 /* ── kinds / formats / plan caps ────────────────────────────────────────── */
@@ -187,7 +187,7 @@ static const char *fmt_ctype(efmt f) {
  * to bound egress, so an unrecognised value must fail closed.
  *
  * `enterprise` used to be -1, i.e. unlimited, which is not a cap at all: one
- * request walked the entire database into a socket, and the mongoose write
+ * request walked the entire database into a socket, and the connection's write
  * path then buffered the whole response in c->send, so "unlimited" was also an
  * unbounded server-side allocation. (Exports now stream from a worker with
  * socket-paced backpressure, and the inline fallback that buffered is gone —
@@ -200,9 +200,7 @@ static const char *fmt_ctype(efmt f) {
 static long plan_row_cap(const char *plan) {
   if (!plan || !*plan)              return 1000;
   if (!strcmp(plan, "enterprise")) {
-    const char *e = getenv("JO_EXPORT_MAX_ROWS");
-    long v = (e && *e) ? atol(e) : 0;
-    return v > 0 ? v : EXPORT_ENTERPRISE_CAP;
+    return jo_env_long_strict("JO_EXPORT_MAX_ROWS", EXPORT_ENTERPRISE_CAP, 1, LONG_MAX);
   }
   if (!strcmp(plan, "team"))        return 250000;
   if (!strcmp(plan, "pro"))         return 50000;
@@ -1003,7 +1001,7 @@ int export_run(db_handle *db, const tenant_ctx *t, const char *kind,
 
   /* ── epilogue ── */
   if (!o->broken) {
-    char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+    char ts[40]; jo_iso_now(ts, sizeof ts);
     if (f == F_CSV) {
       if (incomplete) {
         char note[416];

@@ -1,5 +1,6 @@
 /* lib/datetok.c -- see datetok.h. */
 #include "datetok.h"
+#include "joclock.h"
 #include <time.h>
 #include <ctype.h>
 #include <stdio.h>
@@ -132,9 +133,9 @@ static int datetok_ago(const char *spec, size_t n, time_t now_in, char *out, siz
   if (secs < 0) secs = 0;
   time_t t = now_in ? now_in : time(NULL);
   t = (long long)secs >= (long long)t ? 0 : t - (time_t)secs;   /* never before 1970 */
-  struct tm g;
-  if (!gmtime_r(&t, &g)) return 0;
-  return strftime(out, cap, "%Y-%m-%dT%H:%M:%SZ", &g) > 0;
+  if (cap < 21) return 0;               /* "YYYY-MM-DDTHH:MM:SSZ" + NUL */
+  jo_iso_fmt(t, -1, out, cap);
+  return out[0] != 0;
 }
 
 int datetok_render_any(const char *spec, size_t n, time_t now_in, int tz_min,

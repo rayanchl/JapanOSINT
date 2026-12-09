@@ -38,7 +38,7 @@ int  db_attach(db_handle *db, const char *db_path);
 
 /* db_attach() with the boilerplate every off-loop caller was getting wrong.
  *
- * THE RULE. Any thread that is not the mongoose event loop and that runs a
+ * THE RULE. Any thread that is not the event loop and that runs a
  * transaction — every emit() is BEGIN/COMMIT, so that is every thread which
  * writes intel_items — must own its connection. A transaction belongs to a
  * CONNECTION, not a thread: a detached worker sharing the loop's handle can
@@ -80,5 +80,18 @@ int  db_exec(db_handle *db, const char *sql, char **errmsg);
  * boot-migration block instead. */
 void ensure_column(db_handle *db, const char *table, const char *col,
                    const char *decl);
+
+/* The writer gate (db.c): bulk writers queue here instead of polling SQLite's
+ * lock; every connection's busy handler waits on the same gate. Hold it only
+ * around BEGIN..COMMIT, never across a fetch. */
+void db_writer_enter(void);
+void db_writer_leave(void);
+int  db_writer_waiters(void);
+/* Lock-wait limit for one connection, through the gate-aware busy handler.
+ * Use this, never PRAGMA busy_timeout (which would replace the handler). */
+void db_set_busy_ms(sqlite3 *h, long ms);
+/* The limit db_set_busy_ms last set on this handle, or -1 if none was set
+ * (SQLite cannot report it; PRAGMA busy_timeout reads 0 under a handler). */
+long db_busy_ms_get(sqlite3 *h);
 
 #endif

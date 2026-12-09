@@ -28,6 +28,8 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"us\",\"regulation\",\"rulemaking\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D={q}&per_page=100",
+    .id_keys = "document_number",
+    .page_walk = 1,
     .array_path = "results",
     .description = "Every rule, proposed rule, notice and presidential document "
       "published in the US Federal Register, with the issuing agency, "
@@ -88,6 +90,8 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"eu\",\"opendata\",\"dataset\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.europa.eu/api/hub/search/search?q={q}&limit=100",
+    .id_keys = "id",
+    .page_param = "page", .page_zero_based = 1,
     .array_path = "result.results",
     .description = "The official EU open data portal, federating the national "
       "catalogues of every member state: dataset title, publisher, "
@@ -128,6 +132,7 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"australia\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.gov.au/data/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .description = "The Australian government open data catalogue in CKAN form: "
       "dataset title, organisation, licence, update frequency and every "
@@ -140,6 +145,7 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"uk\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://ckan.publishing.service.gov.uk/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .description = "The UK government open data catalogue with publishing "
       "organisation, licence, update frequency and resource URLs for "
@@ -166,6 +172,9 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"germany\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://ckan.govdata.de/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    /* measured 2026-12-06: q=wasser reports result.count 9551, q=*:* (the whole
+     * catalogue) 170987 = 1710 pages of 100; page_max covers any query in full. */
+    .page_walk = 1, .page_max = 1800,
     .array_path = "result.results",
     .description = "The German federal open data portal, aggregating Bund, Länder "
       "and municipal publishers, with licence, publisher and resource "
@@ -178,6 +187,7 @@ static const hp_source HP3_GOV[] = {
     .tags = "\"netherlands\",\"opendata\",\"government\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.overheid.nl/data/api/3/action/package_search?q={q}&rows=100&sort=id%20asc",
+    .page_walk = 1,
     .array_path = "result.results",
     .description = "The Dutch national open data register with publisher, theme, "
       "licence and resource URLs. The Netherlands publishes unusually "

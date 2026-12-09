@@ -11,11 +11,10 @@ A source that is called must be used exhaustively: every record, every field,
 every page. This script greps for the patterns that in practice mean fetched
 data was thrown away, and reports them per file.
 
-Every finding is printed. --strict (repeatable) turns findings in the matching
-paths into a non-zero exit: `make audit-sources` gates on the hp tables and the
-generated deep-record tables, and CI fails on any finding there. The rest of
-the tree is reported, not gated — it is held at zero by review, so a new
-finding anywhere is a regression to read, not backlog.
+Every finding is printed, and ANY finding in the scanned tree makes the exit
+code non-zero (the rule is 0 for the whole tree). --strict (repeatable) only
+selects which paths the summary line counts separately (the hp tables and the
+generated deep-record tables).
 
 Before scanning anything the script runs its own fixtures (SELFTEST below)
 through every check and exits 2 if a check stopped seeing the discard it was
@@ -297,7 +296,11 @@ def _paged_macro_at(lines, n):
     row is one such call spanning a handful of lines. Stops at a blank line so
     the previous row's macro is never credited to this one.
     """
-    for i in range(n - 1, max(0, n - 25), -1):
+    # No distance limit: a row's own explanatory comment (the NY DEC row's is
+    # 48 lines) sits between the macro's opening line and its URL, and a 25-line
+    # window mistook that row for an unwalked one. The blank-line stop below is
+    # what keeps the previous row's macro from being credited.
+    for i in range(n - 1, 0, -1):
         line = lines[i - 1] if i - 1 < len(lines) else ''
         if not line.strip():
             break
@@ -683,7 +686,11 @@ def main():
     if strict_paths:
         print(f'\nstrict set ({", ".join(args.strict)}): '
               f'{len(strict_paths)} files, {strict_hits} finding(s)')
-        return 1 if strict_hits else 0
+    # The documented rule is 0 findings for the whole tree, not only the
+    # strict set: any finding fails the gate.
+    if total:
+        print(f'\nFAIL: {total} finding(s) in the scanned tree')
+        return 1
     return 0
 
 

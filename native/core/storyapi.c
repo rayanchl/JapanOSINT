@@ -13,12 +13,13 @@
 #include "story.h"
 #include "embed_pod.h"
 #include "../third_party/cJSON.h"
-#include "../third_party/mongoose.h"
+#include "httpsrv.h"
 #include "../third_party/sqlite3.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 static void add_text(cJSON *o, const char *k, sqlite3_stmt *s, int i) {
   if (sqlite3_column_type(s, i) == SQLITE_NULL) cJSON_AddNullToObject(o, k);
@@ -29,9 +30,9 @@ char *storyapi_get(db_handle *db, const char *tenant, const char *id,
                    const char *qs, int is_operator, int *status) {
   (void)is_operator;
   char lv[16] = "", ov[16] = "";
-  struct mg_str q = mg_str(qs ? qs : "");
-  mg_http_get_var(&q, "limit", lv, sizeof lv);
-  mg_http_get_var(&q, "offset", ov, sizeof ov);
+  hs_str q = hs_cstr(qs ? qs : "");
+  hs_get_var(&q, "limit", lv, sizeof lv);
+  hs_get_var(&q, "offset", ov, sizeof ov);
   int lim = atoi(lv), off = atoi(ov);
   if (lim <= 0) lim = 100;
   if (lim > 500) lim = 500;
@@ -92,10 +93,7 @@ char *storyapi_get(db_handle *db, const char *tenant, const char *id,
   else cJSON_AddNumberToObject(page, "total", (double)total);
   cJSON *meta = cJSON_AddObjectToObject(o, "meta");
   char ts[32];
-  time_t now = time(NULL);
-  struct tm tm;
-  gmtime_r(&now, &tm);
-  strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%SZ", &tm);
+  jo_iso_now_s(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddNumberToObject(meta, "tau", story_tau());
   cJSON_AddNumberToObject(meta, "window_hours", STORY_WINDOW_SEC / 3600);

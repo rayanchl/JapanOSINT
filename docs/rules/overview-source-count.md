@@ -1,0 +1,15 @@
+<!-- Current detailed rule set for: opening statement and registered source count. CLAUDE.md at the repo root is the summary; the text below is the full current rule text (moved verbatim). Dated history is in docs/history/, not here. -->
+
+# JapanOSINT — house rules
+
+Rules and pointers only. Dated measurement history lives in `docs/history/`
+(moved verbatim on 2026-11-16; each section below names its file). Where history
+contradicts this file, this file is current. Both core rules are one idea: what
+we display is exactly what we actually obtained.
+
+**Registered source count: 232,171** (measured 2026-12-08, `make source-count` on main at 85bff002 (217,176, batches 78-79 merged) plus batch 80: 14,995 CKAN datastore tables of portals the registry already reads, `collectors/pivot/table/hp3b80_ckan_{1..5}.c`, `docs/verified-sources-batch80.tsv`. This closes the CKAN datastore enumeration (batches 75-80). Before registration, 240 tables were left out as duplicates of another table on the same portal (same title, total, fields, first and last 100 records); with batches 78-79's 1,244 they are in `docs/removed-sources-2026-12-08-duplicate.tsv`. Batches 75-77 had 721 duplicates removed the same way, `docs/removed-sources-2026-12-07-duplicate.tsv`).
+That number is dated; `make source-count` and `native/tools/registry-floor.txt`
+(plus `source-floor.txt`) are authoritative. A count is a reading of one tree:
+measure after every merge and re-record both floors (`make source-floor-record
+registry-floor-record`), never add arithmetic. Ledger: `docs/SOURCE_COUNT_LEDGER.md`,
+history `docs/history/source-count-ledger-notes.md`.

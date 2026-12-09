@@ -5,6 +5,18 @@ was seeded from, what it measured and what it taught. Moved out of `CLAUDE.md`
 on 2026-10-19 so that file keeps the rules and the current number; the lessons
 that a new batch must not relearn are summarised there. Newest first.
 
+**Removed, then registered again under the same id (note added 2026-12-02).**
+Seven ids listed in `docs/removed-sources-2026-10-25-html-dead.tsv` are
+registered today: `CZ_CUZK_CADASTRE`, `EU_ECB_SUPERVISED_ENTITIES`,
+`FI_EDUSKUNTA_RECORDS`, `NO_STORTINGET_DATA`, `US_FCC_ENFORCEMENT`,
+`ZA_GOVERNMENT_GAZETTE`, `ZA_MUNICIPAL_MONEY`. That TSV records the dead
+readings of the URLs main measured; each of these seven was RE-POINTED here at a
+different URL (the C comments say "RE-POINTED 2026-10-2x (open item B2)";
+`fcc_enforcement.c` reads `/api/content.json`) and measured on the new URL, so
+the old reading is about a URL the row no longer has. Not part of the
+2026-11-30 restoration. A "removed but registered" check should read this
+paragraph, not treat the pair as a defect.
+
 **The count is MEASURED ON THE FIFTH MERGE OF MAIN** (2026-10-25, main at
 `bd8c9a4f`, 46 commits). 13 conflicts, and the one that mattered was a
 deletion: main's HTML reachability sweep removed 23 rows this branch's files

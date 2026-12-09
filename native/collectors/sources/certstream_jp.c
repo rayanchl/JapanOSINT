@@ -10,6 +10,7 @@
  * fields / filters are faithful; documented post-parity. */
 #include "source.h"
 #include "lib/ws.h"
+#include "lib/jocore.h"
 #include "_timefmt.inc"
 #include "third_party/cJSON.h"
 #include <stdio.h>
@@ -18,21 +19,12 @@
 #include <strings.h>
 #include <time.h>
 #include <sys/time.h>
+#include "lib/joenv.h"
 
 #define WS_URL "wss://certstream.calidog.io/"
 #define MAX_EVENTS 500
 
 typedef struct { cJSON *events; int msgs; } cs_ud;   /* msgs: every message received, .jp or not */
-
-static void now_iso(char *o, size_t n) {        /* new Date().toISOString() */
-  struct timeval tv; gettimeofday(&tv, NULL);
-  if (!o || n == 0) return;
-  o[0] = 0;
-  char base[32];
-  if (!jo_time_fmt((time_t)tv.tv_sec, "%Y-%m-%dT%H:%M:%S", base, sizeof base))
-    return;                          /* stays empty; the caller emits null */
-  snprintf(o, n, "%s.%03dZ", base, (int)(tv.tv_usec / 1000));
-}
 
 static const char *so(cJSON *o, const char *k) {
   cJSON *v = o ? cJSON_GetObjectItem(o, k) : NULL;
@@ -66,7 +58,7 @@ static int on_msg(const char *data, size_t len, void *udp) {
   cJSON *subj = cJSON_GetObjectItem(leaf, "subject");
   cJSON *iss  = cJSON_GetObjectItem(leaf, "issuer");
   cJSON *src  = d ? cJSON_GetObjectItem(d, "source") : NULL;
-  char iso[40]; now_iso(iso, sizeof iso);
+  char iso[40]; jo_iso_now(iso, sizeof iso);
 
   cJSON *ev = cJSON_CreateObject();
   cJSON_AddItemToObject(ev, "ts", iso[0] ? cJSON_CreateString(iso)
@@ -96,31 +88,26 @@ static int on_msg(const char *data, size_t len, void *udp) {
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   (void)ctx;
-  const char *we = jo_getenv("CERTSTREAM_WINDOW_MS");
-  int window = we ? atoi(we) : 10000;
-  if (window <= 0) window = 10000;
-  const char *hdrs[] = { NULL };
+  int window = jo_env_int_strict("CERTSTREAM_WINDOW_MS", 10000, 1, INT_MAX);
+  const char *hdrs[] = { "User-Agent: JapanOSINT/1.0", NULL };
 
   cs_ud u = { cJSON_CreateArray(), 0 };
-  int wrc = ws_collect(WS_URL, hdrs, window, MAX_EVENTS, on_msg, &u);
+  int got = ws_collect(WS_URL, hdrs, window, MAX_EVENTS, on_msg, &u);
 
   /* A stream that could not be opened, or that delivered NOTHING, is a failed
-   * run and not a quiet minute (2026-11-16). ws_collect()'s return was
-   * discarded, so both read `rc=0 records=0 stored=0 bytes=0 requests=0`:
-   *  - ws_collect() returns -1 when the handshake fails — including when the
-   *    linked libcurl has no ws/wss protocol at all (Ubuntu's libcurl 8.5.0
-   *    has none: `curl --version` lists no ws/wss, and the run returns in
-   *    1 ms). No certificate was ever going to arrive.
-   *  - the handshake can succeed and the stream stay silent: measured that
-   *    day, certstream.calidog.io answered 101 Switching Protocols and then
-   *    sent ZERO frames in 25 s. Certstream relays every CT log entry
-   *    world-wide plus heartbeats, so zero MESSAGES of any kind in the window
-   *    is the relay not sending, never "no .jp certificate this minute" —
-   *    that honest empty is msgs > 0 with no .jp match, and still returns 0.
+   * run and not a quiet minute (2026-11-16). ws_collect() returns -1 when the
+   * handshake fails - including when the linked libcurl has no ws/wss
+   * protocol at all - and the handshake can succeed while the stream stays
+   * silent (certstream.calidog.io answered 101 and then sent ZERO frames in
+   * 25 s). Certstream relays every CT log entry world-wide plus heartbeats,
+   * so zero MESSAGES of any kind in the window is the relay not sending,
+   * never "no .jp certificate this minute"; that honest empty is msgs > 0
+   * with no .jp match, and still returns 0. A frame dropped as oversize was
+   * still received (ws_last_oversize_dropped), so it is not silence either.
    * Returning -1 lets the scheduler file the collector-fetch-failure. */
-  if (wrc < 0 || u.msgs == 0) {
+  if ((got < 0 || (got == 0 && u.msgs == 0)) && ws_last_oversize_dropped() == 0) {
     fprintf(stderr, "[certstream-jp] %s (window %d ms, messages %d)\n",
-            wrc < 0 ? "websocket could not be opened (handshake failed, or "
+            got < 0 ? "websocket could not be opened (handshake failed, or "
                       "this libcurl has no ws/wss support)"
                     : "stream opened but delivered no message at all",
             window, u.msgs);
@@ -231,6 +218,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
     i++;
   }
   cJSON_Delete(u.events);
+  jo_ws_oversize_notice(sink, "certstream-jp", WS_URL, n);
   fprintf(stderr, "[certstream-jp] emitted %d\n", n);
   return n >= 0 ? 0 : -1;
 }

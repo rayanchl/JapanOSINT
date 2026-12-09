@@ -42,6 +42,8 @@
 #include <string.h>
 #include <strings.h>
 #include <time.h>
+#include "lib/joenv.h"
+#include "../lib/jocore.h"
 
 #define CC_SEP            '\x01'   /* block separator; survives html_strip()  */
 #define CC_REFKEY_MAX     512
@@ -76,12 +78,6 @@
 
 /* ── environment (read once; these sit on the per-fetch path) ─────────────── */
 
-static long long env_ll(const char *name, long long dflt, long long lo) {
-  const char *e = getenv(name);
-  if (!e || !*e) return dflt;
-  long long v = strtoll(e, NULL, 10);
-  return v >= lo ? v : dflt;
-}
 static int cc_disabled(void) {
   static int v = -1;
   if (v < 0) v = getenv("JO_NO_CONTENT_CHANGE") ? 1 : 0;
@@ -89,23 +85,23 @@ static int cc_disabled(void) {
 }
 static long long max_doc(void) {
   static long long v = -1;
-  if (v < 0) v = env_ll("JO_CCHANGE_MAX_DOC_BYTES", CC_DEFAULT_MAX_DOC, 4096);
+  if (v < 0) v = jo_env_ll_strict("JO_CCHANGE_MAX_DOC_BYTES", CC_DEFAULT_MAX_DOC, 4096, LLONG_MAX);
   return v;
 }
 static long long text_max(void) {
   static long long v = -1;
-  if (v < 0) v = env_ll("JO_CCHANGE_TEXT_MAX", CC_DEFAULT_TEXT_MAX, 1024);
+  if (v < 0) v = jo_env_ll_strict("JO_CCHANGE_TEXT_MAX", CC_DEFAULT_TEXT_MAX, 1024, LLONG_MAX);
   return v;
 }
 static long long diff_max(void) {
   static long long v = -1;
-  if (v < 0) v = env_ll("JO_CCHANGE_DIFF_MAX", CC_DEFAULT_DIFF_MAX, 512);
+  if (v < 0) v = jo_env_ll_strict("JO_CCHANGE_DIFF_MAX", CC_DEFAULT_DIFF_MAX, 512, LLONG_MAX);
   return v;
 }
 static int keep_n(void) {
   static int v = -1;
   if (v < 0) {
-    v = (int)env_ll("JO_CCHANGE_KEEP", CC_DEFAULT_KEEP, 1);
+    v = (int)jo_env_ll_strict("JO_CCHANGE_KEEP", CC_DEFAULT_KEEP, 1, LLONG_MAX);
     if (v > 100) v = 100;
   }
   return v;
@@ -113,7 +109,7 @@ static int keep_n(void) {
 static int max_age_days(void) {
   static int v = -1;
   if (v < 0) {
-    v = (int)env_ll("JO_CCHANGE_MAX_AGE_DAYS", CC_DEFAULT_AGE_DAYS, 1);
+    v = (int)jo_env_ll_strict("JO_CCHANGE_MAX_AGE_DAYS", CC_DEFAULT_AGE_DAYS, 1, LLONG_MAX);
     if (v > 3650) v = 3650;
   }
   return v;
@@ -146,13 +142,6 @@ static void sha256_norm(const char *text, char out[65]) {
   if (n < 0 || (size_t)n >= sizeof pre) n = (int)strlen(pre);
   jo_sha256_hex(pre, (size_t)n, out);
 }
-static void now_utc_sql(char out[20]) {
-  time_t t = time(NULL);
-  struct tm g;
-  gmtime_r(&t, &g);
-  strftime(out, 20, "%Y-%m-%d %H:%M:%S", &g);
-}
-/* ISO-8601 UTC, whole seconds: jo_iso_now_sec() (lib/jocore.h). */
 static unsigned fnv32(const char *s) {
   unsigned h = 2166136261u;
   while (*s) { h ^= (unsigned char)*s++; h *= 16777619u; }
@@ -812,11 +801,22 @@ char *content_change_normalize(const void *body, size_t body_len,
     /* Non-markup (JSON, CSV, plain text): keep the document's own line
      * structure, and do NOT decode entities — "&amp;" inside a JSON string is
      * literal content there, not markup. */
-    flat = malloc(body_len + 2);
+    /* JSON is tokenized on whitespace like everything else, so a compact
+     * `{"updated":"2026-01-02T03:04:05Z"}` is ONE token and its timestamp
+     * never reached the date rule: a watched JSON payload then reported a
+     * change on every fetch. For a JSON-looking document the quote is
+     * therefore a token boundary (padded with spaces; the quote itself was
+     * already stripped as punctuation by tok_core, so nothing else is lost). */
+    size_t i0 = 0;
+    while (i0 < body_len && isspace((unsigned char)raw[i0])) i0++;
+    int json = (content_type && ci_has(content_type, "json")) ||
+               (i0 < body_len && (raw[i0] == '{' || raw[i0] == '['));
+    flat = malloc(body_len * (json ? 3 : 1) + 2);
     if (!flat) return NULL;
     size_t o = 0;
     for (size_t i = 0; i < body_len; i++) {
       char c = raw[i];
+      if (json && c == '"') { flat[o++] = ' '; flat[o++] = '"'; flat[o++] = ' '; continue; }
       flat[o++] = (c == '\n' || c == '\r') ? CC_SEP : c;
     }
     flat[o] = 0;
@@ -1195,7 +1195,7 @@ static void emit_change(db_handle *db, const char *sid, const char *key,
    * one overwritten row; the second keeps a page that oscillates between two
    * states over hours from folding every visit to state B onto one item. */
   char uid[512], iso[32];
-  jo_iso_now_sec(iso, sizeof iso);
+  jo_iso_now_s(iso, sizeof iso);
   snprintf(uid, sizeof uid, "%.200s|content_change|%08x|%.12s|%lld",
            sid, fnv32(key), new_sha, (long long)time(NULL));
 
@@ -1339,7 +1339,7 @@ static int capture_inner(db_handle *db, const char *source_id,
   if (stored) { memcpy(stored, text, store_len); stored[store_len] = 0; }
 
   char ts[20];
-  now_utc_sql(ts);
+  jo_sql_now(ts, sizeof ts);
 
   if (!have_prev) {
     /* A first sighting is not a change: it establishes the baseline silently. */

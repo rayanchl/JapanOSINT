@@ -287,6 +287,7 @@ static const hp_source HP3_THREAT[] = {
     .tags = "\"threat\",\"cpe\",\"vulnerability\",\"inventory\"",
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch={q}&resultsPerPage=100",
+    .page_param = "startIndex", .page_size = 100,
     .array_path = "products",
     .description = "The Common Platform Enumeration dictionary: the canonical "
       "identifier for every vendor, product and version tracked in "

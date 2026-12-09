@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../lib/joclock.h"
 
 #define NEAR_RADIUS_DEF   2000.0
 #define NEAR_RADIUS_MAX   200000.0     /* 200 km — beyond this the bbox
@@ -294,9 +295,7 @@ static char *near_run(db_handle *db, const char *tenant, const char *near,
 
   cJSON *meta = cJSON_CreateObject();
   char ts[40];
-  { time_t t = time(NULL); struct tm g; gmtime_r(&t, &g);
-    snprintf(ts, sizeof ts, "%04d-%02d-%02dT%02d:%02d:%02dZ",
-             g.tm_year + 1900, g.tm_mon + 1, g.tm_mday, g.tm_hour, g.tm_min, g.tm_sec); }
+  jo_iso_now_s(ts, sizeof ts);
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters);
   int sem_mode = sem_on;

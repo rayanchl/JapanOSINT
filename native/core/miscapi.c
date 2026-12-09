@@ -73,7 +73,6 @@ char *miscapi_set_schedule(db_handle *db, const char *id, const char *body) {
   return miscapi_source_by_id(db, id);           /* updated row */
 }
 
-/* ISO-8601 UTC with milliseconds: jo_iso_now_ms() (lib/jocore.h). */
 
 /* GET /api/sources/:id/logs
  *
@@ -156,7 +155,7 @@ char *miscapi_source_logs(db_handle *db, const char *id, int limit, int offset) 
 
   cJSON *filters = cJSON_CreateObject();
   cJSON_AddStringToObject(filters, "source_id", id);
-  char ts[40]; jo_iso_now_ms(ts, sizeof ts);
+  char ts[40]; jo_iso_now(ts, sizeof ts);
   cJSON *meta = cJSON_CreateObject();
   cJSON_AddStringToObject(meta, "fetched_at", ts);
   cJSON_AddItemToObject(meta, "filters", filters);

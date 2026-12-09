@@ -34,17 +34,12 @@
 			</array>
 		</dict>
 	</array>
-	<!-- NSSupportsLiveActivities is deliberately ABSENT.
-	     Declaring it advertises a capability the app cannot deliver: nothing
-	     calls Activity.request(...), and the only renderer
-	     (JapanOsintWidgets/SearchLiveActivity.swift) sits in a folder with no
-	     Xcode target, so it never compiles. Re-add this key in the same change
-	     that adds the widget extension target — see ios/EXTENSION_TARGETS_TODO.md
-	     step 7. It is required on the APP target as well as the extension, or
-	     Activity.request(...) throws at runtime. -->
+	<!-- Required on the APP as well as the widget extension, or
+	     Activity.request(...) throws at runtime. Nothing calls it yet. -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<!-- Background refresh (roadmap 37). These identifiers must match the ones
-	     registered in BackgroundRefresh.swift verbatim, and the target needs the
-	     Background Modes capability (fetch + processing) enabled in Xcode. -->
+	     registered in Background/BackgroundRefresh.swift verbatim. -->
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>com.rayanchl.japanosint.refresh</string>

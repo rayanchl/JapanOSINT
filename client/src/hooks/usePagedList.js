@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { api } from '../api/client.js';
 
 /**
@@ -81,7 +81,7 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
   const [loaded, setLoaded] = useState(false);
   const seq = useRef(0);
   const shown = useRef(0);
-  shown.current = rows.length;
+  useLayoutEffect(() => { shown.current = rows.length; });
 
   const reload = useCallback(async ({ silent = false } = {}) => {
     if (!path || !enabled) { setLoading(false); return; }
@@ -103,7 +103,7 @@ export function usePagedList(path, { pageSize = 50, deps = [], key = 'id', enabl
     } finally {
       if (my === seq.current) setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo -- caller-supplied `deps` are spread by design
   }, [path, enabled, pageSize, maxPage, ...deps]);
 
   useEffect(() => { reload(); }, [reload]);
@@ -140,30 +140,36 @@ export function useMoreRows(initialRows, initialPage, urlFor, { key = 'id' } = {
   const [page, setPage] = useState(initialPage || null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreError, setMoreError] = useState(null);
-  const gen = useRef(0);
+  const [gen, setGen] = useState(0);
+  const genRef = useRef(0);
+  useLayoutEffect(() => { genRef.current = gen; });
 
-  useEffect(() => {
-    gen.current += 1;
+  // The parent reloaded (new first page): start over from it. Derived while
+  // rendering — the React-documented reset-on-prop-change pattern.
+  const [seen, setSeen] = useState({ initialRows, initialPage });
+  if (seen.initialRows !== initialRows || seen.initialPage !== initialPage) {
+    setSeen({ initialRows, initialPage });
+    setGen(gen + 1);
     setRows(initialRows || []);
     setPage(initialPage || null);
     setMoreError(null);
     setLoadingMore(false);
-  }, [initialRows, initialPage]);
+  }
 
   const loadMore = useCallback(async () => {
     if (!page?.has_more || !urlFor) return;
-    const my = gen.current;
+    const my = genRef.current;
     setLoadingMore(true);
     try {
       const j = await api.get(urlFor(nextOffset(page, rows.length)));
-      if (my !== gen.current) return;
+      if (my !== genRef.current) return;
       setRows((prev) => appendPage(prev, Array.isArray(j?.data) ? j.data : [], key));
       setPage(j?.page ?? null);
       setMoreError(null);
     } catch (e) {
-      if (my === gen.current && e?.name !== 'AbortError') setMoreError(e);
+      if (my === genRef.current && e?.name !== 'AbortError') setMoreError(e);
     } finally {
-      if (my === gen.current) setLoadingMore(false);
+      if (my === genRef.current) setLoadingMore(false);
     }
   }, [page, rows.length, urlFor, key]);
 
