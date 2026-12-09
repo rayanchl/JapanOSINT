@@ -149,11 +149,20 @@ Live checks (scratch DB): WEKO3 for a nonsense name → index total 0, 0 of
    (48 of 79 beats, by whole-file diff) is not comparable: it counted
    header and grouping differences.
 
+5. **Manifests now match the C** (2026-12-08). `tools/mirror_c_to_manifest.py`
+   rewrote 18,598 manifest lines in 197 manifests — url, mode, want, the
+   column fields and every known opt, taken from the C; prose untouched.
+   Fixing the drift tool on the way (comments that closed a row early,
+   `.headers` values containing `{key}`, omitted enums) showed 125 more
+   drifted rows and 200 rows wrongly reported NOT_IN_C. After:
+   **0 DRIFTED, 0 ANNOTATED**; 96,383 SAME, 446 differ only in prose,
+   2,831 not in the C, 4 the generator refuses. Every manifest still parses
+   clean; `make tools-selftest` passes. `docs/manifest-drift-2026-12-07.tsv`
+   is the record of the drift BEFORE the mirror.
+
 ## Open
 
-1. Mirror the 4,981 drifted rows back into their manifests where cheap, so a
-   future re-probe tests what actually ships (rule in "Batch tooling").
-2. A response cache for fused twins, so one RIPEstat answer is fetched once.
-3. More families as they appear: the pattern table is in
+1. A response cache for fused twins, so one RIPEstat answer is fetched once.
+2. More families as they appear: the pattern table is in
    `core/source_family.c`; `test_source_family.c` holds a member floor per
    family so a pattern that stops matching fails the build.
