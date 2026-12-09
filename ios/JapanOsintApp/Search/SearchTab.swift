@@ -52,7 +52,7 @@ struct SearchTab: View {
                         Button { startExpand(trimmedQuery) } label: {
                             Label(expanding ? "Asking the model…" : "More ideas", systemImage: "sparkles")
                                 .font(.caption2)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
                                 .background(Capsule().stroke(theme.accent.opacity(0.5)))
                                 .foregroundColor(theme.accent)
                         }
@@ -81,7 +81,7 @@ struct SearchTab: View {
                             .frame(maxWidth: .infinity).padding(.top, 40)
                     }
                 }
-                .padding(16)
+                .padding(Space.lg)
             }
             // The living background (see SearchAuraBackground). Not
             // `themedScreenBackground`, which paints a flat surface: the aura
@@ -200,7 +200,7 @@ struct SearchTab: View {
     }
 
     private func sectionHeader(_ t: String) -> some View {
-        Text(t.uppercased()).font(.caption2).foregroundColor(theme.textMuted)
+        SectionHeader(t)
     }
 
     private func runLink(_ item: SearchStore.Run) -> some View {
@@ -318,7 +318,7 @@ private struct SearchRunCard: View {
         // work — show a spinning indicator so progress reads as ongoing even
         // while the determinate bar dwells on a stage.
         let isWorking = !run.finished && !isError
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             HStack(spacing: 6) {
                 Text(s?.query ?? run.query).font(.subheadline).lineLimit(1)
                 Spacer()
@@ -342,7 +342,7 @@ private struct SearchRunCard: View {
                     .font(.caption2).foregroundColor(theme.textMuted)
             }
         }
-        .padding(12)
+        .padding(Space.md)
         .background(RoundedRectangle(cornerRadius: 8).fill(theme.surfaceElevated))
     }
 
@@ -376,7 +376,7 @@ struct FlowChips: View {
                         if ai { Image(systemName: "sparkles").font(.caption2) }
                         Text(s).font(.caption2).lineLimit(1)
                     }
-                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
                     .background(Capsule().stroke(ai ? theme.accent.opacity(0.5) : theme.textMuted.opacity(0.4),
                                                  style: StrokeStyle(lineWidth: 1, dash: ai ? [3] : [])))
                     .foregroundColor(ai ? theme.accent : theme.textMuted)

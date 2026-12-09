@@ -9,7 +9,7 @@ struct StationPopup: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.md) {
                 BilingualHeader(feature: feature) {
                     Text("·").font(.title3).foregroundStyle(theme.textMuted)
                     Text(LayerRegistry.displayName(forId: feature.layerId))
@@ -39,7 +39,7 @@ struct StationPopup: View {
                     CoordinateAddressView(coordinate: coord)
                 }
 
-                Divider().padding(.vertical, 4)
+                Divider().padding(.vertical, Space.xs)
 
                 DeparturesBoard(stationKey: stationKey)
             }
@@ -89,7 +89,7 @@ struct StationPopup: View {
             )
                 .layoutPriority(0)
         }
-        .padding(8)
-        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+        .padding(Space.sm)
+        .background(theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Radius.sm))
     }
 }

@@ -897,7 +897,7 @@ private struct EntityCrossLinkRow: View {
     }
 
     private func chipLine(icon: String, _ label: String, chips: [String], tone: Pill.Tone) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             Label(label, systemImage: icon)
                 .font(Typography.body(10, weight: .semibold)).foregroundStyle(theme.textMuted)
             FlowLayout(spacing: 6) {

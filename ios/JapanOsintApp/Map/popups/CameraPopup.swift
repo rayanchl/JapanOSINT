@@ -83,7 +83,7 @@ struct CameraPopup: View {
     private var metadataGrid: some View {
         VStack(spacing: 1) {
             ForEach(metadataKeys, id: \.self) { key in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: Space.sm) {
                     Text(key)
                         .font(.caption.bold())
                         .foregroundStyle(theme.textMuted)
@@ -94,11 +94,11 @@ struct CameraPopup: View {
                         foregroundStyle: AnyShapeStyle(theme.text)
                     )
                 }
-                .padding(8)
+                .padding(Space.sm)
                 .background(theme.surfaceElevated)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md))
     }
 
     @ViewBuilder
