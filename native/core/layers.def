@@ -376,6 +376,44 @@ LAYER("telegram-geotagged", "Telegram Posts (placed by named place)", "social",
       "social-post", "point",
       "id:world-telegram")
 
+/* ── Supply chain, observed malware links, live TV (world/scm-arcs-tv) ──
+ * One contiguous block, above the cyber, energy, maritime-data, media-news
+ * and catch-all rows whose cat: terms would otherwise take these members.
+ *
+ * supply-chain-facilities: production sites as public registers state them,
+ * never a curated or scored list. Wikidata factories (WD_FACTORIES, the
+ * Q83405 class tree minus the three classes with their own rows),
+ * semiconductor fabs, oil refineries, mines and shipyards (the WD_* rows of
+ * hp3b19_reference.c, each placed at its own P625), and Open Supply Hub
+ * facilities when OPEN_SUPPLY_HUB_TOKEN is set (an entity pivot: rows appear
+ * when someone asks for a brand or facility). Power stations stay in energy
+ * and nuclear plants in nuclear-facilities: generation, not production.
+ * No supplier -> customer line layer exists: no open source we read states
+ * such links between located sites (Wikidata has no supplier property). */
+LAYER("supply-chain-facilities", "Supply-Chain Facilities", "infrastructure",
+      "production-facility", "point",
+      "id:WD_FACTORIES|id:WD_SEMICONDUCTOR_FABS|id:WD_OIL_REFINERIES|"
+      "id:WD_MINES|id:WD_SHIPYARDS|id:OPEN_SUPPLY_HUB_FACILITIES")
+
+/* malware-links: one LINE per OBSERVED link, the URL host that served a
+ * malware sample (URLhaus payload record) to the C2 that sample reports to
+ * (ThreatFox IOC listing the sample) — collectors/sources/world_c2_links.c.
+ * Both ends at ip-api.com's estimate of where the address is hosted (the
+ * c2-ipgeo pod); a row with an unlocated end has no geometry and is not drawn.
+ * Never a link derived from distance, family or AS. */
+LAYER("malware-links", "Malware Links (payload host to C2, observed)", "cyber",
+      "malware-observed-link", "line",
+      "id:c2-observed-links")
+
+/* live-tv: iptv-org channels with a live stream, each at its broadcaster's
+ * headquarters as Wikidata states it (P159), joined on the channel's
+ * website — collectors/sources/world_live_tv.c. properties.geo_precision
+ * says which tier placed it; unplaced channels carry no point. */
+LAYER("live-tv", "Live TV (at broadcaster HQ)", "media",
+      "tv-channel", "point",
+      "id:world-live-tv")
+/* ── end supply chain / malware links / live TV block ────────────────── */
+
 /* ── Cyber / network ─────────────────────────────────────────────────── */
 
 LAYER("cyber", "Cyber Threats", "cyber",
