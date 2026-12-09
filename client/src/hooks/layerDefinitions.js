@@ -1068,6 +1068,39 @@ const LAYER_DEFINITIONS = {
     category: 'Intelligence',
   },
 
+  // ── World hazards / conflict (server layers, core/layers.def) ───
+  // Presentation only: the server declares membership and modality. The
+  // paint overrides in MapView colour by the upstream's own fields (GDACS
+  // alert level, GDELT QuadClass, DeepState fill) and never invent a value.
+  disasterAlerts: {
+    name: 'Disaster Alerts (GDACS)',
+    icon: '\u{26A0}',
+    color: '#ff7043',
+    endpoint: '/api/data/disaster-alerts',
+    category: 'Safety',
+  },
+  naturalEvents: {
+    name: 'Natural Events (EONET)',
+    icon: '\u{1F32A}',
+    color: '#ffb300',
+    endpoint: '/api/data/natural-events',
+    category: 'Environment',
+  },
+  weatherAlerts: {
+    name: 'Weather Alerts',
+    icon: '\u{26C8}',
+    color: '#ab47bc',
+    endpoint: '/api/data/weather-alerts',
+    category: 'Environment',
+  },
+  conflictFrontlines: {
+    name: 'Conflict Frontlines',
+    icon: '\u{2694}',
+    color: '#e53935',
+    endpoint: '/api/data/conflict-frontlines',
+    category: 'Intelligence',
+  },
+
   // ── Wave 15: vuln-intel ───────────────────────────────────────────
   myJvn: {
     name: 'JVN iPedia',

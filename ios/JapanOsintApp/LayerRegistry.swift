@@ -196,6 +196,13 @@ final class LayerRegistry: ObservableObject {
         "cyber":                semanticRed,
         "emergency":            semanticRed,
         "shipping":             semanticBlue,
+        // World hazards / conflict layers (core/layers.def hazards block)
+        "disaster-alerts":      semanticOrange,
+        "natural-events":       semanticYellow,
+        "weather-alerts":       "#ab47bc",
+        "conflict-frontlines":  semanticRed,
+        "gdelt":                "#ff8a65",
+        "satellite-ground-stations": semanticGreen,
         "unassigned-geocoded":  "#78909c",
     ]
 
@@ -260,6 +267,11 @@ final class LayerRegistry: ObservableObject {
         "government-data":      "building.columns.fill",
         "geodata":              "map.fill",
         "defense":              "shield.fill",
+        "disaster-alerts":      "exclamationmark.triangle.fill",
+        "natural-events":       "tornado",
+        "weather-alerts":       "cloud.bolt.rain.fill",
+        "conflict-frontlines":  "flag.2.crossed.fill",
+        // "gdelt" and "satellite-ground-stations" already have symbols below.
         "unassigned-geocoded":  "mappin.and.ellipse",
 
         // Safety / hazard / crime

@@ -57,6 +57,7 @@
 #include "maintenanceapi.h"
 #include "geoproxyapi.h"
 #include "worldmobapi.h"
+#include "windapi.h"
 #include "sweepapi.h"
 #include "searchapi.h"
 #include "progress.h"
@@ -1564,7 +1565,7 @@ static int export_offload(hs_conn *c, exp_arg *ea) {
  * an FTS JOIN + COUNT over breach_items, and a monitor rescan that walks all
  * of it (plus the value_domain backfill). Same stall, same remedy. */
 typedef enum { OB_GEOCODE, OB_REVERSE, OB_PLATEAU, OB_PROBE, OB_CAMPROXY,
-               OB_BREACH_SEARCH, OB_BREACH_RESCAN, OB_WORLDMOB } ob_kind;
+               OB_BREACH_SEARCH, OB_BREACH_RESCAN, OB_WORLDMOB, OB_WIND } ob_kind;
 
 typedef struct {
   hs_mgr *mgr; unsigned long cid;
@@ -1633,6 +1634,14 @@ static void *ob_thread(void *vp) {
       db_worker_close(&own);
       if (b) wakeup_reply_big(a->mgr, a->cid, 200, b);
       else   wakeup_reply(a->mgr, a->cid, 400, "{\"error\":\"invalid breach query\"}");
+      break;
+    }
+    case OB_WIND: {              /* NOMADS download + GRIB2 decode, up to 30 s */
+      int st = 200;
+      char *b = a->s2[0] ? windapi_at(a->s1, a->s2, &st)
+                                     : windapi_index(&st);
+      if (b) wakeup_reply_big(a->mgr, a->cid, st, b);
+      else   wakeup_reply(a->mgr, a->cid, 500, "{\"error\":\"server_error\"}");
       break;
     }
     case OB_BREACH_RESCAN: {
@@ -4412,6 +4421,24 @@ static void fn(hs_conn *c, int ev, void *ev_data) {
       if (ob_offload(c, &oa)) return;
       char *b=geoproxy_geocode_reverse(lat,lon);
       reply_json(c,200,b); free(b); return;
+    }
+    /* GET /api/world/weather/wind — NOAA GFS 10 m wind (core/windapi.c).
+     * No params: {run, times[]}; ?run=&time= (or ?time=): the decoded grid,
+     * u/v in tenths of m/s. Off-loop: a miss downloads from NOMADS. */
+    if (eq(u,"/api/world/weather/wind")) {
+      ob_arg oa = {0};
+      oa.kind = OB_WIND;
+      int ht = hs_get_var(&hm->query,"time",oa.s2,sizeof oa.s2);
+      if (ht <= 0) ht = hs_get_var(&hm->query,"t",oa.s2,sizeof oa.s2);
+      hs_get_var(&hm->query,"run",oa.s1,sizeof oa.s1);
+      if (ht <= 0) oa.s2[0] = 0;
+      if (oa.s1[0] && !oa.s2[0]) {
+        reply_json(c,400,"{\"error\":\"time is required with run\"}"); return;
+      }
+      if (ob_offload(c, &oa)) return;
+      int st = 200;
+      char *b = oa.s2[0] ? windapi_at(oa.s1, oa.s2, &st) : windapi_index(&st);
+      reply_json(c, st, b ? b : "{\"error\":\"server_error\"}"); free(b); return;
     }
     if (eq(u,"/api/plateau/tilesets")) {
       char lv[16]={0}; int hl=hs_get_var(&hm->query,"lod",lv,sizeof lv);

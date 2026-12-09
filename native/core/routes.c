@@ -147,6 +147,7 @@ static const route_row ROUTES[] = {
   R(RM_ANY,  "/api/geocode",             RG_AUTH,   RR_WORKER, 0, "geocode"),
   R(RM_ANY,  "/api/geocode/reverse",     RG_AUTH,   RR_WORKER, 0, "geocode-reverse"),
   R(RM_ANY,  "/api/plateau/tilesets",    RG_AUTH,   RR_WORKER, 0, "plateau-tilesets"),
+  R(RM_GET,  "/api/world/weather/wind",  RG_AUTH,   RR_WORKER, 0, "world-weather-wind"),
   R(RM_GET,  "/api/isochrone",           RG_AUTH,   RR_WORKER, RF_STRICT, "isochrone"),
   R(RM_GET,  "/api/vocab",               RG_TENANT, RR_LOOP,   RF_STRICT, "vocab"),
   R(RM_ANY,  "/api/breach/search",       RG_OPERATOR, RR_WORKER, 0, "breach-search"),
