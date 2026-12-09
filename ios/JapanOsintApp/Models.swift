@@ -656,6 +656,12 @@ struct GeocodeHit: Codable, Identifiable, Hashable {
     /// (qAlt), not by the user's original q. Set by the server when running
     /// in bilingual mode; nil/false for ordinary single-query results.
     let via_translation: Bool?
+    /// What the point stands for, set on hits from the engine's local
+    /// geocoder ("block", "town", "city", "postcode", "admin", "country");
+    /// nil for the online providers.
+    let precision: String?
+    /// The local dataset that answered ("geonames", "mlit-isj-a", ...).
+    let dataset: String?
 
     var id: String { "\(lat),\(lon),\(display_name ?? "")" }
     var coordinate: CLLocationCoordinate2D {
