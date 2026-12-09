@@ -522,6 +522,22 @@ Engine: 1,202 of 1,225 changed rows store exactly the distinct-record count of
 what they read; the other 23 are a dataset moving between two readings (6) or
 NYC's portal answering 503 (17).
 
+**Platform row ids on replaced datasets, batches 74-80 (2026-12-09,
+`docs/id-rekey-replaced-2026-12-09.{md,tsv}`).** The same question for the
+batches generated after it. Socrata (batch 74, 13,025 `:id` rows): 24 datasets
+were replaced on 2026-12-07/08, after the batch's own reading; 3 keyed on a
+publisher field, 21 on `$record`; 29 unmeasured. **CKAN `_id` is a different
+case**: a datapusher/xloader reload numbers the table from 1 again, so `_id`
+churns only where the publisher deletes and re-inserts through the datastore
+API and the sequence continues. Of 22,022 rows read (changed in thirty days),
+134 hold only `_id`s above the first load and 12 have lost more than half of
+the ids ever minted; a two-reading snapshot saw four WPRDC rows re-mint 20 of
+20 content-identical rows within two hours. Those 146: 37 on a publisher
+field, 109 on `$record`. Engine: 170 of 170 changed rows store exactly the
+distinct count of what they read. Found and not changed: a `1..N` reload that
+inserts or re-sorts rows moves records between `_id`s (9 of 826 measured, 8 on
+`data.gov.lv`) — no growth, but one record overwrites another.
+
 **Pivot repair, second round (2026-12-07,
 `docs/pivot-repair-2026-12-07.{md,tsv}`).** Of the 84 pivots the 2026-12-06
 sweep left at HTTP 400/404, **nine had a request no sample could satisfy**:
