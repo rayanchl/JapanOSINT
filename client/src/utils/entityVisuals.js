@@ -4,7 +4,7 @@
 // the analysis grammar; unknown types fall back to a neutral style.
 //
 // `icon` is the web glyph (lucide); `symbol` is the SF Symbol the iOS app
-// uses for the same type (ios/JapanOsintApp/Shared/EntityStyle.swift), so a
+// uses for the same type (ios/JapanOsintApp/Shared/ScreenKit.swift, `EntityStyle`), so a
 // type looks the same on both. Chip colours carry a `light:` variant: the
 // 300-weight text that reads on carbon is illegible on white.
 import {

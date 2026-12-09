@@ -186,8 +186,8 @@ describe('Save as alert (moved out of Workspace › Queries)', () => {
     globalThis.fetch = vi.fn(async () => new Response(JSON.stringify({ members: [], invites: [] }), { status: 200, headers: { 'content-type': 'application/json' } }));
     globalThis.__testAuth = { role: 'owner', canManageWorkspace: true, memberships: [] };
     render(<MemoryRouter><WorkspacePage /></MemoryRouter>);
-    expect(screen.getByRole('button', { name: 'Members' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Queries' })).toBeNull();
+    expect(screen.getByRole('tab', { name: 'Members' })).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: 'Queries' })).toBeNull();
     expect(screen.queryByText(/Save as alert/)).toBeNull();
   });
 });

@@ -78,7 +78,7 @@ function Loaded({ type, entityId, tab, setTab, navigate }) {
       badge={<EntityTypeChip type={type} />}
       title={loading ? 'Loading…' : name}
       subtitle={profile?.aliases?.length > 0 ? `Also known as ${profile.aliases.join(', ')}` : null}
-      meta={profile ? `${profile.mention_count} mention${profile.mention_count === 1 ? '' : 's'}` : null}
+      meta={profile?.mention_count != null ? `${profile.mention_count.toLocaleString()} mention${profile.mention_count === 1 ? "" : "s"}` : null}
       actions={(
         <>
           <SaveStarButton size="sm" item={{ kind: 'entity', refId: entityId, displayName: name, properties: { type } }} />

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LuArrowLeft, LuSearch, LuX } from 'react-icons/lu';
+import { LuArrowLeft, LuRefreshCw, LuSearch, LuX } from 'react-icons/lu';
 import { errorMessage } from '../../api/client.js';
 
 /* ------------------------------------------------------------------------
@@ -93,7 +93,7 @@ export function Page({ title, subtitle, actions, children, wide, fill = false, b
   }
   return (
     <div className={cx('h-full overflow-auto', className)}>
-      <div className={cx('mx-auto max-w-page p-4 md:p-6 space-y-4', bodyClassName)}>
+      <div className={cx('max-w-page p-4 md:p-6 space-y-4', bodyClassName)}>
         {header}
         {children}
       </div>
@@ -276,6 +276,26 @@ export function Button({ variant = 'secondary', size = 'md', icon = false, busy 
       {children}
     </button>
   );
+}
+
+/** The one reload control: a square icon button with an accessible name.
+ *  Page headers use the default size; section headers pass size="sm". */
+export function RefreshButton({ onClick, busy = false, label = 'Reload', size = 'md', className }) {
+  return (
+    <Button icon size={size} variant={size === 'sm' ? 'ghost' : 'secondary'} onClick={onClick} disabled={busy} title={label} aria-label={label} className={className}>
+      <LuRefreshCw size={size === 'sm' ? 12 : 14} aria-hidden="true" className={busy ? 'animate-spin' : undefined} />
+    </Button>
+  );
+}
+
+/** A navigation that looks like a Button (same height, same variants), so
+ *  a header's actions row is one family of controls. `href` opens an
+ *  external page in a new tab (no referrer); `to` is an in-app route. */
+export function LinkButton({ to, href, variant = 'secondary', size = 'md', className, children, ...rest }) {
+  const cls = cx('inline-flex items-center justify-center gap-1.5 rounded-control border font-medium whitespace-nowrap transition-colors flex-shrink-0',
+    BTN_SIZE[size] || BTN_SIZE.md, BTN[variant] || BTN.secondary, className);
+  if (href) return <a href={href} target="_blank" rel="noreferrer" className={cls} {...rest}>{children}</a>;
+  return <Link to={to} className={cls} {...rest}>{children}</Link>;
 }
 
 export function Spinner({ size = 16, className }) {
