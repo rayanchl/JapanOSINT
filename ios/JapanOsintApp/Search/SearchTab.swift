@@ -40,6 +40,16 @@ struct SearchTab: View {
     /// True from the instant a query is submitted until the run is registered
     /// in `store.active` — see `auraIntensity`.
     @State private var launching = false
+    /// Cards keep their identity between Active and Completed, so the move
+    /// animates as one card gliding (OSINTsaas LayoutGroup).
+    @Namespace private var runSpace
+
+    /// Input FORMATS to try (OSINTsaas "Quick Search Templates"). A tap fills
+    /// the field; nothing runs until the user submits. Same list as the web.
+    private static let examples = [
+        "info@example.com", "8.8.8.8", "example.com", "+81 3-1234-5678",
+        "Toyota Motor Corporation", "東京都千代田区丸の内",
+    ]
 
     var body: some View {
         NavigationStack {
@@ -47,10 +57,20 @@ struct SearchTab: View {
                 VStack(alignment: .leading, spacing: 14) {
                     if !suggestions.isEmpty {
                         FlowChips(items: suggestions, marked: aiSuggestions) { s in Task { await run(s) } }
+                            .transition(.opacity.combined(with: .offset(y: -10)))
+                    } else if trimmedQuery.isEmpty {
+                        exampleChips.transition(.opacity)
                     }
                     if canExpand || expanding {
                         Button { startExpand(trimmedQuery) } label: {
-                            Label(expanding ? "Asking the model…" : "More ideas", systemImage: "sparkles")
+                            HStack(spacing: 4) {
+                                if expanding {
+                                    RunLoader(font: .system(.caption, design: .monospaced).bold())
+                                } else {
+                                    Image(systemName: "sparkles")
+                                }
+                                Text(expanding ? "Asking the model…" : "More ideas")
+                            }
                                 .font(.caption2)
                                 .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
                                 .background(Capsule().stroke(theme.accent.opacity(0.5)))
@@ -68,20 +88,37 @@ struct SearchTab: View {
                     }
 
                     if !store.active.isEmpty {
-                        sectionHeader("Active")
+                        HStack(spacing: 6) {
+                            Image(systemName: "clock")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(theme.textMuted)
+                                .symbolEffect(.pulse, options: .repeating, isActive: true)
+                                .accessibilityHidden(true)
+                            sectionHeader("Active")
+                        }
                         ForEach(store.active) { item in runLink(item) }
                     }
                     if !store.completed.isEmpty {
-                        sectionHeader("Completed")
+                        HStack(spacing: 6) {
+                            Image(systemName: "magnifyingglass")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(theme.textMuted)
+                                .accessibilityHidden(true)
+                            sectionHeader("Completed")
+                        }
                         ForEach(store.completed) { item in runLink(item) }
                     }
                     if store.active.isEmpty && store.completed.isEmpty {
-                        Text("No investigations yet.")
-                            .font(.footnote).foregroundColor(theme.textMuted)
-                            .frame(maxWidth: .infinity).padding(.top, 40)
+                        emptyState.transition(.opacity.combined(with: .offset(y: 20)))
                     }
                 }
                 .padding(Space.lg)
+                // Every change below is the server's (a run registered, a run
+                // finished, a suggestion answer): animate it, never invent it.
+                .animation(.easeOut(duration: 0.3), value: store.active.map(\.id))
+                .animation(.easeOut(duration: 0.3), value: store.completed.map(\.id))
+                .animation(.easeOut(duration: 0.2), value: suggestions)
+                .animation(.easeOut(duration: 0.2), value: trimmedQuery.isEmpty)
             }
             // The living background (see SearchAuraBackground). Not
             // `themedScreenBackground`, which paints a flat surface: the aura
@@ -203,6 +240,43 @@ struct SearchTab: View {
         SectionHeader(t)
     }
 
+    /// OSINTsaas ClaudeEmptyState: icon tile, title, one line, an action.
+    private var emptyState: some View {
+        VStack(spacing: Space.sm) {
+            IconTile(systemImage: "magnifyingglass")
+                .padding(.bottom, Space.xs)
+            Text("No investigations yet.")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(theme.text)
+            Text("Enter an entity in the search field to begin.")
+                .font(.footnote).foregroundStyle(theme.textMuted)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, Space.xl)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated.opacity(0.6)))
+        .padding(.top, Space.xl)
+    }
+
+    /// Example formats; a tap fills the field and runs nothing.
+    private var exampleChips: some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text("TRY").font(.caption2.monospaced().weight(.semibold)).foregroundStyle(theme.textMuted)
+            FlowLayout(spacing: 6) {
+                ForEach(Self.examples, id: \.self) { ex in
+                    Button { query = ex } label: {
+                        Text(ex).font(.caption2).lineLimit(1)
+                            .padding(.horizontal, Space.sm).padding(.vertical, Space.xs)
+                            .background(theme.accent.opacity(0.1), in: Capsule())
+                            .overlay(Capsule().strokeBorder(theme.accent.opacity(0.25), lineWidth: 0.5))
+                            .foregroundStyle(theme.accent)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Fills the search field with this example")
+                }
+            }
+        }
+    }
+
     private func runLink(_ item: SearchStore.Run) -> some View {
         NavigationLink {
             SearchRunDetailView(id: item.id, store: store,
@@ -211,6 +285,8 @@ struct SearchTab: View {
             SearchRunCard(run: item)
         }
         .buttonStyle(.plain)
+        .matchedGeometryEffect(id: item.id, in: runSpace)
+        .transition(.cardIn)
         .contextMenu {
             if canCreateAlerts {
                 Button {
@@ -320,26 +396,61 @@ private struct SearchRunCard: View {
         // work — show a spinning indicator so progress reads as ongoing even
         // while the determinate bar dwells on a stage.
         let isWorking = !run.finished && !isError
+        let phase = run.finished && !isError ? "completed" : (s?.phase ?? "queued")
+        let pct = s?.progress_percent ?? 0
         VStack(alignment: .leading, spacing: Space.sm) {
+            // OSINTsaas phase row: loader, phase glyph (pulsing while the run
+            // works), phase label, percent. When the run ends the loader
+            // leaves and the row closes up over its slot.
             HStack(spacing: 6) {
-                Text(s?.query ?? run.query).font(.subheadline).lineLimit(1)
-                Spacer()
                 if isWorking {
-                    // Claude-style live indicator (SearchLiveViews.swift).
-                    ClaudeSpinner()
+                    RunLoader()
+                        .frame(width: 28, height: 28)
+                        .transition(.opacity)
                 }
-                Text("\(Int(s?.progress_percent ?? 0))%")
-                    .font(.caption).foregroundColor(isError ? theme.danger : theme.accent)
-            }
-            ProgressView(value: (s?.progress_percent ?? 0) / 100.0)
-                .tint(isError ? theme.danger : theme.accent)
-                .compatThinProgress()
-                // Ease the fill between backend percentage jumps instead of
-                // snapping — the bar glides to each new stage.
-                .animation(.easeInOut(duration: 0.6), value: s?.progress_percent ?? 0)
-            HStack {
+                Image(systemName: searchPhaseSymbol(isError ? "error" : phase))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isError ? theme.danger : run.finished ? theme.success : theme.accent)
+                    .symbolEffect(.pulse, options: .repeating, isActive: isWorking)
+                    .contentTransition(.symbolEffect(.replace))
                 Text(stageLabel(s) + roundSuffix(s))
-                    .font(.caption2).foregroundColor(theme.textMuted)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isError ? theme.danger : theme.text)
+                    .lineLimit(1)
+                    .id(stageLabel(s))
+                    .transition(.opacity)
+                Spacer()
+                if !run.finished {
+                    // The server's progress_percent; digits roll between frames.
+                    Text("\(Int(pct))%")
+                        .font(.caption.monospacedDigit())
+                        .foregroundColor(isError ? theme.danger : theme.accent)
+                        .contentTransition(.numericText(value: pct))
+                        .transition(.opacity)
+                }
+            }
+            .animation(.easeOut(duration: 0.3), value: isWorking)
+            .animation(.easeInOut(duration: 0.3), value: stageLabel(s))
+            queryTitle(s?.query ?? run.query)
+                .font(.headline)
+                .lineLimit(1)
+            if !run.finished {
+                ProgressView(value: pct / 100.0)
+                    .tint(isError ? theme.danger : theme.accent)
+                    .compatThinProgress()
+                    // Ease the fill between backend percentage jumps instead of
+                    // snapping — the bar glides to each new stage.
+                    .animation(.easeInOut(duration: 0.6), value: pct)
+                    .transition(.opacity)
+            }
+            if s == nil && isWorking {
+                // Starting: no snapshot yet. Shape only, never a number.
+                VStack(alignment: .leading, spacing: 6) {
+                    SkeletonBar(widthFraction: 0.66, index: 0)
+                    SkeletonBar(widthFraction: 0.5, index: 1)
+                }
+            }
+            HStack {
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.caption2).foregroundColor(theme.textMuted)
@@ -350,8 +461,12 @@ private struct SearchRunCard: View {
             let ents = Array(((s?.entities ?? []) + (s?.discovered_entities ?? [])).prefix(cardEntityLimit))
             if !ents.isEmpty {
                 FlowLayout(spacing: 6) {
-                    ForEach(ents) { e in EntityTypePill(entity: e, discovered: e.discovered_by != nil) }
+                    ForEach(ents) { e in
+                        EntityTypePill(entity: e, discovered: e.discovered_by != nil)
+                            .transition(.chipPop)
+                    }
                 }
+                .animation(.easeOut(duration: 0.18), value: ents.map(\.id))
             }
             let svcs = s?.services ?? []
             if !svcs.isEmpty {
@@ -371,7 +486,28 @@ private struct SearchRunCard: View {
             }
         }
         .padding(Space.md)
-        .background(RoundedRectangle(cornerRadius: 8).fill(theme.surfaceElevated))
+        .padding(.leading, 2)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated))
+        // Phase-coloured left edge (OSINTsaas `border-l-4` cardVariants).
+        .overlay(alignment: .leading) {
+            UnevenRoundedRectangle(topLeadingRadius: Radius.md, bottomLeadingRadius: Radius.md)
+                .fill(searchPhaseTint(isError ? "error" : phase, theme: theme))
+                .frame(width: 4)
+                .animation(.easeInOut(duration: 0.5), value: phase)
+        }
+        .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+        .animation(.easeOut(duration: 0.3), value: run.finished)
+    }
+
+    /// OSINTsaas splits "original → AI context" queries with an arrow glyph.
+    private func queryTitle(_ q: String) -> Text {
+        let parts = q.components(separatedBy: " → ")
+        guard parts.count > 1 else { return Text(q) }
+        var out = Text(parts[0])
+        for p in parts.dropFirst() {
+            out = out + Text("  ") + Text(Image(systemName: "arrow.right")).foregroundColor(theme.textMuted) + Text("  ") + Text(p)
+        }
+        return out
     }
 
     /// Current-stage title via the shared PipelineStage map (covers all phases,
@@ -397,7 +533,7 @@ struct FlowChips: View {
     @Environment(\.theme) private var theme
     var body: some View {
         FlowLayout(spacing: 6) {
-            ForEach(items, id: \.self) { s in
+            ForEach(Array(items.enumerated()), id: \.element) { i, s in
                 let ai = marked.contains(s)
                 Button { onTap(s) } label: {
                     HStack(spacing: 3) {
@@ -411,6 +547,10 @@ struct FlowChips: View {
                 }
                 .buttonStyle(.plain)   // avoid macOS default button chrome behind the chip
                 .accessibilityLabel(ai ? "AI suggestion: \(s)" : s)
+                // OSINTsaas SearchAutocomplete rows: slide in from x -20,
+                // staggered index × 0.05 s.
+                .transition(.rowIn)
+                .animation(.easeOut(duration: 0.2).delay(Double(min(i, 10)) * 0.05), value: items)
             }
         }
     }
