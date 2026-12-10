@@ -756,3 +756,18 @@ HOST_AGENT_KIND(HA_SEC,         "JapanOSINT/1.0 research (%CONTACT%)")
   HOST_AGENT("www.rt.com", HA_NOCOLLECTOR)
   HOST_AGENT("datos.gob.mx", HA_CONTACT)
   HOST_AGENT("www.datos.gob.mx", HA_CONTACT)
+
+  /* ── two pivot hosts from the 2026-12-07 pivot refusal ladder ──
+   * 118 refusing pivot hosts were asked their own row URL under each rung
+   * (curl through the proxy, 1.5 s apart): 33 plain 403 and 31 Cloudflare
+   * challenges (cf_chl_opt) refused every rung. Two recovered on a rung,
+   * twice each, and then through the engine (--dispatch, twice):
+   *   dfpi.ca.gov  US_CA_DFPI_ACTIONS: engine agent 301 (162 bytes, both
+   *     readings); HA_NOCOLLECTOR, bare and compat 200, 130,611 bytes; the
+   *     browser profile 403.
+   *   www.viaggiatreno.it  VIAGGIATRENO_STATION_SEARCH: engine,
+   *     HA_NOCOLLECTOR and HA_COMPAT 403 (440 bytes); HA_CONTACT, bare
+   *     JapanOSINT/1.0 and the browser profile 200 (cercaStazione/ROMA,
+   *     1,779 bytes). The cheapest that passes is HA_CONTACT. */
+  HOST_AGENT("dfpi.ca.gov", HA_NOCOLLECTOR)
+  HOST_AGENT("www.viaggiatreno.it", HA_CONTACT)

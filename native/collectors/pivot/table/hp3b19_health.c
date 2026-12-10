@@ -1694,8 +1694,9 @@ static const hp_source HP3B19_HEALTH[] = {
     /* 2026-11-07: `id_keys = ":id"` + `$select=*,:id`: no id_keys was declared, so a record keyed on a fallback field or its title and could collapse across pages; Socrata serves its row id only when asked (CLAUDE.md, TCEQ). Measured on data.cdc.gov: $order=frobnicate is HTTP 400,
      * :id ascending and descending answer different pages, every row
      * carries a distinct :id, and $offset pages are disjoint. */
-    .url = "https://data.cdc.gov/resource/r8kw-7aab.json?%24limit=1000&%24order=%3Aid&%24select=*,:id",
-    .id_keys = ":id",
+    .url = "https://data.cdc.gov/resource/r8kw-7aab.json?%24limit=1000&%24order=%3Aid&%24select=*",
+    /* 2026-12-07: re-keyed from :id. Every one of the 24,408 rows was re-created on or after 2026-12-03, so the publisher replaces the dataset and :id re-mints on each replace. jurisdiction x reporting period: 24,408 of 24,408 over the whole dataset, none missing; a weekly table's identity is its dimensions. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "state+start_date+end_date",
     .date_keys = "week_ending_date",
     .interval = 86400,
     .page_param = "%24offset",
