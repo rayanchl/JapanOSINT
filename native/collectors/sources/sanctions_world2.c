@@ -4,7 +4,8 @@
  * Real fetch or honest-empty. No API keys.
  *
  *   FBI_WANTED        api.fbi.gov/@wanted?title=<name>            (JSON, keyless)
- *   OPENSANCTIONS     api.opensanctions.org/search/default?q=<n>  (JSON, key req) */
+ *   OPENSANCTIONS     api.opensanctions.org/search/default?q=<n>  (JSON, key req;
+ *                     pep_watchlist.c jo_opensanctions_search) */
 #include "source.h"
 #include "third_party/cJSON.h"
 #include "core/httpclient.h"
@@ -66,57 +67,14 @@ static int run_fbi(const source_ctx *ctx, intel_sink *sink, const char *enc) {
   return emitted;
 }
 
-/* ---- OpenSanctions (hosted API; key optional via OPENSANCTIONS_API_KEY) --- */
-static int run_opensanctions(const source_ctx *ctx, intel_sink *sink, const char *enc) {
-  char url[512];
-  snprintf(url, sizeof url,
-    "https://api.opensanctions.org/search/default?q=%s&limit=20", enc);
-  const char *key = jo_env("OPENSANCTIONS_API_KEY");
-  char authhdr[128] = {0};
-  if (key) snprintf(authhdr, sizeof authhdr, "Authorization: ApiKey %s", key);
-  const char *hdrs[] = { "Accept: application/json", key ? authhdr : NULL, NULL };
-  char *body = jo_get(ctx, url, hdrs, "OPENSANCTIONS");
-  if (!body) return jo_fail_rc(jo_last_status(), 0);
-  cJSON *root = cJSON_Parse(body); free(body);
-  if (!root) return -1;
-  const cJSON *results = cJSON_GetObjectItem(root, "results");
-  int emitted = 0;
-  if (cJSON_IsArray(results)) {
-    const cJSON *r;
-    cJSON_ArrayForEach(r, results) {
-      const char *caption = jo_sv(r, "caption");
-      const char *schema = jo_sv(r, "schema");
-      const char *id = jo_sv(r, "id");
-      if (!caption && !id) continue;
-      cJSON *d = cJSON_CreateObject();
-      if (caption) cJSON_AddStringToObject(d, "name", caption);
-      if (schema)  cJSON_AddStringToObject(d, "schema", schema);
-      const cJSON *datasets = cJSON_GetObjectItem(r, "datasets");
-      if (cJSON_IsArray(datasets)) cJSON_AddItemReferenceToObject(d, "datasets", (cJSON *)datasets);
-      cJSON_AddStringToObject(d, "source", "OpenSanctions");
-      char *bj = cJSON_PrintUnformatted(d); cJSON_Delete(d);
-      cJSON *p = cJSON_CreateObject();
-      cJSON_AddStringToObject(p, "service", "OPENSANCTIONS");
-      if (id) cJSON_AddStringToObject(p, "os_id", id);
-      cJSON_AddBoolToObject(p, "success", 1);
-      jo_props_absorb(p, bj); char *pj = cJSON_PrintUnformatted(p); cJSON_Delete(p);
-      char link[256] = {0};
-      if (id) snprintf(link, sizeof link, "https://www.opensanctions.org/entities/%s/", id);
-      intel_item it = {0};
-      it.remote_key = id ? id : caption;
-      it.title = caption ? caption : id;
-      it.summary = schema;
-      it.body = bj; it.link = link[0] ? link : NULL; it.lang = "en";
-      it.record_type = "sanctions-entity";
-      it.properties_json = pj;
-      it.tags_json = "[\"osint-search\",\"OPENSANCTIONS\"]";
-      if (sink->emit(sink, &it) >= 0) emitted++;
-      free(bj); free(pj);
-    }
-  }
-  cJSON_Delete(root);
-  return emitted;
-}
+/* ---- OpenSanctions ---------------------------------------------------------
+ * The same /search/default reading as WATCHLIST_CHECK_NEW and SANCTIONS_CHECK,
+ * so it is that implementation (pep_watchlist.c, audit 2026-12-07). This copy
+ * sent the request WITHOUT a key when OPENSANCTIONS_API_KEY was unset ("key
+ * optional"), which the API refuses with 401 since 2026-07; a keyed source
+ * with its variable unset is now skipped with a needs-credential notice. */
+int jo_opensanctions_search(const source_ctx *ctx, intel_sink *sink,
+                            const char *service, const char *extra);
 
 static int run(const source_ctx *ctx, intel_sink *sink) {
   const char *q = ctx->entity;
@@ -126,7 +84,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!enc) return 0;
   int n = 0;
   if      (!strcmp(sid, "FBI_WANTED"))    n = run_fbi(ctx, sink, enc);
-  else if (!strcmp(sid, "OPENSANCTIONS")) n = run_opensanctions(ctx, sink, enc);
+  else if (!strcmp(sid, "OPENSANCTIONS")) { free(enc); return jo_opensanctions_search(ctx, sink, "OPENSANCTIONS", NULL); }
   free(enc);
   fprintf(stderr, "[%s] emitted %d\n", sid, n);
   return n < 0 ? -1 : 0;
@@ -142,4 +100,4 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 SW_DEF(sw_fbi_def, "FBI_WANTED", "FBI Wanted", "investigation",
   "FBI Wanted keyless API: wanted persons by name (title, description, category).");
 SW_DEF(sw_opensanctions_def, "OPENSANCTIONS", "OpenSanctions Search", "government",
-  "OpenSanctions consolidated sanctions/PEP search by name (key optional).");
+  "OpenSanctions consolidated sanctions/PEP search by name (requires OPENSANCTIONS_API_KEY).");

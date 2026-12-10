@@ -168,15 +168,28 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   if (!data) return 0;   /* invalid / unsupported input → nothing */
 
   cJSON *env = cJSON_CreateObject();
-  cJSON_AddBoolToObject(env, "success", 1);
+  cJSON_AddStringToObject(env, "jo_outcome", "not_obtained");
   cJSON_AddItemToObject(env, "confidence", cJSON_CreateNull());
   cJSON_AddItemToObject(env, "data", cJSON_Duplicate(data, 1));
   char *bj = cJSON_PrintUnformatted(env);
 
+  /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). OSINTsaas's
+   * audit (§3.3) names this module: zero network calls, results at high
+   * confidence. The port kept the computation honestly (an IMO check digit,
+   * an MMSI's ITU MID country) but emitted it as `success: true` for a
+   * service called VESSEL_TRACKER, which the dispatcher counted as a vessel
+   * found. Nothing was obtained about any vessel: the record is the input
+   * checked against arithmetic and an allocation table. It now says so in the
+   * judge's own contract (`jo_outcome`, core/result_judge.h) and in words;
+   * the vessel itself is looked up by DIGITRAFFIC_AIS_VESSEL, USCG_PSIX_VESSEL,
+   * GFW_VESSEL_SEARCH and IMO_GISIS. Pinned by tests/unit/test_vessel_tracker.c. */
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", "VESSEL_TRACKER");
   cJSON_AddStringToObject(props, "entity", q);
-  cJSON_AddBoolToObject(props, "success", 1);
+  cJSON_AddStringToObject(props, "jo_outcome", "not_obtained");
+  cJSON_AddStringToObject(props, "computed_locally",
+    "identifier check only: IMO check digit or MMSI MID allocation; no vessel "
+    "source was queried");
   cJSON_AddItemToObject(props, "confidence", cJSON_CreateNull());
   jo_props_absorb(props, bj); char *pj = cJSON_PrintUnformatted(props);
   cJSON_Delete(props);
@@ -189,7 +202,7 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   it.remote_key      = rk;
   it.title           = title;
   it.body = bj;
-  it.summary         = "vessel identity";
+  it.summary         = "identifier check (no vessel source queried)";
   it.record_type     = "osint_service_result";
   it.properties_json = pj;
   it.tags_json       = "[\"osint-search\",\"VESSEL_TRACKER\"]";

@@ -114,7 +114,9 @@ static int run_tor(const source_ctx *ctx, intel_sink *sink) {
   /* Download fail → no exit list cached → no real verdict; emit nothing.
    * list_size comes back from inside the lock, so this cannot race with a
    * concurrent refresh that has freed the array but not yet rebuilt it. */
-  if (list_size == 0) return 0;
+  /* A list that did not download is not "not a Tor exit": -1 (audit
+   * 2026-12-07, docs/osintsaas-port-audit-2026-12-07.tsv). */
+  if (list_size == 0) return -1;
 
   cJSON *data = cJSON_CreateObject();
   cJSON_AddStringToObject(data, "ip", ip);

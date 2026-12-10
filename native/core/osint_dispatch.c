@@ -1,4 +1,5 @@
 /* core/osint_dispatch.c — see header. Registry-filtered OSINT dispatcher. */
+#include "lib/joclock.h"
 #include "osint_dispatch.h"
 #include "thresholds.h"         /* operator-tunable similarity cut-offs */
 #include "httpclient.h"
@@ -10,6 +11,7 @@
 #include "content_change.h" /* content_change_scope_begin/end */
 #include "maint_detect.h"   /* anomaly_detect */
 #include "relevance.h"      /* run-time rule-4d check on a pivot's answer */
+#include "result_judge.h"   /* data / empty / not_obtained */
 #include "service_vec.h"    /* the resolver's embedding fallback asks the router */
 #include "qembed.h"
 #include "keysapi.h"        /* a workspace's own key for its pivots */
@@ -31,6 +33,43 @@ void osint_result_free(osint_result *r) {
   r->data = r->error = r->sources_json = r->resolved_from = NULL;
   r->relevance = NULL;
   r->resolver = NULL;
+}
+
+const char *osint_obtained(const osint_result *r) {
+  if (!r || !r->outcome) return "unknown";       /* never dispatched */
+  const char *why = r->outcome_why;
+  if (!strcmp(r->outcome, "data")) {
+    /* A collector that asked the model produced, at best, the model's reading
+     * of what it fetched: a claim, not an observation. */
+    if (r->llm_calls > 0) return "model_inferred";
+    /* No request at all: a local computation or a read of the stored corpus.
+     * Neither is a live query, and which one it was is not known here. */
+    return r->hosts > 0 ? "live_query" : "unknown";
+  }
+  if (!strcmp(r->outcome, "empty"))
+    return r->hosts_ok > 0 ? "live_query" : "unknown";
+  /* not_obtained: say WHY nothing was obtained, as precisely as it is known */
+  if (!strcmp(why, "not_configured")) return "not_configured";
+  if (!strcmp(why, "link_only") || !strcmp(why, "echo_only")) return "link_only";
+  if (!strcmp(why, "refused") || !strcmp(why, "says_failed")) return "refused";
+  if (r->hosts > 0 && r->hosts_ok == 0) return "refused";
+  return "unknown";
+}
+
+cJSON *osint_provenance_json(const osint_result *r) {
+  cJSON *p = cJSON_CreateObject();
+  const char *how = osint_obtained(r);
+  cJSON_AddStringToObject(p, "obtained", how);
+  if (r && r->host[0]) cJSON_AddStringToObject(p, "host", r->host);
+  else cJSON_AddNullToObject(p, "host");
+  if (r && r->http_status > 0) cJSON_AddNumberToObject(p, "http_status", r->http_status);
+  else cJSON_AddNullToObject(p, "http_status");
+  if (r && r->observed_at[0]) cJSON_AddStringToObject(p, "observed_at", r->observed_at);
+  else cJSON_AddNullToObject(p, "observed_at");
+  cJSON_AddBoolToObject(p, "is_evidence",
+                        r && r->outcome && !strcmp(r->outcome, "data") &&
+                        (!strcmp(how, "live_query") || !strcmp(how, "from_cache")));
+  return p;
 }
 
 int osint_canon(const char *name, char *out, size_t n) {
@@ -703,6 +742,10 @@ typedef struct {
   int         n_srcs, cap_srcs;
   /* the first RELEV_SAMPLE_MAX accepted records, for relev_check() */
   relev_sample rs;
+  /* every accepted RECORD judged by core/result_judge.c, against the entity
+   * the pivot was asked about (`entity`, may be NULL) */
+  rj_tally    tally;
+  const char *entity;
 } dual_sink;
 
 /* Bump the record count for `name`, or append it. `name` may be "". */
@@ -776,6 +819,7 @@ static int dual_emit(struct intel_sink *s, const intel_item *it) {
   } else {
     acc_add(d, (it->sub_source_id && *it->sub_source_id) ? it->sub_source_id : "");
     d->n_emit++;
+    rj_tally_add(&d->tally, it, d->entity);
     relev_sample_add(&d->rs, it);       /* no-op once the sample is full */
     if (rc > 0) d->any_new = 1;
   }
@@ -800,13 +844,42 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
  *
  * One function because two callers must agree: dispatch_impl() on a live run
  * and osint_rejudge() on a recorded one. It was inline in the former. */
+/* 1 when no host answered 2xx/3xx and the last status says REFUSED rather
+ * than "no such thing": transport (0), 401, 403, 407, 429, 5xx. 404 and 410
+ * are left out on purpose — openFDA, RDAP and most lookup-by-id APIs answer
+ * "nothing matches" with them, which is an honest empty. */
+static int refused_by_status(int hosts, int hosts_ok, long status) {
+  if (hosts <= 0 || hosts_ok > 0) return 0;
+  return status <= 0 || status == 401 || status == 403 || status == 407 ||
+         status == 429 || status >= 500;
+}
+
 static const char *dispatch_verdict(int rc, int n_emit, const char *notice_status,
-                                    int *success, int *confidence) {
-  *success    = (rc >= 0 && n_emit > 0) ? 1 : 0;
+                                    const rj_tally *tally, int refused,
+                                    int *success, int *confidence,
+                                    rj_outcome *outcome, const char **why) {
+  /* THE OUTCOME DECIDES SUCCESS (2026-12-07). Records are no longer enough:
+   * a run whose records only echo the entity, link to a search page or say
+   * "not found" obtained nothing, and calling it a success at 70 handed the
+   * analyst an empty answer dressed as a finding (core/result_judge.h). */
+  *outcome    = rj_verdict(tally, rc, n_emit, notice_status, why);
+  /* No records, no notice, rc 0 — "the upstream answered nothing" — unless
+   * nobody answered at all. A hand-written pivot that got a 403 and returned
+   * 0 read as EMPTY (ITUNES_PODCAST_SEARCH, live run of 2026-12-07), an
+   * answer that was never given. `refused` is refused_by_status(). */
+  if (refused && n_emit == 0 && *outcome == RJ_EMPTY && *why &&
+      !strcmp(*why, "no_records")) {
+    *outcome = RJ_NOT_OBTAINED;
+    *why = "refused";
+  }
+  *success    = (rc >= 0 && n_emit > 0 && *outcome == RJ_DATA) ? 1 : 0;
   *confidence = *success ? 70 : 0;             /* JS default */
   if (*success) return NULL;
-  return rc < 0 ? "service_error"
-       : (notice_status && notice_status[0]) ? notice_status : "no_data";
+  if (rc < 0) return "service_error";
+  /* records that were judged to say nothing: the outcome is the error */
+  if (n_emit > 0) return *outcome == RJ_EMPTY ? "no_data" : "not_obtained";
+  if (notice_status && notice_status[0]) return notice_status;
+  return *outcome == RJ_NOT_OBTAINED ? "not_obtained" : "no_data";
 }
 
 cJSON *osint_rejudge(const cJSON *rec) {
@@ -821,10 +894,17 @@ cJSON *osint_rejudge(const cJSON *rec) {
   int rc = jrc->valueint;
   int hosts = cJSON_IsNumber(jh) ? jh->valueint : 0;
   int hosts_ok = cJSON_IsNumber(jho) ? jho->valueint : 0;
+  /* The answering host's last status, when the recording has it (sweeps from
+   * 2026-12-07 on); without it the refusal rule cannot be replayed and is
+   * not applied, rather than guessed. */
+  const cJSON *jst = cJSON_GetObjectItem(rec, "http_status");
+  int refused = cJSON_IsNumber(jst)
+      ? refused_by_status(hosts, hosts_ok, (long)jst->valuedouble) : 0;
 
   dual_sink ds = {0};
   ds.base.ctx = &ds;
   ds.base.emit = dual_emit;                    /* real == NULL: nothing stored */
+  ds.entity = entity;
   relev_sample lex = {0};
   const cJSON *row;
   cJSON_ArrayForEach(row, items) {
@@ -849,8 +929,10 @@ cJSON *osint_rejudge(const cJSON *rec) {
   }
 
   int success = 0, confidence = 0;
-  const char *err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
-                                     &success, &confidence);
+  rj_outcome oc = RJ_DATA;
+  const char *owhy = NULL;
+  const char *err = dispatch_verdict(rc, ds.n_emit, ds.notice_status, &ds.tally,
+                                     refused, &success, &confidence, &oc, &owhy);
   const char *why = NULL;
   const char *status = sched_run_status(rc, ds.n_emit, hosts, hosts_ok, &why);
 
@@ -860,6 +942,9 @@ cJSON *osint_rejudge(const cJSON *rec) {
   else cJSON_AddNullToObject(o, "error");
   cJSON_AddNumberToObject(o, "records", ds.n_emit);
   cJSON_AddNumberToObject(o, "notices", ds.n_notices);
+  cJSON_AddStringToObject(o, "outcome", rj_outcome_name(oc));
+  if (owhy) cJSON_AddStringToObject(o, "outcome_why", owhy);
+  else cJSON_AddNullToObject(o, "outcome_why");
   cJSON_AddStringToObject(o, "status", status);
   if (why) cJSON_AddStringToObject(o, "why", why);
   else cJSON_AddNullToObject(o, "why");
@@ -997,6 +1082,10 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
                          intel_sink *persist, osint_result *out,
                          int operator_call, const char *tenant_id) {
   memset(out, 0, sizeof *out);
+  /* Until a source has run, nothing has been obtained; every early return
+   * below (not_implemented, not_a_pivot, quarantined) keeps this. */
+  out->outcome = rj_outcome_name(RJ_NOT_OBTAINED);
+  snprintf(out->outcome_why, sizeof out->outcome_why, "not_run");
   char canon[64];
   if (!osint_canon(service, canon, sizeof canon)) {
     out->error = strdup("not_implemented");
@@ -1098,6 +1187,7 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   dual_sink ds = {0};
   ds.base.ctx = &ds;
   ds.base.emit = dual_emit;
+  ds.entity = entity;
   ds.real = lazy ? &route.base
           : (tkey && own_ok) ? &wsu.base : own_ok ? &own : persist;
 
@@ -1154,7 +1244,11 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   evidence_scope_begin(db, def->id, entity);
   content_change_scope_begin(db, def->id);
 
+  /* Generation calls the collector makes while it runs (this thread): any
+   * at all makes its answer model_inferred (osint_provenance_json). */
+  long llm_before = llm_generation_count();
   int rc = def->run(&ctx, run_sink);
+  out->llm_calls = (int)(llm_generation_count() - llm_before);
   if (tkey) hp_run_key_set(NULL, NULL);
   if (lazy) jo_env_resolver_set(NULL, NULL);
 
@@ -1183,8 +1277,30 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
   int lazy_used = lazy && wkr.used;
   ws_key_resolver_free(&wkr);
 
+  rj_outcome oc = RJ_DATA;
+  const char *owhy = NULL;
+  int refused = refused_by_status(hosts, hosts_ok,
+                                  hosts > 0 ? http_client_host_status(http, 0) : 0);
   const char *verdict_err = dispatch_verdict(rc, ds.n_emit, ds.notice_status,
-                                             &out->success, &out->confidence);
+                                             &ds.tally, refused, &out->success,
+                                             &out->confidence, &oc, &owhy);
+  out->outcome = rj_outcome_name(oc);
+  snprintf(out->outcome_why, sizeof out->outcome_why, "%s", owhy ? owhy : "");
+  /* The host the answer came from: the first that answered 2xx/3xx, else the
+   * first contacted. With several hosts this names one of them; `sources`
+   * beside it lists them all. */
+  { int pick = -1;
+    for (int i = 0; i < hosts && pick < 0; i++) {
+      int ok = 0;
+      if (http_client_host_at(http, i, NULL, &ok) && ok) pick = i;
+    }
+    if (pick < 0 && hosts > 0) pick = 0;
+    if (pick >= 0) {
+      const char *h = http_client_host_at(http, pick, NULL, NULL);
+      snprintf(out->host, sizeof out->host, "%s", h ? h : "");
+      out->http_status = http_client_host_status(http, pick);
+    }
+    jo_iso_now_s(out->observed_at, sizeof out->observed_at); }
   out->run_rc = rc; out->emitted = ds.n_emit; out->refused = ds.n_refused;
   out->hosts = hosts; out->hosts_ok = hosts_ok;
   /* House rule 4d at run time: did the upstream answer THE QUESTION, or hand
@@ -1322,8 +1438,11 @@ static int dispatch_impl(db_handle *db, llm_client *llm, const char *service,
     anomaly_detect(db, def->id, flid, status, ds.n_emit, duration_ms);
   }
 
-  fprintf(stderr, "[osint] %s(%s) success=%d emit=%d notices=%d sources=%d hosts=%d\n",
-          def->id, entity, out->success, ds.n_emit, ds.n_notices, n_labeled, nh);
+  fprintf(stderr, "[osint] %s(%s) success=%d outcome=%s%s%s emit=%d notices=%d "
+                  "sources=%d hosts=%d\n",
+          def->id, entity, out->success, out->outcome,
+          out->outcome_why[0] ? "/" : "", out->outcome_why,
+          ds.n_emit, ds.n_notices, n_labeled, nh);
   if (ds.n_refused)
     fprintf(stderr, "[osint] %s: %d record(s) refused by the store\n",
             def->id, ds.n_refused);

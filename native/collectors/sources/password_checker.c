@@ -277,6 +277,8 @@ static int emit_result(intel_sink *sink, const char *sha1prefix,
   cJSON *props = cJSON_CreateObject();
   cJSON_AddStringToObject(props, "service", "PASSWORD_CHECKER");
   if (rating) cJSON_AddStringToObject(props, "rating", rating);
+  const cJSON *jo = cJSON_GetObjectItem(root, "jo_outcome");
+  if (cJSON_IsString(jo)) cJSON_AddStringToObject(props, "jo_outcome", jo->valuestring);
   char *pj = cJSON_PrintUnformatted(props);
 
   char rk[32], title[64];
@@ -340,7 +342,21 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   int is_compromised = compromised && cJSON_IsTrue(compromised);
   int strength_score = score ? (int)score->valuedouble : 0;
 
-  if (is_compromised) {
+  /* AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). When the
+   * Pwned Passwords range request failed, `compromised` was simply absent,
+   * and the verdict fell through to the strength score: "GOOD — Password
+   * appears secure" for a password whose breach status was never checked.
+   * That is the false clear OSINTsaas's audit opens its data-integrity
+   * section with (§3.1, the inverse case). A failed check now says so, the
+   * record declares jo_outcome not_obtained, and the run is -1. */
+  int breach_checked = compromised != NULL;
+  if (!breach_checked) {
+    cJSON_AddStringToObject(recommendation, "verdict", "NOT_SCREENED");
+    cJSON_AddStringToObject(recommendation, "reason",
+      "the breach corpus (api.pwnedpasswords.com) was not reached; only the "
+      "local strength analysis below was done — this is not a clean result");
+    cJSON_AddStringToObject(root, "jo_outcome", "not_obtained");
+  } else if (is_compromised) {
     cJSON_AddStringToObject(recommendation, "verdict", "DO_NOT_USE");
     cJSON_AddStringToObject(recommendation, "reason",
       "Password found in data breaches - choose a new password");
@@ -361,7 +377,8 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   cJSON *rating = cJSON_GetObjectItem(strength, "rating");
   const char *rating_s = (rating && cJSON_IsString(rating)) ? rating->valuestring : NULL;
-  return emit_result(sink, sha1prefix, rating_s, root);
+  int erc = emit_result(sink, sha1prefix, rating_s, root);
+  return breach_checked ? erc : -1;
 }
 
 static const source_def password_checker_def = {

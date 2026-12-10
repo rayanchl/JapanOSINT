@@ -21,6 +21,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <unistd.h>
 
 /* Extract unique <addr>.onion strings from text. */
 static cJSON *extract_onions(const char *text) {
@@ -53,8 +54,57 @@ static cJSON *extract_onions(const char *text) {
   return a;
 }
 
-/* search_ahmia: real onion-search scrape → array of discovered .onion URLs.
- * Returns the (possibly empty) array; caller owns it. */
+/* Ahmia's OWN onion service. It is in the header/footer of every page Ahmia
+ * serves — results, the empty-result page and the homepage alike. */
+static const char *const AHMIA_SELF[] = {
+  "juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion",
+  "msydqstlz2kzerdg.onion",                      /* its retired v2 address */
+  NULL
+};
+
+/* The onions a page of Ahmia RESULTS names, or NULL when the page is not a
+ * result page (*reached = 0).
+ *
+ * AUDIT 2026-12-07 (docs/osintsaas-port-audit-2026-12-07.tsv). The port took
+ * every ".onion" string anywhere on the page. Ahmia now redirects
+ * /search/?q= to its homepage unless a per-session form token is sent, and the
+ * homepage carries exactly one onion: Ahmia's own. So every query — an email,
+ * a company, a word — stored one "dark web mention" of the search engine
+ * itself (measured 2026-12-07 for "example.com"). OSINTsaas found the same
+ * thing in the original and fixed it there (its AUDIT.md §0g.3: "the onion
+ * site mentioning the target was the search engine's own address"). Now only
+ * a page with result entries counts as an answer, and Ahmia's own address is
+ * never a result. Pinned by tests/unit/test_dark_web_monitor.c. */
+static cJSON *ahmia_onions_from_page(const char *body, int *reached) {
+  *reached = 0;
+  if (!body) return NULL;
+  const char *res = strstr(body, "class=\"result");
+  if (!res) {
+    /* Not a result page. Ahmia's own "no results" page says so in words; a
+     * page that does neither (the homepage, a challenge) was not an answer. */
+    if (jo_strcasestr((char *)body, "No results found") ||
+        jo_strcasestr((char *)body, "Sorry, but Ahmia couldn't find")) {
+      *reached = 1;
+      return cJSON_CreateArray();
+    }
+    return NULL;
+  }
+  *reached = 1;
+  cJSON *all = extract_onions(res);
+  cJSON *out = cJSON_CreateArray();
+  const cJSON *o;
+  cJSON_ArrayForEach(o, all) {
+    int self = 0;
+    for (int i = 0; AHMIA_SELF[i]; i++)
+      if (cJSON_IsString(o) && jo_strcasestr(o->valuestring, AHMIA_SELF[i])) self = 1;
+    if (!self && cJSON_IsString(o)) cJSON_AddItemToArray(out, cJSON_CreateString(o->valuestring));
+  }
+  cJSON_Delete(all);
+  return out;
+}
+
+/* search_ahmia: onion-search scrape → array of discovered .onion URLs, or NULL
+ * when Ahmia did not answer with a result page. Caller owns it. */
 static cJSON *search_ahmia(http_client *h, const char *q) {
   char enc[1024]; jo_uri_encode_buf(q, enc, sizeof enc);
   char url[1100];
@@ -63,10 +113,13 @@ static cJSON *search_ahmia(http_client *h, const char *q) {
   int hc = http_request(h, "GET", url, NULL, NULL, 0, 20000, 1, &hr);
   if (hc != 0 || hr.status != 200 || !hr.body) {
     http_response_free(&hr);
-    return cJSON_CreateArray();
+    return NULL;
   }
-  cJSON *on = extract_onions(hr.body);
+  int reached = 0;
+  cJSON *on = ahmia_onions_from_page(hr.body, &reached);
   http_response_free(&hr);
+  if (!reached) fprintf(stderr, "[DARK_WEB_MONITOR] ahmia answered a page with no "
+                                "result list (homepage/token wall) — not searched\n");
   return on;
 }
 
@@ -76,14 +129,15 @@ static cJSON *search_ahmia(http_client *h, const char *q) {
  * `/raw/` occurrences and discarded the paste identities behind them). Returns
  * a (possibly empty) array of "https://pastebin.com/<key>" strings; caller owns
  * it. */
-static cJSON *search_pastebin(http_client *h, const char *q) {
+static cJSON *search_pastebin(http_client *h, const char *q, int *reached) {
   cJSON *a = cJSON_CreateArray();
   char enc[1024]; jo_uri_encode_buf(q, enc, sizeof enc);
   char url[1100];
   snprintf(url, sizeof url, "https://pastebin.com/search?q=%s", enc);
   http_response hr = {0};
   int hc = http_request(h, "GET", url, NULL, NULL, 0, 15000, 1, &hr);
-  if (hc == 0 && hr.status == 200 && hr.body) {
+  *reached = (hc == 0 && hr.status == 200 && hr.body);
+  if (*reached) {
     const char *p = hr.body;
     while ((p = strstr(p, "/raw/")) != NULL) {
       const char *k = p + 5;                 /* start of the paste key */
@@ -109,12 +163,19 @@ static cJSON *search_pastebin(http_client *h, const char *q) {
   return a;
 }
 
-static cJSON *search_intelx(http_client *h, const char *q) {
+/* IntelX: start a search, then read its results. The port stopped after the
+ * first call and stored the search id as a record — {"status":"pending",
+ * "note":"IntelX search initiated. Use search_id to retrieve results."} — the
+ * same sentence for every query, presented as a dark-web finding (audit
+ * 2026-12-07). The key now travels in the x-key header (it was in the URL,
+ * where a transport error printed it), and the result records are what is
+ * returned: an array of IntelX result objects, NULL when IntelX did not
+ * answer, and NULL without INTELX_API_KEY (*gated = 1). */
+static cJSON *search_intelx(http_client *h, const char *q, int *gated) {
+  *gated = 0;
   const char *key = jo_getenv("INTELX_API_KEY");
-  if (!key || !*key) {
-    fprintf(stderr, "[DARK_WEB_MONITOR] intelx skipped (no INTELX_API_KEY)\n");
-    return NULL;   /* upstream returns NULL → key omitted from output */
-  }
+  if (!key || !*key) { *gated = 1; return NULL; }
+  char xkey[200]; snprintf(xkey, sizeof xkey, "x-key: %s", key);
   cJSON *req = cJSON_CreateObject();
   cJSON_AddStringToObject(req, "term", q);
   cJSON_AddNumberToObject(req, "maxresults", 100);
@@ -122,27 +183,39 @@ static cJSON *search_intelx(http_client *h, const char *q) {
   cJSON_AddNumberToObject(req, "timeout", 20);
   char *body = cJSON_PrintUnformatted(req);
   cJSON_Delete(req);
-  char url[256];
-  snprintf(url, sizeof url, "https://2.intelx.io/intelligent/search?k=%s", key);
-  const char *hdr[2] = { "Content-Type: application/json", NULL };
+  const char *hdr[3] = { "Content-Type: application/json", xkey, NULL };
   http_response hr = {0};
-  int hc = http_request(h, "POST", url, hdr, body, strlen(body), 20000, 1, &hr);
+  int hc = http_request(h, "POST", "https://2.intelx.io/intelligent/search", hdr,
+                        body, strlen(body), 20000, 1, &hr);
   free(body);
   if (hc != 0 || hr.status != 200 || !hr.body) { http_response_free(&hr); return NULL; }
   cJSON *j = cJSON_Parse(hr.body);
   http_response_free(&hr);
-  if (!j) return NULL;
-  cJSON *r = cJSON_CreateObject();
-  cJSON_AddStringToObject(r, "source", "IntelX");
-  cJSON *id = cJSON_GetObjectItem(j, "id");
-  if (id && cJSON_IsString(id)) {
-    cJSON_AddStringToObject(r, "search_id", id->valuestring);
-    cJSON_AddStringToObject(r, "status", "pending");
-    cJSON_AddStringToObject(r, "note",
-      "IntelX search initiated. Use search_id to retrieve results.");
-  }
+  const char *id = j ? jo_sv(j, "id") : NULL;
+  if (!id) { cJSON_Delete(j); return NULL; }
+  char url[256];
+  snprintf(url, sizeof url, "https://2.intelx.io/intelligent/search/result?id=%s&limit=100", id);
   cJSON_Delete(j);
-  return r;
+  const char *rh[2] = { xkey, NULL };
+  cJSON *out = cJSON_CreateArray();
+  /* status 0 = results (more may follow), 1 = done, 2 = unknown id,
+   * 3 = none yet. A few short polls; what was read is what is returned. */
+  for (int tries = 0; tries < 6; tries++) {
+    http_response rr = {0};
+    if (http_request(h, "GET", url, rh, NULL, 0, 20000, 1, &rr) != 0 ||
+        rr.status != 200 || !rr.body) { http_response_free(&rr); break; }
+    cJSON *r = cJSON_Parse(rr.body);
+    http_response_free(&rr);
+    if (!r) break;
+    const cJSON *recs = cJSON_GetObjectItem(r, "records"), *x;
+    cJSON_ArrayForEach(x, recs) cJSON_AddItemToArray(out, cJSON_Duplicate(x, 1));
+    const cJSON *st = cJSON_GetObjectItem(r, "status");
+    int stv = cJSON_IsNumber(st) ? st->valueint : 1;
+    cJSON_Delete(r);
+    if (stv == 1 || stv == 2) break;
+    if (stv == 3) sleep(2);
+  }
+  return out;
 }
 
 /* Emit one item. data is owned by this fn (duplicated into envelope). */
@@ -197,8 +270,11 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   int emitted = 0;
 
+  int reached = 0;
   /* One item per discovered .onion URL. */
   cJSON *onions = search_ahmia(ctx->http, q);
+  if (onions) reached++;
+  else onions = cJSON_CreateArray();
   int on_n = cJSON_GetArraySize(onions);
   for (int i = 0; i < on_n; i++) {
     cJSON *o = cJSON_GetArrayItem(onions, i);
@@ -216,7 +292,9 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
 
   /* One item per distinct paste the Pastebin search links to — every paste
    * identity behind the /raw/ hits is surfaced, not just an aggregate count. */
-  cJSON *pastes = search_pastebin(ctx->http, q);
+  int pb_reached = 0;
+  cJSON *pastes = search_pastebin(ctx->http, q, &pb_reached);
+  if (pb_reached) reached++;
   int paste_n = cJSON_GetArraySize(pastes);
   for (int i = 0; i < paste_n; i++) {
     cJSON *pu = cJSON_GetArrayItem(pastes, i);
@@ -232,22 +310,30 @@ static int run(const source_ctx *ctx, intel_sink *sink) {
   }
   cJSON_Delete(pastes);
 
-  /* IntelX only when INTELX_API_KEY is set and returns a real search id. */
-  cJSON *ix = search_intelx(ctx->http, q);
+  /* IntelX only when INTELX_API_KEY is set: one record per result. */
+  int ix_gated = 0;
+  cJSON *ix = search_intelx(ctx->http, q, &ix_gated);
   if (ix) {
-    cJSON *sid = cJSON_GetObjectItem(ix, "search_id");
-    if (sid && cJSON_IsString(sid)) {
-      cJSON *data = cJSON_Duplicate(ix, 1);
+    reached++;
+    const cJSON *r;
+    cJSON_ArrayForEach(r, ix) {
+      const char *sysid = jo_sv(r, "systemid");
+      const char *name = jo_sv(r, "name");
+      if (!sysid) continue;
+      cJSON *data = cJSON_Duplicate(r, 1);
+      cJSON_AddStringToObject(data, "source", "IntelX");
       cJSON_AddStringToObject(data, "query", q);
-      char rk[320]; snprintf(rk, sizeof rk, "intelx:%s:%s", sid->valuestring, q);
-      char title[360]; snprintf(title, sizeof title, "IntelX search — %s", q);
-      emitted += emit_item(sink, q, rk, title, "intelx search", data);
+      char rk[320]; snprintf(rk, sizeof rk, "intelx:%s", sysid);
+      char title[360]; snprintf(title, sizeof title, "IntelX — %s", name ? name : sysid);
+      emitted += emit_item(sink, q, rk, title, "intelx result", data);
     }
     cJSON_Delete(ix);
   }
 
-  (void)emitted;
-  return 0;   /* honest empty is not an error */
+  /* Nothing answered and nothing emitted: the dark web was not searched,
+   * which must not read as "no mentions" (rule 1). */
+  if (!reached && emitted == 0) return -1;
+  return 0;   /* an answer with no hits is an honest empty */
 }
 
 static const source_def dark_web_monitor_def = {

@@ -31,22 +31,6 @@ static const hp_source HP_MARAIR[] = {
       "identity (owner, lien holder, airworthiness) can be joined to live ADS-B "
       "observations of the same airframe" },
 
-  { .id = "HEXDB_CALLSIGN_ROUTE", .name = "hexdb.io — callsign route",
-    .name_ja = "hexdb — コールサイン運航区間", .category = "transport",
-    .portal = "https://hexdb.io", .record_type = "flight-route",
-    .tags = "\"aviation\",\"routes\"", .free_tier = 1,
-    /* NOT REPAIRED, on purpose (2026-12-07): /callsign-route-iata answers
-     * PLAIN TEXT ("LHR-DOH" for BAW123), which no JSON row can read, so this
-     * row never stores anything. The JSON form of the same question,
-     * /api/v1/route/icao/<callsign>, is already read by HEXDB_ROUTE_CALLSIGN
-     * (hp3b19_transport.c) — re-pointing here would make a second reading of
-     * that row, so this one is a removal for the owner to decide. */
-    .url = "https://hexdb.io/callsign-route-iata?callsign={qU}",
-    .title_keys = "route,value", .id_keys = "route",
-    .description = "The scheduled origin/destination pair behind a flight callsign — "
-      "what makes a bare callsign in a track log interpretable as a specific city "
-      "pair, including multi-leg routes" },
-
   { .id = "ADSBLOL_HEX", .name = "adsb.lol — live state by hex",
     .name_ja = "adsb.lol — ICAO24で現況取得", .category = "transport",
     .portal = "https://adsb.lol", .record_type = "aircraft-state",

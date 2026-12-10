@@ -464,6 +464,13 @@ int main(int argc, char **argv) {
        * replays it (osint_result.run_rc). */
       printf("run: rc=%d emitted=%d refused=%d hosts=%d hosts_ok=%d\n",
              r.run_rc, r.emitted, r.refused, r.hosts, r.hosts_ok);
+      /* The outcome and provenance (2026-12-07), after the run line so a
+       * reader of the lines above sees them where they always were. */
+      { cJSON *pv = osint_provenance_json(&r);
+        char *pj = pv ? cJSON_PrintUnformatted(pv) : NULL;
+        printf("outcome=%s%s%s provenance=%s\n", r.outcome ? r.outcome : "-",
+               r.outcome_why[0] ? "/" : "", r.outcome_why, pj ? pj : "null");
+        free(pj); cJSON_Delete(pv); }
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);

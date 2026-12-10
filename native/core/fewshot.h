@@ -8,7 +8,7 @@
  * rebuilt from it is identical, and tests/unit/test_fewshot.c pins that), and
  * tests/unit/test_service_names.c reads it to keep every name registered.
  *
- * WHY RETRIEVE. All 76 examples went into every analysis prompt — ~27 KB of
+ * WHY RETRIEVE. All 76 examples (90 since 2026-12-07) went into every analysis prompt — ~27 KB of
  * a context the service catalogue then had to be squeezed into
  * (pipeline.c measures the preamble and gives the catalogue what is left). A
  * query about a VIN gains nothing from fifteen IP and domain examples. With an
