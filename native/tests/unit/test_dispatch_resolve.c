@@ -139,8 +139,14 @@ int main(void) {
     /* the follow-up round's schema names exactly the menu's pivots */
     const char *ids[3] = { "JP_CORPUS_LOOKUP", NULL, "NO_SUCH_SERVICE_X" };
     const char *sched = NULL;
-    for (int i = 0; i < n && !sched; i++)
-      if (all[i] && all[i]->id && !is_entity_pivot(all[i])) sched = all[i]->id;
+    /* a row the dispatcher would refuse: not a pivot AND not a derived pivot
+     * (a derived one is admitted by the enum, as the dispatcher runs it) */
+    for (int i = 0; i < n && !sched; i++) {
+      char durl[4096];
+      if (all[i] && all[i]->id && !is_entity_pivot(all[i]) &&
+          !osint_derived_pivot(all[i], durl, sizeof durl, NULL))
+        sched = all[i]->id;
+    }
     ids[1] = sched;
     char *sch = osint_phase2_schema_dynamic_ids(ids, 3);
     assert(sch);

@@ -659,6 +659,15 @@ char *osint_analysis_schema_dynamic_limited(int limit) {
   return osint_schema_with_ids(osint_service_id_array(limit));
 }
 
+/* What an enum built from a menu may name: an entity pivot, or a scheduled
+ * row the dispatcher will run as a DERIVED pivot (osint_derived_pivot, the
+ * dispatcher's own rule). The menus list derived pivots in a section of their
+ * own; an id the dispatcher would refuse is never admitted. */
+static int schema_may_name(const source_def *d) {
+  char url[4096];
+  return is_entity_pivot(d) || osint_derived_pivot(d, url, sizeof url, NULL);
+}
+
 /* The semantic router's counterpart: the vocabulary is exactly the `n` ids it
  * put in the catalogue, in the order it ranked them. An id that is not a
  * registered entity pivot is skipped rather than trusted — the enum must never
@@ -668,7 +677,7 @@ char *osint_analysis_schema_dynamic_ids(const char *const *ids, int n) {
   for (int i = 0; i < n; i++) {
     if (!ids[i]) continue;
     const source_def *d = registry_get(ids[i]);
-    if (d && is_entity_pivot(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
+    if (d && schema_may_name(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
   }
   if (cJSON_GetArraySize(a) == 0) { cJSON_Delete(a); return NULL; }
   return osint_schema_with_ids(a);
@@ -714,7 +723,7 @@ char *osint_phase2_schema_dynamic_ids(const char *const *ids, int n) {
   for (int i = 0; i < n; i++) {
     if (!ids[i]) continue;
     const source_def *d = registry_get(ids[i]);
-    if (d && is_entity_pivot(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
+    if (d && schema_may_name(d)) cJSON_AddItemToArray(a, cJSON_CreateString(ids[i]));
   }
   return osint_phase2_schema_with_ids(a);
 }

@@ -579,6 +579,7 @@ int main(int argc, char **argv) {
       enum { NPOP = 8 };
       char popn[NPOP][32]; int popq[NPOP] = {0}, popok[NPOP] = {0}, npop = 0;
       int want_ids = 0, got_ids = 0, bad_ids = 0, nsem = 0, nq = 0;
+      long der_sum = 0; int nder = 0;
       char line[4096];
       while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0;
@@ -604,6 +605,15 @@ int main(int argc, char **argv) {
         free(menu);
         nq++; popq[pi]++; menu_sum += n;
         if (mi.semantic) nsem++;
+        /* The derived-pivot section is the tail of `ids` (osint_phase1_menu);
+         * listed so a reader can judge what was offered, not only count it. */
+        if (mi.derived > 0) {
+          der_sum += mi.derived; nder++;
+          printf("DERIVED\t%s\t%s\t", popn[pi], q);
+          for (int k = n - mi.derived; k < n; k++)
+            printf("%s%s", k > n - mi.derived ? "|" : "", ids[k]);
+          printf("\n");
+        }
         char missing[2048] = ""; int miss = 0;
         for (char *save = NULL, *e = strtok_r(exp, "|", &save); e;
              e = strtok_r(NULL, "|", &save)) {
@@ -645,6 +655,9 @@ int main(int argc, char **argv) {
              "the measured prompt)\n", nsem, nq,
              nsem == nq ? "" : " (the rest fell back to registry order)",
              nq ? menu_sum / nq : 0, bud_min < 0 ? 0 : bud_min, bud_max, ctx_tokens);
+      printf("derived    %d of %d queries offered derived pivots; %ld in all "
+             "(JO_DERIVED_ROUTE_K; they share the mean menu above)\n",
+             nder, nq, der_sum);
       db_close(&db);
       return bad_ids ? 1 : 0;
     }

@@ -558,6 +558,20 @@ def self_test():
     return 1 if fails else 0
 
 
+def open_db(path):
+    """The live database, read-only, as this tool only reads it.
+
+    Two readings on 2026-12-09 that measured nothing: the label queries died
+    on "database is locked" while the service-index pod held a write
+    transaction (a busy timeout waits it out; read-only cannot take one), and
+    on a stored `cluster_id` whose bytes are not UTF-8 (a BR_CVM_ISSUERS title
+    carrying Latin-1). A label is compared as text, so undecodable bytes are
+    replaced rather than allowed to abort every key."""
+    db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=600)
+    db.text_factory = lambda b: b.decode("utf-8", errors="replace")
+    return db
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true",
@@ -600,7 +614,7 @@ def main():
             o = json.loads(ln)
             labels.setdefault(o["key"], []).append(o)
 
-    db = sqlite3.connect(a.db) if a.db else None
+    db = open_db(a.db) if a.db else None
     out = sys.stdout if a.out == "-" else open(a.out, "w", encoding="utf-8")
     print("# measured %s against model %s" % (
         __import__("datetime").date.today().isoformat(), model), file=out)
