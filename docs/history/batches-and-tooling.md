@@ -543,6 +543,7 @@ says why.
 | `./bin/japanosint --discover-feeds <sites> [--jobs N]` | RSS/Atom autodiscovery in C (`core/feeddisc.c`, `test_feeddisc`): reads each homepage's own `<link rel="alternate">` declarations (relative hrefs resolve against the URL asked for, so a homepage redirecting to a squatter's domain yields nothing), skips WordPress comment feeds, decodes `&amp;`, then fetches every feed through the engine's HTTP client — same agent, per-host overrides and pacing — and prints a TSV verdict per feed: `PASS`, `TAKEOVER_SUSPECT` (gambling/pharma phrases or an unexpected script in the item titles — a question for a human, not a verdict), `REGISTERED` (any source's portal or hp row URL), or the failure. No database |
 | `tools/gen_hp_batch.py` | manifest → C, one table per beat, `--prefix`/`--batch` so batches never collide — but the batch NUMBER is yours to keep unique: main shipped a batch 32 while a branch was open with its own, both created `docs/verified-sources-batch32.tsv`, and renumbering the branch to 33 after the fact meant touching the manifest, both TSVs, the table, its array name and two batch citations that had landed in `lib/hpengine.h` and `core/hostgate.c`. Rejects duplicate opts, non-integer int opts, and an opt whose value **swallowed the next one** through a stray `\;`. **Its opt table is a THIRD place a new engine field has to be added**, and it is the one that gets forgotten: `page_resume` reached the engine and 533 rows of C without reaching here, so batch 46 — the first batch to need it — had every such row rejected as an unknown opt. `page_walk` had been missed the same way before it. When you add an `hp_source` field, add it to `STR_OPTS`/`INT_OPTS` in the same change |
 
+| `tools/ckan/` | the CKAN datastore pipeline that built batches 75-83 (129,992 tables): enumerate every datastore-active resource of the portals the registry reads (`package_search` to the end of each catalogue), probe one `datastore_search` each, generate `hp3b<N>_ckan_*.c`, find duplicates (same title: `ckan_dupcand.py` + `ckan_dupcheck.py`; any title: `ckan_dupcontent.py` over `ckan_fullscan.py`'s head and tail digests), write the verified TSV and the removal evidence, and check paging to the end (`ckan_paging_check.py`). Requests go through `jo_http.py` (the engine's agent, `jo_tls.py`) paced per host; every step works in `$CKAN_WORKDIR` and resumes. `ckan_gen.py` reproduces batch 83's three files byte-for-byte from the probe readings. `tools/ckan/README.md` has the order and the commands |
 
 
 ## Added on main, 2026-11-14 to 2026-11-29
@@ -1326,3 +1327,24 @@ name, and the flow is start, poll, fetch) and BuiltWith's x402 endpoints (paid
 per request in a cryptocurrency micropayment, which no row can express).
 
 **Renumbered 2026-12-09:** the parties, unions, airports, ports and exchanges beat called batch 75 above is batch 84 now (`JO84_*`, `hp3b84_*.c`, `docs/*-batch84.*`), because main merged its own batches 75 to 83 (CKAN datastore tables) first.
+**Batch 81 closed batch 70's "not done" list** (2026-12-07,
+`native/collectors/OSINT_SOURCES_BATCH_81_REFERENCE_COVERAGE.md`): 40 rows on
+the OSINTsaas reference hosts, every one engine-measured with stored equal to
+emitted. **The API-worded links were 2,037 once the per-host cap of 10 was
+lifted, and they yielded 2 rows**: 737 are documentation of keyed products and
+794 only matched an API word in a URL — on vendor sites an "API" link is a sales
+page, and the body's own `api key` says so. **The 466 forms re-asked with a
+register-suited word and as POSTs yielded 5**: of batch 70's 89 empty forms 75
+are still empty for every word tried, and 48 POST forms carry session-bound
+state; the two that paid were POST forms that redirect to a stateless GET
+(Brønnøysund announcements by organisation number, Poland's court-judgment
+portal and its stateless grid pager). **The WordPress sweep of 2,073 reference
+hosts found 76 REST roots and shipped 33 collections**, after dropping 20
+`posts` collections whose `/feed/` was already registered and 15 on taken-over
+or injected domains. Paging went onto three batch-70 HTML pivots, and one of
+them showed a shape worth knowing: **a mixed-result search page with no link
+matching `href_must` ends an HTML walk silently** (VirtualBox's page 14 held
+only tickets while pages 15–16 held changesets), so narrow the query to the
+record type rather than the anchor.
+
+Batch 81 was generated as 74 (73 was taken by `hp3b73_cameras.c`), renumbered to 75 when main merged its own batch 74 (14,590 Socrata datasets), and renumbered again to 81 when main merged batches 75–80 (CKAN datastore tables) while PR #112 waited: `docs/verified-sources-batch75.tsv` collided. The ninth and tenth renumberings this tree records.

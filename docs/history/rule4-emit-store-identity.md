@@ -463,3 +463,115 @@ identical; the verdict needs matching record hashes now. Both are fixtures.
   each really had collapsed. The column split that follows it (42 rows
   "purely for having filed a notice") is unreliable for the same reason and
   has NOT been recomputed.
+**FROZEN FILTERS, SECOND PASS (2026-12-07,
+`docs/filter-and-collision-2026-12-07.md`).** `audit_scheduled_filter.py` now
+reads VRSS/RSSX/VCSV rows (6,972 macro invocations it had never opened) and
+reads POST rows by their body (a POST row had been asked as a GET).
+
+It now attributes failures honestly:
+
+* one request in flight per host;
+* a back-off on transport failure;
+* a reading the agent proxy lists as its own relay failure is `LOCAL_EGRESS`,
+  never a verdict on the source;
+* a family is unmeasured only after two failed readings at least 10 minutes
+  apart.
+
+**Coverage.** Every family the 2026-11-16 run left NOT_RUN or UNMEASURED was
+measured: 2,585 tests over the day. Of the 1,400 families in the closing pass:
+1,159 honoured, 0 ignored, 7 SIBLINGS_IDENTICAL, 191 unmeasured, 43
+LOCAL_EGRESS. The 191 unmeasured break down as:
+
+* 115 refused twice, most often HTTP 403, 404, 408 or 401;
+* 44 a value returned zero records;
+* 20 a body did not parse;
+* 12 AMBIGUOUS.
+
+**What it found:**
+
+* **Ignored parameters.** Redirects or ignored parameters collapsed rows onto
+  one feed: cert.be's languages, an nsm.no category, IBGE's `qtd`,
+  veridica.ro's `/en` and `/ru`.
+* **One identical layer, many rows.** **Five ArcGIS feature classes were
+  registered once per MapServer RENDERING**: York businesses ×5, NOAA
+  watersheds ×5, Austin neighbourhoods ×3, Ekurhuleni centrelines, RRC wells.
+  Each layer reports the same count and the same OBJECTIDs, so the engine
+  stored one feature class under several source ids. A layer is not a
+  dataset; compare `returnCountOnly` and the first page before registering a
+  sibling layer.
+* **Wrong value, not an ignored parameter.** The Federal Register's
+  `documents.rss` answers an unknown agency slug with every document, and 15
+  of 27 rows used slugs that do not exist. Only the JSON endpoint says
+  `invalid value`. All 15 were re-pointed from `/api/v1/agencies.json`.
+* **The tool's own false positives.** Two IGNORED verdicts were the tool's:
+  same count plus size within 1% is no evidence on a 50-item or one-item feed,
+  so that rule now needs 100 records.
+
+20 rows removed in all, registry **114,560 → 114,540**.
+
+**Collision queue.** Of 25 KEY_QUESTION rows, four were re-keyed over the
+whole collection and each confirmed by the engine:
+
+* `codigo_postal`: 3,681 of 3,681;
+* Strasbourg markings: `$record`;
+* INVIMA medicines: key widened from 143,197 to 156,007 of 156,281; the last
+  field is an amount and was not taken;
+* `lat-co-pep`: `$record`.
+
+**`lat-co-pep`'s `:id` churned after it was chosen**: every row was
+re-created on 2026-11-24, ten days after the reading that justified the key.
+A `:created_at` reading is a date, not a guarantee.
+
+**Socrata `:id` on replaced datasets, the whole tree (2026-12-07,
+`docs/socrata-id-replaced-2026-12-07.{md,tsv}`).** Every scheduled row keyed on
+`:id` was asked `min/max(:created_at)` and `count(*)`: 10,928 rows, 9,410 with
+rows older than thirty days, **1,227 whose every row was created in the last
+thirty days**, 291 unmeasured. 1,173 of the 1,227 are younger than the day the
+tree first read them, so the replace is observed. 201 are keyed on a publisher
+field that reaches the dataset's distinct-record ceiling over the whole dataset
+with no row missing it (24 older rows read by hand, the rest by a single
+identifier-named column), 1,024 on `$record`, 2 unchanged. A surrogate-named
+column (`id`, `record_id`, ...) that reaches the ceiling was not taken on 72
+rows: whether it survives a replace is unmeasured. **A row keyed on a
+publisher field must not select `:id`**: the in-page guard hashes the whole
+record, so `:id` keeps byte-identical rows apart under a suffix that re-mints
+with it (412 stored for a 411-record ceiling until `$select=*,:id` became `*`).
+Engine: 1,202 of 1,225 changed rows store exactly the distinct-record count of
+what they read; the other 23 are a dataset moving between two readings (6) or
+NYC's portal answering 503 (17).
+
+**Platform row ids on replaced datasets, batches 74-80 (2026-12-09,
+`docs/id-rekey-replaced-2026-12-09.{md,tsv}`).** The same question for the
+batches generated after it. Socrata (batch 74, 13,025 `:id` rows): 24 datasets
+were replaced on 2026-12-07/08, after the batch's own reading; 3 keyed on a
+publisher field, 21 on `$record`; 29 unmeasured. **CKAN `_id` is a different
+case**: a datapusher/xloader reload numbers the table from 1 again, so `_id`
+churns only where the publisher deletes and re-inserts through the datastore
+API and the sequence continues. Of 22,022 rows read (changed in thirty days),
+134 hold only `_id`s above the first load and 12 have lost more than half of
+the ids ever minted; a two-reading snapshot saw four WPRDC rows re-mint 20 of
+20 content-identical rows within two hours. Those 146: 37 on a publisher
+field, 109 on `$record`. Engine: 170 of 170 changed rows store exactly the
+distinct count of what they read. Found and not changed: a `1..N` reload that
+inserts or re-sorts rows moves records between `_id`s (9 of 826 measured, 8 on
+`data.gov.lv`) — no growth, but one record overwrites another.
+
+**Pivot repair, second round (2026-12-07,
+`docs/pivot-repair-2026-12-07.{md,tsv}`).** Of the 84 pivots the 2026-12-06
+sweep left at HTTP 400/404, **nine had a request no sample could satisfy**:
+`{qU}` upper-cased a GHSA id whose suffix is lower case (deps.dev and OSV
+match ids case-sensitively), `{ql}`/`{q}` percent-encoded the slash of a
+two-segment path (Docker Hub, CIRCL vendor/product — now `{qa}/{qb}`), a
+Riksbank template filled two DATES with the digits of a series id, a numeric
+gate demanded four digits of a three-digit M49 reporter code, and two GLEIF
+parent lookups without `array_path = "."` stored an address-change EVENT of
+the parent instead of the parent (fixed on all four GLEIF single-record rows).
+**Read the row before choosing a sample: a 400/404 on an id-taking pivot is
+as often the template as the id.** Two refusals were the `Accept` header, not
+the agent (Fedlex SPARQL and the DOF API answer `application/json` with 406).
+The agent ladder over 118 refusing hosts recovered two (`dfpi.ca.gov`
+`HA_NOCOLLECTOR`, `www.viaggiatreno.it` `HA_CONTACT`, each twice through the
+engine); 33 refused every rung with a plain 403 and 32 with a Cloudflare
+challenge. Serial probes at 0.5/2/5 s cleared no 429 host, so no gap was
+added. Measured on the 109 pivots touched: `DATA` 16 → 50; 29 pivots
+labelled (unlabelled 1,362 → 1,333) and 46 more verified samples.

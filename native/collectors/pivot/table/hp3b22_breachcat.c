@@ -66,7 +66,8 @@ static const hp_source HP3B22_BREACHCAT[] = {
     .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
     .url = "https://data.delaware.gov/resource/dir6-wx8v.json?$select=:*,*&$limit=50000&$order=:id",
     .date_keys = "date_of_breach",
-    .id_keys = ":id,sample_of_notice",
+    /* 2026-12-07: re-keyed from :id. Every one of the 480 rows was re-created on or after 2026-12-04, so the publisher replaces the dataset and :id re-mints on each replace. company_name+date_of_breach+breach_discovered 478 of 480. docs/socrata-id-replaced-2026-12-07.tsv */
+    .id_keys = "$record",
     .interval = 604800,
     .title_keys = "company_name",
     .description = "Every breach reported to the Delaware Department of Justice: the "

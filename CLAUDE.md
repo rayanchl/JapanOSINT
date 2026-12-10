@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 259,684** (measured 2026-12-09 on the merge of main (259,141, batches 75 to 83 included) with the batch-70/84 branch's 543 rows). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 253,768** (measured 2026-12-10, `make source-count` on the merge of main's 253,231 with the batch-70/84 branch: its 543 rows less 6 that main's batch 81 already reads, `docs/removed-sources-2026-12-10-merge-duplicates.tsv`). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 

@@ -1125,9 +1125,9 @@ static int do_follow(http_client *c, const char *method, const char *url,
       while (hdrs[nh]) nh++;
       const char **ns = malloc((nh + 1) * sizeof *ns);
       if (!ns) {                                /* fail closed, as the override path */
-        const char *nu = next;                  /* a pointer: LOGURL tests it for NULL */
+        const char *next_url = next;   /* LOGURL null-checks; an array never is */
         fprintf(stderr, "[http] refusing redirect to %.*s%s: cannot build a "
-                        "credential-free header list\n", LOGURL(nu));
+                        "credential-free header list\n", LOGURL(next_url));
         http_response_free(out);
         free(stripped);
         return 1;

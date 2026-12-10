@@ -126,3 +126,45 @@ the batch-70 tables, which were not re-swept. Tests: 24 new unit tests
 pinning the fixes, each failing on the old code (most offline, by pointing
 every proxy variable at a closed port).
 
+
+## 2026-12-09: the three "found and not fixed" items, fixed
+
+**NHTSA_RECALLS_VEHICLE / NHTSA_COMPLAINTS** take the queried vehicle. hpengine
+cannot split "<year> <make> <model>" into three parameters, and NHTSA answers
+a misspelt model with an empty 200, so both are hand-written defs in
+`collectors/sources/vehicle_lookup.c` under the same ids (rows removed from
+`hp3b19_northam.c`, count unchanged at 259,141), running VEHICLE_LOOKUP's
+chain: year/make/model parse, vPIC GetModelsForMakeYear match, then the one
+list each row is for; a VIN is decoded first, a bare make is not asked. Live:
+2020 Ford F-150 → 11 recalls / 68 complaints; 2018 Toyota Camry → 8 / 765
+(equal to api.nhtsa.gov asked directly); "2018 Toyota Camrry" → not asked;
+"ford" → 0 requests (the old rows fetched Ford's 2020 F-150 for it, and an
+empty 200 — "no recalls" — for "toyota").
+
+**Explorer balance rows on Etherscan API V2.** BSCSCAN/POLYGONSCAN/ARBISCAN/
+OPTIMISM/BASE/GNOSIS_BALANCE (`crypto_world4.c`). Measured: bscscan and
+polygonscan 301 to the migration page; arbiscan, optimistic etherscan and
+basescan HTTP 200 with the V1 deprecation notice (status "0"), which the old
+parser returned as 0 — "nothing there"; api.gnosisscan.io no longer answers.
+Now `api.etherscan.io/v2/api?chainid=…` (56, 137, 42161, 10, 8453, 100) with
+`ETHERSCAN_API_KEY` — Etherscan's migration guide: one key "instead of the old
+explorer key" — and a balance only through `jo_etherscan_wei_ok()`, shared
+with crypto_onchain.c. The V1 notice, "Invalid API Key" and the paid-plan
+refusal (BSC, OP, Base and Gnosis need a paid plan, per `/v2/chainlist`) are
+-1. Keyless here: no key → needs-credential notice, 0 requests.
+
+**SOCIAL_USERNAME, impossible handle.** Two live runs stored 2 profiles each
+(the audit had counted 3), both from the Sherlock table: Facebook (every
+/<handle> 302s to the login page; followed, the 200 login page lacks "not
+found") and Telegram (`tgme_page_title`, the element only a real profile has,
+was listed as the NOT-FOUND text). `judge_page()` + `page_is_wall()`: a
+login or bot wall (Facebook/Instagram login, Cloudflare challenge,
+DDoS-Guard, PerimeterX) is never a profile; new check type `found_text` for
+Telegram. Live: impossible handle 2 → 0; torvalds 65 → 63 (−Facebook wall,
++Telegram, and Minds/Wikipedia lost to run-to-run control-probe variance on
+untouched status_code rows). GitHub answered 403 from this container on both
+runs.
+
+Tests: `test_vehicle_lookup` (+4 checks that fail on the old rows),
+`test_crypto_world4` (recorded V1/V2 bodies), `test_username_osint` (excerpts
+of the recorded pages).

@@ -95,32 +95,10 @@ static const hp_source HP3B19_NORTHAM[] = {
       "the authority behind VIN decoding, so this table is the root of "
       "any vehicle attribution chain" },
 
-  { .id = "NHTSA_RECALLS_VEHICLE", .name = "NHTSA — vehicle safety recalls",
-    .name_ja = "NHTSA 車両リコール",
-    .category = "transport", .portal = "https://www.nhtsa.gov",
-    .record_type = "vehicle-recall",
-    .tags = "\"transport\",\"vehicle\",\"recall\",\"safety\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.nhtsa.gov/recalls/recallsByVehicle?make={ql}&model=f-150&modelYear=2020",
-    .array_path = "results",
-    .description = "Safety recalls for a vehicle, with the NHTSA campaign number, "
-      "the manufacturer's own campaign number, the component affected, "
-      "the defect summary, the consequence and the remedy. Recall text "
-      "names the supplier component behind a failure, which is a "
-      "supply-chain disclosure in all but name" },
-
-  { .id = "NHTSA_COMPLAINTS", .name = "NHTSA — consumer safety complaints",
-    .name_ja = "NHTSA 消費者苦情",
-    .category = "transport", .portal = "https://www.nhtsa.gov",
-    .record_type = "vehicle-complaint",
-    .tags = "\"transport\",\"vehicle\",\"safety\",\"nhtsa\"",
-    .mode = HP_JSON, .want = HP_ANY, .free_tier = 1,
-    .url = "https://api.nhtsa.gov/complaints/complaintsByVehicle?make={ql}&model=f-150&modelYear=2020",
-    .array_path = "results",
-    .description = "Consumer-filed safety complaints with the incident date, the "
-      "component, whether a crash, fire or injury occurred, and the "
-      "narrative. Complaint volume against a component is the leading "
-      "indicator that precedes a recall, usually by months" },
+  /* NHTSA_RECALLS_VEHICLE and NHTSA_COMPLAINTS were rows here, with
+   * model=f-150&modelYear=2020 frozen into the URL. They are hand-written now
+   * (collectors/sources/vehicle_lookup.c) under the same ids, running the
+   * year/make/model chain with vPIC model validation (2026-12-09). */
 
   { .id = "OPENFEC_COMMITTEES", .name = "US FEC — political committee registry",
     .name_ja = "米国FEC 政治委員会登録",

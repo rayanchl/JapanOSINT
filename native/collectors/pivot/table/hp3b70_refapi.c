@@ -64,25 +64,6 @@ static const hp_source HP3B70_REFAPI[] = {
       "994 (NEXRAD Data Inventory Search, www.ncdc.noaa.gov, which "
       "redirects to NCEI)." },
 
-  { .id = "JO70_REFAPI_IATA_PRESS", .name = "IATA - press releases",
-    .name_ja = "IATA プレスリリース",
-    .category = "aviation", .portal = "https://www.iata.org/",
-    .record_type = "press-release",
-    .tags = "\"osintsaasref\",\"aviation\",\"iata\",\"rss\"",
-    .mode = HP_XML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://www.iata.org/api/rss/pressrelease",
-    .adaptive_interval = 1,
-    .array_path = "channel.item",
-    .date_keys = "pubDate,dc:date",
-    .id_keys = "guid,link",
-    .interval = 21600,
-    .link_keys = "link",
-    .timeout_ms = 30000,
-    .title_keys = "title",
-    .description = "Fetched 2026-12-06: 50 items, RSS 2.0, newest 2026-11-30. The "
-      "International Air Transport Association's press-release feed, "
-      "linked from the homepage of OSINTsaas catalogue reference row "
-      "1320 (IATA ONE Record / Cargo)." },
 
   { .id = "JO70_REFAPI_FR_CNOM_NEWS", .name = "Conseil national de l'Ordre des médecins - news",
     .name_ja = "フランス医師会全国評議会 ニュース",
@@ -213,21 +194,6 @@ static const hp_source HP3B70_REFAPI[] = {
       "interfaces, the name and icon a known account carries, and the "
       "is_scam flag." },
 
-  { .id = "WEBSITE_INFORMER_DOMAIN_SEARCH", .name = "Website Informer - domains whose name matches a word",
-    .name_ja = "Website Informer ドメイン名検索",
-    .category = "cyber", .portal = "https://website.informer.com/",
-    .record_type = "domain",
-    .tags = "\"osintsaasref\",\"domain\",\"website-directory\"",
-    .mode = HP_HTML, .want = HP_ANY, .free_tier = 1,
-    .url = "https://website.informer.com/search.php?query={q}",
-    .href_must = "/domains/",
-    .description = "OSINTsaas catalogue reference row 803 (Website Informer). Its "
-      "homepage search form is a POST; the same search answers as a "
-      "GET. Measured 2026-12-06: the page for \"google\" carried 15 "
-      "links under /domains/ and the page for an impossible word "
-      "carried one, which is not under that path. Each record is a "
-      "domain whose name contains the word, linking to its Website "
-      "Informer profile." },
 
   { .id = "NEWSDATA_LATEST_SEARCH", .name = "NewsData.io - latest news matching a word",
     .name_ja = "NewsData.io ニュース検索",
