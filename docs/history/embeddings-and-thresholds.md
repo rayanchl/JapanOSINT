@@ -261,3 +261,13 @@ a 法人番号 have no shape; a Japanese sentence written without spaces is one
 token and is guessed to be a name; the hand table was read off descriptions,
 not off each collector's code. Tests: `test_route_types.c`,
 `test_route_reconcile.c`, `test_service_vec.c` (typed menu).
+
+## 2026-12-09: measured through launch.sh's llama-server
+
+bge-m3 Q8 served as `cmd_llama_embed` serves it: pivot index 4,096 cards in
+316 s (the full 259,141-card registry would be ~5.5 h on 4 cores, not run);
+`--route-eval` 60/63 (bare 35/36, sentence 25/27, 99/103 pivots) against
+50/63 without an embedding server, identical to the llama-cpp-python reading
+of 2026-12-04. With the embedding server a second search re-evaluates
+3,683–6,122 prompt tokens (similarity-chosen examples precede the menu)
+against 196–215 without. Full readings: `docs/embedding-measure-2026-12-09.md`.
