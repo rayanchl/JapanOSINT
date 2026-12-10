@@ -4,7 +4,7 @@
 
 Every variable the native tree reads, found by a static scan of `core/`, `lib/`, `collectors/`, `main.c` and `registry.c` for `getenv("NAME")`, `jo_getenv` (a credential a workspace key can supply) and the typed reader `lib/joenv.h` (`jo_env_ll`/`jo_env_long`/`jo_env_int`/`jo_env_double`, their `_strict` forms, `jo_env_bool`, `jo_env_str`) and `jo_env`, and the credential an hpengine row names as `.key_env = "NAME"` (read by the engine at run time; unset, the row answers a needs-credential notice and makes no request). **Default** is shown only where the call site spells a literal (a blank means the default is computed, handled by the caller, or the variable is optional). **Range** is the reader's min..max as spelled at the call site: unset/empty gives the default, garbage gives the default with one stderr line, and out of range is clamped (or, for `_strict` readers, gives the default). Names assembled at runtime are not seen by a text scan.
 
-541 variables. A first-boot subset, with example values, is in `.env.example`.
+542 variables. A first-boot subset, with example values, is in `.env.example`.
 
 | Variable | Default | Range | Read in |
 | --- | --- | --- | --- |
@@ -187,6 +187,7 @@ Every variable the native tree reads, found by a static scan of `core/`, `lib/`,
 | `JO_CUZK_API_KEY` |  |  | `collectors/pivot/table/hp3b31_assetreg.c` |
 | `JO_DB` |  |  | `core/db.c` |
 | `JO_DB_BUSY_MS` | `20000` | `1000..600000` | `core/db.c` |
+| `JO_DB_LOCK_TRACE_MS` |  |  | `core/db.c`, `core/dblocktrace.c` |
 | `JO_DB_RESEED` |  |  | `core/db.c` |
 | `JO_DB_SLOW_MS` | `0` | `0..3600000` | `core/db.c` |
 | `JO_DOCS_DIR` |  |  | `core/sourceapi.c` |

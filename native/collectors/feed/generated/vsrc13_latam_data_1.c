@@ -425,9 +425,17 @@ VJSON(lat_co_cobertura_movil, "lat-co-cobertura-movil", "Datos Abiertos Colombia
   "es", "[\"col\",\"gov\",\"data\"]", 86400,
   "Operator-reported 2G/3G/4G/5G coverage per municipality, useful for connectivity gap analysis.");
 
-VJSON(lat_co_cod_postal, "lat-co-cod-postal", "Datos Abiertos Colombia - National postal codes", "コロンビア：基礎データ - Datos Abiertos Colombia - National postal codes",
+/* Collision queue 2026-12-07: no key declared, and VJSON's fallback —
+   hash(title, link, date), the title being the first scalar — was 1,999 of
+   2,000 over four pages. Read whole (3,681 rows, one request):
+   `codigo_postal` is 3,681 distinct of 3,681 distinct whole records, `noid`
+   only 3,678. Every row was created on one day, 2025-05-20, and none since,
+   so the table is not replaced on a schedule; the publisher's own postal code
+   is the identity either way. */
+VJSON_KEYED(lat_co_cod_postal, "lat-co-cod-postal", "Datos Abiertos Colombia - National postal codes", "コロンビア：基礎データ - Datos Abiertos Colombia - National postal codes",
   "latam_data", "reference",
   "https://www.datos.gov.co/resource/ixig-z8b5.json?$limit=500&$order=:id",
   "",
   "es", "[\"col\",\"reference\",\"data\"]", 86400,
-  "Colombian postal code table mapped to municipalities and urban zones.");
+  "Colombian postal code table mapped to municipalities and urban zones.",
+  "codigo_postal");
