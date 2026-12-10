@@ -107,9 +107,9 @@ static long index_total_cinii_irdb(http_client *h, const char *entity,
  * a member, and the run is not routed: every member is asked, as before.
  * Handles are resolved one by one (never inferred from their prefix), at most
  * ROUTE_MAX_HANDLES per run. */
-#define ROUTE_PAGES        5
+#define ROUTE_PAGES        5   /* exhaustive-ok: bounds the CiNii routing proof only; past it the run is not routed and every member is asked */
 #define ROUTE_PAGE_SIZE    200
-#define ROUTE_MAX_HANDLES  40
+#define ROUTE_MAX_HANDLES  40  /* exhaustive-ok: bounds handle resolution for routing only; past it every member is asked */
 
 static void url_host(const char *url, char *out, size_t cap) {
   out[0] = 0;
