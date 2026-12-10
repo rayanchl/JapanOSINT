@@ -28,7 +28,7 @@ After step 3, a batch takes the usual path: `make collectors-def`, the gates in 
 floors recorded, `make source-count` measured. The generated C is then the maintained copy:
 `ckan_gen.py` refuses to overwrite an existing file without `--force`.
 
-`test_ckan_tools.py` (in `make tools-selftest`) checks offline the id formula against every registered row, the title picker, the digest and the escaping.
+`test_ckan_tools.py` (in `make tools-selftest`) checks offline the id formula against about 500 registered rows sampled across every batch, the title picker, the digest and the escaping.
 
 Notes from the batches:
 
