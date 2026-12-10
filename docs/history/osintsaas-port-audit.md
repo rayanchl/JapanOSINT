@@ -167,5 +167,4 @@ runs.
 
 Tests: `test_vehicle_lookup` (+4 checks that fail on the old rows),
 `test_crypto_world4` (recorded V1/V2 bodies), `test_username_osint` (excerpts
-of the recorded pages). Measurements of the same day (embedding server,
-Qwen3.8-27B at 2 bits on CPU): `docs/embedding-measure-2026-12-09.md`.
+of the recorded pages).
