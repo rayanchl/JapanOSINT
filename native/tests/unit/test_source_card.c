@@ -119,6 +119,45 @@ static void test_entity_types(void) {
   assert(scan_template("https://x/lookup?id={q}", prov, sizeof prov) == 0);
   prov[0] = 0;
   assert(scan_template("https://x/s?razonSocial={q}", prov, sizeof prov) == SC_ET_COMPANY);
+  /* Names behind quotes, operators and functions (bound_name_wrapped). */
+  static const struct { const char *t; unsigned want; const char *prov; } W[] = {
+    { "https://api.fda.gov/x.json?search=recalling_firm:%22{q}%22&limit=1",
+      SC_ET_COMPANY, "param:recallingfirm" },
+    { "https://x/e.json?search=patient.drug.openfda.manufacturer_name:%22{q}%22",
+      SC_ET_COMPANY, "param:manufacturername" },
+    { "https://x/q?q=%7B%22_contains%22%3A%7B%22assignee_organization%22%3A%22{q}%22%7D%7D",
+      SC_ET_COMPANY, "param:assigneeorganization" },
+    { "https://x/siret?q=denominationUniteLegale:\"{q}\"", SC_ET_COMPANY, NULL },
+    { "https://x/v2/citations/doi:{q}", SC_ET_DOCUMENT, "param:doi" },
+    { "https://x/authors/orcid:{q}", SC_ET_PERSON, "param:orcid" },
+    { "https://x/do?service=3&author=%22{q}%22", SC_ET_PERSON, "param:author" },
+    { "https://x/FeatureServer/0/query?where=UPPER(portname)%20LIKE%20UPPER(%27%25{q}%25%27)",
+      SC_ET_PLACE, "param:portname" },
+    { "https://x/api?$filter=Company_Name%20like%20{q}%20and%20s%20eq%2001",
+      SC_ET_COMPANY, "param:companyname" },
+    { "https://x/Zaak?$filter=contains(Titel,'{q}')&$top=1", SC_ET_TEXT, "param:titel" },
+    { "https://x/Officers?$filter=substringof('{q}',FullName)&$top=1",
+      SC_ET_PERSON, "param:fullname" },
+    { "https://x/records?where=suggest(nom%2C%22{q}%22)", SC_ET_TEXT, "param:nom" },
+    { "https://x/records?where=search(%22{q}%22)&limit=1", SC_ET_TEXT, "param:search" },
+    { "https://x/0?conditions%5B0%5D%5Bproperty%5D=physician_last_name"
+      "&conditions%5B0%5D%5Bvalue%5D={q}", SC_ET_PERSON, "param:physicianlastname" },
+    { "https://x/sru?query=anywhere%3D%22{q}%22", SC_ET_TEXT, "param:anywhere" },
+    /* No operator, or a name that says nothing: unlabelled. */
+    { "https://x/q?query=x%20AND%20%22{q}%22", 0, NULL },
+    { "https://x/510k.json?search=k_number:%22{q}%22", 0, NULL },
+    { "https://x/sparql?query=rdfs%3Alabel%20%22{q}%22%40en", 0, NULL },
+    { "https://x/refsearch?query=anywhere%20any%20{q}", 0, NULL },
+    { "https://x/query?where=portid%3D%27{q}%27", 0, NULL },
+  };
+  for (size_t w = 0; w < sizeof W / sizeof *W; w++) {
+    prov[0] = 0;
+    unsigned got = scan_template(W[w].t, prov, sizeof prov);
+    if (got != W[w].want || (W[w].prov && strcmp(prov, W[w].prov))) {
+      fprintf(stderr, "wrapped name %zu: got %#x prov '%s' for %s\n", w, got, prov, W[w].t);
+      assert(0);
+    }
+  }
   assert(source_entity_types_parse("vessel,domain_ip") ==
          (long)(SC_ET_VESSEL | SC_ET_DOMAIN_IP));
   assert(source_entity_types_parse("ship") == -1);
