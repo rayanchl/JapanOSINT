@@ -330,6 +330,16 @@ static void free_shared(char **v, int n) {
   free(v);
 }
 
+/* The format's own grid (ECMA-376 / Excel: columns A..XFD, rows 1..1,048,576).
+ * A reference past it is not a cell any writer can produce, and honouring one
+ * made a 1,454-byte fuzz input (one cell at column 1,068,042,695) pad its row
+ * with a gigabyte of empty cells. Such a sheet is refused as malformed, never
+ * truncated. This is the format's definition, not a size cap: every real
+ * workbook fits inside it, and the padding one present cell can cause is
+ * bounded by it (no XLSX ceiling is set by default since 2026-12-06). */
+#define XLSX_MAX_COL 16384u    /* exhaustive-ok: the XLSX format's own last column (XFD); a reference past it is malformed and refused, never truncated */
+#define XLSX_MAX_ROW 1048576u  /* exhaustive-ok: the XLSX format's own last row; a reference past it is malformed and refused, never truncated */
+
 /* "C7" → col 3, row 7. Either part may be missing in a sloppy file; 0 = absent. */
 static void parse_ref(const char *r, unsigned *col, unsigned *row) {
   unsigned c = 0, rr = 0;
@@ -411,6 +421,11 @@ static int walk_sheet(const char *sx, size_t sn, char **shared, int nshared,
      * writer bug) is placed on the next line rather than dropped or written
      * on top of an earlier row. */
     if (rnum <= cur_row) rnum = cur_row + 1;
+    if (rnum > XLSX_MAX_ROW) {
+      snprintf(rbuf, sizeof rbuf, "%u", rnum);
+      seterr(err, errn, "row %s is past the format's last row (1048576): malformed sheet, refused%s", rbuf, NULL);
+      free(cell.p); return -1;
+    }
     if (out) for (; cur_row + 1 < rnum; cur_row++) if (xb_putc(out, '\n')) goto oom;
     cur_row = rnum;
     if (rnum > mrow) mrow = rnum;
@@ -428,6 +443,11 @@ static int walk_sheet(const char *sx, size_t sn, char **shared, int nshared,
       unsigned col = 0, rr;
       if (attr_str(clt, cgt, "r", ref, sizeof ref)) parse_ref(ref, &col, &rr);
       if (col <= cur_col) col = cur_col + 1;          /* absent or out of order */
+      if (col > XLSX_MAX_COL) {
+        char cbuf[16]; snprintf(cbuf, sizeof cbuf, "%u", col);
+        seterr(err, errn, "column %s is past the format's last column (XFD = 16384): malformed sheet, refused%s", cbuf, NULL);
+        free(cell.p); return -1;
+      }
       attr_str(clt, cgt, "t", type, sizeof type);
       const char *cend = cself ? cbody : find_close(cbody, rend, "c");
       if (!cend) cend = rend;
