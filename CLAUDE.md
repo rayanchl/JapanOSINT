@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 260,367** (measured 2026-12-10, `make source-count` on the merge of main's 259,160 (after #112: less 21 duplicates, plus batch 81's 40) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 254,438** (measured 2026-12-10, `make source-count` on the merge of main's 253,231 (259,160 less 5,929 CKAN cross-title duplicates, #125, `docs/removed-sources-2026-12-10-duplicate.tsv`) with PR #106: batches 84–86 (1,226 rows: CMS/HealthCare.gov DKAN, Medicaid DKAN, world WFS layers; first generated as 75–77), less 19 CKAN twin rows that branch removed). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 

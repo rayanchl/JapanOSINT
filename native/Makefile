@@ -519,6 +519,8 @@ tools-selftest:
 	python3 tests/audit_source_exhaustiveness.py --selftest-only || { echo "tools-selftest: audit_source_exhaustiveness FAILED"; fail=1; }; \
 	python3 tools/audit_url_limits.py --self-test || { echo "tools-selftest: audit_url_limits FAILED"; fail=1; }; \
 	python3 tools/audit-harness/pivot_sweep.py --self-test || { echo "tools-selftest: pivot_sweep FAILED"; fail=1; }; \
+	python3 -W error -m py_compile tools/ckan/*.py || { echo "tools-selftest: ckan py_compile FAILED"; fail=1; }; \
+	python3 tools/ckan/test_ckan_tools.py || { echo "tools-selftest: ckan tools FAILED"; fail=1; }; \
 	exit $$fail
 
 # Every manifest gate in one command, in the order they are meant to run:
