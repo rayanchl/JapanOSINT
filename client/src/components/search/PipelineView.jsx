@@ -130,9 +130,9 @@ export function SynthesisSection({ snap, onPivot, finished }) {
   return (
     <section className="space-y-1.5">
       <SectionLabel right={degraded ? <Pill tone="danger">fallback synthesis</Pill> : null}>
-        <span className="inline-flex items-center gap-1"><LuSparkles size={11} /> Synthesis</span>
+        <span className="inline-flex items-center gap-1 text-accent"><LuSparkles size={11} /> Synthesis</span>
       </SectionLabel>
-      <div className="rounded-[10px] border border-accent/25 bg-accent/5 p-3 text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
+      <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 text-sm text-osint-text leading-relaxed whitespace-pre-wrap">
         <EntityHighlighter text={text} entities={runEntities(snap)} onPivot={onPivot} searched={searchedValues(snap)} />
       </div>
     </section>

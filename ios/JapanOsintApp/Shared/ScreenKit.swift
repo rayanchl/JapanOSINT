@@ -355,3 +355,69 @@ struct InlineNoticeRow: View {
             .foregroundStyle(tone.color(theme))
     }
 }
+
+// MARK: - Motion kit (OSINTsaas search essence)
+
+/// Tinted square holding one glyph — the OSINTsaas empty-state tile (56 pt,
+/// accent at 10 %). Web: SearchPage.jsx empty state.
+struct IconTile: View {
+    let systemImage: String
+    var size: CGFloat = 56
+
+    @Environment(.theme) private var theme
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: Radius.md)
+            .fill(theme.accent.opacity(0.1))
+            .frame(width: size, height: size)
+            .overlay(
+                Image(systemName: systemImage)
+                    .font(.system(size: size * 0.45, weight: .regular))
+                    .foregroundStyle(theme.accent)
+            )
+            .accessibilityHidden(true)
+    }
+}
+
+/// Skeleton bar: a shape-only placeholder that pulses (OSINTsaas
+/// SkeletonLoader: `animate-pulse`, bar `i` fading in after i × 0.1 s).
+/// Shows no text and no number — only that something is on its way.
+struct SkeletonBar: View {
+    var widthFraction: CGFloat = 1
+    var height: CGFloat = 8
+    var index: Int = 0
+
+    @Environment(.theme) private var theme
+    @Environment(.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+    @State private var dim = false
+
+    var body: some View {
+        GeometryReader { geo in
+            Capsule()
+                .fill(theme.accent.opacity(0.18))
+                .frame(width: geo.size.width * widthFraction, height: height)
+                .opacity(shown ? (dim ? 0.45 : 1) : 0)
+        }
+        .frame(height: height)
+        .accessibilityHidden(true)
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.25).delay(Double(index) * 0.1)) { shown = true }
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 1).repeatForever(autoreverses: true).delay(Double(index) * 0.1)) { dim = true }
+        }
+    }
+}
+
+extension AnyTransition {
+    /// OSINTsaas EntityReviewPanel chip: scale 0.9 + fade, in and out.
+    static var chipPop: AnyTransition { .scale(scale: 0.9).combined(with: .opacity) }
+    /// A card arriving in a list (y 10, fade) and leaving by fading.
+    static var cardIn: AnyTransition {
+        .asymmetric(insertion: .opacity.combined(with: .offset(y: 10)), removal: .opacity)
+    }
+    /// SearchAutocomplete rows: slide from the leading edge with a fade.
+    static var rowIn: AnyTransition {
+        .asymmetric(insertion: .opacity.combined(with: .offset(x: -20)), removal: .opacity)
+    }
+}

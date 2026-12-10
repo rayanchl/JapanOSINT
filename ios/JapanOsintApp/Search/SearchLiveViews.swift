@@ -90,6 +90,68 @@ struct ClaudeSpinner: View {
     }
 }
 
+// MARK: - OSINTsaas run loader and phase glyphs
+
+private let runLoaderGlyphs = ["❊", "✖", "❉", "❖", "✱", "୦", "❄", "•", "✻", "*", "+", "×"]
+
+/// The OSINTsaas run loader (SearchCard `ClaudeLoader`): twelve glyphs, one
+/// every 0.4 s, looping. Run-level only (card header, synthesis being
+/// written, the model being asked); per-request rows keep `ClaudeSpinner`.
+/// The web twin is LiveStatus.jsx `RunLoader`.
+struct RunLoader: View {
+    var font: Font = .system(.title3, design: .monospaced).bold()
+    @Environment(.theme) private var theme
+    @Environment(.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.4)) { ctx in
+            Text(reduceMotion ? "✻" : frame(at: ctx.date))
+                .font(font)
+                .foregroundStyle(theme.accent)
+                .frame(minWidth: 18)
+        }
+        .accessibilityLabel("Working")
+    }
+
+    private func frame(at date: Date) -> String {
+        let tick = Int(date.timeIntervalSinceReferenceDate / 0.4)
+        return runLoaderGlyphs[((tick % runLoaderGlyphs.count) + runLoaderGlyphs.count) % runLoaderGlyphs.count]
+    }
+}
+
+/// SF Symbol per backend phase — the OSINTsaas phase icons (Heroicons) as
+/// the web draws them in Lucide (SearchCard.jsx `PHASE_ICON`): clock, photo,
+/// flask, cpu, rocket-ish launch, gear, doc-magnifier, speech bubble, chart,
+/// check circle, x circle.
+func searchPhaseSymbol(_ phase: String?) -> String {
+    switch phase ?? "" {
+    case "queued":              return "clock"
+    case "image_analyzing":     return "photo"
+    case "gpt_analyzing", "followup_analyzing": return "flask"
+    case "services_assigned":   return "cpu"
+    case "services_launching":  return "paperplane"
+    case "agents_working":      return "gearshape"
+    case "preliminary_results": return "doc.text.magnifyingglass"
+    case "awaiting_review":     return "ellipsis.bubble"
+    case "aggregating":         return "chart.bar"
+    case "completed":           return "checkmark.circle"
+    case "error":               return "xmark.circle"
+    default:                    return "gearshape"
+    }
+}
+
+/// Left-edge colour per phase (OSINTsaas `cardVariants`, web PHASE_BORDER).
+func searchPhaseTint(_ phase: String?, theme: ThemePalette) -> Color {
+    switch phase ?? "" {
+    case "completed", "preliminary_results": return theme.success
+    case "error":                            return theme.danger
+    case "agents_working", "services_launching": return theme.accentAlt
+    case "image_analyzing", "followup_analyzing": return .purple
+    case "queued", "services_assigned":      return theme.textMuted
+    default:                                 return theme.accent
+    }
+}
+
 /// Just the mark: dot / spinner / settled symbol.
 struct ServiceStatusMark: View {
     let status: String?

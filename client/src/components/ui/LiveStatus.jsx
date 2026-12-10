@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { LuCheck, LuX, LuMinus, LuLock, LuSkipForward } from 'react-icons/lu';
 import { cx, Pill } from './kit.jsx';
-import { spinnerFrame, heldDelay, statusView, normalizeStatus } from './liveStatus.js';
+import {
+  spinnerFrame, loaderFrame, LOADER_TICK_MS, heldDelay, statusView, normalizeStatus,
+} from './liveStatus.js';
 
 /* ------------------------------------------------------------------------
  * Live per-request indicators "à la Claude": every request shows its own
@@ -12,19 +14,26 @@ import { spinnerFrame, heldDelay, statusView, normalizeStatus } from './liveStat
  * liveStatus.js knows (unknown ones render as a neutral dot + their word).
  * ---------------------------------------------------------------------- */
 
-const TICK_MS = 130;
-let tick = 0;
-let timer = null;
-const subs = new Set();
-function subscribe(fn) {
-  subs.add(fn);
-  if (!timer) timer = setInterval(() => { tick += 1; subs.forEach((f) => f()); }, TICK_MS);
-  return () => {
-    subs.delete(fn);
-    if (!subs.size && timer) { clearInterval(timer); timer = null; }
+/** One shared ticker per period: every spinner of a kind costs one interval. */
+function makeTicker(ms) {
+  let tick = 0;
+  let timer = null;
+  const subs = new Set();
+  const subscribe = (fn) => {
+    subs.add(fn);
+    if (!timer) timer = setInterval(() => { tick += 1; subs.forEach((f) => f()); }, ms);
+    return () => {
+      subs.delete(fn);
+      if (!subs.size && timer) { clearInterval(timer); timer = null; }
+    };
   };
+  return { subscribe, get: () => tick };
 }
-const getTick = () => tick;
+const TICK_MS = 130;
+const spinTicker = makeTicker(TICK_MS);
+const loaderTicker = makeTicker(LOADER_TICK_MS);
+const subscribe = spinTicker.subscribe;
+const getTick = spinTicker.get;
 
 function prefersReducedMotion() {
   try { return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true; } catch { return false; }
@@ -41,6 +50,23 @@ export function ClaudeSpinner({ className, label = 'running' }) {
       className={cx('inline-flex w-[1em] justify-center font-mono font-bold leading-none text-accent select-none', className)}
     >
       {still ? '✻' : spinnerFrame(t)}
+    </span>
+  );
+}
+
+/** The OSINTsaas run loader (`ClaudeLoader`): twelve glyphs at 400 ms, in
+ *  the accent. Run-level only (card header, synthesis being written, the
+ *  model being asked); inherits font size. */
+export function RunLoader({ className, label = 'working' }) {
+  const t = useSyncExternalStore(loaderTicker.subscribe, loaderTicker.get, loaderTicker.get);
+  const still = prefersReducedMotion();
+  return (
+    <span
+      role="status"
+      aria-label={label}
+      className={cx('inline-flex w-[1.1em] justify-center font-mono font-bold leading-none text-accent select-none', className)}
+    >
+      {still ? '✻' : loaderFrame(t)}
     </span>
   );
 }

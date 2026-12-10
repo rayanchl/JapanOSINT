@@ -1010,16 +1010,23 @@ private struct SynthesisSection: View {
     @Environment(\.theme) private var theme
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Text(degraded ? "GENERATED SUMMARY (NO ANALYSIS)" : "FINAL ANALYSIS")
+            Label(degraded ? "GENERATED SUMMARY (NO ANALYSIS)" : "FINAL ANALYSIS", systemImage: "sparkles")
                 .font(Typography.h3)
-                .foregroundStyle(degraded ? theme.danger : theme.textMuted)
+                .foregroundStyle(degraded ? theme.danger : theme.accent)
+            // OSINTsaas AI Summary band: an amber wash fading left to right.
             Text(text)
                 .font(Typography.body(16))
                 .foregroundStyle(theme.text)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Space.md)
-                .background(RoundedRectangle(cornerRadius: Radius.md).fill(theme.surfaceElevated))
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.md)
+                        .fill(LinearGradient(colors: [theme.accent.opacity(0.12), theme.accent.opacity(0.03)],
+                                             startPoint: .leading, endPoint: .trailing))
+                )
+                .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(theme.accent.opacity(0.25), lineWidth: 0.5))
+                .transition(.opacity)
         }
     }
 }

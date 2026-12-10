@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   LuChevronDown, LuTag, LuWrench, LuChartNoAxesColumn, LuSparkles, LuCog, LuSearch, LuGlobe,
-  LuExternalLink, LuArrowRight, LuCheck, LuDatabase, LuUserRound,
+  LuExternalLink, LuArrowRight, LuCheck, LuUserRound,
 } from 'react-icons/lu';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { cx, Pill } from '../ui/kit.jsx';
 import { EntityPill, entityProfilePath } from './EntityChips.jsx';
 import CodeBlock from '../ui/CodeBlock.jsx';
-import { ClaudeSpinner, LiveStatusBadge, StatusMark } from '../ui/LiveStatus.jsx';
+import { ClaudeSpinner, LiveStatusBadge, RunLoader, StatusMark } from '../ui/LiveStatus.jsx';
 import { useLink, useLinkContext, linkClass } from './LinkHover.jsx';
 import {
   runEntities, servicesForEntity, entitiesForService, entityKey, entityFacts, parseCoordinates, REL_LABEL,
@@ -16,6 +17,7 @@ import { serviceStatusView, callStatus, statusCounts, STATUS_VIEW } from './serv
 import { formatPayload } from '../ui/jsonTokens.js';
 import { SearchLinks, serviceDisplayName } from './pipeline.js';
 import { entityVisual } from '../../utils/entityVisuals.js';
+import { chipPop, skeletonBar } from './motionPresets.js';
 
 /* ------------------------------------------------------------------------
  * The expanded run sections, transposed from OSINTsaas SearchCard:
@@ -141,7 +143,7 @@ function EntityRow({ entity, snap, onPivot, searched }) {
   const hasMore = Boolean(discoveredBy || called.length || mentioned.length || facts.length || coords || isUrl);
 
   return (
-    <li {...bind} className={cx('group/ent rounded-md border border-osint-border bg-osint-surface/60 transition-all hover:border-osint-border-bright', linkClass(state === 'self' ? null : state))}>
+    <div {...bind} className={cx('group/ent rounded-md border border-osint-border bg-osint-surface/60 transition-all hover:border-osint-border-bright', linkClass(state === 'self' ? null : state))}>
       <div className="flex items-center gap-2 px-2 py-1.5 min-w-0">
         <EntityPill entity={entity} discovered={entity._disc} onPivot={onPivot} />
         {searched && <span className="w-1.5 h-1.5 rounded-full bg-neon-green flex-shrink-0" title="Services were called for this entity" />}
@@ -187,13 +189,13 @@ function EntityRow({ entity, snap, onPivot, searched }) {
                 <a href={`https://www.openstreetmap.org/?mlat=${coords.lat}&mlon=${coords.lon}#map=14/${coords.lat}/${coords.lon}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent"><LuExternalLink size={10} /> Open in OpenStreetMap</a>
               )}
               {isUrl && (
-                <a href={/^https?:\/\//i.test(entity.value) ? entity.value : `https://${entity.value}`} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent" title="Opens the target itself in a new tab — that is a direct visit, not a passive lookup"><LuGlobe size={10} /> Open URL</a>
+                <a href={/^https?:\/\//i.test(entity.value) ? entity.value : `https://${entity.value}`} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent" title="Opens the target itself in a new tab — that is a direct visit, not a passive lookup"><LuExternalLink size={10} /> Open URL</a>
               )}
             </div>
           </div>
         </HoverReveal>
       )}
-    </li>
+    </div>
   );
 }
 
@@ -209,7 +211,15 @@ export function EntitiesPanel({ snap, onPivot, defaultOpen = true }) {
     <Collapsible icon={LuTag} title="Entities" count={ents.length} open={open} onToggle={() => setOpen((v) => !v)}
       right={<span className="hidden sm:inline text-[10px] text-osint-muted">hover to see the services behind each</span>}>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 items-start">
-        {ents.map((e) => <EntityRow key={`${e.type}|${entityKey(e.value)}`} entity={e} snap={snap} onPivot={onPivot} searched={searched(e)} />)}
+        {/* Rows already there when the panel opens sit still; an entity the
+          * server adds mid-run pops in (OSINTsaas EntityReviewPanel chip). */}
+        <AnimatePresence initial={false}>
+          {ents.map((e) => (
+            <motion.li key={`${e.type}|${entityKey(e.value)}`} layout="position" {...chipPop}>
+              <EntityRow entity={e} snap={snap} onPivot={onPivot} searched={searched(e)} />
+            </motion.li>
+          ))}
+        </AnimatePresence>
       </ul>
     </Collapsible>
   );
@@ -239,7 +249,7 @@ function SourcesList({ sources }) {
   const shown = all ? sources : sources.slice(0, SOURCES_SHOWN);
   const hidden = sources.length - SOURCES_SHOWN;
   return (
-    <LinkLine icon={LuDatabase} label={`Sources (${sources.length})`}>
+    <LinkLine icon={LuGlobe} label={`Sources (${sources.length})`}>
       {shown.map((s) => <SourceLine key={s.name} src={s} />)}
       {hidden > 0 && (
         <button type="button" onClick={(e) => { e.stopPropagation(); setAll((v) => !v); }} className="rounded border border-osint-border px-1.5 py-0.5 text-[10px] text-osint-muted hover:text-accent">
@@ -318,7 +328,13 @@ export function ServicesPanel({ snap, defaultOpen = true }) {
         </span>
       )}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 items-start">
-        {svcs.map((s) => <ServiceCard key={s.name + (s.entities || '')} svc={s} snap={snap} />)}
+        <AnimatePresence initial={false}>
+          {svcs.map((s) => (
+            <motion.div key={s.name + (s.entities || '')} layout="position" {...chipPop}>
+              <ServiceCard svc={s} snap={snap} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </Collapsible>
   );
@@ -332,7 +348,13 @@ export function ServiceStrip({ snap }) {
     <div className="space-y-1">
       <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-osint-muted">Services <span className="font-normal">{svcs.length}</span></div>
       <div className="flex flex-wrap gap-1.5">
-        {svcs.map((s) => <StripItem key={s.name + (s.entities || '')} svc={s} />)}
+        <AnimatePresence initial={false}>
+          {svcs.map((s) => (
+            <motion.span key={s.name + (s.entities || '')} className="inline-flex" layout="position" {...chipPop}>
+              <StripItem svc={s} />
+            </motion.span>
+          ))}
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -445,14 +467,19 @@ export function ResultsPanel({ snap, requestId, defaultOpen = false }) {
 /** Loading state while the run is aggregating and no synthesis exists yet. */
 export function SynthesisSkeleton() {
   return (
-    <div className="rounded-[10px] border border-osint-border bg-osint-bg/40 p-3 space-y-2" aria-busy="true">
-      <div className="flex items-center gap-2 text-[11px] text-osint-muted">
-        <ClaudeSpinner className="text-[13px]" /> Writing the synthesis from what the services returned…
+    <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 space-y-2" aria-busy="true">
+      <div className="flex items-center gap-2 text-[11px] text-accent">
+        <RunLoader className="text-xl" label="writing the synthesis" />
+        <span>
+          <span className="block font-medium">Writing the synthesis</span>
+          <span className="block text-osint-muted">from what the services returned…</span>
+        </span>
       </div>
-      <div className="space-y-1.5 animate-pulse">
-        <div className="h-2.5 rounded bg-osint-border/70 w-full" />
-        <div className="h-2.5 rounded bg-osint-border/70 w-5/6" />
-        <div className="h-2.5 rounded bg-osint-border/70 w-2/3" />
+      {/* Shape only: no text is shown until the server sends the synthesis. */}
+      <div className="space-y-1.5 animate-pulse" aria-hidden="true">
+        {['w-full', 'w-5/6', 'w-2/3'].map((w, i) => (
+          <motion.div key={w} className={cx('h-2.5 rounded bg-accent/20', w)} {...skeletonBar(i)} />
+        ))}
       </div>
     </div>
   );
