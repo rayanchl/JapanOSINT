@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 /* A sentence shared verbatim by at least this many sources' descriptions is
  * template boilerplate (source_card.h). Measured 2026-10-12 over the 18,883
@@ -410,6 +411,46 @@ static const struct { const char *name; unsigned bit; } ET_PARAMS[] = {
   { "k", SC_ET_TEXT },
   /* razón social: the registered legal name of a company. */
   { "razonsocial", SC_ET_COMPANY },
+  /* Read off the names the still-unlabelled rows bind (2026-12-10), each
+   * kept only where the name alone says what the value is. Free text: the
+   * same "name" / "search" words in more languages (nazev cs, nazwa pl, nev
+   * hu, suchtext/suchbegriff de, zoekwoorden nl, txtpesquisa pt, descripcion
+   * and denominacion es) and compound spellings; NDL's `anywhere=` index. */
+  { "nazev", SC_ET_TEXT }, { "nazwa", SC_ET_TEXT }, { "nev", SC_ET_TEXT },
+  { "suchtext", SC_ET_TEXT }, { "suchbegriff", SC_ET_TEXT },
+  { "zoekwoorden", SC_ET_TEXT }, { "txtpesquisa", SC_ET_TEXT },
+  { "descripcion", SC_ET_TEXT }, { "denominacion", SC_ET_TEXT },
+  { "keywordsearch", SC_ET_TEXT }, { "searchname", SC_ET_TEXT },
+  { "searchentity", SC_ET_TEXT }, { "filtersearchterm", SC_ET_TEXT },
+  { "queryterm", SC_ET_TEXT }, { "searchqueries", SC_ET_TEXT },
+  { "filterfulltext", SC_ET_TEXT }, { "patenttitle", SC_ET_TEXT },
+  { "anywhere", SC_ET_TEXT },
+  /* An organisation's name or registration number: nazevOrg (cs "název
+   * organizace"), OBMENO (sk "obchodné meno", business name), estName
+   * (establishment), nomeEntidade (pt), supplier_biin (KZ business id),
+   * Business_Accounting_NO (TW unified business number), and the firm /
+   * organisation fields of openFDA, PatentsView, INSEE, the LDA filings,
+   * Open Payments and the Global Fund. */
+  { "organizationname", SC_ET_COMPANY }, { "organisationname", SC_ET_COMPANY },
+  { "nazevorg", SC_ET_COMPANY }, { "obmeno", SC_ET_COMPANY },
+  { "estname", SC_ET_COMPANY }, { "nomeentidade", SC_ET_COMPANY },
+  { "supplierbiin", SC_ET_COMPANY }, { "businessaccountingno", SC_ET_COMPANY },
+  { "recallingfirm", SC_ET_COMPANY }, { "manufacturername", SC_ET_COMPANY },
+  { "assigneeorganization", SC_ET_COMPANY },
+  { "denominationunitelegale", SC_ET_COMPANY },
+  { "clientname", SC_ET_COMPANY }, { "registrantname", SC_ET_COMPANY },
+  { "teachinghospitalname", SC_ET_COMPANY },
+  { "amgpomakingpaymentname", SC_ET_COMPANY },
+  { "principalrecipientname", SC_ET_COMPANY },
+  { "affiliation", SC_ET_COMPANY }, { "affil", SC_ET_COMPANY },
+  { "ror", SC_ET_COMPANY }, { "rorid", SC_ET_COMPANY },
+  /* A person: ORCID iD; Open Payments' physician_last_name; name_last. */
+  { "orcid", SC_ET_PERSON }, { "physicianlastname", SC_ET_PERSON },
+  { "namelast", SC_ET_PERSON },
+  /* A place: a port's name; an Indian PIN code / post office. (Not
+   * `rawaddr`: blockchain.info's raw wallet address.) */
+  { "portname", SC_ET_PLACE }, { "pincode", SC_ET_PLACE },
+  { "postoffice", SC_ET_PLACE },
 };
 
 static int is_entity_token(const char *t, size_t n) {
@@ -468,6 +509,135 @@ static void bound_name(const char *s, size_t p, char *key, size_t cap) {
   key[k] = 0;
 }
 
+/* ---- names behind quotes, operators and functions (2026-12-10) ----------
+ * bound_name() reads `name={q}`, `/name/{q}` and `"name":"{Q}"`. Many query
+ * languages put the token behind quotes or an operator instead; for those
+ * the name is still in the template, only further back:
+ *   field:%22{q}%22             Lucene / openFDA / Solr (last dotted part)
+ *   name=%22{q}%22, '%{q}%'     quoted or wildcarded values
+ *   %7B%22field%22%3A%22{q}     URL-encoded JSON
+ *   field LIKE '%{q}%', UPPER(field) LIKE UPPER('%{q}%'), field eq {q}
+ *   contains(field,'{q}'), suggest(field,"{q}"), substringof('{q}',field)
+ *   search("{q}")               the function's own name
+ *   conditions[0][property]=field&conditions[0][value]={q}   (DKAN)
+ * The result is a NAME looked up in ET_PARAMS like any other; nothing is
+ * read from the row's id or description. */
+
+static size_t decode_ascii(const char *s, size_t n, char *out, size_t cap) {
+  size_t k = 0;
+  for (size_t i = 0; i < n && k + 1 < cap; i++) {
+    if (s[i] == '%' && i + 2 < n && isxdigit((unsigned char)s[i + 1]) &&
+        isxdigit((unsigned char)s[i + 2])) {
+      char hx[3] = { s[i + 1], s[i + 2], 0 };
+      long v = strtol(hx, NULL, 16);
+      if (v >= 0x20 && v < 0x7f) { out[k++] = (char)v; i += 2; continue; }
+    }
+    out[k++] = s[i] == '+' ? ' ' : s[i];
+  }
+  out[k] = 0;
+  return k;
+}
+
+static int ident_ch(int c) {
+  return isalnum(c) || c == '_' || c == '.' || c == '-' || c == '[' || c == ']';
+}
+
+static size_t ident_start(const char *b, size_t e) {
+  while (e > 0 && ident_ch((unsigned char)b[e - 1])) e--;
+  return e;
+}
+
+static void norm_key(const char *s, size_t n, char *key, size_t cap) {
+  size_t k = 0;
+  for (size_t i = 0; i < n && k + 1 < cap; i++)
+    if (isalnum((unsigned char)s[i])) key[k++] = (char)tolower((unsigned char)s[i]);
+  key[k] = 0;
+}
+
+/* `p` is the token's '{', `q` one past its '}'. */
+static void bound_name_wrapped(const char *s, size_t p, size_t q, char *key,
+                               size_t cap) {
+  key[0] = 0;
+  enum { WIN = 3000 };
+  size_t from = p > WIN ? p - WIN : 0;
+  char b[WIN + 8];
+  size_t e = decode_ascii(s + from, p - from, b, sizeof b);
+  int paren = 0;
+  for (;;) {
+    while (e > 0 && strchr("\"'%*( ", b[e - 1])) { if (b[e - 1] == '(') paren = 1; e--; }
+    size_t st = ident_start(b, e);
+    if (paren && e - st == 5 && (!strncasecmp(b + st, "upper", 5) ||
+                                 !strncasecmp(b + st, "lower", 5))) {
+      e = st; paren = 0; continue;
+    }
+    break;
+  }
+  if (e == 0) return;
+  size_t st = ident_start(b, e);
+  if (paren && st < e) {                           /* fn('{q}' …) */
+    if (e - st == 11 && !strncasecmp(b + st, "substringof", 11)) {
+      char a[128];
+      size_t n = decode_ascii(s + q, strnlen(s + q, 120), a, sizeof a), i = 0;
+      while (i < n && (a[i] == '\'' || a[i] == '"' || a[i] == ' ')) i++;
+      if (i >= n || a[i] != ',') return;
+      i++;
+      while (i < n && a[i] == ' ') i++;
+      size_t j = i;
+      while (j < n && ident_ch((unsigned char)a[j])) j++;
+      norm_key(a + i, j - i, key, cap);
+    } else {
+      norm_key(b + st, e - st, key, cap);
+    }
+    return;
+  }
+  if (st < e && ((e - st == 4 && !strncasecmp(b + st, "like", 4)) ||
+                 (e - st == 2 && !strncasecmp(b + st, "eq", 2))) &&
+      st > 0 && b[st - 1] == ' ') {                /* field LIKE … */
+    e = st;
+    while (e > 0 && (b[e - 1] == ' ' || b[e - 1] == ')')) e--;
+    st = ident_start(b, e);
+    norm_key(b + st, e - st, key, cap);
+    return;
+  }
+  if (st != e) return;                             /* no operator before */
+  char op = b[e - 1];
+  e--;
+  if (op == ',') {                                 /* fn(field,'{q}') */
+    while (e > 0 && b[e - 1] == ' ') e--;
+    st = ident_start(b, e);
+    if (st == 0 || b[st - 1] != '(') return;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == ':' && e > 0 && b[e - 1] == '"') {   /* "field":"{q}" */
+    e--;
+    st = e;
+    while (st > 0 && b[st - 1] != '"') st--;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == ':') {                          /* a.b.field:{q} */
+    st = ident_start(b, e);
+    const char *dot = NULL;
+    for (size_t i = st; i < e; i++) if (b[i] == '.') dot = b + i;
+    if (dot) st = (size_t)(dot - b) + 1;
+    norm_key(b + st, e - st, key, cap);
+  } else if (op == '=') {                          /* name='{q}' */
+    st = ident_start(b, e);
+    char raw[64];
+    snprintf(raw, sizeof raw, "%.*s", (int)(e - st), b + st);
+    const char *br = strstr(raw, "[value]");
+    if (br && br[7] == 0) {                        /* DKAN conditions */
+      char want[80];
+      snprintf(want, sizeof want, "%.*s[property]=", (int)(br - raw), raw);
+      const char *hit = strstr(b, want);
+      if (!hit) return;
+      hit += strlen(want);
+      size_t n = 0;
+      while (hit[n] && hit[n] != '&') n++;
+      norm_key(hit, n, key, cap);
+    } else {
+      norm_key(b + st, e - st, key, cap);
+    }
+  }
+}
+
 /* `wallet`: the row's gate is a blockchain-address shape, so a parameter
  * named `address` is the wallet and not a place (2026-12-06: seven ETH/BTC
  * rows were labelled `place`, pivot sweep finding B). */
@@ -484,14 +654,19 @@ static unsigned scan_template_x(const char *s, char *prov, size_t cap, int walle
     if (!strcmp(tok, "qh")) { m |= SC_ET_DOMAIN_IP; prov_add(prov, cap, "token", "qh"); }
     if (!strcmp(tok, "qu")) { m |= SC_ET_EMAIL; prov_add(prov, cap, "token", "qu"); }
     char key[48];
-    bound_name(s, i, key, sizeof key);
-    if (wallet && !strcmp(key, "address")) key[0] = 0;
-    for (size_t t = 0; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
-      if (!strcmp(ET_PARAMS[t].name, key)) {
-        m |= ET_PARAMS[t].bit;
-        prov_add(prov, cap, "param", key);
-        break;
-      }
+    for (int pass = 0; pass < 2; pass++) {
+      if (pass == 0) bound_name(s, i, key, sizeof key);
+      else bound_name_wrapped(s, i, j + 1, key, sizeof key);
+      if (wallet && !strcmp(key, "address")) key[0] = 0;
+      size_t t = 0;
+      for (; key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS; t++)
+        if (!strcmp(ET_PARAMS[t].name, key)) {
+          m |= ET_PARAMS[t].bit;
+          prov_add(prov, cap, "param", key);
+          break;
+        }
+      if (key[0] && t < sizeof ET_PARAMS / sizeof *ET_PARAMS) break;
+    }
     i = j;
   }
   return m;
