@@ -2,7 +2,7 @@
 
 Rules and pointers only; this is the summary. Each section names its full current rule text in `docs/rules/` (read it before working on that topic). Dated history lives in `docs/history/`. Where history contradicts this file, this file is current. Both core rules are one idea: what we display is exactly what we actually obtained.
 
-**Registered source count: 259,160** (measured 2026-12-09, `make source-count` on the merge of main at 8e141d86 with PR #112: main's 259,141 less 21 duplicate rows — 20 from the frozen-filter pass and `HEXDB_CALLSIGN_ROUTE` — plus batch 81's 40 reference-coverage rows). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
+**Registered source count: 253,231** (measured 2026-12-10, `make source-count`: main's 259,160 less 5,929 CKAN tables that hold the same data as another table of their portal under a different title, `docs/removed-sources-2026-12-10-duplicate.tsv`). `make source-count` and `native/tools/registry-floor.txt` (plus `source-floor.txt`) are authoritative; measure after every merge, never add arithmetic. Detail: `docs/rules/overview-source-count.md`.
 
 ## 1. Never fabricate data
 
