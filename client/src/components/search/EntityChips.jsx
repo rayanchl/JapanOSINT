@@ -1,11 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { LuSparkles } from 'react-icons/lu';
 import { entityVisual } from '../../utils/entityVisuals.js';
 import { cx } from '../ui/kit.jsx';
 import EntityTypeChip from '../ui/EntityTypeChip.jsx';
 import { useLink, linkClass } from './LinkHover.jsx';
 import { entityKey } from './links.js';
+import { chipPop } from './motionPresets.js';
 
 export function entityProfilePath(e) {
   return `/entities/${encodeURIComponent(String(e.type).toLowerCase())}/lookup?q=${encodeURIComponent(e.value)}`;
@@ -78,9 +80,15 @@ export default function EntityChips({ entities = [], discovered = [], onPivot, t
         </div>
       )}
       <div className="flex flex-wrap gap-1.5">
-        {uniq.map((e) => (
-          <EntityPill key={`${e.type}|${e.value}`} entity={e} discovered={e._disc} onPivot={onPivot} compact />
-        ))}
+        {/* An entity the server discovers mid-run pops in (OSINTsaas
+          * EntityReviewPanel chips); the ones already there sit still. */}
+        <AnimatePresence initial={false}>
+          {uniq.map((e) => (
+            <motion.span key={`${e.type}|${e.value}`} className="inline-flex" layout="position" {...chipPop}>
+              <EntityPill entity={e} discovered={e._disc} onPivot={onPivot} compact />
+            </motion.span>
+          ))}
+        </AnimatePresence>
       </div>
     </div>
   );

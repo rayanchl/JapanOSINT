@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   LuChevronDown, LuChevronUp, LuClock, LuCpu, LuFlaskConical, LuRocket, LuCog, LuFileSearch,
-  LuChartColumn, LuCircleCheck, LuCircleX, LuMessageSquare, LuImage, LuDownload,
+  LuChartColumn, LuSparkles, LuCircleCheck, LuCircleX, LuMessageSquareMore, LuImage, LuDownload, LuArrowRight,
 } from 'react-icons/lu';
 import EntityChips from './EntityChips.jsx';
 import EntityHighlighter from './EntityHighlighter.jsx';
 import PipelineView, { searchedValues } from './PipelineView.jsx';
 import RunActions from './RunActions.jsx';
 import { LinkHoverProvider } from './LinkHover.jsx';
-import { StatsPills, ServiceStrip, ResultsPanel } from './RunPanels.jsx';
+import { StatsPills, ServiceStrip, ResultsPanel, SynthesisSkeleton } from './RunPanels.jsx';
 import { runEntities } from './links.js';
-import { ClaudeSpinner } from '../ui/LiveStatus.jsx';
+import { RunLoader } from '../ui/LiveStatus.jsx';
 import { Button, cx } from '../ui/kit.jsx';
 import { PHASE_LABEL, roundSuffix, isTerminal } from './pipeline.js';
+import {
+  HEADER_SLIDE_PX, headerSlide, spinnerOut, phaseFade, progressFade, skeletonBar,
+} from './motionPresets.js';
 
 // Phase -> icon / one-line description / left accent (OSINTsaas phaseIcons,
 // phaseDescriptions, cardVariants), in this site's tokens. The descriptions
@@ -20,7 +24,7 @@ import { PHASE_LABEL, roundSuffix, isTerminal } from './pipeline.js';
 const PHASE_ICON = {
   queued: LuClock, image_analyzing: LuImage, gpt_analyzing: LuFlaskConical, services_assigned: LuCpu,
   services_launching: LuRocket, agents_working: LuCog, preliminary_results: LuFileSearch,
-  awaiting_review: LuMessageSquare, followup_analyzing: LuFlaskConical, aggregating: LuChartColumn,
+  awaiting_review: LuMessageSquareMore, followup_analyzing: LuFlaskConical, aggregating: LuChartColumn,
   completed: LuCircleCheck, error: LuCircleX,
 };
 const PHASE_DESC = {
@@ -59,6 +63,23 @@ function fmtDuration(sec) {
   return `${m} min ${Math.round(sec % 60)} s`;
 }
 
+/** OSINTsaas splits "original → AI context" queries with an arrow glyph. */
+function QueryTitle({ text }) {
+  const parts = String(text || '').split(' → ');
+  if (parts.length < 2) return <>{text}</>;
+  return parts.map((p, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && <LuArrowRight size={15} className="inline mx-1.5 -mt-0.5 text-osint-muted" aria-label="then" />}
+      {p}
+    </React.Fragment>
+  ));
+}
+
+/** Clicks on the header toggle the card, except on its own controls. */
+function isControl(target) {
+  return Boolean(target?.closest?.('button, a, input, select, textarea, [role="button"]'));
+}
+
 function exportRun(snapshot, requestId) {
   const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -91,15 +112,16 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
     return (
       <div className="rounded-[10px] border border-osint-border border-l-[3px] border-l-osint-muted bg-osint-surface p-3 space-y-2">
         <div className="flex items-center gap-2">
-          {streamError ? null : <ClaudeSpinner className="text-base" label="starting" />}
+          {streamError ? null : <RunLoader className="text-xl" label="starting" />}
           <div className="text-sm text-osint-text truncate flex-1">{query}</div>
           {streamError && <span className="text-[11px] text-neon-red">{streamError}</span>}
         </div>
         <div className="text-xs text-osint-muted">{streamError ? 'The run never reported progress.' : 'Starting…'}</div>
         {!streamError && (
           <div className="space-y-1.5 animate-pulse" aria-hidden="true">
-            <div className="h-2 rounded bg-osint-border/70 w-2/3" />
-            <div className="h-2 rounded bg-osint-border/70 w-1/2" />
+            {['w-2/3', 'w-1/2', 'w-5/6'].map((w, i) => (
+              <motion.div key={w} className={cx('h-2 rounded bg-accent/15', w)} {...skeletonBar(i)} />
+            ))}
           </div>
         )}
       </div>
@@ -119,23 +141,43 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
 
   return (
     <LinkHoverProvider snap={s}>
-      <article className={cx('rounded-[10px] border border-l-[3px] bg-osint-surface p-3 space-y-3 transition-colors',
+      <article className={cx('rounded-[10px] border border-l-4 bg-osint-surface p-3 space-y-3 shadow-lg shadow-black/10 transition-colors duration-500',
         isError ? 'border-neon-red/40' : 'border-osint-border', PHASE_BORDER[phaseKey] || 'border-l-osint-border')}>
-        <header className="space-y-1.5">
+        {/* The whole header toggles the card (OSINTsaas), its own controls excepted. */}
+        <header
+          className="space-y-1.5 -mx-3 -mt-3 px-3 pt-3 pb-1 rounded-t-[10px] cursor-pointer hover:bg-osint-panel/40 transition-colors"
+          onClick={(e) => { if (!isControl(e.target)) setExpanded((v) => !v); }}
+        >
           <div className="flex items-center gap-2 min-w-0">
-            {working && <ClaudeSpinner className="text-lg" label="run in progress" />}
-            <PhaseIcon size={15} className={cx('flex-shrink-0', isError ? 'text-neon-red' : finished ? 'text-neon-green' : 'text-accent', working && 'animate-pulse')} />
-            <span className={cx('text-sm font-semibold', isError ? 'text-neon-red' : 'text-osint-text', working && 'animate-pulse')}>
-              {PHASE_LABEL[phaseKey] || phaseKey}{roundSuffix(s)}
-            </span>
-            {!finished && (
-              <span className="flex items-center gap-2 ml-1">
-                <span className="hidden sm:block w-28 h-1.5 rounded-full bg-osint-border/60 overflow-hidden">
-                  <span className={cx('block h-full transition-all duration-500', isError ? 'bg-neon-red' : 'bg-accent')} style={{ width: `${pct}%` }} />
-                </span>
-                <span className={cx('text-xs font-mono tabular-nums', isError ? 'text-neon-red' : 'text-accent')}>{Math.round(pct)}%</span>
+            {/* OSINTsaas phase row: a fixed 28 px loader slot, then icon and
+              * label. When the run ends the loader fades out and the row
+              * slides into its slot. */}
+            <motion.div className="flex items-center gap-px min-w-0" initial={false} animate={{ x: finished || streamError ? HEADER_SLIDE_PX : 0 }} transition={headerSlide}>
+              <span className="w-7 h-7 flex items-center justify-center flex-shrink-0">
+                <AnimatePresence>
+                  {working && (
+                    <motion.span key="loader" className="inline-flex" {...spinnerOut}>
+                      <RunLoader className="text-xl" label="run in progress" />
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </span>
-            )}
+              <PhaseIcon size={18} className={cx('flex-shrink-0', isError ? 'text-neon-red' : finished ? 'text-neon-green' : 'text-accent', working && 'animate-pulse')} />
+              <span className={cx('text-base font-semibold ml-1.5 truncate', isError ? 'text-neon-red' : 'text-osint-text', working && 'animate-pulse')}>
+                {PHASE_LABEL[phaseKey] || phaseKey}{roundSuffix(s)}
+              </span>
+            </motion.div>
+            <AnimatePresence mode="wait">
+              {!finished && (
+                <motion.span key="progress" className="flex items-center gap-2 ml-1 flex-shrink-0" {...progressFade}>
+                  {/* The server's own progress_percent, eased between frames — never extrapolated. */}
+                  <span className="hidden sm:block w-24 md:w-32 h-2 rounded-full bg-osint-border/60 overflow-hidden">
+                    <span className={cx('block h-full rounded-full transition-[width] duration-300', isError ? 'bg-neon-red' : 'bg-accent')} style={{ width: `${pct}%` }} />
+                  </span>
+                  <span className={cx('text-xs font-mono tabular-nums', isError ? 'text-neon-red' : 'text-accent')}>{Math.round(pct)}%</span>
+                </motion.span>
+              )}
+            </AnimatePresence>
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
@@ -146,8 +188,10 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
               {expanded ? <LuChevronUp size={14} /> : <LuChevronDown size={14} />}
             </button>
           </div>
-          <h3 className="text-base font-bold text-osint-text truncate" title={s.query || query}>{s.query || query}</h3>
-          <p key={phaseKey} className={cx('text-xs text-osint-muted', working && 'animate-pulse')}>{PHASE_DESC[phaseKey] || ''}</p>
+          <h3 className="text-lg font-bold text-osint-text truncate" title={s.query || query}><QueryTitle text={s.query || query} /></h3>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p key={phaseKey} className={cx('text-xs text-osint-muted', working && 'animate-pulse')} {...phaseFade}>{PHASE_DESC[phaseKey] || ''}</motion.p>
+          </AnimatePresence>
           <StatsPills snap={s} />
           {(started || ended) && (
             <div className="flex flex-wrap gap-x-4 font-mono text-[10px] text-osint-muted">
@@ -192,22 +236,25 @@ export default function SearchCard({ snapshot, query, onPivot, run, defaultExpan
         )}
 
         {!expanded && (
-          <>
+          <motion.div key="folded" className="space-y-3" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
             {s.gpt_thinking && <div className="text-xs text-osint-muted italic line-clamp-2">{s.gpt_thinking}</div>}
             <EntityChips entities={s.entities} discovered={s.discovered_entities} onPivot={onPivot} title="Entities" />
             <ServiceStrip snap={s} />
-            {s.results?.synthesis && (
-              <div className="text-sm text-osint-text border-t border-osint-border pt-2 whitespace-pre-wrap leading-relaxed">
-                <EntityHighlighter text={s.results.synthesis} entities={runEntities(s)} onPivot={onPivot} searched={searchedValues(s)} />
+            {s.results?.synthesis ? (
+              <div className="rounded-[10px] border border-accent/25 bg-gradient-to-r from-accent/10 to-accent/[0.02] p-3 space-y-1.5">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-accent"><LuSparkles size={11} /> Synthesis</div>
+                <div className="text-sm text-osint-text whitespace-pre-wrap leading-relaxed">
+                  <EntityHighlighter text={s.results.synthesis} entities={runEntities(s)} onPivot={onPivot} searched={searchedValues(s)} />
+                </div>
               </div>
-            )}
-          </>
+            ) : (working && s.phase === 'aggregating' ? <SynthesisSkeleton /> : null)}
+          </motion.div>
         )}
 
         {expanded && (
-          <div className="border-t border-osint-border pt-3">
+          <motion.div key="expanded" className="border-t border-osint-border pt-3" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
             <PipelineView run={runObj} onPivot={onPivot} />
-          </div>
+          </motion.div>
         )}
 
         <ResultsPanel snap={s} requestId={requestId} />

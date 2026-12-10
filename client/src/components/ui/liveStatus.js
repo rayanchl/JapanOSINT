@@ -56,3 +56,17 @@ export function spinnerFrame(tick) {
   const i = ((tick % period) + period) % period;
   return SPINNER_GLYPHS[i < n ? i : period - i];
 }
+
+/**
+ * The OSINTsaas run loader (SearchCard / SearchAutocomplete `ClaudeLoader`):
+ * twelve glyphs, one every 400 ms, looping, hard swap. Drawn for run-level
+ * "the pipeline is working" marks (card header, synthesis, model asked); the
+ * per-request marks keep the faster tool-call spinner above. Shown only
+ * while the server says the run is working — never as a progress stand-in.
+ */
+export const LOADER_GLYPHS = ['❊', '✖', '❉', '❖', '✱', '୦', '❄', '•', '✻', '*', '+', '×'];
+export const LOADER_TICK_MS = 400;
+export function loaderFrame(tick) {
+  const n = LOADER_GLYPHS.length;
+  return LOADER_GLYPHS[((tick % n) + n) % n];
+}
