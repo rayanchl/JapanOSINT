@@ -229,6 +229,15 @@ static const hp_source HP_PEOPLE[] = {
     .portal = "https://t.me", .record_type = "telegram-post",
     .tags = "\"telegram\",\"channels\"", .free_tier = 1,
     .url = "https://t.me/s/{qn}", .base = "https://t.me",
+    /* 2026-12-11: only links into t.me itself — the channel and its posts
+     * (`https://t.me/<channel>/<n>`). A name that is not a public channel is
+     * redirected to t.me's "Contact @x" page, whose only anchors are a
+     * telegram.org Download link (a per-request token) and `tg://resolve`:
+     * stored, they were a 2-record "finding" for ANY word (pivot_sweep.py
+     * template: zzqx9nonexistent7q and qzx7vkw2pmj9tfr4lhyd, the same shape).
+     * telegram.org's About/Blog/Apps/Platform chrome on a real channel's page
+     * goes with them. */
+    .href_must = "https://t.me/",
     .description = "The server-rendered preview of a public Telegram channel — recent "
       "post links and text without an API key or phone number. Channel previews are "
       "the only keyless window into Telegram" },

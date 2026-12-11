@@ -304,8 +304,76 @@ rj_outcome rj_judge_record(const intel_item *it, const char *entity,
   return RJ_NOT_OBTAINED;
 }
 
+/* ── the answer's shape ─────────────────────────────────────────────────── */
+#define RJ_FNV_OFF 1469598103934665603ULL
+#define RJ_FNV_PRM 1099511628211ULL
+
+/* Feed `s` into *h with every ASCII-case-insensitive occurrence of `entity`
+ * replaced by the byte 0x01, then a 0x00 separator. */
+static void shape_feed(unsigned long long *h, const char *s, const char *entity) {
+  size_t el = (entity && !blank(entity)) ? strlen(entity) : 0;
+  for (const char *p = s; p && *p; ) {
+    if (el && !strncasecmp(p, entity, el)) {
+      *h = (*h ^ 0x01u) * RJ_FNV_PRM;
+      p += el;
+      continue;
+    }
+    *h = (*h ^ (unsigned char)*p) * RJ_FNV_PRM;
+    p++;
+  }
+  *h = (*h ^ 0x00u) * RJ_FNV_PRM;
+}
+
+static void shape_walk(const cJSON *v, const char *entity, unsigned long long *h,
+                       int depth) {
+  if (!v || depth > 32) return;
+  if (cJSON_IsObject(v) || cJSON_IsArray(v)) {
+    const cJSON *x;
+    cJSON_ArrayForEach(x, v) {
+      if (cJSON_IsObject(v) && skip_key(x->string)) continue;
+      if (cJSON_IsObject(v) && x->string) shape_feed(h, x->string, NULL);
+      shape_walk(x, entity, h, depth + 1);
+    }
+    return;
+  }
+  if (cJSON_IsString(v)) {
+    if (blank(v->valuestring) || is_url(v->valuestring)) return;
+    shape_feed(h, v->valuestring, entity);
+  } else if (cJSON_IsNumber(v)) {
+    char n[48];
+    snprintf(n, sizeof n, "%.17g", v->valuedouble);
+    shape_feed(h, n, NULL);
+  }
+}
+
+int rj_record_shape(const intel_item *it, const char *entity, unsigned long long *h) {
+  if (!it || !h) return 0;
+  const char *payload = !blank(it->body) ? it->body : it->properties_json;
+  if (blank(it->title) && blank(it->summary) && blank(payload)) return 0;
+  unsigned long long x = RJ_FNV_OFF;
+  if (!blank(it->title) && !is_url(it->title)) shape_feed(&x, it->title, entity);
+  x = (x ^ 0x02u) * RJ_FNV_PRM;
+  if (!blank(it->summary) && !is_url(it->summary)) shape_feed(&x, it->summary, entity);
+  x = (x ^ 0x03u) * RJ_FNV_PRM;
+  cJSON *doc = payload ? cJSON_Parse(payload) : NULL;
+  if (doc) shape_walk(doc, entity, &x, 0);
+  else if (payload && !is_url(payload)) shape_feed(&x, payload, entity);
+  cJSON_Delete(doc);
+  *h = x;
+  return 1;
+}
+
+void rj_tally_shape_hex(const rj_tally *t, char out[17]) {
+  out[0] = 0;
+  if (!t || t->shape_n <= 0 || t->shape_unread > 0) return;
+  snprintf(out, 17, "%016llx", t->shape);
+}
+
 void rj_tally_add(rj_tally *t, const intel_item *it, const char *entity) {
   if (!t) return;
+  unsigned long long rh;
+  if (rj_record_shape(it, entity, &rh)) { t->shape += rh; t->shape_n++; }
+  else t->shape_unread++;
   const char *why = NULL;
   switch (rj_judge_record(it, entity, &why)) {
     case RJ_DATA: t->data++; break;

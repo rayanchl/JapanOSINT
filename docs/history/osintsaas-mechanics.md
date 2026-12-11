@@ -185,3 +185,111 @@ synthesis, the graph) — only phase 1 was run with a model; the judge cannot
 see a static template it has not been told about (`TELEGRAM_CHANNEL_PREVIEW`
 answers "Download" for any word).
 
+
+### Third pass (2026-12-11): a fixed core of examples ahead of the retrieved ones
+
+**With an embedding server the example block now opens with a fixed core**
+(`core/fewshot.c`, `grammars/fewshot_analysis.jsonl` `"core": true`,
+`test_prompt_prefix` part 4, `test_fewshot`). `fewshot_select()` merged the
+8 nearest examples and the 2 spine examples into file order, so the block
+opened with whatever was retrieved and two searches shared nothing past the
+instructions. Now: every `core` example (one canonical example each of ip,
+domain, email, person, company, phone) and every `spine` one, in file order
+and identical for every query, then at most `FEWSHOT_RETRIEVED` (4) of the
+`FEWSHOT_TOP_K` (8) nearest that are not already fixed, then the menu, then
+the fenced query. The fence is unchanged (only examples moved). The static
+path (no embedding server) is untouched.
+
+Measured with bge-m3 Q8 served by `llama-server --embedding --parallel 2
+--ctx-size 16384 --batch-size 8192 --ubatch-size 8192` (launch.sh's
+`cmd_llama_embed`), on a scratch DB whose pivot index and few-shot index were
+rebuilt against that server; prompts built by the new `japanosint
+--analysis-prompt <query>` (the pipeline's own selection, budget, menu and
+prompt functions), rendered with the chat template and tokenized by
+llama-server's `/apply-template` + `/tokenize` — the method of the 12-09
+measurement, but with the **Qwen2.5-1.5B tokenizer** (the 27B GGUF is not on
+this machine; the same tokenizer is used before and after). Eight searches in
+sequence (`8.8.8.8`, `Shinya Yamanaka`, `who owns example.org and is 8.8.8.8
+malicious`, `github.com`, `john.doe@example.org`, `Toyota Motor
+Corporation`, `+81 3-1234-5678`, `CVE-2021-44228`), each against the one
+before:
+
+| | prompt tokens | shared with the previous search | re-evaluated by the next search |
+|---|---|---|---|
+| before | 4,814 – 8,298 | 1,195 – 1,311 | **3,619 – 7,103** (mean 5,217) |
+| after | 5,005 – 8,451 | 2,036 | **2,969 – 6,415** (mean 4,635) |
+| no embedding server, before / after | 12,213 – 12,223 | | 192 – 211 / 195 – 211 |
+
+11 % fewer tokens re-evaluated per later search, at +153 – +311 tokens per
+prompt (12 examples instead of 10). `--route-eval docs/routing-eval.tsv`
+with the embedding server is unchanged: 35/36 bare, 25/27 sentences, 99/103
+pivots; mean menu 59 ids; menu budget 30,659–31,704 → 29,997–30,525 bytes
+(`JA8089`'s menu 49 → 46 ids, a miss both ways).
+
+**What is left is the menu**, and it is most of it: ~2,900–6,400 tokens of a
+later search are the 60-service menu. It shares nothing even between two
+searches of one TYPE (`8.8.8.8` then `1.1.1.1`: 3,859 re-evaluated) because
+the typed share and the similarity picks are interleaved by score, so the
+first line already differs. A stable order for the typed share (listed first,
+in a fixed order, then the similarity picks) would make same-type searches
+share most of the menu; not done here — the order is a relevance cue to the
+model, and that change wants a model run, not only a token count.
+
+### Third pass (2026-12-11), continued: an answer given for ANY entity
+
+**The judge can now be told what a source answers for anything**
+(`core/answer_template.{c,h}`, `rj_record_shape` in `core/result_judge.c`,
+`native/data/answer-templates.tsv`, `pivot_sweep.py run --impossible` and
+`template`, `test_answer_template`). One answer cannot show it is a page
+template; a second question can. Every answer now has a SHAPE — an
+order-independent hash of its records' text with the entity blanked, request
+echoes and engine keys skipped, and values that are only http(s) links dropped
+(a session token in a Download link must not make two template answers
+differ). `--dispatch` prints it (`shape=<records>:<hex>`), `--rejudge` returns
+it. The sweep calls each pivot with two impossible values in its sample's shape
+(the first is `probe_hp_batch.py --check-filter`'s, one copy) and compares:
+records for both and one shape is `TEMPLATE`. Those rows go in the table, and
+the dispatcher judges exactly that (source, records, shape) `not_obtained`,
+why `template` — an answer one record or one word different is judged as
+before. A missing table demotes nothing.
+
+Measured live (ASan build, 6 jobs, 1 s per host) over every (pivot, type) the
+2026-12-06 sweep judged DATA — 1,250 pivots, 2,500 calls
+(`docs/answer-template-probe-2026-12-11.tsv`): HONOURED 1,055 (an impossible
+value answered nothing), **TEMPLATE 118**, ANSWERS_DIFFER 61, UNMEASURED 16.
+The templates are page chrome (language switches, pagination, "Skip to
+search"), "not found" / error lines read as data, and ignored filters (the
+same 20–300 records for any word: NIH_REPORTER, FR_BODACC, CA_PARLIAMENT,
+US_TREASURY_AUCTIONS…). 117 went into the table (TELEGRAM_CHANNEL_PREVIEW's
+row was fixed instead).
+
+**False positives, replayed on the recorded sweeps** (`pivot_sweep.py
+rejudge`, with and without the table; the difference is the table's): 58 of
+2,695 recorded DATA answers change, on 25 pivots, all DATA → NOT_OBTAINED
+(12-04 first, 12-04 rerun, 12-06 ×3). Every one was read: chrome (UZ_OPENINFO
+`OPENINFO.UZ`, NL_DNB `Nederlands`/`English`, NZ_COMPANIES `Skip to search`,
+US_NLRB `Follow`/`Page 2`, EN_LIGHTHOUSE `100`/`次へ`, CUSTOMS_TRADE,
+JPX_SHORT_SELLING, NRC_*), records an ignored filter returns for anything
+(NIH_REPORTER, FR_BODACC, CA_PARLIAMENT, PL_EZAMOWIENIA_BZP, GULF_REGISTRY,
+PHP_RELEASES, RIPESTAT_RPKI_VALIDATION), "not found" lines (HAMDB `NOT_FOUND`,
+PY_DNCP `No encontrado`, IHR `count 0`), title/id-key mismatch notices
+(IN_GST_TAXPAYER, AT_RIS_JUDGMENTS, US_EPA_ENFORCEMENT_CASES), DATA_EXTRACTOR
+echoing `test@example.com` back (the impossible probes share `@example.com`).
+None is a real finding about the entity. One is borderline:
+GREYNOISE_COMMUNITY's "not observed scanning" for 8.8.8.8 is an honest
+negative that now reads not_obtained rather than empty.
+
+**TELEGRAM_CHANNEL_PREVIEW fixed at the row** (`href_must =
+"https://t.me/"`, hptest 69/69b): a non-channel name gets t.me's Contact page,
+whose telegram.org Download link and `tg://resolve` were the 2-record
+"finding" for any word. Now empty; a real channel keeps its link and posts
+(`durov` 38 → 30 records, the 8 dropped are telegram.org chrome).
+HACKERTARGET_REVERSE_IP and OPENIBAN_VALIDATE (found by the same probe over
+batch 70) were cured with `outcome_when` instead of the table.
+
+Not covered: the 1,034 pivots the 12-06 sweep did not judge DATA were not
+probed (a template that answers nothing cannot be a false finding, but one
+that was refused that day could be); a template whose text varies per call
+(a timestamp, a counter) has no stable shape and is not caught; the table is
+as old as its measurement — a source that starts honouring its filter keeps a
+dead row until the probe is re-run.

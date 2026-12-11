@@ -32,6 +32,7 @@
 #include "core/osint_dispatch.h"
 #include "core/pipeline.h"
 #include "core/fewshot.h"
+#include "core/prompts.h"
 #include "core/intel.h"
 #include "core/keysapi.h"
 #include "core/breach_index.h"
@@ -106,6 +107,11 @@ static void usage(FILE *out) {
     "                             Prints every miss and a per-population summary; no\n"
     "                             LLM. [ctx] = the analysis model's context in tokens\n"
     "                             (default 16384), from which the menu budget is derived\n"
+    "  --analysis-prompt <query> [ctx]\n"
+    "                             print the phase-1 analysis prompt a search for\n"
+    "                             <query> would send (examples, menu and fenced query\n"
+    "                             chosen exactly as the pipeline chooses them); no LLM.\n"
+    "                             For measuring what two searches share (prefix reuse)\n"
     "  --list-sources             list the registered sources and exit\n"
     "  --source-meta              TSV of every scheduled row's cadence and what it reads\n"
     "                             (for tools/static_cadence_sweep.py)\n"
@@ -191,7 +197,7 @@ int main(int argc, char **argv) {
   static const char *KNOWN[] = {
     "--serve", "--sched", "--list-sources", "--schedule", "--source-meta", "--collector-census", "--dump-source-cards",
     "--discover-feeds", "--jobs", "--host-agents",
-    "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval",
+    "--run", "--dispatch", "--list-pivots", "--rejudge", "--route-eval", "--analysis-prompt",
     "--ingest", "--type", "--materialize", "--dry-run",
     "--selftest", "--help", "-h", NULL
   };
@@ -214,6 +220,7 @@ int main(int argc, char **argv) {
     int need = !strcmp(argv[i], "--run")      ? 1
              : !strcmp(argv[i], "--dispatch") ? 2
              : !strcmp(argv[i], "--route-eval") ? 1
+             : !strcmp(argv[i], "--analysis-prompt") ? 1
              : !strcmp(argv[i], "--ingest")   ? 2
              : !strcmp(argv[i], "--rejudge")  ? 1
              : !strcmp(argv[i], "--type")     ? 1 : 0;
@@ -473,6 +480,10 @@ int main(int argc, char **argv) {
         printf("outcome=%s%s%s provenance=%s\n", r.outcome ? r.outcome : "-",
                r.outcome_why[0] ? "/" : "", r.outcome_why, pj ? pj : "null");
         free(pj); cJSON_Delete(pv); }
+      /* The answer's shape, last (2026-12-11): what `pivot_sweep.py
+       * template` compares between two impossible entities
+       * (core/answer_template.h). "-" when it cannot be compared. */
+      printf("shape=%d:%s\n", r.emitted, r.shape[0] ? r.shape : "-");
       osint_result_free(&r);
       intel_sink_free(&sink);
       http_client_free(hc);
@@ -490,6 +501,36 @@ int main(int argc, char **argv) {
      * Exit 1 when the SET is wrong (an expected id that is not a registered
      * entity pivot), never for a low score — this is a measurement, not a
      * gate. */
+    /* --analysis-prompt <query> [ctx] → the phase-1 prompt, byte for byte as
+     * osint_pipeline_run() builds it: the same fewshot_select(), the same
+     * budget, the same osint_phase1_menu(), the same prompt_analysis_with().
+     * The fence id is random per call, as in a search. Written for measuring
+     * how much of one search's prompt the next one shares (llama-server
+     * reuses the longest common token prefix); no LLM is called. */
+    if (!strcmp(argv[i], "--analysis-prompt") && i + 1 < argc) {
+      const char *q = argv[i + 1];
+      int ctx_tokens = (i + 2 < argc && !is_flag(argv[i + 2]))
+                       ? atoi(argv[i + 2]) : 16384;
+      size_t ctx_chars = llm_ctx_chars_of(ctx_tokens, 2048);
+      fewshot_note fsn;
+      char *fsblock = fewshot_select(&db, q, &fsn);
+      long budget = osint_phase1_menu_budget(ctx_chars, q, fsblock, NULL);
+      char **ids = NULL; int n = 0;
+      osint_catalogue_note cat; osint_menu_info mi;
+      char *menu = osint_phase1_menu(&db, q, (size_t)budget, &cat, &ids, &n, &mi);
+      char *p = prompt_analysis_with(q, menu ? menu : "", fsblock);
+      fprintf(stderr, "analysis-prompt: %zu bytes; examples %s (%d of %d, %d by "
+                      "similarity); menu %d ids, %s; budget %ld bytes\n",
+              p ? strlen(p) : (size_t)0, fsblock ? "retrieved" : "static",
+              fsn.chosen, fsn.total, fsn.by_similarity, n,
+              mi.semantic ? "semantic" : "registry order", budget);
+      if (p) fputs(p, stdout);
+      free(p); free(menu); free(fsblock);
+      for (int k = 0; k < n; k++) free(ids[k]);
+      free(ids);
+      db_close(&db);
+      return p ? 0 : 1;
+    }
     if (!strcmp(argv[i], "--route-eval") && i + 1 < argc) {
       /* The budget is derived exactly as a search derives it, from a context
        * size in TOKENS: launch.sh's default LLAMA_CTX unless one is given. */
