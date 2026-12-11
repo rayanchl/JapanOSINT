@@ -445,14 +445,14 @@ COLLECTOR("pk_anti-corruption", "Pakistan — anti corruption", NULL, NULL, "grp
 COLLECTOR("pl_procurement", "Poland — procurement", NULL, NULL, "grp_procurement")  /* 1 src; procurement 1 */
 
 /* Open data portals & statistics: 108 collector(s), 143653 sources */
-COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17218 src; open-data 17218 */
-COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17124 src; open-data 17124 */
-COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17066 src; open-data 17066 */
-COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16919 src; open-data 16919 */
-COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16567 src; open-data 16567 */
-COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16530 src; open-data 16530 */
-COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal already read (batch 80)", NULL, NULL, "grp_opendata")  /* 14341 src; open-data 14341 */
-COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8298 src; open-data 8298 */
+COLLECTOR("hp3b75_ckan", "World — CKAN datastore tables of every portal already read (batch 75)", NULL, NULL, "grp_opendata")  /* 17204 src; open-data 17204 */
+COLLECTOR("hp3b82_ckan", "World — CKAN datastore tables of every portal already read (batch 82)", NULL, NULL, "grp_opendata")  /* 17120 src; open-data 17120 */
+COLLECTOR("hp3b76_ckan", "World — CKAN datastore tables of every portal already read (batch 76)", NULL, NULL, "grp_opendata")  /* 17052 src; open-data 17052 */
+COLLECTOR("hp3b77_ckan", "World — CKAN datastore tables of every portal already read (batch 77)", NULL, NULL, "grp_opendata")  /* 16912 src; open-data 16912 */
+COLLECTOR("hp3b79_ckan", "World — CKAN datastore tables of every portal already read (batch 79)", NULL, NULL, "grp_opendata")  /* 16546 src; open-data 16546 */
+COLLECTOR("hp3b78_ckan", "World — CKAN datastore tables of every portal already read (batch 78)", NULL, NULL, "grp_opendata")  /* 16542 src; open-data 16542 */
+COLLECTOR("hp3b80_ckan", "World — CKAN datastore tables of every portal already read (batch 80)", NULL, NULL, "grp_opendata")  /* 14382 src; open-data 14382 */
+COLLECTOR("hp3b83_ckan", "World — CKAN datastore tables of every portal already read (batch 83)", NULL, NULL, "grp_opendata")  /* 8305 src; open-data 8305 */
 COLLECTOR("hp3b74_socrata", "World — Socrata datasets of every portal not yet read (batch 74)", NULL, NULL, "grp_opendata")  /* 6683 src; open-data 6683 */
 COLLECTOR("hp3b71_socrata", "socrata (batch 71)", NULL, NULL, "grp_opendata")  /* 2745 src; open-data 2745 */
 COLLECTOR("hp3b67_socrata", "socrata (batch 67)", NULL, NULL, "grp_opendata")  /* 1383 src; open-data 1383 */
@@ -906,7 +906,7 @@ COLLECTOR("marketplace", "Marketplaces", "マーケットプレイス", NULL, "g
 COLLECTOR("classifieds", "Classifieds", "クラシファイド広告", NULL, "grp_social")  /* 1 src;  1 */
 COLLECTOR("np_people", "Nepal — people", NULL, NULL, "grp_social")  /* 1 src; people 1 */
 
-/* Geospatial & mapping: 60 collector(s), 10544 sources */
+/* Geospatial & mapping: 66 collector(s), 11109 sources */
 COLLECTOR("eu_gis_other", "Europe GIS — other / unclassified by layer name", "欧州 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 1636 src; geospatial 1336, infrastructure 298, defense 1 */
 COLLECTOR("eu_gis_boundaries", "Europe GIS — boundaries & administrative areas", "欧州 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 1291 src; geospatial 978, infrastructure 170, environment 99 */
 COLLECTOR("us_gis_other", "United States GIS — other / unclassified by layer name", "米国 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 741 src; geospatial 600, infrastructure 137, industry 3 */
@@ -918,6 +918,7 @@ COLLECTOR("eu_gis_planning_zoning", "Europe GIS — planning, zoning & developme
 COLLECTOR("jp_gis_other", "Japan GIS — other / unclassified by layer name", "日本 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 368 src; geospatial 276, infrastructure 83, government 7 */
 COLLECTOR("eu_gis_parcels_landuse", "Europe GIS — parcels, buildings, addresses & land use", "欧州 GIS — 地籍・建物・住所・土地利用", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 360 src; geospatial 210, infrastructure 123, environment 24 */
 COLLECTOR("jp_gis_planning_zoning", "Japan GIS — planning, zoning & development", "日本 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 321 src; infrastructure 177, geospatial 77, transport 57 */
+COLLECTOR("hp3b88_wfseurope", "Europe — the rest of the measured WFS layers from city, regional and agency GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 318 src; geospatial 179, transport 56, infrastructure 23 */
 COLLECTOR("us_gis_imagery_basemap", "United States GIS — imagery, elevation & basemap references", "米国 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 312 src; geospatial 205, infrastructure 42, safety 33 */
 COLLECTOR("hp3b87_wfseurope", "Europe — more WFS layers from city, regional and agency GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 309 src; geospatial 179, transport 43, government 25 */
 COLLECTOR("eu_gis_imagery_basemap", "Europe GIS — imagery, elevation & basemap references", "欧州 GIS — 画像・標高・背景地図", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 264 src; geospatial 161, environment 86, infrastructure 16 */
@@ -926,6 +927,7 @@ COLLECTOR("hp3b86_wfseurope", "Europe — WFS layers from city, regional and age
 COLLECTOR("jp_gis_boundaries", "Japan GIS — boundaries & administrative areas", "日本 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 174 src; geospatial 128, infrastructure 20, safety 11 */
 COLLECTOR("hp3b67_socrata_geo", "Socrata (b67): geography & boundaries datasets", "Socrata (b67): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 167 src; open-data 167 */
 COLLECTOR("hp3b87_wfslatam", "Latin America — more WFS layers from government GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 130 src; geospatial 53, government 17, transport 17 */
+COLLECTOR("hp3b88_wfslatam", "Latin America — the rest of the measured WFS layers from government GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 128 src; geospatial 54, government 25, transport 13 */
 COLLECTOR("hp3b63_euods_geo", "OpenDataSoft (Europe, b63): geography & boundaries datasets", "OpenDataSoft (Europe, b63): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 113 src; open-data 113 */
 COLLECTOR("hp3b66_socrata_geo", "Socrata (b66): geography & boundaries datasets", "Socrata (b66): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 108 src; open-data 108 */
 COLLECTOR("hp3b86_wfslatam", "Latin America — WFS layers from government GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 98 src; geospatial 30, transport 20, government 17 */
@@ -937,6 +939,7 @@ COLLECTOR("hp3b65_ods_geo", "OpenDataSoft (b65): geography & boundaries datasets
 COLLECTOR("hp3b32_jparcgis", "Japan — local-government GIS: hydrants, permits, sensors (batch 32)", NULL, NULL, "grp_geo")  /* 53 src; infrastructure 18, public-safety 12, environment 8 */
 COLLECTOR("hp3b64_ckands_geo", "CKAN datastore (b64): geography & boundaries datasets", "CKAN datastore (b64): 地理・境界データセット", "Datasets of an open-data portal typed by title keywords (tools/split_beats_by_theme.py od-plan, precision measured on a labelled sample) or by the publisher's own category (tools/od_publisher_categories.py) or tags (tools/od_publisher_tags.py, tools/od_pass4.py) or description (tools/od_pass4.py).", "grp_geo")  /* 49 src; open-data 49 */
 COLLECTOR("hp3b87_wfsintl", "International bodies — more WFS layers from open GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 48 src; environment 14, geospatial 14, government 12 */
+COLLECTOR("hp3b88_wfsnamerica", "North America — the rest of the measured WFS layers from government and library GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 46 src; education 13, geospatial 11, infrastructure 11 */
 COLLECTOR("world_gis_other", "World / publisher not attributable GIS — other / unclassified by layer name", "世界・提供者不明 GIS — その他・名称から分類不能", "Layers whose name, service name and category type nothing: the honest residue.", "grp_geo")  /* 44 src; geospatial 26, government 8, infrastructure 6 */
 COLLECTOR("hp3b86_wfsintl", "International bodies — WFS layers from open GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 42 src; environment 13, geospatial 13, government 8 */
 COLLECTOR("hp3b86_wfsnamerica", "North America — WFS layers from government and library GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 40 src; geospatial 11, education 8, government 7 */
@@ -944,12 +947,15 @@ COLLECTOR("jp_gis_imagery_basemap", "Japan GIS — imagery, elevation & basemap 
 COLLECTOR("hp3b19_osm", "OpenStreetMap — Overpass, taginfo & HOT campaigns (batch 19)", NULL, NULL, "grp_geo")  /* 33 src; reference 13, transport 8, osint 6 */
 COLLECTOR("hp3b87_wfsnamerica", "North America — more WFS layers from government and library GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 32 src; education 10, geospatial 8, infrastructure 6 */
 COLLECTOR("hp3b40_jpgeo3", "Japan — MLIT reports, lot-number points & market volumes (batch 40)", NULL, NULL, "grp_geo")  /* 29 src; environment 7, registry 4, economy 3 */
+COLLECTOR("hp3b88_wfsintl", "International bodies — the rest of the measured WFS layers from open GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 28 src; environment 14, government 5, geospatial 4 */
 COLLECTOR("osint_geospatial", "OSINT pivots — geospatial", "OSINTピボット — geospatial", "Hand-written entity pivots whose category is geospatial (collectors/sources/, DEFR/DEF rows).", "grp_geo")  /* 28 src; geospatial 28 */
+COLLECTOR("hp3b88_wfsafrica", "Africa — the rest of the measured WFS layers from regional and national GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 26 src; transport 19, geospatial 3, safety 2 */
 COLLECTOR("geospatial", "Geospatial data", "地理空間データ", NULL, "grp_geo")  /* 24 src;  11, geospatial 7, opendata 6 */
 COLLECTOR("hp3b87_wfsasiapac", "Asia-Pacific — more WFS layers from government GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 24 src; geospatial 12, government 5, environment 3 */
 COLLECTOR("world_gis_boundaries", "World / publisher not attributable GIS — boundaries & administrative areas", "世界・提供者不明 GIS — 境界・行政区域", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 21 src; government 14, geospatial 3, infrastructure 2 */
 COLLECTOR("hp3b86_wfsasiapac", "Asia-Pacific — WFS layers from government GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 20 src; geospatial 10, government 4, infrastructure 3 */
 COLLECTOR("hp3b87_wfsafrica", "Africa — more WFS layers from regional and national GeoServers (batch 87)", NULL, NULL, "grp_geo")  /* 20 src; transport 9, geospatial 7, government 2 */
+COLLECTOR("hp3b88_wfsasiapac", "Asia-Pacific — the rest of the measured WFS layers from government GeoServers (batch 88)", NULL, NULL, "grp_geo")  /* 19 src; geospatial 8, government 5, environment 2 */
 COLLECTOR("hp3b86_wfsafrica", "Africa — WFS layers from regional and national GeoServers (batch 86)", NULL, NULL, "grp_geo")  /* 14 src; geospatial 5, health 3, transport 3 */
 COLLECTOR("us_civilian", "United States — civilian", NULL, NULL, "grp_geo")  /* 14 src; civilian 14 */
 COLLECTOR("world_gis_planning_zoning", "World / publisher not attributable GIS — planning, zoning & development", "世界・提供者不明 GIS — 都市計画・用途地域・開発", "ArcGIS/WFS layers whose own name says this (tools/split_beats_by_theme.py).", "grp_geo")  /* 10 src; government 7, geospatial 2, infrastructure 1 */
